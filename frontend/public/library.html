@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 导演 · 素材池</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#151a23;--panel2:#1c2330;--line:#2a3342;--txt:#e6edf3;--dim:#8b98a9;--accent:#e8a33d;--ok:#3fb950;--bad:#f85149;--lime:#d4ff00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);z-index:10}
+  .brand{font-size:16px;font-weight:800;letter-spacing:.5px}
+  .brand .tag{font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  .actions{display:flex;gap:8px;align-items:center}
+  button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:7px 14px;cursor:pointer;font-weight:600;transition:.15s}
+  button:hover{border-color:#3d4a5c;background:#222b3a}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#1a1206}
+  button.primary:hover{background:#f0b355}
+  button:disabled{opacity:.5;cursor:default}
+  a{color:var(--accent);text-decoration:none}
+  main{padding:22px;max-width:1280px;margin:0 auto}
+  .h2{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:.3px}
+  .hint{color:var(--dim);font-size:13px;margin:0 0 16px}
+  .drop{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--dim);transition:.15s;margin-bottom:18px;cursor:pointer}
+  .drop:hover,.drop.over{border-color:var(--accent);background:rgba(232,163,61,.05);color:var(--txt)}
+  .drop b{color:var(--txt)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;color:var(--dim);font-weight:600}
+  .chip.on{border-color:var(--accent);color:var(--accent);background:rgba(232,163,61,.12)}
+  input.search{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0f141c;color:var(--txt);font:inherit;outline:none;min-width:200px}
+  input.search:focus{border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .cover{height:160px;background:linear-gradient(135deg,#1b2330,#242f40);background-size:cover;background-position:center;position:relative;flex:0 0 auto}
+  .cover .badge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.66);border-radius:6px;font-size:11px;padding:2px 7px;font-weight:700}
+  .cover .badge.bad{color:#ffb4ae}
+  .cover .badge.good{color:#7ee787}
+  .cover .del{position:absolute;right:8px;top:8px;padding:3px 9px;font-size:12px;border-radius:7px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--dim);opacity:0}
+  .card:hover .cover .del{opacity:1}
+  .cover .del:hover{border-color:var(--bad);color:#ffb4ae;background:rgba(248,81,73,.16)}
+  .body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .desc{font-size:13px;line-height:1.55;color:var(--txt)}
+  .desc.pending{color:var(--dim);font-style:italic}
+  .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .t{font-size:11px;padding:2px 7px;border-radius:5px;background:#202a38;color:#9fb0c4}
+  .t.it{background:rgba(212,255,0,.12);color:var(--lime)}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+  .nm{font-size:11px;color:#5d6a7c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+  .mini{font-size:11px;padding:3px 8px;border-radius:6px}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:56px 24px;text-align:center;color:var(--dim)}
+  .empty h3{color:var(--txt);margin:0 0 8px;font-size:17px}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1f2937;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;max-width:min(680px,90vw);text-align:center;z-index:80}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{border-color:var(--bad);color:#ffb4ae}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AI 导演 <span class="tag">素材池</span></div>
+  <div class="actions">
+    <span id="stat" style="color:var(--dim);font-size:12px"></span>
+    <button id="pickBtn" class="primary">＋ 上传素材</button>
+    <a href="/home.html"><button>← 回项目</button></a>
+  </div>
+</header>
+
+<main>
+  <h2 class="h2">我的素材</h2>
+  <p class="hint">传上来的图会自动认出画面里有什么，打上标签。排镜头的时候 AI 按标签去捞，不用每次现传。</p>
+
+  <div class="drop" id="drop">
+    <b>拖文件到这里</b>，或者点上面的「上传素材」<br>
+    <span style="font-size:12px">支持 jpg / png / webp / mp4 / mov，一次可以传多个</span>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty hidden" id="empty">
+    <h3>素材池还是空的</h3>
+    <p>先传几张自己拍的图，AI 会认出来是室内还是室外、有没有管线、干净还是老旧。</p>
+    <p style="margin-top:10px;color:#8b93a1">电脑里已经下载的文件<b style="color:#cfd6e2">不会自动进来</b>——把文件拖进上面的虚线框，或点右上角「＋ 上传素材」。</p>
+  </div>
+</main>
+
+<input type="file" id="fileInput" multiple accept="image/*,video/*" class="hidden">
+<div id="toast"></div>
+
+<script src="/upload-chunks.js"></script>
+<script>
+const INTENTS = ['抛观点','列要点','报数字','做对比','讲流程','举例子','演示操作','过渡'];
+let ALL = [];
+let curIntent = '';
+let curQ = '';
+
+function toast(msg, err){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'on' + (err ? ' err' : '');
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>{ t.className = ''; }, err ? 4200 : 2200);
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function api(path, body){
+  const opt = body ? { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) } : {};
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+
+function renderFilters(){
+  const box = document.getElementById('filters');
+  const counts = {};
+  ALL.forEach(x => (x.intents||[]).forEach(i => counts[i] = (counts[i]||0)+1));
+  let html = '<span class="chip' + (curIntent?'':' on') + '" data-i="">全部 ' + ALL.length + '</span>';
+  INTENTS.forEach(i => {
+    const n = counts[i] || 0;
+    if(!n) return;
+    html += '<span class="chip' + (curIntent===i?' on':'') + '" data-i="' + esc(i) + '">' + esc(i) + ' ' + n + '</span>';
+  });
+  html += '<input class="search" id="q" placeholder="搜描述或标签" value="' + esc(curQ) + '">';
+  box.innerHTML = html;
+  box.querySelectorAll('.chip').forEach(el => {
+    el.onclick = () => { curIntent = el.dataset.i; renderFilters(); renderGrid(); };
+  });
+  const q = document.getElementById('q');
+  q.oninput = () => { curQ = q.value.trim(); renderGrid(); };
+}
+
+function visible(){
+  return ALL.filter(x => {
+    if(curIntent && (x.intents||[]).indexOf(curIntent) < 0) return false;
+    if(curQ){
+      const hay = (x.name+' '+(x.desc||'')+' '+(x.tags||[]).join(' ')).toLowerCase();
+      if(hay.indexOf(curQ.toLowerCase()) < 0) return false;
+    }
+    return true;
+  });
+}
+
+function renderGrid(){
+  const list = visible();
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  document.getElementById('stat').textContent = ALL.length ? (ALL.length + ' 条素材') : '';
+  if(!ALL.length){ grid.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  if(!list.length){
+    grid.innerHTML = '<div style="grid-column:1/-1;color:var(--dim);padding:24px 0">这个筛选下没有素材</div>';
+    return;
+  }
+  grid.innerHTML = list.map(x => {
+    const q = x.quality === '差' ? 'bad' : (x.quality === '好' ? 'good' : '');
+    const pending = !x.desc;
+    const tags = (x.tags||[]).map(t => '<span class="t">' + esc(t) + '</span>').join('');
+    const its = (x.intents||[]).map(t => '<span class="t it">' + esc(t) + '</span>').join('');
+    const cover = x.url ? 'style="background-image:url(\'' + esc(x.url) + '\')"' : '';
+    return '<div class="card" data-id="' + esc(x.id) + '">'
+      + '<div class="cover" ' + cover + '>'
+      +   (x.quality ? '<span class="badge ' + q + '">' + esc(x.quality) + '</span>' : '')
+      +   '<button class="del" data-del="' + esc(x.id) + '">删</button>'
+      + '</div>'
+      + '<div class="body">'
+      +   '<div class="desc' + (pending?' pending':'') + '">' + esc(pending ? '正在认画面…' : x.desc) + '</div>'
+      +   '<div class="tags">' + tags + its + '</div>'
+      +   '<div class="foot"><span class="nm" title="' + esc(x.name) + '">' + esc(x.name) + '</span>'
+      +   '<button class="mini" data-retag="' + esc(x.id) + '">重认</button></div>'
+      + '</div></div>';
+  }).join('');
+  grid.querySelectorAll('[data-del]').forEach(b => b.onclick = (e) => { e.stopPropagation(); doRemove(b.dataset.del); });
+  grid.querySelectorAll('[data-retag]').forEach(b => b.onclick = (e) => { e.stopPropagation(); doRetag(b.dataset.retag); });
+}
+
+async function load(){
+  try{
+    const j = await api('/library/list');
+    ALL = j.items || [];
+    renderFilters();
+    renderGrid();
+    if(!j.storage) toast('没配对象存储，素材只在这次运行里有效', true);
+  }catch(e){ toast('读素材池失败：' + e.message, true); }
+}
+
+function readAsDataUrl(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error('读文件失败'));
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadFiles(files){
+  const arr = Array.from(files || []).filter(f => /^(image|video)\//.test(f.type));
+  if(!arr.length) return;
+  if(arr.length > 12) { toast('一次最多传 12 个', true); return; }
+  const btn = document.getElementById('pickBtn');
+  btn.disabled = true;
+  let done = 0, fail = 0, lastErr = '';
+  for(const f of arr){
+    btn.innerHTML = '<span class="spin"></span>认画面 ' + (done+fail+1) + '/' + arr.length;
+    try{
+      const kind = f.type.startsWith('video') ? 'video' : 'image';
+      /* 分片传，不再转 base64：几十 MB 的实拍素材以前根本传不上去 */
+      const j = await uploadByChunks(f, { endpoint:'/library/add', kind, name:f.name, mime:f.type,
+        onProgress:(i,n)=>{btn.innerHTML='<span class="spin"></span>认画面 '+(done+fail+1)+'/'+arr.length+'（'+i+'/'+n+' 片）';},
+        onPhase:(ph,msg)=>{ if(ph==='merging')btn.innerHTML='<span class="spin"></span>正在合并文件，请稍候…'; } });
+      ALL.unshift(j.item);
+      renderFilters(); renderGrid();
+      done++;
+    }catch(e){
+      fail++;
+      lastErr = String((e && e.message) || e);
+      console.warn(e);
+    }
+  }
+  btn.disabled = false;
+  btn.textContent = '＋ 上传素材';
+  /* 一条都没成功时把服务端原话带出来（比如「服务器临时空间不足」），
+     只说「失败 1 条」用户不知道该怎么办 */
+  toast(done ? ('传好 ' + done + ' 条' + (fail?('，失败 ' + fail + ' 条'):'')) : ('都失败了：' + lastErr), !done);
+}
+
+async function doRemove(id){
+  const it = ALL.find(x => x.id === id);
+  if(!it) return;
+  if(!confirm('删掉「' + it.name + '」？删了就找不回来了。')) return;
+  try{
+    await api('/library/remove', { id });
+    ALL = ALL.filter(x => x.id !== id);
+    renderFilters(); renderGrid();
+    toast('删了');
+  }catch(e){ toast('删失败：' + e.message, true); }
+}
+
+async function doRetag(id){
+  const it = ALL.find(x => x.id === id);
+  if(!it) return;
+  toast('重新认画面…');
+  try{
+    const j = await api('/library/retag', { id });
+    const i = ALL.findIndex(x => x.id === id);
+    if(i >= 0) ALL[i] = j.item;
+    renderFilters(); renderGrid();
+    toast('认好了');
+  }catch(e){ toast('重认失败：' + e.message, true); }
+}
+
+document.getElementById('pickBtn').onclick = () => document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange = (e) => { uploadFiles(e.target.files); e.target.value=''; };
+
+const drop = document.getElementById('drop');
+drop.onclick = () => document.getElementById('fileInput').click();
+['dragenter','dragover'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(k => drop.addEventListener(k, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { uploadFiles(e.dataTransfer.files); });
+document.addEventListener('paste', e => {
+  const items = Array.from(e.clipboardData && e.clipboardData.files || []);
+  if(items.length) uploadFiles(items);
+});
+
+load();
+</script>
+</body>
+</html>

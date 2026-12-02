@@ -1,6 +1,6 @@
 # MAICUT · 开发总纲（唯一入口）
 
-> **最后更新：2026-12-03**　｜　**当前阶段：P0 进行中**（schema v0 / 帧回归已接真渲染器）　｜　维护人：lead
+> **最后更新：2026-12-03**　｜　**当前阶段：P0 进行中**（schema v0 / 帧回归 / 前端壳已到）　｜　维护人：lead
 >
 > 新会话 / 新 Agent / 隔天回来：**只读这一个文件就能继续开发。**
 > 读完直接看【6. 下一步】开始干活，干完回来更新本文件。
@@ -100,7 +100,7 @@
 | P0-2 | **document schema v1**（含双层模型 composite/primitive） | TS 类型 + JSON schema + 每字段过六问 | ◐ v0 初稿已落 `src/schema/document.ts`，7 条测试通过；待评审 + 补文档 |
 | P0-3 | **评测基准集 20 条**（10 好 / 10 差 + 评分表） | 能回答"这条片多少分" | ☐ |
 | P0-4 | 三接口契约：`GET/PATCH /api/doc`、`POST /api/render` | 前端可对接 | ☐ |
-| P0-5 | **前端源码获取**（`public/index.html` 那套分镜台） | 拿到或确认拿不到 | ⚠ 阻塞 |
+| P0-5 | **前端源码获取**（`public/index.html` 那套分镜台） | 拿到或确认拿不到 | ☑ 已入仓 `frontend/`（17 文件/2.55MB，纯静态壳）；缺预览器源码/字体/素材，见 `frontend/DESIGN.md` |
 | P0-6 | 素材服务接入（8899 只读索引） | 能列目录 + 抽样本 | ☑ |
 | P0-7 | **7 天垂直播片**：两镜 → 改一镜 → 只渲一镜 → 拼装 | SSIM ≥0.999、增量 ≤ 全片/3 | ◐ **真渲染器已接通**：record/check 跑通；改文案 → SSIM 0.9687 触发失败（链路有效）；待做两镜切片 |
 
@@ -141,10 +141,14 @@
 
 ## 6. 下一步（当前唯一动作）
 
-> **两步：**
-> 1. **评审 `src/schema/document.ts` v0**，补 `docs/schema-v1.md`（字段表 + 六问结论）。
-> 2. **接渲染器**：准备一个 2 镜样例 cfg（1 张卡 + 1 句字幕），让 `scripts/frame-regression.ts --record` 能跑出第一张基线帧。
-> 完成标准：36 例矩阵里至少有 2 个 kind 能 record + check 通过。
+> **做两镜垂直播片（P0-7 核心）：**
+> 1. 用 `Clip` composition 接 document（先支持 `composite` 最小字段集）。
+> 2. 渲 clip1 + clip2 → ffmpeg 拼装 → 出片 A。
+> 3. 改第 2 镜 → 只渲 clip2 → 重拼装 → 出片 B。
+> 4. 全片重渲 → 出片 C。比 `SSIM(A,B)` / `SSIM(A,C)` / 三段耗时。
+>
+> **要验证的三个数**：SSIM ≥0.999、增量 ≤ 全片/3、拼装耗时占比。
+> 完成标准：三个数字写进本文件【5. 进度台账】。
 
 ---
 
@@ -152,6 +156,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | 前端壳入仓：`frontend/`（9 页静态 HTML，无框架）；提取 8 个设计 token + 26 个接口清单 | P0-5 解阻 |
 | 2026-12-03 | 渲染器包 `remotion/` 建成（Remotion 4.0.539 + React 19），最小 `Clip` composition | 可渲真帧 |
 | 2026-12-03 | Chrome Headless Shell 157 从 npmmirror 落地（`remotion/.browser/`，官方源太慢） | 渲染不卡下载 |
 | 2026-12-03 | 第一张真基线帧 `baseline/9x16__title.png` record 通过；改文案可触发 0.9687 失败 | P0-7 链路成立 |
@@ -186,6 +191,7 @@
 ### 代码结构（2026-12-03 起）
 
 ```
+frontend/                   前端壳（原分镜台静态页，设计语言来源；见 frontend/DESIGN.md）
 remotion/                   Remotion 渲染器包（4.0.539 + React 19）
 remotion/src/Clip.tsx       最小 Clip（纯代码，不依赖素材）
 remotion/scripts/render-clip-still.ts  渲单帧（bundle 缓存 + 指定 Chrome）

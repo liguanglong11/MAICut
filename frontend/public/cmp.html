@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#222}
+#stage{width:720px;height:1280px;position:relative;margin:0 auto}
+#pm{position:absolute;inset:0}
+</style>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/player.bundle.js"></script></head><body>
+<div id="stage"><div id="pm"></div></div>
+<script>
+const CFG={"project": {"width": 720, "height": 1280, "fps": 30}, "global": {"accent": "#e8a33d", "fontFamily": "sans", "personThresholdSec": 2.5, "subtitle": {"size": 34, "color": "#ffffff", "bgColor": "#000000", "bgOpacity": 0.55, "bottomNorm": 0.06, "maxLines": 3, "wrap": true, "autoShrink": true}, "transition": {"type": "fade", "dur": 0.4}, "audio": {"bgm": {"file": "tone.mp3", "volume": 0.9, "loop": false, "fadeInSec": 0, "fadeOutSec": 0}}}, "shots": [{"id": "s1", "label": "镜1", "kind": "datacard", "dur": 3, "narration": "第一个镜头", "cards": [{"type": "sell", "x": 0.5, "y": 0.42, "width": 520, "height": 220, "radius": 14, "bg": "#0c1014", "bgOpacity": 0.84, "title": "测试卡", "titleSize": 30, "titleColor": "#fff", "titleBold": true, "value": "批次十", "valueSize": 52, "valueColor": "#e8a33d", "valueBold": true, "sub": "同源预览", "subSize": 24, "subColor": "#c9d1d9", "subBold": false, "at": 0.3, "in": "slideLeft", "inDur": 0.5, "out": "fade", "outDur": 0.4}], "person": null, "annotations": [], "transIn": {"type": "none", "dur": 0}}, {"id": "s2", "label": "镜2", "kind": "datacard", "dur": 3, "narration": "第二个镜头", "cards": [{"type": "data", "x": 0.5, "y": 0.5, "width": 560, "height": 260, "radius": 16, "bg": "#10151c", "bgOpacity": 0.9, "title": "DATA", "titleSize": 26, "titleColor": "#8ab4ff", "titleBold": true, "value": "1234", "valueSize": 56, "valueColor": "#fff", "valueBold": true, "sub": "中间镜头", "subSize": 22, "subColor": "#9aa3b0", "subBold": false, "at": 0.2, "in": "scale", "inDur": 0.4, "out": "fade", "outDur": 0.4}], "person": null, "annotations": [], "transIn": {"type": "fade", "dur": 0.5}}, {"id": "s3", "label": "镜3", "kind": "datacard", "dur": 3, "narration": "第三个镜头", "cards": [{"type": "sell", "x": 0.5, "y": 0.55, "width": 500, "height": 200, "radius": 14, "bg": "#0c1014", "bgOpacity": 0.84, "title": "尾镜", "titleSize": 28, "titleColor": "#fff", "titleBold": true, "value": "完", "valueSize": 48, "valueColor": "#3fb950", "valueBold": true, "sub": "", "subSize": 20, "subColor": "#c9d1d9", "subBold": false, "at": 0.2, "in": "slideUp", "inDur": 0.5, "out": "none", "outDur": 0.4}], "person": null, "annotations": [], "transIn": {"type": "slideRight", "dur": 0.5}}]};
+const LOOK={"canvas": {"width": 720, "height": 1280, "orientation": "portrait"}, "colors": {}};
+window.addEventListener('load',async()=>{
+  const p=window.preview;
+  p.setRes({});
+  const c=JSON.parse(JSON.stringify(CFG));
+  p.applyLook(c,LOOK,null,{colors:false,subtitle:false});
+  p.mount('pm',c);
+  // 等字体与首帧
+  setTimeout(()=>{
+    const t=parseFloat(location.hash.slice(1))||0;
+    p.seekToSec(t);
+    document.title='SEEKED';
+    const done=async()=>{
+  // 1) fps：播放 4s
+  p.play();
+  let frames=0;const t0=performance.now();
+  await new Promise(res=>{const cnt=()=>{frames++;if(performance.now()-t0<4000)requestAnimationFrame(cnt);else res();};requestAnimationFrame(cnt);});
+  p.pause();
+  const fps=frames/((performance.now()-t0)/1000);
+  // 2) update 延迟：同 cfg 连续 update 5 次取均值（含 React 提交）
+  let upd=0;
+  for(let i=0;i<5;i++){const c2=JSON.parse(JSON.stringify(CFG));const a=performance.now();p.update(c2);upd+=performance.now()-a;}
+  document.title='READY_|fps='+fps.toFixed(1)+'|updMs='+(upd/5).toFixed(1)+'|f='+p.getFrame();
+};
+    setTimeout(done,2500);
+  },600);
+});
+</script></body></html>

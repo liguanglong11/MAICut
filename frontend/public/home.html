@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 导演 · 我的项目</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#151a23;--panel2:#1c2330;--line:#2a3342;--txt:#e6edf3;--dim:#8b98a9;--accent:#e8a33d;--ok:#3fb950;--bad:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);z-index:10}
+  .brand{font-size:16px;font-weight:800;letter-spacing:.5px}
+  .brand .tag{font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:7px 14px;cursor:pointer;font-weight:600;transition:.15s}
+  button:hover{border-color:#3d4a5c;background:#222b3a}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#1a1206}
+  button.primary:hover{background:#f0b355}
+  button:disabled{opacity:.5;cursor:default}
+  main{padding:22px;max-width:1240px;margin:0 auto}
+  .h2{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:.3px}
+  .hint{color:var(--dim);font-size:13px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.15s;position:relative}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .cover{height:150px;background:linear-gradient(135deg,#1b2330,#242f40);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative}
+  .cover .ph{color:var(--dim);font-size:13px;font-weight:600}
+  .cover .badge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);border-radius:6px;font-size:11px;padding:2px 7px;color:var(--txt)}
+  .del{position:absolute;right:8px;top:8px;z-index:3;padding:3px 9px;font-size:12px;font-weight:700;line-height:1.5;border-radius:7px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--dim);opacity:0;transition:.15s}
+  .card:hover .del{opacity:1}
+  .del:hover{border-color:var(--bad);color:#ffb4ae;background:rgba(248,81,73,.16)}
+  .del.armed{opacity:1;border-color:var(--bad);color:#ffb4ae;background:rgba(248,81,73,.22)}
+  .meta{padding:12px 14px 14px}
+  .name{font-weight:700;font-size:15px;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sub{color:var(--dim);font-size:12px}
+  .time{color:#5d6a7c;font-size:11px;margin-top:6px}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:56px 24px;text-align:center;color:var(--dim)}
+  .empty h3{color:var(--txt);margin:0 0 8px;font-size:17px}
+  .empty p{margin:0 0 18px;font-size:13px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;z-index:50}
+  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(420px,92vw)}
+  .modal h3{margin:0 0 14px;font-size:16px}
+  .modal label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+  .modal input{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0f141c;color:var(--txt);font:inherit;outline:none}
+  .modal input:focus{border-color:var(--accent)}
+  .modal textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0f141c;color:var(--txt);font:inherit;line-height:1.65;outline:none;resize:vertical}
+  .modal textarea:focus{border-color:var(--accent)}
+  .modal .tip{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.5}
+  .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1f2937;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;max-width:min(680px,90vw);text-align:center}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{border-color:var(--bad);color:#ffb4ae}
+  /* 批次12（2026-11-04）：批量管理 + 回收站 */
+  .batchbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;background:var(--panel);border:1px solid var(--accent);border-radius:10px}
+  .batchbar .cnt{font-weight:700}
+  button.danger{border-color:var(--bad);color:#ffb4ae}
+  button.danger:hover{border-color:var(--bad);color:#ffb4ae;background:rgba(248,81,73,.16)}
+  .pick{position:absolute;left:8px;top:8px;z-index:4;width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+  .card.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(232,163,61,.4)}
+  .binlist{max-height:56vh;overflow:auto;margin-top:8px}
+  .binitem{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+  .binitem:last-child{border-bottom:none}
+  .binitem .bi{flex:1;min-width:0}
+  .binitem .bi .name{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .binitem .bi .sub{color:var(--dim);font-size:12px;margin-top:2px}
+  .binitem button{padding:5px 10px;font-size:12px}
+  .binitem button.armed{border-color:var(--bad);color:#ffb4ae;background:rgba(248,81,73,.22)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AI 导演 <span class="tag">项目</span></div>
+  <div class="actions">
+    <button id="refreshBtn">↻ 刷新</button>
+    <button id="binBtn">🗑 回收站</button>
+    <button id="batchBtn">批量管理</button>
+    <a href="/library"><button>素材池</button></a>
+    <a href="/templates"><button>模板库</button></a>
+    <a href="/split"><button>拆片</button></a>
+    <button id="newBtn" class="primary">+ 新建项目</button>
+  </div>
+</header>
+<main>
+  <h2 class="h2">我的项目</h2>
+  <p class="hint" id="hint">加载中…</p>
+  <div id="batchbar" class="batchbar hidden">
+    <span class="cnt" id="selCount">已选 0 项</span>
+    <button id="selAll">全选</button>
+    <button id="delSel" class="danger" disabled>删除所选</button>
+    <button id="exitBatch">退出批量</button>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty hidden">
+    <h3>还没有项目</h3>
+    <p>新建一个，用内置示例分镜起手；也可以直接把 AI 出的草稿存成项目。</p>
+    <p style="font-size:12px;color:var(--dim);margin:10px 0 0;line-height:1.7">流程：新建项目 → 上传文案 / 图片 / 口播视频 / 配音 → 一键生成分镜脚本（自动配卡片、标注、动效、字幕）→ 进分镜台微调 → 出片。</p>
+    <button class="primary" id="emptyNew">+ 新建第一个项目</button>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="box">
+    <h3>新建项目</h3>
+    <label for="pname">项目名称</label>
+    <input id="pname" maxlength="60" placeholder="例如：老房改造 第 1 集">
+    <div class="tip" style="margin-top:10px">建好后先进「上传素材」页：贴文案、传图片 / 口播视频 / 配音，再一键生成分镜脚本。</div>
+    <div class="row">
+      <button id="cancelBtn">取消</button>
+      <button id="okBtn" class="primary">创建，去传素材</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<div id="batchModal" class="modal hidden">
+  <div class="box">
+    <h3>批量删除</h3>
+    <p id="batchMsg" style="margin:0;font-size:14px;line-height:1.7"></p>
+    <div class="row">
+      <button id="batchCancel">取消</button>
+      <button id="batchOk" class="danger">删除</button>
+    </div>
+  </div>
+</div>
+
+<div id="binModal" class="modal hidden">
+  <div class="box" style="width:min(560px,92vw)">
+    <h3>回收站</h3>
+    <p class="tip">删除的项目在这里保留 30 天，到期自动清除；「恢复」后回到项目列表。</p>
+    <div id="binList" class="binlist"></div>
+    <div class="row"><button id="binClose">关闭</button></div>
+  </div>
+</div>
+
+<script src="assets/default_cfg.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let toastTimer=0;
+function toast(msg,isErr){
+  const t=$("toast");t.textContent=msg;t.className="on"+(isErr?" err":"");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=isErr?"err":"";},3200);
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function ago(ts){
+  if(!ts)return "";
+  const d=Date.now()-ts;
+  if(d<60000)return "刚刚";
+  if(d<3600000)return Math.floor(d/60000)+" 分钟前";
+  if(d<86400000)return Math.floor(d/3600000)+" 小时前";
+  if(d<86400000*7)return Math.floor(d/86400000)+" 天前";
+  const x=new Date(ts);return (x.getMonth()+1)+"月"+x.getDate()+"日";
+}
+
+/* 深链兼容：/ 现在出首页，但历史短链是 /#draft=xxx，直接转到编辑器 */
+(function(){
+  const h=location.hash||"";
+  if(/#(draft|cfg)=/.test(h)){location.replace("/editor"+h);}
+})();
+
+async function loadProjects(){
+  $("hint").textContent="加载中…";
+  try{
+    const r=await fetch("/api/projects",{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    const list=d.projects||[];
+    if(d.storage===false){
+      $("hint").textContent="⚠ 对象存储未配置：可以浏览，但新建/保存会失败。";
+    }else{
+      $("hint").textContent=list.length?("共 "+list.length+" 个项目"):"";
+    }
+    render(list);
+  }catch(e){
+    $("hint").textContent="加载失败："+String(e.message||e);
+    render([]);
+  }
+}
+
+/* 批次12（2026-11-04）：批量管理 + 回收站 */
+let curList=[];                // 当前列表快照（选择模式重渲染用）
+let selectMode=false;
+const selected=new Set();
+
+function render(list){
+  curList=list;
+  if(selectMode){                        // 列表变了，清掉已不存在的选中项
+    [...selected].forEach(id=>{if(!list.some(p=>p.id===id))selected.delete(id);});
+  }
+  const grid=$("grid"),empty=$("empty");
+  grid.innerHTML="";
+  if(!list.length){
+    empty.classList.remove("hidden");
+    grid.classList.add("hidden");
+    $("hint").textContent="";
+    if(selectMode)updSel();
+    return;
+  }
+  empty.classList.add("hidden");
+  grid.classList.remove("hidden");
+  list.forEach(p=>{
+    const a=document.createElement("a");
+    a.className="card"+(selectMode&&selected.has(p.id)?" sel":"");
+    a.href="/editor?project="+encodeURIComponent(p.id);
+    const cover=p.cover?("background-image:url('"+p.cover.replace(/'/g,"%27")+"')"):"";
+    a.innerHTML=
+      '<div class="cover" style="'+cover+'">'+
+        (p.cover?"":'<span class="ph">'+p.shotCount+' 镜</span>')+
+        (p.renderCount?'<span class="badge">'+p.renderCount+' 次出片</span>':'')+
+      '</div>'+
+      '<div class="meta">'+
+        '<div class="name">'+esc(p.name)+'</div>'+
+        '<div class="sub">'+p.shotCount+' 镜 · '+p.duration+'s</div>'+
+        '<div class="time">更新于 '+ago(p.updatedAt)+'</div>'+
+      '</div>';
+    if(selectMode){
+      /* 批量模式：点卡片=切换选中，不进编辑器 */
+      a.onclick=e=>{e.preventDefault();toggleSel(p.id);};
+      const cb=document.createElement("input");
+      cb.type="checkbox";cb.className="pick";cb.checked=selected.has(p.id);
+      cb.onclick=e=>e.stopPropagation();
+      cb.onchange=()=>toggleSel(p.id);
+      a.appendChild(cb);
+    }else{
+      /* v33：删除（两次点击确认，不用原生 confirm，避免自动化/移动端弹窗差异） */
+      const del=document.createElement("button");
+      del.className="del";del.type="button";del.textContent="×";del.title="删除项目";
+      del.onclick=e=>{e.preventDefault();e.stopPropagation();delProject(p,del);};
+      a.appendChild(del);
+    }
+    grid.appendChild(a);
+  });
+  if(selectMode)updSel();
+}
+
+function setSelectMode(on){
+  selectMode=on;
+  if(!on)selected.clear();
+  $("batchbar").classList.toggle("hidden",!on);
+  $("batchBtn").textContent=on?"退出批量":"批量管理";
+  updSel();
+  render(curList);
+}
+
+function toggleSel(id){
+  if(selected.has(id))selected.delete(id);else selected.add(id);
+  updSel();
+  render(curList);
+}
+
+function updSel(){
+  const n=selected.size;
+  $("selCount").textContent="已选 "+n+" 项";
+  $("delSel").disabled=!n;
+  $("delSel").textContent=n?("删除所选（"+n+"）"):"删除所选";
+  const all=curList.length>0&&curList.every(p=>selected.has(p.id));
+  $("selAll").textContent=all?"取消全选":"全选";
+}
+
+function delProject(p,btn){
+  if(btn.dataset.armed!=="1"){
+    btn.dataset.armed="1";btn.textContent="确认删除";btn.classList.add("armed");
+    setTimeout(()=>{if(btn.dataset.armed==="1"){btn.dataset.armed="";btn.textContent="×";btn.classList.remove("armed");}},3500);
+    return;
+  }
+  btn.disabled=true;btn.textContent="…";
+  fetch("/api/projects/"+encodeURIComponent(p.id),{method:"DELETE"})
+    .then(r=>r.json().then(d=>({ok:r.ok,d})))
+    .then(({ok,d})=>{
+      if(!ok||!d.ok)throw new Error(d.error||"HTTP error");
+      toast("已删除「"+p.name+"」（移入回收站，30 天内可恢复）");
+      loadProjects();
+    })
+    .catch(e=>{
+      toast("删除失败："+String(e.message||e),true);
+      btn.disabled=false;btn.dataset.armed="";btn.textContent="×";btn.classList.remove("armed");
+    });
+}
+
+/* ---- 批量删除：提示数量实时算，绝不写死 ---- */
+$("delSel").onclick=()=>{
+  if(!selected.size)return;
+  $("batchMsg").textContent="将删除 "+selected.size+" 个项目（移入回收站，30 天内可恢复，到期自动清除）。";
+  $("batchOk").disabled=false;$("batchOk").textContent="删除";
+  $("batchModal").classList.remove("hidden");
+};
+$("batchCancel").onclick=()=>$("batchModal").classList.add("hidden");
+$("batchModal").onclick=e=>{if(e.target===$("batchModal"))$("batchModal").classList.add("hidden");};
+$("batchOk").onclick=async()=>{
+  const ids=[...selected];
+  const btn=$("batchOk");
+  btn.disabled=true;btn.textContent="删除中…";
+  let ok=0,fail=0;
+  for(const id of ids){
+    try{
+      const r=await fetch("/api/projects/"+encodeURIComponent(id),{method:"DELETE"});
+      const d=await r.json().catch(()=>({}));
+      if(r.ok&&d.ok)ok++;else fail++;
+    }catch(e){fail++;}
+  }
+  $("batchModal").classList.add("hidden");
+  toast("已删除 "+ok+" 个项目"+(fail?("，"+fail+" 个失败"):""),fail>0);
+  setSelectMode(false);
+  loadProjects();
+};
+$("selAll").onclick=()=>{
+  const all=curList.length>0&&curList.every(p=>selected.has(p.id));
+  if(all)selected.clear();else curList.forEach(p=>selected.add(p.id));
+  updSel();
+  render(curList);
+};
+$("batchBtn").onclick=()=>setSelectMode(!selectMode);
+$("exitBatch").onclick=()=>setSelectMode(false);
+
+/* ---- 回收站 ---- */
+$("binBtn").onclick=openBin;
+$("binClose").onclick=()=>$("binModal").classList.add("hidden");
+$("binModal").onclick=e=>{if(e.target===$("binModal"))$("binModal").classList.add("hidden");};
+
+async function openBin(){
+  $("binModal").classList.remove("hidden");
+  $("binList").innerHTML='<p class="tip">加载中…</p>';
+  try{
+    const r=await fetch("/api/projects/recycle",{cache:"no-store"});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||("HTTP "+r.status));
+    renderBin(d.items||[]);
+  }catch(e){
+    $("binList").innerHTML='<p class="tip" style="color:#ffb4ae">加载失败：'+esc(String(e.message||e))+'</p>';
+  }
+}
+
+function daysLeft(ts){
+  return Math.max(0,Math.ceil((ts+30*86400000-Date.now())/86400000));
+}
+
+function renderBin(items){
+  const el=$("binList");
+  if(!items.length){el.innerHTML='<p class="tip">回收站是空的。</p>';return;}
+  el.innerHTML="";
+  items.forEach(p=>{
+    const row=document.createElement("div");
+    row.className="binitem";
+    const bi=document.createElement("div");
+    bi.className="bi";
+    bi.innerHTML='<div class="name">'+esc(p.name)+'</div>'+
+      '<div class="sub">'+p.shotCount+' 镜 · 删除于 '+ago(p.deletedAt)+' · 剩 '+daysLeft(p.deletedAt)+' 天</div>';
+    const rs=document.createElement("button");
+    rs.className="primary";rs.textContent="恢复";
+    rs.onclick=()=>restoreProject(p.id,p.name,rs);
+    const pg=document.createElement("button");
+    pg.className="danger";pg.textContent="彻底删除";pg.title="不可恢复";
+    pg.onclick=()=>purgeProject(p,pg);
+    row.appendChild(bi);row.appendChild(rs);row.appendChild(pg);
+    el.appendChild(row);
+  });
+}
+
+async function restoreProject(id,name,btn){
+  btn.disabled=true;btn.textContent="…";
+  try{
+    const r=await fetch("/api/projects/recycle/"+encodeURIComponent(id)+"/restore",{method:"POST"});
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.error||("HTTP "+r.status));
+    toast("已恢复「"+name+"」");
+    openBin();          // 刷新回收站
+    loadProjects();     // 刷新主列表
+  }catch(e){
+    toast("恢复失败："+String(e.message||e),true);
+    btn.disabled=false;btn.textContent="恢复";
+  }
+}
+
+function purgeProject(p,btn){
+  /* 两击确认，和 delProject 同款 */
+  if(btn.dataset.armed!=="1"){
+    btn.dataset.armed="1";btn.textContent="确认彻底删";btn.classList.add("armed");
+    setTimeout(()=>{if(btn.dataset.armed==="1"){btn.dataset.armed="";btn.textContent="彻底删除";btn.classList.remove("armed");}},3500);
+    return;
+  }
+  btn.disabled=true;btn.textContent="…";
+  fetch("/api/projects/recycle/"+encodeURIComponent(p.id),{method:"DELETE"})
+    .then(r=>r.json().then(d=>({ok:r.ok,d})))
+    .then(({ok,d})=>{
+      if(!ok||!d.ok)throw new Error(d.error||"HTTP error");
+      toast("「"+p.name+"」已彻底删除");
+      openBin();
+    })
+    .catch(e=>{
+      toast("彻底删除失败："+String(e.message||e),true);
+      btn.disabled=false;btn.dataset.armed="";btn.textContent="彻底删除";btn.classList.remove("armed");
+    });
+}
+
+function openModal(){
+  $("modal").classList.remove("hidden");
+  $("pname").value="";
+  setTimeout(()=>$("pname").focus(),30);
+}
+function closeModal(){$("modal").classList.add("hidden");}
+
+async function createProject(){
+  const name=$("pname").value.trim()||("未命名项目 "+new Date().toLocaleDateString("zh-CN"));
+  const btn=$("okBtn");
+  btn.disabled=true;btn.textContent="创建中…";
+  try{
+    const cfg=DEFAULT_CFG();
+    const r=await fetch("/api/projects",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name,cfg}),
+    });
+    const d=await r.json();
+    if(!r.ok||!d.id)throw new Error(d.error||("HTTP "+r.status));
+    location.href="/intake?project="+encodeURIComponent(d.id);
+  }catch(e){
+    toast("创建失败："+String(e.message||e),true);
+    btn.disabled=false;btn.textContent="创建，去传素材";
+  }
+}
+
+$("newBtn").onclick=openModal;
+$("emptyNew").onclick=openModal;
+$("cancelBtn").onclick=closeModal;
+$("okBtn").onclick=createProject;
+$("pname").onkeydown=e=>{if(e.key==="Enter")createProject();if(e.key==="Escape")closeModal();};
+$("modal").onclick=e=>{if(e.target===$("modal"))closeModal();};
+$("refreshBtn").onclick=loadProjects;
+loadProjects();
+</script>
+</body>
+</html>

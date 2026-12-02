@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 导演 · 模板库</title>
+<style>
+  :root{--bg:#0b0e12;--panel:#12161c;--panel2:#1a1f27;--line:#242b34;--txt:#e6edf3;--dim:#8b949e;--accent:#e8a33d;--ok:#3fb950;--bad:#f85149;--lime:#d4ff00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);z-index:10}
+  .brand{font-size:16px;font-weight:800;letter-spacing:.5px}
+  .brand .tag{font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  .actions{display:flex;gap:8px;align-items:center}
+  button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:7px 14px;cursor:pointer;font-weight:600;transition:.15s}
+  button:hover{border-color:#3d4a5c;background:#222b3a}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#1a1206}
+  button.primary:hover{background:#f0b355}
+  button:disabled{opacity:.5;cursor:default}
+  a{color:var(--accent);text-decoration:none;font-weight:600}
+  main{padding:22px;max-width:1320px;margin:0 auto}
+  .h2{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:.3px}
+  .hint{color:var(--dim);font-size:13px;margin:0 0 18px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 17px 14px;display:flex;flex-direction:column;gap:10px}
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .nm{font-size:16px;font-weight:800;letter-spacing:.2px;line-height:1.35}
+  .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+  .badge.builtin{background:#202a38;color:#9fb0c4}
+  .badge.video{background:rgba(63,185,80,.14);color:#7ee787}
+  .badge.script{background:rgba(212,255,0,.13);color:var(--lime)}
+  .badge.manual{background:rgba(232,163,61,.14);color:var(--accent)}
+  .desc{font-size:13px;color:#b6c2d1;line-height:1.6;margin:0}
+  .strip{display:flex;height:26px;border-radius:7px;overflow:hidden;background:#0f141c;border:1px solid var(--line)}
+  .strip div{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#0b0e14;overflow:hidden;white-space:nowrap;padding:0 4px;border-right:1px solid rgba(0,0,0,.25)}
+  .strip div:last-child{border-right:0}
+  .nums{display:flex;gap:6px;flex-wrap:wrap}
+  .n{font-size:11px;padding:3px 8px;border-radius:6px;background:#1a222e;color:#9fb0c4;font-weight:600}
+  .n b{color:var(--txt);font-weight:800}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;gap:8px}
+  .ver{font-size:11px;color:#5d6a7c}
+  button.mini{font-size:11px;padding:4px 10px;border-radius:6px;font-weight:600}
+  button.danger{color:#ff9a9a}
+  button.danger:hover{border-color:var(--bad);background:rgba(248,81,73,.12)}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:56px 24px;text-align:center;color:var(--dim)}
+  .mask{position:fixed;inset:0;background:rgba(4,6,10,.72);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px}
+  .modal{width:min(820px,96vw);max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+  .mh{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+  .mh span{cursor:pointer;color:var(--dim);font-weight:400}
+  .mb{padding:16px 18px;overflow:auto;flex:1}
+  .mf{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tabs button{padding:6px 13px;font-size:13px;border-radius:8px}
+  .tabs button.on{background:var(--accent);color:#1a1206;border-color:var(--accent)}
+  .drop{border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--dim);cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--accent);background:rgba(232,163,61,.05);color:var(--txt)}
+  .drop b{color:var(--txt)}
+  .tip{font-size:12px;color:var(--dim);line-height:1.7;margin:10px 0 0}
+  textarea{width:100%;height:220px;background:#0f141c;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font:13px/1.6 inherit;resize:vertical;outline:none}
+  textarea:focus{border-color:var(--accent)}
+  .row{display:flex;gap:10px;margin-bottom:10px}
+  .row label{flex:0 0 88px;font-size:13px;color:var(--dim);padding-top:8px}
+  .row input,.row textarea{flex:1}
+  .row input{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0f141c;color:var(--txt);font:inherit;outline:none}
+  .row input:focus{border-color:var(--accent)}
+  .row textarea{height:88px}
+  .kv{font-size:12px;color:#9fb0c4;background:#0f141c;border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.8;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;max-height:220px;overflow:auto}
+  .sec-t{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:1px;margin:16px 0 8px;text-transform:uppercase}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .prog{padding:12px 0;color:var(--dim);font-size:13px}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1f2937;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;max-width:min(680px,90vw);text-align:center;z-index:80}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.err{border-color:var(--bad);color:#ffb4ae}
+  .hidden{display:none!important}
+.look{display:flex;align-items:center;gap:7px;margin:8px 0 2px;flex-wrap:wrap}
+.look .sw{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.18);flex:0 0 auto}
+.look .lk-t{font-size:12px;color:#8b93a1;font-family:ui-monospace,Menlo,monospace}
+.pagebar{max-width:1320px;margin:0 auto;padding:18px 22px 0}
+.pagetabs{display:flex;gap:8px;margin:0}
+.pagetabs .pt{padding:8px 18px;font-size:14px;border-radius:9px}
+.pagetabs .pt.on{background:var(--accent);color:#1a1206;border-color:var(--accent);font-weight:800}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.rcard .rname{font-size:15px;font-weight:800}
+.rcard .rmeta{font-size:12px;color:var(--dim);line-height:1.8}
+.rcard .rmeta b{color:var(--txt)}
+.rcard .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.badge.on{background:rgba(63,185,80,.16);color:#3fb950;border:1px solid rgba(63,185,80,.4)}
+.badge.off{background:rgba(248,81,73,.12);color:#ff8a80;border:1px solid rgba(248,81,73,.35)}
+.badge.look{background:rgba(232,163,61,.14);color:var(--accent);border:1px solid rgba(232,163,61,.4)}
+.rmoves{font-size:12px;color:#9fb0c4;line-height:1.7}
+.rmoves .mv{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;margin:2px 4px 2px 0;font-size:11px}
+  /* ===== 批次12-1：数字人形象库（骨架，假数据 + 真字段）===== */
+  .avGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .avCard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:.15s}
+  .avCard:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .avDel{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.45);border:1px solid var(--line);color:#c8ccd4;
+    font-size:11px;padding:3px 8px;border-radius:8px;cursor:pointer;line-height:1.4}
+  .avDel:hover{color:#ff6b6b;border-color:#ff6b6b}
+  /* 形象详情：只读展示 + 选中；妆造/背景已下线，不再提供换选 */
+  .avDetail{display:flex;gap:16px;align-items:flex-start}
+  .avDetailInfo{flex:1;min-width:0}
+  .avPreview{position:relative;width:180px;flex:0 0 180px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);background:#0d1014;
+    box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.4)}
+  .avPvBg{position:absolute;inset:0;transition:background .25s}
+  .avPvPerson{position:absolute;left:0;right:0;bottom:0;height:88%;display:flex;align-items:flex-end;justify-content:center}
+  .avPvPerson img{width:100%;height:100%;object-fit:contain;object-position:bottom center}
+  .avPvFace{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:27px;font-weight:800;color:#0b0e12;box-shadow:0 8px 24px rgba(0,0,0,.45);position:relative;z-index:2;
+    flex:0 0 auto;margin-bottom:-4px}
+  .avPvSilhouette{position:absolute;left:0;right:0;bottom:0;height:58%;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-end}
+  .avPvShoulder{width:142px;height:66px;border-radius:70px 70px 0 0;flex:0 0 auto}
+  .avPvOf{position:absolute;left:8px;bottom:8px;font-size:11px;padding:3px 8px;border-radius:8px;
+    background:rgba(0,0,0,.6);color:#dde4ee;border:1px solid rgba(255,255,255,.16);max-width:calc(100% - 16px);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .avPvBroll{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;background:linear-gradient(180deg,#1b2430,#0d1116);color:#8b98a8;font-size:12px;text-align:center;padding:14px;line-height:1.6}
+  .avPvTag{position:absolute;right:8px;top:8px;font-size:11px;color:#7ddc9a;background:rgba(0,0,0,.55);
+    padding:2px 8px;border-radius:8px;opacity:0;transition:.2s}
+  .avPvTag.on{opacity:1}
+  .avPvHint{font-size:11px;color:#6f7d8d;text-align:center;margin-top:8px;line-height:1.6}
+  .avCard{position:relative}
+  .avHead{display:flex;align-items:center;gap:12px}
+  .avFace{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#0b0e14;flex:0 0 auto}
+  .avName{font-size:16px;font-weight:800;line-height:1.3}
+  .consentBox{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border:1px solid rgba(232,163,61,.35);border-radius:12px;background:rgba(232,163,61,.07);font-size:13px;line-height:1.5;cursor:pointer}
+.consentBox input{margin-top:3px;width:16px;height:16px;flex:none}
+.avVoice{font-size:11.5px;color:var(--dim);margin-top:2px}
+  .avStyle{font-size:12.5px;color:#b6c2d1;line-height:1.6;margin:0}
+  .ofRow{display:flex;gap:6px}
+  .ofSq{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;color:#cbd6e2;font-weight:700;overflow:hidden;white-space:nowrap;padding:0 4px}
+  .avFoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+  .avTag{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(232,163,61,.14);color:var(--accent);font-weight:700}
+  .avTag.dim{background:#202a38;color:#9fb0c4}
+  .steps3{display:flex;gap:8px;margin-bottom:14px}
+  .steps3 .s3{flex:1;font-size:12px;padding:7px 8px;border-radius:9px;background:#0f141c;border:1px solid var(--line);color:var(--dim);font-weight:700;text-align:center}
+  .steps3 .s3.on{border-color:var(--accent);color:var(--accent);background:rgba(232,163,61,.1)}
+  .fld{margin-bottom:12px}
+  .fld label{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;font-weight:700}
+  .fld input,.fld textarea{width:100%;font:inherit;font-size:13px;background:#0f141c;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .fld textarea{min-height:76px;line-height:1.6}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  /* 音色多的时候（百炼有 66 个）限高滚动，别把弹窗撑爆。
+     底部加一道渐隐：最后一行会被容器边界切一半，淡化掉看起来才像"还有"，不像"坏了"。 */
+  .chipsScroll{max-height:200px;overflow-y:auto;padding-right:4px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),rgba(0,0,0,.28));
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),rgba(0,0,0,.28))}
+  .chip2{border:1px solid var(--line);border-radius:9px;background:#0f141c;padding:8px 12px;font-size:12.5px;cursor:pointer;font-weight:600;color:var(--txt)}
+  .chip2.on{border-color:var(--accent);background:rgba(232,163,61,.12);color:var(--accent)}
+  /* 66 个音色光靠滚动翻太费劲，给一排分类 + 搜索。只影响看到哪些，不影响已选中的 */
+  .vfilter{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .fld .vfilter input{width:150px;padding:5px 9px;font-size:12px;border-radius:7px;border:1px solid var(--line);background:#0f141c;color:var(--txt);outline:none}
+  .fld .vfilter input:focus{border-color:var(--accent)}
+  .fld .vfilter input::placeholder{color:var(--dim)}
+  .vf{font-size:11.5px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;font-family:inherit}
+  .vf:hover{border-color:#3d4855;color:var(--txt)}
+  .vf.on{border-color:var(--accent);color:var(--accent);background:rgba(232,163,61,.12)}
+  .vf b{font-weight:600;opacity:.55;margin-left:3px}
+  .vEmpty{font-size:12px;color:var(--dim);padding:10px 2px}
+  .avFoot2{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+
+/* ===== 批次1 修复（2026-11-09）：手机顶栏挤爆 ===== */
+.actions a{color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:.15s}
+.actions a:hover{color:var(--txt);border-color:#3d4a5c;background:var(--panel2)}
+.actions button{padding:6px 12px;font-size:12.5px;white-space:nowrap}
+@media(max-width:720px){
+  header{padding:10px 12px;gap:10px;align-items:center}
+  .brand{font-size:13.5px;letter-spacing:0;white-space:nowrap;flex:0 0 auto}
+  .brand .tag{display:none}
+  .actions{gap:6px;overflow-x:auto;flex-wrap:nowrap;flex:1 1 auto;justify-content:flex-end;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .actions::-webkit-scrollbar{display:none}
+  .actions a{font-size:11.5px;padding:4px 7px;flex:0 0 auto;border-radius:7px}
+  .actions button{font-size:11.5px;padding:4px 8px;flex:0 0 auto;border-radius:7px}
+  .brand{font-size:12.5px}
+  main{padding:14px 12px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:14px}
+  .h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AI 导演 · 模板库 <span class="tag">结构模板</span></div>
+  <div class="actions">
+    <a href="/split">拆片</a>
+    <a href="/library">素材池</a>
+    <a href="/intake">新建片</a>
+    <a href="/">项目</a>
+    <button class="primary" id="learnBtn">＋ 收录模板</button>
+  </div>
+</header>
+<div class="pagebar">
+  <div class="pagetabs">
+    <button id="tabTpl" class="pt on">模板</button>
+    <button id="tabRecipe" class="pt">配方（拆片档案）</button>
+    <button id="tabAvatar" class="pt">数字人</button>
+  </div>
+</div>
+<main>
+  <h2 class="h2" id="cnt">模板库</h2>
+  <p class="hint">
+    内置那几套是手写的基线。下面标着「学自视频 / 学自脚本」的，是从一条真实成片或一份分镜脚本里反解出来的——镜长、每镜字数、卡片密度、结构段位全按那条片子来。
+    出片时选哪套，片子就按哪套节奏走；同一套还能再拿新片子继续反解，版本号往上叠，越用越像你想要的。
+  </p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<main id="recipeMain" class="hidden">
+  <h2 class="h2" id="rcnt">配方库</h2>
+  <p class="hint">
+    每一份档案对应一条真实成片的拆片结果——片长、节奏、语速、BPM、用到的镜头动作，以及从这条片子里提炼出的「皮肤（Look）」。
+    <b>已进线上</b> = 这套皮肤/配方已经能直接在出片时选用；<b>未接线</b> = 拆完了但还没合进线上库（等主会话验收后合并）。
+  </p>
+  <div class="grid" id="rgrid"></div>
+</main>
+
+<main id="avatarMain" class="hidden">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <h2 class="h2" id="acnt">数字人形象库</h2>
+      <p class="hint">先挑好形象记下来，新建片走「数字人出镜」时自动带上。想用自己的脸和声音，去首页点「录我的视频」——录 10-20 秒，系统自动复刻你的音色。</p>
+    </div>
+    <button class="primary" id="newAvBtn">＋ 新建数字人</button>
+  </div>
+  <div class="avGrid" id="avGrid"></div>
+</main>
+
+<div class="mask hidden" id="avMask">
+  <div class="modal" style="width:min(560px,96vw)">
+    <div class="mh"><b id="avMaskTitle">形象详情</b><span id="avMaskClose">✕</span></div>
+    <div class="mb" id="avMaskBody"></div>
+  </div>
+</div>
+
+<div class="mask hidden" id="mask">
+  <div class="modal">
+    <div class="mh">收录新模板 <span id="mClose">✕</span></div>
+    <div class="mb">
+      <div class="tabs" id="tabs">
+        <button data-src="video" class="on">参考视频</button>
+        <button data-src="script">分镜脚本</button>
+      </div>
+
+      <div id="paneVideo">
+        <div class="drop" id="drop">点这里选一条<b>参考成片</b>（mp4 / mov，≤30MB）</div>
+        <input type="file" id="vid" accept="video/*" class="hidden">
+        <p class="tip">
+          先按画面切点拆镜头，再语音识别拿到每个镜头说了什么，最后让模型反解成模板。<br>
+          三分钟以内的片子大概 2–4 分钟出结果。手机拍的片子最好先压成 H.264 720p 再传。
+        </p>
+      </div>
+
+      <div id="paneScript" class="hidden">
+        <textarea id="script" placeholder="把分镜脚本粘进来——表格、散文、剪映草稿的文字版都行。&#10;例如：&#10;0-2s 钩子：这房子采光真好&#10;2-5s 痛点：皮起壳一摸就掉渣&#10;5-9s 观点：刷墙没用，得动水电"></textarea>
+        <p class="tip">适合没有成片、但有别人写好分镜的情况。模型只抽结构规律，不会把那条片子的具体文案带进模板。</p>
+      </div>
+
+      <div class="prog hidden" id="prog"><span class="spin"></span><span id="progTxt">反解中…</span></div>
+      <div id="result" class="hidden"></div>
+    </div>
+    <div class="mf">
+      <button id="mCancel">关闭</button>
+      <button class="primary" id="go">开始反解</button>
+      <button class="primary hidden" id="saveBtn">存进模板库</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/upload-chunks.js"></script>
+<script>
+/* 批次1：报错说人话。技术细节丢 console，界面只说用户能怎么办 */
+function niceErr(e){
+  var m=String((e&&e.message)||e||"");
+  try{console.warn("[模板库]",m);}catch(_){}
+  if(/Unexpected token|not valid JSON|<!DOCTYPE|Failed to fetch|NetworkError|load failed|ERR_/i.test(m))return "网络没通，或服务端刚才没返回数据。刷新一下页面再试。";
+  var c5=m.match(/HTTP 5\d\d/), c4=m.match(/HTTP 4\d\d/);
+  if(c5)return "服务端出了点问题（"+c5[0]+"），过一会儿刷新再试。";
+  if(c4)return "这次请求没被接受（"+c4[0]+"），刷新后再试；还不行就找扣子。";
+  return "没加载出来，刷新一下再试；还不行就找扣子。";
+}
+
+const $=id=>document.getElementById(id);
+let TOAST_T=null;
+function toast(msg,err){const t=$("toast");t.innerHTML=msg;t.className="on"+(err?" err":"");clearTimeout(TOAST_T);TOAST_T=setTimeout(()=>t.className="",err?5200:2600);}
+
+/* ---------- 模板列表 ---------- */
+const SRC_LABEL={builtin:"内置基线",video:"学自视频",script:"学自脚本",manual:"手写"};
+const ROLE_COL=["#e8a33d","#d4ff00","#5ac8fa","#ff9f0a","#bf5af2","#36d39a","#ff6b6b","#8b98a9"];
+
+function stripHtml(structure){
+  const list=(structure||[]).filter(x=>x&&x.role);
+  if(!list.length) return "";
+  const total=list.reduce((a,x)=>{
+    const s=Array.isArray(x.sec)?x.sec:[0,1];
+    return a+Math.max(0.2,(Number(s[1])||1)-(Number(s[0])||0));
+  },0)||1;
+  return `<div class="strip">`+list.map((x,i)=>{
+    const s=Array.isArray(x.sec)?x.sec:[0,1];
+    const w=Math.max(0.2,(Number(s[1])||1)-(Number(s[0])||0));
+    const pct=Math.max(9,(w/total)*100);
+    const col=ROLE_COL[i%ROLE_COL.length];
+    return `<div style="flex:0 0 ${pct}%;background:${col}" title="${esc(x.note||"")}">${esc(x.role)}</div>`;
+  }).join("")+`</div>`;
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function cardHtml(t){
+  const sp=t.shotPolicy||{}, cp=t.cardPolicy||{};
+  const nums=[];
+  if(sp.targetShotSec) nums.push(`平均镜长 <b>${sp.targetShotSec}s</b>`);
+  if(sp.maxShotSec) nums.push(`最长 <b>${sp.maxShotSec}s</b>`);
+  if(cp.maxCards!=null) nums.push(`最多 <b>${cp.maxCards}</b> 张卡`);
+  if(cp.minGapSec) nums.push(`卡间隔 <b>${cp.minGapSec}s</b>`);
+  if(t.fx) nums.push(`色调 <b>${t.fx}</b>`);
+  const lk=t.look||{};
+  /* 外观规格用色块直接摆出来：模板拆得细不细，看一眼配色和字号就知道，
+     不用非得出一遍片才明白。 */
+  const lookRow = (lk.bgHex||lk.accentHex) ? `<div class="look">
+      <span class="sw" style="background:${esc(lk.bgHex||'#222')}" title="底色 ${esc(lk.bgHex||'')}"></span>
+      <span class="sw" style="background:${esc(lk.accentHex||'#888')}" title="强调色 ${esc(lk.accentHex||'')}"></span>
+      <span class="lk-t">${esc(lk.bgHex||'')} / ${esc(lk.accentHex||'')}</span>
+      ${lk.titlePctH?`<span class="lk-t">标题 ${esc(lk.titlePctH)}% 字高</span>`:''}
+      ${lk.subtitlePctH?`<span class="lk-t">字幕 ${esc(lk.subtitlePctH)}%</span>`:''}
+      ${lk.corner?`<span class="lk-t">${esc(lk.corner)}</span>`:''}
+    </div>` : '';
+  const src=t.source||"builtin";
+  return `<div class="card">
+    <div class="top">
+      <div class="nm">${esc(t.name||t.id)}</div>
+      <div class="badge ${src}">${SRC_LABEL[src]||src}</div>
+    </div>
+    <p class="desc">${esc(t.desc||"—")}</p>
+    ${stripHtml(t.structure)}
+    ${lookRow}
+    <div class="nums">${nums.map(x=>`<span class="n">${x}</span>`).join("")}</div>
+    <div class="foot">
+      <span class="ver">v${t.version||1}${t.parent?` · 承自 ${esc(t.parent)}`:""}</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${src==="builtin"?"":`<button class="mini danger" data-del="${esc(t.id)}" title="删掉这套模板">删除</button>`}
+        <button class="primary" style="padding:5px 13px;font-size:13px" data-use="${esc(t.id)}">用这套出片 →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function loadList(){
+  try{
+    const r=await fetch("/template/list",{cache:"no-store"});
+    const d=await r.json();
+    const list=(d&&d.templates)||[];
+    $("cnt").textContent=`模板库 · 共 ${list.length} 套`;
+    $("grid").innerHTML=list.length
+      ? list.map(cardHtml).join("")
+      : `<div class="empty"><h3>还没有模板</h3><div>点右上角「＋ 收录模板」，传一条参考成片或粘一份分镜脚本。</div></div>`;
+    $("grid").querySelectorAll("[data-use]").forEach(b=>{
+      b.onclick=()=>{location.href="/intake?tpl="+encodeURIComponent(b.dataset.use);};
+    });
+    $("grid").querySelectorAll("[data-del]").forEach(b=>{
+      b.onclick=async()=>{
+        const id=b.dataset.del;
+        if(!confirm(`删掉「${id}」这套模板？删了就找不回来了。`))return;
+        b.disabled=true;
+        try{
+          const r=await fetch("/template/delete?id="+encodeURIComponent(id),{method:"POST"});
+          const d=await r.json();
+          if(!r.ok||d.error) throw new Error(d.error||("HTTP "+r.status));
+          toast("已删除");
+          loadList();
+        }catch(e){ b.disabled=false; toast("删除失败："+String(e.message||e),true); }
+      };
+    });
+  }catch(e){
+    $("grid").innerHTML=`<div class="empty"><h3>模板列表没加载出来</h3><div>${esc(niceErr(e))}</div></div>`;
+  }
+}
+loadList();
+
+/* ---------- 收录 ---------- */
+let SRC="video", PICK=null, RESULT=null;
+
+$("learnBtn").onclick=()=>{resetModal();$("mask").classList.remove("hidden");};
+$("mClose").onclick=$("mCancel").onclick=()=>{$("mask").classList.add("hidden");};
+/* v1.7 批次8-8：配方标签页 —— 27 份拆片档案（GET /recipe/list） */
+const RECIPES=[];
+async function loadRecipes(){
+  if(RECIPES.length)return;
+  try{
+    const r=await fetch("/recipe/list",{cache:"no-store"});
+    const d=await r.json();
+    const list=(d&&d.recipes)||[];
+    RECIPES.push(...list);
+    $("rcnt").textContent=`配方库 · 共 ${list.length} 份拆片档案`;
+    $("rgrid").innerHTML=list.length?list.map(recipeHtml).join("")
+      :`<div class="empty"><h3>还没有拆片档案</h3><div>去「拆片」页传一条参考成片，拆完自动生成档案。</div></div>`;
+  }catch(e){
+    $("rgrid").innerHTML=`<div class="empty"><h3>配方库没加载出来</h3><div>${esc(niceErr(e))}</div></div>`;
+  }
+}
+function recipeHtml(x){
+  const dur=x.duration_sec?x.duration_sec.toFixed(0)+"s":"?";
+  const shot=x.avg_shot_sec?("镜均 "+x.avg_shot_sec.toFixed(1)+"s"):"";
+  const rate=x.speech_rate?("语速 "+x.speech_rate+"字/s"):"";
+  const bpm=x.bpm?("BPM "+Math.round(x.bpm)):"";
+  const cut=x.cut_density!=null?("切镜密度 "+x.cut_density+"/10s"):"";
+  const meta=[shot,rate,bpm,cut].filter(Boolean).map(t=>`<b>${t}</b>`).join(" · ");
+  const lookBadge=x.lookId
+    ?`<span class="badge look">皮肤：${esc(x.lookId)}</span><span class="badge ${x.lookOnline?"on":"off"}">${x.lookOnline?"已进线上":"未接线"}</span>`
+    :`<span class="badge off">皮肤未提炼</span>`;
+  const mvHtml=(x.movesDetected||[]).map(m=>`<span class="mv">${esc(m)}</span>`).join("");
+  const cand=(x.movesCandidates||[]).length?`<div class="rmoves" style="margin-top:2px;color:#6f7d8f">候选新动作：${x.movesCandidates.map(m=>`<span class="mv">${esc(m)}</span>`).join("")}</div>`:"";
+  const arc=x.arc?` · 结构 ${esc(x.arc)}`:"";
+  return `<div class="rcard">
+    <div class="rname">${esc(x.file||x.id)} <span style="font-weight:600;font-size:12px;color:var(--dim)">${esc(x.orientation||"")} ${dur}${arc}</span></div>
+    <div>${lookBadge}</div>
+    <div class="rmeta">${meta}</div>
+    <div class="rmoves">拆出的动作：${mvHtml||"<span style='color:#6f7d8f'>—</span>"}</div>
+    ${cand}
+    <div class="rmeta" style="font-size:11px;color:#6f7d8f">拆片于 ${esc(x.analyzed_at||"?")}${x.note?" · "+esc(x.note.slice(0,60)):""}</div>
+  </div>`;
+}
+/* 批次12-1：tab 切换统一到 showTplTab（见文件末尾），旧的三段绑定已合并 */
+
+$("tabs").querySelectorAll("button").forEach(b=>{
+  b.onclick=()=>{
+    SRC=b.dataset.src;
+    $("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    $("paneVideo").classList.toggle("hidden",SRC!=="video");
+    $("paneScript").classList.toggle("hidden",SRC!=="script");
+  };
+});
+
+function resetModal(){
+  PICK=null;RESULT=null;
+  $("vid").value="";$("script").value="";
+  $("result").classList.add("hidden");$("result").innerHTML="";
+  $("prog").classList.add("hidden");
+  $("saveBtn").classList.add("hidden");
+  $("go").classList.remove("hidden");$("go").disabled=false;$("go").textContent="开始反解";
+  $("drop").innerHTML="点这里选一条<b>参考成片</b>（mp4 / mov，≤30MB）";
+}
+
+$("drop").onclick=()=>$("vid").click();
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over");};
+$("drop").ondragleave=()=>$("drop").classList.remove("over");
+$("drop").ondrop=e=>{
+  e.preventDefault();$("drop").classList.remove("over");
+  const f=e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f) takeVideo(f);
+};
+$("vid").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)takeVideo(f);};
+
+function takeVideo(f){
+  if(f.size>30*1024*1024){
+    toast(`这条 ${(f.size/1048576).toFixed(1)}MB，超了 30MB。先压成 H.264 720p 再传（一分钟大约 20MB）。`,true);
+    return;
+  }
+  PICK=f;
+  $("drop").innerHTML=`已选：<b>${esc(f.name)}</b>（${(f.size/1048576).toFixed(1)}MB）· 点这里换一条`;
+  toast("视频已选好，点右下角「开始反解」");
+}
+
+$("go").onclick=async()=>{
+  let body=null;
+  if(SRC==="video"){
+    if(!PICK){toast("先选一条参考视频",true);return;}
+    $("go").disabled=true;
+    $("prog").classList.remove("hidden");
+    $("progTxt").textContent="读取视频…";
+    const dataUrl=await new Promise((res,rej)=>{
+      const fr=new FileReader();
+      fr.onload=()=>res(fr.result);
+      fr.onerror=()=>rej(new Error("读文件失败"));
+      fr.readAsDataURL(PICK);
+    });
+    body={media:{name:PICK.name,data:dataUrl}};
+    $("progTxt").textContent="拆镜头 + 语音识别 + 反解结构，这一步最慢，3 分钟以内的片子大概 2–4 分钟…";
+  }else{
+    const s=$("script").value.trim();
+    if(s.length<40){toast("脚本太短，至少粘几行分镜",true);return;}
+    body={script:s};
+    $("go").disabled=true;
+    $("prog").classList.remove("hidden");
+    $("progTxt").textContent="反解脚本结构…";
+  }
+
+  try{
+    const r=await fetch("/template/learn",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body),
+    });
+    const d=await r.json();
+    if(!r.ok||d.error) throw new Error(d.error||("HTTP "+r.status));
+    RESULT=d.template||{};
+    RESULT.__basis=d.basis||null;
+    renderResult(RESULT,d.basis);
+    $("prog").classList.add("hidden");
+    $("go").classList.add("hidden");
+    $("saveBtn").classList.remove("hidden");
+    $("saveBtn").disabled=false;
+    toast("反解完成，确认一下再存");
+  }catch(e){
+    $("prog").classList.add("hidden");
+    $("go").disabled=false;
+    toast("反解失败："+String(e.message||e),true);
+  }
+};
+
+function renderResult(t,basis){
+  const sp=t.shotPolicy||{},cp=t.cardPolicy||{};
+  const rows=[];
+  if(basis&&basis.stats){
+    const s=basis.stats;
+    rows.push(`片子 ${s.duration}s · ${s.shotCount} 个镜头 · 平均镜长 ${s.avgShotSec}s（中位 ${s.medianShotSec}s）`);
+    rows.push(`每秒 ${s.cutsPerSec} 个切点 · 前 3 秒切了 ${s.cutsInFirst3Sec} 次`);
+    rows.push(`每镜 ${s.charsPerShot} 个字 · 每秒 ${s.charsPerSec} 字 · 带数字的镜头占 ${Math.round((s.numericShotRatio||0)*100)}%`);
+  }else if(basis&&basis.kind==="script"){
+    rows.push(`从脚本反解 · ${basis.chars} 字`);
+  }
+  $("result").innerHTML=`
+    <div class="sec-t">反解依据</div>
+    <div class="kv">${rows.length?esc(rows.join("\n")):"（无统计）"}</div>
+
+    <div class="sec-t">结构（按时间比例）</div>
+    ${stripHtml(t.structure)||'<div class="kv">没有结构段位</div>'}
+
+    <div class="sec-t">存进去之前，改个名</div>
+    <div class="row"><label>名字</label><input id="rName" value="${esc(t.name||"")}" placeholder="给这套模板起个一眼能认出来的名字"></div>
+    <div class="row"><label>一句话说明</label><input id="rDesc" value="${esc(t.desc||"")}" placeholder="适用什么片子"></div>
+    <div class="row"><label>导演提示</label><textarea id="rHint" placeholder="给下一个导演的关键提示">${esc(t.promptHints||"")}</textarea></div>
+
+    <div class="sec-t">参数（自动推出，不用改）</div>
+    <div class="kv">${esc(JSON.stringify({shotPolicy:sp,cardPolicy:cp,fx:t.fx,transitionSet:t.transitionSet},null,1))}</div>
+  `;
+  $("result").classList.remove("hidden");
+}
+
+$("saveBtn").onclick=async()=>{
+  if(!RESULT){toast("还没有反解结果",true);return;}
+  const tpl=Object.assign({},RESULT);
+  delete tpl.__basis;
+  tpl.name=$("rName").value.trim()||tpl.name;
+  tpl.desc=$("rDesc").value.trim()||tpl.desc;
+  tpl.promptHints=$("rHint").value.trim()||tpl.promptHints;
+  if(!tpl.id) tpl.id="tpl-"+Date.now().toString(36);
+  $("saveBtn").disabled=true;
+  try{
+    const r=await fetch("/template/save",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({template:tpl,origin:SRC==="video"?"video":"script"}),
+    });
+    const d=await r.json();
+    if(!r.ok||d.error) throw new Error(d.error||("HTTP "+r.status));
+    toast("已存进模板库");
+    $("mask").classList.add("hidden");
+    loadList();
+  }catch(e){
+    $("saveBtn").disabled=false;
+    toast("保存失败："+String(e.message||e),true);
+  }
+};
+
+/* ================= 批次12-1：数字人形象库（骨架版）=================
+   纯 UI + 本地档案：形象能挑、能存、能写进 cfg；妆造 / 背景已下线；
+   v243：真实换脸/换声音已接（阿里 videoretalk 换口型 + 火山声音复刻），走首页「录我的视频」，本页只管形象档案。 */
+let AVATARS=[],AV_BGS=[],AV_VOICES=[],AV_SEL={id:""},AV_STEP=1,AV_DRAFT={};
+/* 批次12 资产隔离：这个浏览器一个稳定 uid，素材和形象按 uid 归属，换人换设备就看不到别人的。
+   不是登录鉴权，只是归属标记（服务端只做目录隔离）。 */
+const AV_UID=(function(){
+  try{let u=localStorage.getItem("ai_uid");if(!u){u="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem("ai_uid",u);}return u;}catch(e){return "local";}
+})();
+const avHeaders=()=>({"Content-Type":"application/json","x-user-id":AV_UID});
+const avColor=a=>a&&a.color?a.color:("hsl("+(a&&a.hue||28)+",68%,56%)");
+
+async function loadAvatarLib(){
+  try{
+    const r=await fetch("/api/avatars",{cache:"no-store",headers:{"x-user-id":AV_UID}});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    AVATARS=(d&&d.avatars)||[];
+    AV_BGS=(d&&d.backgrounds)||[];
+    if(d&&d.default)AV_SEL=Object.assign({id:""},d.default);
+    renderAvatars();
+  }catch(e){
+    $("avGrid").innerHTML='<div class="empty">形象库没加载出来：'+esc(niceErr(e))+'</div>';
+  }
+}
+function renderAvatars(){
+  $("acnt").textContent="数字人形象库（"+AVATARS.length+"）";
+  if(!AVATARS.length){
+    $("avGrid").innerHTML='<div class="empty">还没有形象，点右上角「＋ 新建数字人」建一个</div>';
+    return;
+  }
+  $("avGrid").innerHTML=AVATARS.map(a=>`
+    <div class="avCard" data-id="${esc(a.id)}">
+      ${a.source==="local"?`<button class="avDel" data-del="${esc(a.id)}" title="删掉这个形象">删除</button>`:""}
+      <div class="avHead">
+        <div class="avFace" style="background:${esc(avColor(a))}">${esc((a.name||"?").slice(0,1))}</div>
+        <div style="min-width:0">
+          <div class="avName">${esc(a.name)}</div>
+          <div class="avVoice">${esc(a.voiceName||"未定音色")} · ${esc(a.tag||"通用")}</div>
+        </div>
+      </div>
+      <p class="avStyle">${esc(a.style||"还没写说话方式")}</p>
+      <div class="ofRow">${(a.outfits||[]).slice(0,4).map(o=>`<div class="ofSq" style="background:${esc(o.color||"#2a3038")}">${esc(o.name||"")}</div>`).join("")}</div>
+      <div class="avFoot">
+        <span class="avTag ${a.source==="local"?"":"dim"}">${a.source==="local"?"本地新建":"示例形象"}</span>
+        <span class="ver">${a.trainedAt?"已训练":"未训练"}</span>
+      </div>
+    </div>`).join("");
+  $("avGrid").querySelectorAll(".avCard").forEach(el=>el.onclick=()=>openAvatar(el.dataset.id));
+  $("avGrid").querySelectorAll(".avDel").forEach(b=>b.onclick=(ev)=>{ev.stopPropagation();delAvatar(b.dataset.del);});
+}
+
+async function delAvatar(id){
+  const a=AVATARS.find(x=>x.id===id);
+  if(!a)return;
+  if(!confirm('删掉形象「'+(a.name||'')+'」？删了就找不回来了。'))return;
+  try{
+    const r=await fetch("/api/avatars/"+encodeURIComponent(id),{method:"DELETE",headers:{"x-user-id":AV_UID}});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||("HTTP "+r.status));
+    if(AV_SEL&&AV_SEL.id===id){AV_SEL={id:""};}
+    await loadAvatarLib();
+  }catch(e){alert('删除失败：'+String(e&&e.message||e));}
+}
+
+function openAvatar(id){
+  const a=AVATARS.find(x=>x.id===id);
+  if(!a)return;
+  AV_SEL={id:a.id};
+  $("avMaskTitle").textContent=a.name+" · 形象详情";
+  $("avMask").classList.remove("hidden");
+  renderAvatarDetail();
+}
+function avOfColor(o){
+  /* 妆造已下线，这里只给预览里的肩部派生一个稳定色，同一个形象每次同色 */
+  let h=0; const k=String((o&&o.id)||"");
+  for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%360;
+  return "hsl("+h+",58%,58%)";
+}
+function avBgHtml(bg){
+  if(!bg)return '<div class="avPvBg" style="background:#0d1014"></div>';
+  if(bg.css)return `<div class="avPvBg" style="background:${esc(bg.css)}"></div>`;
+  /* B-roll 背景是视频，文件不在前端包里，只能占位说明 */
+  return `<div class="avPvBroll"><div style="font-size:22px">🎬</div><div>${esc(bg.name||bg.id)}</div>
+    <div style="font-size:11px;opacity:.75">视频背景（出片时铺满）</div></div>`;
+}
+function renderAvatarDetail(){
+  const a=AVATARS.find(x=>x.id===AV_SEL.id);
+  if(!a)return;
+  const bg=AV_BGS.find(b=>b.id===AV_SEL.bg);
+  const of=(a.outfits||[]).find(o=>o.id===AV_SEL.outfit);
+  const ofTint=of?avOfColor(of):"#3a434f";
+  const person=a.materialUrl
+    ? `<img src="${esc(a.materialUrl)}" alt="">`
+    : `<div class="avPvSilhouette">
+         <div class="avPvFace" style="background:${esc(avColor(a))}">${esc((a.name||"?").slice(0,1))}</div>
+         <div class="avPvShoulder" style="background:${esc(ofTint)};opacity:.88"></div>
+       </div>`;
+  $("avMaskBody").innerHTML=`
+    <div class="avDetail">
+      <div>
+        <div class="avPreview" id="avPreview">
+          ${avBgHtml(bg)}
+          <div class="avPvPerson" id="avPvPerson">${person}</div>
+          ${of?`<div class="avPvOf" style="border-left:4px solid ${esc(avOfColor(of))}">${esc(of.name)}</div>`:""}
+          <div class="avPvTag" id="avPvTag">已记住</div>
+        </div>
+        <div class="avPvHint">出片时用这个形象录制时的原样</div>
+      </div>
+      <div class="avDetailInfo">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+          <div class="avFace" style="width:52px;height:52px;font-size:20px;background:${esc(avColor(a))}">${esc((a.name||"?").slice(0,1))}</div>
+          <div style="min-width:0">
+            <div class="avName" style="font-size:17px">${esc(a.name)}</div>
+            <div class="avVoice">音色：${esc(a.voiceName||"未定")}　标签：${esc(a.tag||"通用")}</div>
+          </div>
+        </div>
+        <div class="fld"><label>说话方式</label><div style="font-size:13px;color:#b6c2d1;line-height:1.7">${esc(a.style||"还没写")}</div></div>
+      </div>
+    </div>
+    <div class="avFoot2">
+      <button id="avPlay" disabled title="还没做">▶ 试听（待开放）</button>
+      <button id="avUse" class="primary">用这个形象</button>
+    </div>
+    <p class="hint" style="margin:14px 0 0">真实换脸走首页「录我的视频」，不用训练。</p>`;
+  $("avUse").onclick=async()=>{
+    await avSaveSel();
+    toast("已记住这个形象。新建片走「数字人出镜」时会自动带上。");
+    $("avMask").classList.add("hidden");
+  };
+}
+
+/* 换选即存：改一下就自动记住，不用再点保存。抖动 400ms 合并连点。 */
+let AV_SAVE_T=null;
+function avAutoSave(){
+  clearTimeout(AV_SAVE_T);
+  AV_SAVE_T=setTimeout(async()=>{
+    const ok=await avSaveSel();
+    const tag=$("avPvTag");
+    if(!tag)return;
+    tag.textContent=ok?"已记住":"没存上";
+    tag.style.color=ok?"#7ddc9a":"#ff8a8a";
+    tag.classList.add("on");
+    setTimeout(()=>{ if(tag)tag.classList.remove("on"); },1400);
+  },400);
+}
+async function avSaveSel(){
+  try{
+    const r=await fetch("/api/avatars/select",{method:"POST",headers:avHeaders(),
+      /* 妆造/背景已下线，不再传这两个字段，后端按默认走 */
+      body:JSON.stringify({avatarId:AV_SEL.id})});
+    const d=await r.json().catch(()=>({}));
+    return r.ok && d.ok !== false;
+  }catch(e){ return false; }
+}
+
+/* ---- 新建数字人：三步走完存本地假档案 ---- */
+function openNewAvatar(){
+  AV_STEP=1;
+  AV_DRAFT={name:"",color:"#e8a33d",voiceId:"",voiceName:"",style:"",material:null,source:"local"};
+  $("avMaskTitle").textContent="新建数字人";
+  $("avMask").classList.remove("hidden");
+  renderNewAvatar();
+}
+function avStepsHtml(){
+  return `<div class="steps3">
+    <div class="s3 ${AV_STEP===1?"on":""}">① 形象素材</div>
+    <div class="s3 ${AV_STEP===2?"on":""}">② 音色（可跳过）</div>
+    <div class="s3 ${AV_STEP===3?"on":""}">③ 说话方式</div>
+  </div>`;
+}
+function renderNewAvatar(){
+  const b=$("avMaskBody");
+  if(AV_STEP===1){
+    b.innerHTML=avStepsHtml()+`
+      <div class="fld"><label>给他起个名字</label>
+        <input id="nvName" value="${esc(AV_DRAFT.name)}" placeholder="比如：老陈 / 小周"></div>
+      <div class="fld"><label>形象素材（照片或短视频）</label>
+        <input type="file" id="nvFile" accept="image/*,video/*">
+        <div class="avVoice" id="nvFileTip" style="margin-top:6px">${AV_DRAFT.materialPath?"已上传："+esc(AV_DRAFT.material):"照片建议正脸、光线均匀；短视频 10-30 秒，别乱动。"}</div></div>
+      <label class="consentBox"><input type="checkbox" id="nvConsent" ${AV_DRAFT.consent?"checked":""}>
+        <span>我确认已获得本人肖像授权，可用于生成数字人视频</span></label>
+      <div class="avFoot2"><button id="nvNext" class="primary">下一步</button></div>`;
+    $("nvConsent").onchange=()=>{AV_DRAFT.consent=$("nvConsent").checked;};
+    $("nvFile").onchange=async()=>{
+      const f=$("nvFile").files&&$("nvFile").files[0];
+      if(!f)return;
+      const tip=$("nvFileTip");
+      /* 分片直传存储后不再有 1GB 限制，只给个「大文件会久一点」的软提示 */
+      if(f.size>1024*1048576)tip.textContent="文件比较大，传的时间会长一点，中途可以关掉页面，下次进来会接着传";
+      tip.textContent="正在上传…";
+      try{
+        /* 走分片：20MB 以上的素材转 base64 是 27MB 请求体，撞网关 16MB 上限必 413 */
+        const d=await uploadByChunks(f,{headers:avHeaders(),mime:f.type,name:f.name,
+          onProgress:(i,n)=>{tip.textContent="正在上传 "+i+"/"+n+" 片…";},
+          onPhase:(ph,msg)=>{
+            if(ph==="merging")tip.textContent=msg;                 // 合并要等十几秒，得给话
+            else if(ph==="done")tip.textContent="上传完成";
+            else if(ph==="error")tip.textContent="上传失败："+msg;
+          }});
+        AV_DRAFT.material=f.name+"（"+(f.size/1048576).toFixed(1)+"MB）";
+        AV_DRAFT.materialPath=d.path;
+        AV_DRAFT.materialUrl=d.url||"";
+        tip.textContent="已上传："+AV_DRAFT.material+" · 已存进你的专属目录";
+      }catch(e){AV_DRAFT.materialPath="";tip.textContent="上传失败："+String(e&&e.message||e);}
+    };
+    $("nvNext").onclick=()=>{
+      const nm=($("nvName").value||"").trim();
+      if(!nm){toast("先起个名字",true);return;}
+      AV_DRAFT.name=nm;
+      if(!AV_DRAFT.materialPath){toast("先把照片或短视频传上来",true);return;}
+      if(!$("nvConsent").checked){toast("请先勾选肖像授权",true);return;}
+      AV_DRAFT.consent=true;
+      AV_STEP=2;renderNewAvatar();
+    };
+  }else if(AV_STEP===2){
+    /* v243：原来的「上传音频克隆音色」入口已取消 —— 那个只是记了个文件名，从没真克隆过。
+       音色现在由「录一段视频」自动复刻（intake 页的录形象入口），这里只留手动指定，
+       不指定就跟着形象走：复刻成功用你的声音，没成功用默认音色。 */
+    b.innerHTML=avStepsHtml()+`
+      <div class="fld"><label>指定音色（可跳过）</label>
+        <div class="vfilter" id="nvVoiceFilter">
+          <input id="nvVoiceSearch" placeholder="搜音色名或特质…" autocomplete="off">
+          <button class="vf on" data-cat="all" data-label="全部">全部</button>
+          <button class="vf" data-cat="mine" data-label="我的" id="nvVfMine" style="display:none">我的</button>
+          <button class="vf" data-cat="male" data-label="男声">男声</button>
+          <button class="vf" data-cat="female" data-label="女声">女声</button>
+          <button class="vf" data-cat="child" data-label="童声">童声</button>
+          <button class="vf" data-cat="dialect" data-label="方言">方言</button>
+        </div>
+        <div class="chips chipsScroll" id="nvVoiceChips"></div>
+        <div class="avVoice" style="margin-top:6px">不选也没关系 —— 音色跟着形象走。想用自己的声音，去首页点「录我的视频」，录 10-20 秒会自动复刻。</div></div>
+      <div class="avFoot2"><button id="nvBack">上一步</button><button id="nvNext2" class="primary">下一步</button></div>`;
+    bindNvVoiceFilter();
+    renderNvVoiceChips();
+    $("nvBack").onclick=()=>{AV_STEP=1;renderNewAvatar();};
+    $("nvNext2").onclick=()=>{AV_STEP=3;renderNewAvatar();};
+  }else{
+    b.innerHTML=avStepsHtml()+`
+      <div class="fld"><label>他说话什么样</label>
+        <textarea id="nvStyle" placeholder="如：语速快、爱反问、句尾带「对吧」">${esc(AV_DRAFT.style)}</textarea>
+        <div class="avVoice" style="margin-top:6px">写清楚语速、口癖、情绪，出片时这句话会进提示词。</div></div>
+      <div class="avFoot2"><button id="nvBack2">上一步</button><button id="nvSave" class="primary">存进形象库</button><button id="nvTrain" disabled title="不需要训练 —— 录视频即用">提交训练（不需要）</button></div>`;
+    $("nvBack2").onclick=()=>{AV_STEP=2;renderNewAvatar();};
+    $("nvSave").onclick=async()=>{
+      const st=($("nvStyle").value||"").trim();
+      if(!st){toast("写一句他说话的样子，哪怕一句也行",true);return;}
+      AV_DRAFT.style=st;
+      try{
+        const r=await fetch("/api/avatars",{method:"POST",headers:avHeaders(),
+          body:JSON.stringify({name:AV_DRAFT.name,voiceId:AV_DRAFT.voiceId,voiceName:AV_DRAFT.voiceName,style:AV_DRAFT.style,material:AV_DRAFT.material,materialPath:AV_DRAFT.materialPath,materialKey:AV_DRAFT.materialPath,consent:AV_DRAFT.consent===true})});
+        const d=await r.json();
+        if(!r.ok)throw new Error(d.error||("HTTP "+r.status));
+        toast("已存进形象库：<b>"+esc(AV_DRAFT.name)+"</b>。想让它真换脸，去首页点「录我的视频」。");
+        $("avMask").classList.add("hidden");
+        await loadAvatarLib();
+      }catch(e){toast("没存上："+String(e&&e.message||e),true);}
+    };
+  }
+}
+
+/* ---- tab 切换（模板 / 配方 / 数字人）---- */
+function showTplTab(name){
+  ["tabTpl","tabRecipe","tabAvatar"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("on",id==="tab"+name);});
+  const map={Tpl:"",Recipe:"recipeMain",Avatar:"avatarMain"};
+  document.querySelectorAll("main").forEach(m=>{
+    if(m.id==="recipeMain"||m.id==="avatarMain")m.classList.toggle("hidden",m.id!==map[name]);
+    else if(name==="Tpl")m.classList.remove("hidden");
+    else m.classList.add("hidden");
+  });
+  if(name==="Recipe")loadRecipes();
+  if(name==="Avatar")loadAvatarLib();
+}
+if($("tabTpl"))$("tabTpl").onclick=()=>showTplTab("Tpl");
+if($("tabRecipe"))$("tabRecipe").onclick=()=>showTplTab("Recipe");
+if($("tabAvatar"))$("tabAvatar").onclick=()=>showTplTab("Avatar");
+/* ---- 音色筛选：66 个 chips 翻起来费劲，按类型 + 关键词缩一下 ----
+   规则跟 intake 页那套一致：先判童声和方言，再判男女。
+   只影响看到哪些，不动已经选中的音色。 */
+let NV_VF={cat:"all",kw:""};
+function nvVoiceCat(v){
+  /* 复刻音色单独一类，判断放最前 */
+  if(v&&(v.avatarId||v.tag==="我的"))return "mine";
+  const p=(v.persona||"")+" "+(v.name||"")+" "+(v.tag||"");
+  if(/童|6~10岁|6~15岁|10岁|12岁/.test(p))return "child";
+  /* 「多方言」是能力标签，不等于它本身是方言音色 */
+  if(/粤语|东北|陕西|陕北|闽南|台湾腔/.test(p))return "dialect";
+  if(/男|爷|哥/.test(p))return "male";
+  if(/女|姨|姐|妹/.test(p))return "female";
+  return "other";
+}
+function bindNvVoiceFilter(){
+  const f=$("nvVoiceFilter");
+  if(f)f.querySelectorAll(".vf").forEach(b=>{
+    b.onclick=()=>{NV_VF.cat=b.dataset.cat||"all";renderNvVoiceChips();};
+  });
+  if($("nvVoiceSearch"))$("nvVoiceSearch").oninput=e=>{
+    NV_VF.kw=e.target.value||"";
+    /* 一开始搜就把分类拨回「全部」，不然锁着某个分类搜别的会一个都搜不到 */
+    if(NV_VF.kw.trim())NV_VF.cat="all";
+    renderNvVoiceChips();
+  };
+}
+function renderNvVoiceChips(){
+  const box=$("nvVoiceChips");if(!box)return;
+  const kw=(NV_VF.kw||"").trim().toLowerCase();
+  const list=AV_VOICES.filter(v=>{
+    if(NV_VF.cat!=="all"&&nvVoiceCat(v)!==NV_VF.cat)return false;
+    if(!kw)return true;
+    return ((v.name||"")+" "+(v.persona||"")+" "+(v.tag||"")).toLowerCase().indexOf(kw)>=0;
+  });
+  const cnt={all:AV_VOICES.length,mine:0,male:0,female:0,child:0,dialect:0};
+  AV_VOICES.forEach(v=>{const c=nvVoiceCat(v);if(cnt[c]!==undefined)cnt[c]++;});
+  /* 「我的」只在真复刻过声音时才出现；没了就退回「全部」 */
+  if($("nvVfMine"))$("nvVfMine").style.display=cnt.mine?"":"none";
+  if(NV_VF.cat==="mine"&&!cnt.mine)NV_VF.cat="all";
+  if($("nvVoiceFilter"))$("nvVoiceFilter").querySelectorAll(".vf").forEach(b=>{
+    const c=b.dataset.cat||"all";
+    b.classList.toggle("on",c===NV_VF.cat);
+    b.innerHTML=(b.dataset.label||"")+(cnt[c]!==undefined?" <b>"+cnt[c]+"</b>":"");
+  });
+  if(!list.length){
+    box.innerHTML='<div class="vEmpty">没有符合的音色。清掉搜索词，或者点「全部」再看。</div>';
+    return;
+  }
+  box.innerHTML=list.map(v=>`<div class="chip2${v.id===AV_DRAFT.voiceId?" on":""}" data-v="${esc(v.id)}" data-n="${esc(v.name)}">${esc(v.name)}</div>`).join("");
+  box.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>{
+    if(AV_DRAFT.voiceId===el.dataset.v){AV_DRAFT.voiceId="";AV_DRAFT.voiceName="";el.classList.remove("on");return;}
+    AV_DRAFT.voiceId=el.dataset.v;AV_DRAFT.voiceName=el.dataset.n;
+    box.querySelectorAll(".chip2").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on");
+  });
+}
+
+if($("newAvBtn"))$("newAvBtn").onclick=openNewAvatar;
+if($("avMaskClose"))$("avMaskClose").onclick=()=>$("avMask").classList.add("hidden");
+/* 深链：?av=<形象id>&avof=<妆造id>&avbg=<背景id> 直接打开形象详情（也方便截图验收） */
+(async function deepLinkAvatar(){
+  const q=new URLSearchParams(location.search);
+  if(!q.get("av"))return;
+  showTplTab("Avatar");
+  await loadAvatarLib();
+  if(!AVATARS.some(x=>x.id===q.get("av")))return;
+  openAvatar(q.get("av"));
+  /* 妆造/背景深链参数已下线，传了也忽略 */
+  if(q.get("avof")||q.get("avbg"))renderAvatarDetail();
+})();
+(async function preloadAv(){
+  try{
+    const r=await fetch("/api/voices",{cache:"no-store"});
+    if(r.ok){const d=await r.json();AV_VOICES=((d&&d.cloned)||[]).concat((d&&d.voices)||[]);}
+  }catch(e){}
+})();
+
+</script>
+</body>
+</html>
