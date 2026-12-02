@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Caption, renderItem } from './renderItem';
 
 /**
@@ -13,11 +13,18 @@ export type FilmProps = { doc?: any };
 export const Film: React.FC<FilmProps> = ({ doc }) => {
   const items: any[] = doc?.items ?? [];
   const accent = doc?.project?.accent;
+  const bgs = items.filter((i) => (i.type === 'video' || i.type === 'image') && i.src);
   const video = items.filter((i) => i.type === 'composite');
   const captions = items.filter((i) => i.type === 'caption');
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      {/* 背景层：B-roll + 压暗（保证大字可读） */}
+      {bgs.map((it) => (
+        <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
+          <BgLayer item={it} />
+        </Sequence>
+      ))}
       {video.map((it) => (
         <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
           {renderItem(it, accent)}
@@ -35,6 +42,32 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
           <Caption cues={it.cues ?? []} accent={accent} />
         </Sequence>
       ))}
+    </AbsoluteFill>
+  );
+};
+
+/** 背景层：静态图缓慢推近；视频走 OffthreadVideo */
+const BgLayer: React.FC<{ item: any }> = ({ item }) => {
+  const f = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const t = Math.min(1, Math.max(0, f / Math.max(1, durationInFrames - 1)));
+  const scale = 1; // Ken Burns 暂时关闭：软件渲染下每帧重采样太慢（实测 1.3s/帧）
+  return (
+    <AbsoluteFill>
+      {item.type === 'video' ? (
+        <OffthreadVideo
+          src={item.src}
+          muted
+          startFrom={Math.round((item.trimIn ?? 0) * 30)}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      ) : (
+        <Img
+          src={staticFile(item.src)}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale})` }}
+        />
+      )}
+      <AbsoluteFill style={{ backgroundColor: 'rgba(0,0,0,0.55)' }} />
     </AbsoluteFill>
   );
 };

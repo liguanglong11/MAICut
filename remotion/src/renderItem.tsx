@@ -19,7 +19,7 @@ export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params,
   const size = lines.length >= 3 ? 0.085 : lines.length === 2 ? 0.105 : 0.13;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0b0e12', justifyContent: 'center', alignItems: 'center' }}>
+    <AbsoluteFill style={{ backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center' }}>
       <div style={{ transform: `scale(${scale})`, opacity, textAlign: 'center', padding: `0 ${0.08 * width}px` }}>
         {params.kicker ? (
           <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: '#8b949e', letterSpacing: 4, marginBottom: 0.02 * S }}>
@@ -56,7 +56,7 @@ export const Stat: React.FC<{ params: Params; accent?: string }> = ({ params, ac
   const rise = interpolate(p, [0, 1], [40, 0]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0b0e12', justifyContent: 'center', alignItems: 'center' }}>
+    <AbsoluteFill style={{ backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center' }}>
       <div style={{ transform: `translateY(${rise}px)`, textAlign: 'center', padding: `0 ${0.08 * width}px` }}>
         {params.kicker ? (
           <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: '#8b949e', letterSpacing: 4 }}>{params.kicker}</div>
@@ -81,7 +81,7 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
   const S = Math.min(width, height);
   const p = spring({ frame: f, fps, config: { damping: 200 }, durationInFrames: Math.round(0.3 * fps) });
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0b0e12', justifyContent: 'center', alignItems: 'center' }}>
+    <AbsoluteFill style={{ backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center' }}>
       <div style={{ opacity: p, textAlign: 'left', width: '76%' }}>
         <div style={{ width: 0.016 * S, height: 0.07 * S, background: accent, marginBottom: 0.02 * S }} />
         <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: accent, letterSpacing: 6 }}>{params.kicker ?? '章节'}</div>

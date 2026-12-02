@@ -118,6 +118,8 @@ export const Asset = z.object({
   id: z.string().min(1),
   hash: z.string().min(8), // 内容寻址，缓存键的一部分
   type: z.enum(['video', 'image', 'audio', 'font', 'svg', 'lottie']),
+  /** 远程地址（素材服务/对象存储）；有它就不必落本地 */
+  url: z.string().optional(),
   durationSec: z.number().nonnegative().optional(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
