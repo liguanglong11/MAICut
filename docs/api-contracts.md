@@ -171,3 +171,10 @@ HTTP 层尚未实现；建议 P1 用 `node:http` 起一个内存版，先跑通�
 ### 注意
 - `PATCH /api/doc/:id` 的版本字段是 `baseVersion`（不是 `version`）。
 - 渲染在子进程里跑（`remotion/scripts/render-incremental.ts`），崩溃不影响 API。
+
+### 质检阶段（qc）
+`stages` 现在包含 `clips / assemble / qc / done`。
+
+- 每镜抽一帧与缓存片段比对，SSIM < 0.999 → 自动**退回全片渲染**
+- 校验项：帧数、时长、音轨存在与时长、抽帧 SSIM
+- 日志关键字：`QC pass ...` / `QC FAIL ...` / `QC fallback -> full render`

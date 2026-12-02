@@ -63,6 +63,7 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
     stages: [
       { key: 'clips', state: 'pending' },
       { key: 'assemble', state: 'pending' },
+      { key: 'qc', state: 'pending' },
       { key: 'done', state: 'pending' },
     ],
     output: null,
@@ -118,14 +119,31 @@ async function pump() {
       }
       if (/loudnorm/.test(line)) {
         job.stages[1].detail = line.trim();
-        job.progress = 0.97;
+        job.progress = 0.95;
+      }
+      if (/^QC (pass|FAIL)/.test(line)) {
+        const qc = job.stages.find((s) => s.key === 'qc');
+        if (qc) {
+          qc.state = 'running';
+          qc.detail = line.trim();
+        }
+      }
+      if (/QC fallback/.test(line)) {
+        const qc = job.stages.find((s) => s.key === 'qc');
+        if (qc) qc.state = 'failed';
+      }
+      if (/^QC pass$/.test(line.trim())) {
+        const qc = job.stages.find((s) => s.key === 'qc');
+        if (qc) qc.state = 'done';
+        job.progress = 0.99;
       }
     });
 
     if (!existsSync(outFile)) throw new Error('渲染结束但未产出文件');
     job.stages[0].state = 'done';
     job.stages[1].state = 'done';
-    job.stages[2].state = 'done';
+    if (job.stages[2].state !== 'failed') job.stages[2].state = 'done';
+    job.stages[3].state = 'done';
     job.status = 'done';
     job.progress = 1;
     job.output = { file: outFile };

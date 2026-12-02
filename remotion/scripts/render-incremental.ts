@@ -20,6 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { shotFingerprint } from '../../src/render/fingerprint.js';
 import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
+import { qcAssembly } from '../../src/render/qc.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -144,6 +145,30 @@ async function main() {
       rmSync(norm, { force: true });
       console.log(`loudnorm: ${nr.inputLUFS} → ${nr.outputLUFS} LUFS`);
     }
+  }
+
+  // 质检兜底：拼装不达标 → 退回全片渲染
+  const qcShots: any[] = [];
+  let acc = 0;
+  for (const p of plan) {
+    qcShots.push({ id: p.shot.id, fromFrames: acc, frames: p.shot.durationInFrames, cacheFile: p.file });
+    acc += p.shot.durationInFrames;
+  }
+  let qc: any;
+  if (process.env.QC_FORCE_FAIL === '1') {
+    qc = { pass: false, checks: [{ name: 'forced', pass: false, detail: 'QC_FORCE_FAIL=1（测试）' }] };
+  } else {
+    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0 });
+  }
+  for (const c of qc.checks) console.log(`QC ${c.pass ? 'pass' : 'FAIL'} ${c.name}: ${c.detail}`);
+  if (!qc.pass) {
+    console.log('QC fallback -> full render');
+    const args = ['remotion/scripts/render-document.ts', '--doc', resolve(docPath), '--out', outAbs];
+    if (voDir) args.push('--vo', resolve(voDir));
+    execFileSync(join(ROOT, 'node_modules/.bin/tsx'), args, { cwd: ROOT, stdio: 'inherit' });
+    console.log('QC fallback done');
+  } else {
+    console.log('QC pass');
   }
 
   console.log(`\n=== 增量渲染 ===`);
