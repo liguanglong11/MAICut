@@ -73,6 +73,9 @@ async function main() {
     const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
     const browserExecutable = existsSync(CHROME) ? CHROME : null;
 
+    // 串行逐镜渲染。
+    // 实测：本机 4 核、负载 3.0，并发 2 反而每镜从 ~20s 涨到 65–100s（GPU/CPU 争抢）；
+    // 复用同一个浏览器也一样慢（内存压力）。所以保持「每镜独立浏览器 + 串行」。
     for (const p of missing) {
       const t0 = Date.now();
       const inputProps = { doc, shotId: p.shot.id };
@@ -86,7 +89,6 @@ async function main() {
         crf: 18,
         outputLocation: p.file,
         inputProps,
-        chromaticOptions: undefined,
         chromiumOptions: { gl: 'swangle' },
         muted: true,
         ...(browserExecutable ? { browserExecutable } : {}),
