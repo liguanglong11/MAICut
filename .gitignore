@@ -18,3 +18,4 @@ remotion/.browser/
 !.env.example
 .venv/
 vendor/
+docs/reports/tts-ab/*.wav
