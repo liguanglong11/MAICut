@@ -15,6 +15,8 @@ import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { loadCatalog, type Catalog } from '../src/assets/catalog.js';
 import { matchAsset } from '../src/assets/match.js';
+import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../src/assets/semantic.js';
+import { embed } from '../src/assets/embed.js';
 
 /** 角色 → 偏好题材（词面匹配不上时的兜底，确定性规则） */
 const ROLE_TOPICS: Record<string, string[]> = {
@@ -72,6 +74,37 @@ async function main() {
   const portrait = doc.project?.aspect === '9:16';
   const composites = (doc.items as any[]).filter((i) => i.type === 'composite');
   const captions = (doc.items as any[]).filter((i) => i.type === 'caption');
+  const textOf = (shot: any) => {
+    const cap = captions.find((c) => c.from === shot.from);
+    const cardText = [shot.params?.title, ...(shot.params?.lines ?? []).map((l: any) => l.text)].filter(Boolean).join(' ');
+    return `${cap?.cues?.[0]?.text ?? ''} ${cardText}`.trim();
+  };
+
+  // 语义匹配（embedding）；--no-semantic 可关
+  const useSemantic = !process.argv.includes('--no-semantic');
+  let embCache: EmbeddingCache | null = null;
+  let queryVecs: number[][] = [];
+  if (useSemantic) {
+    const embPath = resolve('build/embeddings.json');
+    try {
+      if (existsSync(embPath)) {
+        const c = JSON.parse(readFileSync(embPath, 'utf8')) as EmbeddingCache;
+        if (Object.keys(c.items ?? {}).length === catalog.items.length) embCache = c;
+      }
+      if (!embCache) {
+        console.log('构建素材向量（149 条）…');
+        embCache = await buildEmbeddings(catalog.items);
+        mkdirSync(resolve('build'), { recursive: true });
+        writeFileSync(embPath, JSON.stringify(embCache));
+      }
+      const prior = arg('prior') ?? '';
+      queryVecs = await embed(composites.map((s) => `${textOf(s)} ${prior}`.trim()));
+      console.log(`语义匹配已启用（模型 ${embCache.model}，${embCache.dim} 维）`);
+    } catch (e: any) {
+      console.warn(`语义匹配不可用，回退词面匹配：${e.message}`);
+      embCache = null;
+    }
+  }
   const used = new Set<string>();
   const bgItems: any[] = [];
   const assets: any = { ...(doc.assets ?? {}) };
@@ -81,9 +114,12 @@ async function main() {
     const cardText = [shot.params?.title, ...(shot.params?.lines ?? []).map((l: any) => l.text)].filter(Boolean).join(' ');
     const text = `${cap?.cues?.[0]?.text ?? ''} ${cardText}`.trim();
 
-    let hit: any = matchAsset({ text, usedIds: used, wantPortrait: portrait }, catalog.items);
-    let via = 'text';
-    if (!hit || hit.score < 3) {
+    const sem = embCache ? semanticMatch(queryVecs[composites.indexOf(shot)], catalog.items, embCache, { text, usedIds: used, wantPortrait: portrait }) : null;
+    let hit: any = sem
+      ? { item: sem.item, score: sem.score, reasons: sem.reasons }
+      : matchAsset({ text, usedIds: used, wantPortrait: portrait }, catalog.items);
+    let via = sem ? 'semantic' : 'text';
+    if (!hit || (!sem && hit.score < 3)) {
       const role = roleOf(shot);
       const fb = fallbackPick(catalog.items, role, used);
       if (!fb) { console.log(`-  ${shot.id}  无可用素材`); continue; }
@@ -130,7 +166,7 @@ async function main() {
       src: `still/${stillName}`,
       fit: 'cover',
     });
-    console.log(`+  ${shot.id}  ← ${hit!.item.id}  [${via}]  ${hit!.item.topics.slice(0, 4).join('/')}`);
+    console.log(`+  ${shot.id}  ← ${hit!.item.id}  [${sem ? 'semantic' : via}]  cos=${sem ? sem.cos.toFixed(3) : '-'}  ${hit!.item.topics.slice(0, 4).join('/')}`);
   }
 
   doc.tracks = [...(doc.tracks ?? []), { id: 't_bg', type: 'video', z: 5, hidden: false, muted: true }];

@@ -117,7 +117,7 @@
 | P1-5 | 用 eval 工具打分 | 基线可对比 | ☑ plan.mp4 得 **86 分**（visual 100 / encoding 71，静态卡片码率低属误判） |
 | P1-6 | **去气口 + 违规词** | 规则为主，LLM 只消歧 | ☑ `src/text/fillers.ts` + `src/compliance/banned.ts` + `adjudicate.ts`；`scripts/qa-text.ts`；68 测试 |
 | P1-7 | **逐句配音 + 音轨 + 响度归一** | 画面时长 = 配音时长；-14 LUFS | ☑ `src/tts/qwen.ts` + `tts-sentences.ts` + `plan-from-vo.ts` + Film 音轨 + `loudnorm.ts`；评测 91 分 |
-| P1-8 | **画面层：B-roll 背景** | 竖屏素材匹配 + 压暗保可读 | ☑ `src/assets/{catalog,match}.ts` + `scripts/attach-broll.ts`（词面匹配 + 角色兜底）；抽帧做背景 + 压暗；评测 91–94 分 |
+| P1-8 | **画面层：B-roll 背景** | 竖屏素材匹配 + 压暗保可读 | ☑ `assets/{catalog,match,semantic,embed}.ts` + `attach-broll.ts`；**语义匹配**（qwen embedding + 场景先验，cos 0.41–0.57）+ 角色兜底；抽帧背景 + 烘焙压暗 |
 
 ```
 上传 → ASR(词级+置信度+热词) → 按句切镜 → director 规则排镜 → 关键词配素材 → 整片渲染
@@ -173,6 +173,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **素材语义匹配**：qwen3.7-text-embedding-flash（1024 维）建 149 条素材向量；查询加场景先验后 cos 0.41–0.57，四镜全语义命中（`docs/reports/sem-frame-5s.png`）；73 测试 | 画面匹配升级 |
 | 2026-12-03 | 并行渲染评估：本机 4 核 + 外部 Chrome 抢 1.2 核，并发与浏览器复用都更慢；**回退串行**（结论：换 8 核以上再试） | P2 不做并行 |
 | 2026-12-03 | **P2 质检兜底完成**：拼装后校验帧数/时长/音轨/逐镜抽帧 SSIM，不达标自动全片重渲；实测 QC pass SSIM 1.0，强制失败可触发兜底 | P2 收尾 |
 | 2026-12-03 | **P2 接口化完成**：`POST /api/render` 子进程渲染 + 队列；实测无改动 5s、改 1 镜 22s；修 schema 剥 `src` 导致背景丢失 | P2 ◐ 可用 |
@@ -221,6 +222,7 @@
 | 前端源码缺失 | 上一包发错，等待重发 | P0-5 阻塞项 |
 | 旧 bundle 陷阱 | 复用 `.bundle` 会渲染上一个版本的画面（已踩） | 渲染前强制重建 bundle |
 | 每镜固定开销 | 60 帧渲染 7.1s，其中 4–5s 是起浏览器/加载页面 | 浏览器复用（已接码，全片渲染阶段卡住待查） |
+| 语义匹配要场景先验 | 不加先验时「执行路径」匹配到「孩子散步」（cos 0.33）；加「商务办公 工作场景 职场」后升到 0.43+ 且候选全是办公素材 | 用 `--prior` 传领域词；阈值 0.40 |
 | 外部进程抢 CPU | `/root/3D建模/.pw-browsers/.../chrome-headless-shell` 长期 117% CPU（不属本工具），单镜渲染 19s→45–60s | 测试/出片前确认；非本项目进程不擅自杀 |
 | Zod 剥字段 | schema 没定义的 `src` 被校验剥掉 → API 渲染背景/音频丢失 | image/video/audio item 补 `src`；改 schema 后缓存自然失效 |
 | anullsrc 无长度 | 音频混音时 `-t` 放错位置 → 生成 5.2GB wav 卡死 | `-t` 必须放在 `-i anullsrc` 之前，并在输出再加一次 |
