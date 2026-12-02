@@ -16,7 +16,7 @@ export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params,
   const opacity = interpolate(p, [0, 1], [0, 1]);
 
   const lines: Array<{ text: string; color?: string }> = params.lines ?? [{ text: String(params.text ?? '') }];
-  const size = lines.length >= 3 ? 0.072 : lines.length === 2 ? 0.082 : 0.09;
+  const size = lines.length >= 3 ? 0.085 : lines.length === 2 ? 0.105 : 0.13;
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#0b0e12', justifyContent: 'center', alignItems: 'center' }}>

@@ -3,6 +3,7 @@ import type { DocumentT } from '../schema/document.js';
 import { relativeWords } from '../ingest/sentences.js';
 import type { Sentence } from '../ingest/types.js';
 import { detectRole, pickNumber, type Role } from './roles.js';
+import { condense } from './copy.js';
 
 /** 角色 → 镜型（P1 只实现 3 种；其余 15 种后续按需迁入） */
 export const ROLE_TO_KIND: Record<Role, string> = {
@@ -58,27 +59,39 @@ export function planDocument(sentences: Sentence[], opts: PlanOptions = {}): Pla
     const text = stripPunct(s.text);
 
     let params: Record<string, unknown>;
+    let hideCaption = false;
+    let copyReason = '';
+
     switch (kind) {
       case 'stat': {
         const num = pickNumber(s.text);
+        const c = condense(text);
+        copyReason = c.reason;
         params = {
-          title: text,
+          title: c.short,
           value: num?.value ?? '',
           suffix: num?.suffix ?? '',
           format: 'number',
         };
         break;
       }
-      case 'title':
-        params = { kicker: '章节', title: text };
+      case 'title': {
+        const c = condense(text);
+        copyReason = c.reason;
+        params = { kicker: '章节', title: c.short };
         break;
+      }
       default: {
-        // bigword：对比句拆两行
+        // bigword：对比句拆两行，且不叠字幕（两行已经覆盖整句）
         if (role === 'contrast' && s.text.includes(splitWord)) {
           const [a, b] = s.text.split(splitWord);
           params = { lines: [{ text: stripPunct(a) }, { text: stripPunct(b), color: 'accent' }] };
+          hideCaption = true;
+          copyReason = '对比句拆两行';
         } else {
-          params = { lines: [{ text }] };
+          const c = condense(text);
+          copyReason = c.reason;
+          params = { lines: [{ text: c.short }] };
         }
       }
     }
@@ -91,19 +104,23 @@ export function planDocument(sentences: Sentence[], opts: PlanOptions = {}): Pla
       durationInFrames: durFrames,
       kind,
       params,
-      reason: `${role}：${reason}`,
+      reason: `${role}：${reason}；卡文：${copyReason}`,
     });
 
-    items.push({
-      id: `c${i + 1}`,
-      type: 'caption',
-      track: 't_sub',
-      from: cursor,
-      durationInFrames: durFrames,
-      cues: [{ from: 0, to: +Math.max(0.001, s.to - s.from).toFixed(3), text: s.text, words: relativeWords(s) }],
-    });
+    // 字幕：带卡的镜也保留字幕（卡片是提炼后的标签，不重复整句）；
+    // 唯一的例外是对比句——两行大字已覆盖整句，再叠字幕就是重复。
+    if (!hideCaption) {
+      items.push({
+        id: `c${i + 1}`,
+        type: 'caption',
+        track: 't_sub',
+        from: cursor,
+        durationInFrames: durFrames,
+        cues: [{ from: 0, to: +Math.max(0.001, s.to - s.from).toFixed(3), text: s.text, words: relativeWords(s) }],
+      });
+    }
 
-    decisions.push({ id, role, kind, reason });
+    decisions.push({ id, role, kind, reason: hideCaption ? `${reason}（不叠字幕）` : reason });
     cursor += durFrames;
   });
 
