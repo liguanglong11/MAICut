@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Sequence } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
 import { Caption, renderItem } from './renderItem';
 
 /**
@@ -23,6 +23,13 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
           {renderItem(it, accent)}
         </Sequence>
       ))}
+      {items
+        .filter((i) => i.type === 'audio' && i.src)
+        .map((it) => (
+          <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
+            <Audio src={staticFile(it.src)} volume={it.volume ?? 1} />
+          </Sequence>
+        ))}
       {captions.map((it) => (
         <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
           <Caption cues={it.cues ?? []} accent={accent} />

@@ -19,3 +19,4 @@ remotion/.browser/
 .venv/
 vendor/
 docs/reports/tts-ab/*.wav
+build/

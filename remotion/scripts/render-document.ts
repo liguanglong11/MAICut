@@ -7,8 +7,9 @@
  */
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
-import { existsSync, readFileSync, rmSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, mkdirSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { loudnorm } from '../../src/media/loudnorm.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -26,8 +27,20 @@ async function main() {
   if (!docPath || !out) throw new Error('用法：--doc <json> --out <mp4>');
   const doc = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
 
+  // 配音文件：--vo <dir> 里的 wav 拷进 remotion/public/vo/（staticFile 只认 public 目录）
+  const voDir = arg('vo');
+  const publicDir = join(ROOT, 'remotion/public');
+  if (voDir) {
+    mkdirSync(join(publicDir, 'vo'), { recursive: true });
+    cpSync(resolve(voDir), join(publicDir, 'vo'), {
+      recursive: true,
+      filter: (src) => src.endsWith('.wav') || src.endsWith('.mp3') || src.endsWith('.m4a') || !src.includes('.'),
+    });
+    console.log(`vo -> ${join(publicDir, 'vo')}`);
+  }
+
   rmSync(BUNDLE, { recursive: true, force: true });
-  const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir: null as any });
+  const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
 
   const inputProps = { doc };
   const browserExecutable = existsSync(CHROME) ? CHROME : null;
@@ -53,9 +66,20 @@ async function main() {
     outputLocation: outAbs,
     inputProps,
     chromiumOptions: { gl: 'swangle' },
-    muted: true,
     ...(browserExecutable ? { browserExecutable } : {}),
   });
+
+  // 响度归一（-14 LUFS）；--no-loudnorm 可跳过
+  if (!process.argv.includes('--no-loudnorm')) {
+    const nr = loudnorm(outAbs);
+    if (nr.applied) {
+      const norm = outAbs.replace(/\.mp4$/, '.norm.mp4');
+      renameSync(norm, outAbs);
+      console.log(`loudnorm: ${nr.inputLUFS} → ${nr.outputLUFS} LUFS`);
+    } else {
+      console.warn(`loudnorm 未应用：${nr.reason ?? 'unknown'}`);
+    }
+  }
 
   console.log(`mp4 -> ${outAbs}（${((Date.now() - t0) / 1000).toFixed(1)}s）`);
 }

@@ -115,7 +115,8 @@
 | P1-3 | `director` 规则排镜 → document | 8 条判据全过 | ☑ 角色判定（6 类）+ 镜型映射 + **卡文提炼**（`src/plan/copy.ts`）；52 测试；CLI `scripts/plan-document.ts` |
 | P1-4 | 整片渲染 → 出片 | 60s 片 ≤12 分钟 | ☑ 348 帧 / 11.6s 片，渲染 **99.7s**（0.29s/帧，swangle）；`render-document.ts` |
 | P1-5 | 用 eval 工具打分 | 基线可对比 | ☑ plan.mp4 得 **86 分**（visual 100 / encoding 71，静态卡片码率低属误判） |
-| P1-6 | **去气口 + 违规词** | 规则为主，LLM 只消歧 | ☑ `src/text/fillers.ts`（字幕层删词保留时间戳）+ `src/compliance/banned.ts`（广告法/行业/平台三类）+ `adjudicate.ts`（qwen3.7-flash 消歧，fail-closed）；`scripts/qa-text.ts` CLI；68 测试 |
+| P1-6 | **去气口 + 违规词** | 规则为主，LLM 只消歧 | ☑ `src/text/fillers.ts` + `src/compliance/banned.ts` + `adjudicate.ts`；`scripts/qa-text.ts`；68 测试 |
+| P1-7 | **逐句配音 + 音轨 + 响度归一** | 画面时长 = 配音时长；-14 LUFS | ☑ `src/tts/qwen.ts`（qwen3-tts-flash）+ `scripts/tts-sentences.ts` + `plan-from-vo.ts` + Film 音轨 + `src/media/loudnorm.ts`；实测 4 句 8.72s，归一 -23.4→-13.6，评测 **91 分** |
 
 ```
 上传 → ASR(词级+置信度+热词) → 按句切镜 → director 规则排镜 → 关键词配素材 → 整片渲染
@@ -152,9 +153,11 @@
 
 > **P1 主链闭环 + 卡文提炼已修。**
 >
+> **P1 核心链路已闭环**：文案 → 逐句配音 → 实测时长 → 规则排镜 → 渲染 → 响度归一 → 评测 91 分。
+>
 > 下一步建议：
-> 1. **TTS 选型 A/B**（qwen3-tts-flash / CosyVoice v3.5 / 豆包 Seed TTS）→ 决定配音引擎
-> 2. **ASR 接线**（paraformer 已通公开 URL；本地文件需对象存储或 SDK）
+> 1. **画面层**：接素材库（8899）做 B-roll/图表，现在只有纯卡片
+> 2. **ASR 本地文件**：paraformer 公开 URL 已通，本地文件需对象存储（方案 B）
 > 3. **P2 增量渲染**（去全局化 + clip 独立，把改一镜从 100s 降到 10s 级）
 >
 > **P0 遗留**：P0-3 基准集 0/20、P0-5 新前端包 —— 等外部输入。
@@ -165,6 +168,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **P1-7 完成**：TTS 选 qwen3-tts-flash（听感相当、更便宜）；逐句配音→实测时长→排镜→渲染→响度归一；成片评测 91 分（`docs/reports/vo-demo-8.8s.mp4`） | 口播线闭环 |
 | 2026-12-03 | TTS A/B 样音生成：Qwen3-TTS Flash 三音色 + CosyVoice v3-flash 两音色（各 10s），见 `docs/reports/tts-ab/`；v3.5-flash 无系统音色需先复刻 | 待选型 |
 | 2026-12-03 | **P1-6 完成**：去气口（字幕层，保时间戳）+ 违规词三类 + LLM 消歧（实测「行业第一」判违规、「第一步」不误报） | 68 测试 |
 | 2026-12-03 | 百炼 key 探测：TTS ✅ / paraformer 逐字时间戳 ✅（公开 URL）/ LLM ❌ 免费额度耗尽 / 本地上传 ❌ | ASR 接线只剩 URL 问题 |
