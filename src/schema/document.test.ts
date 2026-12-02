@@ -3,6 +3,7 @@ import { validateDocument, type DocumentT } from './document.js';
 
 const base = (): any => ({
   version: '1.0',
+  source: { type: 'talking', refId: 'v_src_1' },
   project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
   tracks: [
     { id: 't_video', type: 'video', z: 10 },
@@ -19,7 +20,10 @@ const base = (): any => ({
     },
   },
   items: [
-    { id: 'i1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind: 'bigword' },
+    {
+      id: 'i1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind: 'bigword',
+      params: { lines: [{ text: '第一句' }] },
+    },
     {
       id: 'i2',
       type: 'caption',
@@ -58,8 +62,37 @@ describe('document schema v0', () => {
 
   it('同轨重叠报错', () => {
     const d = base();
-    d.items.push({ id: 'i3', type: 'composite', track: 't_video', from: 60, durationInFrames: 60, kind: 'stat' });
+    d.items.push({ id: 'i3', type: 'composite', track: 't_video', from: 60, durationInFrames: 60, kind: 'stat', params: { title: 'x', value: '1' } });
     expect(() => validateDocument(d)).toThrow(/重叠/);
+  });
+
+  it('缺 source 报错（五条输入线必须登记来源）', () => {
+    const d = base();
+    delete d.source;
+    expect(() => validateDocument(d)).toThrow();
+  });
+
+  it('bigword 的 lines 为空报错（已知 kind 的 params 被校验）', () => {
+    const d = base();
+    d.items[0].params = { lines: [] };
+    expect(() => validateDocument(d)).toThrow(/params/);
+  });
+
+  it('转场时长超过较短镜 50% 报错', () => {
+    const d = base();
+    d.items.push({
+      id: 'i3', type: 'composite', track: 't_video', from: 90, durationInFrames: 30, kind: 'stat',
+      params: { title: 'x', value: '1' },
+      transitionIn: { type: 'fade', dur: 1.0 }, // 30 帧 = 1s，上限 0.5s
+    });
+    expect(() => validateDocument(d)).toThrow(/transitionIn/);
+  });
+
+  it('caption 可独立设 style', () => {
+    const d = base();
+    d.items[1].style = { sizePct: 0.06, maxLines: 2 };
+    const out = validateDocument(d);
+    expect((out.items[1] as any).style.sizePct).toBe(0.06);
   });
 
   it('item id 重复报错', () => {

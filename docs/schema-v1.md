@@ -1,0 +1,154 @@
+# document schema v1（字段规格）
+
+> 代码：`src/schema/document.ts`（Zod，唯一字段真源）　测试：11 条
+> 评审方法：`docs/字段设计规范_v0.md` 的六问 + 三证。
+
+## 一、单位约定（全项目统一）
+
+| 类别 | 单位 | 理由 |
+|---|---|---|
+| 时间轴位置/长度 | **帧**（`from` / `durationInFrames` / `trimInFrames`） | 避免浮点累积误差；帧是渲染的原子单位 |
+| 素材内部时间、字幕 cue、关键帧 | **秒**（相对片段起点） | 保留 ASR/词级时间戳精度（1 帧 = 33ms，不够） |
+| 视觉尺寸 | **短边比例 S**（`min(width,height)`） | 9:16 与 16:9 共用一套版式（见 `画幅预设与多画幅版式.md`） |
+| 坐标 | 归一化 0~1 | 与画幅无关 |
+
+**不要混用**：`trimInFrames` 是帧，`cue.from` 是秒——字段名已自带单位，新字段必须照此命名。
+
+## 二、顶层
+
+| 字段 | 类型 | 值域 / 默认 | 谁读 | 怎么验 |
+|---|---|---|---|---|
+| `version` | `'1.0'` | 字面量 | 迁移器 | 版本不符 → 走迁移 |
+| `source.type` | 枚举 | talking / audio / script / video / avatar | 统计、质检、入口回显 | 缺省即报错（强制登记来源） |
+| `source.refId` | string? | 原始素材/数字人 id | 追溯 | 可选 |
+| `project` | object | 见下 | 渲染/排版 | — |
+| `tracks[]` | 数组 | ≥1 | 渲染层序 | — |
+| `items[]` | 数组 | ≥1 | 渲染/编辑器 | 引用完整性 + 同轨不重叠 |
+| `assets{}` | 字典 | id → Asset | 渲染取素材 | item.assetId 必须存在 |
+
+## 三、project（画幅预设，D3）
+
+| 字段 | 类型 | 值域 / 默认 | 谁读 | 怎么验 |
+|---|---|---|---|---|
+| `aspect` | 枚举 | 9:16 / 16:9 / 1:1 / 4:5 | 排版 token 选择 | 与宽高一致性校验 |
+| `width` / `height` | int | >0 | 画布 | 竖版必须 h>w；16:9 必须 w>h |
+| `fps` | number | 默认 30 | 时间轴换算 | — |
+| `background` | string | 默认 `#000000` | 渲染底 | — |
+| `colorSpace` | `'bt709'` | 钉死 | 编码 | 不支持其它值（避免段间不一致） |
+| `safeArea` | object? | 缺省按 aspect 取 `DEFAULT_SAFE_AREA` | 排版/质检 | 9:16 底部 0.14，16:9 底部 0.08 |
+
+**六问**：读方=渲染+质检；画法=画布尺寸与安全区；值域=枚举+正数；默认=30fps/黑底/按画幅安全区；耦合=aspect↔width/height；验证=启动校验 + 出片后越界检测。
+
+## 四、track
+
+| 字段 | 类型 | 默认 | 说明 |
+|---|---|---|---|
+| `id` | string | — | item.track 引用它 |
+| `type` | 枚举 | — | video / caption / audio / graphic |
+| `z` | int | 0 | 层序（数字大在上） |
+| `hidden` / `muted` | bool | false | 编辑器开关；渲染端须遵守 |
+
+**用显式 `z` 而不是数组位置**：避免「第 0 个是最上还是最下」的歧义（Shotstack 专门为此写文档）。
+
+## 五、asset
+
+| 字段 | 类型 | 默认 | 说明 |
+|---|---|---|---|
+| `id` | string | — | 内容寻址的稳定 id |
+| `hash` | string | — | 缓存键的一部分（同内容必须同 hash） |
+| `type` | 枚举 | — | video/image/audio/font/svg/lottie |
+| `durationSec` / `width` / `height` / `fps` | number? | — | 探测得出 |
+| `orientation` | 枚举? | — | portrait/landscape/square，按画幅打分用 |
+| `focus` | [x,y]? | — | 主体焦点，裁切用（横素材进竖版必需） |
+| `provenance` | object? | — | source(ai-gen 等) / aiGenerated / model / seed |
+
+## 六、item（公共部分）
+
+| 字段 | 类型 | 值域 / 默认 | 谁读 | 怎么验 |
+|---|---|---|---|---|
+| `id` | string | 唯一 | 全链路 | 重复即报错 |
+| `track` | string | 必须存在 | 渲染 | 不存在即报错 |
+| `from` | int | ≥0，帧 | 时间轴 | 同轨不得重叠 |
+| `durationInFrames` | int | ≥1 | 时间轴 | — |
+| `trimIn` | number | ≥0，秒 | 素材取用 | 超素材时长 → 告警（暂未实现） |
+| `opacity` | number | 0~1，默认 1 | 渲染 | — |
+| `transform` | object? | x/y 0~1，scale>0 | 渲染 | 越界由质检兜 |
+| `blend` | 枚举 | normal/screen/overlay/multiply | 渲染 | — |
+| `transitionIn` | object? | type + dur≤1.5s | 渲染 | **dur ≤ 较短侧 50%**（已校验） |
+| `keyframes` | 字典? | 属性 → [{at,value,easing}] | 渲染 | TODO：单调性与越界 |
+| `reason` | string? | ≤200 字 | 审计/编辑器 | — |
+
+## 七、item 子类型
+
+### composite（AI 语义单元，D8）
+| 字段 | 说明 |
+|---|---|
+| `kind` | 18 种镜型之一 |
+| `params` | 按 kind 的结构；**已校验 3 种**（bigword/slide/stat），其余 15 种 TODO |
+| `overrides` | 展开成原语再折叠时的手工覆盖值 |
+
+### video / image
+| 字段 | 说明 |
+|---|---|
+| `assetId` | 必填 |
+| `fit` | cover / contain（默认 cover） |
+| `focus` | 覆盖 asset 级焦点 |
+| `muted`（仅 video） | 默认 **true**：避免与 VO 打架 |
+
+### text
+`text` + `style{font,sizePct,color,align,maxLines}`
+
+### caption
+`cues[{from,to,text,words[]}]` + `karaoke` + `style?`
+- `words` 是逐词高亮的唯一来源
+- `to > from` 强制校验
+
+### audio
+`assetId` + `volume(0~2)` + `fadeInSec/fadeOutSec(≤5)`
+
+## 八、校验规则清单（已实现）
+
+1. `aspect` 与 `width/height` 方向一致
+2. `item.track` 必须存在
+3. `item.assetId` 必须存在
+4. `item.id` 不得重复
+5. 同轨 item 不得重叠
+6. `cue.to > cue.from`
+7. 转场 `dur ≤ min(prev,cur)/fps*0.5`
+8. 已知 kind 的 `params` 结构（bigword/slide/stat）
+
+## 九、与旧 cfg 的映射（迁移用）
+
+| 旧 cfg | 新 document | 说明 |
+|---|---|---|
+| `cfg.project.{width,height,fps}` | `project.*` | 直接映射，补 `aspect` |
+| `cfg.shots[]` | `items[type=composite]` | `shot.kind → item.kind`，其余进 `params` |
+| `cfg.shots[].dur`（秒） | `durationInFrames`（帧） | ×fps 取整 |
+| `cfg.shots[].cards[]` | 暂并入 `params.cards` | 后续拆成独立 item 或 composite 子结构 |
+| `cfg.shots[].subtitleCues` | `items[type=caption].cues` | 拆到 caption 轨 |
+| `cfg.global.audio.bgm` | `items[type=audio]` | 放 audio 轨，整片长度 |
+| `cfg.global.accent` | TODO | 需要 `project.theme` 字段（未定） |
+| `cfg._gate` / `planIssues` | 不进 document | 属于「渲染报告」，单独存 |
+
+## 十、未完成 / TODO
+
+| 项 | 影响 | 优先级 |
+|---|---|---|
+| 15 个 kind 的 `params` 结构 | 这些镜型写错参数不会报错 | P1 |
+| `trimIn` 超素材时长校验 | 可能读到黑帧 | P1 |
+| `keyframes` 单调性/越界 | 动效可能回跳 | P2 |
+| `project.theme`（accent/字体/LUT） | 旧 cfg 的视觉参数无处放 | P1 |
+| 响度字段（LUFS/峰值） | D2 音频层需要 | P1（P2 阶段） |
+| `qc` 字段 | 质检结论未进 document | P2 |
+| `composite` 展开/折叠协议 | 双层模型只定了形状，没定算法 | P0（P3 之前） |
+
+## 十一、本次评审记录（2026-12-03）
+
+| 改动 | 原因 |
+|---|---|
+| 新增 `source` | 五条输入线必须登记来源（项目路线要求） |
+| 新增 `reason` | 编排留痕，配合 `why` 覆盖率判据 |
+| caption 增加 `style` | 字幕需独立字号（9:16 用 0.060 S，与标题不同） |
+| 已知 kind 的 params 校验 | 原来 `params` 是开放 record，写错不报 |
+| 转场按轨道内相邻校验 | 全局排序会把跨轨相邻误判为转场相邻（写错一次，测试抓到） |
+| 单位约定写进注释 | 原来 `trimIn`(秒) 与 `from`(帧) 混用无说明 |

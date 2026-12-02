@@ -7,6 +7,12 @@
  *   - 字段必须过「六问」：谁读 / 怎么画 / 值域 / 默认 / 耦合 / 怎么验
  *
  * 未完成部分用 TODO 标注，不假装完整。
+ *
+ * 单位约定（全项目统一，不要各写各的）：
+ *   - 时间轴位置/长度：**帧**（from / durationInFrames / trimInFrames）
+ *   - 素材内部时间、字幕 cue、关键帧：**秒**（相对片段起点）
+ *   - 视觉尺寸：**短边比例 S**（见 docs/画幅预设与多画幅版式.md），不写 px
+ *   - 归一化坐标：0~1，与画幅无关
  */
 import { z } from 'zod';
 
@@ -93,6 +99,11 @@ export const Project = z
 
 /* ---------- 轨道 ---------- */
 
+export const Source = z.object({
+  type: z.enum(['talking', 'audio', 'script', 'video', 'avatar']),
+  refId: z.string().optional(), // 原始素材/数字人/音频 id
+});
+
 export const Track = z.object({
   id: z.string().min(1),
   type: z.enum(['video', 'caption', 'audio', 'graphic']),
@@ -137,6 +148,7 @@ const ItemBase = z.object({
   blend: z.enum(['normal', 'screen', 'overlay', 'multiply']).default('normal'),
   transitionIn: Transition.optional(),
   keyframes: z.record(z.array(Keyframe)).optional(),
+  reason: z.string().max(200).optional(), // 编排留痕：为什么这么排
 });
 
 const CompositeItem = ItemBase.extend({
@@ -197,6 +209,7 @@ const CaptionItem = ItemBase.extend({
   type: z.literal('caption'),
   cues: z.array(Cue).min(1),
   karaoke: z.boolean().default(false),
+  style: TextStyle.optional(), // 字幕可独立设字号/字重/行数
 });
 
 const AudioItem = ItemBase.extend({
@@ -206,6 +219,26 @@ const AudioItem = ItemBase.extend({
   fadeInSec: z.number().min(0).max(5).default(0),
   fadeOutSec: z.number().min(0).max(5).default(0),
 });
+
+/** 已知镜型的 params 结构；未列出的 kind 继续走开放 record，但要在 schema-v1.md 里登记 TODO */
+export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
+  bigword: z.object({
+    kicker: z.string().optional(),
+    lines: z.array(z.object({ text: z.string(), color: z.enum(['white', 'accent']).optional() })).min(1).max(3),
+    sub: z.string().optional(),
+  }),
+  slide: z.object({
+    title: z.string(),
+    items: z.array(z.object({ no: z.string(), title: z.string(), desc: z.string().optional() })).min(2).max(4),
+  }),
+  stat: z.object({
+    kicker: z.string().optional(),
+    title: z.string(),
+    value: z.string(),
+    suffix: z.string().optional(),
+    format: z.enum(['number', 'percent']).optional(),
+  }),
+};
 
 export const Item = z.discriminatedUnion('type', [
   CompositeItem,
@@ -221,6 +254,7 @@ export const Item = z.discriminatedUnion('type', [
 export const Document = z
   .object({
     version: z.literal('1.0'),
+    source: Source,
     project: Project,
     tracks: z.array(Track).min(1),
     items: z.array(Item).min(1),
@@ -240,6 +274,41 @@ export const Document = z
       itemIds.add(it.id);
       if (it.assetId && !doc.assets[it.assetId]) {
         ctx.addIssue({ code: 'custom', message: `item ${it.id} 引用了不存在的 asset ${it.assetId}` });
+      }
+    }
+
+    // 已知 kind 的 params 结构校验
+    for (const it of doc.items as any[]) {
+      if (it.type === 'composite' && KIND_PARAMS[it.kind]) {
+        const r = KIND_PARAMS[it.kind].safeParse(it.params ?? {});
+        if (!r.success) {
+          for (const iss of r.error.issues) {
+            ctx.addIssue({ code: 'custom', message: `item ${it.id} 的 params(${it.kind}).${iss.path.join('.')}: ${iss.message}` });
+          }
+        }
+      }
+    }
+
+    // 转场时长不得超过较短一侧的 50%（与渲染端 buildTimeline 的夹取规则一致）
+    // 注意：必须按轨道内相邻比较，不能全局排序（跨轨相邻不代表转场相邻）
+    const fps = doc.project.fps;
+    const perTrack = new Map<string, any[]>();
+    for (const it of doc.items as any[]) {
+      const arr = perTrack.get(it.track) ?? [];
+      arr.push(it);
+      perTrack.set(it.track, arr);
+    }
+    for (const arr of perTrack.values()) {
+      arr.sort((a, b) => a.from - b.from);
+      for (let i = 1; i < arr.length; i++) {
+        const cur = arr[i];
+        const prev = arr[i - 1];
+        if (!cur.transitionIn) continue;
+        const want = cur.transitionIn.dur;
+        const cap = (Math.min(prev.durationInFrames, cur.durationInFrames) / fps) * 0.5;
+        if (want > cap + 1e-6) {
+          ctx.addIssue({ code: 'custom', message: `item ${cur.id} 的 transitionIn.dur=${want}s 超过上限 ${cap.toFixed(2)}s（较短镜的 50%）` });
+        }
       }
     }
 
