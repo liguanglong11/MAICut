@@ -177,7 +177,7 @@ function main() {
   const args = process.argv.slice(2);
   const outIdx = args.indexOf('--out');
   const out = outIdx >= 0 ? args[outIdx + 1] : null;
-  const files = args.filter((a, i) => !a.startsWith('--') && i !== outIdx + 1);
+  const files = args.filter((a, i) => !a.startsWith("--") && !(outIdx >= 0 && i === outIdx + 1));
   if (!files.length) {
     console.error('用法：tsx scripts/eval-video.ts <video> [more...] [--out report.json]');
     process.exit(2);

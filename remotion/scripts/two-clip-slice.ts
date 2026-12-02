@@ -42,6 +42,31 @@ const editedClip = (): ClipSpec => ({
   durationInFrames: FRAMES_PER_CLIP,
 });
 
+/** ClipSpec → composite item（与 Film 同一渲染路径） */
+function toItem(c: ClipSpec, i: number) {
+  const from = i * FRAMES_PER_CLIP;
+  return {
+    id: `i${i + 1}`,
+    type: 'composite',
+    track: 't_video',
+    from,
+    durationInFrames: c.durationInFrames,
+    kind: 'bigword',
+    params: { lines: [{ text: c.title }], sub: c.sub },
+  };
+}
+
+function toDoc(list: ClipSpec[]) {
+  return {
+    version: '1.0',
+    source: { type: 'script' },
+    project: { aspect: '9:16', width: 1080, height: 1920, fps: FPS },
+    tracks: [{ id: 't_video', type: 'video', z: 10 }],
+    assets: {},
+    items: list.map(toItem),
+  };
+}
+
 const ms = (t: number) => `${(t / 1000).toFixed(2)}s`;
 
 async function getBundle(): Promise<string> {
@@ -50,10 +75,10 @@ async function getBundle(): Promise<string> {
   return bundle({ entryPoint: ENTRY, outDir: BUNDLE_DIR, publicDir: null as any });
 }
 
-async function renderClip(serveUrl: string, browser: any, clip: ClipSpec, out: string): Promise<number> {
+async function renderClip(serveUrl: string, browser: any, clip: ClipSpec, out: string, index = 0): Promise<number> {
   const t0 = Date.now();
-  const inputProps = { ...clip };
-  const composition = await selectComposition({ serveUrl, id: 'Clip', inputProps, browserExecutable: CHROME });
+  const inputProps = { item: toItem(clip, index) };
+  const composition = await selectComposition({ serveUrl, id: 'ClipItem', inputProps, browserExecutable: CHROME });
   await renderMedia({
     composition, serveUrl, codec: 'h264',
     pixelFormat: 'yuv420p', colorSpace: 'bt709',
@@ -65,7 +90,7 @@ async function renderClip(serveUrl: string, browser: any, clip: ClipSpec, out: s
 
 async function renderFilm(serveUrl: string, browser: any, list: ClipSpec[], out: string): Promise<number> {
   const t0 = Date.now();
-  const inputProps = { clips: list };
+  const inputProps = { doc: toDoc(list) };
   const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, browserExecutable: CHROME });
   await renderMedia({
     composition, serveUrl, codec: 'h264',
@@ -116,7 +141,7 @@ async function main() {
   const clipMs: number[] = [];
   for (let i = 0; i < base.length; i++) {
     const f = join(OUT, `clip${i + 1}.mp4`);
-    clipMs.push(await renderClip(serveUrl, browser, base[i], f));
+    clipMs.push(await renderClip(serveUrl, browser, base[i], f, i));
     files.push(f);
   }
   const asmA = concat(files, join(OUT, 'A.mp4'));
@@ -125,7 +150,7 @@ async function main() {
   // B：只改中间那一镜，只重渲它
   const tB0 = Date.now();
   const editedFile = join(OUT, `clip${EDITED + 1}.mp4`);
-  const tEdit = await renderClip(serveUrl, browser, editedClip(), editedFile);
+  const tEdit = await renderClip(serveUrl, browser, editedClip(), editedFile, EDITED);
   const asmB = concat(files, join(OUT, 'B.mp4'));
   const tB = Date.now() - tB0;
 

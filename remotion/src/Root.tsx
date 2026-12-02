@@ -1,6 +1,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { Clip, Film, totalFrames, type ClipProps } from './Clip';
+import { Clip, type ClipProps } from './Clip';
+import { Film, totalFramesOf } from './Film';
+import { renderItem } from './renderItem';
 
 const FPS = 30;
 const W = 1080;
@@ -8,7 +10,7 @@ const H = 1920;
 
 export const Root: React.FC = () => (
   <>
-    {/* 单镜：本地时间从 0 起，不带任何全片属性 */}
+    {/* 单镜（帧回归用）：纯代码卡，不依赖素材 */}
     <Composition
       id="Clip"
       component={Clip as any}
@@ -25,7 +27,24 @@ export const Root: React.FC = () => (
       })}
     />
 
-    {/* 两镜整片：全片渲染基线 */}
+    {/* 单镜：按 item 渲染（与 Film 同一条代码路径，供分段渲染用） */}
+    <Composition
+      id="ClipItem"
+      component={(({ item, accent }: any) => <>{renderItem(item, accent)}</>) as any}
+      durationInFrames={90}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{ item: null } as any}
+      calculateMetadata={({ props }: any) => ({
+        durationInFrames: Math.max(1, props?.item?.durationInFrames ?? 90),
+        fps: FPS,
+        width: W,
+        height: H,
+      })}
+    />
+
+    {/* 整片：按 document 渲染 */}
     <Composition
       id="Film"
       component={Film as any}
@@ -33,12 +52,12 @@ export const Root: React.FC = () => (
       fps={FPS}
       width={W}
       height={H}
-      defaultProps={{ clips: [] } as any}
+      defaultProps={{ doc: null } as any}
       calculateMetadata={({ props }: any) => ({
-        durationInFrames: Math.max(1, totalFrames(props?.clips ?? [], FPS)),
-        fps: FPS,
-        width: W,
-        height: H,
+        durationInFrames: totalFramesOf(props?.doc),
+        fps: props?.doc?.project?.fps ?? FPS,
+        width: props?.doc?.project?.width ?? W,
+        height: props?.doc?.project?.height ?? H,
       })}
     />
   </>

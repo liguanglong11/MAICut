@@ -35,28 +35,3 @@ export const Clip: React.FC<ClipProps> = ({ title = '这是第一张基线帧', 
     </AbsoluteFill>
   );
 };
-
-/** 两镜整片：用来产出「全片渲染」基线，和「分段渲染 + 拼装」对比 */
-export type FilmProps = { clips?: ClipProps[] };
-
-export const Film: React.FC<FilmProps> = ({ clips = [] }) => {
-  const { fps } = useVideoConfig();
-  let acc = 0;
-  return (
-    <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      {clips.map((c, i) => {
-        const dur = c.durationInFrames ?? Math.round(3 * fps);
-        const from = acc;
-        acc += dur;
-        return (
-          <Sequence key={i} from={from} durationInFrames={dur}>
-            <Clip {...c} />
-          </Sequence>
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
-
-export const totalFrames = (clips: ClipProps[], fps: number) =>
-  clips.reduce((a, c) => a + (c.durationInFrames ?? Math.round(3 * fps)), 0);
