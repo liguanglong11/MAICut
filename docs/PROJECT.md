@@ -99,7 +99,7 @@
 | P0-1 | 决策锁 D1–D8 定稿 | 本文件第 2 节 | ☑ |
 | P0-2 | **document schema v1**（含双层模型 composite/primitive） | TS 类型 + JSON schema + 每字段过六问 | ☑ `docs/schema-v1.md` + `src/schema/document.ts`（**11 条测试**：引用完整性/重叠/转场夹取/kind params/caption style） |
 | P0-3 | **评测基准集 20 条**（10 好 / 10 差 + 评分表） | 能回答"这条片多少分" | ◐ **工具就绪** `scripts/eval-video.ts`（5 维度，实测能区分 88/58 分）；基准集 0/20 待用户提供 |
-| P0-4 | 三接口契约：`GET/PATCH /api/doc`、`POST /api/render` | 前端可对接 | ☐ |
+| P0-4 | 三接口契约：`GET/PATCH /api/doc`、`POST /api/render` | 前端可对接 | ☑ `docs/api-contracts.md` + `src/ops/apply.ts`（ops 应用 + 指纹，7 测试）；HTTP 层待 P1 |
 | P0-5 | **前端源码获取**（`public/index.html` 那套分镜台） | 拿到或确认拿不到 | ⚠ **上一包作废**（用户 12-03 确认发错），等待新包；`frontend/` 暂留作参考 |
 | P0-6 | 素材服务接入（8899 只读索引） | 能列目录 + 抽样本 | ☑ |
 | P0-7 | **7 天垂直播片**：两镜 → 改一镜 → 只渲一镜 → 拼装 | SSIM ≥0.999、增量 ≤ 全片/3 | ☑ **通过**：6 镜 360 帧，SSIM(A,C)=0.99992、增量 23.5%、拼装 0.038s（流复制）。数据见 `docs/reports/two-clip-slice-20261203.md` |
@@ -141,11 +141,13 @@
 
 ## 6. 下一步（当前唯一动作）
 
-> **补 P0-3 的基准集（需要用户提供片子）：**
-> 10 条「好」+ 10 条「差」，或授权我从素材服务/历史成片里挑。
-> 拿到后跑 `npx tsx scripts/eval-video.ts <files> --out docs/reports/baseline.json`，再校准阈值。
+> **P0 已完成 5/7（P0-3 基准集、P0-5 前端新包待外部输入）。**
 >
-> 若要继续写代码，下一项是 **P1 口播线端到端**（ASR 稳定性 + 规则排镜 + 整片渲染）。
+> 下一步：**P1 口播线端到端**，建议按此顺序：
+> 1. `node:http` 内存版三接口，跑通 GET → PATCH → 校验 闭环；
+> 2. 接一个真实口播视频（走素材服务），ASR 词级 → 按句切镜；
+> 3. `director` 规则排镜产出 document → 渲染 → 出片；
+> 4. 用 `scripts/eval-video.ts` 给这条片打分。
 
 ---
 
@@ -153,6 +155,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **P0-4 契约完成**：GET/PATCH/render 三接口 + ops 语法 + 错误码；ops 应用与指纹已实现（7 测试） | P0-4 ☑ |
 | 2026-12-03 | **P0-3 工具完成**：`scripts/eval-video.ts` 音频/画面/编码三维度打分；基准集待补 | P0-3 ◐ |
 | 2026-12-03 | **P0-2 完成**：schema v1 + 字段规格文档；新增 source/reason/caption.style、3 种 kind 的 params 校验、转场按轨道内相邻夹取 | P0-2 ☑ |
 | 2026-12-03 | **P0-7 门禁通过**：6 镜 360 帧，SSIM(A,C)=0.99992、增量 23.5%、拼装 0.038s（流复制） | 分段渲染路线成立 |

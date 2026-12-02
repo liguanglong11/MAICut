@@ -1,0 +1,136 @@
+# 接口契约（P0-4）
+
+> 原则：**前端只有一个写入口、一个读入口、一个出片口。**
+> 代码：`src/ops/apply.ts`（ops 应用 + 指纹），7 条测试。
+
+## 一、通用约定
+
+| 项 | 约定 |
+|---|---|
+| 格式 | JSON，UTF-8 |
+| 版本 | 每次写入产生新 `version`（整数，单调递增） |
+| 并发 | 乐观锁：`PATCH` 必须带 `baseVersion`，不匹配返回 409 |
+| 鉴权 | 自用工具，内网免鉴权；对外暴露时再加 token |
+| 幂等 | `POST /api/render` 以 `(docVersion, aspect)` 为幂等键 |
+
+## 二、读：`GET /api/doc/:id`
+
+```jsonc
+// 200
+{
+  "id": "proj_1",
+  "version": 7,
+  "doc": { /* document v1 */ },
+  "fingerprints": { "i1": "ab12…", "i2": "cd34…" },
+  "durationFrames": 360
+}
+```
+
+错误：`404 DOC_NOT_FOUND`
+
+## 三、写：`PATCH /api/doc/:id`
+
+```jsonc
+// 请求
+{
+  "baseVersion": 7,
+  "ops": [
+    { "op": "set",     "path": "/items/1/params/lines/0/text", "value": "改过的文案" },
+    { "op": "append",  "path": "/items", "value": { /* 新 item */ } },
+    { "op": "remove",  "path": "/items/2" }
+  ]
+}
+```
+
+```jsonc
+// 200
+{
+  "version": 8,
+  "changedItems": ["i2", "i3"],
+  "affectedRanges": [{ "from": 90, "to": 269 }],   // 帧，已合并重叠
+  "estimatedMs": 7300,                             // 粗估（按 0.12s/帧 + 固定开销）
+  "warnings": []
+}
+```
+
+规则：
+
+1. 应用后**必须**通过 `validateDocument`；不通过返回 `422 INVALID_DOC`，**不落盘**。
+2. `changedItems` 由**指纹差**得出（`reason` 不参与指纹，改理由不触发重渲）。
+3. `affectedRanges` = 所有变更 item 的 `[from, from+durationInFrames)`，相邻/重叠合并；有转场的边界把前后各扩一镜。
+4. 版本号冲突 `409 VERSION_CONFLICT`，客户端需重新 GET 再提交。
+5. 未知 op / 非法路径 `400 BAD_OP`。
+
+## 四、出片：`POST /api/render`
+
+```jsonc
+// 请求
+{
+  "docId": "proj_1",
+  "version": 8,          // 可选：不传则用最新
+  "aspect": "9:16",      // 项目预设，必须与 doc.project.aspect 一致
+  "quality": "final"     // final | preview(0.5x)
+}
+```
+
+```jsonc
+// 202
+{ "jobId": "job_9f3a", "status": "queued" }
+```
+
+## 五、进度：`GET /api/jobs/:id`
+
+```jsonc
+{
+  "id": "job_9f3a",
+  "status": "rendering",           // queued|rendering|assembling|qc|done|failed
+  "progress": 0.62,
+  "stages": [
+    { "key": "clips",  "state": "done",    "detail": "渲 3 段（缓存命中 9 段）" },
+    { "key": "assemble","state": "running", "detail": "拼装中" },
+    { "key": "qc",     "state": "pending" }
+  ],
+  "output": null
+}
+```
+
+完成后 `output = { url, durationSec, sizeMB, qc: { total, items[] } }`。
+
+## 六、错误码
+
+| code | HTTP | 含义 | 客户端动作 |
+|---|---|---|---|
+| `DOC_NOT_FOUND` | 404 | 文档不存在 | 回列表 |
+| `VERSION_CONFLICT` | 409 | baseVersion 过期 | 重新 GET |
+| `INVALID_DOC` | 422 | 应用 ops 后校验失败 | 展示 `issues` |
+| `BAD_OP` | 400 | 未知 op / 非法路径 | 修正 ops |
+| `ASPECT_MISMATCH` | 400 | render 的 aspect 与文档不一致 | 用文档的 aspect |
+| `RENDER_BUSY` | 429 | 队列满 | 退避重试 |
+| `QC_FAILED` | 422 | 质检不过且已回退整片重渲仍失败 | 人工介入 |
+
+## 七、ops 语法
+
+| op | 语义 | 目标 |
+|---|---|---|
+| `set` | 有则覆盖，无则创建 | 任意路径 |
+| `replace` | 必须存在，否则报错 | 任意路径 |
+| `remove` | 删除字段或数组元素（数组会前移） | 任意路径 |
+| `append` | 向数组末尾追加 | 路径必须指向数组 |
+
+路径用 JSON Pointer：`/items/2/params/title`。
+
+## 八、契约测试（已实现部分）
+
+- ops：set / replace / remove / append / 非法路径 / 指纹稳定性（7 条）
+- document 校验：引用完整性 / 重叠 / 转场夹取 / kind params（11 条）
+
+HTTP 层尚未实现；建议 P1 用 `node:http` 起一个内存版，先跑通「GET → PATCH → 校验」闭环。
+
+## 九、未定
+
+| 项 | 说明 |
+|---|---|
+| 文档存储 | 内存 / JSON 文件 / SQLite，P1 定 |
+| 多人协作 | 暂不做；乐观锁已能防覆盖 |
+| 资产上传 | 复用旧后端 `/api/media/*` 还是重写，P1 定 |
+| 鉴权 | 内网先免 |
