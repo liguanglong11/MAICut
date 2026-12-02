@@ -13,3 +13,8 @@ remotion/.bundle/
 .npm-cache/
 .pnpm-store/
 remotion/.browser/
+.env
+.env.*
+!.env.example
+.venv/
+vendor/
