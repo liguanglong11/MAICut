@@ -67,7 +67,7 @@ const BgLayer: React.FC<{ item: any }> = ({ item }) => {
           style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale})` }}
         />
       )}
-      <AbsoluteFill style={{ backgroundColor: 'rgba(0,0,0,0.55)' }} />
+      {/* 压暗已烘焙进静帧（attach-broll），运行时不再叠加，省一层合成 */}
     </AbsoluteFill>
   );
 };

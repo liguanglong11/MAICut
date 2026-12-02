@@ -112,7 +112,13 @@ async function main() {
       const tmp = resolve('build', `${hit!.item.id}.mp4`);
       const bin = Buffer.from(await (await fetch(hit!.item.url)).arrayBuffer());
       writeFileSync(tmp, bin);
-      execFileSync(resolve('bin/ffmpeg'), ['-y', '-hide_banner', '-loglevel', 'error', '-ss', '1', '-i', tmp, '-frames:v', '1', '-q:v', '3', stillPath]);
+      // 720 宽 + 压暗烘焙：减少运行时合成层与解码成本
+      execFileSync(resolve('bin/ffmpeg'), [
+        '-y', '-hide_banner', '-loglevel', 'error',
+        '-ss', '1', '-i', tmp,
+        '-vf', 'scale=720:-2,eq=brightness=-0.30:saturation=0.92',
+        '-frames:v', '1', '-q:v', '4', stillPath,
+      ]);
     }
     bgItems.push({
       id: `bg${bgItems.length + 1}`,
