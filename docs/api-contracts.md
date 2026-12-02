@@ -178,3 +178,11 @@ HTTP 层尚未实现；建议 P1 用 `node:http` 起一个内存版，先跑通�
 - 每镜抽一帧与缓存片段比对，SSIM < 0.999 → 自动**退回全片渲染**
 - 校验项：帧数、时长、音轨存在与时长、抽帧 SSIM
 - 日志关键字：`QC pass ...` / `QC FAIL ...` / `QC fallback -> full render`
+
+### `GET /api/doc/:id/versions`（新增）
+返回该文档的历史版本号：`{ id, versions: [1,2,3] }`。
+
+### 持久化（2026-12-03）
+- 目录：`$MAICUT_DATA`（默认项目根 `data/`）
+- `data/docs/<id>.json` 当前版本；`data/history/<id>/v<n>.json` 版本快照（保留最近 20 个）
+- 写入用临时文件 + rename，原子替换；启动时懒加载，坏文件跳过

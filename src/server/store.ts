@@ -1,9 +1,25 @@
 /**
- * 内存版文档存储（P1-1）
+ * 文档存储（持久化版）
  *
- * 只做 P1 需要的：单进程、内存、乐观锁、指纹差、脏区间估算。
- * 持久化（SQLite/JSON）等 P1 后段再定。
+ * 落盘目录：`$MAICUT_DATA`（默认项目根 `data/`）
+ *   data/docs/<id>.json             当前版本
+ *   data/history/<id>/v<n>.json     版本快照（保留最近 20 个）
+ *
+ * 设计：
+ *   - 写入用「临时文件 + rename」保证原子性，避免半截 JSON
+ *   - 启动时懒加载全部文档；坏文件跳过并告警，不阻塞服务
+ *   - 内存 Map 仍是读路径缓存，写路径同步落盘
  */
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { join, resolve } from 'node:path';
 import { applyOps, documentFingerprints, type Op } from '../ops/apply.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
 
@@ -16,23 +32,102 @@ export type PatchResult = {
   estimatedMs: number;
 };
 
+const HISTORY_KEEP = 20;
 const docs = new Map<string, Entry>();
 let seq = 0;
+let loaded = false;
+
+function dataDir(): string {
+  return resolve(process.env.MAICUT_DATA ?? join(import.meta.dirname, '../..', 'data'));
+}
+const docsDir = () => join(dataDir(), 'docs');
+const histDir = (id: string) => join(dataDir(), 'history', id);
+
+function ensureLoaded() {
+  if (loaded) return;
+  loaded = true;
+  const dir = docsDir();
+  mkdirSync(dir, { recursive: true });
+  let files: string[] = [];
+  try {
+    files = readdirSync(dir).filter((f) => f.endsWith('.json') && !f.includes('.tmp'));
+  } catch {
+    return;
+  }
+  for (const f of files) {
+    try {
+      const e = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Entry;
+      if (!e?.id || !e?.doc) throw new Error('缺字段');
+      docs.set(e.id, e);
+      const n = Number(e.id.replace(/^doc_/, ''));
+      if (Number.isFinite(n)) seq = Math.max(seq, n);
+    } catch (err: any) {
+      console.warn(`[store] 跳过损坏文档 ${f}：${err?.message ?? err}`);
+    }
+  }
+}
+
+function atomicWrite(file: string, data: string) {
+  mkdirSync(join(file, '..'), { recursive: true });
+  const tmp = `${file}.tmp`;
+  writeFileSync(tmp, data);
+  renameSync(tmp, file);
+}
+
+function persist(entry: Entry) {
+  atomicWrite(join(docsDir(), `${entry.id}.json`), JSON.stringify(entry, null, 2));
+}
+
+function saveHistory(entry: Entry) {
+  const dir = histDir(entry.id);
+  mkdirSync(dir, { recursive: true });
+  atomicWrite(join(dir, `v${entry.version}.json`), JSON.stringify({ version: entry.version, updatedAt: entry.updatedAt, doc: entry.doc }, null, 2));
+
+  // 只保留最近 N 个
+  try {
+    const versions = readdirSync(dir)
+      .map((f) => Number((f.match(/^v(\d+)\.json$/) ?? [])[1]))
+      .filter((n) => Number.isFinite(n))
+      .sort((a, b) => a - b);
+    for (const v of versions.slice(0, Math.max(0, versions.length - HISTORY_KEEP))) {
+      rmSync(join(dir, `v${v}.json`), { force: true });
+    }
+  } catch {
+    /* 清理失败不影响主流程 */
+  }
+}
 
 export function createDoc(input: unknown): Entry {
+  ensureLoaded();
   const doc = validateDocument(input);
   const id = `doc_${++seq}`;
   const entry: Entry = { id, version: 1, doc, updatedAt: new Date().toISOString() };
   docs.set(id, entry);
+  persist(entry);
+  saveHistory(entry);
   return entry;
 }
 
 export function getDoc(id: string): Entry | undefined {
+  ensureLoaded();
   return docs.get(id);
 }
 
-export function listDocs(): Array<{ id: string; version: number }> {
-  return [...docs.values()].map((e) => ({ id: e.id, version: e.version }));
+export function listDocs(): Array<{ id: string; version: number; updatedAt: string }> {
+  ensureLoaded();
+  return [...docs.values()].map((e) => ({ id: e.id, version: e.version, updatedAt: e.updatedAt }));
+}
+
+export function listVersions(id: string): number[] {
+  ensureLoaded();
+  try {
+    return readdirSync(histDir(id))
+      .map((f) => Number((f.match(/^v(\d+)\.json$/) ?? [])[1]))
+      .filter((n) => Number.isFinite(n))
+      .sort((a, b) => a - b);
+  } catch {
+    return [];
+  }
 }
 
 /** 脏区间：变更 item 的 [from, from+dur)，相邻/重叠合并；有转场的边界把前镜也带上 */
@@ -43,12 +138,10 @@ export function dirtyRanges(doc: DocumentT, changedIds: Set<string>): Array<{ fr
   items.forEach((it, i) => {
     if (!changedIds.has(it.id)) return;
     spans.push({ from: it.from, to: it.from + it.durationInFrames - 1 });
-    // 该镜的入场转场：前一镜也在混合范围内
     if (it.transitionIn && i > 0 && items[i - 1].track === it.track) {
       const prev = items[i - 1];
       spans.push({ from: prev.from, to: prev.from + prev.durationInFrames - 1 });
     }
-    // 下一镜的入场转场引用了本镜
     const next = items[i + 1];
     if (next?.transitionIn && next.track === it.track) {
       spans.push({ from: next.from, to: next.from + next.durationInFrames - 1 });
@@ -66,6 +159,7 @@ export function dirtyRanges(doc: DocumentT, changedIds: Set<string>): Array<{ fr
 }
 
 export function patchDoc(id: string, baseVersion: number, ops: Op[]): PatchResult {
+  ensureLoaded();
   const entry = docs.get(id);
   if (!entry) throw Object.assign(new Error('文档不存在'), { code: 'DOC_NOT_FOUND', http: 404 });
   if (entry.version !== baseVersion) {
@@ -79,7 +173,6 @@ export function patchDoc(id: string, baseVersion: number, ops: Op[]): PatchResul
     throw Object.assign(new Error(e.message), { code: 'BAD_OP', http: 400 });
   }
 
-  // 应用后必须通过校验；不通过不落盘
   try {
     validateDocument(applied.doc);
   } catch (e: any) {
@@ -89,16 +182,25 @@ export function patchDoc(id: string, baseVersion: number, ops: Op[]): PatchResul
   const nextVersion = entry.version + 1;
   const updated: Entry = { ...entry, version: nextVersion, doc: applied.doc, updatedAt: new Date().toISOString() };
   docs.set(id, updated);
+  persist(updated);
+  saveHistory(updated);
 
   const ranges = dirtyRanges(updated.doc, new Set(applied.changedItems));
   const frames = ranges.reduce((a, r) => a + (r.to - r.from + 1), 0);
-  // 粗估：每段固定开销 4s（实测）+ 0.12s/帧
   const estimatedMs = ranges.length * 4000 + Math.round(frames * 120);
 
   return { version: nextVersion, changedItems: applied.changedItems, affectedRanges: ranges, estimatedMs };
 }
 
 export function fingerprintsOf(id: string) {
+  ensureLoaded();
   const e = docs.get(id);
   return e ? documentFingerprints(e.doc) : undefined;
+}
+
+/** 测试用：清空内存并重新从磁盘加载 */
+export function __resetStore() {
+  docs.clear();
+  seq = 0;
+  loaded = false;
 }

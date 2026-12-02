@@ -1,6 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
 import { createApiServer } from './http.js';
+import { __resetStore } from './store.js';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const dataDir = mkdtempSync(join(tmpdir(), 'maicut-http-'));
 
 const sample = (): any => ({
   version: '1.0',
@@ -19,6 +25,8 @@ let base = '';
 
 beforeAll(async () => {
   process.env.RENDER_DISABLED = '1';
+  process.env.MAICUT_DATA = dataDir;
+  __resetStore();
   server = createApiServer();
   await new Promise<void>((ok) => server.listen(0, '127.0.0.1', () => ok()));
   const addr = server.address() as any;
@@ -27,6 +35,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await new Promise<void>((ok) => server.close(() => ok()));
+  rmSync(dataDir, { recursive: true, force: true });
 });
 
 const post = (p: string, body: unknown) =>

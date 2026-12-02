@@ -13,7 +13,7 @@
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
-import { createDoc, getDoc, listDocs, patchDoc, fingerprintsOf, type Entry } from './store.js';
+import { createDoc, getDoc, listDocs, listVersions, patchDoc, fingerprintsOf, type Entry } from './store.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -68,6 +68,12 @@ export function createApiServer() {
         const body = await readBody(req);
         const e = createDoc(body.doc ?? body);
         return json(res, 201, shape(e));
+      }
+
+      const mVersions = path.match(/^\/api\/doc\/([^/]+)\/versions$/);
+      if (mVersions && req.method === 'GET') {
+        if (!getDoc(mVersions[1])) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        return json(res, 200, { id: mVersions[1], versions: listVersions(mVersions[1]) });
       }
 
       const mDoc = path.match(/^\/api\/doc\/([^/]+)$/);
