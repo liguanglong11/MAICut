@@ -1,0 +1,156 @@
+#!/usr/bin/env tsx
+/**
+ * P2 增量渲染：只渲改动镜头 + 拼装
+ *
+ * 用法：
+ *   tsx scripts/render-incremental.ts --doc ../build/doc.bg.json --vo ../build/vo --out ../frames/inc.mp4
+ *
+ * 流程：
+ *   1. 逐镜算指纹 → 缓存命中则复用 build/cache/<fp>.mp4
+ *   2. 未命中的镜头用 ShotClip 单独渲染（局部时间，不含音频）
+ *   3. concat 视频（流复制）
+ *   4. 音频混音（anullsrc + adelay + amix）→ wav
+ *   5. mux + 响度归一
+ */
+import { bundle } from '@remotion/bundler';
+import { renderMedia, selectComposition } from '@remotion/renderer';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { shotFingerprint } from '../../src/render/fingerprint.js';
+import { loudnorm } from '../../src/media/loudnorm.js';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+const ENTRY = join(ROOT, 'remotion/src/index.ts');
+const BUNDLE = join(ROOT, 'remotion/.bundle');
+const CHROME = join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell');
+const FFMPEG = join(ROOT, 'bin/ffmpeg');
+
+function arg(name: string, def?: string): string | undefined {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 ? process.argv[i + 1] : def;
+}
+
+type Stats = { shots: number; hits: number; renders: number; renderMs: number; concatMs: number; audioMs: number; muxMs: number };
+
+async function main() {
+  const docPath = arg('doc');
+  const outPath = arg('out');
+  if (!docPath || !outPath) throw new Error('用法：--doc <json> --vo <dir> --out <mp4>');
+  const doc: any = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+  const fps = doc.project?.fps ?? 30;
+  const width = doc.project?.width ?? 1080;
+  const height = doc.project?.height ?? 1920;
+
+  // 音频文件进 public
+  const voDir = arg('vo');
+  const publicDir = join(ROOT, 'remotion/public');
+  if (voDir) {
+    mkdirSync(join(publicDir, 'vo'), { recursive: true });
+    cpSync(resolve(voDir), join(publicDir, 'vo'), {
+      recursive: true,
+      filter: (src) => !src.includes('.') || /\.(wav|mp3|m4a)$/.test(src),
+    });
+  }
+
+  const cacheDir = resolve(arg('cache') ?? join(ROOT, 'build/cache'));
+  mkdirSync(cacheDir, { recursive: true });
+
+  const shots = (doc.items as any[]).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
+  if (!shots.length) throw new Error('没有镜头');
+
+  // 先看看命中了多少，全命中就不用起浏览器
+  const plan = shots.map((s) => ({ shot: s, fp: shotFingerprint(doc, s.id), file: join(cacheDir, `${shotFingerprint(doc, s.id)}.mp4`) }));
+  const missing = plan.filter((p) => !existsSync(p.file));
+
+  const stats: Stats = { shots: shots.length, hits: plan.length - missing.length, renders: 0, renderMs: 0, concatMs: 0, audioMs: 0, muxMs: 0 };
+
+  if (missing.length) {
+    rmSync(BUNDLE, { recursive: true, force: true });
+    const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
+    const browserExecutable = existsSync(CHROME) ? CHROME : null;
+
+    for (const p of missing) {
+      const t0 = Date.now();
+      const inputProps = { doc, shotId: p.shot.id };
+      const composition = await selectComposition({ serveUrl, id: 'ShotClip', inputProps, ...(browserExecutable ? { browserExecutable } : {}) });
+      await renderMedia({
+        composition,
+        serveUrl,
+        codec: 'h264',
+        pixelFormat: 'yuv420p',
+        colorSpace: 'bt709',
+        crf: 18,
+        outputLocation: p.file,
+        inputProps,
+        chromaticOptions: undefined,
+        chromiumOptions: { gl: 'swangle' },
+        muted: true,
+        ...(browserExecutable ? { browserExecutable } : {}),
+      } as any);
+      stats.renders += 1;
+      stats.renderMs += Date.now() - t0;
+      console.log(`  render ${p.shot.id}  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    }
+  }
+
+  // 视频拼装（流复制）
+  const listFile = join(cacheDir, 'concat.txt');
+  writeFileSync(listFile, plan.map((p) => `file '${p.file}'`).join('\n'));
+  const videoPath = join(cacheDir, 'video-only.mp4');
+  const tConcat = Date.now();
+  execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', videoPath]);
+  stats.concatMs = Date.now() - tConcat;
+
+  // 音频混音
+  const totalSec = shots.reduce((a, s) => a + s.durationInFrames, 0) / fps;
+  const audios = (doc.items as any[]).filter((i) => i.type === 'audio' && i.src);
+  const audioPath = join(cacheDir, 'mix.wav');
+  const tAudio = Date.now();
+  if (audios.length) {
+    // -t 必须作为 anullsrc 的「输入选项」放在 -i 之前，否则无限长 → 输出巨大 wav（踩过：5.2GB）
+    const inputs = ['-f', 'lavfi', '-t', String(totalSec), '-i', 'anullsrc=r=48000:cl=stereo'];
+    const filters: string[] = [];
+    const labels: string[] = ['[0:a]'];
+    audios.forEach((a, i) => {
+      inputs.push('-i', join(publicDir, a.src));
+      const ms = Math.round((a.from / fps) * 1000);
+      filters.push(`[${i + 1}:a]adelay=${ms}|${ms}[a${i + 1}]`);
+      labels.push(`[a${i + 1}]`);
+    });
+    const fc = `${filters.join(';')};${labels.join('')}amix=inputs=${labels.length}:normalize=0[aout]`;
+    execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', ...inputs, '-filter_complex', fc, '-map', '[aout]', '-c:a', 'pcm_s16le', '-t', String(totalSec), audioPath]);
+  }
+  stats.audioMs = Date.now() - tAudio;
+
+  // mux
+  const tMux = Date.now();
+  const outAbs = resolve(outPath);
+  mkdirSync(dirname(outAbs), { recursive: true });
+  if (audios.length && existsSync(audioPath)) {
+    execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-i', videoPath, '-i', audioPath, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', outAbs]);
+  } else {
+    execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-i', videoPath, '-c', 'copy', outAbs]);
+  }
+  stats.muxMs = Date.now() - tMux;
+
+  if (!process.argv.includes('--no-loudnorm')) {
+    const nr = loudnorm(outAbs);
+    if (nr.applied) {
+      const norm = outAbs.replace(/\.mp4$/, '.norm.mp4');
+      execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-i', norm, '-c', 'copy', outAbs]);
+      rmSync(norm, { force: true });
+      console.log(`loudnorm: ${nr.inputLUFS} → ${nr.outputLUFS} LUFS`);
+    }
+  }
+
+  console.log(`\n=== 增量渲染 ===`);
+  console.log(`镜头 ${stats.shots}｜缓存命中 ${stats.hits}｜重渲 ${stats.renders}（${(stats.renderMs / 1000).toFixed(1)}s）`);
+  console.log(`拼装 ${(stats.concatMs / 1000).toFixed(2)}s｜混音 ${(stats.audioMs / 1000).toFixed(2)}s｜mux ${(stats.muxMs / 1000).toFixed(2)}s`);
+  console.log(`mp4 -> ${outAbs}`);
+}
+
+main().catch((e) => {
+  console.error('INCREMENTAL FAILED:', e?.stack ?? e);
+  process.exit(1);
+});

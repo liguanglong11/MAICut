@@ -3,6 +3,7 @@ import { Composition } from 'remotion';
 import { Clip, type ClipProps } from './Clip';
 import { Film, totalFramesOf } from './Film';
 import { renderItem } from './renderItem';
+import { ShotClip, shotFrames } from './ShotClip';
 
 const FPS = 30;
 const W = 1080;
@@ -41,6 +42,23 @@ export const Root: React.FC = () => (
         fps: FPS,
         width: W,
         height: H,
+      })}
+    />
+
+    {/* 单镜片段：增量渲染的基本单位（局部时间） */}
+    <Composition
+      id="ShotClip"
+      component={ShotClip as any}
+      durationInFrames={90}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{ doc: null, shotId: '' } as any}
+      calculateMetadata={({ props }: any) => ({
+        durationInFrames: shotFrames(props?.doc, props?.shotId),
+        fps: props?.doc?.project?.fps ?? FPS,
+        width: props?.doc?.project?.width ?? W,
+        height: props?.doc?.project?.height ?? H,
       })}
     />
 
