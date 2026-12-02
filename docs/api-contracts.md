@@ -134,3 +134,40 @@ HTTP 层尚未实现；建议 P1 用 `node:http` 起一个内存版，先跑通�
 | 多人协作 | 暂不做；乐观锁已能防覆盖 |
 | 资产上传 | 复用旧后端 `/api/media/*` 还是重写，P1 定 |
 | 鉴权 | 内网先免 |
+
+---
+
+## 变更（2026-12-03）：P2 增量渲染接口
+
+### `POST /api/render`
+请求体新增 `voDir`（可选，配音 wav 目录；默认不传则仅渲画面）。
+
+真正开始渲染：任务入队（串行），立即返回 `202`。
+
+### `GET /api/jobs/:id`
+```json
+{
+  "id": "job_1",
+  "status": "queued|rendering|done|failed",
+  "progress": 0.6,
+  "stages": [{ "key": "clips", "state": "running", "detail": "渲染 s3" }],
+  "output": { "file": "/abs/path/job_1.mp4" }
+}
+```
+
+### `GET /api/jobs`（新增）
+返回全部任务列表。
+
+### `GET /api/jobs/:id/file`（新增）
+返回成片 `video/mp4`（流式），未完成时 `404 OUTPUT_NOT_READY`。
+
+### 实测
+| 场景 | 耗时 |
+|---|---|
+| 冷启动（4 镜全渲） | 81s |
+| 无改动（4 镜全命中） | 5s |
+| 改 1 镜 | 22s |
+
+### 注意
+- `PATCH /api/doc/:id` 的版本字段是 `baseVersion`（不是 `version`）。
+- 渲染在子进程里跑（`remotion/scripts/render-incremental.ts`），崩溃不影响 API。

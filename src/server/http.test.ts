@@ -18,6 +18,7 @@ let server: Server;
 let base = '';
 
 beforeAll(async () => {
+  process.env.RENDER_DISABLED = '1';
   server = createApiServer();
   await new Promise<void>((ok) => server.listen(0, '127.0.0.1', () => ok()));
   const addr = server.address() as any;
@@ -93,7 +94,7 @@ describe('内存版三接口', () => {
     const { jobId } = (await ok.json()) as any;
     const j = (await (await fetch(`${base}/api/jobs/${jobId}`)).json()) as any;
     expect(j.status).toBe('queued');
-    expect(j.note).toContain('P1-2');
+    expect(j.stages[0].detail).toContain('RENDER_DISABLED');
 
     const bad = await post('/api/render', { docId: created.id, aspect: '16:9' });
     expect(bad.status).toBe(400);

@@ -164,6 +164,9 @@ const CompositeItem = ItemBase.extend({
 const VideoItem = ItemBase.extend({
   type: z.literal('video'),
   assetId: z.string().min(1),
+  /** 远程/local 地址（素材服务或 public 相对路径）；有它渲染器直接取 */
+  src: z.string().optional(),
+  trimIn: z.number().min(0).default(0),
   fit: z.enum(['cover', 'contain']).default('cover'),
   focus: NormPair.optional(),
   muted: z.boolean().default(true), // 默认静音：避免与 VO 打架
@@ -172,6 +175,8 @@ const VideoItem = ItemBase.extend({
 const ImageItem = ItemBase.extend({
   type: z.literal('image'),
   assetId: z.string().min(1),
+  /** 图片地址（public 相对路径或远程 URL） */
+  src: z.string().optional(),
   fit: z.enum(['cover', 'contain']).default('cover'),
   focus: NormPair.optional(),
 });
@@ -217,6 +222,8 @@ const CaptionItem = ItemBase.extend({
 const AudioItem = ItemBase.extend({
   type: z.literal('audio'),
   assetId: z.string().min(1),
+  /** 音频地址（public 相对路径或远程 URL） */
+  src: z.string().optional(),
   volume: z.number().min(0).max(2).default(1),
   fadeInSec: z.number().min(0).max(5).default(0),
   fadeOutSec: z.number().min(0).max(5).default(0),

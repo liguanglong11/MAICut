@@ -12,20 +12,11 @@
  * 出片暂未接渲染管线：job 停在 queued 并带 note（P1-2 接 ASR/排镜/渲染）。
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createReadStream, statSync } from 'node:fs';
 import { createDoc, getDoc, listDocs, patchDoc, fingerprintsOf, type Entry } from './store.js';
 
-type Job = {
-  id: string;
-  docId: string;
-  version: number;
-  status: 'queued' | 'rendering' | 'assembling' | 'qc' | 'done' | 'failed';
-  progress: number;
-  stages: Array<{ key: string; state: string; detail?: string }>;
-  output: unknown;
-  note?: string;
-};
-
-const jobs = new Map<string, Job>();
+import type { RenderJob } from './render.js';
+import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
 let jobSeq = 0;
 
 function json(res: ServerResponse, code: number, body: unknown) {
@@ -107,29 +98,35 @@ export function createApiServer() {
         if (body.aspect && body.aspect !== e.doc.project.aspect) {
           return json(res, 400, { code: 'ASPECT_MISMATCH', error: `render.aspect=${body.aspect} 与文档 ${e.doc.project.aspect} 不一致` });
         }
-        const job: Job = {
-          id: `job_${++jobSeq}`,
-          docId: e.id,
-          version: e.version,
-          status: 'queued',
-          progress: 0,
-          stages: [
-            { key: 'clips', state: 'pending' },
-            { key: 'assemble', state: 'pending' },
-            { key: 'qc', state: 'pending' },
-          ],
-          output: null,
-          note: '出片管线未接（P1-2：ASR → 排镜 → clip 渲染 → 拼装）',
-        };
-        jobs.set(job.id, job);
+        const job = enqueueRender(e.id, e.version, e.doc, {
+          voDir: typeof body.voDir === 'string' ? body.voDir : undefined,
+        });
         return json(res, 202, { jobId: job.id, status: job.status });
       }
 
       const mJob = path.match(/^\/api\/jobs\/([^/]+)$/);
       if (mJob && req.method === 'GET') {
-        const j = jobs.get(mJob[1]);
+        const j = getJob(mJob[1]);
         if (!j) return json(res, 404, { code: 'JOB_NOT_FOUND', error: '任务不存在' });
         return json(res, 200, j);
+      }
+
+      if (path === '/api/jobs' && req.method === 'GET') {
+        return json(res, 200, { jobs: listJobs() });
+      }
+
+      const mFile = path.match(/^\/api\/jobs\/([^/]+)\/file$/);
+      if (mFile && req.method === 'GET') {
+        const f = jobFile(mFile[1]);
+        if (!f) return json(res, 404, { code: 'OUTPUT_NOT_READY', error: '成片还没生成' });
+        const st = statSync(f);
+        res.writeHead(200, {
+          'Content-Type': 'video/mp4',
+          'Content-Length': st.size,
+          'Content-Disposition': `inline; filename="${mFile[1]}.mp4"`,
+          'Access-Control-Allow-Origin': '*',
+        });
+        return createReadStream(f).pipe(res);
       }
 
       return json(res, 404, { code: 'NOT_FOUND', error: `未知路径：${req.method} ${path}` });

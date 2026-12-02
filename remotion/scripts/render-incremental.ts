@@ -18,6 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { shotFingerprint } from '../../src/render/fingerprint.js';
+import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -37,7 +38,8 @@ async function main() {
   const docPath = arg('doc');
   const outPath = arg('out');
   if (!docPath || !outPath) throw new Error('用法：--doc <json> --vo <dir> --out <mp4>');
-  const doc: any = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+  // 统一规范化：CLI 传原始 JSON、API 传已校验的 doc，Zod 默认值必须一致，否则指纹对不上
+  const doc: any = validateDocument(JSON.parse(readFileSync(resolve(docPath), 'utf8')));
   const fps = doc.project?.fps ?? 30;
   const width = doc.project?.width ?? 1080;
   const height = doc.project?.height ?? 1920;
