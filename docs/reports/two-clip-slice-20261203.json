@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-03T10:03:26+08:00",
+  "clips": 6,
+  "framesPerClip": 60,
+  "totalFrames": 360,
+  "edited": 4,
+  "timings": {
+    "clipMs": [7044, 7337, 7062, 7198, 6962, 7258],
+    "clipAvgMs": 7144,
+    "assembleAMs": 38,
+    "assembleAMode": "copy",
+    "sliceAMs": 42899,
+    "editOneRenderMs": 7281,
+    "editOneTotalMs": 7314,
+    "assembleBMs": 33,
+    "fullFilmMs": 31075
+  },
+  "ssim": {
+    "A_vs_B": 0.996919,
+    "A_vs_C": 0.999925
+  },
+  "incrementalRatio": 0.2354,
+  "theoreticalRatio": 0.1667,
+  "_note": "在 docker/nas 4 核、swangle 软渲染、Chrome Headless Shell 157 上实测。未启用浏览器复用。"
+}
