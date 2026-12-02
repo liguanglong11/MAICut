@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { DocumentT } from '../schema/document.js';
 import { relativeWords, splitSentences } from './sentences.js';
+import { stripFillers } from '../text/fillers.js';
 import type { Sentence, Word } from './types.js';
 
 export type TalkingIngestOptions = {
@@ -14,6 +15,8 @@ export type TalkingIngestOptions = {
   aspect?: '9:16' | '16:9' | '1:1' | '4:5';
   title?: string;
   maxChars?: number;
+  /** 字幕层去气口（默认开；不动时间轴） */
+  stripFillers?: boolean;
 };
 
 const hashOf = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 16);
@@ -51,6 +54,11 @@ export function buildTalkingDocument(words: Word[], opts: TalkingIngestOptions):
       muted: true,
       reason: `第 ${i + 1} 句（${s.to - s.from >= 0 ? ((s.to - s.from).toFixed(2) + 's') : '?'}）`,
     });
+    // 字幕层去气口：只删显示文本里的口水词，from/to 仍用原句（时间轴不变）
+    const cleaned = opts.stripFillers === false ? s.words : stripFillers(s.words).words;
+    const capWords = cleaned.length ? cleaned : s.words;
+    const capText = capWords.length ? capWords.map((w) => w.w).join('') : s.text;
+
     captionItems.push({
       id: `c${i + 1}`,
       type: 'caption',
@@ -61,8 +69,8 @@ export function buildTalkingDocument(words: Word[], opts: TalkingIngestOptions):
         {
           from: 0,
           to: +Math.max(0.001, s.to - s.from).toFixed(3),
-          text: s.text,
-          words: relativeWords(s),
+          text: capText,
+          words: relativeWords({ ...s, words: capWords, text: capText }),
         },
       ],
     });
