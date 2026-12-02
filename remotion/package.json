@@ -1,0 +1,23 @@
+{
+  "name": "@maicut/remotion",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "MAICUT 渲染器（Remotion）—— 先用最小 Clip 验证链路，再逐步迁入 18 镜型",
+  "scripts": {
+    "still": "tsx scripts/render-clip-still.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -9,3 +9,7 @@ bin/ffmpeg*
 .DS_Store?
 *.log
 frames/
+remotion/.bundle/
+.npm-cache/
+.pnpm-store/
+remotion/.browser/

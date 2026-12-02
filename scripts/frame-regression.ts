@@ -134,9 +134,10 @@ function selftest() {
 }
 
 function renderOne(c: Case, renderer: string, out: string): void {
-  if (!c.cfg) throw new Error(`case ${c.id} 还没有 cfg（status=pending）`);
+  // 有的渲染器不需要 cfg（例如最小 Clip 静帧），模板里不含 {cfg} 就放行
+  if (renderer.includes('{cfg}') && !c.cfg) throw new Error(`case ${c.id} 还没有 cfg（status=pending）`);
   const cmd = renderer
-    .replaceAll('{cfg}', c.cfg)
+    .replaceAll('{cfg}', String(c.cfg ?? ''))
     .replaceAll('{shot}', String(c.shot))
     .replaceAll('{frame}', String(c.frame))
     .replaceAll('{out}', out);
@@ -165,10 +166,11 @@ function run() {
   let skip = 0;
   const rows: string[] = ['case                        SSIM    结果'];
 
+  const needsCfg = o.renderer.includes('{cfg}');
   for (const c of selected) {
     const basePath = join(BASE, `${c.id}.png`);
-    if (o.mode === 'check' && (!c.cfg || !existsSync(basePath))) { skip++; continue; }
-    if (o.mode === 'record' && !c.cfg) { skip++; continue; }
+    if (needsCfg && !c.cfg) { skip++; continue; }
+    if (o.mode === 'check' && !existsSync(basePath)) { skip++; continue; }
 
     const out = join(FRAMES, `${c.id}.png`);
     try {

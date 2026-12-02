@@ -5,10 +5,10 @@
     "width": 1080,
     "height": 1920,
     "kind": "title",
-    "cfg": null,
+    "cfg": "clip-default",
     "shot": 0,
     "frame": 30,
-    "status": "pending"
+    "status": "recorded"
   },
   {
     "id": "9x16__still_kenburns",

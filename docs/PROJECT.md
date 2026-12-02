@@ -1,6 +1,6 @@
 # MAICUT · 开发总纲（唯一入口）
 
-> **最后更新：2026-12-03**　｜　**当前阶段：P0 进行中**（schema v0 初稿 / 帧回归就绪）　｜　维护人：lead
+> **最后更新：2026-12-03**　｜　**当前阶段：P0 进行中**（schema v0 / 帧回归已接真渲染器）　｜　维护人：lead
 >
 > 新会话 / 新 Agent / 隔天回来：**只读这一个文件就能继续开发。**
 > 读完直接看【6. 下一步】开始干活，干完回来更新本文件。
@@ -102,7 +102,7 @@
 | P0-4 | 三接口契约：`GET/PATCH /api/doc`、`POST /api/render` | 前端可对接 | ☐ |
 | P0-5 | **前端源码获取**（`public/index.html` 那套分镜台） | 拿到或确认拿不到 | ⚠ 阻塞 |
 | P0-6 | 素材服务接入（8899 只读索引） | 能列目录 + 抽样本 | ☑ |
-| P0-7 | **7 天垂直播片**：两镜 → 改一镜 → 只渲一镜 → 拼装 | SSIM ≥0.999、增量 ≤ 全片/3 | ◐ 帧回归骨架就绪（36 例矩阵 + SSIM 自检通过），待接渲染器 |
+| P0-7 | **7 天垂直播片**：两镜 → 改一镜 → 只渲一镜 → 拼装 | SSIM ≥0.999、增量 ≤ 全片/3 | ◐ **真渲染器已接通**：record/check 跑通；改文案 → SSIM 0.9687 触发失败（链路有效）；待做两镜切片 |
 
 **P0 门禁**：P0-2/3/7 全绿才进 P1。P0-5 拿不到则改计划（自建壳，工期 +3 周）。
 
@@ -152,6 +152,9 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | 渲染器包 `remotion/` 建成（Remotion 4.0.539 + React 19），最小 `Clip` composition | 可渲真帧 |
+| 2026-12-03 | Chrome Headless Shell 157 从 npmmirror 落地（`remotion/.browser/`，官方源太慢） | 渲染不卡下载 |
+| 2026-12-03 | 第一张真基线帧 `baseline/9x16__title.png` record 通过；改文案可触发 0.9687 失败 | P0-7 链路成立 |
 | 2026-12-03 | 开发环境就绪：git 仓库、ffmpeg 7.0.2（`bin/`）、tsx/vitest/tsc、node_modules | 可开始写代码 |
 | 2026-12-03 | `src/schema/document.ts` v0 落地（Zod，7 测试通过） | P0-2 进入 ◐ |
 | 2026-12-03 | 帧回归骨架落地：36 例矩阵（18 镜型×2 画幅）+ SSIM 自检 | P0-7 进入 ◐ |
@@ -183,6 +186,10 @@
 ### 代码结构（2026-12-03 起）
 
 ```
+remotion/                   Remotion 渲染器包（4.0.539 + React 19）
+remotion/src/Clip.tsx       最小 Clip（纯代码，不依赖素材）
+remotion/scripts/render-clip-still.ts  渲单帧（bundle 缓存 + 指定 Chrome）
+remotion/.browser/          Chrome Headless Shell 157（不入 git）
 src/schema/document.ts      document schema v0（Zod，唯一字段真源）
 src/schema/document.test.ts  7 条校验测试
 scripts/frame-regression.ts  帧回归：--selftest / --record / --check
@@ -198,9 +205,17 @@ bin/ffmpeg, bin/ffprobe      静态版 7.0.2
 npx tsc --noEmit                              # 类型检查
 npx vitest run                                # 单测
 npx tsx scripts/frame-regression.ts --selftest   # 验证 SSIM 链路
-npx tsx scripts/frame-regression.ts --record --renderer '<cmd {cfg}:{shot}:{frame}:{out}>'
-npx tsx scripts/frame-regression.ts --check  --renderer '<同上>'
+# 渲一帧（真渲染器）
+cd remotion && npx tsx scripts/render-clip-still.ts --out ../frames/x.png --frame 30
+
+# 帧回归（record/check）
+R='npx tsx remotion/scripts/render-clip-still.ts --out {out} --frame {frame}'
+npx tsx scripts/frame-regression.ts --record --renderer "$R"
+npx tsx scripts/frame-regression.ts --check  --renderer "$R"
 ```
+
+**Chrome**：`remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell`（157.0.8080.0，npmmirror 镜像）。
+脚本会自动使用；也可用 `--chrome` 或 `CHROME_PATH` 覆盖。
 
 | 项 | 值 |
 |---|---|
