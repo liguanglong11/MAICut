@@ -111,7 +111,7 @@
 | 编号 | 任务 | 验收 | 状态 |
 |---|---|---|---|
 | P1-1 | 内存版三接口（GET/PATCH/render/jobs） | 24 测试通过 + 联调 smoke | ☑ |
-| P1-2 | 真实口播视频 → ASR 词级 → 按句切镜 | 一句一镜、startAt 误差 <50ms | ☐ |
+| P1-2 | 真实口播视频 → ASR 词级 → 按句切镜 | 一句一镜、startAt 误差 <50ms | ◐ **词级 → 按句切镜 → document 已完成**（`src/ingest/`，33 测试）；ASR 适配层待接（本地 SenseVoice 模型在，缺运行时） |
 | P1-3 | `director` 规则排镜 → document | 8 条判据全过 | ☐ |
 | P1-4 | 整片渲染 → 出片 | 60s 片 ≤12 分钟 | ☐ |
 | P1-5 | 用 eval 工具打分 | 基线可对比 | ☐ |
@@ -149,13 +149,14 @@
 
 ## 6. 下一步（当前唯一动作）
 
-> **做 P1-2：真实口播视频 → ASR 词级 → 按句切镜。**
-> 1. 从素材服务（8899）挑一条带人声的片段，或让用户给一条。
-> 2. 接 ASR（服务端 /api/asr/ark 或本地模型）拿 words[{w,from,to}]。
-> 3. 按句切镜：一句一镜，`from/durationInFrames` 由词时间戳算。
-> 4. 产出 document（composite/talking 最小集）→ 过 `validateDocument`。
+> **P1 下一步二选一（建议先 A）：**
 >
-> 完成标准：一句一镜、镜起点与首词时间戳误差 <50ms。
+> **A. 接 ASR（补齐 P1-2）** —— 三选一：
+>   1. 本地 SenseVoice（`/root/.dsh/speech-to-text/sensevoice/models`，231MB ONNX 已在，需装 `sherpa-onnx` 运行时；无词级时间戳，用 Silero VAD 切句）
+>   2. 云端 ARK（旧服务 `/api/asr/ark`，需要密钥）
+>   3. 先不接，用 `docs/samples/words.sample.json` 继续
+>
+> **B. 做 P1-3：`director` 规则排镜 → document** —— 不依赖 ASR，用样例词时间就能跑。
 >
 > **P0 遗留**：P0-3 基准集 0/20、P0-5 新前端包 —— 等外部输入，不阻塞 P1。
 
@@ -165,6 +166,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **P1-2 半程**：词级时间 → 按句切镜 → document（字幕相对词时间）；CLI `scripts/ingest-talking.ts` + 样例；端到端 POST 201 | ASR 适配层待接 |
 | 2026-12-03 | **P1-1 完成**：内存版三接口（GET/PATCH /api/doc、POST /api/render、GET /api/jobs）+ 6 条 HTTP 测试；联调通过（create→patch→render） | P1 进入 ◐ |
 | 2026-12-03 | **P0-4 契约完成**：GET/PATCH/render 三接口 + ops 语法 + 错误码；ops 应用与指纹已实现（7 测试） | P0-4 ☑ |
 | 2026-12-03 | **P0-3 工具完成**：`scripts/eval-video.ts` 音频/画面/编码三维度打分；基准集待补 | P0-3 ◐ |
