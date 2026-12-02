@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 导演剪辑工具 · 技术路线与进度（2026-12-02）</title>
+<style>
+:root{
+  --paper:#f7f4ee; --ink:#1c1a17; --ink2:#4a453d; --mut:#7d766a;
+  --line:#ddd6c8; --line2:#c9c0ae;
+  --warn:#b3402c; --ok:#3d6b52; --amber:#a8761c;
+  --code:#f1ece1;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  padding:0 20px 80px;
+}
+.wrap{max-width:880px;margin:0 auto}
+header.top{padding:48px 0 28px;border-bottom:3px double var(--line2)}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px;letter-spacing:-.3px}
+.sub{color:var(--ink2);font-size:16px;margin:0}
+.meta{margin-top:16px;font-size:13px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.meta b{color:var(--ink2);font-weight:600}
+
+nav.toc{margin:28px 0 0;padding:16px 18px;background:#fffdf8;border:1px solid var(--line);border-radius:8px}
+nav.toc p{margin:0 0 8px;font-size:13px;color:var(--mut);letter-spacing:.05em}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:32px;font-size:14px;line-height:2}
+nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+nav.toc a:hover{border-bottom-color:var(--line2);color:var(--ink)}
+
+section{padding:40px 0 8px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-size:23px;margin:0 0 6px;letter-spacing:-.2px}
+h2 .n{color:var(--warn);font-weight:700;margin-right:10px}
+h3{font-size:17px;margin:28px 0 10px;color:var(--ink)}
+h3::before{content:"";display:inline-block;width:6px;height:6px;background:var(--warn);margin-right:9px;vertical-align:middle;border-radius:1px}
+p{margin:0 0 14px}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:22px}
+
+.quote{border-left:3px solid var(--line2);padding:2px 0 2px 16px;color:var(--ink2);font-size:15px;margin:0 0 18px}
+.quote b{color:var(--ink)}
+
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 14px}
+.card h4{margin:0 0 6px;font-size:15px}
+.card p:last-child{margin-bottom:0}
+.card .k{font-size:12px;color:var(--mut);letter-spacing:.05em}
+
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--mut)}
+
+.tblwrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf8}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f2ece0;font-weight:600;font-size:13px;color:var(--ink2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ok);font-weight:600}
+.fail{color:var(--warn);font-weight:600}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:0 0 18px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+p code,li code,td code{background:var(--code);padding:1px 5px;border-radius:3px;border:1px solid var(--line)}
+
+.flow{display:flex;flex-direction:column;gap:0;margin:0 0 18px}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .idx{flex:0 0 30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .body{flex:1}
+.step .body b{display:block;font-size:15px;margin-bottom:2px}
+.step .body span{font-size:14px;color:var(--ink2)}
+
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;border:1px solid var(--line2);color:var(--ink2);margin:0 6px 6px 0;white-space:nowrap}
+.pill.hot{border-color:var(--warn);color:var(--warn)}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+
+.callout{border:1px solid var(--warn);background:#fbf1ee;border-radius:8px;padding:14px 18px;margin:0 0 18px}
+.callout p:last-child{margin-bottom:0}
+.callout .tag{font-size:12px;font-weight:700;color:var(--warn);letter-spacing:.06em;display:block;margin-bottom:4px}
+
+.goodbox{border:1px solid var(--ok);background:#f0f5f1;border-radius:8px;padding:14px 18px;margin:0 0 18px}
+.goodbox p:last-child{margin-bottom:0}
+.goodbox .tag{font-size:12px;font-weight:700;color:var(--ok);letter-spacing:.06em;display:block;margin-bottom:4px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+@media(max-width:639px){.grid2{grid-template-columns:1fr}}
+
+footer{margin-top:48px;padding-top:24px;border-top:3px double var(--line2);font-size:13px;color:var(--mut)}
+footer p{margin:0 0 6px}
+
+@media(max-width:639px){
+  body{padding:0 14px 60px;font-size:15px}
+  header.top{padding:32px 0 22px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+  nav.toc{position:static;background:none;backdrop-filter:none;padding:12px 0;border:none;border-top:1px solid var(--line);border-radius:0}
+  nav.toc ol{columns:1;font-size:14px}
+  section{padding:32px 0 8px}
+  table{min-width:0;font-size:13px}
+  th,td{padding:8px 9px}
+  pre{font-size:12px}
+}
+
+@media print{
+  body{background:#fff;font-size:11pt;padding:0}
+  nav.toc{display:none}
+  section{padding:14px 0;break-inside:auto}
+  h2,h3{break-after:avoid}
+  .tblwrap{overflow:visible;border-color:#bbb}
+  table{min-width:0}
+  .tblwrap,tr,.card,pre,.step{break-inside:avoid}
+  pre{background:#f1ece1;color:#1c1a17;border:1px solid #d9d2c4}
+  a{color:#1c1a17;border-bottom:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>AI 导演剪辑工具<br>技术路线与开发进度</h1>
+  <p class="sub">一份说清「它现在能干什么、里面怎么搭的、卡在哪、接下来往哪走」的说明。</p>
+  <div class="meta">
+    <span><b>版本</b> v492（线上）／ v493（待发）</span>
+    <span><b>日期</b> 2026-12-02</span>
+    <span><b>代码</b> 1,070 个文件 / 7.7MB</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <p>目录</p>
+  <ol>
+    <li><a href="#s1">这东西现在能干什么</a></li>
+    <li><a href="#s2">整体架构：六层</a></li>
+    <li><a href="#s3">四类输入通道</a></li>
+    <li><a href="#s4">18 种镜头 + 12 种卡片</a></li>
+    <li><a href="#s5">七段流水线：从一句话到一条片</a></li>
+    <li><a href="#s6">8 条判据：自己给自己打分</a></li>
+    <li><a href="#s7">实测：一条真片子的体检数</a></li>
+    <li><a href="#s8">开发进度</a></li>
+    <li><a href="#s9">已知短板</a></li>
+    <li><a href="#s10">未来方向</a></li>
+    <li><a href="#s11">代码包</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">01</span>这东西现在能干什么</h2>
+  <p class="lead">你给它一段话、或者一段真人口播的视频，它自己排出分镜、配上画面、加字幕加卡片，最后渲染成一条竖版短视频。</p>
+
+  <p>中间只有一道人工闸门：分镜台。它把「准备怎么剪」摊开给你看，你逐镜改，确认了才出片。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="k">已经能跑通的</span>
+      <h4>从输入到成片，一条链走完</h4>
+      <p>四类输入都接得上，18 种镜头、12 种卡片、逐词高亮字幕、转场、运镜、音效、BGM 全部在渲染端能画出来。一条 60 秒的片子，一次渲染约 8–12 分钟。</p>
+    </div>
+    <div class="card">
+      <span class="k">还没跑通的</span>
+      <h4>「怎么剪」这层判断</h4>
+      <p>画得出，但排得不好。该配图的没配、卡片把字幕又抄了一遍。渲染层不缺能力，缺的是「把话翻译成镜头语言」那一层。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">核心判断</span>
+    <p>这套东西的瓶颈不在「能不能画」，在<b>「画什么」</b>。渲染端该有的特效、动画、卡片、转场、运镜全都有了；缺的是从一句话推导出「这里该用一个什么样的镜头」的那套规则。</p>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">02</span>整体架构：六层</h2>
+  <p class="lead">从上到下六层，每层只干一件事，层与层之间只靠一份 JSON 传话。</p>
+
+  <div class="flow">
+    <div class="step"><div class="idx">1</div><div class="body"><b>输入层</b><span>收四类东西：文案、图片、口播视频、配音。收完统一成一份「原始素材清单」。</span></div></div>
+    <div class="step"><div class="idx">2</div><div class="body"><b>内容层</b><span>把话洗干净、切成句。去掉「那个、就是说」这类口水词，按标点断句，一句一镜。切完人工确认一次文案。</span></div></div>
+    <div class="step"><div class="idx">3</div><div class="body"><b>分镜层</b><span>给每一句配一个镜头：用什么镜型、多长、配哪张图、要不要上卡片、卡片写什么。输出一份分镜 JSON。</span></div></div>
+    <div class="step"><div class="idx">4</div><div class="body"><b>视觉层</b><span>按分镜 JSON 决定画面长什么样：卡片摆哪、字多大、字幕怎么高亮、加什么特效和转场。</span></div></div>
+    <div class="step"><div class="idx">5</div><div class="body"><b>闸门层</b><span>两道：人看的分镜台（逐镜可改），机器跑的 8 条判据（自动挑毛病）。</span></div></div>
+    <div class="step"><div class="idx">6</div><div class="body"><b>渲染层</b><span>按帧渲染，一帧一帧画出来，最后编码成 MP4，传到云端给一个 30 天有效的链接。</span></div></div>
+  </div>
+
+  <h3>为什么这么切</h3>
+  <p>因为每一层都能单独换。想让「排镜更聪明」，只动第 3 层；想让「卡片更好看」，只动第 4 层；渲染引擎换掉，上面五层一行不用改。</p>
+  <p>现在的问题几乎全在第 3 层和第 5 层 —— 这也是为什么「加新特效」没用，得改判断规则。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">03</span>四类输入通道</h2>
+  <p class="lead">四条路，可以只走一条，也可以叠着走。实际页面上的原文就是这样写的。</p>
+
+  <div class="tblwrap">
+  <table>
+    <caption class="k" style="text-align:left;padding:10px 12px 0;color:var(--mut);font-size:12px">四类输入通道（摘自线上入口页原文）</caption>
+    <thead><tr><th scope="col">通道</th><th scope="col">给什么</th><th scope="col">它怎么处理</th><th scope="col">必须吗</th></tr></thead>
+    <tbody>
+      <tr><td><b>① 文案</b></td><td>一段文字</td><td>一句话一个镜头。写多长都行，按句号 / 问号 / 感叹号 / 分号 / 换行自动切开，一句一镜。有文案就能一路生成到分镜台。</td><td class="fail">最重要</td></tr>
+      <tr><td><b>③ 图片</b></td><td>改造前 / 改造后的照片</td><td>镜头按顺序轮流用这些图；遇到「前后对比」那句会自动挑两张做成滑杆对比。</td><td>可选</td></tr>
+      <tr><td><b>④ 口播视频</b></td><td>真人出镜那段（建议 20MB 内）</td><td>没写文案也行 —— 上传后自动识别里面的说话内容，再按语义排分镜。</td><td>可选</td></tr>
+      <tr><td><b>⑤ 配音 / 语音</b></td><td>录音 MP3 / WAV / M4A，可多选</td><td>一段一段选，自动按顺序接到音轨上（第 1 段从 0 秒开始，后面接着前一段结尾）。</td><td>可选</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>四类里只有①是硬要求。其余三类是「有就更好」：有图能配图，有口播视频能自动转文字，有配音能用真人声音。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">04</span>18 种镜头 + 12 种卡片</h2>
+  <p class="lead">镜型决定这一镜「怎么拍」，卡片决定这一镜「上面压什么字」。两个是分开的，可以组合。</p>
+
+  <h3>18 种镜型</h3>
+  <p>按功能分四组：</p>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">组</th><th scope="col">镜型</th><th scope="col">干什么用</th></tr></thead>
+    <tbody>
+      <tr><td>真人</td><td><code>talking</code> <code>pip</code></td><td>口播主讲、口播小窗叠在画面上</td></tr>
+      <tr><td>大字</td><td><code>bignews</code> <code>bigword</code> <code>kinetic</code> <code>title</code> <code>reveal</code></td><td>一句狠话砸屏、逐字蹦出、开场标题、逐条揭晓</td></tr>
+      <tr><td>图表</td><td><code>chart</code> <code>stat</code> <code>datacard</code> <code>compare</code> <code>timeline</code> <code>diagram</code> <code>formula</code></td><td>柱状折线、单个大数、数据卡、左右对比、时间轴、结构图、公式</td></tr>
+      <tr><td>版式</td><td><code>slide</code> <code>fontspec</code> <code>wavespec</code> <code>rhythm</code> <code>still_kenburns</code></td><td>PPT 式整页、字体样张、声波、节奏条、静图缓慢推拉</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>其中 <code>pip</code> 严格说不是「内容镜型」，是叠在别的镜头上的一层装饰（口播小窗）。所以内容镜型是 18 种。</p>
+
+  <h3>12 种卡片版式</h3>
+  <p>卡片是压在画面上的那块字。全库真实用过 402 张卡，按用量排：</p>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">版式</th><th scope="col">用量</th><th scope="col">长相</th></tr></thead>
+    <tbody>
+      <tr><td><code>big_dark</code></td><td class="num">150</td><td>深底大标题 + 若干条目，最大户</td></tr>
+      <tr><td><code>list</code></td><td class="num">45</td><td>竖排列表（老卡）</td></tr>
+      <tr><td><code>quote_dark</code></td><td class="num">41</td><td>引语 + 金黄横线</td></tr>
+      <tr><td><code>overlay_tag</code></td><td class="num">24</td><td>角落小标签</td></tr>
+      <tr><td><code>sell</code></td><td class="num">21</td><td>卖点卡</td></tr>
+      <tr><td><code>overlay_giant</code> / <code>overlay_title</code></td><td class="num">17 / 16</td><td>超大号字 / 大标题</td></tr>
+      <tr><td><code>data</code> / <code>compare</code> / <code>paper_note</code> / <code>paper_big</code></td><td class="num">9 / 7 / 7 / 3</td><td>数据卡、对比卡、便签纸、大纸张</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="goodbox">
+    <span class="tag">一个好消息</span>
+    <p>用量最大的 <code>big_dark</code>（150 张）读 16 个字段，是全部版式里最全的 —— <b>零丢字段</b>。最常用的那个没偷工减料。</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">05</span>七段流水线：从一句话到一条片</h2>
+  <p class="lead">这七段是实际跑的，不是设计图。每一段都有对应代码。</p>
+
+  <div class="flow">
+    <div class="step"><div class="idx">1</div><div class="body"><b>拆条</b><span>把整段话按标点切成句子，去掉口水词，标出哪句是钩子、哪句是卖点、哪句是收尾。</span></div></div>
+    <div class="step"><div class="idx">2</div><div class="body"><b>排镜</b><span>每句定一个镜型和一个时长。这一步是整套东西的大脑，也是最弱的一环。</span></div></div>
+    <div class="step"><div class="idx">3</div><div class="body"><b>配素材</b><span>给每个镜头找图：先按关键词在素材库里找，找不到再用语义相似度兜底。全库 403 条素材、358 条已入池。</span></div></div>
+    <div class="step"><div class="idx">4</div><div class="body"><b>排版</b><span>算卡片摆哪、字多大、会不会撞到脸、会不会压到别的东西。全部按归一化坐标算，跟画幅无关。</span></div></div>
+    <div class="step"><div class="idx">5</div><div class="body"><b>字幕与音轨</b><span>逐词时间戳、逐词高亮、配音拼接、BGM 选取。这一段目前最薄。</span></div></div>
+    <div class="step"><div class="idx">6</div><div class="body"><b>逐帧渲染</b><span>用 Remotion 一帧一帧画。1080×1920、30 帧/秒，60 秒的片子 = 1,800 帧。</span></div></div>
+    <div class="step"><div class="idx">7</div><div class="body"><b>编码上传</b><span>ffmpeg 编码成 H.264 + AAC，上传到云端对象存储，给一个 30 天有效的链接。</span></div></div>
+  </div>
+
+  <h3>一道人工闸门卡在第 5 段和第 6 段之间</h3>
+  <p>分镜台（线上 v4.26）。它把「准备怎么剪」摊开：每镜的镜型、时长、配图、卡片文案、字幕。你可以逐镜改，改完点确认才进渲染。</p>
+  <p>这道闸门很重要 —— 因为第 2 段（排镜）现在还不够聪明，人得看一眼。但它也有个问题：<b>它只能改，不能提建议</b>。看到一个不合适的镜头，你得自己想「该换成什么」。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">06</span>8 条判据：自己给自己打分</h2>
+  <p class="lead">出片前机器自己过 8 条，每条有明确阈值。全部有代码、有行号。</p>
+
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">编号</th><th scope="col">判什么</th><th scope="col">标准</th><th scope="col">v7 实测</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>单镜别太长</td><td>非口播 ≤6 秒 / 口播 ≤12 秒</td><td class="pass">过</td></tr>
+      <tr><td>R2</td><td>节奏别拖</td><td>镜头时长中位数 ≤4.5 秒</td><td class="pass">过</td></tr>
+      <tr><td>R3</td><td>版式镜别太少</td><td>版式镜时长占非口播 ≥35%</td><td class="pass">过</td></tr>
+      <tr><td>R4</td><td>卡片别太少</td><td>带卡镜占比 ≥20%</td><td class="pass">过</td></tr>
+      <tr><td>R5</td><td>画面别太死</td><td>有运镜或特效的镜 ≥30%</td><td class="fail">不过 · 2/14 = 14.3%</td></tr>
+      <tr><td>R6</td><td>别连着同一个花样</td><td>同镜型连续 ≤2 镜</td><td class="fail">不过 · 有两处连 3–4 镜</td></tr>
+      <tr><td>R7</td><td>每个决定都得有理由</td><td>决策理由覆盖率 100%</td><td class="pass">过</td></tr>
+      <tr><td>R8</td><td>卡片别和字幕说同一句</td><td>重复 ≥4 个字算违例</td><td class="fail">不过 · 4 处</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <span class="tag">这条必须说清楚</span>
+    <p>这 8 条现在<b>只报不拦</b>。代码里写得很明白：<code>不拦出片，_gate.code 已记录</code>。</p>
+    <p>所以 v7 那条片子是带着 2 条不达标、4 处卡片重复出片的。机器知道有问题，但没权拦。</p>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">07</span>实测：一条真片子的体检数</h2>
+  <p class="lead">拿 v7 那条 59.4 秒、14 个镜头的成片，一帧一帧量出来的。不是估的。</p>
+
+  <h3>画面</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">量什么</th><th scope="col">数</th><th scope="col">说明</th></tr></thead>
+    <tbody>
+      <tr><td>亮度跨度</td><td class="num">31 → 223（中位 84）</td><td>跨 7 倍，全片像两套片子拼起来</td></tr>
+      <tr><td>低对比「平段」占比</td><td class="num fail">39%</td><td>近四成时间画面是灰的、没层次</td></tr>
+      <tr><td>四角装饰层</td><td class="num fail">全程开</td><td>左上「AI 导演 — AI EDIT GUIDE」、左下时间码一直在跑，像剪辑软件界面</td></tr>
+      <tr><td>口播小窗</td><td class="num pass">正常</td><td>成片里是真人画面。体检时看到的深红告警框，是离线验版式工具渲出来的假象（它不跑抽帧那一段）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>声音</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">量什么</th><th scope="col">数</th><th scope="col">说明</th></tr></thead>
+    <tbody>
+      <tr><td>整体响度</td><td class="num pass">-14.04 LUFS（峰值 -2.16）</td><td>达标。响度归一做了，而且是两遍做的，误差 0.04</td></tr>
+      <tr><td>接近静音的时间</td><td class="num fail">18.7% = 11.1 秒</td><td>根因是配乐全部找不到文件 —— 配置里写的路径多了一层目录，11 条配乐 11 条都是坏的</td></tr>
+      <tr><td>音量硬跳</td><td class="num fail">194 处</td><td>配音、音效之间是帧级硬切，没有淡入淡出</td></tr>
+      <tr><td>真静音（-45dB 以下）</td><td class="num pass">0 处</td><td>这条是好的</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <span class="tag">这里我先判错过一次</span>
+    <p>最早看「平均音量偏小 + 18.7% 静音 + 194 处硬跳」，判成「音频层根本没做混音」。<b>实测之后这条判断是错的</b>：响度归一做了，而且做得很准（-14.04，目标 -14，误差 0.04）。</p>
+    <p>真因是另一件事：<b>配乐全部找不到文件</b>。配置里写 <code>assets/bgm/lib/xxx.mp3</code>，实际文件在 <code>assets/bgm/xxx.mp3</code> —— 多了一层目录，11 条配乐 11 条都是坏的。配乐播不出来，静音的地方就真空着。</p>
+    <p>修起来最简单：改 11 条路径 + 1 行同步清单，<b>不用动任何渲染代码</b>。</p>
+  </div>
+
+  <h3>内容</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">问题</th><th scope="col">实例</th></tr></thead>
+    <tbody>
+      <tr><td>卡片把字幕又抄一遍</td><td>卡片写「拍照非常出片自带流量并且」，底部字幕写「拍照非常出片自带流量」—— 同一个形状，卡片=字幕砍掉尾巴</td></tr>
+      <tr><td>字幕是断句残片</td><td>「规划这个商业规划会让你具备一个」「去做短视频你什么都不用管我们」—— 全以「一个/这个/我们」结尾，语法不通</td></tr>
+      <tr><td>背景图上的中文是假字</td><td>PPT 式那一镜的背景是 AI 画的，上面七个词没一个是对的：「售后炋持」「退购赏」「客服支特」「合食钜层」「泉捱离」「数据动効层」「KEY DAI METRISS」</td></tr>
+      <tr><td>同一镜上叠了六层</td><td>背景图 + 卡片 + 大字 + 字幕 + 小窗 + 四角装饰，全压在一帧上</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">08</span>开发进度</h2>
+  <p class="lead">按「能不能真的用起来」分，不按写了多少行代码分。</p>
+
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">模块</th><th scope="col">状态</th><th scope="col">说明</th></tr></thead>
+    <tbody>
+      <tr><td>四类输入</td><td class="pass">能用</td><td>文案 / 图片 / 口播视频 / 配音，四条路都通</td></tr>
+      <tr><td>拆条</td><td class="pass">能用</td><td>按标点切句稳定；按语法切句还没做（这是字幕残片的根）</td></tr>
+      <tr><td>排镜</td><td class="fail">能用但不好</td><td>能排出结构，但镜型选择、素材匹配、卡片文案都偏机械</td></tr>
+      <tr><td>素材库</td><td class="amber">403 条，不够用</td><td>「门店 / 门面 / 店铺 / 橱窗 / 招牌 / 连锁 / 加盟 / 开业 / 剪彩 / 收银台 / 货架」全部 0 条</td></tr>
+      <tr><td>18 种镜型</td><td class="pass">全部能画</td><td>有渲染帧为证</td></tr>
+      <tr><td>12 种卡片</td><td class="pass">全部能画</td><td>4 处丢字段，去重后只 4 个独立内容，不影响主体</td></tr>
+      <tr><td>分镜台（人工闸门）</td><td class="pass">已上线</td><td>v4.26，逐镜可改</td></tr>
+      <tr><td>8 条判据</td><td class="amber">能算，但不拦</td><td>只报告不阻止出片</td></tr>
+      <tr><td>渲染</td><td class="pass">稳定</td><td>60 秒片子约 8–12 分钟，成功率正常</td></tr>
+      <tr><td>响度归一</td><td class="pass">已达标</td><td>-14.04 LUFS，误差 0.04，两遍做的</td></tr>
+      <tr><td>配乐</td><td class="fail">全部 404</td><td>11 条路径都多一层目录。改数据即可，不用动代码</td></tr>
+      <tr><td>段间淡化</td><td class="fail">没做</td><td>帧级硬切，全片 194 处音量跳变</td></tr>
+      <tr><td>口播小窗</td><td class="pass">正常</td><td>成片里是真人画面</td></tr>
+      <tr><td>横版</td><td class="amber">能渲，没验</td><td>抽帧永远按竖版裁，横版工程会二次裁切</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><b>一句话进度</b>：从「一句话」到「一条片子」这条路已经通了，能天天出片。但从「能出片」到「出得像样」，还差最后一段 —— 判断层和声音层。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="n">09</span>已知短板</h2>
+  <p class="lead">按「修了能带来多大变化」排，不按难易排。</p>
+
+  <h3>P0 · 直接影响观感，必须先修</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">问题</th><th scope="col">现状</th><th scope="col">怎么修</th></tr></thead>
+    <tbody>
+      <tr><td>配乐全部找不到文件</td><td>11 条配乐 11 条路径都多一层目录，全片无配乐，18.7% 时间是真空的</td><td>改 11 条路径 + 1 行同步清单。不用动渲染代码，改完静音直接消失</td></tr>
+      <tr><td>段间硬切没淡化</td><td>全片 194 处音量硬跳</td><td>配音、音效之间加 50–100ms 交叉淡化</td></tr>
+      <tr><td>背景图中文是假字</td><td>PPT 式那一镜七个词全错</td><td>这类背景不能交给 AI 画。改用代码画（项目里已经有画图表、画时间轴、画结构图的路子，只是 PPT 那型没走）</td></tr>
+      <tr><td>重排后没人比对</td><td>重排一次，问题从 1 条变 14 条，没有任何一行代码发现，片子照出</td><td>重排前后比一次硬指标条数，变多了就拦下并提示。注意只比硬指标，告警项不算</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>P1 · 影响内容质量</h3>
+  <ul>
+    <li><b>卡片文案不是提炼，是抄字幕。</b>卡片本该把这句话压成四个字，现在是把字幕砍掉尾巴再写一遍。根子在「卡片文案由谁生成」—— 现在是直接从字幕截。</li>
+    <li><b>字幕按时间切，不按语法切。</b>语音转写忠实于「他说到哪」，不忠实于「一句说完没有」，所以切出一堆半句。</li>
+    <li><b>四角装饰层默认开。</b>左上品牌、左下时间码一直在，像剪辑软件界面。关掉零副作用（实测卡片位置一像素没变）。</li>
+    <li><b>判据只报不拦。</b>知道有问题还是出片。要么改成拦，要么把不达标的原因直接写进分镜台让人看见。</li>
+    <li><b>运镜覆盖率 14.3%。</b>R5 判据要求 30%，实际一半都不到，画面偏死。</li>
+  </ul>
+
+  <h3>P2 · 影响覆盖面和一致性</h3>
+  <ul>
+    <li><b>素材库缺口大。</b>门店、门面、店铺、橱窗、招牌、连锁、加盟、开业、剪彩、收银台、货架 —— 这些词在库里一条都没有。</li>
+    <li><b>素材是横图，竖版用时会被裁掉左右各 34%。</b>403 条里 33% 是横图，居中裁、左右各丢 34% —— 这是裁切策略问题，不是数据问题。元数据里那个宽高字段 28.5% 不准（分母 130），但<b>真正方向标反的只有 2 条</b>，其余只是分辨率标低一档，不影响裁切。所以这条该修的是「裁切按不按主体」，不是「补元数据」。</li>
+    <li><b>字幕字号偏小。</b>配置里写死 24px，实际该是 63–77px。根因是横版模板搬到竖版画布时，折算公式算出一个两头不靠的中间值（607.5）—— 14 个模板全是横版，没有一个是竖版。</li>
+    <li><b>纸底版式上字幕看不见。</b>米色纸上压白字和金黄字，对比度 1.05–1.2:1。只影响 10 个镜头（占全盘 0.2%），但命中率 100%。</li>
+    <li><b>横版没验过。</b>抽帧永远是竖版尺寸，横版工程会裁两次。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>未来方向</h2>
+  <p class="lead">三件事，按顺序做。第一件不做完，后面两件做了也白做。</p>
+
+  <h3>第一件：把「判断层」补起来（最要紧）</h3>
+  <p>现在这套东西的短板不在画不出，在不知道画什么。具体是三个判断缺规则：</p>
+  <ol>
+    <li><b>这句话该配什么画面？</b>现在是关键词匹配 + 语义相似度兜底，两个都只能覆盖很小一部分。真正要的是「这句话在讲什么动作 / 什么场景 / 什么情绪」，然后去库里找对应的。</li>
+    <li><b>这句话该不该上卡片？卡片写什么？</b>现在是「有卡就上，卡文从字幕截」。要改成「这句话里有没有一个值得单独拎出来的数字 / 对比 / 步骤」，有才上，上的话压成四个字。</li>
+    <li><b>这个镜头该多长？</b>现在基本按字数估。要按信息密度：一句话里三个信息点就该拆成三镜。</li>
+  </ol>
+  <p>这三条补上，画面「元素少、排布不合理、看着 low」这三个毛病会一起好转 —— 因为它们的根是同一个。</p>
+
+  <h3>第二件：把「声音层」补起来</h3>
+  <p>这块最简单、见效最快，一天能做完：响度归一 + 交叉淡化 + BGM 垫 + 自动压 BGM。做完之后「音效不好」这条直接消掉一大半。</p>
+
+  <h3>第三件：把「判据」从报告变成闸门</h3>
+  <p>8 条判据现在只报不拦。下一步应该是：不达标的片子不出，或者至少把「哪里不达标、为什么」直接写到分镜台上，让人一眼看到该改哪。</p>
+  <p>再往后，判据该能反过来指导排镜 —— 不是「排完了检查」，是「排的时候就避开」。这一步做完，「重排」才有意义。</p>
+
+  <div class="goodbox">
+    <span class="tag">为什么先做判断层</span>
+    <p>因为渲染端已经是完整的。18 种镜型、12 种卡片、转场、运镜、音效、字幕，全都能画。现在加新特效的边际收益接近零 —— <b>不是能力不够，是不知道什么时候该用哪个</b>。</p>
+  </div>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>代码包</h2>
+  <p class="lead">全部源码打成一个包，7.7MB，1,070 个文件。不含素材、不含成片、不含任何密钥。</p>
+
+  <div class="card">
+    <span class="k">下载</span>
+    <h4><a href="https://www.coze.cn/s/0L-39DnN65Q/" target="_blank" rel="noopener noreferrer">AI导演剪辑工具_源码包_20261202.tar.gz</a></h4>
+    <p>7.7 MB · 1,070 个文件 · 解压后自带一份说明（<code>AI导演剪辑工具_源码包_说明.md</code>），写了目录结构、怎么跑起来、关键文件在哪、以及这份包里故意没放什么。</p>
+  </div>
+
+  <h3>包里的目录</h3>
+  <pre><code>01_渲染器/
+  rs_build/
+    src/          ← 18 种镜型、12 种卡版式、字幕、四角装饰、口播小窗
+    *.js          ← 排镜引擎（plan.js 是核心）+ 字段校验
+    package.json  ← 依赖清单（Remotion 4.0.x）
+  tools/          ← 离线渲单帧工具（验版式用，不跑全片）
+
+02_线上服务/
+  render_probe/
+    server.js     ← 线上主服务（接口 + 任务队列 + 抽帧 + 渲染调度）
+    lib/          ← 素材匹配、向量检索、字段校验
+    scripts/      ← 运维脚本
+    templates/    ← 页面模板
+    data/         ← 素材索引与配方
+
+03_拆片/tools/    ← 拆片、打标、语音转写、人脸、深度 工具链
+05_设计/          ← 前端页面设计稿
+07_运维/          ← 体检报告、发版单、诊断记录</code></pre>
+
+  <h3>想改什么，改哪里</h3>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th scope="col">想改</th><th scope="col">改哪个文件</th></tr></thead>
+    <tbody>
+      <tr><td>排镜规则、判据阈值</td><td><code>01_渲染器/rs_build/plan.js</code></td></tr>
+      <tr><td>12 种卡片版式</td><td><code>01_渲染器/rs_build/src/cards2.tsx</code></td></tr>
+      <tr><td>字幕与逐词高亮</td><td><code>01_渲染器/rs_build/src/components.tsx</code>（Subtitle）</td></tr>
+      <tr><td>四角装饰层</td><td><code>01_渲染器/rs_build/src/components.tsx</code>（Hud）+ <code>cornerInset.ts</code></td></tr>
+      <tr><td>口播小窗</td><td><code>01_渲染器/rs_build/src/pip.tsx</code></td></tr>
+      <tr><td>镜型分派</td><td><code>01_渲染器/rs_build/src/kind-render.tsx</code></td></tr>
+      <tr><td>素材匹配</td><td><code>02_线上服务/render_probe/lib/broll-match.js</code> + <code>broll-vec.js</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>包里没有的东西</h3>
+  <ul>
+    <li><b>素材库</b>（8.5 GB）和配方库（9.1 GB）—— 体积太大，且换机器要重新入库</li>
+    <li><b>成片和历史打包</b> —— 同上</li>
+    <li><b>依赖包和构建产物</b> —— 按 <code>package.json</code> 重新装即可</li>
+    <li><b>所有密钥</b> —— 配置文件里带密钥的那份已剔除，需要自己配</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>这份文档的事实来源</b>：全部数字来自 2026-12-02 对线上 v7 成片的逐帧体检（<code>07_运维/v7成片逐帧体检_20261202.md</code>，十三节，1,013 行）、对 <code>plan.js</code> / <code>cards2.tsx</code> / <code>pip.tsx</code> / <code>server.js</code> 的逐行核对、以及全库 251 份配置 4,942 个镜头的普查。没有估算值。</p>
+  <p>文档生成时间 2026-12-02。版本 v492（线上）／ v493（待发）。</p>
+  <p style="margin-top:14px"><b>订正记录（同日 22:35 修订）</b>：①「音频层没做混音」判断有误 —— 响度归一已达标（-14.04 LUFS），真因是配乐路径全错导致全片无 BGM；②「口播小窗 12/14 镜挂红框」判断有误 —— 成片里小窗是真人画面，红框是离线验版式工具的假象；③「重排是从零重掷」改为「重排后无人比对」。三处均已按代码实测与成片实测改写。④「素材元数据 46.8% 错、该废掉宽高字段」改为「28.5% 不准，但方向错只有 2 条，该修的是裁切策略不是元数据」（渲染器补测 304→384 条后推翻原结论）。</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+下载源包.tar.gz
+下载源包/
+bin/ffmpeg*
+*.mp4
+*.mov
+*.webm
+.DS_Store
+.DS_Store?
+*.log
+frames/
