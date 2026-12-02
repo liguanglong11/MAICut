@@ -1,0 +1,102 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Server } from 'node:http';
+import { createApiServer } from './http.js';
+
+const sample = (): any => ({
+  version: '1.0',
+  source: { type: 'talking' },
+  project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+  tracks: [{ id: 't_video', type: 'video', z: 10 }],
+  assets: {},
+  items: [
+    { id: 'i1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind: 'bigword', params: { lines: [{ text: 'A' }] } },
+    { id: 'i2', type: 'composite', track: 't_video', from: 90, durationInFrames: 90, kind: 'bigword', params: { lines: [{ text: 'B' }] } },
+  ],
+});
+
+let server: Server;
+let base = '';
+
+beforeAll(async () => {
+  server = createApiServer();
+  await new Promise<void>((ok) => server.listen(0, '127.0.0.1', () => ok()));
+  const addr = server.address() as any;
+  base = `http://127.0.0.1:${addr.port}`;
+});
+
+afterAll(async () => {
+  await new Promise<void>((ok) => server.close(() => ok()));
+});
+
+const post = (p: string, body: unknown) =>
+  fetch(base + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const patch = (p: string, body: unknown) =>
+  fetch(base + p, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+describe('内存版三接口', () => {
+  it('健康检查', async () => {
+    const r = await fetch(base + '/health');
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ ok: true });
+  });
+
+  it('创建 → 读取 → 版本号为 1', async () => {
+    const c = await post('/api/doc', { doc: sample() });
+    expect(c.status).toBe(201);
+    const created = (await c.json()) as any;
+    const g = await fetch(`${base}/api/doc/${created.id}`);
+    const got = (await g.json()) as any;
+    expect(got.version).toBe(1);
+    expect(got.durationFrames).toBe(180);
+    expect(Object.keys(got.fingerprints)).toHaveLength(2);
+  });
+
+  it('PATCH 成功：版本 +1，只报被改的 item 与区间', async () => {
+    const created = (await (await post('/api/doc', { doc: sample() })).json()) as any;
+    const r = await patch(`/api/doc/${created.id}`, {
+      baseVersion: 1,
+      ops: [{ op: 'set', path: '/items/1/params/lines/0/text', value: '改过' }],
+    });
+    expect(r.status).toBe(200);
+    const out = (await r.json()) as any;
+    expect(out.version).toBe(2);
+    expect(out.changedItems).toEqual(['i2']);
+    expect(out.affectedRanges).toEqual([{ from: 90, to: 179 }]);
+    expect(out.estimatedMs).toBeGreaterThan(0);
+  });
+
+  it('PATCH 版本过期 → 409', async () => {
+    const created = (await (await post('/api/doc', { doc: sample() })).json()) as any;
+    const r = await patch(`/api/doc/${created.id}`, {
+      baseVersion: 99,
+      ops: [{ op: 'set', path: '/items/0/params/lines/0/text', value: 'x' }],
+    });
+    expect(r.status).toBe(409);
+    expect(((await r.json()) as any).code).toBe('VERSION_CONFLICT');
+  });
+
+  it('PATCH 后校验不过 → 422，且不落盘', async () => {
+    const created = (await (await post('/api/doc', { doc: sample() })).json()) as any;
+    const r = await patch(`/api/doc/${created.id}`, {
+      baseVersion: 1,
+      ops: [{ op: 'set', path: '/items/0/track', value: 't_nope' }],
+    });
+    expect(r.status).toBe(422);
+    const after = (await (await fetch(`${base}/api/doc/${created.id}`)).json()) as any;
+    expect(after.version).toBe(1); // 未被写入
+  });
+
+  it('POST /api/render 建任务；aspect 不一致 → 400', async () => {
+    const created = (await (await post('/api/doc', { doc: sample() })).json()) as any;
+    const ok = await post('/api/render', { docId: created.id });
+    expect(ok.status).toBe(202);
+    const { jobId } = (await ok.json()) as any;
+    const j = (await (await fetch(`${base}/api/jobs/${jobId}`)).json()) as any;
+    expect(j.status).toBe('queued');
+    expect(j.note).toContain('P1-2');
+
+    const bad = await post('/api/render', { docId: created.id, aspect: '16:9' });
+    expect(bad.status).toBe(400);
+    expect(((await bad.json()) as any).code).toBe('ASPECT_MISMATCH');
+  });
+});

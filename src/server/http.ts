@@ -1,0 +1,151 @@
+/**
+ * 内存版 HTTP 服务（P1-1）
+ *
+ * GET    /health
+ * GET    /api/doc/:id
+ * POST   /api/doc            （建文档，便于联调）
+ * PATCH  /api/doc/:id        {baseVersion, ops[]}
+ * POST   /api/render         {docId, version?, aspect?, quality?}
+ * GET    /api/jobs/:id
+ * GET    /api/docs
+ *
+ * 出片暂未接渲染管线：job 停在 queued 并带 note（P1-2 接 ASR/排镜/渲染）。
+ */
+import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createDoc, getDoc, listDocs, patchDoc, fingerprintsOf, type Entry } from './store.js';
+
+type Job = {
+  id: string;
+  docId: string;
+  version: number;
+  status: 'queued' | 'rendering' | 'assembling' | 'qc' | 'done' | 'failed';
+  progress: number;
+  stages: Array<{ key: string; state: string; detail?: string }>;
+  output: unknown;
+  note?: string;
+};
+
+const jobs = new Map<string, Job>();
+let jobSeq = 0;
+
+function json(res: ServerResponse, code: number, body: unknown) {
+  const s = JSON.stringify(body);
+  res.writeHead(code, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(s),
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET,POST,PATCH,OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  });
+  res.end(s);
+}
+
+async function readBody(req: IncomingMessage): Promise<any> {
+  const chunks: Buffer[] = [];
+  for await (const c of req) chunks.push(c as Buffer);
+  const raw = Buffer.concat(chunks).toString('utf8');
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw Object.assign(new Error('bad json'), { code: 'BAD_JSON', http: 400 });
+  }
+}
+
+function shape(e: Entry) {
+  return {
+    id: e.id,
+    version: e.version,
+    doc: e.doc,
+    fingerprints: fingerprintsOf(e.id),
+    durationFrames: (e.doc.items as any[]).reduce((a, it) => Math.max(a, it.from + it.durationInFrames), 0),
+  };
+}
+
+export function createApiServer() {
+  return createHttpServer(async (req, res) => {
+    if (req.method === 'OPTIONS') return json(res, 204, {});
+    const url = new URL(req.url ?? '/', 'http://localhost');
+    const path = url.pathname;
+
+    try {
+      if (path === '/health') return json(res, 200, { ok: true });
+
+      if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
+
+      if (path === '/api/doc' && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = createDoc(body.doc ?? body);
+        return json(res, 201, shape(e));
+      }
+
+      const mDoc = path.match(/^\/api\/doc\/([^/]+)$/);
+      if (mDoc) {
+        const id = mDoc[1];
+        if (req.method === 'GET') {
+          const e = getDoc(id);
+          if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+          return json(res, 200, shape(e));
+        }
+        if (req.method === 'PATCH') {
+          const body = await readBody(req);
+          if (!Number.isInteger(body.baseVersion)) {
+            return json(res, 400, { code: 'BAD_OP', error: '缺少 baseVersion' });
+          }
+          if (!Array.isArray(body.ops) || !body.ops.length) {
+            return json(res, 400, { code: 'BAD_OP', error: 'ops 必须是非空数组' });
+          }
+          const r = patchDoc(id, body.baseVersion, body.ops);
+          return json(res, 200, r);
+        }
+      }
+
+      if (path === '/api/render' && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(String(body.docId ?? ''));
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        if (body.aspect && body.aspect !== e.doc.project.aspect) {
+          return json(res, 400, { code: 'ASPECT_MISMATCH', error: `render.aspect=${body.aspect} 与文档 ${e.doc.project.aspect} 不一致` });
+        }
+        const job: Job = {
+          id: `job_${++jobSeq}`,
+          docId: e.id,
+          version: e.version,
+          status: 'queued',
+          progress: 0,
+          stages: [
+            { key: 'clips', state: 'pending' },
+            { key: 'assemble', state: 'pending' },
+            { key: 'qc', state: 'pending' },
+          ],
+          output: null,
+          note: '出片管线未接（P1-2：ASR → 排镜 → clip 渲染 → 拼装）',
+        };
+        jobs.set(job.id, job);
+        return json(res, 202, { jobId: job.id, status: job.status });
+      }
+
+      const mJob = path.match(/^\/api\/jobs\/([^/]+)$/);
+      if (mJob && req.method === 'GET') {
+        const j = jobs.get(mJob[1]);
+        if (!j) return json(res, 404, { code: 'JOB_NOT_FOUND', error: '任务不存在' });
+        return json(res, 200, j);
+      }
+
+      return json(res, 404, { code: 'NOT_FOUND', error: `未知路径：${req.method} ${path}` });
+    } catch (e: any) {
+      const http = e?.http ?? 500;
+      return json(res, http, { code: e?.code ?? 'INTERNAL', error: String(e?.message ?? e) });
+    }
+  });
+}
+
+/* 直接运行：tsx src/server/http.ts --port 8902 */
+if (process.argv[1]?.endsWith('http.ts')) {
+  const i = process.argv.indexOf('--port');
+  const port = i >= 0 ? Number(process.argv[i + 1]) : 8902;
+  const server = createApiServer();
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`api listening on http://127.0.0.1:${port}`);
+  });
+}
