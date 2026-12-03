@@ -1,0 +1,58 @@
+/**
+ * 静态托管我们自己的编辑器页面（web/）
+ *
+ * 只白名单几个路径，避免目录穿越；API 仍走 /api/*。
+ */
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { extname, join, normalize, resolve } from 'node:path';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+const WEB = resolve(import.meta.dirname, '../../web');
+const STILLS = resolve(import.meta.dirname, '../../remotion/public/still');
+
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8',
+};
+
+export const WEB_FILES = ['/editor.html', '/app.css', '/app.js'];
+
+/** 命中并已响应则返回 true */
+export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
+  if (req.method !== 'GET') return false;
+  const p = pathname === '/' ? '/editor.html' : pathname;
+
+  // 预览用的 B-roll 静帧
+  if (p.startsWith('/still/')) {
+    const f = normalize(join(STILLS, p.slice('/still/'.length)));
+    if (!f.startsWith(STILLS) || !existsSync(f) || !statSync(f).isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('not found');
+      return true;
+    }
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=300', 'Access-Control-Allow-Origin': '*' });
+    createReadStream(f).pipe(res);
+    return true;
+  }
+
+  if (!WEB_FILES.includes(p)) return false;
+
+  const file = normalize(join(WEB, p));
+  if (!file.startsWith(WEB) || !existsSync(file) || !statSync(file).isFile()) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('not found');
+    return true;
+  }
+
+  res.writeHead(200, {
+    'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
+    'Cache-Control': 'no-cache',
+    'Access-Control-Allow-Origin': '*',
+  });
+  createReadStream(file).pipe(res);
+  return true;
+}

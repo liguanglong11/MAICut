@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAICut · 分镜台</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">MAICut <span>分镜台</span></div>
+  <select id="docSelect" class="sel" title="选择文档"></select>
+  <div class="spacer"></div>
+  <span id="meta" class="meta"></span>
+  <button id="renderBtn" class="btn">出片</button>
+</header>
+
+<main class="grid">
+  <section class="panel preview-panel">
+    <div class="panel-h">预览 <span id="previewHint" class="hint"></span></div>
+    <div class="stage-wrap">
+      <div id="stage" class="stage">
+        <div id="bg" class="bg"></div>
+        <div id="card" class="card"></div>
+        <div id="sub" class="sub"></div>
+      </div>
+    </div>
+    <div id="shotMeta" class="shot-meta"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">镜头 <span id="shotCount" class="hint"></span></div>
+    <div id="shots" class="shots"></div>
+  </section>
+
+  <aside class="panel side">
+    <div class="panel-h">合规检查</div>
+    <div id="compliance" class="compliance">加载中…</div>
+
+    <div class="panel-h" style="margin-top:18px">出片</div>
+    <div id="jobBox" class="jobbox">
+      <div class="hint">点「出片」开始；只重渲改过的镜头。</div>
+    </div>
+    <a id="download" class="dl" target="_blank" style="display:none">下载成片</a>
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

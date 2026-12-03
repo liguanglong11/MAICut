@@ -15,6 +15,7 @@ import { createServer as createHttpServer, type IncomingMessage, type ServerResp
 import { createReadStream, statSync } from 'node:fs';
 import { createDoc, getDoc, listDocs, listVersions, patchDoc, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
+import { serveWeb } from './static.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -61,6 +62,9 @@ export function createApiServer() {
     const path = url.pathname;
 
     try {
+      // 我们的编辑器页面（同源托管，避免 CORS）
+      if (serveWeb(req, res, path)) return;
+
       if (path === '/health') return json(res, 200, { ok: true });
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
@@ -76,6 +80,14 @@ export function createApiServer() {
       if (mVersions && req.method === 'GET') {
         if (!getDoc(mVersions[1])) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
         return json(res, 200, { id: mVersions[1], versions: listVersions(mVersions[1]) });
+      }
+
+      const mComp = path.match(/^\/api\/doc\/([^/]+)\/compliance$/);
+      if (mComp && req.method === 'GET') {
+        const e = getDoc(mComp[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const g = checkDocument(e.doc);
+        return json(res, 200, { id: e.id, version: e.version, blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount, hits: g.hits });
       }
 
       const mDoc = path.match(/^\/api\/doc\/([^/]+)$/);

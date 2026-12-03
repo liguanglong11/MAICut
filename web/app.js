@@ -1,0 +1,268 @@
+/* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
+'use strict';
+
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, jobTimer: null, rendering: false };
+
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, body: j };
+}
+
+const shots = () => (state.doc?.items ?? []).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
+const fps = () => state.doc?.project?.fps ?? 30;
+const cardText = (s) => s?.params?.lines?.[0]?.text ?? s?.params?.title ?? '';
+const durSec = (s) => +((s?.durationInFrames ?? 0) / fps()).toFixed(2);
+
+/* ---------- 文档 ---------- */
+
+async function loadDocs() {
+  const { body } = await api('/api/docs');
+  state.docs = body.docs ?? [];
+  const sel = $('#docSelect');
+  sel.innerHTML = '';
+  if (!state.docs.length) {
+    sel.appendChild(el('option', null, '（还没有文档）'));
+    $('#shots').innerHTML = '<div class="hint">先用 CLI 生成一份文档：`tsx scripts/plan-document.ts --words … --post http://127.0.0.1:8902`</div>';
+    return;
+  }
+  for (const d of state.docs) {
+    const o = el('option', null, `${d.id} · ${d.version} 版 · ${d.updatedAt?.slice(5, 16).replace('T', ' ')}`);
+    o.value = d.id;
+    sel.appendChild(o);
+  }
+  const q = new URLSearchParams(location.search).get('doc');
+  const pick = state.docs.find((d) => d.id === q) ?? state.docs[0];
+  sel.value = pick.id;
+  await loadDoc(pick.id);
+}
+
+async function loadDoc(id) {
+  const { ok, body } = await api(`/api/doc/${id}`);
+  if (!ok) return toast(body.error ?? '文档加载失败');
+  state.id = id;
+  state.version = body.version;
+  state.doc = body.doc;
+  const q = state.doc.project;
+  $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
+  renderShots();
+  selectShot(state.selected && shots().find((s) => s.id === state.selected.id) ? state.selected : shots()[0]);
+  loadCompliance();
+  history.replaceState(null, '', `?doc=${id}`);
+}
+
+/* ---------- 镜头列表 ---------- */
+
+function renderShots() {
+  const box = $('#shots');
+  box.innerHTML = '';
+  const list = shots();
+  $('#shotCount').textContent = `${list.length} 镜 · ${list.reduce((a, s) => a + durSec(s), 0).toFixed(1)}s`;
+  list.forEach((s, i) => {
+    const row = el('div', 'shot');
+    if (state.selected?.id === s.id) row.classList.add('active');
+    row.dataset.id = s.id;
+
+    row.appendChild(el('div', 'no', String(i + 1)));
+    const mid = el('div');
+    const input = el('input', 'card-in');
+    input.value = cardText(s);
+    input.placeholder = '卡文（≤8 字）';
+    input.addEventListener('focus', () => selectShot(s));
+    input.addEventListener('change', () => editCard(s, input.value));
+    mid.appendChild(input);
+    const kind = el('div', 'kind', s.kind);
+    mid.appendChild(kind);
+    row.appendChild(mid);
+    row.appendChild(el('div', 'dur', `${durSec(s)}s`));
+
+    row.addEventListener('click', () => selectShot(s));
+    box.appendChild(row);
+  });
+}
+
+/* ---------- 预览 ---------- */
+
+function selectShot(s) {
+  state.selected = s ?? null;
+  document.querySelectorAll('.shot').forEach((r) => r.classList.toggle('active', r.dataset.id === s?.id));
+  const stage = $('#stage');
+  const p = state.doc.project;
+  stage.style.aspectRatio = `${p.width}/${p.height}`;
+
+  if (!s) {
+    $('#card').textContent = '';
+    $('#sub').textContent = '';
+    $('#shotMeta').textContent = '';
+    return;
+  }
+
+  const text = cardText(s);
+  const lines = text ? 1 : 0;
+  const S = Math.min(p.width, p.height);
+  const land = p.width > p.height;
+  const sizePx = lines === 0 ? 0 : S * (land ? 0.155 : 0.13) * (stage.clientWidth / p.width);
+  $('#card').textContent = text;
+  $('#card').style.fontSize = `${sizePx * 0.92}px`;
+  $('#card').style.color = s.params?.lines?.[1]?.color === 'accent' ? '#3DFF7C' : '#F5F5F3';
+
+  // 预览背景：优先用同镜的 B-roll 静帧
+  const bgItem = (state.doc.items ?? []).find((i) => (i.type === 'image' || i.type === 'video') && i.from === s.from && i.src);
+  const bgEl = $('#bg');
+  if (bgItem?.src?.startsWith('still/')) {
+    const img = new Image();
+    img.onload = () => {
+      bgEl.style.backgroundImage = `url(/${bgItem.src})`;
+      bgEl.style.backgroundSize = 'cover';
+      bgEl.style.backgroundPosition = 'center';
+      bgEl.style.filter = 'brightness(.55)';
+    };
+    img.onerror = () => { bgEl.style.backgroundImage = 'linear-gradient(180deg,#20302a,#0b0b0b)'; };
+    img.src = `/${bgItem.src}`;
+  } else {
+    bgEl.style.backgroundImage = 'linear-gradient(180deg,#20302a,#0b0b0b)';
+  }
+
+  const cap = (state.doc.items ?? []).find((i) => i.type === 'caption' && i.from === s.from);
+  $('#sub').textContent = cap?.cues?.[0]?.text ?? '';
+  $('#previewHint').textContent = `${s.id} · ${s.kind}`;
+  $('#shotMeta').textContent = `第 ${shots().indexOf(s) + 1} 镜 · ${durSec(s)}s · 角色 ${String(s.reason ?? '').split('：')[0]}`;
+}
+
+/* ---------- 改卡文（ops） ---------- */
+
+async function editCard(shot, value) {
+  const items = state.doc.items;
+  const idx = items.findIndex((i) => i.id === shot.id);
+  if (idx < 0) return;
+  const path = shot.params?.lines?.length ? `/items/${idx}/params/lines/0/text` : `/items/${idx}/params/title`;
+
+  const { ok, status, body } = await api(`/api/doc/${state.id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ baseVersion: state.version, ops: [{ op: 'replace', path, value }] }),
+  });
+
+  if (status === 409) {
+    toast('版本冲突，已重新加载');
+    await loadDoc(state.id);
+    return;
+  }
+  if (!ok) return toast(body.error ?? '保存失败');
+
+  state.version = body.version;
+  if (shot.params?.lines?.length) shot.params.lines[0].text = value;
+  else shot.params = { ...(shot.params ?? {}), title: value };
+  if (body.compliance) renderCompliance(body.compliance);
+  selectShot(shot);
+  toast(`已保存 v${body.version}（影响 ${body.changedItems?.join(',')}）`);
+}
+
+/* ---------- 合规 ---------- */
+
+async function loadCompliance() {
+  const { ok, body } = await api(`/api/doc/${state.id}/compliance`);
+  if (!ok) return;
+  renderCompliance(body);
+}
+
+function renderCompliance(c) {
+  const box = $('#compliance');
+  box.innerHTML = '';
+  const badge = el('span', `badge ${c.blocked ? 'bad' : 'ok'}`, c.blocked ? `违规 ${c.blockCount} 处` : '合规');
+  box.appendChild(badge);
+  if (c.warnCount) box.appendChild(el('span', 'hint', ` · 提醒 ${c.warnCount}`));
+  if (c.hits?.length) {
+    const ul = el('ul', 'hits');
+    for (const h of c.hits.slice(0, 8)) {
+      ul.appendChild(el('li', null, `${h.severity === 'block' ? '拦' : '警'} ${h.word}（${h.itemId}）${h.suggest ? ' → ' + h.suggest : ''}`));
+    }
+    box.appendChild(ul);
+  }
+}
+
+/* ---------- 出片 ---------- */
+
+async function doRender() {
+  if (state.rendering) return;
+  state.rendering = true;
+  $('#renderBtn').disabled = true;
+  const box = $('#jobBox');
+  box.innerHTML = '<div class="hint">已提交渲染…</div>';
+
+  const { ok, status, body } = await api('/api/render', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ docId: state.id, voDir: 'build/vo' }),
+  });
+
+  if (status === 422) {
+    state.rendering = false;
+    $('#renderBtn').disabled = false;
+    box.innerHTML = `<div class="badge bad">被合规拦下</div><ul class="hits"></ul>`;
+    const ul = box.querySelector('.hits');
+    for (const h of body.hits ?? []) ul.appendChild(el('li', null, `${h.word}（${h.itemId}）`));
+    return;
+  }
+  if (!ok) {
+    state.rendering = false;
+    $('#renderBtn').disabled = false;
+    return toast(body.error ?? '渲染提交失败');
+  }
+
+  pollJob(body.jobId);
+}
+
+function pollJob(jobId) {
+  const box = $('#jobBox');
+  box.innerHTML = '<div class="hint">渲染中…</div><div class="bar"><i></i></div><div class="hint stage">排队</div>';
+  clearInterval(state.jobTimer);
+  state.jobTimer = setInterval(async () => {
+    const { ok, body } = await api(`/api/jobs/${jobId}`);
+    if (!ok) return;
+    const pct = Math.round((body.progress ?? 0) * 100);
+    box.querySelector('.bar i').style.width = `${pct}%`;
+    const stage = (body.stages ?? []).find((s) => s.state === 'running');
+    box.querySelector('.stage').textContent = `${body.status} ${pct}%${stage?.detail ? ' · ' + stage.detail : ''}`;
+
+    if (body.status === 'done' || body.status === 'failed') {
+      clearInterval(state.jobTimer);
+      state.rendering = false;
+      $('#renderBtn').disabled = false;
+      if (body.status === 'failed') {
+        box.querySelector('.stage').textContent = `失败：${body.error ?? ''}`;
+        return;
+      }
+      const video = el('video');
+      video.controls = true;
+      video.src = `/api/jobs/${jobId}/file?t=${Date.now()}`;
+      box.appendChild(video);
+      const dl = $('#download');
+      dl.href = `/api/jobs/${jobId}/file`;
+      dl.style.display = 'block';
+      toast('成片已就绪');
+    }
+  }, 1500);
+}
+
+/* ---------- 启动 ---------- */
+
+$('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
+$('#renderBtn').addEventListener('click', doRender);
+loadDocs().catch((e) => toast(`加载失败：${e.message}`));

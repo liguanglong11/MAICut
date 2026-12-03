@@ -2,9 +2,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
 import { createApiServer } from './http.js';
 import { __resetStore } from './store.js';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const dataDir = mkdtempSync(join(tmpdir(), 'maicut-http-'));
 
@@ -57,7 +57,44 @@ const violationDoc = (): any => ({
   ],
 });
 
+describe('编辑器静态页', () => {
+  it('GET / 返回分镜台', async () => {
+    const r = await fetch(base + '/');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('分镜台');
+  });
+
+  it('GET /app.js 可加载', async () => {
+    const r = await fetch(base + '/app.js');
+    expect(r.status).toBe(200);
+    expect(await r.text()).toContain('loadDocs');
+  });
+
+  it('未知静态路径 404', async () => {
+    expect((await fetch(base + '/nope.html')).status).toBe(404);
+  });
+
+  it('预览静帧可访问（存在时）', async () => {
+    const dir = resolve(import.meta.dirname, '../../remotion/public/still');
+    if (!existsSync(dir)) return;
+    const f = readdirSync(dir).find((x) => x.endsWith('.jpg'));
+    if (!f) return;
+    const r = await fetch(`${base}/still/${f}`);
+    expect(r.status).toBe(200);
+    expect(r.headers.get('content-type')).toContain('image/jpeg');
+  });
+});
+
 describe('合规闸门（接口层）', () => {
+  it('compliance 端点返回体检', async () => {
+    const c: any = await (await post('/api/doc', { doc: violationDoc() })).json();
+    const r = await fetch(`${base}/api/doc/${c.id}/compliance`);
+    const j: any = await r.json();
+    expect(j.blocked).toBe(true);
+    expect(j.blockCount).toBeGreaterThan(0);
+  });
+
   it('创建时返回合规摘要', async () => {
     const r = await post('/api/doc', { doc: sample() });
     const j: any = await r.json();
