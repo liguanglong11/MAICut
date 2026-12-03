@@ -238,3 +238,6 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 模板音效（2026-12-03）
 - 片头模板附 `chime`，片尾附 `whoosh`（ffmpeg lavfi 合成，内容寻址 `assets/sfx/<hash>.wav`）
 - 应用模板时自动添加 `t_sfx` 音轨 item（volume 0.9），随模板头/尾对齐
+
+### `POST /api/doc/:id/add-transition-sfx`（2026-12-03）
+`{ baseVersion, volume? }`：在除第一镜外的每个切点插入 whoosh（提前 0.15s，±0.5s 内已有音效则跳过）。

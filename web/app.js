@@ -668,6 +668,7 @@ function bindTimeline() {
     if (!id) return toast('先选一个片尾模板');
     return timelineCmd('apply-template', { templateId: id }, { requireSelection: false });
   });
+  $('#sfxBtn').addEventListener('click', () => timelineCmd('add-transition-sfx', {}, { requireSelection: false }));
   $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
 }
 
