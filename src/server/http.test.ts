@@ -130,6 +130,60 @@ describe('合规闸门（接口层）', () => {
   });
 });
 
+describe('时间轴命令', () => {
+  const mk = async () => (await (await post('/api/doc', { doc: sample() })).json()) as any;
+
+  it('切开：版本+1，镜头+1', async () => {
+    const c = await mk();
+    const r = await post(`/api/doc/${c.id}/split`, { baseVersion: c.version, itemId: 'i1', localFrame: 30 });
+    expect(r.status).toBe(200);
+    const j: any = await r.json();
+    expect(j.version).toBe(c.version + 1);
+    const d: any = await (await fetch(`${base}/api/doc/${c.id}`)).json();
+    expect(d.doc.items.filter((x: any) => x.type === 'composite').length).toBe(3);
+  });
+
+  it('波纹删除：删掉第一镜，后面左移', async () => {
+    const c = await mk();
+    const r = await post(`/api/doc/${c.id}/ripple-delete`, { baseVersion: c.version, from: 0, to: 90 });
+    const j: any = await r.json();
+    expect(r.status).toBe(200);
+    const d: any = await (await fetch(`${base}/api/doc/${c.id}`)).json();
+    expect(d.doc.items.filter((x: any) => x.type === 'composite').length).toBe(1);
+    expect(d.doc.items.find((x: any) => x.id === 'i2').from).toBe(0);
+  });
+
+  it('插入：后续右移', async () => {
+    const c = await mk();
+    const r = await post(`/api/doc/${c.id}/insert`, {
+      baseVersion: c.version,
+      atFrame: 90,
+      item: { type: 'composite', track: 't_video', from: 0, durationInFrames: 30, kind: 'bigword', params: { lines: [{ text: '新' }] } },
+    });
+    const j: any = await r.json();
+    expect(r.status).toBe(200);
+    const d: any = await (await fetch(`${base}/api/doc/${c.id}`)).json();
+    const second = d.doc.items.find((x: any) => x.id === 'i2');
+    expect(second.from).toBe(120);
+  });
+
+  it('撤销：回到上一步', async () => {
+    const c = await mk();
+    const r1 = await post(`/api/doc/${c.id}/split`, { baseVersion: c.version, itemId: 'i1', localFrame: 30 });
+    const j1: any = await r1.json();
+    const r2 = await post(`/api/doc/${c.id}/undo`, { baseVersion: j1.version });
+    expect(r2.status).toBe(200);
+    const d: any = await (await fetch(`${base}/api/doc/${c.id}`)).json();
+    expect(d.doc.items.filter((x: any) => x.type === 'composite').length).toBe(2);
+  });
+
+  it('版本不对 → 409', async () => {
+    const c = await mk();
+    const r = await post(`/api/doc/${c.id}/split`, { baseVersion: c.version + 5, itemId: 'i1', localFrame: 30 });
+    expect(r.status).toBe(409);
+  });
+});
+
 describe('内存版三接口', () => {
   it('健康检查', async () => {
     const r = await fetch(base + '/health');

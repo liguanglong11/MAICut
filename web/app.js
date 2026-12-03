@@ -197,6 +197,49 @@ function renderCompliance(c) {
   }
 }
 
+/* ---------- 时间轴命令 ---------- */
+
+async function timelineCmd(cmd, payload) {
+  if (!state.selected) return toast('先选一个镜头');
+  const { ok, status, body } = await api(`/api/doc/${state.id}/${cmd}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payload, baseVersion: state.version }),
+  });
+  if (status === 409) {
+    toast('版本冲突，已重新加载');
+    await loadDoc(state.id);
+    return false;
+  }
+  if (!ok) return toast(body.error ?? '操作失败'), false;
+  await loadDoc(state.id);
+  toast(`已应用（v${body.version}）`);
+  return true;
+}
+
+function bindTimeline() {
+  $('#splitBtn').addEventListener('click', () => {
+    const s = state.selected;
+    if (!s) return toast('先选一个镜头');
+    return timelineCmd('split', { itemId: s.id, localFrame: Math.floor(s.durationInFrames / 2) });
+  });
+  $('#delBtn').addEventListener('click', () => {
+    const s = state.selected;
+    if (!s) return toast('先选一个镜头');
+    if (!confirm(`删除第 ${shots().indexOf(s) + 1} 镜（${durSec(s)}s）？后面的镜头会左移`)) return;
+    return timelineCmd('ripple-delete', { from: s.from, to: s.from + s.durationInFrames });
+  });
+  $('#insBtn').addEventListener('click', () => {
+    const s = state.selected;
+    if (!s) return toast('先选一个镜头');
+    return timelineCmd('insert', {
+      atFrame: s.from + s.durationInFrames,
+      item: { type: 'composite', track: 't_video', from: 0, durationInFrames: 60, kind: 'bigword', params: { lines: [{ text: '新卡片' }] } },
+    });
+  });
+  $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
+}
+
 /* ---------- 出片 ---------- */
 
 async function doRender() {
@@ -265,4 +308,5 @@ function pollJob(jobId) {
 
 $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
+bindTimeline();
 loadDocs().catch((e) => toast(`加载失败：${e.message}`));

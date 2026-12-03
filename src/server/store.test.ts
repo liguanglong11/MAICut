@@ -62,7 +62,7 @@ describe('文档持久化', () => {
     const e = createDoc(sample());
     patchDoc(e.id, 1, [{ op: 'replace', path: '/items/0/params/lines/0/text', value: 'Z' }]);
     expect(listVersions(e.id)).toEqual([1, 2]);
-    const hist = readdirSync(join(process.env.MAICUT_DATA!, 'history', e.id)).sort();
+    const hist = readdirSync(join(process.env.MAICUT_DATA!, 'history', e.id)).filter((f) => /^v\d+\.json$/.test(f)).sort();
     expect(hist).toEqual(['v1.json', 'v2.json']);
   });
 

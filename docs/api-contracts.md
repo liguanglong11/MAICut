@@ -191,3 +191,19 @@ HTTP 层尚未实现；建议 P1 用 `node:http` 起一个内存版，先跑通�
 - `POST /api/doc` / `PATCH /api/doc/:id` 响应带 `compliance: { blocked, blockCount, warnCount, hits? }`
 - `POST /api/render`：有 block 级违规时返回 `422 COMPLIANCE_BLOCK`（含 `hits`）；显式 `force: true` 可越过
 - 扫描范围：字幕 cue 文本 + 卡片 title/lines/sub（不扫音频、素材）
+
+## 时间轴命令（2026-12-03）
+
+四个命令都要求 `baseVersion`（乐观锁），成功后版本 +1，返回 `compliance`。
+
+```http
+POST /api/doc/:id/split          { baseVersion, itemId, localFrame }
+POST /api/doc/:id/ripple-delete  { baseVersion, from, to }
+POST /api/doc/:id/insert         { baseVersion, atFrame, item }
+POST /api/doc/:id/undo           { baseVersion }
+```
+
+- `split`：切开镜头、字幕（按时间切 cue）、背景；**音频不支持切开**（会破坏音画同步）
+- `ripple-delete`：删除 [from,to) 帧，后面的整体左移；跨镜时两侧截短/前移
+- `insert`：插入一段，后面的整体右移
+- `undo`：按 `history/<id>/stack.json` 游标回退，不写入新 history

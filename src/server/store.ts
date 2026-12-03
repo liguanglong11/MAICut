@@ -33,6 +33,9 @@ export type PatchResult = {
 };
 
 const HISTORY_KEEP = 20;
+
+/** 撤销游标：stack 记录内容版本（v1..vN），index 指向当前内容 */
+type HistState = { stack: number[]; index: number };
 const docs = new Map<string, Entry>();
 let seq = 0;
 let loaded = false;
@@ -78,10 +81,33 @@ function persist(entry: Entry) {
   atomicWrite(join(docsDir(), `${entry.id}.json`), JSON.stringify(entry, null, 2));
 }
 
+function histStateFile(id: string) {
+  return join(histDir(id), 'stack.json');
+}
+
+function readStack(id: string): HistState {
+  try {
+    return JSON.parse(readFileSync(histStateFile(id), 'utf8')) as HistState;
+  } catch {
+    return { stack: [], index: -1 };
+  }
+}
+
+function writeStack(id: string, s: HistState) {
+  mkdirSync(histDir(id), { recursive: true });
+  atomicWrite(histStateFile(id), JSON.stringify(s));
+}
+
 function saveHistory(entry: Entry) {
   const dir = histDir(entry.id);
   mkdirSync(dir, { recursive: true });
   atomicWrite(join(dir, `v${entry.version}.json`), JSON.stringify({ version: entry.version, updatedAt: entry.updatedAt, doc: entry.doc }, null, 2));
+
+  // 更新撤销游标：新编辑截断 redo 分支
+  const st = readStack(entry.id);
+  const stack = st.stack.slice(0, st.index + 1);
+  if (stack[stack.length - 1] !== entry.version) stack.push(entry.version);
+  writeStack(entry.id, { stack: stack.slice(-HISTORY_KEEP), index: stack.slice(-HISTORY_KEEP).length - 1 });
 
   // 只保留最近 N 个
   try {
@@ -190,6 +216,46 @@ export function patchDoc(id: string, baseVersion: number, ops: Op[]): PatchResul
   const estimatedMs = ranges.length * 4000 + Math.round(frames * 120);
 
   return { version: nextVersion, changedItems: applied.changedItems, affectedRanges: ranges, estimatedMs };
+}
+
+/** 用新文档替换当前版本（时间轴命令/撤销用） */
+export function replaceDoc(id: string, doc: DocumentT, opts: { history?: boolean } = {}): Entry {
+  ensureLoaded();
+  const entry = docs.get(id);
+  if (!entry) throw Object.assign(new Error('文档不存在'), { code: 'DOC_NOT_FOUND', http: 404 });
+  const maxV = Math.max(entry.version, ...listVersions(id));
+  const updated: Entry = { ...entry, version: maxV + 1, doc, updatedAt: new Date().toISOString() };
+  docs.set(id, updated);
+  persist(updated);
+  if (opts.history !== false) saveHistory(updated);
+  return updated;
+}
+
+/** 撤销：按游标回退到上一个内容版本（不写入新 history，只移动 index） */
+export function undoDoc(id: string, baseVersion: number): Entry {
+  ensureLoaded();
+  const entry = docs.get(id);
+  if (!entry) throw Object.assign(new Error('文档不存在'), { code: 'DOC_NOT_FOUND', http: 404 });
+  if (entry.version !== baseVersion) {
+    throw Object.assign(new Error(`版本冲突：base=${baseVersion} 当前=${entry.version}`), { code: 'VERSION_CONFLICT', http: 409 });
+  }
+  const st = readStack(id);
+  if (st.index <= 0) throw Object.assign(new Error('没有可撤销的步骤'), { code: 'NO_UNDO', http: 409 });
+  const nextIndex = st.index - 1;
+  const v = st.stack[nextIndex];
+  let doc: DocumentT;
+  try {
+    doc = JSON.parse(readFileSync(join(histDir(id), `v${v}.json`), 'utf8')).doc;
+  } catch {
+    throw Object.assign(new Error(`历史版本 v${v} 读取失败`), { code: 'NO_UNDO', http: 409 });
+  }
+  validateDocument(doc);
+  const maxV = Math.max(entry.version, ...listVersions(id));
+  const updated: Entry = { ...entry, version: maxV + 1, doc, updatedAt: new Date().toISOString() };
+  docs.set(id, updated);
+  persist(updated);
+  writeStack(id, { ...st, index: nextIndex });
+  return updated;
 }
 
 export function fingerprintsOf(id: string) {

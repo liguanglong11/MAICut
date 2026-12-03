@@ -15,7 +15,10 @@ import { createServer as createHttpServer, type IncomingMessage, type ServerResp
 import { createReadStream, statSync } from 'node:fs';
 import { createDoc, getDoc, listDocs, listVersions, patchDoc, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
+import { validateDocument } from '../schema/document.js';
 import { serveWeb } from './static.js';
+import { insertItem, rippleDelete, splitAt } from '../timeline/edit.js';
+import { replaceDoc, undoDoc } from './store.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -80,6 +83,55 @@ export function createApiServer() {
       if (mVersions && req.method === 'GET') {
         if (!getDoc(mVersions[1])) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
         return json(res, 200, { id: mVersions[1], versions: listVersions(mVersions[1]) });
+      }
+
+      // ---- 时间轴命令 ----
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo)$/);
+      if (mCmd && req.method === 'POST') {
+        const id = mCmd[1];
+        const cmd = mCmd[2];
+        const e = getDoc(id);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const body = await readBody(req);
+        if (!Number.isInteger(body.baseVersion)) return json(res, 400, { code: 'BAD_OP', error: '缺少 baseVersion' });
+        if (body.baseVersion !== e.version) {
+          return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        }
+
+        try {
+          if (cmd === 'undo') {
+            const u = undoDoc(id, body.baseVersion);
+            const g = checkDocument(u.doc);
+            return json(res, 200, { version: u.version, changed: [], undone: true, compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
+          }
+          let next: any;
+          let changed: string[] = [];
+          if (cmd === 'split') {
+            const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'ripple-delete') {
+            const r = rippleDelete(e.doc, Number(body.from), Number(body.to));
+            next = r.doc;
+            changed = r.removed;
+          } else {
+            const it = body.item;
+            if (!it || typeof it !== 'object') return json(res, 400, { code: 'BAD_OP', error: '缺少 item' });
+            const r = insertItem(e.doc, it, Number(body.atFrame));
+            next = r.doc;
+            changed = r.changed;
+          }
+          validateDocument(next);
+          const saved = replaceDoc(id, next);
+          const g = checkDocument(saved.doc);
+          return json(res, 200, {
+            version: saved.version,
+            changed,
+            compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount, hits: g.hits },
+          });
+        } catch (err: any) {
+          return json(res, 400, { code: 'TIMELINE_ERROR', error: String(err?.message ?? err) });
+        }
       }
 
       const mComp = path.match(/^\/api\/doc\/([^/]+)\/compliance$/);
