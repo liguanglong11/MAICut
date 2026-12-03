@@ -70,6 +70,8 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
     let subStrokeColor = '#000000';
     let subBg: any = null;
     let highlightWords: string[] = [];
+    let karaoke = false;
+    let words: Array<{ w: string; from: number; to: number }> = [];
     for (const c of caps) {
       if (c.from < s.from + s.durationInFrames && c.from + c.durationInFrames > s.from) {
         narration += (c.cues ?? []).map((q: any) => q.text ?? '').join('，');
@@ -78,6 +80,14 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
         }
         const cueHit = (c.cues ?? []).find((q: any) => c.from + q.from * fps <= s.from && c.from + q.to * fps > s.from) ?? (c.cues ?? [])[0];
         if (cueHit?.highlights?.length) highlightWords = cueHit.highlights;
+        if (c.karaoke === true && Array.isArray(cueHit?.words) && cueHit.words.length > 1) {
+          karaoke = true;
+          words = cueHit.words.map((w: any) => ({
+            w: String(w.w ?? ''),
+            from: Math.max(0, (c.from + Number(w.from) * fps - s.from) / fps),
+            to: Math.max(0, (c.from + Number(w.to) * fps - s.from) / fps),
+          }));
+        }
         const st = { ...(c.style ?? {}), ...(cueHit?.style ?? {}) };
         subSize = Math.round(Number(st.sizePct ?? 0.06) * Math.min(W, H));
         subColor = String(st.color ?? '#ffffff');
@@ -96,6 +106,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       shotCfg.push({
       id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height,
       narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)),
+      karaoke, words,
       subSize: subSize, subColor: subColor, subStroke: subStroke, subStrokeColor: subStrokeColor, subBg,
     });
     } else {
@@ -103,7 +114,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       warnings.push(`镜头 ${s.id} 无缓存片段，用黑底占位（先出片一次再导出更佳）`);
       const cv = new Canvas(W, H);
       assets[img] = cv.toPNG();
-      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)), subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)), karaoke, words, subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
     }
   });
 

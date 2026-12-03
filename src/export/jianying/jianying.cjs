@@ -715,7 +715,27 @@ async function build(cfg, opts = {}) {
       const stroke = Number(s.subStroke) > 0
         ? { width: Number(s.subStroke) / Math.max(1, size), color: hexRgb(s.subStrokeColor || '#000000') }
         : null;
-      if (nar) addText(tt, nar, st, dur, {
+      const karaokeWords = Array.isArray(s.words) && s.words.length > 1 ? s.words : null;
+      if (nar && karaokeWords) {
+        // 白色底句
+        addText(tt, nar, st, dur, {
+          size, color, bold: subStyle.bold !== false, align, x: 0, y,
+          intro: null, stroke,
+          bg: (s.subBg || subStyle.bg) ? (s.subBg || { color: subStyle.bgColor || '#000000', alpha: 0.55, radius: 0.06, height: 0.30, width: 0.30 }) : null,
+        });
+        // 逐词彩色覆盖（从该词开始到句尾）
+        const totalW = textW(nar, size);
+        let acc = 0;
+        for (const w of karaokeWords) {
+          const ww = textW(w.w, size);
+          const x = (acc + ww / 2 - totalW / 2) / (W / 2.0);
+          addText(tt, String(w.w), st + Number(w.from || 0), Math.max(0.1, dur - Number(w.from || 0)), {
+            size, color: hexRgb(accent), bold: true, align, x: Math.max(-1, Math.min(1, x)), y,
+            intro: null, stroke, bg: null,
+          });
+          acc += ww;
+        }
+      } else if (nar) addText(tt, nar, st, dur, {
         size,
         color,
         bold: subStyle.bold !== false,

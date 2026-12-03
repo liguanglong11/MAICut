@@ -60,6 +60,18 @@ describe('剪映草稿', () => {
     expect(runs[1].color).toBe('#3DFF7C');
   });
 
+  it('卡拉 OK 逐词覆盖进草稿', () => {
+    const d = doc();
+    d.items[2].karaoke = true;
+    d.items[2].cues = [{ from: 0, to: 3, text: '逐字变色', words: [
+      { w: '逐字', from: 0, to: 0.5 }, { w: '变色', from: 0.5, to: 1 },
+    ] }];
+    const { shots } = buildCfg(d);
+    expect(shots[0].karaoke).toBe(true);
+    expect(shots[0].words.map((w: any) => w.w)).toEqual(['逐字', '变色']);
+    expect(shots[0].words[1].from).toBeCloseTo(0.5);
+  });
+
   it('字幕背景条进草稿', () => {
     const d = doc();
     d.items[2].style = { sizePct: 0.06, bgColor: '#3DFF7C', bgOpacity: 0.5, bgRadius: 0.2 };
