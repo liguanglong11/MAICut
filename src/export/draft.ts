@@ -70,6 +70,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
     let subStrokeColor = '#000000';
     let subBg: any = null;
     let highlightWords: string[] = [];
+    let subIn: string | null = null;
     let karaoke = false;
     let words: Array<{ w: string; from: number; to: number }> = [];
     for (const c of caps) {
@@ -80,6 +81,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
         }
         const cueHit = (c.cues ?? []).find((q: any) => c.from + q.from * fps <= s.from && c.from + q.to * fps > s.from) ?? (c.cues ?? [])[0];
         if (cueHit?.highlights?.length) highlightWords = cueHit.highlights;
+        if (c.inAnim && c.inAnim !== 'none') subIn = String(c.inAnim);
         if (c.karaoke === true && Array.isArray(cueHit?.words) && cueHit.words.length > 1) {
           karaoke = true;
           words = cueHit.words.map((w: any) => ({
@@ -106,7 +108,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       shotCfg.push({
       id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height,
       narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)),
-      karaoke, words,
+      karaoke, words, subIn,
       subSize: subSize, subColor: subColor, subStroke: subStroke, subStrokeColor: subStrokeColor, subBg,
     });
     } else {
@@ -114,7 +116,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       warnings.push(`镜头 ${s.id} 无缓存片段，用黑底占位（先出片一次再导出更佳）`);
       const cv = new Canvas(W, H);
       assets[img] = cv.toPNG();
-      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)), karaoke, words, subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)), karaoke, words, subIn, subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
     }
   });
 

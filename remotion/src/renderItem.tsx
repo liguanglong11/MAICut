@@ -130,7 +130,7 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
 };
 
 /** 字幕：底部安全区内单行/两行 */
-export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean; style?: any; karaoke?: boolean }> = ({ cues, accent = '#3DFF7C', bilingual = true, style, karaoke = false }) => {
+export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean; style?: any; karaoke?: boolean; inAnim?: string; outAnim?: string }> = ({ cues, accent = '#3DFF7C', bilingual = true, style, karaoke = false, inAnim = 'none', outAnim = 'none' }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
@@ -146,10 +146,22 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
     return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
   };
   const bgOpacity = Number(st.bgOpacity ?? 0);
+  const tRel = t - Number(cue.from);
+  const tLeft = Number(cue.to) - t;
+  const ANIM = 0.3;
+  const inP = Math.min(1, Math.max(0, tRel / ANIM));
+  const outP = Math.min(1, Math.max(0, tLeft / ANIM));
+  const animStyle: React.CSSProperties = {};
+  if (inAnim === 'fade') animStyle.opacity = inP;
+  else if (inAnim === 'slideUp') { animStyle.opacity = inP; animStyle.transform = `translateY(${(1 - inP) * 0.02 * S}px)`; }
+  else if (inAnim === 'slideDown') { animStyle.opacity = inP; animStyle.transform = `translateY(${-(1 - inP) * 0.02 * S}px)`; }
+  else if (inAnim === 'pop') { animStyle.opacity = inP; animStyle.transform = `scale(${0.92 + 0.08 * inP})`; }
+  if (outAnim === 'fade') animStyle.opacity = Math.min(Number(animStyle.opacity ?? 1), outP);
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 0.14 * height }}>
       <div
         style={{
+          ...animStyle,
           maxWidth: '84%',
           fontFamily: 'sans-serif',
           fontWeight: 700,

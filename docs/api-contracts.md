@@ -290,3 +290,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 逐词时间（2026-12-03）
 - 新建项目默认对每句 TTS 音频做实时 ASR（paraformer-realtime-v2），写入 `cue.words` 字词级时间
 - `alignWords: false` 可关闭（更快）；失败自动回退整句均分
+
+### 字幕动画（2026-12-03）
+- `caption.inAnim: none|fade|slideUp|slideDown|pop`、`caption.outAnim: none|fade`
+- `POST /api/doc/:id/apply-caption-animation` `{ baseVersion, inAnim, outAnim }`

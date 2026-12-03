@@ -249,6 +249,9 @@ const CaptionItem = ItemBase.extend({
   karaoke: z.boolean().default(false),
   /** 有 textEn 时是否双语同屏（默认是） */
   bilingual: z.boolean().default(true),
+  /** 入场/退场动画 */
+  inAnim: z.enum(['none', 'fade', 'slideUp', 'slideDown', 'pop']).default('none'),
+  outAnim: z.enum(['none', 'fade']).default('none'),
   style: TextStyle.optional(), // 字幕可独立设字号/字重/行数
 });
 

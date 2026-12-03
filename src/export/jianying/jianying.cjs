@@ -760,7 +760,7 @@ async function build(cfg, opts = {}) {
           bold: false,
           align,
           x: 0, y: y - dy,
-          intro: subStyle.in || 'slideUp',
+          intro: s.subIn || subStyle.in || 'slideUp',
           bg: null,
           stroke,
         });

@@ -34,6 +34,7 @@ import { findCueAt, setBilingualBatch, setCueBilingual } from '../text/bilingual
 import { applySentenceStyles } from '../text/styles.js';
 import { applyHighlights } from '../text/highlight.js';
 import { setKaraoke } from '../text/karaoke.js';
+import { applyCaptionAnimation } from '../text/animation.js';
 import { translateBatch } from '../text/translate.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
@@ -155,7 +156,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles|apply-highlights|toggle-karaoke)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles|apply-highlights|toggle-karaoke|apply-caption-animation)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -177,6 +178,12 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'apply-caption-animation') {
+            const inAnim = ['none', 'fade', 'slideUp', 'slideDown', 'pop'].includes(String(body.inAnim)) ? String(body.inAnim) as any : 'fade';
+            const outAnim = body.outAnim === 'none' ? 'none' : 'fade';
+            const r = applyCaptionAnimation(e.doc, inAnim, outAnim);
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'toggle-karaoke') {
