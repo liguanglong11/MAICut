@@ -95,15 +95,16 @@ export async function renderDocStill(docId: string, frame: number, opts: { scale
   const f = Math.max(0, Math.min(Math.round(frame), total - 1));
   mkdirSync(DIR, { recursive: true });
 
+  const scale = opts.scale ?? 0.4;
   const docPath = join(DIR, `${docId}_v${e.version}.json`);
-  const out = join(DIR, `${docId}_v${e.version}_f${f}.png`);
+  const out = join(DIR, `${docId}_v${e.version}_f${f}_s${scale}.png`);
   if (existsSync(out)) return out;
 
   const job = chain.then(async () => {
     if (existsSync(out)) return out;
     writeFileSync(docPath, JSON.stringify(e.doc));
     try {
-      await renderViaWorker(docPath, f, out, opts.scale ?? 0.5);
+      await renderViaWorker(docPath, f, out, scale);
     } catch (err: any) {
       console.warn(`[still] worker 失败，回退一次性渲染：${err?.message ?? err}`);
       await run([
@@ -111,7 +112,7 @@ export async function renderDocStill(docId: string, frame: number, opts: { scale
         '--doc', docPath,
         '--frame', String(f),
         '--out', out,
-        '--scale', String(opts.scale ?? 0.5),
+        '--scale', String(scale),
       ]);
     }
     return out;

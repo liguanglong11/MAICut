@@ -243,7 +243,7 @@ export function createApiServer() {
       if (mStill && req.method === 'POST') {
         const body = await readBody(req);
         try {
-          const file = await renderDocStill(mStill[1], Number(body.frame ?? 0), { scale: Number(body.scale ?? 0.5) });
+          const file = await renderDocStill(mStill[1], Number(body.frame ?? 0), { scale: Number(body.scale ?? 0.4) });
           res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
           return createReadStream(file).pipe(res);
         } catch (e: any) {
