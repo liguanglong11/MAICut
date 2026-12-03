@@ -118,6 +118,20 @@ function renderTimeline() {
     });
     box.appendChild(b);
   }
+  // 转场菱形标记（镜头起点处的 transitionIn）
+  shots().forEach((s) => {
+    if (!s.transitionIn) return;
+    const dia = el('div', 'tl-diamond');
+    dia.style.left = `${(s.from / total) * 100}%`;
+    dia.title = `${s.transitionIn.type} · ${s.transitionIn.dur}s`;
+    dia.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectShot(s);
+      seek(s.from);
+    });
+    box.appendChild(dia);
+  });
+
   const t = Math.min(state.playhead, total - 1);
   $('#ph').style.left = `${(t / total) * 100}%`;
   $('#tlInfo').textContent = `${fmt(t / fps())} / ${fmt(total / fps())}`;
@@ -184,7 +198,9 @@ function renderShots() {
     });
     mid.appendChild(ksel);
     row.appendChild(mid);
-    row.appendChild(el('div', 'dur', `${durSec(s)}s`));
+    const dur = el('div', 'dur', `${durSec(s)}s`);
+    if (s.transitionIn) dur.appendChild(el('div', 'kind', `◆ ${s.transitionIn.type}`));
+    row.appendChild(dur);
 
     row.addEventListener('click', (e) => selectShot(s, { toggle: e.metaKey || e.ctrlKey, range: e.shiftKey }));
     box.appendChild(row);
