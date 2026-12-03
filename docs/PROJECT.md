@@ -155,6 +155,7 @@
 | **双语字幕烧录** | 中英同屏 | ☑ `caption.bilingual`（默认 true）+ cue.textEn；渲染中文主行 + 英文副行；**按句切换**：`cue.bilingual` + 编辑器「双语（选中句）」 |
 | **双语字幕** | 中英两轨 SRT | ☑ cue 加 `textEn`；`?lang=zh|en|both`；「译」按钮调 qwen 批量翻译；实测 doc_15 4 条翻译正确 |
 | **无字版 + SRT** | 字幕与画面分离输出 | ☑ 出片勾选「无字版」（`--no-captions`）；`GET /api/doc/:id/subtitles.srt`；实测字幕区差异 4.39 / 其他 0.0 |
+| **按句样式** | 标题句更大高亮 | ☑ `cue.style` 覆盖；预设「标题句 0.095/绿/描边/底条，正文 0.055/白」；渲染与剪映都生效；实测标题绿 63px、正文白 2999px |
 | **字幕阴影/背景条** | 阴影开关 + 半透明圆角底条 | ☑ `shadow` / `bgColor` / `bgOpacity` / `bgRadius`；渲染器与剪映 `background_style` 都支持；实测绿色底条出帧正常 |
 | **字幕描边** | 渲染 + 剪映 strokes | ☑ `strokePct`/`strokeColor`：渲染器 WebkitTextStroke，剪映 strokes（宽度按字号归一，尽力适配）；实测描边区差异 6.58 |
 | **字幕样式导出** | 字号/颜色/对齐进剪映 | ☑ caption.style → 剪映字号（px2size）/颜色/对齐；英文字幕副行 0.7×；实测 doc_2 导出 12 条文本（6 中 + 6 英） |
@@ -266,6 +267,7 @@
 | 2026-12-03 | **口播插 B-roll**：broll 镜型 + 匹配（词面）+ 下载入库；实测 4 句插 1 条；匹配质量受 topics 限制 | 口播不再干说 |
 | 2026-12-03 | **多机位连播**：talking/pip 参数加 startFromSec；新建项目按机位游标切段（游标用完回 0）；测试 4 句 2 机位 → [0,0,1,1] | 口播不再每句重播 |
 | 2026-12-03 | **口播素材管理**：素材页新增口播素材区（导入/时长/删除）；API 支持 URL 或素材库 ID | 口播素材可控 |
+| 2026-12-03 | **按句样式**：cue.style 覆盖 + apply-sentence-styles 预设（标题高亮/正文小）；渲染器与剪映适配器都按句取样式 | 层级更清楚 |
 | 2026-12-03 | **字幕背景条/阴影**：bgColor/bgOpacity/bgRadius + shadow 开关；渲染器内联块背景；剪映 background_style 透传 | 可读性更强 |
 | 2026-12-03 | **字幕描边**：strokePct/strokeColor；渲染器与剪映 strokes 都支持；宽度归一无官方样例，标注尽力适配 | 描边可选 |
 | 2026-12-03 | **字幕样式导出**：sizePct→剪映字号、color/align 透传；英文副行 0.7×；渲染器也支持 caption.style | 剪映里样式一致 |

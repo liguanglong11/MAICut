@@ -138,13 +138,14 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
   const cue = cues.find((c) => t >= c.from && t < c.to);
   if (!cue) return null;
   const en = bilingual && cue.bilingual !== false ? String(cue.textEn ?? '').trim() : '';
+  const st = { ...(style ?? {}), ...(cue.style ?? {}) };
   const hex = (c: string) => {
     const m = /^#([0-9a-f]{6})$/i.exec(String(c));
     if (!m) return '0,0,0';
     const n = parseInt(m[1], 16);
     return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
   };
-  const bgOpacity = Number(style?.bgOpacity ?? 0);
+  const bgOpacity = Number(st.bgOpacity ?? 0);
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 0.14 * height }}>
       <div
@@ -152,13 +153,13 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
           maxWidth: '84%',
           fontFamily: 'sans-serif',
           fontWeight: 700,
-          fontSize: (en ? 0.055 : Number(style?.sizePct ?? 0.06)) * S,
+          fontSize: (en ? 0.055 : Number(st.sizePct ?? 0.06)) * S,
           lineHeight: 1.25,
-          color: String(style?.color ?? '#ffffff'),
-          textAlign: (style?.align as any) ?? 'center',
-          ...(style?.shadow === false ? {} : { textShadow: '0 2px 8px rgba(0,0,0,0.9)' }),
-          ...(Number(style?.strokePct ?? 0) > 0
-            ? { WebkitTextStroke: `${(Number(style.strokePct) * S).toFixed(1)}px ${style.strokeColor ?? '#000000'}` }
+          color: String(st.color ?? '#ffffff'),
+          textAlign: (st.align as any) ?? 'center',
+          ...(st.shadow === false ? {} : { textShadow: '0 2px 8px rgba(0,0,0,0.9)' }),
+          ...(Number(st.strokePct ?? 0) > 0
+            ? { WebkitTextStroke: `${(Number(st.strokePct) * S).toFixed(1)}px ${st.strokeColor ?? '#000000'}` }
             : {}),
         }}
       >
@@ -167,8 +168,8 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
             display: 'inline-block',
             ...(bgOpacity > 0
               ? {
-                  background: `rgba(${hex(String(style?.bgColor ?? '#000000'))},${bgOpacity})`,
-                  borderRadius: Number(style?.bgRadius ?? 0.2) * S,
+                  background: `rgba(${hex(String(st.bgColor ?? '#000000'))},${bgOpacity})`,
+                  borderRadius: Number(st.bgRadius ?? 0.2) * S,
                   padding: `${0.006 * S}px ${0.02 * S}px`,
                 }
               : {}),

@@ -930,6 +930,7 @@ function bindTimeline() {
   });
   $('#sfxBtn').addEventListener('click', () => timelineCmd('add-transition-sfx', {}, { requireSelection: false }));
 $('#jcutBtn').addEventListener('click', () => timelineCmd('apply-jcut', { jcut: 0.3 }, { requireSelection: false }));
+$('#styleBtn').addEventListener('click', () => timelineCmd('apply-sentence-styles', { preset: 'title-accent' }, { requireSelection: false }));
 $('#biBatchBtn').addEventListener('click', () => timelineCmd('set-bilingual-batch', { mode: $('#biMode').value }, { requireSelection: false }));
 $('#biBtn').addEventListener('click', () => {
   const id = state.selected;

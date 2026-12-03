@@ -66,7 +66,8 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
         if (c.bilingual !== false) {
           narrationEn += (c.cues ?? []).filter((q: any) => q.bilingual !== false).map((q: any) => q.textEn ?? '').filter(Boolean).join(' ');
         }
-        const st = c.style ?? {};
+        const cueHit = (c.cues ?? []).find((q: any) => c.from + q.from * fps <= s.from && c.from + q.to * fps > s.from) ?? (c.cues ?? [])[0];
+        const st = { ...(c.style ?? {}), ...(cueHit?.style ?? {}) };
         subSize = Math.round(Number(st.sizePct ?? 0.06) * Math.min(W, H));
         subColor = String(st.color ?? '#ffffff');
         subStroke = Number(st.strokePct ?? 0) * Math.min(W, H);

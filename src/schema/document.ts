@@ -213,6 +213,22 @@ const Cue = z
     textEn: z.string().optional(),
     /** 这一句是否显示英文（默认显示） */
     bilingual: z.boolean().default(true),
+    /** 逐句样式覆盖（字号/颜色/描边/背景等） */
+    style: z
+      .object({
+        font: z.string().optional(),
+        sizePct: z.number().min(0.01).max(0.3).optional(),
+        color: z.string().optional(),
+        align: z.enum(['left', 'center', 'right']).optional(),
+        maxLines: z.number().int().min(1).max(4).optional(),
+        strokePct: z.number().min(0).max(0.02).optional(),
+        strokeColor: z.string().optional(),
+        shadow: z.boolean().optional(),
+        bgColor: z.string().optional(),
+        bgOpacity: z.number().min(0).max(0.9).optional(),
+        bgRadius: z.number().min(0).max(0.4).optional(),
+      })
+      .optional(),
     words: z
       .array(
         z.object({

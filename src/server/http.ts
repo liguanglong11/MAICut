@@ -31,6 +31,7 @@ import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { toSrt } from '../text/captions.js';
 import { findCueAt, setBilingualBatch, setCueBilingual } from '../text/bilingual.js';
+import { applySentenceStyles } from '../text/styles.js';
 import { translateBatch } from '../text/translate.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
@@ -152,7 +153,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -176,6 +177,12 @@ export function createApiServer() {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
             next = r.doc;
             changed = r.changed;
+          } else if (cmd === 'apply-sentence-styles') {
+            const preset = body.preset === 'reset' ? 'reset' : 'title-accent';
+            const r = applySentenceStyles(e.doc, preset);
+            next = r.doc;
+            changed = r.changed;
+            (next as any)._count = r.count;
           } else if (cmd === 'set-bilingual-batch') {
             const mode = ['all', 'none', 'titles', 'first'].includes(String(body.mode)) ? String(body.mode) as any : 'titles';
             const r = setBilingualBatch(e.doc, mode);

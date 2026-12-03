@@ -274,3 +274,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 批量双语（2026-12-03）
 - `POST /api/doc/:id/set-bilingual-batch` `{ baseVersion, mode: all|none|titles|first }`
   - `titles`：只保留 title / bignews 镜头句子的英文
+
+### 按句样式（2026-12-03）
+- `cue.style` 可覆盖字号/颜色/描边/背景（部分字段）
+- `POST /api/doc/:id/apply-sentence-styles` `{ baseVersion, preset: title-accent|reset }`
