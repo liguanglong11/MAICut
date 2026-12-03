@@ -246,6 +246,17 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     items: z.array(z.string().min(1)).min(2).max(6),
     staggerSec: z.number().min(0.1).max(3).default(0.5),
   }),
+  chart: z.object({
+    title: z.string().optional(),
+    type: z.enum(['bar', 'line']).default('bar'),
+    series: z.array(z.object({ label: z.string(), value: z.number() })).min(1).max(8),
+    unit: z.string().optional(),
+  }),
+  still_kenburns: z.object({
+    src: z.string().min(1),
+    zoomFrom: z.number().min(1).max(2).default(1),
+    zoomTo: z.number().min(1).max(2).default(1.08),
+  }),
   slide: z.object({
     title: z.string(),
     items: z.array(z.object({ no: z.string(), title: z.string(), desc: z.string().optional() })).min(2).max(4),

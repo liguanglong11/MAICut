@@ -146,7 +146,7 @@
 | **分镜台 v1（自有页面）** | 看文档/逐镜改卡文/出片/看进度/下载 | ☑ `web/`（`/` 同源托管）；改卡文走 ops，出片走增量渲染 |
 | 预览 | 真实 B-roll + 卡文 + 字幕 | ☑ 静帧走 `/still/*`；改字即时刷新 |
 | 合规提示 | block 可见、渲染被拦 | ☑ `/api/doc/:id/compliance` |
-| **镜型补齐** | compare / reveal | ☑ 渲染器 + schema + 排镜（contrast→compare）；RENDERER_VERSION r.3 |
+| **镜型补齐** | compare/reveal/chart/slide/still_kenburns | ☑ 5 种新增，共 8 种真实镜型；RENDERER_VERSION r.4 |
 | **片头/片尾模板** | 一键插入 title 镜型（可改标题） | ☑ `src/templates/title.ts` + `add-template` 命令 + 分镜台按钮 |
 | **播放与快捷键** | 空格播放/暂停、Delete 删除选中、Ctrl/⌘+Z 撤销、S 切开、D 复制、Esc 停止 | ☑ 播放按 30fps 推进播放头并逐镜切换预览 |
 | **时间轴编辑 v1** | 切开/波纹删除/插入/撤销/排序/复制/**多选批量** | ☑ `src/timeline/edit.ts` + 8 个命令接口；支持 Ctrl/Shift 多选、批量删除/复制 |

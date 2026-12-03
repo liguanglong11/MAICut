@@ -30,7 +30,7 @@
 | 镜型 | 用途 | 我们 |
 |---|---|---|
 | `stat` | 单个大数（数值 + 单位 + 标签） | ☑ 已实现 |
-| `chart` | 柱状/折线图 | ☐ |
+| `chart` | 柱状/折线图 | ☑ 已实现（bar/line，入场生长） |
 | `datacard` | 数据卡（多指标） | ☐ |
 | `compare` | 左右对比（不是贵，是选址错了） | ☑ 已实现（竖屏上下/横屏左右） |
 | `timeline` | 时间轴 | ☐ |
@@ -41,8 +41,8 @@
 
 | 镜型 | 用途 | 我们 |
 |---|---|---|
-| `slide` | PPT 式整页（标题 + 若干条目） | ◐ schema 有 `KIND_PARAMS.slide`，渲染器未实现 |
-| `still_kenburns` | 静图缓慢推拉（B-roll 底 + 轻微缩放） | ☐ |
+| `slide` | PPT 式整页（标题 + 若干条目） | ☑ 已实现（编号/标题/描述） |
+| `still_kenburns` | 静图缓慢推拉（B-roll 底 + 轻微缩放） | ☑ 已实现（zoomFrom→zoomTo） |
 | `fontspec` | 字体样张 | ☐ |
 | `wavespec` | 波形卡（静态波形 + 播放头） | ☐ |
 | `rhythm` | 节奏条（不同镜长的切点密度对比） | ☐ |
@@ -58,7 +58,7 @@
 | `bigword` | 大字 |
 | 其它全部 | **回落到 bigword**（`default:` 分支） |
 
-现在有 **5 种真实镜型**（bigword / stat / title / compare / reveal）+ 1 种兜底。schema 里 `slide` 有参数定义但没渲染。
+现在有 **8 种真实镜型**（bigword / stat / title / compare / reveal / chart / slide / still_kenburns）+ 1 种兜底。schema 里 `slide` 有参数定义但没渲染。
 
 ## 与其它层的关系
 

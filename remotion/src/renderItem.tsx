@@ -1,6 +1,6 @@
 import React from 'react';
 import { cardFontSize } from '../../src/render/layout';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 /**
  * 按 kind 渲染一个 composite item（P1 只实现 3 种，其余 fallback 成 bigword）。
@@ -222,6 +222,126 @@ export const Reveal: React.FC<{ params: Params; accent?: string }> = ({ params, 
   );
 };
 
+
+/** 柱状 / 折线图 */
+export const Chart: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const series: Array<{ label: string; value: number }> = params.series ?? [];
+  const max = Math.max(1, ...series.map((s) => Math.abs(s.value)));
+  const grow = interpolate(f, [0, Math.round(0.8 * fps)], [0, 1], { extrapolateRight: 'clamp' });
+  const W = 800;
+  const H = 480;
+  const baseY = 400;
+  const chartH = 300;
+  const n = Math.max(1, series.length);
+  const step = 700 / n;
+
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '88%' }}>
+        {params.title ? (
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.055 * S, color: '#F5F5F3', marginBottom: 0.02 * S }}>
+            {params.title}
+          </div>
+        ) : null}
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%' }}>
+          <line x1="40" y1={baseY} x2={W - 20} y2={baseY} stroke="rgba(255,255,255,.18)" strokeWidth="2" />
+          {params.type === 'line' ? (
+            <>
+              <polyline
+                fill="none"
+                stroke={accent}
+                strokeWidth="6"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                points={series
+                  .map((s, i) => {
+                    const x = 70 + i * step + step / 2;
+                    const y = baseY - (Math.abs(s.value) / max) * chartH * grow;
+                    return `${x},${y}`;
+                  })
+                  .join(' ')}
+              />
+              {series.map((s, i) => {
+                const x = 70 + i * step + step / 2;
+                const y = baseY - (Math.abs(s.value) / max) * chartH * grow;
+                return <circle key={i} cx={x} cy={y} r="9" fill={accent} />;
+              })}
+            </>
+          ) : (
+            series.map((s, i) => {
+              const bw = step * 0.46;
+              const x = 70 + i * step + (step - bw) / 2;
+              const h = (Math.abs(s.value) / max) * chartH * grow;
+              return <rect key={i} x={x} y={baseY - h} width={bw} height={h} rx="8" fill={accent} opacity={i === series.length - 1 ? 1 : 0.72} />;
+            })
+          )}
+          {series.map((s, i) => {
+            const x = 70 + i * step + step / 2;
+            const h = (Math.abs(s.value) / max) * chartH * grow;
+            return (
+              <g key={`l${i}`}>
+                <text x={x} y={baseY - h - 16} textAnchor="middle" fill="#F5F5F3" fontSize="26" fontFamily="sans-serif" fontWeight="700">
+                  {s.value}
+                  {params.unit ?? ''}
+                </text>
+                <text x={x} y={baseY + 44} textAnchor="middle" fill="#A8A8A4" fontSize="24" fontFamily="sans-serif">
+                  {s.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** PPT 式整页：标题 + 条目（编号/标题/描述） */
+export const Slide: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { width, height } = useVideoConfig();
+  const S = Math.min(width, height);
+  const items: any[] = params.items ?? [];
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '84%' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 0.02 * S, marginBottom: 0.04 * S }}>
+          <div style={{ width: 0.014 * S, height: 0.06 * S, background: accent }} />
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.062 * S, color: '#F5F5F3' }}>{params.title ?? ''}</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 0.028 * S }}>
+          {items.map((it, i) => (
+            <div key={i} style={{ display: 'flex', gap: 0.025 * S, alignItems: 'baseline', borderBottom: '1px solid rgba(255,255,255,.07)', paddingBottom: 0.018 * S }}>
+              <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.034 * S, color: accent, minWidth: 0.06 * S }}>{it.no ?? String(i + 1).padStart(2, '0')}</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontFamily: 'sans-serif', fontWeight: 700, fontSize: 0.042 * S, color: '#F5F5F3' }}>{it.title}</div>
+                {it.desc ? <div style={{ fontFamily: 'sans-serif', fontSize: 0.028 * S, color: '#A8A8A4', marginTop: 4 }}>{it.desc}</div> : null}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 静图缓慢推拉（Ken Burns） */
+export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
+  const f = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const t = Math.min(1, Math.max(0, f / Math.max(1, durationInFrames - 1)));
+  const z = interpolate(t, [0, 1], [Number(params.zoomFrom ?? 1), Number(params.zoomTo ?? 1.08)]);
+  const src = String(params.src ?? '');
+  if (!src) return null;
+  return (
+    <AbsoluteFill>
+      <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})` }} />
+    </AbsoluteFill>
+  );
+};
+
 export function renderItem(item: any, accent?: string): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
@@ -233,6 +353,12 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
       return <Compare params={params} accent={accent} />;
     case 'reveal':
       return <Reveal params={params} accent={accent} />;
+    case 'chart':
+      return <Chart params={params} accent={accent} />;
+    case 'slide':
+      return <Slide params={params} accent={accent} />;
+    case 'still_kenburns':
+      return <StillKenBurns params={params} />;
     case 'bigword':
     default:
       return <Bigword params={params} accent={accent} />;

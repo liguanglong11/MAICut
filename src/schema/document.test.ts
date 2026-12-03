@@ -136,3 +136,30 @@ describe('新增镜型参数', () => {
     expect(() => validateDocument(base(['一']) as any)).toThrow();
   });
 });
+
+describe('第三批镜型参数', () => {
+  const base = (kind: string, params: any) => ({
+    version: '1.0',
+    source: { type: 'script' },
+    project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+    tracks: [{ id: 't_video', type: 'video', z: 10 }],
+    assets: {},
+    items: [{ id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind, params }],
+  });
+
+  it('chart 的 series 不能为空', () => {
+    expect(() => validateDocument(base('chart', { series: [{ label: 'a', value: 1 }] }) as any)).not.toThrow();
+    expect(() => validateDocument(base('chart', { series: [] }) as any)).toThrow();
+  });
+
+  it('still_kenburns 需要 src', () => {
+    expect(() => validateDocument(base('still_kenburns', { src: 'assets/still/x.jpg' }) as any)).not.toThrow();
+    expect(() => validateDocument(base('still_kenburns', {}) as any)).toThrow();
+  });
+
+  it('slide 需要标题和至少两条', () => {
+    const ok = { title: '清单', items: [{ no: '01', title: 'A' }, { no: '02', title: 'B' }] };
+    expect(() => validateDocument(base('slide', ok) as any)).not.toThrow();
+    expect(() => validateDocument(base('slide', { title: 'x', items: [{ title: 'A' }] }) as any)).toThrow();
+  });
+});
