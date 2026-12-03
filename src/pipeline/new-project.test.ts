@@ -106,6 +106,18 @@ describe('新建项目', () => {
     expect(shot.params.speed).toBe(0.5);
   });
 
+  it('对话识别：同一说话人固定机位', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'talking', script: '大家好。我问价格。他说三百。好的。' },
+      { tts: stubTts },
+    );
+    const shots = (entry.doc.items as any[]).filter((i: any) => i.type === 'composite');
+    const srcs = shots.map((s: any) => s.params.src);
+    expect(shots.map((s: any) => s.reason)).toEqual(['speaker:A', 'speaker:A', 'speaker:B', 'speaker:A']);
+    expect(srcs[0]).toBe(srcs[3]);
+    expect(srcs[2]).not.toBe(srcs[0]);
+  });
+
   it('画中画版式带背景图', async () => {
     const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
     const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');

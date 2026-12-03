@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { createDoc, type Entry } from '../server/store.js';
 import { planDocument } from '../plan/director.js';
+import { detectSpeakers, speakerStats } from '../plan/dialogue.js';
 import { synthesize, type TtsOptions } from '../tts/qwen.js';
 import { putAsset } from '../assets/store.js';
 import { readdirSync } from 'node:fs';
@@ -40,32 +41,29 @@ export type NewProjectInput = {
   brollMinSec?: number;
   /** 全片 B-roll 占比上限（默认 0.4） */
   brollMaxRatio?: number;
+  /** 按剧本识别说话人并绑定机位（默认开，仅口播版式） */
+  speakerDetect?: boolean;
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
 
 const splitScript = (text: string): string[] => {
-  const parts = text
-    .replace(/\s+/g, '')
-    .split(/(?<=[。！？；!?;])/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const clean = text.replace(/\s+/g, '');
   const out: string[] = [];
-  for (const p of parts) {
-    if (p.length <= 28) out.push(p);
-    else {
-      let buf = '';
-      for (const c of p) {
-        buf += c;
-        if ('，,、'.includes(c) && buf.length >= 12) {
-          out.push(buf);
-          buf = '';
-        }
-      }
-      if (buf.trim()) out.push(buf);
+  let buf = '';
+  let depth = 0; // 引号/括号内不切句
+  for (let i = 0; i < clean.length; i++) {
+    const c = clean[i];
+    if ('「“『（('.includes(c)) depth += 1;
+    else if ('」”』）)'.includes(c)) depth = Math.max(0, depth - 1);
+    buf += c;
+    if (depth === 0 && '。！？；!?;'.includes(c)) {
+      out.push(buf);
+      buf = '';
     }
   }
-  return out;
+  if (buf.trim()) out.push(buf);
+  return out.filter(Boolean).map((s) => s.trim()).filter(Boolean);
 };
 
 export type BrollMatchFn = (text: string, index: number, durationSec?: number) => Promise<{ src: string; score: number; durationSec?: number } | null>;
@@ -134,12 +132,20 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       try {
         const r = await fetch(url);
         if (!r.ok) return null;
-        const put = putAsset(Buffer.from(await r.arrayBuffer()), 'video', 'mp4');
+        const put = putAsset(Buffer.from(await r.arrayBuffer()), 'broll', 'mp4');
         return { src: put.src, score, durationSec };
       } catch {
         return null;
       }
     };
+
+    const speakers = detectSpeakers(texts);
+    const speakerMode = (input.speakerDetect ?? true) && new Set(speakers).size > 1;
+    const clipForSpeaker = new Map<string, string>();
+    if (speakerMode) {
+      // A → 第 1 个机位，B → 第 2 个，C → 第 3 个（机位不够时回落轮换）
+      [...new Set(speakers)].forEach((sp, idx) => clipForSpeaker.set(sp, videos[idx % videos.length]));
+    }
 
     const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text, _i, needSec = 0) => {
       const cat = await loadCatalog();
@@ -175,7 +181,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
     for (let i = 0; i < sentences.length; i++) {
       const s = sentences[i];
       const dur = Math.max(1, Math.round((s.to - s.from) * fps));
-      const name = videos[i % videos.length];
+      const name = speakerMode ? clipForSpeaker.get(speakers[i])! : videos[i % videos.length];
       const src = `assets/video/${name}`;
       const durSec = dur / fps;
       let start = cursors.get(name) ?? 0;
@@ -202,7 +208,10 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
         }
       }
 
-      items.push({ id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind, params });
+      items.push({
+        id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind, params,
+        ...(speakerMode ? { reason: `speaker:${speakers[i]}` } : {}),
+      });
       caps.push({
         id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur,
         cues: [{ from: 0, to: +(dur / fps).toFixed(3), text: s.text }],
