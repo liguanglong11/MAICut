@@ -299,6 +299,10 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     startFromSec: z.number().min(0).default(0),
     /** 播放倍速：素材比句子短时放慢铺满（0.25–2） */
     speed: z.number().min(0.25).max(2).default(1),
+    /** 素材时长（秒）：配合 loop 使用 */
+    clipDurSec: z.number().min(0).default(0),
+    /** 短素材循环播放（替代放慢） */
+    loop: z.boolean().default(false),
   }),
   talking: z.object({
     src: z.string().optional(),

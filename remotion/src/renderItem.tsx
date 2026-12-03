@@ -1,6 +1,6 @@
 import React from 'react';
 import { cardFontSize } from '../../src/render/layout';
-import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 /**
  * 按 kind 渲染一个 composite item（P1 只实现 3 种，其余 fallback 成 bigword）。
@@ -378,12 +378,22 @@ export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
 };
 
 
-/** B-roll：全屏素材视频（压暗，字幕仍由 caption 层） */
+/** B-roll：全屏素材视频（压暗，字幕仍由 caption 层）；短素材可循环 */
 export const Broll: React.FC<{ params: Params }> = ({ params }) => {
   const src = String(params.src ?? '');
   const { width, height, fps } = useVideoConfig();
   const S = Math.min(width, height);
   const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
+  const loopFrames = Math.max(1, Math.round(Number(params.clipDurSec ?? 0) * fps));
+  const video = (
+    <OffthreadVideo
+      src={staticFile(src)}
+      muted
+      startFrom={startFrom}
+      playbackRate={Number(params.speed ?? 1)}
+      style={{ width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover', filter: `brightness(${(1 - Number(params.dim ?? 0.3)).toFixed(2)})` }}
+    />
+  );
   if (!src) {
     return (
       <AbsoluteFill style={{ backgroundColor: '#111', justifyContent: 'center', alignItems: 'center' }}>
@@ -393,13 +403,11 @@ export const Broll: React.FC<{ params: Params }> = ({ params }) => {
   }
   return (
     <AbsoluteFill style={{ backgroundColor: '#000', overflow: 'hidden' }}>
-      <OffthreadVideo
-        src={staticFile(src)}
-        muted
-        startFrom={startFrom}
-        playbackRate={Number(params.speed ?? 1)}
-        style={{ width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover', filter: `brightness(${(1 - Number(params.dim ?? 0.3)).toFixed(2)})` }}
-      />
+      {params.loop && Number(params.clipDurSec ?? 0) > 0 ? (
+        <Loop durationInFrames={loopFrames}>{video}</Loop>
+      ) : (
+        video
+      )}
     </AbsoluteFill>
   );
 };

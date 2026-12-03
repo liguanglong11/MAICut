@@ -97,13 +97,15 @@ describe('新建项目', () => {
     expect(shots.every((s: any) => s.kind === 'talking')).toBe(true);
   });
 
-  it('素材短于句子时放慢铺满', async () => {
+  it('素材短于句子时循环播放', async () => {
     const { entry } = await createProject(
       { aspect: '9:16', style: 'talking', broll: true, script: '一。二。三。' },
       { tts: stubTts, matchBroll: async () => ({ src: 'assets/video/x.mp4', score: 0.9, durationSec: 0.5 }) },
     );
     const shot = (entry.doc.items as any[]).find((i: any) => i.kind === 'broll');
-    expect(shot.params.speed).toBe(0.5);
+    expect(shot.params.loop).toBe(true);
+    expect(shot.params.clipDurSec).toBe(0.5);
+    expect(shot.params.speed).toBe(1);
   });
 
   it('对话识别：同一说话人固定机位', async () => {

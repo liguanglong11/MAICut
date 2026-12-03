@@ -231,10 +231,10 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
         const hit = await matchBroll(s.text, i, dur / fps);
         if (hit) {
           kind = 'broll';
-          // 素材比句子短 → 放慢铺满（最慢 0.5x，太短仍会定格在末帧）
+          // 素材比句子短 → 循环播放（不再放慢）
           const clipSec = Number(hit.durationSec ?? 0);
-          const speed = clipSec > 0 && clipSec < dur / fps ? Math.max(0.5, +(clipSec / (dur / fps)).toFixed(2)) : 1;
-          params = { src: hit.src, fit: 'cover', dim: 0.3, startFromSec: 0, speed };
+          const short = clipSec > 0 && clipSec < dur / fps;
+          params = { src: hit.src, fit: 'cover', dim: 0.3, startFromSec: 0, speed: 1, clipDurSec: clipSec, loop: short };
           brollCount += 1;
         }
       }
