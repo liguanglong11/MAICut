@@ -81,3 +81,6 @@ video{width:100%;border-radius:10px;margin-top:10px;background:#000}
 .mat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
 .mat .t{font-size:13px;color:var(--tx);margin-bottom:4px}
 .mat .d{font-size:12px;color:var(--tx3)}
+
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--tx)}
+.btn.ghost:hover{border-color:var(--grn-line);color:var(--grn)}

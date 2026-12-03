@@ -1,7 +1,7 @@
 /* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
 'use strict';
 
-const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0 };
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0 };
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -60,6 +60,7 @@ async function loadDoc(id) {
   state.version = body.version;
   state.doc = body.doc;
   state.playhead = 0;
+  setPlaying(false);
   const q = state.doc.project;
   $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
   renderShots();
@@ -313,6 +314,78 @@ function renderCompliance(c) {
   }
 }
 
+/* ---------- 播放 ---------- */
+
+function setPlaying(on) {
+  state.playing = on;
+  const btn = $('#playBtn');
+  if (btn) btn.textContent = on ? '⏸ 暂停' : '▶ 播放';
+  if (!on) {
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = null;
+    return;
+  }
+  state.lastTs = performance.now();
+  const tick = (ts) => {
+    if (!state.playing) return;
+    const dt = Math.min(120, ts - state.lastTs);
+    state.lastTs = ts;
+    const total = totalFrames();
+    let next = state.playhead + (dt / 1000) * fps();
+    if (next >= total - 1) {
+      next = total - 1;
+      setPlaying(false);
+    }
+    const shot = shots().find((s) => next >= s.from && next < s.from + s.durationInFrames);
+    state.playhead = next;
+    $('#ph').style.left = `${(next / Math.max(1, total)) * 100}%`;
+    $('#tlInfo').textContent = `${fmt(next / fps())} / ${fmt(total / fps())}`;
+    if (shot && shot.id !== state.selected?.id) selectShot(shot);
+    state.raf = requestAnimationFrame(tick);
+  };
+  state.raf = requestAnimationFrame(tick);
+}
+
+/* ---------- 快捷键 ---------- */
+
+function bindKeys() {
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    const meta = e.metaKey || e.ctrlKey;
+    if (e.code === 'Space') {
+      // 焦点在按钮上时交给按钮自身（避免 keydown+keyup 双触发）
+      if (t && t.tagName === 'BUTTON') return;
+      e.preventDefault();
+      setPlaying(!state.playing);
+      return;
+    }
+    if (meta && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      return timelineCmd('undo', {});
+    }
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      const sel = selectedShots();
+      if (!sel.length) return;
+      e.preventDefault();
+      return timelineCmd('batch-delete', { ranges: sel.map((s) => ({ from: s.from, to: s.from + s.durationInFrames })) });
+    }
+    if (e.key.toLowerCase() === 's') {
+      const s = state.selected;
+      if (!s) return;
+      const local = state.playhead - s.from;
+      if (local <= 0 || local >= s.durationInFrames) return toast('把播放头放到这一镜内部再切');
+      return timelineCmd('split', { itemId: s.id, localFrame: local });
+    }
+    if (e.key.toLowerCase() === 'd') {
+      const sel = selectedShots();
+      if (!sel.length) return;
+      return timelineCmd('batch-duplicate', { itemIds: sel.map((s) => s.id) });
+    }
+    if (e.key === 'Escape') setPlaying(false);
+  });
+}
+
 /* ---------- 时间轴命令 ---------- */
 
 async function timelineCmd(cmd, payload) {
@@ -438,6 +511,8 @@ $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
 bindTimelineDrag();
+bindKeys();
+$('#playBtn').addEventListener('click', () => setPlaying(!state.playing));
 const qt = new URLSearchParams(location.search).get('t');
 loadDocs()
   .then(() => {
