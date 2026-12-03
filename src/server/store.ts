@@ -23,7 +23,7 @@ import { join, resolve } from 'node:path';
 import { applyOps, documentFingerprints, type Op } from '../ops/apply.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
 
-export type Entry = { id: string; version: number; doc: DocumentT; updatedAt: string };
+export type Entry = { id: string; version: number; doc: DocumentT; updatedAt: string; name?: string };
 
 export type PatchResult = {
   version: number;
@@ -141,7 +141,7 @@ export function createDoc(input: unknown): Entry {
   ensureLoaded();
   const doc = validateDocument(input);
   const id = `doc_${++seq}`;
-  const entry: Entry = { id, version: 1, doc, updatedAt: new Date().toISOString() };
+  const entry: Entry = { id, version: 1, doc, updatedAt: new Date().toISOString(), name: `项目 ${seq}` };
   docs.set(id, entry);
   persist(entry);
   saveHistory(entry);
@@ -153,7 +153,7 @@ export function getDoc(id: string): Entry | undefined {
   return docs.get(id);
 }
 
-export function listDocs(): Array<{ id: string; version: number; updatedAt: string; aspect: string; shots: number; durationSec: number }> {
+export function listDocs(): Array<{ id: string; version: number; updatedAt: string; aspect: string; shots: number; durationSec: number; name?: string }> {
   ensureLoaded();
   return [...docs.values()].map((e) => {
     const items = e.doc.items as any[];
@@ -161,6 +161,7 @@ export function listDocs(): Array<{ id: string; version: number; updatedAt: stri
     const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
     return {
       id: e.id,
+      name: e.name,
       version: e.version,
       updatedAt: e.updatedAt,
       aspect: e.doc.project.aspect,
@@ -307,6 +308,38 @@ export function restoreVersion(id: string, baseVersion: number, version: number)
   if (!v) throw Object.assign(new Error(`版本 v${version} 不存在`), { code: 'NO_VERSION', http: 404 });
   validateDocument(v.doc);
   return replaceDoc(id, v.doc);
+}
+
+/** 重命名 */
+export function renameDoc(id: string, name: string): Entry {
+  ensureLoaded();
+  const e = docs.get(id);
+  if (!e) throw Object.assign(new Error('文档不存在'), { code: 'DOC_NOT_FOUND', http: 404 });
+  const n = String(name ?? '').trim().slice(0, 40);
+  if (!n) throw Object.assign(new Error('名字不能为空'), { code: 'BAD_NAME', http: 400 });
+  e.name = n;
+  e.updatedAt = new Date().toISOString();
+  persist(e);
+  return e;
+}
+
+/** 删除文档（含历史与撤销栈） */
+export function deleteDoc(id: string): boolean {
+  ensureLoaded();
+  const e = docs.get(id);
+  if (!e) return false;
+  try {
+    rmSync(join(docsDir(), `${id}.json`), { force: true });
+  } catch {
+    /* ignore */
+  }
+  try {
+    rmSync(histDir(id), { recursive: true, force: true });
+  } catch {
+    /* ignore */
+  }
+  docs.delete(id);
+  return true;
 }
 
 export function fingerprintsOf(id: string) {

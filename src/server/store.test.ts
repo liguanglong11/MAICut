@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createDoc, getDoc, listDocs, listVersions, patchDoc, undoDoc, __resetStore } from './store.js';
+import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameDoc, undoDoc, __resetStore } from './store.js';
 
 const dirs: string[] = [];
 
@@ -104,5 +104,26 @@ describe('文档持久化', () => {
     const e = createDoc(sample());
     patchDoc(e.id, 1, [{ op: 'replace', path: '/items/0/params/lines/0/text', value: 'Z' }]);
     expect(() => patchDoc(e.id, 1, [{ op: 'replace', path: '/items/0/params/lines/0/text', value: 'Y' }])).toThrow(/版本冲突/);
+  });
+});
+
+describe('工程管理', () => {
+  it('重命名写入持久化', () => {
+    const e = createDoc(sample());
+    const r = renameDoc(e.id, '新名字');
+    expect(r.name).toBe('新名字');
+    expect(listDocs().find((d) => d.id === e.id)?.name).toBe('新名字');
+  });
+
+  it('空名字拒绝', () => {
+    const e = createDoc(sample());
+    expect(() => renameDoc(e.id, '  ')).toThrow(/名字/);
+  });
+
+  it('删除后文件夹与历史都清掉', () => {
+    const e = createDoc(sample());
+    expect(deleteDoc(e.id)).toBe(true);
+    expect(getDoc(e.id)).toBeUndefined();
+    expect(deleteDoc(e.id)).toBe(false);
   });
 });

@@ -49,7 +49,7 @@ async function loadDocs() {
     return;
   }
   for (const d of state.docs) {
-    const o = el('option', null, `${d.id} · ${d.version} 版 · ${d.updatedAt?.slice(5, 16).replace('T', ' ')}`);
+    const o = el('option', null, `${d.name || d.id} · v${d.version} · ${d.updatedAt?.slice(5, 16).replace('T', ' ')}`);
     o.value = d.id;
     sel.appendChild(o);
   }
@@ -1220,6 +1220,27 @@ $('#transBtn').addEventListener('click', async () => {
   } finally {
     btn.disabled = false;
   }
+});
+$('#renameBtn').addEventListener('click', async () => {
+  const cur = state.docs.find((d) => d.id === state.id);
+  const name = prompt('项目名（最多 40 字）', cur?.name || state.id);
+  if (name == null) return;
+  const r = await api(`/api/doc/${state.id}/meta`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+  });
+  if (!r.ok) return toast(r.body.error ?? '重命名失败');
+  await loadDocs();
+  await loadDoc(state.id);
+  toast(`已重命名为「${r.body.name}」`);
+});
+$('#delBtn').addEventListener('click', async () => {
+  if (!confirm(`删除项目「${state.id}」？含全部版本历史，不可恢复`)) return;
+  const r = await api(`/api/doc/${state.id}`, { method: 'DELETE' });
+  if (!r.ok) return toast(r.body.error ?? '删除失败');
+  toast('已删除');
+  await loadDocs();
 });
 $('#verBtn').addEventListener('click', openVersions);
 $('#verClose').addEventListener('click', () => ($('#verModal').hidden = true));

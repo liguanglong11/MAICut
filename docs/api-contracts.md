@@ -297,3 +297,7 @@ POST /api/doc/:id/undo           { baseVersion }
 
 ### 移动 item（2026-12-03）
 - `POST /api/doc/:id/move-item` `{ baseVersion, itemId, from }`：移动音频/字幕起点；composite 拒绝
+
+### 工程管理（2026-12-03）
+- `PATCH /api/doc/:id/meta` `{ name }`：重命名（≤40 字）
+- `DELETE /api/doc/:id`：删除文档及版本历史

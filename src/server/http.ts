@@ -13,7 +13,7 @@
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createReadStream, readFileSync, statSync } from 'node:fs';
-import { createDoc, getDoc, listDocs, listVersions, patchDoc, fingerprintsOf, type Entry } from './store.js';
+import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameDoc, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { resolve } from 'node:path';
@@ -403,6 +403,17 @@ export function createApiServer() {
         }
       }
 
+      const mMeta = path.match(/^\/api\/doc\/([^/]+)\/meta$/);
+      if (mMeta && req.method === 'PATCH') {
+        const body = await readBody(req);
+        try {
+          const e = renameDoc(mMeta[1], String(body.name ?? ''));
+          return json(res, 200, { id: e.id, name: e.name });
+        } catch (err: any) {
+          return json(res, err?.http ?? 400, { code: err?.code ?? 'RENAME_FAILED', error: String(err?.message ?? err) });
+        }
+      }
+
       const mVerDoc = path.match(/^\/api\/doc\/([^/]+)\/version\/(\d+)$/);
       if (mVerDoc && req.method === 'GET') {
         const v = getVersionDoc(mVerDoc[1], Number(mVerDoc[2]));
@@ -433,6 +444,10 @@ export function createApiServer() {
       const mDoc = path.match(/^\/api\/doc\/([^/]+)$/);
       if (mDoc) {
         const id = mDoc[1];
+        if (req.method === 'DELETE') {
+          const ok = deleteDoc(id);
+          return ok ? json(res, 200, { deleted: id }) : json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        }
         if (req.method === 'GET') {
           const e = getDoc(id);
           if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
