@@ -2,21 +2,42 @@
 <body>
 <div class="page">
   <div class="panel-h">作品 <span id="count" class="hint"></span></div>
-  <table class="tbl"><thead><tr><th>文档</th><th>画幅</th><th>镜头</th><th>时长</th><th>版本</th><th>更新</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+    <input id="q" placeholder="按项目名或 ID 筛选" style="flex:1;background:var(--raised);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px">
+    <button id="newBtn" class="btn" style="padding:8px 16px">新建项目</button>
+  </div>
+  <div id="grid" class="grid3"></div>
 </div>
 <script src="/ui.js"></script>
 <script>
 MC.nav('作品');
-MC.api('/api/docs').then(({ body }) => {
-  const docs = body.docs ?? [];
-  document.querySelector('#count').textContent = `${docs.length} 份`;
-  const tb = document.querySelector('#rows');
-  if (!docs.length) tb.innerHTML = '<tr><td colspan="7" class="hint">还没有文档</td></tr>';
-  for (const d of docs) {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="id">${d.id}</td><td>${d.aspect ?? '-'}</td><td>${d.shots ?? '-'}</td><td>${d.durationSec ?? '-'}s</td><td>v${d.version}</td><td>${MC.fmtDate(d.updatedAt)}</td><td><a class="link" href="/?doc=${d.id}">打开</a></td>`;
-    tb.appendChild(tr);
+let docs = [];
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function render() {
+  const q = document.querySelector('#q').value.trim().toLowerCase();
+  const list = docs.filter((d) => !q || String(d.name ?? '').toLowerCase().includes(q) || d.id.toLowerCase().includes(q));
+  document.querySelector('#count').textContent = `${list.length}/${docs.length} 份`;
+  const grid = document.querySelector('#grid');
+  grid.innerHTML = '';
+  if (!list.length) { grid.innerHTML = '<div class="hint">没有匹配的项目</div>'; return; }
+  for (const d of list) {
+    const card = document.createElement('div');
+    card.className = 'mat';
+    card.innerHTML = `
+      <a href="/?doc=${d.id}" style="display:block;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:9/16;margin-bottom:8px">
+        <img src="/api/doc/${d.id}/thumb" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.style.background='#141414'">
+      </a>
+      <div class="t">${esc(d.name || d.id)}</div>
+      <div class="d">${d.aspect ?? '-'} · ${d.shots ?? '-'} 镜 · ${d.durationSec ?? '-'}s · v${d.version}</div>
+      <div class="d">${MC.fmtDate(d.updatedAt)}</div>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <a class="link" href="/?doc=${d.id}">打开编辑</a>
+      </div>`;
+    grid.appendChild(card);
   }
-});
+}
+document.querySelector('#q').addEventListener('input', render);
+document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/?new=1'; });
+MC.api('/api/docs').then(({ body }) => { docs = body.docs ?? []; render(); });
 </script>
 </body></html>

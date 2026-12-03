@@ -303,6 +303,18 @@ export function createApiServer() {
         }
       }
 
+      const mThumb = path.match(/^\/api\/doc\/([^/]+)\/thumb$/);
+      if (mThumb && req.method === 'GET') {
+        try {
+          const file = await renderDocStill(mThumb[1], 0, { scale: 0.3 });
+          const buf = readFileSync(file);
+          res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': String(buf.length), 'Cache-Control': 'max-age=60' });
+          return res.end(buf);
+        } catch (e: any) {
+          return json(res, e?.http ?? 500, { code: e?.code ?? 'THUMB_FAILED', error: String(e?.message ?? e).slice(0, 200) });
+        }
+      }
+
       const mStill = path.match(/^\/api\/doc\/([^/]+)\/still$/);
       if (mStill && req.method === 'POST') {
         const body = await readBody(req);
