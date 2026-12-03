@@ -97,6 +97,7 @@ export function createApiServer() {
             brollMinSec: body.brollMinSec != null ? Number(body.brollMinSec) : undefined,
             brollMaxRatio: body.brollMaxRatio != null ? Number(body.brollMaxRatio) : undefined,
             speakerDetect: body.speakerDetect !== false,
+            visualSpeaker: body.visualSpeaker === true,
           });
           return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect, speakers: (entry.doc.items as any[]).filter((i) => i.reason?.startsWith('speaker:')).length });
         } catch (e: any) {

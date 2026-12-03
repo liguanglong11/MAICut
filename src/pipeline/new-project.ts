@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path';
 import { createDoc, type Entry } from '../server/store.js';
 import { planDocument } from '../plan/director.js';
 import { detectSpeakers, speakerStats } from '../plan/dialogue.js';
+import { initVision, mouthActivity, pickSpeaker } from '../media/vision.js';
 import { synthesize, type TtsOptions } from '../tts/qwen.js';
 import { putAsset } from '../assets/store.js';
 import { readdirSync } from 'node:fs';
@@ -43,6 +44,8 @@ export type NewProjectInput = {
   brollMaxRatio?: number;
   /** 按剧本识别说话人并绑定机位（默认开，仅口播版式） */
   speakerDetect?: boolean;
+  /** 视觉说话人检测（慢；需要 vendor/face 依赖） */
+  visualSpeaker?: boolean;
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
@@ -171,6 +174,17 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       }
     });
 
+    // 视觉说话人：需要 face-api 依赖，失败就回退剧本映射
+    let visualReady = false;
+    if (input.visualSpeaker && style === 'talking' && videos.length > 1) {
+      try {
+        await initVision();
+        visualReady = true;
+      } catch (e: any) {
+        console.warn(`[speaker] 视觉检测不可用，回退剧本映射：${e?.message ?? e}`);
+      }
+    }
+
     const items: any[] = [];
     const caps: any[] = [];
     let from = 0;
@@ -181,7 +195,21 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
     for (let i = 0; i < sentences.length; i++) {
       const s = sentences[i];
       const dur = Math.max(1, Math.round((s.to - s.from) * fps));
-      const name = speakerMode ? clipForSpeaker.get(speakers[i])! : videos[i % videos.length];
+      let name = speakerMode ? clipForSpeaker.get(speakers[i])! : videos[i % videos.length];
+      let visualPick = '';
+      if (visualReady) {
+        const scores: Array<{ id: string; activity: number; detected: number }> = [];
+        for (const v of videos) {
+          try {
+            const r = await mouthActivity(join(videoDir, v), cursors.get(v) ?? 0, dur / fps, { samples: 4 });
+            scores.push({ id: v, activity: r.activity, detected: r.detected });
+          } catch {
+            /* 单机位失败不影响整体 */
+          }
+        }
+        const pick = pickSpeaker(scores);
+        if (pick) { name = pick.id; visualPick = name; }
+      }
       const src = `assets/video/${name}`;
       const durSec = dur / fps;
       let start = cursors.get(name) ?? 0;
@@ -210,7 +238,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
 
       items.push({
         id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind, params,
-        ...(speakerMode ? { reason: `speaker:${speakers[i]}` } : {}),
+        ...(visualPick ? { reason: `visual:${visualPick}` } : speakerMode ? { reason: `speaker:${speakers[i]}` } : {}),
       });
       caps.push({
         id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur,
