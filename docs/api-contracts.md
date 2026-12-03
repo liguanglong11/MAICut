@@ -241,3 +241,7 @@ POST /api/doc/:id/undo           { baseVersion }
 
 ### `POST /api/doc/:id/add-transition-sfx`（2026-12-03）
 `{ baseVersion, volume? }`：在除第一镜外的每个切点插入 whoosh（提前 0.15s，±0.5s 内已有音效则跳过）。
+
+### 配乐（2026-12-03）
+- `GET /api/music`：返回素材库音乐（前 60 首：id/title/mood/genre/durationSec/url）
+- `POST /api/doc/:id/add-bgm` `{ baseVersion, trackId?, volume? }`：下载到内容寻址库并按总时长循环铺满 `t_music`；重复应用会替换旧 BGM

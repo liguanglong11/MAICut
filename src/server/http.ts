@@ -24,6 +24,7 @@ import { addTemplate } from '../templates/title.js';
 import { TEMPLATES, applyTemplate } from '../templates/library.js';
 import { changeKind } from '../timeline/kind.js';
 import { addTransitionSfx } from '../timeline/transition-sfx.js';
+import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
 import { renderDocStill } from './still.js';
 
 import type { RenderJob } from './render.js';
@@ -78,6 +79,15 @@ export function createApiServer() {
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
 
+      if (path === '/api/music' && req.method === 'GET') {
+        try {
+          const tracks = await getMusicCatalog();
+          return json(res, 200, { total: tracks.length, tracks: tracks.slice(0, 60) });
+        } catch (e: any) {
+          return json(res, 500, { code: 'MUSIC_FAILED', error: String(e?.message ?? e) });
+        }
+      }
+
       if (path === '/api/templates' && req.method === 'GET') {
         return json(res, 200, { templates: TEMPLATES.map(({ id, position, label, variant, kicker, title, durationSec }) => ({ id, position, label, variant, kicker, title, durationSec })) });
       }
@@ -107,7 +117,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -129,6 +139,14 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'add-bgm') {
+            const cat = await getMusicCatalog();
+            const track = (body.trackId ? cat.find((t) => t.id === body.trackId) : undefined) ?? cat[0];
+            if (!track) return json(res, 400, { code: 'NO_MUSIC', error: '素材库没有可用音乐' });
+            const file = await ensureBgmFile(track);
+            const r = addBgm(e.doc, { id: track.id, src: file.src, durationSec: file.durationSec }, { volume: Number.isFinite(body.volume) ? Number(body.volume) : undefined });
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'add-transition-sfx') {

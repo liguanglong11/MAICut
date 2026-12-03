@@ -669,6 +669,11 @@ function bindTimeline() {
     return timelineCmd('apply-template', { templateId: id }, { requireSelection: false });
   });
   $('#sfxBtn').addEventListener('click', () => timelineCmd('add-transition-sfx', {}, { requireSelection: false }));
+  $('#bgmBtn').addEventListener('click', () => {
+    const id = $('#bgmSel').value;
+    if (!id) return toast('先选一首配乐');
+    return timelineCmd('add-bgm', { trackId: id }, { requireSelection: false });
+  });
   $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
 }
 
@@ -736,6 +741,22 @@ function pollJob(jobId) {
   }, 1500);
 }
 
+async function loadMusic() {
+  try {
+    const { ok, body } = await api('/api/music');
+    if (!ok) return;
+    const box = $('#bgmSel');
+    box.innerHTML = '';
+    for (const t of body.tracks ?? []) {
+      const o = el('option', null, `${t.title}${t.mood ? ' · ' + t.mood : ''}`);
+      o.value = t.id;
+      box.appendChild(o);
+    }
+  } catch {
+    /* 音乐不可用不影响编辑 */
+  }
+}
+
 async function loadTemplates() {
   try {
     const { ok, body } = await api('/api/templates');
@@ -761,6 +782,7 @@ async function loadTemplates() {
 $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
+loadMusic();
 loadTemplates();
 bindTimelineDrag();
 bindKeys();
