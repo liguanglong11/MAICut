@@ -6,7 +6,7 @@
  */
 import { bundle } from '@remotion/bundler';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -41,6 +41,8 @@ export async function ensureBundle(opts: { entryPoint: string; outDir: string; p
   const id = buildId();
   const stamp = join(opts.outDir, 'BUILD_ID');
   if (existsSync(stamp) && readFileSync(stamp, 'utf8').trim() === id && existsSync(opts.outDir)) {
+    // 复用 bundle 时把新增/变更的 public 资源同步进去（bundle 只在构建时拷贝 public）
+    cpSync(opts.publicDir, join(opts.outDir, 'public'), { recursive: true, force: true });
     return { serveUrl: opts.outDir, reused: true };
   }
   rmSync(opts.outDir, { recursive: true, force: true });

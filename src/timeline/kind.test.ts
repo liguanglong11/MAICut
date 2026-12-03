@@ -54,3 +54,22 @@ describe('手动切换镜型', () => {
     }
   });
 });
+
+describe('口播与画中画', () => {
+  it('切换到 talking/pip 有合法默认参数', () => {
+    for (const kind of ['talking', 'pip']) {
+      const r = changeKind(doc(), 's1', kind as any);
+      const it = (r.doc.items as any[])[0];
+      expect(it.kind).toBe(kind);
+      expect(() => validateDocument(r.doc)).not.toThrow();
+      expect(defaultParamsFor(kind as any, '测试文案')).toBeTruthy();
+    }
+  });
+
+  it('talking 可设视频源与压暗', () => {
+    const r = changeKind(doc(), 's1', 'talking' as any);
+    const it = (r.doc.items as any[])[0];
+    it.params = { src: 'assets/video/x.mp4', fit: 'cover', dim: 0.2 };
+    expect(() => validateDocument(r.doc)).not.toThrow();
+  });
+});

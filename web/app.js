@@ -5,7 +5,7 @@ const Q0 = new URLSearchParams(location.search);
 
 const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight','wipeLeft','wipeRight','wipeUp','wipeDown','flip','clockWipe','iris','zoomIn','zoomOut','zoomBlur','glitch','pixelize','circleWipe'];
 
-const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns'];
+const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns','talking','pip'];
 
 const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null };
 
@@ -515,6 +515,8 @@ const FORMS = {
   wavespec: { title: 'text', bars: 'number' },
   rhythm: { title: 'text', rows: { list: { label: 'text', beats: 'number' } } },
   still_kenburns: { zoomFrom: 'number', zoomTo: 'number' },
+  talking: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', round: 'number' },
+  pip: { bg: 'text', src: 'text', corner: { select: ['br', 'bl', 'tr', 'tl'] }, size: 'number', radius: 'number', dim: 'number' },
 };
 
 function fieldEl(kind, shot, path, type, onSave) {

@@ -292,6 +292,20 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     series: z.array(z.object({ label: z.string(), value: z.number() })).min(1).max(8),
     unit: z.string().optional(),
   }),
+  talking: z.object({
+    src: z.string().optional(),
+    fit: z.enum(['cover', 'contain']).default('cover'),
+    dim: z.number().min(0).max(0.7).default(0.12),
+    round: z.number().min(0).max(120).default(0),
+  }),
+  pip: z.object({
+    bg: z.string().optional(),
+    src: z.string().optional(),
+    corner: z.enum(['br', 'bl', 'tr', 'tl']).default('br'),
+    size: z.number().min(0.15).max(0.6).default(0.3),
+    radius: z.number().min(0).max(999).default(999),
+    dim: z.number().min(0).max(0.7).default(0.25),
+  }),
   still_kenburns: z.object({
     src: z.string().min(1),
     zoomFrom: z.number().min(1).max(2).default(1),

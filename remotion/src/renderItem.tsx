@@ -1,6 +1,6 @@
 import React from 'react';
 import { cardFontSize } from '../../src/render/layout';
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 /**
  * 按 kind 渲染一个 composite item（P1 只实现 3 种，其余 fallback 成 bigword）。
@@ -378,6 +378,66 @@ export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
 };
 
 
+/** 口播：全屏人像视频 + 底部压暗（字幕在 caption 层） */
+export const Talking: React.FC<{ params: Params }> = ({ params }) => {
+  const src = String(params.src ?? '');
+  const S = Math.min(useVideoConfig().width, useVideoConfig().height);
+  if (!src) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#111', justifyContent: 'center', alignItems: 'center' }}>
+        <div style={{ color: '#8A8A85', fontFamily: 'sans-serif', fontSize: 0.03 * S }}>口播素材：设置 params.src</div>
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000', overflow: 'hidden' }}>
+      <OffthreadVideo
+        src={staticFile(src)}
+        muted
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: (params.fit as any) ?? 'cover',
+          filter: `brightness(${(1 - Number(params.dim ?? 0.12)).toFixed(2)})`,
+          borderRadius: Number(params.round ?? 0),
+        }}
+      />
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)' }} />
+    </AbsoluteFill>
+  );
+};
+
+/** 画中画：背景图 + 角上圆形/圆角人像 */
+export const Pip: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { width, height } = useVideoConfig();
+  const S = Math.min(width, height);
+  const bg = String(params.bg ?? '');
+  const src = String(params.src ?? '');
+  const size = Number(params.size ?? 0.3) * S;
+  const box = Math.round(size);
+  const corner = String(params.corner ?? 'br');
+  const pos: React.CSSProperties =
+    corner === 'bl' ? { left: S * 0.05, bottom: S * 0.12 }
+    : corner === 'tr' ? { right: S * 0.05, top: S * 0.08 }
+    : corner === 'tl' ? { left: S * 0.05, top: S * 0.08 }
+    : { right: S * 0.05, bottom: S * 0.12 };
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0D0D0D' }}>
+      {bg ? <Img src={staticFile(bg)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : null}
+      <AbsoluteFill style={{ background: `rgba(0,0,0,${Number(params.dim ?? 0.25)})` }} />
+      <div style={{ position: 'absolute', width: box, height: box, borderRadius: Number(params.radius ?? 999), overflow: 'hidden', border: `3px solid ${accent}`, boxShadow: '0 12px 40px rgba(0,0,0,.5)', ...pos }}>
+        {src ? (
+          <OffthreadVideo src={staticFile(src)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        ) : (
+          <AbsoluteFill style={{ background: '#1A1A1A', justifyContent: 'center', alignItems: 'center' }}>
+            <div style={{ color: '#8A8A85', fontFamily: 'sans-serif', fontSize: box * 0.08 }}>人像</div>
+          </AbsoluteFill>
+        )}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** 多指标数据卡：2–4 个 KPI 方块 */
 export const DataCard: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
   const { fps, width, height } = useVideoConfig();
@@ -680,6 +740,10 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
       return <Chart params={params} accent={accent} />;
     case 'slide':
       return <Slide params={params} accent={accent} />;
+    case 'talking':
+      return <Talking params={params} />;
+    case 'pip':
+      return <Pip params={params} accent={accent} />;
     case 'still_kenburns':
       return <StillKenBurns params={params} />;
     case 'datacard':
