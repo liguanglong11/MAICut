@@ -26,6 +26,7 @@ import { changeKind } from '../timeline/kind.js';
 import { addTransitionSfx } from '../timeline/transition-sfx.js';
 import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
 import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
+import { applyJCut } from '../timeline/audio-cuts.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { createProject } from '../pipeline/new-project.js';
@@ -98,6 +99,7 @@ export function createApiServer() {
             brollMaxRatio: body.brollMaxRatio != null ? Number(body.brollMaxRatio) : undefined,
             speakerDetect: body.speakerDetect !== false,
             visualSpeaker: body.visualSpeaker === true,
+            jcutSec: body.jcutSec != null ? Number(body.jcutSec) : 0,
           });
           return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect, speakers: (entry.doc.items as any[]).filter((i) => i.reason?.startsWith('speaker:')).length });
         } catch (e: any) {
@@ -147,7 +149,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -169,6 +171,10 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'apply-jcut') {
+            const r = applyJCut(e.doc, body.jcut != null ? Number(body.jcut) : 0.3);
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'set-transition') {

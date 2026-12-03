@@ -61,6 +61,7 @@
       <select id="tplTail" class="kind-sel" style="margin-top:0"></select>
       <button id="tailBtn" class="tbtn">加片尾</button>
       <button id="sfxBtn" class="tbtn">加转场音</button>
+      <button id="jcutBtn" class="tbtn">J-cut 0.3s</button>
       <select id="bgmSel" class="kind-sel" style="margin-top:0"></select>
       <button id="bgmBtn" class="tbtn">加配乐</button>
       <button id="undoBtn" class="tbtn ghost">撤销</button>
@@ -112,6 +113,9 @@
         <option value="talking">全屏口播</option>
         <option value="pip">画中画口播</option>
       </select>
+      <label style="display:flex;gap:8px;align-items:center;margin:8px 0;color:var(--tx2);font-size:13px">
+        <input type="checkbox" id="newJcut" checked style="margin-right:4px"> 旁白 J-cut（下一句提前 0.3s）
+      </label>
       <label style="display:flex;gap:8px;align-items:center;margin:8px 0;color:var(--tx2);font-size:13px">
         <input type="checkbox" id="newBroll"> 口播中按句插入 B-roll（语义匹配）
         <select id="newBrollInterval" class="kind-sel" style="margin-left:auto;width:auto">

@@ -254,3 +254,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 版本（2026-12-03）
 - `GET /api/doc/:id/version/:v`：读取历史版本文档
 - `POST /api/doc/:id/restore` `{ baseVersion, version }`：恢复到指定版本（写入新版本，保留历史，可再撤销）
+
+### J-cut（2026-12-03）
+- `POST /api/doc/:id/apply-jcut` `{ baseVersion, jcut? }`：把每句旁白起点提前 `jcut` 秒（默认 0.3），画面/字幕不动
+- `POST /api/new-project` 支持 `jcutSec`（默认 0）

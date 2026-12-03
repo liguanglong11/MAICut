@@ -118,6 +118,18 @@ describe('新建项目', () => {
     expect(srcs[2]).not.toBe(srcs[0]);
   });
 
+  it('J-cut：下一句旁白提前 0.3s', async () => {
+    const { entry } = await createProject({ aspect: '9:16', script: '第一句。第二句。' }, { tts: stubTts });
+    const vo2 = (entry.doc.items as any[]).find((i: any) => i.id === 'vo2');
+    const vo1 = (entry.doc.items as any[]).find((i: any) => i.id === 'vo1');
+    expect(vo1.from).toBe(0);
+    // 默认 0，不提前
+    expect(vo2.from).toBe(30);
+    const { entry: e2 } = await createProject({ aspect: '9:16', script: '第一句。第二句。', jcutSec: 0.3 }, { tts: stubTts });
+    const v2 = (e2.doc.items as any[]).find((i: any) => i.id === 'vo2');
+    expect(v2.from).toBe(30 - 9);
+  });
+
   it('画中画版式带背景图', async () => {
     const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
     const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');

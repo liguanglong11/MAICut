@@ -46,6 +46,8 @@ export type NewProjectInput = {
   speakerDetect?: boolean;
   /** 视觉说话人检测（慢；需要 vendor/face 依赖） */
   visualSpeaker?: boolean;
+  /** J-cut：每句旁白提前进入的秒数（默认 0） */
+  jcutSec?: number;
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
@@ -275,6 +277,16 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
   });
   d.assets = { ...(d.assets ?? {}), ...assets };
   d.items = [...(d.items ?? []), ...audioItems];
+
+  // J-cut：下一句旁白提前进入（只动 t_voice 起点）
+  const j = Math.max(0, Math.round((input.jcutSec ?? 0) * fps));
+  if (j > 0) {
+    for (const it of d.items as any[]) {
+      if (it.track === 't_voice' && it.type === 'audio' && it.from > 0 && audioItems.some((a) => a.id === it.id)) {
+        it.from = Math.max(0, it.from - j);
+      }
+    }
+  }
   if (!d.tracks.find((x: any) => x.id === 't_voice')) d.tracks.push({ id: 't_voice', type: 'audio', z: 0 });
   validateDocument(d);
 

@@ -929,6 +929,7 @@ function bindTimeline() {
     return timelineCmd('apply-template', { templateId: id }, { requireSelection: false });
   });
   $('#sfxBtn').addEventListener('click', () => timelineCmd('add-transition-sfx', {}, { requireSelection: false }));
+$('#jcutBtn').addEventListener('click', () => timelineCmd('apply-jcut', { jcut: 0.3 }, { requireSelection: false }));
   $('#bgmBtn').addEventListener('click', () => {
     const id = $('#bgmSel').value;
     if (!id) return toast('先选一首配乐');
@@ -1082,7 +1083,7 @@ async function createNewProject() {
     const { ok, body } = await api('/api/new-project', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, brollInterval: Number($('#newBrollInterval').value), script }),
+      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, brollInterval: Number($('#newBrollInterval').value), jcutSec: $('#newJcut').checked ? 0.3 : 0, script }),
     });
     if (!ok) throw new Error(body.error ?? '生成失败');
     status.textContent = `已生成 ${body.sentences} 句，加载中…`;
