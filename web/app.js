@@ -423,15 +423,30 @@ async function editCard(shot, value) {
   if (body.compliance) renderCompliance(body.compliance);
   selectShot(shot);
   toast(`已保存 v${body.version}（影响 ${body.changedItems?.join(',')}）`);
+  scheduleRealFrame();
 }
 
 
 /* ---------- 真实帧 ---------- */
 
-async function renderRealFrame() {
+function scheduleRealFrame(delay = 900) {
+  if (!state.autoReal || state.playing) return;
+  clearTimeout(state.stillTimer);
+  state.stillTimer = setTimeout(() => renderRealFrame(true), delay);
+}
+
+async function renderRealFrame(auto = false) {
+  if (auto && !state.autoReal) return;
+  if (state.stillBusy) {
+    state.stillPending = true;
+    return;
+  }
+  if (auto && state.lastStillVersion === state.version) return;
   const shot = state.selected;
   if (!shot) return toast('先选一个镜头');
   const btn = $('#realBtn');
+  state.stillBusy = true;
+  const versionAtStart = state.version;
   btn.disabled = true;
   btn.textContent = '渲染中…';
   try {
@@ -452,11 +467,16 @@ async function renderRealFrame() {
     img.src = url;
     img.style.display = 'block';
     btn.textContent = '真实帧 ✓';
+    state.lastStillVersion = versionAtStart;
   } catch (e) {
     toast(`出帧失败：${e.message}`);
     btn.textContent = '真实帧';
   } finally {
+    state.stillBusy = false;
     btn.disabled = false;
+    const stale = state.stillPending || state.version !== versionAtStart;
+    state.stillPending = false;
+    if (auto && stale) scheduleRealFrame(300);
   }
 }
 
@@ -654,6 +674,7 @@ async function saveParams(shot, path, value) {
   selectShot(shot);
   if (body.compliance) renderCompliance(body.compliance);
   toast(`已保存 v${body.version}`);
+  scheduleRealFrame();
 }
 
 /* ---------- 合规 ---------- */
@@ -768,6 +789,7 @@ async function timelineCmd(cmd, payload, opts = {}) {
   if (!ok) return toast(body.error ?? '操作失败'), false;
   await loadDoc(state.id);
   toast(`已应用（v${body.version}）`);
+  scheduleRealFrame();
   return true;
 }
 
@@ -927,6 +949,8 @@ async function loadTemplates() {
 $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
+state.autoReal = localStorage.getItem('maicut.autoReal') === '1' || new URLSearchParams(location.search).get('auto') === '1';
+$('#autoRealBtn').classList.toggle('ghost', !state.autoReal);
 loadMusic();
 loadTemplates();
 bindWave();
@@ -948,7 +972,13 @@ $('#zoomOutBtn').addEventListener('click', () => {
 });
 bindTimelineDrag();
 bindKeys();
-$('#realBtn').addEventListener('click', renderRealFrame);
+$('#realBtn').addEventListener('click', () => renderRealFrame());
+$('#autoRealBtn').addEventListener('click', () => {
+  state.autoReal = !state.autoReal;
+  localStorage.setItem('maicut.autoReal', state.autoReal ? '1' : '0');
+  $('#autoRealBtn').classList.toggle('ghost', !state.autoReal);
+  if (state.autoReal) scheduleRealFrame(200);
+});
 $('#playBtn').addEventListener('click', () => setPlaying(!state.playing));
 const qt = new URLSearchParams(location.search).get('t');
 loadDocs()
