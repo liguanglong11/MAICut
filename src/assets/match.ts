@@ -66,3 +66,13 @@ export function matchAll(texts: string[], items: CatalogItem[], opts: { wantPort
     return hit;
   });
 }
+
+/**
+ * 按时长过滤素材池：句子需要多长，就只留至少够长的素材。
+ * 池子太小（< minPool）时退回全量，避免过度过滤导致无素材可选。
+ */
+export function filterByMinDuration(items: CatalogItem[], minSec: number, minPool = 5): CatalogItem[] {
+  if (!(minSec > 0)) return items;
+  const ok = items.filter((it) => it.durationSec >= minSec);
+  return ok.length >= Math.min(minPool, items.length) ? ok : items;
+}

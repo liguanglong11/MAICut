@@ -15,7 +15,7 @@ import { putAsset } from '../assets/store.js';
 import { readdirSync } from 'node:fs';
 import { dataRoot } from '../assets/store.js';
 import { loadCatalog } from '../assets/catalog.js';
-import { matchAsset } from '../assets/match.js';
+import { matchAsset, filterByMinDuration } from '../assets/match.js';
 import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../assets/semantic.js';
 import { embed } from '../assets/embed.js';
 import { writeFileSync } from 'node:fs';
@@ -68,7 +68,7 @@ const splitScript = (text: string): string[] => {
   return out;
 };
 
-export type BrollMatchFn = (text: string, index: number) => Promise<{ src: string; score: number; durationSec?: number } | null>;
+export type BrollMatchFn = (text: string, index: number, durationSec?: number) => Promise<{ src: string; score: number; durationSec?: number } | null>;
 
 export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
   const script = String(input.script ?? '').trim();
@@ -141,8 +141,9 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       }
     };
 
-    const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text) => {
+    const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text, _i, needSec = 0) => {
       const cat = await loadCatalog();
+      const pool = filterByMinDuration(cat.items, needSec * 0.9);
       // 优先语义（embedding）；失败退回词面，保证不会因为 embedding 不可用而完全不插
       try {
         let cache: EmbeddingCache;
@@ -154,11 +155,11 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
           writeFileSync(EMBED_CACHE, JSON.stringify(cache));
         }
         const q = (await embed([text]))[0];
-        const hit = semanticMatch(q, cat.items, cache, { text, wantPortrait: aspect === '9:16', minCos: 0.4 });
+        const hit = semanticMatch(q, pool, cache, { text, wantPortrait: aspect === '9:16', minCos: 0.4 });
         if (hit) return download(hit.item.url, hit.score, hit.item.durationSec);
         return null;
       } catch (e) {
-        const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, cat.items);
+        const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, pool);
         if (!hit || hit.score < 0.35) return null;
         return download(hit.item.url, hit.score, hit.item.durationSec);
       }
@@ -190,7 +191,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       // 口播中按句插 B-roll：从第 2 句起、隔句插、最多 40%
       const candidate = input.broll && style === 'talking' && i > 0 && i < sentences.length - 1 && (i - 1) % brollInterval === 0 && brollCount < brollCap;
       if (candidate && dur / fps >= brollMinSec) {
-        const hit = await matchBroll(s.text, i);
+        const hit = await matchBroll(s.text, i, dur / fps);
         if (hit) {
           kind = 'broll';
           // 素材比句子短 → 放慢铺满（最慢 0.5x，太短仍会定格在末帧）
