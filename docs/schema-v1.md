@@ -75,7 +75,7 @@
 | `transform` | object? | x/y 0~1，scale>0 | 渲染 | 越界由质检兜 |
 | `blend` | 枚举 | normal/screen/overlay/multiply | 渲染 | — |
 | `transitionIn` | object? | type + dur≤1.5s | 渲染 | **dur ≤ 较短侧 50%**（已校验） |
-| `keyframes` | 字典? | 属性 → [{at,value,easing}] | 渲染 | TODO：单调性与越界 |
+| `keyframes` | 字典? | 属性 → [{at,value,easing}] | 渲染（**未实现，死字段**） | 见 `docs/字段补充清单.md` C4 |
 | `reason` | string? | ≤200 字 | 审计/编辑器 | — |
 
 ## 七、item 子类型
@@ -83,9 +83,9 @@
 ### composite（AI 语义单元，D8）
 | 字段 | 说明 |
 |---|---|
-| `kind` | 18 种镜型之一 |
-| `params` | 按 kind 的结构；**已校验 3 种**（bigword/slide/stat），其余 15 种 TODO |
-| `overrides` | 展开成原语再折叠时的手工覆盖值 |
+| `kind` | 20 种镜型之一 |
+| `params` | 按 kind 的结构；**19/20 已校验**（缺 `title`，见 `docs/字段补充清单.md` A0） |
+| `overrides` | 声明未用（清理项） |
 
 ### video / image
 | 字段 | 说明 |
@@ -115,7 +115,7 @@
 5. 同轨 item 不得重叠
 6. `cue.to > cue.from`
 7. 转场 `dur ≤ min(prev,cur)/fps*0.5`
-8. 已知 kind 的 `params` 结构（bigword/slide/stat）
+8. 已知 kind 的 `params` 结构（19/20；缺 `title`）
 
 ## 九、与旧 cfg 的映射（迁移用）
 
@@ -134,13 +134,17 @@
 
 | 项 | 影响 | 优先级 |
 |---|---|---|
-| 15 个 kind 的 `params` 结构 | 这些镜型写错参数不会报错 | P1 |
-| `trimIn` 超素材时长校验 | 可能读到黑帧 | P1 |
-| `keyframes` 单调性/越界 | 动效可能回跳 | P2 |
-| `project.theme`（accent/字体/LUT） | 旧 cfg 的视觉参数无处放 | P1 |
+| `title` params | 模板参数写错不报错 | P0（见补充清单 A0） |
+| 来源/转写元数据（`source.assetId`、`cues[].speaker` 等） | P1 口播导入与转写编辑缺字段 | P0（补充清单 A） |
+| `project.export` | 导出参数还在 API body，JSON 非唯一真值 | P0（补充清单 A9） |
+| 导出/互通字段（`sourceAssetId`、`assets.rotation` 等） | P2 剪映原始段导出 | P1（补充清单 B） |
+| `keyframes` 死字段 | 声明未渲染 | P2（补充清单 C4） |
+| `project.theme`（accent/字体） | 渲染器读 `project.accent` 但 schema 没有 | P1（补充清单 E） |
+| `project.safeArea` | 声明未用 | P2（补充清单 C3） |
 | 响度字段（LUFS/峰值） | D2 音频层需要 | P1（P2 阶段） |
-| `qc` 字段 | 质检结论未进 document | P2 |
 | `composite` 展开/折叠协议 | 双层模型只定了形状，没定算法 | P0（P3 之前） |
+
+> 完整字段清单与优先级见 [字段补充清单.md](字段补充清单.md)。
 
 ## 十一、本次评审记录（2026-12-03）
 
