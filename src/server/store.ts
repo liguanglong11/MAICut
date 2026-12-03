@@ -89,8 +89,24 @@ function readStack(id: string): HistState {
   try {
     return JSON.parse(readFileSync(histStateFile(id), 'utf8')) as HistState;
   } catch {
-    return { stack: [], index: -1 };
+    // 老文档没有 stack.json：用历史版本重建游标
+    const vs = listVersions(id);
+    return vs.length ? { stack: vs, index: vs.length - 1 } : { stack: [], index: -1 };
   }
+}
+
+/** 拿一个与实际历史一致的游标（防止历史被裁剪/旧文档缺游标） */
+function reconcileStack(id: string, currentVersion: number): HistState {
+  const vs = listVersions(id);
+  const st = readStack(id);
+  // stack 必须从最早版本开始；否则说明是旧文档补写的残缺游标 → 重建
+  const valid = st.stack.length > 0 && st.stack.every((v) => vs.includes(v)) && st.stack[0] === vs[0];
+  if (valid) {
+    const i = st.stack.indexOf(currentVersion);
+    return i >= 0 ? { stack: st.stack, index: i } : { stack: vs, index: Math.max(0, vs.indexOf(currentVersion)) };
+  }
+  const i = vs.indexOf(currentVersion);
+  return { stack: vs, index: i >= 0 ? i : Math.max(0, vs.length - 1) };
 }
 
 function writeStack(id: string, s: HistState) {
@@ -239,7 +255,7 @@ export function undoDoc(id: string, baseVersion: number): Entry {
   if (entry.version !== baseVersion) {
     throw Object.assign(new Error(`版本冲突：base=${baseVersion} 当前=${entry.version}`), { code: 'VERSION_CONFLICT', http: 409 });
   }
-  const st = readStack(id);
+  const st = reconcileStack(id, entry.version);
   if (st.index <= 0) throw Object.assign(new Error('没有可撤销的步骤'), { code: 'NO_UNDO', http: 409 });
   const nextIndex = st.index - 1;
   const v = st.stack[nextIndex];

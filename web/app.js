@@ -1,7 +1,7 @@
 /* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
 'use strict';
 
-const state = { docs: [], id: null, version: 0, doc: null, selected: null, jobTimer: null, rendering: false };
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, jobTimer: null, rendering: false, playhead: 0 };
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -59,6 +59,7 @@ async function loadDoc(id) {
   state.id = id;
   state.version = body.version;
   state.doc = body.doc;
+  state.playhead = 0;
   const q = state.doc.project;
   $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
   renderShots();
@@ -69,7 +70,72 @@ async function loadDoc(id) {
 
 /* ---------- 镜头列表 ---------- */
 
+function totalFrames() {
+  return shots().reduce((a, s) => Math.max(a, s.from + s.durationInFrames), 0);
+}
+
+function fmt(t) {
+  const m = Math.floor(t / 60);
+  const s = (t % 60).toFixed(2).padStart(5, '0');
+  return `${String(m).padStart(2, '0')}:${s}`;
+}
+
+/* ---------- 时间轴 ---------- */
+
+function renderTimeline() {
+  const total = Math.max(1, totalFrames());
+  const box = $('#tlBlocks');
+  box.innerHTML = '';
+  for (const s of shots()) {
+    const b = el('div', 'tl-blk');
+    if (state.selected?.id === s.id) b.classList.add('active');
+    b.style.left = `${(s.from / total) * 100}%`;
+    b.style.width = `${(s.durationInFrames / total) * 100}%`;
+    b.textContent = cardText(s);
+    b.title = `${s.id} · ${durSec(s)}s`;
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectShot(s);
+      seek(s.from + Math.floor(s.durationInFrames / 2));
+    });
+    box.appendChild(b);
+  }
+  const t = Math.min(state.playhead, total - 1);
+  $('#ph').style.left = `${(t / total) * 100}%`;
+  $('#tlInfo').textContent = `${fmt(t / fps())} / ${fmt(total / fps())}`;
+}
+
+function seek(frame) {
+  const total = Math.max(1, totalFrames());
+  state.playhead = Math.max(0, Math.min(total - 1, Math.round(frame)));
+  const shot = shots().find((s) => state.playhead >= s.from && state.playhead < s.from + s.durationInFrames);
+  if (shot && shot.id !== state.selected?.id) selectShot(shot);
+  else renderTimeline();
+}
+
+function bindTimelineDrag() {
+  const tl = $('#tl');
+  let dragging = false;
+  const move = (e) => {
+    const r = tl.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    seek(ratio * totalFrames());
+  };
+  tl.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    tl.setPointerCapture(e.pointerId);
+    move(e);
+  });
+  tl.addEventListener('pointermove', (e) => {
+    if (dragging) move(e);
+  });
+  tl.addEventListener('pointerup', () => {
+    dragging = false;
+  });
+}
+
 function renderShots() {
+
   const box = $('#shots');
   box.innerHTML = '';
   const list = shots();
@@ -95,6 +161,7 @@ function renderShots() {
     row.addEventListener('click', () => selectShot(s));
     box.appendChild(row);
   });
+  renderTimeline();
 }
 
 /* ---------- 预览 ---------- */
@@ -143,6 +210,7 @@ function selectShot(s) {
   $('#sub').textContent = cap?.cues?.[0]?.text ?? '';
   $('#previewHint').textContent = `${s.id} · ${s.kind}`;
   $('#shotMeta').textContent = `第 ${shots().indexOf(s) + 1} 镜 · ${durSec(s)}s · 角色 ${String(s.reason ?? '').split('：')[0]}`;
+  if (state.doc) renderTimeline();
 }
 
 /* ---------- 改卡文（ops） ---------- */
@@ -221,7 +289,9 @@ function bindTimeline() {
   $('#splitBtn').addEventListener('click', () => {
     const s = state.selected;
     if (!s) return toast('先选一个镜头');
-    return timelineCmd('split', { itemId: s.id, localFrame: Math.floor(s.durationInFrames / 2) });
+    const local = state.playhead - s.from;
+    if (local <= 0 || local >= s.durationInFrames) return toast('把播放头放到这一镜内部（不要贴边）再切');
+    return timelineCmd('split', { itemId: s.id, localFrame: local });
   });
   $('#delBtn').addEventListener('click', () => {
     const s = state.selected;
@@ -309,4 +379,10 @@ function pollJob(jobId) {
 $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
-loadDocs().catch((e) => toast(`加载失败：${e.message}`));
+bindTimelineDrag();
+const qt = new URLSearchParams(location.search).get('t');
+loadDocs()
+  .then(() => {
+    if (qt != null) seek(Number(qt) || 0);
+  })
+  .catch((e) => toast(`加载失败：${e.message}`));

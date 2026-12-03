@@ -39,7 +39,7 @@
 
     <div class="panel-h" style="margin-top:18px">时间轴</div>
     <div class="tools">
-      <button id="splitBtn" class="tbtn">切开（中间）</button>
+      <button id="splitBtn" class="tbtn">切开（播放头）</button>
       <button id="delBtn" class="tbtn danger">删除这一镜</button>
       <button id="insBtn" class="tbtn">后面插入卡片</button>
       <button id="undoBtn" class="tbtn ghost">撤销</button>
@@ -52,6 +52,14 @@
     <a id="download" class="dl" target="_blank" style="display:none">下载成片</a>
   </aside>
 </main>
+
+<section class="panel timeline-panel">
+  <div class="panel-h">时间轴 <span id="tlInfo" class="hint"></span></div>
+  <div id="tl" class="tl">
+    <div id="tlBlocks" class="tl-blocks"></div>
+    <div id="ph" class="ph"><i></i></div>
+  </div>
+</section>
 
 <div id="toast" class="toast"></div>
 <script src="/app.js"></script>

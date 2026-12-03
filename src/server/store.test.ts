@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createDoc, getDoc, listDocs, listVersions, patchDoc, __resetStore } from './store.js';
+import { createDoc, getDoc, listDocs, listVersions, patchDoc, undoDoc, __resetStore } from './store.js';
 
 const dirs: string[] = [];
 
@@ -79,6 +79,16 @@ describe('文档持久化', () => {
     __resetStore();
     expect(() => listDocs()).not.toThrow();
     expect(getDoc(e.id)).toBeTruthy();
+  });
+
+  it('旧文档缺 stack.json 也能撤销（自愈）', () => {
+    const e = createDoc(sample());
+    const r = patchDoc(e.id, 1, [{ op: 'replace', path: '/items/0/params/lines/0/text', value: 'Z' }]);
+    rmSync(join(process.env.MAICUT_DATA!, 'history', e.id, 'stack.json'), { force: true });
+    __resetStore();
+    const u = undoDoc(e.id, r.version);
+    expect(u.doc.items[0].id).toBe(e.doc.items[0].id);
+    expect((u.doc.items[0] as any).params.lines[0].text).toBe('A');
   });
 
   it('版本冲突仍按乐观锁拒绝', () => {

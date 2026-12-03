@@ -55,3 +55,11 @@ video{width:100%;border-radius:10px;margin-top:10px;background:#000}
 .tbtn:hover{border-color:var(--grn-line);color:var(--grn)}
 .tbtn.danger:hover{border-color:rgba(196,85,63,.6);color:var(--risk)}
 .tbtn.ghost{background:transparent}
+
+.timeline-panel{margin:0 20px 24px}
+.tl{position:relative;height:64px;background:var(--raised);border-radius:10px;overflow:hidden;cursor:crosshair}
+.tl-blocks{position:absolute;inset:0;display:flex}
+.tl-blk{position:absolute;top:6px;bottom:6px;background:var(--panel);border:1px solid var(--line2);border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:12px;white-space:nowrap;text-overflow:ellipsis;padding:0 6px}
+.tl-blk.active{border-color:var(--grn-line);background:var(--grn-soft);color:var(--tx)}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--grn);left:0;pointer-events:none}
+.ph i{position:absolute;top:-1px;left:-5px;width:12px;height:8px;background:var(--grn);border-radius:2px}
