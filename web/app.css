@@ -130,3 +130,5 @@ kbd{background:var(--raised);border:1px solid var(--line2);border-radius:5px;pad
 
 .newscript{width:100%;height:140px;background:var(--raised);border:1px solid var(--line2);border-radius:8px;color:var(--tx);padding:8px;font-size:13px;resize:vertical}
 .newbar{display:flex;align-items:center;gap:12px;margin-top:12px}
+
+.snap-guide{position:absolute;top:0;bottom:0;width:1px;background:var(--grn);opacity:.6;pointer-events:none;z-index:4}

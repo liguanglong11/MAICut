@@ -233,29 +233,59 @@ function renderTracks(innerW, total) {
       let drag = false;
       let moved = false;
       let startX = 0;
+      let curFrame = it.from;
+      const snapTargets = [];
+      for (const sh of shots()) { snapTargets.push(sh.from, sh.from + sh.durationInFrames); }
+      const SNAP_PX = 7;
       b.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         drag = true;
         moved = false;
         startX = e.clientX;
         b.setPointerCapture(e.pointerId);
+        guide = document.createElement('div');
+        guide.className = 'snap-guide';
+        guide.hidden = true;
+        $('#tlInner').appendChild(guide);
       });
+      let guide = null;
+      const applySnap = (rawFrame) => {
+        const tolerance = Math.max(1, Math.round((SNAP_PX / innerW) * total));
+        let best = rawFrame;
+        let bestD = tolerance + 1;
+        for (const t of snapTargets) {
+          const d = Math.abs(t - rawFrame);
+          if (d <= tolerance && d < bestD) { bestD = d; best = t; }
+        }
+        return { frame: Math.max(0, best), snapped: best !== rawFrame, target: best };
+      };
       b.addEventListener('pointermove', (e) => {
         if (!drag) return;
         const dx = e.clientX - startX;
         if (Math.abs(dx) > 3) moved = true;
-        b.style.left = `${Math.max(0, baseLeft + dx)}px`;
+        const raw = Math.round(((baseLeft + dx) / innerW) * total);
+        const s = applySnap(raw);
+        curFrame = s.frame;
+        b.style.left = `${(s.frame / total) * innerW}px`;
+        if (guide) {
+          if (s.snapped) {
+            guide.hidden = false;
+            guide.style.left = `${(s.target / total) * innerW}px`;
+          } else {
+            guide.hidden = true;
+          }
+        }
       });
       b.addEventListener('pointerup', (e) => {
         if (!drag) return;
         drag = false;
+        if (guide) { guide.remove(); guide = null; }
         const dx = e.clientX - startX;
         if (!moved) {
           seek(it.from);
           return;
         }
-        const frame = Math.round(((baseLeft + dx) / innerW) * total);
-        timelineCmd('move-item', { itemId: it.id, from: Math.max(0, frame) }, { requireSelection: false });
+        timelineCmd('move-item', { itemId: it.id, from: curFrame }, { requireSelection: false });
       });
       row.appendChild(b);
     }
