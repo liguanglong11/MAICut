@@ -212,3 +212,7 @@ POST /api/doc/:id/undo           { baseVersion }
 - `GET /api/docs` 每项新增 `aspect` / `shots` / `durationSec`
 - `GET /api/broll`：读 `build/catalog.json`，返回 `{ total, items }`；没有目录时 `404 NO_CATALOG`
 - 页面：`/works.html`（作品）、`/jobs.html`（任务，4s 轮询）、`/materials.html`（素材台账）
+
+### `POST /api/doc/:id/add-template`（2026-12-03）
+`{ baseVersion, position: 'head'|'tail', title?, kicker?, durationSec? }`
+插入 title 镜型：head 插到 0（整体右移），tail 追加到总时长之后。

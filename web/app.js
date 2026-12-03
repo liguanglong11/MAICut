@@ -388,8 +388,8 @@ function bindKeys() {
 
 /* ---------- 时间轴命令 ---------- */
 
-async function timelineCmd(cmd, payload) {
-  if (!state.selected) return toast('先选一个镜头');
+async function timelineCmd(cmd, payload, opts = {}) {
+  if (opts.requireSelection !== false && !state.selected) return toast('先选一个镜头');
   const { ok, status, body } = await api(`/api/doc/${state.id}/${cmd}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -437,6 +437,16 @@ function bindTimeline() {
     if (!sel.length) return toast('先选镜头');
     if (sel.length === 1) return timelineCmd('duplicate', { itemId: sel[0].id });
     return timelineCmd('batch-duplicate', { itemIds: sel.map((s) => s.id) });
+  });
+  $('#headBtn').addEventListener('click', () => {
+    const title = prompt('片头标题', '标题');
+    if (title == null) return;
+    return timelineCmd('add-template', { position: 'head', title }, { requireSelection: false });
+  });
+  $('#tailBtn').addEventListener('click', () => {
+    const title = prompt('片尾标题', '谢谢观看');
+    if (title == null) return;
+    return timelineCmd('add-template', { position: 'tail', title }, { requireSelection: false });
   });
   $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
 }

@@ -20,6 +20,7 @@ import { resolve } from 'node:path';
 import { serveWeb } from './static.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc } from './store.js';
+import { addTemplate } from '../templates/title.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -98,7 +99,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -120,6 +121,15 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'add-template') {
+            const position = body.position === 'tail' ? 'tail' : 'head';
+            const r = addTemplate(e.doc, position, {
+              title: typeof body.title === 'string' ? body.title : undefined,
+              kicker: typeof body.kicker === 'string' ? body.kicker : undefined,
+              durationSec: Number.isFinite(body.durationSec) ? Number(body.durationSec) : undefined,
+            });
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'batch-delete') {

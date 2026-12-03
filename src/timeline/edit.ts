@@ -145,7 +145,8 @@ export function insertItem(doc: DocumentT, item: any, atFrame: number): { doc: D
   for (const it of d.items as any[]) {
     if (it.from >= atFrame) it.from += dur;
   }
-  const id = uniqueId(d, String(item.id ?? 'ins'));
+  const raw = String(item.id ?? 'ins');
+  const id = (d.items as any[]).some((i) => i.id === raw) ? uniqueId(d, raw) : raw;
   d.items = [...(d.items as any[]), { ...item, id, from: atFrame }];
   return { doc: d, changed: [id] };
 }

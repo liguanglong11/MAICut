@@ -8,7 +8,7 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
  */
 type Params = Record<string, any>;
 
-export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#e8a33d' }) => {
+export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
@@ -35,7 +35,7 @@ export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params,
               fontWeight: 900,
               fontSize: size * S,
               lineHeight: 1.25,
-              color: l.color === 'accent' ? accent : '#e6edf3',
+              color: l.color === 'accent' ? accent : '#F5F5F3',
             }}
           >
             {l.text}
@@ -49,7 +49,7 @@ export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params,
   );
 };
 
-export const Stat: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#e8a33d' }) => {
+export const Stat: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
@@ -67,7 +67,7 @@ export const Stat: React.FC<{ params: Params; accent?: string }> = ({ params, ac
           <span style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.19 * S, color: accent, lineHeight: 1 }}>
             {params.value}
           </span>
-          <span style={{ fontFamily: 'sans-serif', fontWeight: 700, fontSize: 0.06 * S, color: '#e6edf3', marginLeft: 0.012 * S }}>
+          <span style={{ fontFamily: 'sans-serif', fontWeight: 700, fontSize: 0.06 * S, color: '#F5F5F3', marginLeft: 0.012 * S }}>
             {params.suffix}
           </span>
         </div>
@@ -76,7 +76,7 @@ export const Stat: React.FC<{ params: Params; accent?: string }> = ({ params, ac
   );
 };
 
-export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#e8a33d' }) => {
+export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
@@ -86,7 +86,7 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
       <div style={{ opacity: p, textAlign: 'left', width: '76%' }}>
         <div style={{ width: 0.016 * S, height: 0.07 * S, background: accent, marginBottom: 0.02 * S }} />
         <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: accent, letterSpacing: 6 }}>{params.kicker ?? '章节'}</div>
-        <div style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.1 * S, color: '#e6edf3', marginTop: 0.015 * S, lineHeight: 1.2 }}>
+        <div style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.1 * S, color: '#F5F5F3', marginTop: 0.015 * S, lineHeight: 1.2 }}>
           {params.title}
         </div>
       </div>
@@ -95,7 +95,7 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
 };
 
 /** 字幕：底部安全区内单行/两行 */
-export const Caption: React.FC<{ cues: any[]; accent?: string }> = ({ cues, accent = '#e4a33d' }) => {
+export const Caption: React.FC<{ cues: any[]; accent?: string }> = ({ cues, accent = '#3DFF7C' }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
