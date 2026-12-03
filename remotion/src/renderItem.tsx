@@ -342,6 +342,136 @@ export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
   );
 };
 
+
+/** 多指标数据卡：2–4 个 KPI 方块 */
+export const DataCard: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const items: any[] = params.items ?? [];
+  const pop = spring({ frame: f, fps, config: { damping: 200 }, durationInFrames: Math.round(0.4 * fps) });
+
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '84%', transform: `scale(${interpolate(pop, [0, 1], [0.97, 1])})` }}>
+        {params.title ? (
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.05 * S, color: '#F5F5F3', marginBottom: 0.03 * S }}>
+            {params.title}
+          </div>
+        ) : null}
+        <div style={{ display: 'grid', gridTemplateColumns: items.length >= 3 ? '1fr 1fr' : '1fr 1fr', gap: 0.02 * S }}>
+          {items.map((it, i) => (
+            <div
+              key={i}
+              style={{
+                background: i === 0 ? 'rgba(61,255,124,0.10)' : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${i === 0 ? 'rgba(61,255,124,0.45)' : 'rgba(255,255,255,0.08)'}`,
+                borderRadius: 0.02 * S,
+                padding: `${0.035 * S}px ${0.03 * S}px`,
+              }}
+            >
+              <div style={{ fontFamily: 'sans-serif', fontSize: 0.026 * S, color: '#A8A8A4', marginBottom: 0.008 * S }}>{it.label}</div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+                <span style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.075 * S, color: i === 0 ? accent : '#F5F5F3', lineHeight: 1.1 }}>
+                  {String(it.value)}
+                </span>
+                {it.unit ? <span style={{ fontFamily: 'sans-serif', fontSize: 0.028 * S, color: '#A8A8A4' }}>{it.unit}</span> : null}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 时间轴：横向节点，按帧依次点亮 */
+export const Timeline: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const items: any[] = params.items ?? [];
+  const n = Math.max(1, items.length);
+  const active = Math.min(n - 1, Math.floor((f / Math.max(1, fps * 1.2)) * n));
+  const PAD = 9; // 左右留白，避免首尾标签出界
+  const SPAN = 100 - PAD * 2;
+  const pos = (i: number) => PAD + (n <= 1 ? SPAN / 2 : (i / (n - 1)) * SPAN);
+
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '86%' }}>
+        {params.title ? (
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.05 * S, color: '#F5F5F3', marginBottom: 0.05 * S }}>
+            {params.title}
+          </div>
+        ) : null}
+        <div style={{ position: 'relative', height: 0.18 * S, display: 'flex', alignItems: 'center' }}>
+          <div style={{ position: 'absolute', left: `${PAD}%`, right: `${PAD}%`, height: 2, background: 'rgba(255,255,255,.14)' }} />
+          <div style={{ position: 'absolute', left: `${PAD}%`, height: 2, width: `${(n <= 1 ? 0 : (active / (n - 1)) * SPAN)}%`, background: accent }} />
+          {items.map((it, i) => {
+            const on = i <= active;
+            return (
+              <div key={i} style={{ position: 'absolute', left: `${pos(i)}%`, transform: 'translateX(-50%)', textAlign: 'center' }}>
+                <div style={{ width: 0.022 * S, height: 0.022 * S, borderRadius: 999, background: on ? accent : '#4A4A46', margin: '0 auto' }} />
+                <div style={{ marginTop: 0.012 * S, fontFamily: 'sans-serif', fontWeight: 700, fontSize: 0.028 * S, color: on ? accent : '#6B6B67', whiteSpace: 'nowrap' }}>
+                  {it.time}
+                </div>
+                <div style={{ fontFamily: 'sans-serif', fontSize: 0.026 * S, color: on ? '#F5F5F3' : '#6B6B67', whiteSpace: 'nowrap' }}>
+                  {it.label}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 公式卡：大表达式 + 逐项点亮的词条 */
+export const Formula: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const terms: string[] = params.terms ?? [];
+  const active = Math.min(terms.length, Math.floor(f / Math.max(0.2, fps * 0.4)));
+
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '86%', textAlign: 'center' }}>
+        {params.title ? (
+          <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: '#A8A8A4', letterSpacing: 3, marginBottom: 0.03 * S }}>
+            {params.title}
+          </div>
+        ) : null}
+        <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.068 * S, color: '#F5F5F3', lineHeight: 1.3 }}>
+          {params.expression}
+        </div>
+        {terms.length ? (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 0.015 * S, justifyContent: 'center', marginTop: 0.04 * S }}>
+            {terms.map((t, i) => (
+              <span
+                key={i}
+                style={{
+                  padding: `${0.008 * S}px ${0.018 * S}px`,
+                  borderRadius: 999,
+                  border: `1px solid ${i < active ? 'rgba(61,255,124,0.5)' : 'rgba(255,255,255,0.1)'}`,
+                  background: i < active ? 'rgba(61,255,124,0.1)' : 'transparent',
+                  color: i < active ? accent : '#6B6B67',
+                  fontFamily: 'sans-serif',
+                  fontSize: 0.028 * S,
+                }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export function renderItem(item: any, accent?: string): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
@@ -359,6 +489,12 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
       return <Slide params={params} accent={accent} />;
     case 'still_kenburns':
       return <StillKenBurns params={params} />;
+    case 'datacard':
+      return <DataCard params={params} accent={accent} />;
+    case 'timeline':
+      return <Timeline params={params} accent={accent} />;
+    case 'formula':
+      return <Formula params={params} accent={accent} />;
     case 'bigword':
     default:
       return <Bigword params={params} accent={accent} />;

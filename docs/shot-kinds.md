@@ -31,11 +31,11 @@
 |---|---|---|
 | `stat` | 单个大数（数值 + 单位 + 标签） | ☑ 已实现 |
 | `chart` | 柱状/折线图 | ☑ 已实现（bar/line，入场生长） |
-| `datacard` | 数据卡（多指标） | ☐ |
+| `datacard` | 数据卡（多指标） | ☑ 已实现（2–4 个 KPI 方块） |
 | `compare` | 左右对比（不是贵，是选址错了） | ☑ 已实现（竖屏上下/横屏左右） |
-| `timeline` | 时间轴 | ☐ |
+| `timeline` | 时间轴 | ☑ 已实现（横向节点依次点亮） |
 | `diagram` | 结构图 | ☐ |
-| `formula` | 公式卡（逐项点亮） | ☐ |
+| `formula` | 公式卡（逐项点亮） | ☑ 已实现（表达式 + 词条点亮） |
 
 ### 版式（5）
 
@@ -58,7 +58,7 @@
 | `bigword` | 大字 |
 | 其它全部 | **回落到 bigword**（`default:` 分支） |
 
-现在有 **8 种真实镜型**（bigword / stat / title / compare / reveal / chart / slide / still_kenburns）+ 1 种兜底。schema 里 `slide` 有参数定义但没渲染。
+现在有 **11 种真实镜型**（bigword / stat / title / compare / reveal / chart / slide / still_kenburns / datacard / timeline / formula）+ 1 种兜底。schema 里 `slide` 有参数定义但没渲染。
 
 ## 与其它层的关系
 

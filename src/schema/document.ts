@@ -246,6 +246,19 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     items: z.array(z.string().min(1)).min(2).max(6),
     staggerSec: z.number().min(0.1).max(3).default(0.5),
   }),
+  datacard: z.object({
+    title: z.string().optional(),
+    items: z.array(z.object({ label: z.string(), value: z.union([z.string(), z.number()]), unit: z.string().optional() })).min(2).max(4),
+  }),
+  timeline: z.object({
+    title: z.string().optional(),
+    items: z.array(z.object({ time: z.string(), label: z.string() })).min(2).max(5),
+  }),
+  formula: z.object({
+    title: z.string().optional(),
+    expression: z.string().min(1),
+    terms: z.array(z.string()).max(6).optional(),
+  }),
   chart: z.object({
     title: z.string().optional(),
     type: z.enum(['bar', 'line']).default('bar'),

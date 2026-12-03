@@ -163,3 +163,29 @@ describe('第三批镜型参数', () => {
     expect(() => validateDocument(base('slide', { title: 'x', items: [{ title: 'A' }] }) as any)).toThrow();
   });
 });
+
+describe('第四批镜型参数', () => {
+  const base = (kind: string, params: any) => ({
+    version: '1.0',
+    source: { type: 'script' },
+    project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+    tracks: [{ id: 't_video', type: 'video', z: 10 }],
+    assets: {},
+    items: [{ id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind, params }],
+  });
+
+  it('datacard 至少 2 项', () => {
+    expect(() => validateDocument(base('datacard', { items: [{ label: 'a', value: 1 }, { label: 'b', value: 2 }] }) as any)).not.toThrow();
+    expect(() => validateDocument(base('datacard', { items: [{ label: 'a', value: 1 }] }) as any)).toThrow();
+  });
+
+  it('timeline 至少 2 节点', () => {
+    expect(() => validateDocument(base('timeline', { items: [{ time: '1', label: 'a' }, { time: '2', label: 'b' }] }) as any)).not.toThrow();
+    expect(() => validateDocument(base('timeline', { items: [{ time: '1', label: 'a' }] }) as any)).toThrow();
+  });
+
+  it('formula 需要表达式', () => {
+    expect(() => validateDocument(base('formula', { expression: 'A = B + C' }) as any)).not.toThrow();
+    expect(() => validateDocument(base('formula', {}) as any)).toThrow();
+  });
+});
