@@ -65,6 +65,7 @@ async function loadDoc(id) {
   state.doc = body.doc;
   state.playhead = 0;
   setPlaying(false);
+  loadWaveform();
   const q = state.doc.project;
   $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
   renderShots();
@@ -86,6 +87,39 @@ function fmt(t) {
 }
 
 /* ---------- 时间轴 ---------- */
+
+async function loadWaveform() {
+  try {
+    const r = await api(`/api/doc/${state.id}/waveform?buckets=480`);
+    if (r.ok) {
+      state.peaks = r.body.peaks;
+      drawWave();
+    }
+  } catch {
+    /* 波形不可用不影响编辑 */
+  }
+}
+
+function drawWave() {
+  const c = $('#wave');
+  if (!c || !state.peaks) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth || 800;
+  const h = c.clientHeight || 46;
+  c.width = w * dpr;
+  c.height = h * dpr;
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const n = state.peaks.length;
+  const bw = Math.max(1, w / n);
+  ctx.fillStyle = 'rgba(61,255,124,.45)';
+  for (let i = 0; i < n; i++) {
+    const v = Math.min(1, state.peaks[i] * 1.6);
+    const bh = Math.max(1, v * (h - 6));
+    ctx.fillRect(i * bw, (h - bh) / 2, Math.max(1, bw - 1), bh);
+  }
+}
 
 function renderTimeline() {
   const total = Math.max(1, totalFrames());

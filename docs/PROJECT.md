@@ -153,6 +153,7 @@
 | **参数检查器** | 按镜型生成表单，改参数即保存 | ☑ 侧栏 `#inspector`：chart series、datacard、compare、slide、timeline、formula、reveal、diagram 等；复用 set-kind 校验 |
 | **手动切换镜型** | 分镜台下拉换 kind，自动推导合法默认参数 | ☑ `src/timeline/kind.ts` + `set-kind` 命令；17 种可选；有背景才能切 still_kenburns |
 | **入场转场** | 19 种转场（fade/slide/wipe/zoom/flip/iris/glitch…） | ☑ 已实现「入场转场」：只作用本镜前 dur 秒，不改时间轴/音频 |
+| **时间轴波形** | 配音轨峰值显示 | ☑ `GET /api/doc/:id/waveform?buckets=`（ffmpeg 解码+分桶峰值）；时间轴上方 canvas 绘制 |
 | **真·交叉转场** | 视频重叠 + 音频交叉 | ☑ 19 种类型映射 xfade；音频重叠区 afade 交叉；时间轴菱形标记 + 镜头行标签；4 镜 2 转场 = 239 帧、QC pass |
 | **播放与快捷键** | 空格播放/暂停、Delete 删除选中、Ctrl/⌘+Z 撤销、S 切开、D 复制、Esc 停止 | ☑ 播放按 30fps 推进播放头并逐镜切换预览 |
 | **时间轴编辑 v1** | 切开/波纹删除/插入/撤销/排序/复制/**多选批量** | ☑ `src/timeline/edit.ts` + 8 个命令接口；支持 Ctrl/Shift 多选、批量删除/复制 |
@@ -192,6 +193,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **时间轴波形**：服务端按 8k PCM 分桶算峰值，编辑器 canvas 绿色波形；实测峰值 0.13–0.45 | 可看气口/语速 |
 | 2026-12-03 | **时间轴转场标记**：切点画绿色菱形（hover 显示类型+时长，点击跳转），镜头行显示「◆ 类型」 | 可见可点 |
 | 2026-12-03 | **转场类型映射 + 音频交叉**：19 种类型→xfade（fixture 全部 54 帧）；重叠区 afade 淡入淡出；实测 239 帧 QC pass；转场镜跳过 SSIM（blend 段无法逐帧对齐） | 转场完整 |
 | 2026-12-03 | **交叉转场拼装**：`assemble.ts` 裁切+xfade+concat；fixture（2镜×30帧/转场6帧=54帧）通过；3 镜实测 246 帧、QC pass；修 `-vsync 0` 导致的丢帧 | 转场可用 |

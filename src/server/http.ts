@@ -27,6 +27,7 @@ import { addTransitionSfx } from '../timeline/transition-sfx.js';
 import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
 import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { renderDocStill } from './still.js';
+import { computeWaveform } from '../render/waveform.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -232,6 +233,19 @@ export function createApiServer() {
           return createReadStream(file).pipe(res);
         } catch (e: any) {
           return json(res, e?.http ?? 500, { code: e?.code ?? 'STILL_FAILED', error: String(e?.message ?? e).slice(0, 400) });
+        }
+      }
+
+      const mWave = path.match(/^\/api\/doc\/([^/]+)\/waveform$/);
+      if (mWave && req.method === 'GET') {
+        const e = getDoc(mWave[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const buckets = Math.min(2000, Math.max(20, Number(url.searchParams.get('buckets') ?? 480)));
+        try {
+          const peaks = computeWaveform(e.doc, buckets);
+          return json(res, 200, { buckets, peaks });
+        } catch (err: any) {
+          return json(res, 500, { code: 'WAVE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
       }
 

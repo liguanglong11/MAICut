@@ -100,3 +100,5 @@ video{width:100%;border-radius:10px;margin-top:10px;background:#000}
 .insp-del{background:transparent;border:1px solid var(--line2);color:var(--tx3);border-radius:5px;cursor:pointer;padding:2px 7px}
 .insp-del:hover{color:var(--risk);border-color:rgba(196,85,63,.5)}
 .insp-add{background:var(--grn-soft);border:1px dashed var(--grn-line);color:var(--grn);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:11px;width:100%}
+
+.wave{display:block;width:100%;height:46px;background:var(--raised);border-radius:8px;margin-bottom:6px}
