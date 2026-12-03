@@ -21,7 +21,8 @@ export type RenderJob = {
   id: string;
   docId: string;
   version: number;
-  status: 'queued' | 'rendering' | 'done' | 'failed';
+  status: 'queued' | 'rendering' | 'done' | 'failed' | 'canceled';
+  canceled?: boolean;
   progress: number;
   stages: RenderStage[];
   output: { file: string; sizeMB?: number } | null;
@@ -35,6 +36,8 @@ const jobs = new Map<string, RenderJob>();
 type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean };
 const queue: QueueItem[] = [];
 let running = false;
+let currentJobId: string | null = null;
+let runningChild: import('node:child_process').ChildProcess | null = null;
 let seq = 0;
 
 export function getJob(id: string): RenderJob | undefined {
@@ -83,11 +86,34 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
   return job;
 }
 
+export function cancelJob(id: string): boolean {
+  const job = jobs.get(id);
+  if (!job) return false;
+  if (job.status === 'queued') {
+    const i = queue.findIndex((q) => q.id === id);
+    if (i >= 0) queue.splice(i, 1);
+    job.status = 'canceled';
+    job.canceled = true;
+    job.error = '已取消（排队中）';
+    job.doneAt = new Date().toISOString();
+    return true;
+  }
+  if (job.status === 'rendering' && currentJobId === id && runningChild) {
+    job.status = 'canceled';
+    job.canceled = true;
+    job.error = '已取消（渲染中）';
+    runningChild.kill('SIGKILL');
+    return true;
+  }
+  return false;
+}
+
 async function pump() {
   if (running) return;
   const item = queue.shift();
   if (!item) return;
   running = true;
+  currentJobId = item.id;
   const { id, docPath, voDir, withoutCaptions } = item;
   const job = jobs.get(id)!;
   job.status = 'rendering';
@@ -150,14 +176,18 @@ async function pump() {
     job.output = { file: outFile };
     job.doneAt = new Date().toISOString();
   } catch (e: any) {
-    job.status = 'failed';
-    job.error = String(e?.message ?? e).slice(0, 500);
+    if (!job.canceled) {
+      job.status = 'failed';
+      job.error = String(e?.message ?? e).slice(0, 500);
+    }
     job.stages.forEach((s) => {
       if (s.state === 'running' || s.state === 'pending') s.state = 'failed';
     });
     job.doneAt = new Date().toISOString();
   } finally {
     running = false;
+    currentJobId = null;
+    runningChild = null;
     if (queue.length) void pump();
   }
 }
@@ -165,6 +195,7 @@ async function pump() {
 function runChild(args: string[], onLine: (line: string) => void): Promise<void> {
   return new Promise((resolveP, rejectP) => {
     const child = spawn(TSX, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    runningChild = child;
     const timer = setTimeout(() => {
       child.kill('SIGKILL');
       rejectP(new Error('渲染超时（30 分钟）'));

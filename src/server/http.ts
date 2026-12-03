@@ -42,7 +42,7 @@ import { exportJianying } from '../export/draft.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 
 import type { RenderJob } from './render.js';
-import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
+import { cancelJob, enqueueRender, getJob, jobFile, listJobs } from './render.js';
 let jobSeq = 0;
 
 function json(res: ServerResponse, code: number, body: unknown) {
@@ -502,6 +502,10 @@ export function createApiServer() {
       }
 
       const mJob = path.match(/^\/api\/jobs\/([^/]+)$/);
+      if (mJob && req.method === 'DELETE') {
+        const ok = cancelJob(mJob[1]);
+        return ok ? json(res, 200, { canceled: mJob[1] }) : json(res, 404, { code: 'JOB_NOT_CANCELABLE', error: '任务不存在或已结束' });
+      }
       if (mJob && req.method === 'GET') {
         const j = getJob(mJob[1]);
         if (!j) return json(res, 404, { code: 'JOB_NOT_FOUND', error: '任务不存在' });

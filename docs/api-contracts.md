@@ -301,3 +301,6 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 工程管理（2026-12-03）
 - `PATCH /api/doc/:id/meta` `{ name }`：重命名（≤40 字）
 - `DELETE /api/doc/:id`：删除文档及版本历史
+
+### 任务取消（2026-12-03）
+- `DELETE /api/jobs/:id`：取消排队或渲染中的任务（渲染中会 kill 子进程）
