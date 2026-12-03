@@ -19,6 +19,7 @@ const { Canvas } = require('./jianying/jy_png.cjs');
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
+const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe') : 'ffprobe';
 const PUBLIC = join(ROOT, 'remotion/public');
 const CACHE = join(ROOT, 'build/cache');
 
@@ -43,26 +44,35 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
 
   shots.forEach((s, i) => {
     const dur = s.durationInFrames / fps;
+    const probeDims = (file: string): { width: number; height: number } => {
+      try {
+        const out = execFileSync(FFPROBE, ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', file], { encoding: 'utf8' });
+        const j = JSON.parse(out);
+        return { width: Number(j.streams?.[0]?.width) || W, height: Number(j.streams?.[0]?.height) || H };
+      } catch {
+        return { width: W, height: H };
+      }
+    };
     let narration = '';
     for (const c of caps) {
       if (c.from < s.from + s.durationInFrames && c.from + c.durationInFrames > s.from) {
         narration += (c.cues ?? []).map((q: any) => q.text ?? '').join('，');
       }
     }
-    const img = `shot_${i}.png`;
     const fp = shotFingerprint(doc as any, s.id);
     const clip = join(CACHE, `${fp}.mp4`);
     if (existsSync(clip)) {
-      const png = join(ROOT, 'build/draft-tmp', `${s.id}.png`);
-      mkdirSync(join(ROOT, 'build/draft-tmp'), { recursive: true });
-      execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-ss', String(Math.min(dur * 0.5, dur - 0.05)), '-i', clip, '-frames:v', '1', png]);
-      assets[img] = require('node:fs').readFileSync(png);
+      const name = `shot_${i}.mp4`;
+      assets[name] = require('node:fs').readFileSync(clip);
+      const dim = probeDims(clip);
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height, narration: narration.trim() });
     } else {
+      const img = `shot_${i}.png`;
       warnings.push(`镜头 ${s.id} 无缓存片段，用黑底占位（先出片一次再导出更佳）`);
       const cv = new Canvas(W, H);
       assets[img] = cv.toPNG();
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), zoom0: 1, zoom1: 1.02 });
     }
-    shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), zoom0: 1, zoom1: 1.02 });
   });
 
   const voItems = items.filter((i) => i.type === 'audio' && i.track === 't_voice' && i.src).sort((a, b) => a.from - b.from);
@@ -100,6 +110,24 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
 export async function exportJianying(docId: string, doc: DocumentT): Promise<DraftResult> {
   const { cfg, assets, warnings } = buildCfg(doc);
   const result = await build(cfg, { assets, name: `MAICut ${docId}`, draftId: docId.toUpperCase().replace(/[^A-Z0-9]/g, '') || undefined });
+
+  // 结构自检：所有片段必须能解析到素材
+  const contentFile = result.files.find((f: any) => f.name.endsWith('draft_content.json'));
+  if (contentFile) {
+    const c = JSON.parse(contentFile.data.toString('utf8'));
+    const ids = new Set<string>();
+    for (const list of Object.values(c.materials ?? {})) {
+      if (Array.isArray(list)) for (const m of list as any[]) if (m?.id) ids.add(m.id);
+    }
+    for (const tr of c.tracks ?? []) {
+      for (const sg of tr.segments ?? []) {
+        if (sg.material_id && !ids.has(sg.material_id)) {
+          throw new Error(`草稿结构异常：片段引用了不存在的素材 ${sg.material_id}`);
+        }
+      }
+    }
+  }
+
   const zipRes = packZip(result, `${docId}-jianying.zip`);
   return { zip: zipRes.data, name: zipRes.name, stats: result.stats, warnings: [...warnings, ...(result.warn ?? [])] };
 }

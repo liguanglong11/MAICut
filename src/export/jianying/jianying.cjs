@@ -425,6 +425,41 @@ async function build(cfg, opts = {}) {
     return putMedia(key, cv.toPNG());
   }
 
+  function videoMatFile(rec, durSec, w, h) {
+    const key = 'vv:' + rec.name;
+    if (matByFile.has(key)) return matByFile.get(key);
+    const m = {
+      audio_fade: null, category_id: '', category_name: 'local', check_flag: 63487,
+      crop: {
+        upper_left_x: 0.0, upper_left_y: 0.0, upper_right_x: 1.0, upper_right_y: 0.0,
+        lower_left_x: 0.0, lower_left_y: 1.0, lower_right_x: 1.0, lower_right_y: 1.0,
+      },
+      crop_ratio: 'free', crop_scale: 1.0,
+      duration: Math.round(durSec * SEC),
+      height: Math.max(1, Math.round(h)), width: Math.max(1, Math.round(w)),
+      id: rid(), local_material_id: crypto.randomBytes(16).toString('hex').toUpperCase(),
+      material_id: '', material_name: rec.name, media_path: '', path: rec.name, type: 'video',
+    };
+    m.material_id = m.id;
+    M.videos.push(m);
+    matByFile.set(key, m);
+    return m;
+  }
+
+  async function addVideo(ref, st, dur, { track, w, h } = {}) {
+    const rec = await getMedia(ref);
+    if (!rec || dur <= 0.05) return null;
+    const m = videoMatFile(rec, dur, w || W, h || H);
+    const tk = track || tv;
+    const seg = baseSeg(tk, m, st * SEC, dur * SEC);
+    seg.source_timerange = { start: 0, duration: Math.round(dur * SEC) };
+    seg.clip = { alpha: 1.0, flip: { horizontal: false, vertical: false }, rotation: 0.0, scale: { x: 1.0, y: 1.0 }, transform: { x: 0.0, y: 0.0 } };
+    seg.volume = 1.0;
+    seg.extra_material_refs.push(speedMat().id);
+    tk.segments.push(seg);
+    return seg;
+  }
+
   async function addPhoto(ref, st, dur, { track, intro, zoom, clip } = {}) {
     let rec = await getMedia(ref);
     if (!rec) rec = solidRec();
@@ -593,7 +628,10 @@ async function build(cfg, opts = {}) {
     const cards = s.cards || [];
     const intro = (cards[0] && cards[0].in) || 'fade';
 
-    if (kind === 'reveal') {
+    if (s.video) {
+      const seg = await addVideo(s.video, st, dur, { w: Number(s.videoW) || W, h: Number(s.videoH) || H });
+      if (seg) mainSegs.push({ shot: s, seg });
+    } else if (kind === 'reveal') {
       const at = Number(s.at) || 0.6;
       let td = Number(s.transDur) || 1.6;
       td = Math.min(td, Math.max(0.3, (dur - at) / 2));
