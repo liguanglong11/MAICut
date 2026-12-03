@@ -284,6 +284,31 @@ export function undoDoc(id: string, baseVersion: number): Entry {
   return updated;
 }
 
+/** 读取某个历史版本的文档 */
+export function getVersionDoc(id: string, version: number): { doc: DocumentT; updatedAt?: string } | null {
+  ensureLoaded();
+  try {
+    const j = JSON.parse(readFileSync(join(histDir(id), `v${version}.json`), 'utf8'));
+    return { doc: j.doc as DocumentT, updatedAt: j.updatedAt };
+  } catch {
+    return null;
+  }
+}
+
+/** 恢复到指定历史版本（写入新版本，保留历史） */
+export function restoreVersion(id: string, baseVersion: number, version: number): Entry {
+  ensureLoaded();
+  const entry = docs.get(id);
+  if (!entry) throw Object.assign(new Error('文档不存在'), { code: 'DOC_NOT_FOUND', http: 404 });
+  if (entry.version !== baseVersion) {
+    throw Object.assign(new Error(`版本冲突：base=${baseVersion} 当前=${entry.version}`), { code: 'VERSION_CONFLICT', http: 409 });
+  }
+  const v = getVersionDoc(id, version);
+  if (!v) throw Object.assign(new Error(`版本 v${version} 不存在`), { code: 'NO_VERSION', http: 404 });
+  validateDocument(v.doc);
+  return replaceDoc(id, v.doc);
+}
+
 export function fingerprintsOf(id: string) {
   ensureLoaded();
   const e = docs.get(id);

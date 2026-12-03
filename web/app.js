@@ -1,6 +1,8 @@
 /* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
 'use strict';
 
+const Q0 = new URLSearchParams(location.search);
+
 const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight','wipeLeft','wipeRight','wipeUp','wipeDown','flip','clockWipe','iris','zoomIn','zoomOut','zoomBlur','glitch','pixelize','circleWipe'];
 
 const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns'];
@@ -65,9 +67,9 @@ async function loadDoc(id) {
   state.doc = body.doc;
   state.playhead = 0;
   setPlaying(false);
-  const zq = Number(new URLSearchParams(location.search).get('zoom'));
+  const zq = Number(Q0.get('zoom'));
   if (Number.isFinite(zq) && zq > 0) state.zoom = Math.max(1, Math.min(12, zq));
-  state.showTracks = new URLSearchParams(location.search).get('tracks') === '1';
+  state.showTracks = Q0.get('tracks') === '1';
   loadWaveform();
   const q = state.doc.project;
   $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
@@ -404,6 +406,7 @@ async function editCard(shot, value) {
   if (idx < 0) return;
   const path = shot.params?.lines?.length ? `/items/${idx}/params/lines/0/text` : `/items/${idx}/params/title`;
 
+  setSaveState('保存中…');
   const { ok, status, body } = await api(`/api/doc/${state.id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
@@ -415,7 +418,8 @@ async function editCard(shot, value) {
     await loadDoc(state.id);
     return;
   }
-  if (!ok) return toast(body.error ?? '保存失败');
+  if (!ok) { setSaveState('保存失败', false); return toast(body.error ?? '保存失败'); }
+  setSaveState(`已保存 v${body.version}`);
 
   state.version = body.version;
   if (shot.params?.lines?.length) shot.params.lines[0].text = value;
@@ -656,6 +660,7 @@ async function saveParams(shot, path, value) {
   const params = JSON.parse(JSON.stringify(shot.params ?? {}));
   setPath(params, path, value);
   const idx = state.doc.items.findIndex((i) => i.id === shot.id);
+  setSaveState('保存中…');
   const { ok, status, body } = await api(`/api/doc/${state.id}/set-kind`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -666,7 +671,8 @@ async function saveParams(shot, path, value) {
     await loadDoc(state.id);
     return;
   }
-  if (!ok) return toast(body.error ?? '保存失败');
+  if (!ok) { setSaveState('保存失败', false); return toast(body.error ?? '保存失败'); }
+  setSaveState(`已保存 v${body.version}`);
   state.version = body.version;
   shot.params = params;
   renderInspector(shot);
@@ -675,6 +681,79 @@ async function saveParams(shot, path, value) {
   if (body.compliance) renderCompliance(body.compliance);
   toast(`已保存 v${body.version}`);
   scheduleRealFrame();
+}
+
+/* ---------- 保存状态 / 版本 ---------- */
+
+function setSaveState(text, ok = true) {
+  const elx = $('#saveState');
+  if (!elx) return;
+  elx.textContent = text;
+  elx.style.color = ok ? 'var(--tx3)' : 'var(--risk)';
+}
+
+async function openVersions() {
+  try {
+  const { ok, body } = await api(`/api/doc/${state.id}/versions`);
+  if (!ok) return toast(body.error ?? '版本列表失败');
+  const box = $('#verList');
+  box.innerHTML = '';
+  const versions = (body.versions ?? []).slice().reverse();
+  for (const v of versions) {
+    const row = el('div', 'verrow');
+    row.appendChild(el('span', 'v', `v${v}`));
+    const diff = el('span', 'diff', v === state.version ? '当前版本' : '');
+    row.appendChild(diff);
+    if (v !== state.version) {
+      const cmp = el('button', 'tbtn', '对比');
+      cmp.style.padding = '2px 8px';
+      cmp.addEventListener('click', async () => {
+        diff.textContent = '对比中…';
+        const a = await api(`/api/doc/${state.id}/version/${v}`);
+        if (!a.ok) { diff.textContent = '读取失败'; return; }
+        diff.textContent = summarizeDiff(a.body.doc, state.doc);
+      });
+      const res = el('button', 'tbtn', '恢复');
+      res.style.padding = '2px 8px';
+      res.addEventListener('click', async () => {
+        if (!confirm(`恢复到 v${v}？当前内容会成为新版本，可再撤销`)) return;
+        const r = await api(`/api/doc/${state.id}/restore`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ baseVersion: state.version, version: v }),
+        });
+        if (!r.ok) return toast(r.body.error ?? '恢复失败');
+        $('#verModal').hidden = true;
+        await loadDoc(state.id);
+        toast(`已恢复到 v${v}（新版本 v${r.body.version}）`);
+      });
+      row.appendChild(cmp);
+      row.appendChild(res);
+    }
+    box.appendChild(row);
+  }
+  $('#verModal').hidden = false;
+  } catch (e) {
+    toast(`版本加载失败：${e.message}`);
+  }
+}
+
+function summarizeDiff(oldDoc, curDoc) {
+  const oldItems = oldDoc.items ?? [];
+  const curItems = curDoc.items ?? [];
+  const key = (i) => `${i.type}:${i.id}`;
+  const oldMap = new Map(oldItems.map((i) => [key(i), i]));
+  const curMap = new Map(curItems.map((i) => [key(i), i]));
+  const added = [...curMap.keys()].filter((k) => !oldMap.has(k));
+  const removed = [...oldMap.keys()].filter((k) => !curMap.has(k));
+  const changed = [...curMap.keys()].filter((k) => oldMap.has(k) && JSON.stringify(oldMap.get(k)) !== JSON.stringify(curMap.get(k)));
+  const dur = (d) => ((d.items ?? []).reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0) / (d.project?.fps ?? 30)).toFixed(1);
+  const shots = (d) => (d.items ?? []).filter((i) => i.type === 'composite').length;
+  return `镜 ${shots(oldDoc)}→${shots(curDoc)}，${dur(oldDoc)}s→${dur(curDoc)}s` +
+    (added.length ? `；新增 ${added.slice(0, 3).join(',')}` : '') +
+    (removed.length ? `；删除 ${removed.slice(0, 3).join(',')}` : '') +
+    (changed.length ? `；改动 ${changed.slice(0, 3).join(',')}` : '') +
+    (!added.length && !removed.length && !changed.length ? '；无差异' : '');
 }
 
 /* ---------- 合规 ---------- */
@@ -775,6 +854,7 @@ function bindKeys() {
 /* ---------- 时间轴命令 ---------- */
 
 async function timelineCmd(cmd, payload, opts = {}) {
+  setSaveState('保存中…');
   if (opts.requireSelection !== false && !state.selected) return toast('先选一个镜头');
   const { ok, status, body } = await api(`/api/doc/${state.id}/${cmd}`, {
     method: 'POST',
@@ -788,6 +868,7 @@ async function timelineCmd(cmd, payload, opts = {}) {
   }
   if (!ok) return toast(body.error ?? '操作失败'), false;
   await loadDoc(state.id);
+  setSaveState(`已保存 v${body.version}`);
   toast(`已应用（v${body.version}）`);
   scheduleRealFrame();
   return true;
@@ -949,7 +1030,7 @@ async function loadTemplates() {
 $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
-state.autoReal = localStorage.getItem('maicut.autoReal') === '1' || new URLSearchParams(location.search).get('auto') === '1';
+state.autoReal = localStorage.getItem('maicut.autoReal') === '1' || Q0.get('auto') === '1';
 $('#autoRealBtn').classList.toggle('ghost', !state.autoReal);
 loadMusic();
 loadTemplates();
@@ -972,6 +1053,9 @@ $('#zoomOutBtn').addEventListener('click', () => {
 });
 bindTimelineDrag();
 bindKeys();
+$('#verBtn').addEventListener('click', openVersions);
+$('#verClose').addEventListener('click', () => ($('#verModal').hidden = true));
+$('#verModal').addEventListener('click', (e) => { if (e.target.id === 'verModal') $('#verModal').hidden = true; });
 $('#realBtn').addEventListener('click', () => renderRealFrame());
 $('#autoRealBtn').addEventListener('click', () => {
   state.autoReal = !state.autoReal;
@@ -982,7 +1066,8 @@ $('#autoRealBtn').addEventListener('click', () => {
 $('#playBtn').addEventListener('click', () => setPlaying(!state.playing));
 const qt = new URLSearchParams(location.search).get('t');
 loadDocs()
-  .then(() => {
+  .then(async () => {
     if (qt != null) seek(Number(qt) || 0);
+    if (Q0.get('versions') === '1') setTimeout(() => openVersions(), 600);
   })
   .catch((e) => toast(`加载失败：${e.message}`));

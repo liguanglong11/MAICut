@@ -250,3 +250,7 @@ POST /api/doc/:id/undo           { baseVersion }
 - `GET /api/transitions`：19 种类型
 - `POST /api/doc/:id/set-transition` `{ baseVersion, itemId, type, dur? }`：设置 `transitionIn`；超过「较短相邻镜 50%」自动夹取
 - 渲染为**入场效果**（不重叠），音画同步不受影响
+
+### 版本（2026-12-03）
+- `GET /api/doc/:id/version/:v`：读取历史版本文档
+- `POST /api/doc/:id/restore` `{ baseVersion, version }`：恢复到指定版本（写入新版本，保留历史，可再撤销）

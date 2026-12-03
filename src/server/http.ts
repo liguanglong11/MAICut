@@ -19,7 +19,7 @@ import { validateDocument } from '../schema/document.js';
 import { resolve } from 'node:path';
 import { serveWeb } from './static.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
-import { replaceDoc, undoDoc } from './store.js';
+import { replaceDoc, undoDoc, getVersionDoc, restoreVersion } from './store.js';
 import { addTemplate } from '../templates/title.js';
 import { TEMPLATES, applyTemplate } from '../templates/library.js';
 import { changeKind } from '../timeline/kind.js';
@@ -246,6 +246,25 @@ export function createApiServer() {
           return json(res, 200, { buckets, peaks });
         } catch (err: any) {
           return json(res, 500, { code: 'WAVE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mVerDoc = path.match(/^\/api\/doc\/([^/]+)\/version\/(\d+)$/);
+      if (mVerDoc && req.method === 'GET') {
+        const v = getVersionDoc(mVerDoc[1], Number(mVerDoc[2]));
+        if (!v) return json(res, 404, { code: 'NO_VERSION', error: '版本不存在' });
+        return json(res, 200, { version: Number(mVerDoc[2]), updatedAt: v.updatedAt, doc: v.doc });
+      }
+
+      const mRestore = path.match(/^\/api\/doc\/([^/]+)\/restore$/);
+      if (mRestore && req.method === 'POST') {
+        const body = await readBody(req);
+        try {
+          const e = restoreVersion(mRestore[1], Number(body.baseVersion), Number(body.version));
+          const g = checkDocument(e.doc);
+          return json(res, 200, { version: e.version, restoredFrom: Number(body.version), compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
+        } catch (err: any) {
+          return json(res, err?.http ?? 400, { code: err?.code ?? 'RESTORE_FAILED', error: String(err?.message ?? err) });
         }
       }
 
