@@ -14,6 +14,8 @@ import { synthesize, type TtsOptions } from '../tts/qwen.js';
 import { putAsset } from '../assets/store.js';
 import { readdirSync } from 'node:fs';
 import { dataRoot } from '../assets/store.js';
+import { loadCatalog } from '../assets/catalog.js';
+import { matchAsset } from '../assets/match.js';
 import { validateDocument } from '../schema/document.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -26,6 +28,8 @@ export type NewProjectInput = {
   fps?: number;
   /** cards=规则卡片（默认）；talking=全屏口播；pip=画中画口播 */
   style?: 'cards' | 'talking' | 'pip';
+  /** 口播版式里按句插 B-roll（语义匹配） */
+  broll?: boolean;
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
@@ -54,7 +58,9 @@ const splitScript = (text: string): string[] => {
   return out;
 };
 
-export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
+export type BrollMatchFn = (text: string, index: number) => Promise<{ src: string; score: number } | null>;
+
+export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
   const script = String(input.script ?? '').trim();
   if (!script) throw new Error('文案不能为空');
   const texts = splitScript(script);
@@ -114,10 +120,27 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn 
       return durations.get(name)!;
     };
 
+    const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text) => {
+      const cat = await loadCatalog();
+      const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, cat.items);
+      if (!hit || hit.score < 0.35) return null;
+      try {
+        const r = await fetch(hit.item.url);
+        if (!r.ok) return null;
+        const put = putAsset(Buffer.from(await r.arrayBuffer()), 'video', 'mp4');
+        return { src: put.src, score: hit.score };
+      } catch {
+        return null;
+      }
+    });
+
     const items: any[] = [];
     const caps: any[] = [];
     let from = 0;
-    sentences.forEach((s, i) => {
+    let brollCount = 0;
+    const brollCap = Math.ceil(sentences.length * 0.4);
+    for (let i = 0; i < sentences.length; i++) {
+      const s = sentences[i];
       const dur = Math.max(1, Math.round((s.to - s.from) * fps));
       const name = videos[i % videos.length];
       const src = `assets/video/${name}`;
@@ -126,17 +149,29 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn 
       const total = clipDur(name);
       if (start + durSec > total) start = 0;
       cursors.set(name, start + durSec);
-      const params =
+      let kind: string = style;
+      let params: any =
         style === 'talking'
           ? { src, fit: 'cover', dim: 0.12, startFromSec: +start.toFixed(3) }
           : { src, bg: stills.length ? `assets/still/${stills[i % stills.length]}` : undefined, corner: 'br', size: 0.3, radius: 999, dim: 0.3, startFromSec: +start.toFixed(3) };
-      items.push({ id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind: style, params, ...(i > 0 ? {} : {}) });
+
+      // 口播中按句插 B-roll：从第 2 句起、隔句插、最多 40%
+      if (input.broll && style === 'talking' && i > 0 && i < sentences.length - 1 && i % 2 === 1 && brollCount < brollCap) {
+        const hit = await matchBroll(s.text, i);
+        if (hit) {
+          kind = 'broll';
+          params = { src: hit.src, fit: 'cover', dim: 0.3, startFromSec: 0 };
+          brollCount += 1;
+        }
+      }
+
+      items.push({ id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind, params });
       caps.push({
         id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur,
         cues: [{ from: 0, to: +(dur / fps).toFixed(3), text: s.text }],
       });
       from += dur;
-    });
+    }
     d = {
       version: '1.0',
       source: { type: 'script' },

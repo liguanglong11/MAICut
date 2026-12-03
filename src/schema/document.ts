@@ -23,7 +23,7 @@ export const Aspect = z.enum(ASPECTS);
 
 /** 18 种镜型（渲染端 kind-render.tsx 的 case 集合） */
 export const SHOT_KINDS = [
-  'title', 'still_kenburns', 'reveal', 'datacard', 'compare', 'talking',
+  'title', 'still_kenburns', 'reveal', 'datacard', 'compare', 'talking', 'broll',
   'bigword', 'slide', 'stat', 'chart', 'timeline', 'diagram', 'kinetic', 'bignews',
   'pip', 'formula', 'fontspec', 'wavespec', 'rhythm',
 ] as const;
@@ -291,6 +291,12 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     type: z.enum(['bar', 'line']).default('bar'),
     series: z.array(z.object({ label: z.string(), value: z.number() })).min(1).max(8),
     unit: z.string().optional(),
+  }),
+  broll: z.object({
+    src: z.string().optional(),
+    fit: z.enum(['cover', 'contain']).default('cover'),
+    dim: z.number().min(0).max(0.7).default(0.3),
+    startFromSec: z.number().min(0).default(0),
   }),
   talking: z.object({
     src: z.string().optional(),

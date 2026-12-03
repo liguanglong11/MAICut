@@ -5,7 +5,7 @@ const Q0 = new URLSearchParams(location.search);
 
 const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight','wipeLeft','wipeRight','wipeUp','wipeDown','flip','clockWipe','iris','zoomIn','zoomOut','zoomBlur','glitch','pixelize','circleWipe'];
 
-const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns','talking','pip'];
+const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns','talking','pip','broll'];
 
 const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null };
 
@@ -516,6 +516,7 @@ const FORMS = {
   rhythm: { title: 'text', rows: { list: { label: 'text', beats: 'number' } } },
   still_kenburns: { zoomFrom: 'number', zoomTo: 'number' },
   talking: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', round: 'number', startFromSec: 'number' },
+  broll: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', startFromSec: 'number' },
   pip: { bg: 'text', src: 'text', corner: { select: ['br', 'bl', 'tr', 'tl'] }, size: 'number', radius: 'number', dim: 'number', startFromSec: 'number' },
 };
 
@@ -1081,7 +1082,7 @@ async function createNewProject() {
     const { ok, body } = await api('/api/new-project', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, script }),
+      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, script }),
     });
     if (!ok) throw new Error(body.error ?? '生成失败');
     status.textContent = `已生成 ${body.sentences} 句，加载中…`;

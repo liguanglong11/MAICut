@@ -378,6 +378,31 @@ export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
 };
 
 
+/** B-roll：全屏素材视频（压暗，字幕仍由 caption 层） */
+export const Broll: React.FC<{ params: Params }> = ({ params }) => {
+  const src = String(params.src ?? '');
+  const { width, height, fps } = useVideoConfig();
+  const S = Math.min(width, height);
+  const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
+  if (!src) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#111', justifyContent: 'center', alignItems: 'center' }}>
+        <div style={{ color: '#8A8A85', fontFamily: 'sans-serif', fontSize: 0.03 * S }}>B-roll：设置 params.src</div>
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000', overflow: 'hidden' }}>
+      <OffthreadVideo
+        src={staticFile(src)}
+        muted
+        startFrom={startFrom}
+        style={{ width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover', filter: `brightness(${(1 - Number(params.dim ?? 0.3)).toFixed(2)})` }}
+      />
+    </AbsoluteFill>
+  );
+};
+
 /** 口播：全屏人像视频 + 底部压暗（字幕在 caption 层） */
 export const Talking: React.FC<{ params: Params }> = ({ params }) => {
   const src = String(params.src ?? '');
@@ -744,6 +769,8 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
       return <Chart params={params} accent={accent} />;
     case 'slide':
       return <Slide params={params} accent={accent} />;
+    case 'broll':
+      return <Broll params={params} />;
     case 'talking':
       return <Talking params={params} />;
     case 'pip':

@@ -58,6 +58,27 @@ describe('新建项目', () => {
     expect(shots.map((s: any) => s.params.src.split('/').pop())).toEqual(['a.mp4', 'b.mp4', 'a.mp4', 'b.mp4']);
   });
 
+  it('口播中按句插 B-roll', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'talking', broll: true, script: '一。二。三。四。' },
+      { tts: stubTts, matchBroll: async (t) => (t.includes('二') ? { src: 'assets/video/broll.mp4', score: 0.9 } : null) },
+    );
+    const shots = (entry.doc.items as any[]).filter((i: any) => i.type === 'composite');
+    expect(shots.map((s: any) => s.kind)).toEqual(['talking', 'broll', 'talking', 'talking']);
+    expect(shots[1].params.src).toBe('assets/video/broll.mp4');
+    expect(() => validateDocument(entry.doc)).not.toThrow();
+  });
+
+  it('B-roll 最多 40%', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'talking', broll: true, script: '一。二。三。四。五。六。' },
+      { tts: stubTts, matchBroll: async () => ({ src: 'assets/video/x.mp4', score: 0.9 }) },
+    );
+    const shots = (entry.doc.items as any[]).filter((i: any) => i.type === 'composite');
+    const broll = shots.filter((s: any) => s.kind === 'broll').length;
+    expect(broll).toBeLessThanOrEqual(Math.ceil(6 * 0.4));
+  });
+
   it('画中画版式带背景图', async () => {
     const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
     const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');

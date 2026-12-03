@@ -92,6 +92,7 @@ export function createApiServer() {
             script: String(body.script ?? ''),
             voice: typeof body.voice === 'string' ? body.voice : undefined,
             style: body.style === 'talking' ? 'talking' : body.style === 'pip' ? 'pip' : 'cards',
+            broll: body.broll === true,
           });
           return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect });
         } catch (e: any) {
