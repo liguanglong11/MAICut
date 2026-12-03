@@ -119,7 +119,8 @@ export function planByShape(text: string, title: string): ShapePlan {
     return {
       kind: 'chart',
       params: { title, type: 'bar', series: nums.map((n) => ({ label: n.label, value: n.value })), unit },
-      hideCaption: false,
+      // 图表已经表达了数字，字幕再念一遍就是重复
+      hideCaption: true,
     };
   }
 
