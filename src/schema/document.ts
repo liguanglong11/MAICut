@@ -218,6 +218,8 @@ const CaptionItem = ItemBase.extend({
   type: z.literal('caption'),
   cues: z.array(Cue).min(1),
   karaoke: z.boolean().default(false),
+  /** 有 textEn 时是否双语同屏（默认是） */
+  bilingual: z.boolean().default(true),
   style: TextStyle.optional(), // 字幕可独立设字号/字重/行数
 });
 

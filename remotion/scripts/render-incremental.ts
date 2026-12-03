@@ -49,7 +49,8 @@ async function main() {
   let effectiveDocPath = resolve(docPath);
   if (process.argv.includes('--no-captions')) {
     rawDoc = stripCaptions(rawDoc);
-    effectiveDocPath = join(cacheDir, 'doc-nocap.json');
+    mkdirSync(join(ROOT, 'build'), { recursive: true });
+    effectiveDocPath = join(ROOT, 'build', 'doc-nocap.json');
     writeFileSync(effectiveDocPath, JSON.stringify(rawDoc, null, 2));
   }
   const doc: any = relayoutByTransitions(rawDoc).doc;

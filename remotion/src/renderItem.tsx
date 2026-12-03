@@ -130,13 +130,14 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
 };
 
 /** 字幕：底部安全区内单行/两行 */
-export const Caption: React.FC<{ cues: any[]; accent?: string }> = ({ cues, accent = '#3DFF7C' }) => {
+export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean }> = ({ cues, accent = '#3DFF7C', bilingual = true }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
   const t = f / fps;
   const cue = cues.find((c) => t >= c.from && t < c.to);
   if (!cue) return null;
+  const en = bilingual ? String(cue.textEn ?? '').trim() : '';
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 0.14 * height }}>
       <div
@@ -145,13 +146,18 @@ export const Caption: React.FC<{ cues: any[]; accent?: string }> = ({ cues, acce
           textAlign: 'center',
           fontFamily: 'sans-serif',
           fontWeight: 700,
-          fontSize: 0.06 * S,
-          lineHeight: 1.3,
+          fontSize: (en ? 0.055 : 0.06) * S,
+          lineHeight: 1.25,
           color: '#ffffff',
           textShadow: '0 2px 8px rgba(0,0,0,0.9)',
         }}
       >
-        {cue.text}
+        <div>{cue.text}</div>
+        {en ? (
+          <div style={{ fontSize: 0.038 * S, fontWeight: 500, color: '#E6E6E0', marginTop: 0.006 * S }}>
+            {en}
+          </div>
+        ) : null}
       </div>
     </AbsoluteFill>
   );

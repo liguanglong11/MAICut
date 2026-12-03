@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stripCaptions, toSrt } from './captions.js';
+import { validateDocument } from '../schema/document.js';
 
 const doc = (): any => ({
   version: '1.0',
@@ -28,6 +29,14 @@ describe('字幕导出/剥离', () => {
     const d = stripCaptions(doc());
     expect((d.items as any[]).filter((i) => i.type === 'caption')).toHaveLength(0);
     expect((d.items as any[]).filter((i) => i.type === 'composite')).toHaveLength(1);
+  });
+
+  it('caption.bilingual 默认 true，可关', () => {
+    const d = doc();
+    const ok = validateDocument(d);
+    expect(((ok.items as any[]).find((i) => i.id === 'c1') as any).bilingual).toBe(true);
+    d.items[1].bilingual = false;
+    expect(validateDocument(d)).toBeTruthy();
   });
 
   it('SRT 末尾空行有，且序号递增', () => {
