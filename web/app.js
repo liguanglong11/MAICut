@@ -100,6 +100,28 @@ async function loadWaveform() {
   }
 }
 
+function bindWave() {
+  const c = $('#wave');
+  if (!c) return;
+  let dragging = false;
+  const move = (e) => {
+    const r = c.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    seek(ratio * totalFrames());
+  };
+  c.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    c.setPointerCapture(e.pointerId);
+    move(e);
+  });
+  c.addEventListener('pointermove', (e) => {
+    if (dragging) move(e);
+  });
+  c.addEventListener('pointerup', () => {
+    dragging = false;
+  });
+}
+
 function drawWave() {
   const c = $('#wave');
   if (!c || !state.peaks) return;
@@ -863,6 +885,7 @@ $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
 loadMusic();
 loadTemplates();
+bindWave();
 bindTimelineDrag();
 bindKeys();
 $('#realBtn').addEventListener('click', renderRealFrame);
