@@ -5,6 +5,8 @@
   <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
     <input id="q" placeholder="按项目名或 ID 筛选" style="flex:1;background:var(--raised);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px">
     <button id="newBtn" class="btn" style="padding:8px 16px">新建项目</button>
+    <button id="batchBtn" class="tbtn" style="padding:8px 14px">批量出片（0）</button>
+    <span id="batchState" class="hint"></span>
   </div>
   <div id="grid" class="grid3"></div>
 </div>
@@ -12,6 +14,7 @@
 <script>
 MC.nav('作品');
 let docs = [];
+const selected = new Set();
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
   const q = document.querySelector('#q').value.trim().toLowerCase();
@@ -23,7 +26,11 @@ function render() {
   for (const d of list) {
     const card = document.createElement('div');
     card.className = 'mat';
+    card.style.position = 'relative';
     card.innerHTML = `
+      <label style="position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 6px">
+        <input type="checkbox" data-id="${d.id}" ${selected.has(d.id) ? 'checked' : ''} style="accent-color:var(--grn)">
+      </label>
       <a href="/?doc=${d.id}" style="display:block;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:9/16;margin-bottom:8px">
         <img src="/api/doc/${d.id}/thumb" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.style.background='#141414'">
       </a>
@@ -36,6 +43,44 @@ function render() {
     grid.appendChild(card);
   }
 }
+document.querySelector('#grid').addEventListener('change', (e) => {
+  const cb = e.target.closest('input[type=checkbox]');
+  if (!cb) return;
+  if (cb.checked) selected.add(cb.dataset.id); else selected.delete(cb.dataset.id);
+  document.querySelector('#batchBtn').textContent = `批量出片（${selected.size}）`;
+});
+document.querySelector('#batchBtn').addEventListener('click', async () => {
+  const ids = [...selected];
+  if (!ids.length) return;
+  const btn = document.querySelector('#batchBtn');
+  const state = document.querySelector('#batchState');
+  btn.disabled = true;
+  const jobs = [];
+  for (const id of ids) {
+    const r = await MC.api('/api/render', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ docId: id }) });
+    if (r.ok) jobs.push({ id, jobId: r.body.jobId }); else state.textContent = `${id} 提交失败：${r.body.error ?? r.status}`;
+  }
+  const done = new Map();
+  while (jobs.some((j) => !done.has(j.jobId))) {
+    for (const j of jobs) {
+      if (done.has(j.jobId)) continue;
+      const r = await MC.api(`/api/jobs/${j.jobId}`);
+      if (!r.ok) continue;
+      if (r.body.status === 'done' || r.body.status === 'failed') done.set(j.jobId, { status: r.body.status, id: j.id });
+    }
+    const okN = [...done.values()].filter((x) => x.status === 'done').length;
+    state.textContent = `已完成 ${okN}/${jobs.length}`;
+    if (jobs.some((j) => !done.has(j.jobId))) await new Promise((r) => setTimeout(r, 3000));
+  }
+  state.textContent = '';
+  btn.disabled = false;
+  const links = [...done.entries()].map(([jobId, v]) => `<a class="link" href="/api/jobs/${jobId}/file" download>${v.id}.mp4</a>`).join(' · ');
+  const box = document.createElement('div');
+  box.className = 'hint';
+  box.style.marginTop = '10px';
+  box.innerHTML = `出片完成：${links}`;
+  document.querySelector('#grid').prepend(box);
+});
 document.querySelector('#q').addEventListener('input', render);
 document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/?new=1'; });
 MC.api('/api/docs').then(({ body }) => { docs = body.docs ?? []; render(); });
