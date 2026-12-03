@@ -19,6 +19,16 @@ export function assetsDir(): string {
   return join(dataRoot(), 'assets');
 }
 
+/** 写任意资产，返回文档里用的相对 src */
+export function putAsset(buf: Buffer, folder: string, ext: string): { src: string; file: string } {
+  const hash = createHash('sha1').update(buf).digest('hex').slice(0, 16);
+  const rel = `${folder}/${hash}.${ext}`;
+  const file = join(assetsDir(), rel);
+  mkdirSync(join(assetsDir(), folder), { recursive: true });
+  if (!existsSync(file)) writeFileSync(file, buf);
+  return { src: `assets/${rel}`, file };
+}
+
 /** 写一张静帧，返回文档里用的相对 src */
 export function putStill(buf: Buffer): { src: string; file: string } {
   const hash = createHash('sha1').update(buf).digest('hex').slice(0, 16);

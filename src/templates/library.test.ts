@@ -1,4 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const dataDir = mkdtempSync(join(tmpdir(), 'maicut-tpl-'));
 import { TEMPLATES, applyTemplate, buildFromTemplate, getTemplate } from './library.js';
 import { validateDocument } from '../schema/document.js';
 
@@ -11,6 +16,14 @@ const doc = (): any => ({
   items: [
     { id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind: 'bigword', params: { lines: [{ text: 'A' }] } },
   ],
+});
+
+beforeAll(() => {
+  process.env.MAICUT_DATA = dataDir;
+});
+
+afterAll(() => {
+  rmSync(dataDir, { recursive: true, force: true });
 });
 
 describe('模板库', () => {
@@ -47,6 +60,15 @@ describe('模板库', () => {
     const v = (r.doc.items as any[]).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
     expect(v[v.length - 1].from).toBe(90);
     expect(v[v.length - 1].params.variant).toBe('minimal');
+  });
+
+  it('模板自带音效：片头 chime 落在 t_sfx', () => {
+    const r = applyTemplate(doc(), 'head-center');
+    const audio = (r.doc.items as any[]).find((i: any) => i.track === 't_sfx');
+    expect(audio).toBeTruthy();
+    expect(audio.src).toMatch(/^assets\/sfx\//);
+    expect((r.doc.assets as any)[audio.assetId].type).toBe('audio');
+    expect(() => validateDocument(r.doc)).not.toThrow();
   });
 
   it('可覆盖标题', () => {

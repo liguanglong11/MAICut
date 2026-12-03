@@ -148,7 +148,7 @@
 | 合规提示 | block 可见、渲染被拦 | ☑ `/api/doc/:id/compliance` |
 | **镜型补齐** | 17/18 种 | ☑ 仅剩 talking/pip（需视频素材）；RENDERER_VERSION r.6 |
 | **排镜按形态选型** | 数字/对比/清单/步骤/公式自动选镜型 | ☑ `src/plan/shape.ts`：两个数字→chart、单数字→stat、不是…而是→compare、步骤→timeline、序数→slide、等号→formula；识别不了回退角色默认 |
-| **片头/片尾模板** | 一键插入 title 镜型（可改标题） | ☑ **模板库 8 个**：片头/片尾各 4 套（bar/center/minimal/封面遮罩），支持背景图 + 渐变压暗 |
+| **片头/片尾模板** | 一键插入 title 镜型（可改标题） | ☑ **模板库 8 个** + **自带音效**（片头 chime / 片尾 whoosh，ffmpeg 生成、内容寻址） |
 | **真实帧预览** | 编辑器点一下出真帧 | ☑ `POST /api/doc/:id/still {frame,scale}`，按「版本+帧号」缓存；首帧约 42s，命中 0.08s |
 | **参数检查器** | 按镜型生成表单，改参数即保存 | ☑ 侧栏 `#inspector`：chart series、datacard、compare、slide、timeline、formula、reveal、diagram 等；复用 set-kind 校验 |
 | **手动切换镜型** | 分镜台下拉换 kind，自动推导合法默认参数 | ☑ `src/timeline/kind.ts` + `set-kind` 命令；17 种可选；有背景才能切 still_kenburns |

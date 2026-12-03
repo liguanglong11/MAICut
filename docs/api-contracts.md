@@ -234,3 +234,7 @@ POST /api/doc/:id/undo           { baseVersion }
 - `title` params 新增 `bg`（内容寻址静帧）与 `overlay`（0–0.9 压暗）
 - 模板 8 个：片头 bar/center/minimal/**cover**，片尾 thanks/center/minimal/**cover**
 - cover 模板应用时自动取素材库第一张静帧；没有则降级为纯文字
+
+### 模板音效（2026-12-03）
+- 片头模板附 `chime`，片尾附 `whoosh`（ffmpeg lavfi 合成，内容寻址 `assets/sfx/<hash>.wav`）
+- 应用模板时自动添加 `t_sfx` 音轨 item（volume 0.9），随模板头/尾对齐
