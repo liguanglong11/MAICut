@@ -12,6 +12,28 @@ export function setCueBilingual(doc: DocumentT, captionId: string, cueIndex: num
   return { doc: d, changed: [captionId] };
 }
 
+export type BiMode = 'all' | 'none' | 'titles' | 'first';
+
+/** 批量设置双语：全部 / 全关 / 仅标题镜 / 每条字幕首句 */
+export function setBilingualBatch(doc: DocumentT, mode: BiMode): { doc: DocumentT; changed: string[]; count: number } {
+  const d = JSON.parse(JSON.stringify(doc)) as any;
+  const shots = (d.items as any[]).filter((i) => i.type === 'composite');
+  const titleKinds = new Set(['title', 'bignews']);
+  let count = 0;
+  for (const it of d.items as any[]) {
+    if (it.type !== 'caption') continue;
+    const shot = shots.find((sh) => sh.from <= it.from && it.from < sh.from + sh.durationInFrames);
+    const isTitle = !!shot && titleKinds.has(String(shot.kind));
+    it.cues = (it.cues ?? []).map((c: any, idx: number) => {
+      const on = mode === 'all' ? true : mode === 'none' ? false : mode === 'titles' ? isTitle : idx === 0;
+      c.bilingual = on;
+      if (on) count += 1;
+      return c;
+    });
+  }
+  return { doc: d as DocumentT, changed: d.items.filter((i: any) => i.type === 'caption').map((i: any) => i.id), count };
+}
+
 /** 找与某镜头起点重叠的字幕句（用于按选中镜头切换） */
 export function findCueAt(doc: DocumentT, frame: number): { captionId: string; cueIndex: number; bilingual: boolean } | null {
   const fps = doc.project.fps;

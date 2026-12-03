@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { setCueBilingual, findCueAt } from './bilingual.js';
+import { setCueBilingual, findCueAt, setBilingualBatch } from './bilingual.js';
 import { validateDocument } from '../schema/document.js';
 
 const doc = (): any => ({
@@ -28,6 +28,26 @@ describe('按句双语开关', () => {
     expect(cues[1].bilingual).toBe(false);
     expect(cues[0].bilingual).toBe(true);
     expect(() => validateDocument(r.doc)).not.toThrow();
+  });
+
+  it('批量：仅标题镜', () => {
+    const d: any = doc();
+    d.items.push({ id: 's2', type: 'composite', track: 't_video', from: 90, durationInFrames: 90, kind: 'title', params: { title: 'T' } });
+    d.items.push({ id: 'c2', type: 'caption', track: 't_sub', from: 90, durationInFrames: 90, cues: [{ from: 0, to: 2, text: '标题', textEn: 'Title' }] });
+    const r = setBilingualBatch(validateDocument(d), 'titles');
+    const c1 = (r.doc.items as any[]).find((i) => i.id === 'c1');
+    const c2 = (r.doc.items as any[]).find((i) => i.id === 'c2');
+    expect(c1.cues.every((c: any) => c.bilingual === false)).toBe(true);
+    expect(c2.cues[0].bilingual).toBe(true);
+    expect(r.count).toBe(1);
+  });
+
+  it('批量：全关/全部', () => {
+    const off = setBilingualBatch(validateDocument(doc()), 'none');
+    expect(off.count).toBe(0);
+    expect((off.doc.items as any[]).find((i) => i.id === 'c1').cues.every((c: any) => c.bilingual === false)).toBe(true);
+    const on = setBilingualBatch(validateDocument(doc()), 'all');
+    expect(on.count).toBe(2);
   });
 
   it('按帧找到对应句', () => {

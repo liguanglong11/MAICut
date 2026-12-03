@@ -270,3 +270,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 按句双语（2026-12-03）
 - `POST /api/doc/:id/toggle-bilingual` `{ baseVersion, shotId }`：切换该镜头第一句字幕的英文显示（`cue.bilingual`）
 - 渲染时 `cue.bilingual === false` 则只显示中文
+
+### 批量双语（2026-12-03）
+- `POST /api/doc/:id/set-bilingual-batch` `{ baseVersion, mode: all|none|titles|first }`
+  - `titles`：只保留 title / bignews 镜头句子的英文

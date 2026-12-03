@@ -63,6 +63,15 @@
       <button id="sfxBtn" class="tbtn">加转场音</button>
       <button id="jcutBtn" class="tbtn">J-cut 0.3s</button>
       <button id="biBtn" class="tbtn">双语（选中句）</button>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <select id="biMode" class="kind-sel" style="margin:0;flex:1">
+          <option value="titles">仅标题句</option>
+          <option value="all">全部双语</option>
+          <option value="none">全部关</option>
+          <option value="first">每条首句</option>
+        </select>
+        <button id="biBatchBtn" class="tbtn">应用</button>
+      </div>
       <select id="bgmSel" class="kind-sel" style="margin-top:0"></select>
       <button id="bgmBtn" class="tbtn">加配乐</button>
       <button id="undoBtn" class="tbtn ghost">撤销</button>
