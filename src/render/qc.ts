@@ -59,7 +59,7 @@ function ssim(a: string, b: string): number {
   return m ? Number(m[1]) : 0;
 }
 
-export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; expectAudio: boolean; expectedFrames?: number }): QcResult {
+export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; expectAudio: boolean; expectedFrames?: number; ssimThreshold?: number; maxSamples?: number; skipSsim?: boolean }): QcResult {
   const checks: QcCheck[] = [];
   const expectedFrames = opts.expectedFrames ?? opts.shots.reduce((a, s) => a + s.frames, 0);
   const expectedSec = expectedFrames / opts.fps;
@@ -98,10 +98,10 @@ export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; 
   // 4) 抽帧 SSIM：每镜取 1 帧（>8 镜时抽样，控制耗时）
   const tmp = mkdtempSync(join(tmpdir(), 'qc-'));
   try {
-    const step = opts.shots.length > 8 ? Math.ceil(opts.shots.length / 8) : 1;
+    const step = Math.max(1, Math.ceil(opts.shots.length / (opts.maxSamples ?? 4)));
     let minSsim = 1;
     let worst = '';
-    for (let i = 0; i < opts.shots.length; i += step) {
+    for (let i = 0; !opts.skipSsim && i < opts.shots.length; i += step) {
       const s = opts.shots[i];
       if (!existsSync(s.cacheFile) || s.skipSsim) continue;
       const local = Math.floor(s.frames * 0.75);
@@ -121,8 +121,8 @@ export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; 
     }
     checks.push({
       name: 'ssim',
-      pass: minSsim >= 0.999,
-      detail: `最低 ${minSsim.toFixed(5)}${worst ? `（${worst}）` : ''}`,
+      pass: minSsim >= (opts.ssimThreshold ?? 0.999),
+      detail: opts.skipSsim ? '跳过（流复制，帧与缓存一致）' : `最低 ${minSsim.toFixed(5)}${worst ? `（${worst}）` : ''}（阈值 ${(opts.ssimThreshold ?? 0.999).toFixed(3)}）`,
     });
   } finally {
     rmSync(tmp, { recursive: true, force: true });

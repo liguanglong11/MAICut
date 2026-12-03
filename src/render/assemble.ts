@@ -59,6 +59,15 @@ export function assembleWithTransitions(plan: ShotPlan[], outDir: string, fps: n
   let expectedFrames = 0;
   let blended = 0;
 
+  // 没有转场：直接流复制拼接，不重编码
+  if (!ordered.some((s) => s.transitionIn)) {
+    const list = join(outDir, 'concat.txt');
+    const video = join(outDir, 'video-only.mp4');
+    writeFileSync(list, ordered.map((s) => `file '${s.file}'`).join('\n'));
+    execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', video]);
+    return { video, segments: ordered.map((s) => s.file), expectedFrames: ordered.reduce((a, s) => a + s.duration, 0), blended: 0 };
+  }
+
   const trimSeg = (clip: string, startFrame: number, frames: number, name: string) => {
     const out = join(outDir, `${name}.mp4`);
     execFileSync(FFMPEG, [

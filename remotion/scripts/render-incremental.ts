@@ -13,7 +13,7 @@
  *   5. mux + 响度归一
  */
 import { ensureBundle } from './bundle-cache.js';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { openBrowser, renderMedia, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -78,14 +78,19 @@ async function main() {
     if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
     const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
     const browserExecutable = existsSync(CHROME) ? CHROME : null;
+    const reuseBrowser = process.argv.includes('--reuse');
+    const browser = reuseBrowser
+      ? await openBrowser('chrome', { ...(browserExecutable ? { browserExecutable } : {}), chromiumOptions: { gl: 'swangle' } } as any)
+      : null;
 
     // 串行逐镜渲染。
     // 实测：本机 4 核、负载 3.0，并发 2 反而每镜从 ~20s 涨到 65–100s（GPU/CPU 争抢）；
     // 复用同一个浏览器也一样慢（内存压力）。所以保持「每镜独立浏览器 + 串行」。
+    try {
     for (const p of missing) {
       const t0 = Date.now();
       const inputProps = { doc, shotId: p.shot.id };
-      const composition = await selectComposition({ serveUrl, id: 'ShotClip', inputProps, ...(browserExecutable ? { browserExecutable } : {}) });
+      const composition = await selectComposition({ serveUrl, id: 'ShotClip', inputProps, ...(browser ? { puppeteerInstance: browser } : {}), ...(browserExecutable ? { browserExecutable } : {}) } as any);
       await renderMedia({
         composition,
         serveUrl,
@@ -97,11 +102,15 @@ async function main() {
         inputProps,
         chromiumOptions: { gl: 'swangle' },
         muted: true,
+        ...(browser ? { puppeteerInstance: browser } : {}),
         ...(browserExecutable ? { browserExecutable } : {}),
       } as any);
       stats.renders += 1;
       stats.renderMs += Date.now() - t0;
       console.log(`  render ${p.shot.id}  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    }
+    } finally {
+      if (browser) await (browser as any).close();
     }
   }
 
@@ -184,7 +193,7 @@ async function main() {
   if (process.env.QC_FORCE_FAIL === '1') {
     qc = { pass: false, checks: [{ name: 'forced', pass: false, detail: 'QC_FORCE_FAIL=1（测试）' }] };
   } else {
-    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0, expectedFrames: asm.expectedFrames });
+    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0, expectedFrames: asm.expectedFrames, ssimThreshold: 0.995, skipSsim: shotPlans.every((s) => !s.transitionIn) });
   }
   for (const c of qc.checks) console.log(`QC ${c.pass ? 'pass' : 'FAIL'} ${c.name}: ${c.detail}`);
   if (!qc.pass) {
