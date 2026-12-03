@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { renderItem, Caption } from './renderItem';
+import { ShotTransition } from './transitions';
 
 /**
  * 单镜片段（P2 增量渲染的基本单位）
@@ -22,6 +23,7 @@ export const ShotClip: React.FC<ShotClipProps> = ({ doc, shotId }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <ShotTransition item={shot}>
       {bg ? (
         <Img
           src={staticFile(bg.src)}
@@ -30,6 +32,7 @@ export const ShotClip: React.FC<ShotClipProps> = ({ doc, shotId }) => {
       ) : null}
       {renderItem(shot, doc?.project?.accent)}
       {cap ? <Caption cues={cap.cues ?? []} accent={doc?.project?.accent} /> : null}
+      </ShotTransition>
     </AbsoluteFill>
   );
 };

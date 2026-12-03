@@ -25,6 +25,7 @@ import { TEMPLATES, applyTemplate } from '../templates/library.js';
 import { changeKind } from '../timeline/kind.js';
 import { addTransitionSfx } from '../timeline/transition-sfx.js';
 import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
+import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { renderDocStill } from './still.js';
 
 import type { RenderJob } from './render.js';
@@ -79,6 +80,10 @@ export function createApiServer() {
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
 
+      if (path === '/api/transitions' && req.method === 'GET') {
+        return json(res, 200, { types: TRANSITION_TYPES });
+      }
+
       if (path === '/api/music' && req.method === 'GET') {
         try {
           const tracks = await getMusicCatalog();
@@ -117,7 +122,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -139,6 +144,10 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'set-transition') {
+            const r = setTransition(e.doc, String(body.itemId ?? ''), String(body.type ?? 'none'), Number(body.dur ?? 0.4));
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'add-bgm') {

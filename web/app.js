@@ -1,6 +1,8 @@
 /* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
 'use strict';
 
+const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight','wipeLeft','wipeRight','wipeUp','wipeDown','flip','clockWipe','iris','zoomIn','zoomOut','zoomBlur','glitch','pixelize','circleWipe'];
+
 const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns'];
 
 const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0 };
@@ -412,6 +414,33 @@ function renderInspector(shot) {
   }
 
   const save = (path, value) => saveParams(shot, path, value);
+
+  // 入场转场
+  {
+    const tw = el('div', 'insp-field');
+    tw.appendChild(el('label', null, '入场转场'));
+    const line = el('div', 'insp-row');
+    const sel = el('select');
+    for (const t of TRANSITIONS) {
+      const o = el('option', null, t);
+      o.value = t;
+      sel.appendChild(o);
+    }
+    sel.value = shot.transitionIn?.type ?? 'none';
+    const dur = el('input');
+    dur.type = 'number';
+    dur.step = '0.1';
+    dur.title = '秒';
+    dur.value = shot.transitionIn?.dur ?? 0.4;
+    const commit = () =>
+      timelineCmd('set-transition', { itemId: shot.id, type: sel.value, dur: Number(dur.value) || 0.4 }, { requireSelection: false });
+    sel.addEventListener('change', commit);
+    dur.addEventListener('change', commit);
+    line.appendChild(sel);
+    line.appendChild(dur);
+    tw.appendChild(line);
+    box.appendChild(tw);
+  }
 
   for (const [path, type] of Object.entries(form)) {
     if (type && type.list) {

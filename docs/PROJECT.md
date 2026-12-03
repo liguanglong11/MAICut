@@ -152,6 +152,7 @@
 | **真实帧预览** | 编辑器点一下出真帧 | ☑ `POST /api/doc/:id/still {frame,scale}`，按「版本+帧号」缓存；首帧约 42s，命中 0.08s |
 | **参数检查器** | 按镜型生成表单，改参数即保存 | ☑ 侧栏 `#inspector`：chart series、datacard、compare、slide、timeline、formula、reveal、diagram 等；复用 set-kind 校验 |
 | **手动切换镜型** | 分镜台下拉换 kind，自动推导合法默认参数 | ☑ `src/timeline/kind.ts` + `set-kind` 命令；17 种可选；有背景才能切 still_kenburns |
+| **入场转场** | 19 种转场（fade/slide/wipe/zoom/flip/iris/glitch…） | ◐ 已实现「入场转场」：只作用本镜前 dur 秒，不改时间轴/音频；真·交叉转场需改拼装与音频时间轴 |
 | **播放与快捷键** | 空格播放/暂停、Delete 删除选中、Ctrl/⌘+Z 撤销、S 切开、D 复制、Esc 停止 | ☑ 播放按 30fps 推进播放头并逐镜切换预览 |
 | **时间轴编辑 v1** | 切开/波纹删除/插入/撤销/排序/复制/**多选批量** | ☑ `src/timeline/edit.ts` + 8 个命令接口；支持 Ctrl/Shift 多选、批量删除/复制 |
 | 时间轴拖拽/播放头 | 10 分钟连续编辑不卡 | ☑ 时间轴条（比例块 + 播放头），点击/拖动定位，在播放头切开 |
@@ -190,6 +191,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **入场转场**：schema 已有 19 种；渲染器实现入场效果（fade/slide/wipe/zoom/flip/iris/glitch）；`set-transition` 命令 + 检查器下拉；181 测试 | 转场可用（不重叠） |
 | 2026-12-03 | **BGM 配乐**：素材库 242 首，下载入库、循环铺满、0.12 音量+淡入淡出；出片验证 25.7s / audio 100 | 音频层完整 |
 | 2026-12-03 | **切点转场音**：每个切点 whoosh（提前 0.15s、±0.5s 去重） | 听感完整 |
 | 2026-12-03 | **模板自带音效**：chime（片头）/whoosh（片尾），ffmpeg 生成、内容寻址 | 模板完整 |

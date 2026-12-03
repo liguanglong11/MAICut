@@ -245,3 +245,8 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 配乐（2026-12-03）
 - `GET /api/music`：返回素材库音乐（前 60 首：id/title/mood/genre/durationSec/url）
 - `POST /api/doc/:id/add-bgm` `{ baseVersion, trackId?, volume? }`：下载到内容寻址库并按总时长循环铺满 `t_music`；重复应用会替换旧 BGM
+
+### 入场转场（2026-12-03）
+- `GET /api/transitions`：19 种类型
+- `POST /api/doc/:id/set-transition` `{ baseVersion, itemId, type, dur? }`：设置 `transitionIn`；超过「较短相邻镜 50%」自动夹取
+- 渲染为**入场效果**（不重叠），音画同步不受影响
