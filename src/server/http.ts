@@ -28,6 +28,7 @@ import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
 import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
+import { createProject } from '../pipeline/new-project.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -80,6 +81,20 @@ export function createApiServer() {
       if (path === '/health') return json(res, 200, { ok: true });
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
+
+      if (path === '/api/new-project' && req.method === 'POST') {
+        const body = await readBody(req);
+        try {
+          const { entry, sentences } = await createProject({
+            aspect: body.aspect === '16:9' ? '16:9' : '9:16',
+            script: String(body.script ?? ''),
+            voice: typeof body.voice === 'string' ? body.voice : undefined,
+          });
+          return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect });
+        } catch (e: any) {
+          return json(res, e?.http ?? 400, { code: e?.code ?? 'NEW_PROJECT_FAILED', error: String(e?.message ?? e) });
+        }
+      }
 
       if (path === '/api/transitions' && req.method === 'GET') {
         return json(res, 200, { types: TRANSITION_TYPES });

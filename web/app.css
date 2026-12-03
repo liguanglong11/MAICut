@@ -127,3 +127,6 @@ video{width:100%;border-radius:10px;margin-top:10px;background:#000}
 .help-sec{margin:12px 0 6px;color:var(--grn);font-size:12px;letter-spacing:2px}
 .krow{display:flex;gap:10px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
 kbd{background:var(--raised);border:1px solid var(--line2);border-radius:5px;padding:1px 7px;font-size:11px;color:var(--tx);min-width:64px;text-align:center}
+
+.newscript{width:100%;height:140px;background:var(--raised);border:1px solid var(--line2);border-radius:8px;color:var(--tx);padding:8px;font-size:13px;resize:vertical}
+.newbar{display:flex;align-items:center;gap:12px;margin-top:12px}

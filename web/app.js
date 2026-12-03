@@ -1062,10 +1062,48 @@ $('#zoomOutBtn').addEventListener('click', () => {
 });
 bindTimelineDrag();
 bindKeys();
+function openNew(show) {
+  const m = $('#newModal');
+  m.hidden = show === undefined ? !m.hidden : !show;
+  if (show) $('#newScript').focus();
+}
+
+async function createNewProject() {
+  const script = $('#newScript').value.trim();
+  if (!script) return toast('先粘贴文案');
+  const status = $('#newStatus');
+  const go = $('#newGo');
+  go.disabled = true;
+  status.textContent = '生成中：逐句配音 + 排镜…';
+  try {
+    const { ok, body } = await api('/api/new-project', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, script }),
+    });
+    if (!ok) throw new Error(body.error ?? '生成失败');
+    status.textContent = `已生成 ${body.sentences} 句，加载中…`;
+    openNew(false);
+    await loadDocs();
+    await loadDoc(body.id);
+    setSaveState(`已保存 v${state.version}`);
+    toast(`新项目 ${body.id} 已生成`);
+  } catch (e) {
+    status.textContent = e.message;
+    toast(`生成失败：${e.message}`);
+  } finally {
+    go.disabled = false;
+  }
+}
+
 function openHelp(show) {
   const m = $('#helpModal');
   m.hidden = show === undefined ? !m.hidden : !show;
 }
+$('#newBtn').addEventListener('click', () => openNew(true));
+$('#newClose').addEventListener('click', () => openNew(false));
+$('#newModal').addEventListener('click', (e) => { if (e.target.id === 'newModal') openNew(false); });
+$('#newGo').addEventListener('click', createNewProject);
 $('#helpBtn').addEventListener('click', () => openHelp(true));
 $('#helpClose').addEventListener('click', () => openHelp(false));
 $('#helpModal').addEventListener('click', (e) => { if (e.target.id === 'helpModal') openHelp(false); });
@@ -1086,5 +1124,6 @@ loadDocs()
     if (qt != null) seek(Number(qt) || 0);
     if (Q0.get('versions') === '1') setTimeout(() => openVersions(), 600);
     if (Q0.get('help') === '1') openHelp(true);
+    if (Q0.get('new') === '1') openNew(true);
   })
   .catch((e) => toast(`加载失败：${e.message}`));
