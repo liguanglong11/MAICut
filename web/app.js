@@ -228,6 +228,7 @@ function selectShot(s, opts = {}) {
     $('#card').textContent = '';
     $('#sub').textContent = '';
     $('#shotMeta').textContent = '';
+    renderInspector(null);
     return;
   }
 
@@ -262,6 +263,7 @@ function selectShot(s, opts = {}) {
   $('#previewHint').textContent = `${s.id} · ${s.kind}`;
   $('#shotMeta').textContent = `第 ${shots().indexOf(s) + 1} 镜 · ${durSec(s)}s · 角色 ${String(s.reason ?? '').split('：')[0]}`;
   if (state.doc) renderTimeline();
+  renderInspector(s);
   updateSelectionUI();
 }
 
@@ -301,6 +303,176 @@ async function editCard(shot, value) {
   if (body.compliance) renderCompliance(body.compliance);
   selectShot(shot);
   toast(`已保存 v${body.version}（影响 ${body.changedItems?.join(',')}）`);
+}
+
+
+/* ---------- 参数检查器 ---------- */
+
+const getPath = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+const setPath = (o, path, v) => {
+  const ks = path.split('.');
+  let x = o;
+  for (let i = 0; i < ks.length - 1; i++) {
+    if (x[ks[i]] == null) x[ks[i]] = {};
+    x = x[ks[i]];
+  }
+  x[ks[ks.length - 1]] = v;
+};
+
+const FORMS = {
+  bigword: { lines: { list: { text: 'text' } } },
+  kinetic: { lines: { list: { text: 'text' } } },
+  title: { kicker: 'text', title: 'text' },
+  bignews: { kicker: 'text', title: 'text', time: 'text' },
+  stat: { title: 'text', value: 'text', suffix: 'text' },
+  chart: { title: 'text', type: { select: ['bar', 'line'] }, unit: 'text', series: { list: { label: 'text', value: 'number' } } },
+  datacard: { title: 'text', items: { list: { label: 'text', value: 'text', unit: 'text' } } },
+  compare: { 'left.label': 'text', 'left.text': 'text', 'right.label': 'text', 'right.text': 'text' },
+  reveal: { title: 'text', items: { strings: true } },
+  slide: { title: 'text', items: { list: { no: 'text', title: 'text', desc: 'text' } } },
+  timeline: { title: 'text', items: { list: { time: 'text', label: 'text' } } },
+  formula: { title: 'text', expression: 'text', terms: { strings: true } },
+  diagram: { title: 'text', center: 'text', nodes: { list: { label: 'text', desc: 'text' } } },
+  fontspec: { title: 'text', sample: 'text', families: { strings: true } },
+  wavespec: { title: 'text', bars: 'number' },
+  rhythm: { title: 'text', rows: { list: { label: 'text', beats: 'number' } } },
+  still_kenburns: { zoomFrom: 'number', zoomTo: 'number' },
+};
+
+function fieldEl(kind, shot, path, type, onSave) {
+  const wrap = el('div', 'insp-field');
+  wrap.appendChild(el('label', null, path.split('.').pop()));
+  let input;
+  if (type && type.select) {
+    input = el('select');
+    for (const o of type.select) {
+      const opt = el('option', null, o);
+      opt.value = o;
+      input.appendChild(opt);
+    }
+  } else {
+    input = el('input');
+    input.type = type === 'number' ? 'number' : 'text';
+    input.step = 'any';
+  }
+  input.value = getPath(shot.params, path) ?? '';
+  input.addEventListener('change', () => {
+    const v = type === 'number' ? Number(input.value) : input.value;
+    onSave(path, v);
+  });
+  wrap.appendChild(input);
+  return wrap;
+}
+
+function renderInspector(shot) {
+  const box = $('#inspector');
+  box.innerHTML = '';
+  $('#inspKind').textContent = shot ? shot.kind : '';
+  if (!shot) return;
+  const form = FORMS[shot.kind];
+  if (!form) {
+    box.appendChild(el('div', 'hint', '这个镜型暂无可编辑参数'));
+    return;
+  }
+
+  const save = (path, value) => saveParams(shot, path, value);
+
+  for (const [path, type] of Object.entries(form)) {
+    if (type && type.list) {
+      const wrap = el('div', 'insp-field');
+      wrap.appendChild(el('label', null, path));
+      const arr = getPath(shot.params, path) ?? [];
+      arr.forEach((row, i) => {
+        const line = el('div', 'insp-row');
+        for (const [f, ft] of Object.entries(type.list)) {
+          const inp = el('input');
+          inp.placeholder = f;
+          inp.value = row?.[f] ?? '';
+          inp.addEventListener('change', () => {
+            const next = JSON.parse(JSON.stringify(getPath(shot.params, path) ?? []));
+            next[i][f] = ft === 'number' ? Number(inp.value) : inp.value;
+            saveParams(shot, path, next);
+          });
+          line.appendChild(inp);
+        }
+        const del = el('button', 'insp-del', '×');
+        del.addEventListener('click', () => {
+          const next = JSON.parse(JSON.stringify(getPath(shot.params, path) ?? []));
+          next.splice(i, 1);
+          saveParams(shot, path, next);
+        });
+        line.appendChild(del);
+        wrap.appendChild(line);
+      });
+      const add = el('button', 'insp-add', '+ 添加一行');
+      add.addEventListener('click', () => {
+        const next = JSON.parse(JSON.stringify(getPath(shot.params, path) ?? []));
+        const blank = {};
+        for (const f of Object.keys(type.list)) blank[f] = f === 'value' || f === 'beats' ? 0 : '';
+        next.push(blank);
+        saveParams(shot, path, next);
+      });
+      wrap.appendChild(add);
+      box.appendChild(wrap);
+    } else if (type && type.strings) {
+      const wrap = el('div', 'insp-field');
+      wrap.appendChild(el('label', null, path));
+      const arr = getPath(shot.params, path) ?? [];
+      arr.forEach((v, i) => {
+        const line = el('div', 'insp-row');
+        const inp = el('input');
+        inp.value = v ?? '';
+        inp.addEventListener('change', () => {
+          const next = JSON.parse(JSON.stringify(getPath(shot.params, path) ?? []));
+          next[i] = inp.value;
+          saveParams(shot, path, next);
+        });
+        line.appendChild(inp);
+        const del = el('button', 'insp-del', '×');
+        del.addEventListener('click', () => {
+          const next = JSON.parse(JSON.stringify(getPath(shot.params, path) ?? []));
+          next.splice(i, 1);
+          saveParams(shot, path, next);
+        });
+        line.appendChild(del);
+        wrap.appendChild(line);
+      });
+      const add = el('button', 'insp-add', '+ 添加一条');
+      add.addEventListener('click', () => {
+        const next = JSON.parse(JSON.stringify(getPath(shot.params, path) ?? []));
+        next.push('');
+        saveParams(shot, path, next);
+      });
+      wrap.appendChild(add);
+      box.appendChild(wrap);
+    } else {
+      box.appendChild(fieldEl(shot.kind, shot, path, type, save));
+    }
+  }
+}
+
+async function saveParams(shot, path, value) {
+  const params = JSON.parse(JSON.stringify(shot.params ?? {}));
+  setPath(params, path, value);
+  const idx = state.doc.items.findIndex((i) => i.id === shot.id);
+  const { ok, status, body } = await api(`/api/doc/${state.id}/set-kind`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ baseVersion: state.version, itemId: shot.id, kind: shot.kind, params }),
+  });
+  if (status === 409) {
+    toast('版本冲突，已重新加载');
+    await loadDoc(state.id);
+    return;
+  }
+  if (!ok) return toast(body.error ?? '保存失败');
+  state.version = body.version;
+  shot.params = params;
+  renderInspector(shot);
+  renderShots();
+  selectShot(shot);
+  if (body.compliance) renderCompliance(body.compliance);
+  toast(`已保存 v${body.version}`);
 }
 
 /* ---------- 合规 ---------- */
