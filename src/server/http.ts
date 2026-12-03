@@ -30,6 +30,7 @@ import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
+import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -263,6 +264,27 @@ export function createApiServer() {
           return json(res, 200, { buckets, peaks });
         } catch (err: any) {
           return json(res, 500, { code: 'WAVE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      if (path === '/api/speaker-assets' && req.method === 'GET') {
+        return json(res, 200, { assets: listSpeakers() });
+      }
+      if (path === '/api/speaker-assets/import' && req.method === 'POST') {
+        const body = await readBody(req);
+        try {
+          const a = await importSpeaker(String(body.url ?? '').trim());
+          return json(res, 201, a);
+        } catch (err: any) {
+          return json(res, 400, { code: 'SPEAKER_IMPORT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+      const mSpkDel = path.match(/^\/api\/speaker-assets\/([^/]+)$/);
+      if (mSpkDel && req.method === 'DELETE') {
+        try {
+          return json(res, 200, { removed: removeSpeaker(mSpkDel[1]) });
+        } catch (err: any) {
+          return json(res, 400, { code: 'SPEAKER_DELETE_FAILED', error: String(err?.message ?? err) });
         }
       }
 

@@ -3,6 +3,13 @@
 <div class="page">
   <div class="panel-h">素材台账 <span id="count" class="hint"></span></div>
   <div id="grid" class="grid3"></div>
+
+  <div class="panel-h" style="margin-top:22px">口播素材（自动排镜会用） <span id="spkCount" class="hint"></span></div>
+  <div class="row" style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+    <input id="spkUrl" placeholder="素材库 ID（如 br_0002）或 http(s) 视频 URL" style="flex:1;background:var(--raised);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px">
+    <button id="spkGo" class="btn" style="padding:8px 16px">导入</button>
+  </div>
+  <div id="spkGrid" class="grid3"></div>
 </div>
 <script src="/ui.js"></script>
 <script>
@@ -19,5 +26,51 @@ MC.api('/api/broll').then(({ ok, body }) => {
     grid.appendChild(d);
   }
 });
+
+async function loadSpeakers() {
+  const grid = document.querySelector('#spkGrid');
+  const count = document.querySelector('#spkCount');
+  const { ok, body } = await MC.api('/api/speaker-assets');
+  grid.innerHTML = '';
+  if (!ok) { grid.innerHTML = '<div class="hint">口播素材不可用</div>'; return; }
+  const items = body.assets ?? [];
+  count.textContent = `${items.length} 条`;
+  if (!items.length) { grid.innerHTML = '<div class="hint">还没有口播素材，导入一段视频试试</div>'; return; }
+  for (const it of items) {
+    const d = document.createElement('div');
+    d.className = 'mat';
+    d.innerHTML = `<div class="t">${it.name}</div><div class="d">${it.durationSec.toFixed(1)}s · ${(it.size / 1048576).toFixed(1)}MB</div>`;
+    const del = document.createElement('button');
+    del.className = 'tbtn';
+    del.textContent = '删除';
+    del.style.marginTop = '6px';
+    del.onclick = async () => {
+      if (!confirm(`删除 ${it.name}？引用它的项目会失去素材`)) return;
+      await MC.api(`/api/speaker-assets/${encodeURIComponent(it.name)}`, { method: 'DELETE' });
+      loadSpeakers();
+    };
+    d.appendChild(del);
+    grid.appendChild(d);
+  }
+}
+
+document.querySelector('#spkGo').onclick = async () => {
+  const url = document.querySelector('#spkUrl').value.trim();
+  if (!url) return;
+  const btn = document.querySelector('#spkGo');
+  btn.disabled = true;
+  try {
+    const { ok, body } = await MC.api('/api/speaker-assets/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+    if (!ok) throw new Error(body.error ?? '导入失败');
+    document.querySelector('#spkUrl').value = '';
+    await loadSpeakers();
+  } catch (e) {
+    alert('导入失败：' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+loadSpeakers();
 </script>
 </body></html>
