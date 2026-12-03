@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 任务</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<div class="page">
+  <div class="panel-h">渲染任务 <span id="count" class="hint"></span></div>
+  <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>开始</th><th>成片</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('任务');
+async function load(){
+  const { body } = await MC.api('/api/jobs');
+  const jobs = (body.jobs ?? []).slice().reverse();
+  document.querySelector('#count').textContent = `${jobs.length} 个`;
+  const tb = document.querySelector('#rows');
+  if (!jobs.length) tb.innerHTML = '<tr><td colspan="6" class="hint">还没有任务</td></tr>';
+  tb.innerHTML = '';
+  for (const j of jobs) {
+    const pct = Math.round((j.progress ?? 0) * 100);
+    const pill = j.status === 'done' ? 'ok' : j.status === 'failed' ? 'bad' : '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="id">${j.id}</td><td>${j.docId}</td><td><span class="pill ${pill}">${j.status}</span></td><td>${pct}%</td><td>${MC.fmtDate(j.startedAt || j.createdAt)}</td><td>${j.status === 'done' ? `<a class="link" href="/api/jobs/${j.id}/file" target="_blank">下载</a>` : '-'}</td>`;
+    tb.appendChild(tr);
+  }
+}
+load();
+setInterval(load, 4000);
+</script>
+</body></html>

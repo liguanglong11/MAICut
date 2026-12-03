@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 作品</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<div class="page">
+  <div class="panel-h">作品 <span id="count" class="hint"></span></div>
+  <table class="tbl"><thead><tr><th>文档</th><th>画幅</th><th>镜头</th><th>时长</th><th>版本</th><th>更新</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('作品');
+MC.api('/api/docs').then(({ body }) => {
+  const docs = body.docs ?? [];
+  document.querySelector('#count').textContent = `${docs.length} 份`;
+  const tb = document.querySelector('#rows');
+  if (!docs.length) tb.innerHTML = '<tr><td colspan="7" class="hint">还没有文档</td></tr>';
+  for (const d of docs) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="id">${d.id}</td><td>${d.aspect ?? '-'}</td><td>${d.shots ?? '-'}</td><td>${d.durationSec ?? '-'}s</td><td>v${d.version}</td><td>${MC.fmtDate(d.updatedAt)}</td><td><a class="link" href="/?doc=${d.id}">打开</a></td>`;
+    tb.appendChild(tr);
+  }
+});
+</script>
+</body></html>

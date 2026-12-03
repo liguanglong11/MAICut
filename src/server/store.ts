@@ -155,9 +155,21 @@ export function getDoc(id: string): Entry | undefined {
   return docs.get(id);
 }
 
-export function listDocs(): Array<{ id: string; version: number; updatedAt: string }> {
+export function listDocs(): Array<{ id: string; version: number; updatedAt: string; aspect: string; shots: number; durationSec: number }> {
   ensureLoaded();
-  return [...docs.values()].map((e) => ({ id: e.id, version: e.version, updatedAt: e.updatedAt }));
+  return [...docs.values()].map((e) => {
+    const items = e.doc.items as any[];
+    const shots = items.filter((i) => i.type === 'composite');
+    const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
+    return {
+      id: e.id,
+      version: e.version,
+      updatedAt: e.updatedAt,
+      aspect: e.doc.project.aspect,
+      shots: shots.length,
+      durationSec: +(end / e.doc.project.fps).toFixed(2),
+    };
+  });
 }
 
 export function listVersions(id: string): number[] {

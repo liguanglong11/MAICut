@@ -100,6 +100,8 @@ describe('合规闸门（接口层）', () => {
     const j: any = await r.json();
     expect(j.compliance).toBeTruthy();
     expect(j.compliance.blocked).toBe(false);
+    const list: any = await (await fetch(`${base}/api/docs`)).json();
+    expect(list.docs[0]).toHaveProperty('shots');
   });
 
   it('渲染前拦截违规词（422）', async () => {

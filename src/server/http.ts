@@ -12,10 +12,11 @@
  * 出片暂未接渲染管线：job 停在 queued 并带 note（P1-2 接 ASR/排镜/渲染）。
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createDoc, getDoc, listDocs, listVersions, patchDoc, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
+import { resolve } from 'node:path';
 import { serveWeb } from './static.js';
 import { insertItem, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc } from './store.js';
@@ -71,6 +72,17 @@ export function createApiServer() {
       if (path === '/health') return json(res, 200, { ok: true });
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
+
+      // 素材台账（只读）：读 build/catalog.json（由 attach-broll 生成）
+      if (path === '/api/broll' && req.method === 'GET') {
+        try {
+          const raw = readFileSync(resolve(process.cwd(), 'build/catalog.json'), 'utf8');
+          const cat = JSON.parse(raw);
+          return json(res, 200, { total: cat.items?.length ?? 0, items: cat.items ?? [] });
+        } catch {
+          return json(res, 404, { code: 'NO_CATALOG', error: '还没有素材目录，先跑一次 attach-broll 或 fetch-catalog' });
+        }
+      }
 
       if (path === '/api/doc' && req.method === 'POST') {
         const body = await readBody(req);

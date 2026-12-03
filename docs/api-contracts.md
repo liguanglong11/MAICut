@@ -207,3 +207,8 @@ POST /api/doc/:id/undo           { baseVersion }
 - `ripple-delete`：删除 [from,to) 帧，后面的整体左移；跨镜时两侧截短/前移
 - `insert`：插入一段，后面的整体右移
 - `undo`：按 `history/<id>/stack.json` 游标回退，不写入新 history
+
+## 辅助页接口（2026-12-03）
+- `GET /api/docs` 每项新增 `aspect` / `shots` / `durationSec`
+- `GET /api/broll`：读 `build/catalog.json`，返回 `{ total, items }`；没有目录时 `404 NO_CATALOG`
+- 页面：`/works.html`（作品）、`/jobs.html`（任务，4s 轮询）、`/materials.html`（素材台账）

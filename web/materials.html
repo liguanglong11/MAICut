@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 素材</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<div class="page">
+  <div class="panel-h">素材台账 <span id="count" class="hint"></span></div>
+  <div id="grid" class="grid3"></div>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('素材');
+MC.api('/api/broll').then(({ ok, body }) => {
+  const grid = document.querySelector('#grid');
+  if (!ok) { grid.innerHTML = `<div class="hint">${body.error ?? '素材目录不可用'}</div>`; return; }
+  const items = body.items ?? [];
+  document.querySelector('#count').textContent = `${items.length} 条`;
+  for (const it of items) {
+    const d = document.createElement('div');
+    d.className = 'mat';
+    d.innerHTML = `<div class="t">${it.id}</div><div class="d">${(it.topics ?? []).slice(0, 4).join(' / ') || '-'}</div><div class="d">${(it.durationSec ?? 0).toFixed(1)}s · ${it.width}×${it.height}</div><div style="margin-top:6px"><a class="link" href="${it.url}" target="_blank">预览</a></div>`;
+    grid.appendChild(d);
+  }
+});
+</script>
+</body></html>

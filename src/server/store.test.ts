@@ -73,6 +73,14 @@ describe('文档持久化', () => {
     expect(list.find((x) => x.id === e.id)?.updatedAt).toBeTruthy();
   });
 
+  it('listDocs 带画幅/镜头数/时长', () => {
+    const e = createDoc(sample());
+    const row = listDocs().find((x) => x.id === e.id)!;
+    expect(row.aspect).toBe('9:16');
+    expect(row.shots).toBe(2);
+    expect(row.durationSec).toBe(6);
+  });
+
   it('坏文件跳过，不阻塞加载', () => {
     const e = createDoc(sample());
     writeFileSync(join(process.env.MAICUT_DATA!, 'docs', 'doc_999.json'), '{坏 JSON');
