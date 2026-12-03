@@ -4,13 +4,17 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createProject } from './new-project.js';
+import { putAsset } from '../assets/store.js';
 import { validateDocument } from '../schema/document.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = join(ROOT, 'bin/ffmpeg');
 const dir = mkdtempSync(join(tmpdir(), 'maicut-newproj-'));
 
-beforeAll(() => { process.env.MAICUT_DATA = dir; });
+beforeAll(() => {
+  process.env.MAICUT_DATA = dir;
+  putAsset(Buffer.from('fake-video'), 'video', 'mp4');
+});
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const stubTts = async (_text: string, out: string) => {
@@ -27,6 +31,24 @@ describe('新建项目', () => {
     expect(Object.keys(d.assets).length).toBe(3);
     expect(() => validateDocument(d)).not.toThrow();
     expect(existsSync(join(dir, 'docs', `${entry.id}.json`))).toBe(true);
+  });
+
+  it('口播版式：每句一个 talking 镜头 + 字幕', async () => {
+    const { entry } = await createProject({ aspect: '9:16', style: 'talking', script: '第一句。第二句。' }, { tts: stubTts });
+    const d = entry.doc as any;
+    const shots = d.items.filter((i: any) => i.type === 'composite');
+    expect(shots.map((s: any) => s.kind)).toEqual(['talking', 'talking']);
+    expect(shots[0].params.src).toMatch(/^assets\/video\//);
+    expect(d.items.filter((i: any) => i.type === 'caption')).toHaveLength(2);
+    expect(() => validateDocument(d)).not.toThrow();
+  });
+
+  it('画中画版式带背景图', async () => {
+    const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
+    const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');
+    expect(shot.kind).toBe('pip');
+    expect(shot.params.src).toMatch(/^assets\/video\//);
+    expect(() => validateDocument(entry.doc)).not.toThrow();
   });
 
   it('横屏项目尺寸正确', async () => {

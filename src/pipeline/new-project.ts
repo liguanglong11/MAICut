@@ -5,12 +5,14 @@
  * TTS 可注入（测试用 stub），默认走 qwen3-tts-flash。
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { createDoc, type Entry } from '../server/store.js';
 import { planDocument } from '../plan/director.js';
 import { synthesize, type TtsOptions } from '../tts/qwen.js';
 import { putAsset } from '../assets/store.js';
+import { readdirSync } from 'node:fs';
+import { dataRoot } from '../assets/store.js';
 import { validateDocument } from '../schema/document.js';
 
 export type NewProjectInput = {
@@ -18,6 +20,8 @@ export type NewProjectInput = {
   script: string;
   voice?: string;
   fps?: number;
+  /** cards=规则卡片（默认）；talking=全屏口播；pip=画中画口播 */
+  style?: 'cards' | 'talking' | 'pip';
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
@@ -82,8 +86,43 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn 
     return { text, from, to, words: [{ w: text, from, to }] };
   });
 
-  const { doc } = planDocument(sentences as any, { fps, width, height, aspect });
-  const d: any = doc;
+  const style = input.style ?? 'cards';
+  let d: any;
+  if (style === 'cards') {
+    d = planDocument(sentences as any, { fps, width, height, aspect }).doc;
+  } else {
+    const videoDir = join(dataRoot(), 'assets/video');
+    const stillDir = join(dataRoot(), 'assets/still');
+    const videos = existsSync(videoDir) ? readdirSync(videoDir).filter((f) => /\.mp4$/.test(f)) : [];
+    const stills = existsSync(stillDir) ? readdirSync(stillDir).filter((f) => /\.(jpg|png)$/.test(f)) : [];
+    if (!videos.length) throw new Error('没有口播视频素材（data/assets/video）');
+
+    const items: any[] = [];
+    const caps: any[] = [];
+    let from = 0;
+    sentences.forEach((s, i) => {
+      const dur = Math.max(1, Math.round((s.to - s.from) * fps));
+      const src = `assets/video/${videos[i % videos.length]}`;
+      const params =
+        style === 'talking'
+          ? { src, fit: 'cover', dim: 0.12 }
+          : { src, bg: stills.length ? `assets/still/${stills[i % stills.length]}` : undefined, corner: 'br', size: 0.3, radius: 999, dim: 0.3 };
+      items.push({ id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind: style, params, ...(i > 0 ? {} : {}) });
+      caps.push({
+        id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur,
+        cues: [{ from: 0, to: +(dur / fps).toFixed(3), text: s.text }],
+      });
+      from += dur;
+    });
+    d = {
+      version: '1.0',
+      source: { type: 'script' },
+      project: { aspect, width, height, fps },
+      tracks: [{ id: 't_video', type: 'video', z: 10 }, { id: 't_sub', type: 'caption', z: 20 }],
+      assets: {},
+      items: [...items, ...caps],
+    };
+  }
 
   const assets: Record<string, any> = {};
   const audioItems: any[] = [];
