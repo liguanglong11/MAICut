@@ -20,6 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { shotFingerprint } from '../../src/render/fingerprint.js';
 import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
+import { syncAssetsToPublic } from '../../src/assets/store.js';
 import { qcAssembly } from '../../src/render/qc.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -70,7 +71,9 @@ async function main() {
 
   if (missing.length) {
     rmSync(BUNDLE, { recursive: true, force: true });
-    const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
+    const copied = syncAssetsToPublic(publicDir);
+  if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
+  const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
     const browserExecutable = existsSync(CHROME) ? CHROME : null;
 
     // 串行逐镜渲染。

@@ -9,6 +9,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const WEB = resolve(import.meta.dirname, '../../web');
 const STILLS = resolve(import.meta.dirname, '../../remotion/public/still');
+const assetsRoot = () => resolve(process.env.MAICUT_DATA ?? resolve(import.meta.dirname, '../..', 'data'), 'assets');
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -25,6 +26,20 @@ export const WEB_FILES = ['/editor.html', '/app.css', '/app.js', '/works.html', 
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
   if (req.method !== 'GET') return false;
   const p = pathname === '/' ? '/editor.html' : pathname;
+
+  // 内容寻址资产（静帧等）
+  if (p.startsWith('/assets/')) {
+    const base = assetsRoot();
+    const f = normalize(join(base, p.slice('/assets/'.length)));
+    if (!f.startsWith(base) || !existsSync(f) || !statSync(f).isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('not found');
+      return true;
+    }
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*' });
+    createReadStream(f).pipe(res);
+    return true;
+  }
 
   // 预览用的 B-roll 静帧
   if (p.startsWith('/still/')) {

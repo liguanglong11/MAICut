@@ -10,6 +10,7 @@ import { renderMedia, selectComposition } from '@remotion/renderer';
 import { existsSync, readFileSync, rmSync, mkdirSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { loudnorm } from '../../src/media/loudnorm.js';
+import { syncAssetsToPublic } from '../../src/assets/store.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -40,6 +41,8 @@ async function main() {
   }
 
   rmSync(BUNDLE, { recursive: true, force: true });
+  const copied = syncAssetsToPublic(publicDir);
+  if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
   const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
 
   const inputProps = { doc };

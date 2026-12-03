@@ -16,6 +16,7 @@ import { resolve, dirname } from 'node:path';
 import { loadCatalog, type Catalog } from '../src/assets/catalog.js';
 import { matchAsset } from '../src/assets/match.js';
 import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../src/assets/semantic.js';
+import { putStillFromFile } from '../src/assets/store.js';
 import { embed } from '../src/assets/embed.js';
 
 /** 角色 → 偏好题材（词面匹配不上时的兜底，确定性规则） */
@@ -139,23 +140,20 @@ async function main() {
       orientation: hit!.item.orientation,
       provenance: { source: 'library', aiGenerated: !!hit!.item.aiGeneratedLook },
     };
-    // 抽一帧当背景（视频逐帧解码太慢；静帧 + Ken Burns 观感接近）
-    const stillDir = resolve('remotion/public/still');
-    mkdirSync(stillDir, { recursive: true });
-    const stillName = `${hit!.item.id}.jpg`;
-    const stillPath = resolve(stillDir, stillName);
-    if (!existsSync(stillPath)) {
-      const tmp = resolve('build', `${hit!.item.id}.mp4`);
+    // 抽一帧当背景；写内容寻址库（同内容同 hash，重跑不会让旧文档失效）
+    const tmp = resolve('build', `${hit!.item.id}.mp4`);
+    const tmpStill = resolve('build', `${hit!.item.id}.jpg`);
+    if (!existsSync(tmp)) {
       const bin = Buffer.from(await (await fetch(hit!.item.url)).arrayBuffer());
       writeFileSync(tmp, bin);
-      // 720 宽 + 压暗烘焙：减少运行时合成层与解码成本
-      execFileSync(resolve('bin/ffmpeg'), [
-        '-y', '-hide_banner', '-loglevel', 'error',
-        '-ss', '1', '-i', tmp,
-        '-vf', 'scale=720:-2,eq=brightness=-0.30:saturation=0.92',
-        '-frames:v', '1', '-q:v', '4', stillPath,
-      ]);
     }
+    execFileSync(resolve('bin/ffmpeg'), [
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-ss', '1', '-i', tmp,
+      '-vf', 'scale=720:-2,eq=brightness=-0.30:saturation=0.92',
+      '-frames:v', '1', '-q:v', '4', tmpStill,
+    ]);
+    const still = putStillFromFile(tmpStill);
     bgItems.push({
       id: `bg${bgItems.length + 1}`,
       type: 'image',
@@ -163,7 +161,7 @@ async function main() {
       from: shot.from,
       durationInFrames: shot.durationInFrames,
       assetId: aid,
-      src: `still/${stillName}`,
+      src: still.src,
       fit: 'cover',
     });
     console.log(`+  ${shot.id}  ← ${hit!.item.id}  [${sem ? 'semantic' : via}]  cos=${sem ? sem.cos.toFixed(3) : '-'}  ${hit!.item.topics.slice(0, 4).join('/')}`);

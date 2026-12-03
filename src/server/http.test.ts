@@ -75,6 +75,14 @@ describe('编辑器静态页', () => {
     expect((await fetch(base + '/nope.html')).status).toBe(404);
   });
 
+  it('内容寻址资产可访问', async () => {
+    const { putStill } = await import('../assets/store.js');
+    const { src } = putStill(Buffer.from('jpeg-bytes'));
+    const r = await fetch(`${base}/${src}`);
+    expect(r.status).toBe(200);
+    expect(r.headers.get('content-type')).toContain('image/jpeg');
+  });
+
   it('预览静帧可访问（存在时）', async () => {
     const dir = resolve(import.meta.dirname, '../../remotion/public/still');
     if (!existsSync(dir)) return;
