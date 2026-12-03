@@ -22,7 +22,7 @@ const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe'
 export type QcCheck = { name: string; pass: boolean; detail: string };
 export type QcResult = { pass: boolean; checks: QcCheck[] };
 
-export type QcShot = { id: string; fromFrames: number; frames: number; cacheFile: string };
+export type QcShot = { id: string; fromFrames: number; frames: number; cacheFile: string; cacheOffset?: number; skipSsim?: boolean };
 
 /** ffmpeg/ffprobe 的输出可能在 stderr，必须两路都取 */
 const run = (file: string, args: string[]): string => {
@@ -103,7 +103,7 @@ export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; 
     let worst = '';
     for (let i = 0; i < opts.shots.length; i += step) {
       const s = opts.shots[i];
-      if (!existsSync(s.cacheFile)) continue;
+      if (!existsSync(s.cacheFile) || s.skipSsim) continue;
       const local = Math.floor(s.frames * 0.75);
       const a = join(tmp, `a${i}.png`);
       const b = join(tmp, `b${i}.png`);

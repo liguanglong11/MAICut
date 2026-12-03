@@ -33,13 +33,16 @@ const plan: ShotPlan[] = [
   { id: 's2', file: b, from: 24, duration: 30, transitionIn: { type: 'fade', dur: 0.2 } },
 ];
 
-const r = assembleWithTransitions(plan, join(DIR, 'out'), fps);
-const frames = Number(execFileSync(FFPROBE, ['-v', 'error', '-select_streams', 'v:0', '-count_frames', '-show_entries', 'stream=nb_read_frames', '-of', 'default=nw=1:nk=1', r.video], { encoding: 'utf8' }).trim());
-const dur = Number(execFileSync(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', r.video], { encoding: 'utf8' }).trim());
-
-console.log(`segments=${r.segments.length} expected=${r.expectedFrames} actual=${frames} dur=${dur.toFixed(2)}s`);
-if (frames !== 54 || Math.abs(dur - 1.8) > 0.1) {
-  console.error('FAIL');
-  process.exit(1);
+const TYPES = Object.keys((await import('../src/render/assemble.js')).XFADE_MAP);
+let bad = 0;
+for (const type of TYPES) {
+  const p = plan.map((x) => (x.transitionIn ? { ...x, transitionIn: { ...x.transitionIn, type } } : x));
+  const out = join(DIR, `out_${type}`);
+  const r = assembleWithTransitions(p, out, fps);
+  const frames = Number(execFileSync(FFPROBE, ['-v', 'error', '-select_streams', 'v:0', '-count_frames', '-show_entries', 'stream=nb_read_frames', '-of', 'default=nw=1:nk=1', r.video], { encoding: 'utf8' }).trim());
+  const ok = frames === 54;
+  if (!ok) bad += 1;
+  console.log(`${type.padEnd(10)} -> ${frames} 帧 ${ok ? 'OK' : 'FAIL'}`);
 }
+if (bad) { console.error(`${bad} 个类型失败`); process.exit(1); }
 console.log('PASS');

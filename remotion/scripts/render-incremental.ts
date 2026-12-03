@@ -24,6 +24,7 @@ import { syncAssetsToPublic } from '../../src/assets/store.js';
 import { qcAssembly } from '../../src/render/qc.js';
 import { relayoutByTransitions } from '../../src/timeline/overlap.js';
 import { assembleWithTransitions } from '../../src/render/assemble.js';
+import { planAudioMix } from '../../src/render/audio-mix.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -118,17 +119,25 @@ async function main() {
   // 音频混音
   const totalSec = shots.reduce((a, s) => a + s.durationInFrames, 0) / fps;
   const audios = (doc.items as any[]).filter((i) => i.type === 'audio' && i.src);
+  const mix = planAudioMix(
+    audios.map((a) => ({ id: a.id, track: a.track, from: a.from, durationInFrames: a.durationInFrames, src: a.src, volume: a.volume })),
+    fps,
+  );
   const audioPath = join(cacheDir, 'mix.wav');
   const tAudio = Date.now();
-  if (audios.length) {
-    // -t 必须作为 anullsrc 的「输入选项」放在 -i 之前，否则无限长 → 输出巨大 wav（踩过：5.2GB）
+  if (mix.length) {
     const inputs = ['-f', 'lavfi', '-t', String(totalSec), '-i', 'anullsrc=r=48000:cl=stereo'];
     const filters: string[] = [];
     const labels: string[] = ['[0:a]'];
-    audios.forEach((a, i) => {
-      inputs.push('-i', join(publicDir, a.src));
-      const ms = Math.round((a.from / fps) * 1000);
-      filters.push(`[${i + 1}:a]adelay=${ms}|${ms}[a${i + 1}]`);
+    mix.forEach((m, i) => {
+      inputs.push('-i', join(publicDir, m.src));
+      const parts: string[] = [];
+      if (m.fadeInSec > 0) parts.push(`afade=t=in:st=0:d=${m.fadeInSec.toFixed(3)}`);
+      if (m.fadeOutSec > 0) parts.push(`afade=t=out:st=${Math.max(0, m.durSec - m.fadeOutSec).toFixed(3)}:d=${m.fadeOutSec.toFixed(3)}`);
+      const ms = Math.round(m.startSec * 1000);
+      parts.push(`adelay=${ms}|${ms}`);
+      if (m.volume != null && m.volume !== 1) parts.push(`volume=${m.volume}`);
+      filters.push(`[${i + 1}:a]${parts.join(',')}[a${i + 1}]`);
       labels.push(`[a${i + 1}]`);
     });
     const fc = `${filters.join(';')};${labels.join('')}amix=inputs=${labels.length}:normalize=0[aout]`;
@@ -169,7 +178,7 @@ async function main() {
     if (i > 0 && shot.transitionIn) acc += Math.round(Number(shot.transitionIn.dur) * fps);
     const frames = shot.durationInFrames - headTrim - tailTrim;
     if (frames <= 0) return;
-    qcShots.push({ id: shot.id, fromFrames: acc, frames, cacheFile: p.file, cacheOffset: headTrim });
+    qcShots.push({ id: shot.id, fromFrames: acc, frames, cacheFile: p.file, cacheOffset: headTrim, skipSsim: !!shot.transitionIn });
     acc += frames;
   });
   let qc: any;

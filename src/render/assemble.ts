@@ -15,6 +15,33 @@ import { join, resolve } from 'node:path';
 const ROOT = process.env.MAIF_FFMPEG_ROOT ?? resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
 
+/** 我们的转场类型 → ffmpeg xfade 的 transition 名 */
+export const XFADE_MAP: Record<string, string> = {
+  none: 'fade',
+  fade: 'fade',
+  slideUp: 'slideup',
+  slideDown: 'slidedown',
+  slideLeft: 'slideleft',
+  slideRight: 'slideright',
+  wipeLeft: 'wipeleft',
+  wipeRight: 'wiperight',
+  wipeUp: 'wipeup',
+  wipeDown: 'wipedown',
+  flip: 'smoothleft',
+  clockWipe: 'circleopen',
+  iris: 'circleclose',
+  zoomIn: 'zoomin',
+  zoomOut: 'fade',
+  zoomBlur: 'hblur',
+  glitch: 'dissolve',
+  pixelize: 'pixelize',
+  circleWipe: 'circlecrop',
+};
+
+export function xfadeName(type: string | undefined): string {
+  return XFADE_MAP[type ?? 'fade'] ?? 'fade';
+}
+
 export type ShotPlan = {
   id: string;
   file: string;
@@ -57,7 +84,7 @@ export function assembleWithTransitions(plan: ShotPlan[], outDir: string, fps: n
       const blend = join(outDir, `blend_${shot.id}.mp4`);
       execFileSync(FFMPEG, [
         '-y', '-hide_banner', '-loglevel', 'error', '-i', aTail, '-i', bHead,
-        '-filter_complex', `[0:v][1:v]xfade=transition=fade:duration=${(d / fps).toFixed(3)}:offset=0[v]`,
+        '-filter_complex', `[0:v][1:v]xfade=transition=${xfadeName(shot.transitionIn?.type)}:duration=${(d / fps).toFixed(3)}:offset=0[v]`,
         '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', blend,
       ]);
       segments.push(blend);
