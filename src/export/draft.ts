@@ -31,6 +31,15 @@ function resolveAudio(src: string): string | null {
 
 export type DraftResult = { zip: Buffer; name: string; stats: any; warnings: string[] };
 
+const HL = '#3DFF7C';
+function runsOf(text: string, highlights: string[], base: string): Array<{ text: string; color: string }> {
+  if (!text || !highlights.length) return [];
+  const marks = [...new Set(highlights)].filter(Boolean).sort((a, b) => b.length - a.length);
+  const esc = marks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const re = new RegExp(`(${esc})`, 'g');
+  return String(text).split(re).filter(Boolean).map((part) => ({ text: part, color: marks.includes(part) ? HL : base }));
+}
+
 export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buffer>; warnings: string[]; shots: any[] } {
   const fps = doc.project.fps;
   const W = doc.project.width;
@@ -60,6 +69,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
     let subStroke = 0;
     let subStrokeColor = '#000000';
     let subBg: any = null;
+    let highlightWords: string[] = [];
     for (const c of caps) {
       if (c.from < s.from + s.durationInFrames && c.from + c.durationInFrames > s.from) {
         narration += (c.cues ?? []).map((q: any) => q.text ?? '').join('，');
@@ -67,6 +77,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
           narrationEn += (c.cues ?? []).filter((q: any) => q.bilingual !== false).map((q: any) => q.textEn ?? '').filter(Boolean).join(' ');
         }
         const cueHit = (c.cues ?? []).find((q: any) => c.from + q.from * fps <= s.from && c.from + q.to * fps > s.from) ?? (c.cues ?? [])[0];
+        if (cueHit?.highlights?.length) highlightWords = cueHit.highlights;
         const st = { ...(c.style ?? {}), ...(cueHit?.style ?? {}) };
         subSize = Math.round(Number(st.sizePct ?? 0.06) * Math.min(W, H));
         subColor = String(st.color ?? '#ffffff');
@@ -84,7 +95,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       const dim = probeDims(clip);
       shotCfg.push({
       id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height,
-      narration: narration.trim(), narrationEn: narrationEn.trim(),
+      narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)),
       subSize: subSize, subColor: subColor, subStroke: subStroke, subStrokeColor: subStrokeColor, subBg,
     });
     } else {
@@ -92,7 +103,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       warnings.push(`镜头 ${s.id} 无缓存片段，用黑底占位（先出片一次再导出更佳）`);
       const cv = new Canvas(W, H);
       assets[img] = cv.toPNG();
-      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), narrationRuns: runsOf(narration.trim(), highlightWords, String(subColor)), subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
     }
   });
 

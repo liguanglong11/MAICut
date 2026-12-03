@@ -51,6 +51,15 @@ describe('剪映草稿', () => {
     expect(shots[0].subBg).toBeNull();
   });
 
+  it('高亮词拆成多段样式', () => {
+    const d = doc();
+    d.items[2].cues = [{ from: 0, to: 3, text: '涨了30%，很猛', highlights: ['30%'] }];
+    const { shots } = buildCfg(d);
+    const runs = shots[0].narrationRuns;
+    expect(runs.map((r: any) => r.text)).toEqual(['涨了', '30%', '，很猛']);
+    expect(runs[1].color).toBe('#3DFF7C');
+  });
+
   it('字幕背景条进草稿', () => {
     const d = doc();
     d.items[2].style = { sizePct: 0.06, bgColor: '#3DFF7C', bgOpacity: 0.5, bgRadius: 0.2 };

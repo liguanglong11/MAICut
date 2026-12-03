@@ -365,9 +365,27 @@ async function build(cfg, opts = {}) {
     return m;
   }
 
-  function textMat(text, sizeJy, color, bold, align, bg, stroke) {
-    const c = {
-      styles: [{
+  function textMat(text, sizeJy, color, bold, align, bg, stroke, runs) {
+    const styles = [];
+    if (Array.isArray(runs) && runs.length) {
+      let at = 0;
+      for (const r of runs) {
+        const t = String(r.text ?? '');
+        if (!t) continue;
+        const col = hexRgb(r.color || '#ffffff');
+        styles.push({
+          fill: { alpha: 1.0, content: { render_type: 'solid', solid: { alpha: 1.0, color: [col[0], col[1], col[2]] } } },
+          range: [at, at + t.length],
+          size: sizeJy, bold: !!r.bold || !!bold, italic: false, underline: false,
+          strokes: stroke && stroke.width > 0
+            ? [{ content: { render_type: 'solid', solid: { alpha: 1.0, color: stroke.color } }, width: stroke.width }]
+            : [],
+        });
+        at += t.length;
+      }
+    }
+    if (!styles.length) {
+      styles.push({
         fill: {
           alpha: 1.0,
           content: { render_type: 'solid', solid: { alpha: 1.0, color: [color[0], color[1], color[2]] } },
@@ -377,7 +395,10 @@ async function build(cfg, opts = {}) {
         strokes: stroke && stroke.width > 0
           ? [{ content: { render_type: 'solid', solid: { alpha: 1.0, color: stroke.color } }, width: stroke.width }]
           : [],
-      }],
+      });
+    }
+    const c = {
+      styles,
       text: String(text),
     };
     const m = {
@@ -593,9 +614,9 @@ async function build(cfg, opts = {}) {
     seg.extra_material_refs.push(m.id);
   }
 
-  function addText(track, text, st, dur, { size, color, bold, align, x, y, intro, bg, stroke }) {
+  function addText(track, text, st, dur, { size, color, bold, align, x, y, intro, bg, stroke, runs }) {
     if (!text || dur <= 0.05) return null;
-    const m = textMat(text, px2size(size, H), color, bold, align, bg, stroke);
+    const m = textMat(text, px2size(size, H), color, bold, align, bg, stroke, runs);
     const seg = baseSeg(track, m, st * SEC, dur * SEC);
     seg.clip = {
       alpha: 1.0, flip: { horizontal: false, vertical: false }, rotation: 0.0,
@@ -702,6 +723,7 @@ async function build(cfg, opts = {}) {
         x: 0, y,
         intro: subStyle.in || 'slideUp',
         stroke,
+        runs: s.narrationRuns,
         bg: (s.subBg || subStyle.bg)
           ? (s.subBg || {
             color: subStyle.bgColor || '#000000',
