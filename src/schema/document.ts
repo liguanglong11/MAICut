@@ -246,6 +246,33 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     items: z.array(z.string().min(1)).min(2).max(6),
     staggerSec: z.number().min(0.1).max(3).default(0.5),
   }),
+  kinetic: z.object({
+    lines: z.array(z.object({ text: z.string(), color: z.enum(['white', 'accent']).optional() })).min(1).max(3),
+    staggerSec: z.number().min(0.01).max(1).default(0.06),
+  }),
+  bignews: z.object({
+    kicker: z.string().optional(),
+    title: z.string().min(1),
+    time: z.string().optional(),
+  }),
+  diagram: z.object({
+    title: z.string().optional(),
+    center: z.string().min(1),
+    nodes: z.array(z.object({ label: z.string(), desc: z.string().optional() })).min(2).max(4),
+  }),
+  fontspec: z.object({
+    title: z.string().optional(),
+    sample: z.string().default('永字八法 Aa 123'),
+    families: z.array(z.string()).min(1).max(4).default(['PingFang SC']),
+  }),
+  wavespec: z.object({
+    title: z.string().optional(),
+    bars: z.number().int().min(8).max(80).default(40),
+  }),
+  rhythm: z.object({
+    title: z.string().optional(),
+    rows: z.array(z.object({ label: z.string(), beats: z.number().int().min(2).max(24) })).min(2).max(3),
+  }),
   datacard: z.object({
     title: z.string().optional(),
     items: z.array(z.object({ label: z.string(), value: z.union([z.string(), z.number()]), unit: z.string().optional() })).min(2).max(4),

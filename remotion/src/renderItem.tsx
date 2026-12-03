@@ -472,6 +472,164 @@ export const Formula: React.FC<{ params: Params; accent?: string }> = ({ params,
   );
 };
 
+
+/** 动态字：逐字蹦出 */
+export const Kinetic: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const lines: Array<{ text: string; color?: string }> = params.lines ?? [];
+  const stagger = Math.max(0.01, Number(params.staggerSec ?? 0.06)) * fps;
+  let idx = 0;
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: `0 ${0.07 * width}px` }}>
+      <div style={{ textAlign: 'center' }}>
+        {lines.map((l, li) => (
+          <div key={li} style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.125 * S, lineHeight: 1.25, color: l.color === 'accent' ? accent : '#F5F5F3' }}>
+            {[...l.text].map((ch, ci) => {
+              const p = spring({ frame: f - (idx + ci) * stagger, fps, config: { damping: 200 }, durationInFrames: Math.round(0.3 * fps) });
+              return (
+                <span key={ci} style={{ display: 'inline-block', opacity: p, transform: `translateY(${interpolate(p, [0, 1], [18, 0])}px)` }}>
+                  {ch}
+                </span>
+              );
+            })}
+            {(() => {
+              idx += [...l.text].length;
+              return null;
+            })()}
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 新闻式大字：快讯 + 标题 + 时间 */
+export const BigNews: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const p = spring({ frame: f, fps, config: { damping: 200 }, durationInFrames: Math.round(0.35 * fps) });
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '84%', opacity: p, transform: `translateY(${interpolate(p, [0, 1], [14, 0])}px)` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 0.012 * S, marginBottom: 0.025 * S }}>
+          <span style={{ background: accent, color: '#0A0A0A', fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.024 * S, padding: `${0.004 * S}px ${0.012 * S}px`, borderRadius: 4 }}>
+            {params.kicker ?? '快讯'}
+          </span>
+          {params.time ? <span style={{ fontFamily: 'sans-serif', fontSize: 0.024 * S, color: '#6B6B67' }}>{params.time}</span> : null}
+        </div>
+        <div style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.105 * S, lineHeight: 1.25, color: '#F5F5F3' }}>{params.title}</div>
+        <div style={{ height: 0.006 * S, width: '38%', background: accent, marginTop: 0.03 * S }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 结构图：中心节点 + 下方分支 */
+export const Diagram: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const nodes: any[] = params.nodes ?? [];
+  const p = spring({ frame: f, fps, config: { damping: 200 }, durationInFrames: Math.round(0.45 * fps) });
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '86%' }}>
+        {params.title ? <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.045 * S, color: '#F5F5F3', marginBottom: 0.03 * S }}>{params.title}</div> : null}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ padding: `${0.018 * S}px ${0.03 * S}px`, border: `1px solid ${accent}`, background: 'rgba(61,255,124,.1)', borderRadius: 0.015 * S, fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.04 * S, color: accent }}>
+            {params.center}
+          </div>
+          <div style={{ width: 2, height: 0.05 * S, background: 'rgba(255,255,255,.2)' }} />
+          <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', position: 'relative' }}>
+            <div style={{ position: 'absolute', top: 0, left: '12%', right: '12%', height: 2, background: 'rgba(255,255,255,.2)' }} />
+            {nodes.map((nd, i) => (
+              <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: p }}>
+                <div style={{ width: 2, height: 0.03 * S, background: 'rgba(255,255,255,.2)' }} />
+                <div style={{ padding: `${0.014 * S}px ${0.02 * S}px`, border: '1px solid rgba(255,255,255,.14)', borderRadius: 0.012 * S, background: 'rgba(255,255,255,.04)', textAlign: 'center', minWidth: '82%' }}>
+                  <div style={{ fontFamily: 'sans-serif', fontWeight: 700, fontSize: 0.03 * S, color: '#F5F5F3' }}>{nd.label}</div>
+                  {nd.desc ? <div style={{ fontFamily: 'sans-serif', fontSize: 0.023 * S, color: '#A8A8A4', marginTop: 2 }}>{nd.desc}</div> : null}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 字体样张：多族 × 多字重 */
+export const FontSpec: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { width, height } = useVideoConfig();
+  const S = Math.min(width, height);
+  const families: string[] = params.families ?? ['PingFang SC'];
+  const sample = String(params.sample ?? '永字八法 Aa 123');
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '86%' }}>
+        {params.title ? <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: '#A8A8A4', letterSpacing: 3, marginBottom: 0.03 * S }}>{params.title}</div> : null}
+        {families.map((fam, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'baseline', gap: 0.02 * S, borderBottom: '1px solid rgba(255,255,255,.07)', paddingBottom: 0.015 * S, marginBottom: 0.02 * S }}>
+            <div style={{ fontFamily: 'sans-serif', fontSize: 0.024 * S, color: '#6B6B67', minWidth: 0.16 * S }}>{fam} · {i === 0 ? 900 : i === 1 ? 600 : 400}</div>
+            <div style={{ fontFamily: `"${fam}", sans-serif`, fontWeight: i === 0 ? 900 : i === 1 ? 600 : 400, fontSize: 0.055 * S, color: i === 0 ? accent : '#F5F5F3' }}>{sample}</div>
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 波形卡：静态波形 + 播放头 */
+export const WaveSpec: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { fps, width, height } = useVideoConfig();
+  const f = useCurrentFrame();
+  const S = Math.min(width, height);
+  const n = Math.max(8, Number(params.bars ?? 40));
+  const play = Math.min(1, f / Math.max(1, 3 * fps));
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '86%' }}>
+        {params.title ? <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.045 * S, color: '#F5F5F3', marginBottom: 0.03 * S }}>{params.title}</div> : null}
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 0.004 * S, height: 0.16 * S }}>
+          {Array.from({ length: n }).map((_, i) => {
+            const h = 0.02 * S + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 0.11 * S;
+            const passed = i / n <= play;
+            return <div key={i} style={{ flex: 1, height: h, background: passed ? accent : 'rgba(255,255,255,.18)', borderRadius: 2 }} />;
+          })}
+          <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${play * 100}%`, width: 2, background: '#F5F5F3' }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** 节奏条：不同镜长的切点密度对比 */
+export const Rhythm: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
+  const { width, height } = useVideoConfig();
+  const S = Math.min(width, height);
+  const rows: any[] = params.rows ?? [];
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ width: '86%' }}>
+        {params.title ? <div style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: 0.045 * S, color: '#F5F5F3', marginBottom: 0.03 * S }}>{params.title}</div> : null}
+        {rows.map((r, i) => (
+          <div key={i} style={{ marginBottom: 0.03 * S }}>
+            <div style={{ fontFamily: 'sans-serif', fontSize: 0.026 * S, color: '#A8A8A4', marginBottom: 6 }}>{r.label}</div>
+            <div style={{ display: 'flex', gap: 3 }}>
+              {Array.from({ length: Math.max(2, Number(r.beats ?? 4)) }).map((_, k) => (
+                <div key={k} style={{ flex: 1, height: 0.02 * S, background: i === 0 ? accent : 'rgba(255,255,255,.28)', borderRadius: 2, opacity: i === 0 ? 1 : 0.7 }} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export function renderItem(item: any, accent?: string): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
@@ -495,6 +653,18 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
       return <Timeline params={params} accent={accent} />;
     case 'formula':
       return <Formula params={params} accent={accent} />;
+    case 'kinetic':
+      return <Kinetic params={params} accent={accent} />;
+    case 'bignews':
+      return <BigNews params={params} accent={accent} />;
+    case 'diagram':
+      return <Diagram params={params} accent={accent} />;
+    case 'fontspec':
+      return <FontSpec params={params} accent={accent} />;
+    case 'wavespec':
+      return <WaveSpec params={params} accent={accent} />;
+    case 'rhythm':
+      return <Rhythm params={params} accent={accent} />;
     case 'bigword':
     default:
       return <Bigword params={params} accent={accent} />;

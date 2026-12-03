@@ -189,3 +189,39 @@ describe('第四批镜型参数', () => {
     expect(() => validateDocument(base('formula', {}) as any)).toThrow();
   });
 });
+
+describe('第五批镜型参数', () => {
+  const base = (kind: string, params: any) => ({
+    version: '1.0',
+    source: { type: 'script' },
+    project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+    tracks: [{ id: 't_video', type: 'video', z: 10 }],
+    assets: {},
+    items: [{ id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind, params }],
+  });
+
+  it('kinetic 至少一行', () => {
+    expect(() => validateDocument(base('kinetic', { lines: [{ text: 'A' }] }) as any)).not.toThrow();
+    expect(() => validateDocument(base('kinetic', { lines: [] }) as any)).toThrow();
+  });
+
+  it('bignews 需要标题', () => {
+    expect(() => validateDocument(base('bignews', { title: 'T' }) as any)).not.toThrow();
+    expect(() => validateDocument(base('bignews', {}) as any)).toThrow();
+  });
+
+  it('diagram 需要中心 + 2–4 节点', () => {
+    expect(() => validateDocument(base('diagram', { center: 'C', nodes: [{ label: 'a' }, { label: 'b' }] }) as any)).not.toThrow();
+    expect(() => validateDocument(base('diagram', { center: 'C', nodes: [{ label: 'a' }] }) as any)).toThrow();
+  });
+
+  it('wavespec 的 bars 有范围', () => {
+    expect(() => validateDocument(base('wavespec', { bars: 40 }) as any)).not.toThrow();
+    expect(() => validateDocument(base('wavespec', { bars: 2 }) as any)).toThrow();
+  });
+
+  it('rhythm 需要 2–3 行', () => {
+    expect(() => validateDocument(base('rhythm', { rows: [{ label: 'a', beats: 4 }, { label: 'b', beats: 8 }] }) as any)).not.toThrow();
+    expect(() => validateDocument(base('rhythm', { rows: [{ label: 'a', beats: 4 }] }) as any)).toThrow();
+  });
+});

@@ -21,8 +21,8 @@
 |---|---|---|
 | `title` | 开场/章节标题（kicker + 大标题 + 竖条） | ☑ 已实现 |
 | `bigword` | 一句狠话砸屏（单行/双行大字） | ☑ 已实现 |
-| `kinetic` | 动态字：逐字蹦出 | ☐（当前回落成 bigword） |
-| `kinetic` · `bignews` 变体 | 新闻式大字（kinetic 的 template） | ☐ |
+| `kinetic` | 动态字：逐字蹦出 | ☑ 已实现（逐字 spring） |
+| `bignews` | 新闻式大字（快讯 + 标题 + 时间） | ☑ 已实现 |
 | `reveal` | 逐条揭晓：多条依次点亮 | ☑ 已实现（按 staggerSec 依次点亮） |
 
 ### 图表（7）
@@ -34,7 +34,7 @@
 | `datacard` | 数据卡（多指标） | ☑ 已实现（2–4 个 KPI 方块） |
 | `compare` | 左右对比（不是贵，是选址错了） | ☑ 已实现（竖屏上下/横屏左右） |
 | `timeline` | 时间轴 | ☑ 已实现（横向节点依次点亮） |
-| `diagram` | 结构图 | ☐ |
+| `diagram` | 结构图 | ☑ 已实现（中心 + 分支） |
 | `formula` | 公式卡（逐项点亮） | ☑ 已实现（表达式 + 词条点亮） |
 
 ### 版式（5）
@@ -43,9 +43,9 @@
 |---|---|---|
 | `slide` | PPT 式整页（标题 + 若干条目） | ☑ 已实现（编号/标题/描述） |
 | `still_kenburns` | 静图缓慢推拉（B-roll 底 + 轻微缩放） | ☑ 已实现（zoomFrom→zoomTo） |
-| `fontspec` | 字体样张 | ☐ |
-| `wavespec` | 波形卡（静态波形 + 播放头） | ☐ |
-| `rhythm` | 节奏条（不同镜长的切点密度对比） | ☐ |
+| `fontspec` | 字体样张 | ☑ 已实现（多族 × 字重） |
+| `wavespec` | 波形卡（静态波形 + 播放头） | ☑ 已实现 |
+| `rhythm` | 节奏条（不同镜长的切点密度对比） | ☑ 已实现 |
 
 ## 我们当前的渲染情况
 
@@ -58,7 +58,7 @@
 | `bigword` | 大字 |
 | 其它全部 | **回落到 bigword**（`default:` 分支） |
 
-现在有 **11 种真实镜型**（bigword / stat / title / compare / reveal / chart / slide / still_kenburns / datacard / timeline / formula）+ 1 种兜底。schema 里 `slide` 有参数定义但没渲染。
+现在有 **17/18 种内容镜型**，仅剩 `talking`/`pip`（需要视频素材）。schema 里 `slide` 有参数定义但没渲染。
 
 ## 与其它层的关系
 
