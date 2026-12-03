@@ -186,3 +186,8 @@ HTTP 层尚未实现；建议 P1 用 `node:http` 起一个内存版，先跑通�
 - 目录：`$MAICUT_DATA`（默认项目根 `data/`）
 - `data/docs/<id>.json` 当前版本；`data/history/<id>/v<n>.json` 版本快照（保留最近 20 个）
 - 写入用临时文件 + rename，原子替换；启动时懒加载，坏文件跳过
+
+### 合规闸门（2026-12-03）
+- `POST /api/doc` / `PATCH /api/doc/:id` 响应带 `compliance: { blocked, blockCount, warnCount, hits? }`
+- `POST /api/render`：有 block 级违规时返回 `422 COMPLIANCE_BLOCK`（含 `hits`）；显式 `force: true` 可越过
+- 扫描范围：字幕 cue 文本 + 卡片 title/lines/sub（不扫音频、素材）

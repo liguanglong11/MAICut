@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { planDocument } from '../src/plan/director.js';
 import { validateDocument } from '../src/schema/document.js';
+import { formatGate } from '../src/compliance/gate.js';
 import { createHash } from 'node:crypto';
 import type { Sentence } from '../src/ingest/types.js';
 
@@ -38,7 +39,7 @@ async function main() {
   });
 
   const fps = Number(arg('fps', '30'));
-  const { doc, decisions } = planDocument(sentences, {
+  const { doc, decisions, compliance } = planDocument(sentences, {
     fps,
     width: Number(arg('width', '1080')),
     height: Number(arg('height', '1920')),
@@ -86,6 +87,15 @@ async function main() {
     const item: any = (doc.items as any[]).find((x) => x.id === d.id);
     const card = item?.params?.lines?.[0]?.text ?? item?.params?.title ?? '';
     console.log(`${d.role.padEnd(11)} ${d.kind.padEnd(9)} ${(item.durationInFrames / fps).toFixed(2)}s  ${card}`);
+  }
+
+  if (compliance) {
+    console.log('\n--- 合规体检 ---');
+    for (const line of formatGate(compliance)) console.log(line);
+    if (compliance.blocked && !process.argv.includes('--allow-issues')) {
+      console.error(`\n有 ${compliance.blockCount} 处 block 级违规，已停止（--allow-issues 可继续）`);
+      process.exit(1);
+    }
   }
 
   const out = arg('out');

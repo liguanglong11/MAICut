@@ -15,6 +15,8 @@ export type Rule = {
   hint: string;
   /** 命中后若上下文匹配 except，则不算（用于序数消歧等） */
   except?: RegExp;
+  /** 更精确的上下文例外判定（拿到整句原文与命中位置） */
+  isException?: (text: string, start: number, end: number) => boolean;
   suggest?: string;
 };
 
@@ -30,10 +32,20 @@ export type Hit = {
   suggest?: string;
 };
 
+/** 「第一」是序数还是绝对化：句首/标点后 + 后接标点或量词 → 序数 */
+export function ordinalFirst(text: string, start: number, end: number): boolean {
+  const atClauseStart = start === 0 || /[，。；！？\n、]/.test(text[start - 1] ?? '');
+  const after = text.slice(end, end + 3);
+  const enumerated =
+    /^[，、。：:\s]/.test(after) ||
+    /^(步|次|条|个|节|章|部|天|年|月|周|季|名|位|层|页|阶段|部分|点|句|段|课|招|条)/.test(after);
+  return atClauseStart && enumerated;
+}
+
 /** 广告法极限词：只收复合词，裸「最」误报太多 */
 const ADLAW: Rule[] = [
   { id: 'adlaw-best', category: 'adlaw', severity: 'block', re: /(最好|最佳|最优|最强|最大|最高|最低|最便宜|最先进|最受欢迎|最权威|最专业|最顶级)/g, hint: '广告法禁止绝对化用语', suggest: '较好/更优' },
-  { id: 'adlaw-first', category: 'adlaw', severity: 'block', re: /(第一|唯一|独家|首创|首个|首家|首屈一指)/g, hint: '「第一/唯一」属绝对化用语', except: /第[一1](步|次|条|个|节|章|部|天|年|月|周|季|名|位|层|页|阶段|部分|点)/, suggest: '领先/首批' },
+  { id: 'adlaw-first', category: 'adlaw', severity: 'block', re: /(第一|唯一|独家|首创|首个|首家|首屈一指)/g, hint: '「第一/唯一」属绝对化用语', except: /第[一1](步|次|条|个|节|章|部|天|年|月|周|季|名|位|层|页|阶段|部分|点)/, isException: (t, s, e) => /^(第一|第1)$/.test(t.slice(s, e)) && ordinalFirst(t, s, e), suggest: '领先/首批' },
   { id: 'adlaw-top', category: 'adlaw', severity: 'block', re: /(顶级|顶尖|国家级|世界级|全球级|殿堂级|天花板级)/g, hint: '「顶级/国家级」需资质证明，通常不可用', suggest: '优质/高水平' },
   { id: 'adlaw-absolute', category: 'adlaw', severity: 'block', re: /(100%|百分百|绝对|永久|万能|包治|根治|无副作用|零风险|稳赚|必赚|一本万利|立竿见影|保证有效|包回本)/g, hint: '绝对化/承诺性表述，禁止', suggest: '多数情况下/通常' },
   { id: 'adlaw-urgency', category: 'adlaw', severity: 'warn', re: /(限时抢购|仅此一天|最后一天|错过不再|史无前例|空前绝后)/g, hint: '虚假紧迫感，易被判违规' },
@@ -69,6 +81,7 @@ export function scanBanned(text: string): ScanResult {
       const end = start + m[0].length;
       const ctx = text.slice(Math.max(0, start - 6), Math.min(text.length, end + 6));
       if (rule.except && rule.except.test(ctx)) continue;
+      if (rule.isException?.(text, start, end)) continue;
       raw.push({
         ruleId: rule.id,
         category: rule.category,

@@ -43,6 +43,56 @@ const post = (p: string, body: unknown) =>
 const patch = (p: string, body: unknown) =>
   fetch(base + p, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
+const violationDoc = (): any => ({
+  version: '1.0',
+  source: { type: 'script' },
+  project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+  tracks: [
+    { id: 't_video', type: 'video', z: 10 },
+    { id: 't_sub', type: 'caption', z: 20 },
+  ],
+  assets: {},
+  items: [
+    { id: 'c1', type: 'caption', track: 't_sub', from: 0, durationInFrames: 90, cues: [{ from: 0, to: 3, text: '我们是行业第一' }] },
+  ],
+});
+
+describe('合规闸门（接口层）', () => {
+  it('创建时返回合规摘要', async () => {
+    const r = await post('/api/doc', { doc: sample() });
+    const j: any = await r.json();
+    expect(j.compliance).toBeTruthy();
+    expect(j.compliance.blocked).toBe(false);
+  });
+
+  it('渲染前拦截违规词（422）', async () => {
+    const c: any = await (await post('/api/doc', { doc: violationDoc() })).json();
+    const r = await post('/api/render', { docId: c.id });
+    expect(r.status).toBe(422);
+    const j: any = await r.json();
+    expect(j.code).toBe('COMPLIANCE_BLOCK');
+    expect(j.hits[0].word).toBe('第一');
+  });
+
+  it('force=true 可强制渲染', async () => {
+    const c: any = await (await post('/api/doc', { doc: violationDoc() })).json();
+    const r = await post('/api/render', { docId: c.id, force: true });
+    expect(r.status).toBe(202);
+  });
+
+  it('PATCH 返回合规状态', async () => {
+    const c: any = await (await post('/api/doc', { doc: sample() })).json();
+    const idx = c.doc.items.findIndex((x: any) => x.id === 'i1');
+    const r = await patch(`/api/doc/${c.id}`, {
+      baseVersion: c.version,
+      ops: [{ op: 'replace', path: `/items/${idx}/params/lines/0/text`, value: '全网最好' }],
+    });
+    const j: any = await r.json();
+    expect(j.compliance.blocked).toBe(true);
+    expect(j.compliance.blockCount).toBeGreaterThan(0);
+  });
+});
+
 describe('内存版三接口', () => {
   it('健康检查', async () => {
     const r = await fetch(base + '/health');

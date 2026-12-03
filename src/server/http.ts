@@ -14,6 +14,7 @@
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
 import { createDoc, getDoc, listDocs, listVersions, patchDoc, fingerprintsOf, type Entry } from './store.js';
+import { checkDocument } from '../compliance/gate.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -67,7 +68,8 @@ export function createApiServer() {
       if (path === '/api/doc' && req.method === 'POST') {
         const body = await readBody(req);
         const e = createDoc(body.doc ?? body);
-        return json(res, 201, shape(e));
+        const g = checkDocument(e.doc);
+        return json(res, 201, { ...shape(e), compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
       }
 
       const mVersions = path.match(/^\/api\/doc\/([^/]+)\/versions$/);
@@ -93,7 +95,8 @@ export function createApiServer() {
             return json(res, 400, { code: 'BAD_OP', error: 'ops 必须是非空数组' });
           }
           const r = patchDoc(id, body.baseVersion, body.ops);
-          return json(res, 200, r);
+          const g = checkDocument(getDoc(id)!.doc);
+          return json(res, 200, { ...r, compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount, hits: g.hits } });
         }
       }
 
@@ -104,10 +107,18 @@ export function createApiServer() {
         if (body.aspect && body.aspect !== e.doc.project.aspect) {
           return json(res, 400, { code: 'ASPECT_MISMATCH', error: `render.aspect=${body.aspect} 与文档 ${e.doc.project.aspect} 不一致` });
         }
+        const g = checkDocument(e.doc);
+        if (g.blocked && body.force !== true) {
+          return json(res, 422, {
+            code: 'COMPLIANCE_BLOCK',
+            error: `有 ${g.blockCount} 处违规词未处理；改完再渲，或显式传 force=true`,
+            hits: g.hits.map((h) => ({ itemId: h.itemId, where: h.where, word: h.word, ruleId: h.ruleId, hint: h.hint, suggest: h.suggest })),
+          });
+        }
         const job = enqueueRender(e.id, e.version, e.doc, {
           voDir: typeof body.voDir === 'string' ? body.voDir : undefined,
         });
-        return json(res, 202, { jobId: job.id, status: job.status });
+        return json(res, 202, { jobId: job.id, status: job.status, compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
       }
 
       const mJob = path.match(/^\/api\/jobs\/([^/]+)$/);

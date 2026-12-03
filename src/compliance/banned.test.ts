@@ -12,6 +12,10 @@ describe('违规词检测', () => {
     expect(scanBanned('第一步先把成本算清楚').blocked).toBe(false);
   });
 
+  it('句首「第一，」是序数，不算违规', () => {
+    expect(scanBanned('第一，先看成本结构').blocked).toBe(false);
+  });
+
   it('「行业第一」算违规', () => {
     expect(scanBanned('我们是行业第一').blocked).toBe(true);
   });
