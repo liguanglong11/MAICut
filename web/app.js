@@ -5,7 +5,7 @@ const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight
 
 const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns'];
 
-const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0 };
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null };
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -65,6 +65,8 @@ async function loadDoc(id) {
   state.doc = body.doc;
   state.playhead = 0;
   setPlaying(false);
+  const zq = Number(new URLSearchParams(location.search).get('zoom'));
+  if (Number.isFinite(zq) && zq > 0) state.zoom = Math.max(1, Math.min(12, zq));
   loadWaveform();
   const q = state.doc.project;
   $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
@@ -126,7 +128,7 @@ function drawWave() {
   const c = $('#wave');
   if (!c || !state.peaks) return;
   const dpr = window.devicePixelRatio || 1;
-  const w = c.clientWidth || 800;
+  const w = $('#tlInner')?.clientWidth || c.clientWidth || 800;
   const h = c.clientHeight || 46;
   c.width = w * dpr;
   c.height = h * dpr;
@@ -146,12 +148,17 @@ function drawWave() {
 function renderTimeline() {
   const total = Math.max(1, totalFrames());
   const box = $('#tlBlocks');
+  const inner = $('#tlInner');
+  const scroll = $('#tlScroll');
+  const containerW = scroll ? scroll.clientWidth : 900;
+  inner.style.width = `${state.zoom * 100}%`;
+  const innerW = containerW * state.zoom;
   box.innerHTML = '';
   for (const s of shots()) {
     const b = el('div', 'tl-blk');
     if (state.selectedIds.has(s.id)) b.classList.add('active');
-    b.style.left = `${(s.from / total) * 100}%`;
-    b.style.width = `${(s.durationInFrames / total) * 100}%`;
+    b.style.left = `${(s.from / total) * innerW}px`;
+    b.style.width = `${(s.durationInFrames / total) * innerW}px`;
     b.textContent = cardText(s);
     b.title = `${s.id} · ${durSec(s)}s`;
     b.draggable = true;
@@ -174,11 +181,11 @@ function renderTimeline() {
     });
     box.appendChild(b);
   }
-  // 转场菱形标记（镜头起点处的 transitionIn）
+
   shots().forEach((s) => {
     if (!s.transitionIn) return;
     const dia = el('div', 'tl-diamond');
-    dia.style.left = `${(s.from / total) * 100}%`;
+    dia.style.left = `${(s.from / total) * innerW}px`;
     dia.title = `${s.transitionIn.type} · ${s.transitionIn.dur}s`;
     dia.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -189,8 +196,10 @@ function renderTimeline() {
   });
 
   const t = Math.min(state.playhead, total - 1);
-  $('#ph').style.left = `${(t / total) * 100}%`;
+  $('#ph').style.left = `${(t / total) * innerW}px`;
   $('#tlInfo').textContent = `${fmt(t / fps())} / ${fmt(total / fps())}`;
+  if ($('#zoomLabel')) $('#zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+  drawWave();
 }
 
 function seek(frame) {
@@ -886,6 +895,17 @@ bindTimeline();
 loadMusic();
 loadTemplates();
 bindWave();
+$('#zoomInBtn').addEventListener('click', () => {
+  state.zoom = Math.min(12, +(state.zoom * 1.5).toFixed(2));
+  renderTimeline();
+  const scroll = $('#tlScroll');
+  const total = Math.max(1, totalFrames());
+  scroll.scrollLeft = (state.playhead / total) * scroll.scrollWidth - scroll.clientWidth / 2;
+});
+$('#zoomOutBtn').addEventListener('click', () => {
+  state.zoom = Math.max(1, +(state.zoom / 1.5).toFixed(2));
+  renderTimeline();
+});
 bindTimelineDrag();
 bindKeys();
 $('#realBtn').addEventListener('click', renderRealFrame);

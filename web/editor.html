@@ -71,10 +71,19 @@
 
 <section class="panel timeline-panel">
   <div class="panel-h">时间轴 <span id="tlInfo" class="hint"></span></div>
-  <canvas id="wave" class="wave"></canvas>
-  <div id="tl" class="tl">
-    <div id="tlBlocks" class="tl-blocks"></div>
-    <div id="ph" class="ph"><i></i></div>
+  <div class="tl-tools">
+    <button id="zoomOutBtn" class="tbtn" style="padding:2px 10px">−</button>
+    <span id="zoomLabel" class="hint">100%</span>
+    <button id="zoomInBtn" class="tbtn" style="padding:2px 10px">+</button>
+  </div>
+  <div id="tlScroll" class="tl-scroll">
+    <div id="tlInner" class="tl-inner">
+      <canvas id="wave" class="wave"></canvas>
+      <div id="tl" class="tl">
+        <div id="tlBlocks" class="tl-blocks"></div>
+        <div id="ph" class="ph"><i></i></div>
+      </div>
+    </div>
   </div>
 </section>
 
