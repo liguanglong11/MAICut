@@ -67,6 +67,7 @@ async function loadDoc(id) {
   setPlaying(false);
   const zq = Number(new URLSearchParams(location.search).get('zoom'));
   if (Number.isFinite(zq) && zq > 0) state.zoom = Math.max(1, Math.min(12, zq));
+  state.showTracks = new URLSearchParams(location.search).get('tracks') === '1';
   loadWaveform();
   const q = state.doc.project;
   $('#meta').textContent = `${q.width}×${q.height} · ${q.fps}fps · ${shots().length} 镜`;
@@ -200,6 +201,40 @@ function renderTimeline() {
   $('#tlInfo').textContent = `${fmt(t / fps())} / ${fmt(total / fps())}`;
   if ($('#zoomLabel')) $('#zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
   drawWave();
+  renderTracks(innerW, total);
+}
+
+function renderTracks(innerW, total) {
+  const box = $('#tracks');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!state.showTracks) return;
+  const tracks = [
+    ['t_sub', '字幕', ''],
+    ['t_voice', '配音', ''],
+    ['t_music', '音乐', 'music'],
+    ['t_sfx', '音效', 'sfx'],
+  ];
+  for (const [id, label, cls] of tracks) {
+    const items = (state.doc.items ?? []).filter((i) => i.track === id);
+    if (!items.length) continue;
+    const row = el('div', 'track');
+    row.appendChild(el('span', 'track-label', label));
+    for (const it of items) {
+      const b = el('div', `track-item ${cls}`);
+      b.style.left = `${(it.from / total) * innerW}px`;
+      b.style.width = `${Math.max(14, (it.durationInFrames / total) * innerW)}px`;
+      const text = it.type === 'caption' ? (it.cues?.[0]?.text ?? '字幕') : (it.src ?? '').split('/').pop() ?? it.type;
+      b.textContent = text.slice(0, 24);
+      b.title = `${it.id} · ${(it.durationInFrames / fps()).toFixed(2)}s`;
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        seek(it.from);
+      });
+      row.appendChild(b);
+    }
+    box.appendChild(row);
+  }
 }
 
 function seek(frame) {
@@ -901,6 +936,11 @@ $('#zoomInBtn').addEventListener('click', () => {
   const scroll = $('#tlScroll');
   const total = Math.max(1, totalFrames());
   scroll.scrollLeft = (state.playhead / total) * scroll.scrollWidth - scroll.clientWidth / 2;
+});
+$('#tracksBtn').addEventListener('click', () => {
+  state.showTracks = !state.showTracks;
+  $('#tracksBtn').classList.toggle('ghost', !state.showTracks);
+  renderTimeline();
 });
 $('#zoomOutBtn').addEventListener('click', () => {
   state.zoom = Math.max(1, +(state.zoom / 1.5).toFixed(2));
