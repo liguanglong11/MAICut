@@ -5,7 +5,7 @@
  * 用法：
  *   npx tsx scripts/render-document.ts --doc /tmp/doc.plan.json --out frames/plan.mp4
  */
-import { bundle } from '@remotion/bundler';
+import { ensureBundle } from './bundle-cache.js';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 import { existsSync, readFileSync, rmSync, mkdirSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -43,7 +43,7 @@ async function main() {
   rmSync(BUNDLE, { recursive: true, force: true });
   const copied = syncAssetsToPublic(publicDir);
   if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
-  const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
+  const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
 
   const inputProps = { doc };
   const browserExecutable = existsSync(CHROME) ? CHROME : null;

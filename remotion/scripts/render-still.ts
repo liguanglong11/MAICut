@@ -1,4 +1,4 @@
-import { bundle } from '@remotion/bundler';
+import { ensureBundle } from './bundle-cache.js';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -17,7 +17,12 @@ const scale = Number(arg('scale', '1'));
 const doc = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
 
 syncAssetsToPublic(join(ROOT, 'remotion/public'));
-const serveUrl = await bundle({ entryPoint: join(ROOT, 'remotion/src/index.ts'), outDir: join(ROOT, 'remotion/.bundle'), publicDir: join(ROOT, 'remotion/public') });
+const { serveUrl, reused } = await ensureBundle({
+  entryPoint: join(ROOT, 'remotion/src/index.ts'),
+  outDir: join(ROOT, 'remotion/.bundle'),
+  publicDir: join(ROOT, 'remotion/public'),
+});
+if (reused) console.log('bundle reused');
 const composition = await selectComposition({ serveUrl, id: 'Film', inputProps: { doc } });
 await renderStill({
   composition, serveUrl, frame, output: resolve(out), inputProps: { doc }, scale,

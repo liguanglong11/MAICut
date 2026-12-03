@@ -12,7 +12,7 @@
  *   4. 音频混音（anullsrc + adelay + amix）→ wav
  *   5. mux + 响度归一
  */
-import { bundle } from '@remotion/bundler';
+import { ensureBundle } from './bundle-cache.js';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
@@ -74,10 +74,9 @@ async function main() {
   const stats: Stats = { shots: shots.length, hits: plan.length - missing.length, renders: 0, renderMs: 0, concatMs: 0, audioMs: 0, muxMs: 0 };
 
   if (missing.length) {
-    rmSync(BUNDLE, { recursive: true, force: true });
     const copied = syncAssetsToPublic(publicDir);
-  if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
-  const serveUrl = await bundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
+    if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
+    const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
     const browserExecutable = existsSync(CHROME) ? CHROME : null;
 
     // 串行逐镜渲染。
