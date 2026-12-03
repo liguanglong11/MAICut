@@ -37,6 +37,7 @@ POST /api/new-project { "style":"talking", "visualSpeaker":true, ... }
 - 两张咖啡馆素材：人脸检测 6/6，activity 0.051 vs 0.023
 - 4 句口播 + 视觉检测：**83 秒**（4 机位 × 4 句 × 4 帧推理）
 - 推荐机位记录在 `item.reason = "visual:<file>"`
+- **可控多机位验证**：双人时间交换测试 4/4 窗口判定正确，详见 `docs/reports/multicam-validation.md`
 
 ## 限制
 
