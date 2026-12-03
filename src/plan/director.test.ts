@@ -66,7 +66,7 @@ describe('规则排镜', () => {
     const { doc } = planDocument(six, { fps: 30 });
     const stats = (doc.items as any[]).filter((i) => i.kind === 'stat');
     expect(stats).toHaveLength(1);
-    expect(stats[0].params.value).toBe('六十');
+    expect(stats[0].params.value).toBe('60');
     expect(stats[0].params.suffix).toBe('%');
   });
 
@@ -93,5 +93,29 @@ describe('规则排镜', () => {
 
   it('空句子报错', () => {
     expect(() => planDocument([])).toThrow(/没有句子/);
+  });
+});
+
+describe('按形态选镜型', () => {
+  const one = (text: string) => [{ text, from: 0, to: 3, words: [{ w: text, from: 0, to: 3 }] }] as any[];
+
+  it('两个数字 → chart', () => {
+    const { decisions } = planDocument(one('房租占60%，人工30%'));
+    expect(decisions[0].kind).toBe('chart');
+  });
+
+  it('步骤句 → timeline', () => {
+    const { decisions } = planDocument(one('第一步算清成本，第二步定路径'));
+    expect(decisions[0].kind).toBe('timeline');
+  });
+
+  it('序数枚举 → slide', () => {
+    const { decisions } = planDocument(one('第一算成本，第二定路径，第三做复盘'));
+    expect(decisions[0].kind).toBe('slide');
+  });
+
+  it('公式句 → formula', () => {
+    const { decisions } = planDocument(one('总成本 = 房租 + 人工'));
+    expect(decisions[0].kind).toBe('formula');
   });
 });

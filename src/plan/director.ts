@@ -4,6 +4,7 @@ import { relativeWords } from '../ingest/sentences.js';
 import type { Sentence } from '../ingest/types.js';
 import { detectRole, pickNumber, type Role } from './roles.js';
 import { condense } from './copy.js';
+import { planByShape } from './shape.js';
 import { checkDocument, type GateResult } from '../compliance/gate.js';
 import { stripFillers } from '../text/fillers.js';
 
@@ -65,51 +66,40 @@ export function planDocument(sentences: Sentence[], opts: PlanOptions = {}): Pla
     const capText = capWords.length ? capWords.map((w) => w.w).join('') : s.text;
     const { role, reason } = detectRole(capText, i);
     const isCompare = role === 'contrast' && capText.includes(splitWord);
-    const kind = isCompare ? 'compare' : ROLE_TO_KIND[role];
+    let kind: string = isCompare ? 'compare' : ROLE_TO_KIND[role];
     const durFrames = Math.max(1, Math.round((s.to - s.from) * fps));
     const id = `s${i + 1}`;
     const text = stripPunct(capText);
+    const c = condense(text);
 
     let params: Record<string, unknown>;
     let hideCaption = false;
-    let copyReason = '';
+    let copyReason = c.reason;
 
-    switch (kind) {
-      case 'stat': {
-        const num = pickNumber(s.text);
-        const c = condense(text);
-        copyReason = c.reason;
-        params = {
-          title: c.short,
-          value: num?.value ?? '',
-          suffix: num?.suffix ?? '',
-          format: 'number',
-        };
-        break;
-      }
-      case 'title': {
-        const c = condense(text);
-        copyReason = c.reason;
-        params = { kicker: '章节', title: c.short };
-        break;
-      }
-      default: {
-        // bigword：对比句拆两行，且不叠字幕（两行已经覆盖整句）
-        if (isCompare) {
-          const [a, b] = capText.split(splitWord);
-          params = {
-            left: { label: '不是', text: stripPunct(a) },
-            right: { label: splitWord, text: stripPunct(b) },
-            vs: 'VS',
-          };
-          hideCaption = true;
-          copyReason = '对比句拆左右';
-        } else {
-          const c = condense(text);
-          copyReason = c.reason;
-          params = { lines: [{ text: c.short }] };
-        }
-      }
+    // 对比句优先；收尾（cta）保持大字
+    const shaped = isCompare || role === 'cta' ? null : planByShape(capText, c.short);
+
+    if (isCompare) {
+      const [a, b] = capText.split(splitWord);
+      params = {
+        left: { label: '不是', text: stripPunct(a) },
+        right: { label: splitWord, text: stripPunct(b) },
+        vs: 'VS',
+      };
+      hideCaption = true;
+      copyReason = '对比句拆左右';
+    } else if (shaped) {
+      kind = shaped.kind;
+      params = shaped.params;
+      hideCaption = shaped.hideCaption;
+      copyReason = `形态:${shaped.kind}`;
+    } else if (kind === 'stat') {
+      const num = pickNumber(capText);
+      params = { title: c.short, value: num?.value ?? '', suffix: num?.suffix ?? '', format: 'number' };
+    } else if (kind === 'title') {
+      params = { kicker: '章节', title: c.short };
+    } else {
+      params = { lines: [{ text: c.short }] };
     }
 
     items.push({
