@@ -32,6 +32,7 @@ import { computeWaveform } from '../render/waveform.js';
 import { toSrt } from '../text/captions.js';
 import { findCueAt, setBilingualBatch, setCueBilingual } from '../text/bilingual.js';
 import { applySentenceStyles } from '../text/styles.js';
+import { applyHighlights } from '../text/highlight.js';
 import { translateBatch } from '../text/translate.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
@@ -153,7 +154,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles|apply-highlights)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -177,6 +178,12 @@ export function createApiServer() {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
             next = r.doc;
             changed = r.changed;
+          } else if (cmd === 'apply-highlights') {
+            const mode = body.mode === 'reset' ? 'reset' : 'numbers';
+            const r = applyHighlights(e.doc, mode);
+            next = r.doc;
+            changed = r.changed;
+            (next as any)._count = r.count;
           } else if (cmd === 'apply-sentence-styles') {
             const preset = body.preset === 'reset' ? 'reset' : 'title-accent';
             const r = applySentenceStyles(e.doc, preset);

@@ -175,7 +175,18 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
               : {}),
           }}
         >
-          {cue.text}
+          {(() => {
+            const marks: string[] = Array.isArray(cue.highlights) ? cue.highlights.filter(Boolean).slice(0, 10) : [];
+            if (!marks.length) return cue.text;
+            const sorted = [...marks].sort((a, b) => b.length - a.length);
+            const esc = sorted.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+            const re = new RegExp(`(${esc})`, 'g');
+            return String(cue.text).split(re).map((part, i) =>
+              sorted.includes(part)
+                ? <span key={i} style={{ color: accent, fontWeight: 800 }}>{part}</span>
+                : <span key={i}>{part}</span>,
+            );
+          })()}
         </div>
         {en ? (
           <div style={{ fontSize: 0.038 * S, fontWeight: 500, color: '#E6E6E0', marginTop: 0.006 * S }}>

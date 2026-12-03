@@ -278,3 +278,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 按句样式（2026-12-03）
 - `cue.style` 可覆盖字号/颜色/描边/背景（部分字段）
 - `POST /api/doc/:id/apply-sentence-styles` `{ baseVersion, preset: title-accent|reset }`
+
+### 关键词高亮（2026-12-03）
+- `cue.highlights: string[]`（≤10）：整句里这些词用品牌色加粗
+- `POST /api/doc/:id/apply-highlights` `{ baseVersion, mode: numbers|reset }`：自动提取数字

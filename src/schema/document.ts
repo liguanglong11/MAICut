@@ -213,6 +213,8 @@ const Cue = z
     textEn: z.string().optional(),
     /** 这一句是否显示英文（默认显示） */
     bilingual: z.boolean().default(true),
+    /** 高亮词（整句里这些词变色） */
+    highlights: z.array(z.string().min(1).max(20)).max(10).optional(),
     /** 逐句样式覆盖（字号/颜色/描边/背景等） */
     style: z
       .object({
