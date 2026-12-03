@@ -847,7 +847,16 @@ function bindKeys() {
       if (!sel.length) return;
       return timelineCmd('batch-duplicate', { itemIds: sel.map((s) => s.id) });
     }
-    if (e.key === 'Escape') setPlaying(false);
+    if (e.key === 'Escape') {
+      if (!$('#helpModal').hidden) return openHelp(false);
+      if (!$('#verModal').hidden) return ($('#verModal').hidden = true);
+      setPlaying(false);
+      return;
+    }
+    if (e.key === '?') {
+      e.preventDefault();
+      return openHelp();
+    }
   });
 }
 
@@ -1053,6 +1062,13 @@ $('#zoomOutBtn').addEventListener('click', () => {
 });
 bindTimelineDrag();
 bindKeys();
+function openHelp(show) {
+  const m = $('#helpModal');
+  m.hidden = show === undefined ? !m.hidden : !show;
+}
+$('#helpBtn').addEventListener('click', () => openHelp(true));
+$('#helpClose').addEventListener('click', () => openHelp(false));
+$('#helpModal').addEventListener('click', (e) => { if (e.target.id === 'helpModal') openHelp(false); });
 $('#verBtn').addEventListener('click', openVersions);
 $('#verClose').addEventListener('click', () => ($('#verModal').hidden = true));
 $('#verModal').addEventListener('click', (e) => { if (e.target.id === 'verModal') $('#verModal').hidden = true; });
@@ -1069,5 +1085,6 @@ loadDocs()
   .then(async () => {
     if (qt != null) seek(Number(qt) || 0);
     if (Q0.get('versions') === '1') setTimeout(() => openVersions(), 600);
+    if (Q0.get('help') === '1') openHelp(true);
   })
   .catch((e) => toast(`加载失败：${e.message}`));
