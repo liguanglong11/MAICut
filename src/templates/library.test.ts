@@ -14,9 +14,16 @@ const doc = (): any => ({
 });
 
 describe('模板库', () => {
-  it('至少 3 个片头 + 3 个片尾', () => {
-    expect(TEMPLATES.filter((t) => t.position === 'head').length).toBeGreaterThanOrEqual(3);
-    expect(TEMPLATES.filter((t) => t.position === 'tail').length).toBeGreaterThanOrEqual(3);
+  it('至少 4 个片头 + 4 个片尾（含封面遮罩）', () => {
+    expect(TEMPLATES.filter((t) => t.position === 'head').length).toBeGreaterThanOrEqual(4);
+    expect(TEMPLATES.filter((t) => t.position === 'tail').length).toBeGreaterThanOrEqual(4);
+    expect(TEMPLATES.some((t) => t.bg === 'auto')).toBe(true);
+  });
+
+  it('封面模板带背景图（素材库有静帧时）', () => {
+    const item = buildFromTemplate(getTemplate('head-cover')!, undefined, 30, 'assets/still/x.jpg') as any;
+    expect(item.params.bg).toBe('assets/still/x.jpg');
+    expect(item.params.variant).toBe('center');
   });
 
   it('模板参数能过 schema', () => {

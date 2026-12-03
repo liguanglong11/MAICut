@@ -358,7 +358,7 @@ const setPath = (o, path, v) => {
 const FORMS = {
   bigword: { lines: { list: { text: 'text' } } },
   kinetic: { lines: { list: { text: 'text' } } },
-  title: { kicker: 'text', title: 'text' },
+  title: { kicker: 'text', title: 'text', variant: { select: ['bar', 'center', 'minimal'] }, bg: 'text', overlay: 'number' },
   bignews: { kicker: 'text', title: 'text', time: 'text' },
   stat: { title: 'text', value: 'text', suffix: 'text' },
   chart: { title: 'text', type: { select: ['bar', 'line'] }, unit: 'text', series: { list: { label: 'text', value: 'number' } } },

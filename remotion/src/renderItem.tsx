@@ -82,9 +82,18 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
   const S = Math.min(width, height);
   const p = spring({ frame: f, fps, config: { damping: 200 }, durationInFrames: Math.round(0.3 * fps) });
   const variant = String(params.variant ?? 'bar');
+  const bg = params.bg ? String(params.bg) : '';
+  const overlay = Number(params.overlay ?? 0.55);
 
-  if (variant === 'center') {
-    return (
+  const layered = bg ? (
+    <>
+      <Img src={staticFile(bg)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,${Math.max(0.15, overlay - 0.2)}) 0%, rgba(0,0,0,${overlay}) 55%, rgba(0,0,0,${Math.min(0.95, overlay + 0.25)}) 100%)` }} />
+    </>
+  ) : null;
+
+  const body =
+    variant === 'center' ? (
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', opacity: p }}>
         <div style={{ textAlign: 'center', width: '84%' }}>
           <div style={{ fontFamily: 'sans-serif', fontSize: 0.028 * S, color: accent, letterSpacing: 8 }}>{params.kicker ?? ''}</div>
@@ -92,29 +101,30 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
           <div style={{ width: 0.16 * S, height: 0.005 * S, background: accent, margin: `${0.035 * S}px auto 0` }} />
         </div>
       </AbsoluteFill>
-    );
-  }
-
-  if (variant === 'minimal') {
-    return (
+    ) : variant === 'minimal' ? (
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', opacity: p }}>
         <div style={{ textAlign: 'center', width: '80%' }}>
-          <div style={{ fontFamily: 'sans-serif', fontSize: 0.022 * S, color: '#6B6B67', letterSpacing: 12 }}>{params.kicker ?? ''}</div>
+          <div style={{ fontFamily: 'sans-serif', fontSize: 0.022 * S, color: '#A8A8A4', letterSpacing: 12 }}>{params.kicker ?? ''}</div>
           <div style={{ fontFamily: 'sans-serif', fontWeight: 400, fontSize: 0.1 * S, color: '#F5F5F3', lineHeight: 1.35, marginTop: 0.04 * S, letterSpacing: 2 }}>{params.title}</div>
         </div>
       </AbsoluteFill>
-    );
-  }
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center' }}>
-      <div style={{ opacity: p, textAlign: 'left', width: '76%' }}>
-        <div style={{ width: 0.016 * S, height: 0.07 * S, background: accent, marginBottom: 0.02 * S }} />
-        <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: accent, letterSpacing: 6 }}>{params.kicker ?? '章节'}</div>
-        <div style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.1 * S, color: '#F5F5F3', marginTop: 0.015 * S, lineHeight: 1.2 }}>
-          {params.title}
+    ) : (
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <div style={{ opacity: p, textAlign: 'left', width: '76%' }}>
+          <div style={{ width: 0.016 * S, height: 0.07 * S, background: accent, marginBottom: 0.02 * S }} />
+          <div style={{ fontFamily: 'sans-serif', fontSize: 0.03 * S, color: accent, letterSpacing: 6 }}>{params.kicker ?? '章节'}</div>
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.1 * S, color: '#F5F5F3', marginTop: 0.015 * S, lineHeight: 1.2 }}>
+            {params.title}
+          </div>
         </div>
-      </div>
+      </AbsoluteFill>
+    );
+
+  if (!bg) return body;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      {layered}
+      {body}
     </AbsoluteFill>
   );
 };

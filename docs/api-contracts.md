@@ -229,3 +229,8 @@ POST /api/doc/:id/undo           { baseVersion }
 - `GET /api/templates`：返回 3 个片头 + 3 个片尾模板（id/position/label/variant/kicker/title/durationSec）
 - `POST /api/doc/:id/apply-template` `{ baseVersion, templateId, title? }`：插入 title 镜型；head 插到 0，tail 追加
 - title 镜型新增 `variant: 'bar' | 'center' | 'minimal'`
+
+### 模板扩展（2026-12-03）
+- `title` params 新增 `bg`（内容寻址静帧）与 `overlay`（0–0.9 压暗）
+- 模板 8 个：片头 bar/center/minimal/**cover**，片尾 thanks/center/minimal/**cover**
+- cover 模板应用时自动取素材库第一张静帧；没有则降级为纯文字
