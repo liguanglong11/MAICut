@@ -132,6 +132,20 @@ describe('新建项目', () => {
     expect(v2.from).toBe(30 - 9);
   });
 
+  it('ASR 词时间偏移正确（相对句首）', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', script: '第一句。第二句。' },
+      {
+        tts: stubTts,
+        align: async () => [{ w: '第二', from: 0.2, to: 0.6 }, { w: '句', from: 0.6, to: 0.9 }],
+      },
+    );
+    const c2 = (entry.doc.items as any[]).filter((i: any) => i.type === 'caption')[1];
+    const words = c2.cues[0].words;
+    expect(words[0]).toMatchObject({ w: '第二', from: 0.2, to: 0.6 });
+    expect(words[1]).toMatchObject({ w: '句', from: 0.6, to: 0.9 });
+  });
+
   it('画中画版式带背景图', async () => {
     const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
     const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');

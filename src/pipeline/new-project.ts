@@ -19,6 +19,7 @@ import { dataRoot } from '../assets/store.js';
 import { loadCatalog } from '../assets/catalog.js';
 import { matchAsset, filterByMinDuration } from '../assets/match.js';
 import { expandText } from '../assets/synonyms.js';
+import { alignWords } from '../asr/realtime.js';
 import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../assets/semantic.js';
 import { embed } from '../assets/embed.js';
 import { writeFileSync } from 'node:fs';
@@ -49,6 +50,8 @@ export type NewProjectInput = {
   visualSpeaker?: boolean;
   /** J-cut：每句旁白提前进入的秒数（默认 0） */
   jcutSec?: number;
+  /** 用实时 ASR 给每句打逐词时间戳（默认开，稍慢） */
+  alignWords?: boolean;
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
@@ -73,8 +76,9 @@ const splitScript = (text: string): string[] => {
 };
 
 export type BrollMatchFn = (text: string, index: number, durationSec?: number) => Promise<{ src: string; score: number; durationSec?: number } | null>;
+export type AlignFn = (file: string) => Promise<Array<{ w: string; from: number; to: number }>>;
 
-export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
+export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn; align?: AlignFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
   const script = String(input.script ?? '').trim();
   if (!script) throw new Error('文案不能为空');
   const texts = splitScript(script);
@@ -89,14 +93,24 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
 
   const tmpDir = join('build', `vo-${Date.now()}`);
   mkdirSync(tmpDir, { recursive: true });
-  const clips: Array<{ src: string; durationSec: number }> = [];
+  const clips: Array<{ src: string; durationSec: number; words?: Array<{ w: string; from: number; to: number }> }> = [];
 
   try {
     for (let i = 0; i < texts.length; i++) {
       const out = join(tmpDir, `s${String(i + 1).padStart(2, '0')}.wav`);
       const r = await tts(texts[i], out, { voice });
       const put = putAsset(readFileSync(out), 'vo', 'wav');
-      clips.push({ src: put.src, durationSec: r.durationSec });
+      let words: Array<{ w: string; from: number; to: number }> | undefined;
+      // 测试注入 stub TTS 时默认不对齐（避免测试访问外网）
+      if (input.alignWords !== false && (deps.align || !deps.tts)) {
+        try {
+          const al = await (deps.align ?? alignWords)(out);
+          if (al.length) words = al;
+        } catch (e: any) {
+          console.warn(`[align] 第 ${i + 1} 句对齐失败，回退整句时间：${e?.message ?? e}`);
+        }
+      }
+      clips.push({ src: put.src, durationSec: r.durationSec, words });
     }
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
@@ -107,7 +121,10 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
     const from = +t.toFixed(3);
     const to = +(t + clips[i].durationSec).toFixed(3);
     t = to;
-    return { text, from, to, words: [{ w: text, from, to }] };
+    const w = clips[i].words;
+    // ASR 词时间是相对句首的；句子 words 需要绝对时间（后续 relativeWords 会再减句首）
+    const abs = w && w.length ? w.map((x) => ({ w: x.w, from: +(x.from + from).toFixed(3), to: +(x.to + from).toFixed(3) })) : null;
+    return { text, from, to, words: abs ?? [{ w: text, from, to }] };
   });
 
   const style = input.style ?? 'cards';

@@ -286,3 +286,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 卡拉 OK（2026-12-03）
 - `caption.karaoke: boolean`；渲染按句时长/字数均分逐字着色
 - `POST /api/doc/:id/toggle-karaoke` `{ baseVersion, on }`
+
+### 逐词时间（2026-12-03）
+- 新建项目默认对每句 TTS 音频做实时 ASR（paraformer-realtime-v2），写入 `cue.words` 字词级时间
+- `alignWords: false` 可关闭（更快）；失败自动回退整句均分

@@ -176,6 +176,25 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
           }}
         >
           {karaoke ? (() => {
+            const tRel = t - Number(cue.from);
+            const words: any[] = Array.isArray(cue.words) ? cue.words : [];
+            if (words.length > 1) {
+              return (
+                <>
+                  {words.map((w, i) => {
+                    const dur = Math.max(0.001, Number(w.to) - Number(w.from));
+                    const p = Math.min(1, Math.max(0, (tRel - Number(w.from)) / dur));
+                    const n = Math.floor(p * String(w.w).length);
+                    return (
+                      <span key={i}>
+                        <span style={{ color: accent, fontWeight: 800 }}>{String(w.w).slice(0, n)}</span>
+                        <span>{String(w.w).slice(n)}</span>
+                      </span>
+                    );
+                  })}
+                </>
+              );
+            }
             const text = String(cue.text ?? '');
             const span = Math.max(0.001, Number(cue.to) - Number(cue.from));
             const p = Math.min(1, Math.max(0, (t - Number(cue.from)) / span));
