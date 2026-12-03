@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { duplicateShot, insertItem, reorderShots, rippleDelete, splitAt, totalFrames } from './edit.js';
+import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt, totalFrames } from './edit.js';
 import { validateDocument } from '../schema/document.js';
 
 const doc = (): any => ({
@@ -79,6 +79,25 @@ describe('时间轴编辑', () => {
     const c1 = r.doc.items.find((i: any) => i.id === 'c1') as any;
     expect(c3.from).toBe(0);
     expect(c1.from).toBe(90);
+    expect(() => validateDocument(r.doc)).not.toThrow();
+  });
+
+  it('批量删除：删掉第 1、3 镜，只剩第 2 镜且从头开始', () => {
+    const r = batchDelete(doc(), [
+      { from: 0, to: 90 },
+      { from: 180, to: 270 },
+    ]);
+    const v = items(r.doc);
+    expect(v.map((i: any) => i.id)).toEqual(['s2']);
+    expect(v[0].from).toBe(0);
+    expect(() => validateDocument(r.doc)).not.toThrow();
+  });
+
+  it('批量复制：两个镜头各复制一份，总镜数 +2', () => {
+    const r = batchDuplicate(doc(), ['s1', 's2']);
+    const v = items(r.doc);
+    expect(v.length).toBe(5);
+    expect(totalFrames(r.doc)).toBe(450);
     expect(() => validateDocument(r.doc)).not.toThrow();
   });
 

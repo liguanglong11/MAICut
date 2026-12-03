@@ -18,7 +18,7 @@ import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { resolve } from 'node:path';
 import { serveWeb } from './static.js';
-import { duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
+import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc } from './store.js';
 
 import type { RenderJob } from './render.js';
@@ -98,7 +98,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -120,6 +120,18 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'batch-delete') {
+            const ranges = Array.isArray(body.ranges) ? body.ranges : [];
+            if (!ranges.length) return json(res, 400, { code: 'BAD_OP', error: 'ranges 不能为空' });
+            const r = batchDelete(e.doc, ranges);
+            next = r.doc;
+            changed = r.removed;
+          } else if (cmd === 'batch-duplicate') {
+            const ids = Array.isArray(body.itemIds) ? body.itemIds.map(String) : [];
+            if (!ids.length) return json(res, 400, { code: 'BAD_OP', error: 'itemIds 不能为空' });
+            const r = batchDuplicate(e.doc, ids);
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'reorder') {

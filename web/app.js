@@ -1,7 +1,7 @@
 /* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
 'use strict';
 
-const state = { docs: [], id: null, version: 0, doc: null, selected: null, jobTimer: null, rendering: false, playhead: 0 };
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0 };
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -88,7 +88,7 @@ function renderTimeline() {
   box.innerHTML = '';
   for (const s of shots()) {
     const b = el('div', 'tl-blk');
-    if (state.selected?.id === s.id) b.classList.add('active');
+    if (state.selectedIds.has(s.id)) b.classList.add('active');
     b.style.left = `${(s.from / total) * 100}%`;
     b.style.width = `${(s.durationInFrames / total) * 100}%`;
     b.textContent = cardText(s);
@@ -108,7 +108,7 @@ function renderTimeline() {
     });
     b.addEventListener('click', (e) => {
       e.stopPropagation();
-      selectShot(s);
+      selectShot(s, { toggle: e.metaKey || e.ctrlKey, range: e.shiftKey });
       seek(s.from + Math.floor(s.durationInFrames / 2));
     });
     box.appendChild(b);
@@ -155,7 +155,7 @@ function renderShots() {
   $('#shotCount').textContent = `${list.length} 镜 · ${list.reduce((a, s) => a + durSec(s), 0).toFixed(1)}s`;
   list.forEach((s, i) => {
     const row = el('div', 'shot');
-    if (state.selected?.id === s.id) row.classList.add('active');
+    if (state.selectedIds.has(s.id)) row.classList.add('active');
     row.dataset.id = s.id;
 
     row.appendChild(el('div', 'no', String(i + 1)));
@@ -171,7 +171,7 @@ function renderShots() {
     row.appendChild(mid);
     row.appendChild(el('div', 'dur', `${durSec(s)}s`));
 
-    row.addEventListener('click', () => selectShot(s));
+    row.addEventListener('click', (e) => selectShot(s, { toggle: e.metaKey || e.ctrlKey, range: e.shiftKey }));
     box.appendChild(row);
   });
   renderTimeline();
@@ -179,9 +179,34 @@ function renderShots() {
 
 /* ---------- 预览 ---------- */
 
-function selectShot(s) {
-  state.selected = s ?? null;
-  document.querySelectorAll('.shot').forEach((r) => r.classList.toggle('active', r.dataset.id === s?.id));
+function selectedShots() {
+  return shots().filter((s) => state.selectedIds.has(s.id));
+}
+
+function selectShot(s, opts = {}) {
+  const list = shots();
+  if (!s) {
+    state.selected = null;
+    state.selectedIds = new Set();
+    state.anchorId = null;
+  } else {
+    const idx = list.indexOf(s);
+    if (opts.range && state.anchorId) {
+      const a = list.findIndex((x) => x.id === state.anchorId);
+      const [lo, hi] = a < idx ? [a, idx] : [idx, a];
+      state.selectedIds = new Set(list.slice(lo, hi + 1).map((x) => x.id));
+    } else if (opts.toggle) {
+      if (state.selectedIds.has(s.id)) state.selectedIds.delete(s.id);
+      else state.selectedIds.add(s.id);
+      state.anchorId = s.id;
+    } else {
+      state.selectedIds = new Set([s.id]);
+      state.anchorId = s.id;
+    }
+    state.selected = s;
+  }
+  updateSelectionUI();
+  document.querySelectorAll('.shot').forEach((r) => r.classList.toggle('active', state.selectedIds.has(r.dataset.id)));
   const stage = $('#stage');
   const p = state.doc.project;
   stage.style.aspectRatio = `${p.width}/${p.height}`;
@@ -224,6 +249,16 @@ function selectShot(s) {
   $('#previewHint').textContent = `${s.id} · ${s.kind}`;
   $('#shotMeta').textContent = `第 ${shots().indexOf(s) + 1} 镜 · ${durSec(s)}s · 角色 ${String(s.reason ?? '').split('：')[0]}`;
   if (state.doc) renderTimeline();
+  updateSelectionUI();
+}
+
+function updateSelectionUI() {
+  const n = selectedShots().length;
+  const del = $('#delBtn');
+  const dup = $('#dupBtn');
+  if (!del || !dup) return;
+  del.textContent = n > 1 ? `删除选中（${n}）` : '删除这一镜';
+  dup.textContent = n > 1 ? `复制选中（${n}）` : '复制这一镜';
 }
 
 /* ---------- 改卡文（ops） ---------- */
@@ -307,10 +342,14 @@ function bindTimeline() {
     return timelineCmd('split', { itemId: s.id, localFrame: local });
   });
   $('#delBtn').addEventListener('click', () => {
-    const s = state.selected;
-    if (!s) return toast('先选一个镜头');
-    if (!confirm(`删除第 ${shots().indexOf(s) + 1} 镜（${durSec(s)}s）？后面的镜头会左移`)) return;
-    return timelineCmd('ripple-delete', { from: s.from, to: s.from + s.durationInFrames });
+    const sel = selectedShots();
+    if (!sel.length) return toast('先选镜头');
+    if (!confirm(`删除 ${sel.length} 个镜头？后面的内容会左移`)) return;
+    if (sel.length === 1) {
+      const s = sel[0];
+      return timelineCmd('ripple-delete', { from: s.from, to: s.from + s.durationInFrames });
+    }
+    return timelineCmd('batch-delete', { ranges: sel.map((s) => ({ from: s.from, to: s.from + s.durationInFrames })) });
   });
   $('#insBtn').addEventListener('click', () => {
     const s = state.selected;
@@ -321,9 +360,10 @@ function bindTimeline() {
     });
   });
   $('#dupBtn').addEventListener('click', () => {
-    const s = state.selected;
-    if (!s) return toast('先选一个镜头');
-    return timelineCmd('duplicate', { itemId: s.id });
+    const sel = selectedShots();
+    if (!sel.length) return toast('先选镜头');
+    if (sel.length === 1) return timelineCmd('duplicate', { itemId: sel[0].id });
+    return timelineCmd('batch-duplicate', { itemIds: sel.map((s) => s.id) });
   });
   $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
 }

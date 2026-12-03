@@ -228,3 +228,36 @@ export function duplicateShot(doc: DocumentT, itemId: string): { doc: DocumentT;
 
   return { doc: d, changed, newId: newShot.id };
 }
+
+/* ---------- 批量 ---------- */
+
+/** 批量波纹删除多个区间：从后往前删，避免前面的操作改变后面的坐标 */
+export function batchDelete(doc: DocumentT, ranges: Array<{ from: number; to: number }>): { doc: DocumentT; removed: string[] } {
+  const sorted = [...ranges].filter((r) => r.to > r.from).sort((a, b) => b.from - a.from);
+  let d = doc;
+  const removed: string[] = [];
+  for (const r of sorted) {
+    const res = rippleDelete(d, r.from, r.to);
+    d = res.doc;
+    removed.push(...res.removed);
+  }
+  return { doc: d, removed };
+}
+
+/** 批量复制多个镜头：从后往前复制，避免前面的插入改变后面的坐标 */
+export function batchDuplicate(doc: DocumentT, itemIds: string[]): { doc: DocumentT; changed: string[] } {
+  const d0 = clone(doc);
+  const shots = (d0.items as any[]).filter((i) => i.type === 'composite');
+  const ordered = [...itemIds]
+    .map((id) => shots.find((s) => s.id === id))
+    .filter(Boolean)
+    .sort((a: any, b: any) => b.from - a.from);
+  let d = d0;
+  const changed: string[] = [];
+  for (const s of ordered as any[]) {
+    const r = duplicateShot(d, s.id);
+    d = r.doc;
+    changed.push(...r.changed);
+  }
+  return { doc: d, changed };
+}

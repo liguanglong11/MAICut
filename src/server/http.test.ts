@@ -187,6 +187,27 @@ describe('时间轴命令', () => {
     expect(d.doc.items.filter((x: any) => x.type === 'composite').length).toBe(2);
   });
 
+  it('批量复制：两个镜头各复制一份', async () => {
+    const c = await mk();
+    const r = await post(`/api/doc/${c.id}/batch-duplicate`, { baseVersion: c.version, itemIds: ['i1', 'i2'] });
+    expect(r.status).toBe(200);
+    const d: any = await (await fetch(`${base}/api/doc/${c.id}`)).json();
+    expect(d.doc.items.filter((x: any) => x.type === 'composite').length).toBe(4);
+  });
+
+  it('批量删除：删掉第一镜，剩余左移', async () => {
+    const c = await mk();
+    const r = await post(`/api/doc/${c.id}/batch-delete`, {
+      baseVersion: c.version,
+      ranges: [{ from: 0, to: 90 }],
+    });
+    expect(r.status).toBe(200);
+    const d: any = await (await fetch(`${base}/api/doc/${c.id}`)).json();
+    const comps = d.doc.items.filter((x: any) => x.type === 'composite');
+    expect(comps.length).toBe(1);
+    expect(comps[0].from).toBe(0);
+  });
+
   it('版本不对 → 409', async () => {
     const c = await mk();
     const r = await post(`/api/doc/${c.id}/split`, { baseVersion: c.version + 5, itemId: 'i1', localFrame: 30 });
