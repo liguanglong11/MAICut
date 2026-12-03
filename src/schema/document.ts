@@ -24,7 +24,7 @@ export const Aspect = z.enum(ASPECTS);
 /** 18 种镜型（渲染端 kind-render.tsx 的 case 集合） */
 export const SHOT_KINDS = [
   'title', 'still_kenburns', 'reveal', 'datacard', 'compare', 'talking',
-  'bigword', 'slide', 'stat', 'chart', 'timeline', 'diagram', 'kinetic',
+  'bigword', 'slide', 'stat', 'chart', 'timeline', 'diagram', 'kinetic', 'bignews',
   'pip', 'formula', 'fontspec', 'wavespec', 'rhythm',
 ] as const;
 
