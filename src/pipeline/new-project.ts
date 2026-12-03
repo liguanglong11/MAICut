@@ -18,6 +18,7 @@ import { readdirSync } from 'node:fs';
 import { dataRoot } from '../assets/store.js';
 import { loadCatalog } from '../assets/catalog.js';
 import { matchAsset, filterByMinDuration } from '../assets/match.js';
+import { expandText } from '../assets/synonyms.js';
 import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../assets/semantic.js';
 import { embed } from '../assets/embed.js';
 import { writeFileSync } from 'node:fs';
@@ -166,7 +167,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
           writeFileSync(EMBED_CACHE, JSON.stringify(cache));
         }
         const q = (await embed([text]))[0];
-        const hit = semanticMatch(q, pool, cache, { text, wantPortrait: aspect === '9:16', minCos: 0.4 });
+        const hit = semanticMatch(q, pool, cache, { text: expandText(text).expanded, wantPortrait: aspect === '9:16', minCos: 0.4 });
         if (hit) return download(hit.item.url, hit.score, hit.item.durationSec);
         return null;
       } catch (e) {

@@ -9,6 +9,7 @@
  *   - 已用过的素材降权（避免相邻镜头重复）
  */
 import type { CatalogItem } from './catalog.js';
+import { expandText } from './synonyms.js';
 
 export type MatchInput = { text: string; usedIds?: Set<string>; wantPortrait?: boolean };
 export type MatchHit = { item: CatalogItem; score: number; reasons: string[] };
@@ -22,17 +23,22 @@ function bigrams(s: string): Set<string> {
 }
 
 export function matchAsset(input: MatchInput, items: CatalogItem[]): MatchHit | null {
-  const textBg = bigrams(input.text);
+  const syn = expandText(input.text);
+  const queryText = syn.expanded;
+  const textBg = bigrams(queryText);
   let best: MatchHit | null = null;
 
   for (const item of items) {
     const reasons: string[] = [];
     let score = 0;
 
+    let synHits = 0;
     for (const t of item.topics) {
-      if (t.length >= 2 && input.text.includes(t)) {
+      if (t.length >= 2 && queryText.includes(t)) {
+        const direct = input.text.includes(t);
         score += 3 + Math.min(2, t.length - 2);
-        reasons.push(`topic:${t}`);
+        reasons.push(`${direct ? 'topic' : 'syn'}:${t}`);
+        if (!direct && synHits < 3) { synHits += 1; score += 0.8; }
       }
     }
 
