@@ -14,6 +14,54 @@ const DIR = join(ROOT, 'build/stills');
 const TSX = join(ROOT, 'node_modules/.bin/tsx');
 
 let chain: Promise<unknown> = Promise.resolve();
+let worker: { proc: any; ready: boolean } | null = null;
+const PORT = Number(process.env.STILL_PORT ?? 8910);
+const BASE = `http://127.0.0.1:${PORT}`;
+
+async function workerHealthy(): Promise<boolean> {
+  try {
+    const r = await fetch(`${BASE}/health`, { signal: AbortSignal.timeout(800) });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function ensureWorker(): Promise<void> {
+  if (worker?.ready && (await workerHealthy())) return;
+  if (!worker) {
+    const proc = spawn(TSX, ['remotion/scripts/still-server.ts'], {
+      cwd: ROOT,
+      env: { ...process.env, STILL_PORT: String(PORT) },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    proc.stdout.on('data', (b) => process.stdout.write(`[still-server] ${b}`));
+    proc.stderr.on('data', (b) => process.stderr.write(`[still-server] ${b}`));
+    proc.on('exit', () => { worker = null; });
+    worker = { proc, ready: false };
+  }
+  const t0 = Date.now();
+  while (Date.now() - t0 < 90_000) {
+    if (await workerHealthy()) {
+      worker.ready = true;
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  throw new Error('常驻出帧服务启动超时');
+}
+
+async function renderViaWorker(docPath: string, frame: number, out: string, scale: number): Promise<void> {
+  await ensureWorker();
+  const r = await fetch(`${BASE}/render`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ docPath, frame, out, scale }),
+    signal: AbortSignal.timeout(90_000),
+  });
+  const j: any = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error ?? `worker ${r.status}`);
+}
 
 function run(args: string[]): Promise<void> {
   return new Promise((ok, fail) => {
@@ -54,13 +102,18 @@ export async function renderDocStill(docId: string, frame: number, opts: { scale
   const job = chain.then(async () => {
     if (existsSync(out)) return out;
     writeFileSync(docPath, JSON.stringify(e.doc));
-    await run([
-      'remotion/scripts/render-still.ts',
-      '--doc', docPath,
-      '--frame', String(f),
-      '--out', out,
-      '--scale', String(opts.scale ?? 0.5),
-    ]);
+    try {
+      await renderViaWorker(docPath, f, out, opts.scale ?? 0.5);
+    } catch (err: any) {
+      console.warn(`[still] worker 失败，回退一次性渲染：${err?.message ?? err}`);
+      await run([
+        'remotion/scripts/render-still.ts',
+        '--doc', docPath,
+        '--frame', String(f),
+        '--out', out,
+        '--scale', String(opts.scale ?? 0.5),
+      ]);
+    }
     return out;
   });
   chain = job.catch(() => {});
