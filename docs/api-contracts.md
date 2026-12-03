@@ -282,3 +282,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 关键词高亮（2026-12-03）
 - `cue.highlights: string[]`（≤10）：整句里这些词用品牌色加粗
 - `POST /api/doc/:id/apply-highlights` `{ baseVersion, mode: numbers|reset }`：自动提取数字
+
+### 卡拉 OK（2026-12-03）
+- `caption.karaoke: boolean`；渲染按句时长/字数均分逐字着色
+- `POST /api/doc/:id/toggle-karaoke` `{ baseVersion, on }`

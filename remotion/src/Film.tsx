@@ -39,7 +39,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
         ))}
       {captions.map((it) => (
         <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
-          <Caption cues={it.cues ?? []} accent={accent} bilingual={it.bilingual !== false} style={it.style} />
+          <Caption cues={it.cues ?? []} accent={accent} bilingual={it.bilingual !== false} style={it.style} karaoke={it.karaoke === true} />
         </Sequence>
       ))}
     </AbsoluteFill>

@@ -130,7 +130,7 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
 };
 
 /** 字幕：底部安全区内单行/两行 */
-export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean; style?: any }> = ({ cues, accent = '#3DFF7C', bilingual = true, style }) => {
+export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean; style?: any; karaoke?: boolean }> = ({ cues, accent = '#3DFF7C', bilingual = true, style, karaoke = false }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
@@ -175,7 +175,18 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
               : {}),
           }}
         >
-          {(() => {
+          {karaoke ? (() => {
+            const text = String(cue.text ?? '');
+            const span = Math.max(0.001, Number(cue.to) - Number(cue.from));
+            const p = Math.min(1, Math.max(0, (t - Number(cue.from)) / span));
+            const n = Math.floor(p * text.length);
+            return (
+              <>
+                <span style={{ color: accent, fontWeight: 800 }}>{text.slice(0, n)}</span>
+                <span>{text.slice(n)}</span>
+              </>
+            );
+          })() : (() => {
             const marks: string[] = Array.isArray(cue.highlights) ? cue.highlights.filter(Boolean).slice(0, 10) : [];
             if (!marks.length) return cue.text;
             const sorted = [...marks].sort((a, b) => b.length - a.length);
