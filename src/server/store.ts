@@ -101,10 +101,8 @@ function reconcileStack(id: string, currentVersion: number): HistState {
   const st = readStack(id);
   // stack 必须从最早版本开始；否则说明是旧文档补写的残缺游标 → 重建
   const valid = st.stack.length > 0 && st.stack.every((v) => vs.includes(v)) && st.stack[0] === vs[0];
-  if (valid) {
-    const i = st.stack.indexOf(currentVersion);
-    return i >= 0 ? { stack: st.stack, index: i } : { stack: vs, index: Math.max(0, vs.indexOf(currentVersion)) };
-  }
+  // 栈有效就直接用（currentVersion 可能是撤销产生的临时版本，不在历史里）
+  if (valid) return { stack: st.stack, index: Math.max(0, Math.min(st.index, st.stack.length - 1)) };
   const i = vs.indexOf(currentVersion);
   return { stack: vs, index: i >= 0 ? i : Math.max(0, vs.length - 1) };
 }
@@ -278,8 +276,8 @@ export function undoDoc(id: string, baseVersion: number): Entry {
     throw Object.assign(new Error(`历史版本 v${v} 读取失败`), { code: 'NO_UNDO', http: 409 });
   }
   validateDocument(doc);
-  const maxV = Math.max(entry.version, ...listVersions(id));
-  const updated: Entry = { ...entry, version: maxV + 1, doc, updatedAt: new Date().toISOString() };
+  // 版本号回到被恢复的历史版本（乐观锁仍按等值校验）
+  const updated: Entry = { ...entry, version: v, doc, updatedAt: new Date().toISOString() };
   docs.set(id, updated);
   persist(updated);
   writeStack(id, { ...st, index: nextIndex });

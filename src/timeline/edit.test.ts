@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { insertItem, rippleDelete, splitAt, totalFrames } from './edit.js';
+import { duplicateShot, insertItem, reorderShots, rippleDelete, splitAt, totalFrames } from './edit.js';
 import { validateDocument } from '../schema/document.js';
 
 const doc = (): any => ({
@@ -67,6 +67,30 @@ describe('时间轴编辑', () => {
       ['s2', 60, 60],
       ['s3', 120, 90],
     ]);
+    expect(() => validateDocument(r.doc)).not.toThrow();
+  });
+
+  it('拖拽排序：整束（镜头+字幕）一起动并重排时间', () => {
+    const r = reorderShots(doc(), 's3', 0);
+    const v = items(r.doc);
+    expect(v.map((i: any) => i.id)).toEqual(['s3', 's1', 's2']);
+    expect(v.map((i: any) => i.from)).toEqual([0, 90, 180]);
+    const c3 = r.doc.items.find((i: any) => i.id === 'c3') as any;
+    const c1 = r.doc.items.find((i: any) => i.id === 'c1') as any;
+    expect(c3.from).toBe(0);
+    expect(c1.from).toBe(90);
+    expect(() => validateDocument(r.doc)).not.toThrow();
+  });
+
+  it('复制镜头：插在原镜之后，后续右移，字幕跟随但不复制音频', () => {
+    const r = duplicateShot(doc(), 's1');
+    const v = items(r.doc);
+    expect(v.length).toBe(4);
+    expect(v.map((i: any) => i.id).slice(0, 3)).toEqual(['s1', r.newId, 's2']);
+    expect(v[1].from).toBe(90);
+    expect(v[2].from).toBe(180);
+    const cap = r.doc.items.find((i: any) => i.type === 'caption' && i.from === 90 && i.id !== 'c2');
+    expect(cap).toBeTruthy();
     expect(() => validateDocument(r.doc)).not.toThrow();
   });
 

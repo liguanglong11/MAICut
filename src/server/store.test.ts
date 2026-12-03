@@ -95,6 +95,7 @@ describe('文档持久化', () => {
     rmSync(join(process.env.MAICUT_DATA!, 'history', e.id, 'stack.json'), { force: true });
     __resetStore();
     const u = undoDoc(e.id, r.version);
+    expect(u.version).toBe(1); // 撤销回到历史版本号
     expect(u.doc.items[0].id).toBe(e.doc.items[0].id);
     expect((u.doc.items[0] as any).params.lines[0].text).toBe('A');
   });

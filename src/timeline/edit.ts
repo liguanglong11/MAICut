@@ -154,3 +154,77 @@ export function insertItem(doc: DocumentT, item: any, atFrame: number): { doc: D
 export function totalFrames(doc: DocumentT): number {
   return (doc.items as any[]).reduce((a, it) => Math.max(a, endOf(it)), 0);
 }
+
+/* ---------- 排序 / 复制 ---------- */
+
+type Bundle = { shot: any; extras: any[] };
+
+/** 把「同起点」的镜头、字幕、背景、音频归为一束 */
+function bundles(doc: DocumentT): Bundle[] {
+  const shots = (doc.items as any[]).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
+  return shots.map((shot) => ({
+    shot,
+    extras: (doc.items as any[]).filter((i) => i.type !== 'composite' && i.from === shot.from),
+  }));
+}
+
+function relayout(doc: DocumentT, order: Bundle[]): string[] {
+  let cursor = 0;
+  const changed: string[] = [];
+  for (const b of order) {
+    b.shot.from = cursor;
+    changed.push(b.shot.id);
+    for (const e of b.extras) {
+      e.from = cursor;
+      changed.push(e.id);
+    }
+    cursor += b.shot.durationInFrames;
+  }
+  return changed;
+}
+
+/** 拖拽排序：把 itemId 移到 toIndex（0 基），整束一起动 */
+export function reorderShots(doc: DocumentT, itemId: string, toIndex: number): { doc: DocumentT; changed: string[] } {
+  const d = clone(doc);
+  const order = bundles(d);
+  const from = order.findIndex((b) => b.shot.id === itemId);
+  if (from < 0) throw new Error(`找不到镜头 ${itemId}`);
+  const to = Math.max(0, Math.min(order.length - 1, Math.round(toIndex)));
+  if (to === from) return { doc: d, changed: [] };
+  const [b] = order.splice(from, 1);
+  order.splice(to, 0, b);
+  const changed = relayout(d, order);
+  return { doc: d, changed };
+}
+
+/** 复制镜头：复制镜头+字幕+背景（不复制音频，避免声音重复），插在原镜之后 */
+export function duplicateShot(doc: DocumentT, itemId: string): { doc: DocumentT; changed: string[]; newId: string } {
+  const d = clone(doc);
+  const b = bundles(d).find((x) => x.shot.id === itemId);
+  if (!b) throw new Error(`找不到镜头 ${itemId}`);
+  const dur = b.shot.durationInFrames;
+  const at = b.shot.from + dur;
+  const changed: string[] = [];
+
+  // 后面的整体右移
+  for (const it of d.items as any[]) {
+    if (it.from >= at) it.from += dur;
+  }
+
+  const newShot = clone(b.shot);
+  newShot.id = uniqueId(d, b.shot.id);
+  newShot.from = at;
+  (d.items as any[]).push(newShot);
+  changed.push(newShot.id);
+
+  for (const e of b.extras) {
+    if (e.type === 'audio') continue;
+    const ne = clone(e);
+    ne.id = uniqueId(d, e.id);
+    ne.from = at;
+    (d.items as any[]).push(ne);
+    changed.push(ne.id);
+  }
+
+  return { doc: d, changed, newId: newShot.id };
+}

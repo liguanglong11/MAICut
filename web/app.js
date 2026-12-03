@@ -93,6 +93,19 @@ function renderTimeline() {
     b.style.width = `${(s.durationInFrames / total) * 100}%`;
     b.textContent = cardText(s);
     b.title = `${s.id} · ${durSec(s)}s`;
+    b.draggable = true;
+    b.addEventListener('dragstart', (e) => {
+      state.dragId = s.id;
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    b.addEventListener('dragover', (e) => e.preventDefault());
+    b.addEventListener('drop', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!state.dragId || state.dragId === s.id) return;
+      timelineCmd('reorder', { itemId: state.dragId, toIndex: shots().indexOf(s) });
+      state.dragId = null;
+    });
     b.addEventListener('click', (e) => {
       e.stopPropagation();
       selectShot(s);
@@ -306,6 +319,11 @@ function bindTimeline() {
       atFrame: s.from + s.durationInFrames,
       item: { type: 'composite', track: 't_video', from: 0, durationInFrames: 60, kind: 'bigword', params: { lines: [{ text: '新卡片' }] } },
     });
+  });
+  $('#dupBtn').addEventListener('click', () => {
+    const s = state.selected;
+    if (!s) return toast('先选一个镜头');
+    return timelineCmd('duplicate', { itemId: s.id });
   });
   $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
 }
