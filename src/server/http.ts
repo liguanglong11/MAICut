@@ -29,6 +29,7 @@ import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { createProject } from '../pipeline/new-project.js';
+import { exportJianying } from '../export/draft.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -262,6 +263,24 @@ export function createApiServer() {
           return json(res, 200, { buckets, peaks });
         } catch (err: any) {
           return json(res, 500, { code: 'WAVE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mJy = path.match(/^\/api\/doc\/([^/]+)\/export\/jianying$/);
+      if (mJy && req.method === 'POST') {
+        const e = getDoc(mJy[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        try {
+          const r = await exportJianying(mJy[1], e.doc);
+          res.writeHead(200, {
+            'Content-Type': 'application/zip',
+            'Content-Disposition': `attachment; filename="${r.name}"`,
+            'Content-Length': String(r.zip.length),
+            'X-Draft-Stats': JSON.stringify(r.stats),
+          });
+          return res.end(r.zip);
+        } catch (err: any) {
+          return json(res, 500, { code: 'JY_EXPORT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
       }
 

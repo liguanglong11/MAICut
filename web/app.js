@@ -1109,6 +1109,26 @@ $('#newGo').addEventListener('click', createNewProject);
 $('#helpBtn').addEventListener('click', () => openHelp(true));
 $('#helpClose').addEventListener('click', () => openHelp(false));
 $('#helpModal').addEventListener('click', (e) => { if (e.target.id === 'helpModal') openHelp(false); });
+$('#jyBtn').addEventListener('click', async () => {
+  const btn = $('#jyBtn');
+  btn.disabled = true;
+  toast('正在生成剪映草稿…');
+  try {
+    const r = await fetch(`/api/doc/${state.id}/export/jianying`, { method: 'POST' });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? `HTTP ${r.status}`);
+    const blob = await r.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${state.id}-jianying.zip`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('剪映草稿已下载（解压后放入剪映草稿目录）');
+  } catch (e) {
+    toast(`导出失败：${e.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+});
 $('#verBtn').addEventListener('click', openVersions);
 $('#verClose').addEventListener('click', () => ($('#verModal').hidden = true));
 $('#verModal').addEventListener('click', (e) => { if (e.target.id === 'verModal') $('#verModal').hidden = true; });
