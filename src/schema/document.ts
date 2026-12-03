@@ -187,6 +187,9 @@ const TextStyle = z.object({
   color: z.string().default('#FFFFFF'),
   align: z.enum(['left', 'center', 'right']).default('center'),
   maxLines: z.number().int().min(1).max(4).default(2),
+  /** 描边宽度（相对短边，0 = 无） */
+  strokePct: z.number().min(0).max(0.02).default(0),
+  strokeColor: z.string().default('#000000'),
 });
 
 const TextItem = ItemBase.extend({

@@ -41,12 +41,13 @@ describe('剪映草稿', () => {
   it('双语字幕带样式进草稿', () => {
     const d = doc();
     d.items[2].cues = [{ from: 0, to: 3, text: '第一句', textEn: 'First line' }];
-    d.items[2].style = { sizePct: 0.07, color: '#FF0000', align: 'left' };
+    d.items[2].style = { sizePct: 0.07, color: '#FF0000', align: 'left', strokePct: 0.005, strokeColor: '#000000' };
     const { shots } = buildCfg(d);
     expect(shots[0].narration).toBe('第一句');
     expect(shots[0].narrationEn).toBe('First line');
     expect(shots[0].subSize).toBe(Math.round(0.07 * 1080));
     expect(shots[0].subColor).toBe('#FF0000');
+    expect(shots[0].subStroke).toBeCloseTo(0.005 * 1080);
   });
 
   it('黑底占位也能生成 PNG', () => {

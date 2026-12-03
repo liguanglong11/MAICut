@@ -150,6 +150,9 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
           color: String(style?.color ?? '#ffffff'),
           textAlign: (style?.align as any) ?? 'center',
           textShadow: '0 2px 8px rgba(0,0,0,0.9)',
+          ...(Number(style?.strokePct ?? 0) > 0
+            ? { WebkitTextStroke: `${(Number(style.strokePct) * S).toFixed(1)}px ${style.strokeColor ?? '#000000'}` }
+            : {}),
         }}
       >
         <div>{cue.text}</div>

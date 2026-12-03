@@ -365,7 +365,7 @@ async function build(cfg, opts = {}) {
     return m;
   }
 
-  function textMat(text, sizeJy, color, bold, align, bg) {
+  function textMat(text, sizeJy, color, bold, align, bg, stroke) {
     const c = {
       styles: [{
         fill: {
@@ -373,7 +373,10 @@ async function build(cfg, opts = {}) {
           content: { render_type: 'solid', solid: { alpha: 1.0, color: [color[0], color[1], color[2]] } },
         },
         range: [0, String(text).length],
-        size: sizeJy, bold: !!bold, italic: false, underline: false, strokes: [],
+        size: sizeJy, bold: !!bold, italic: false, underline: false,
+        strokes: stroke && stroke.width > 0
+          ? [{ content: { render_type: 'solid', solid: { alpha: 1.0, color: stroke.color } }, width: stroke.width }]
+          : [],
       }],
       text: String(text),
     };
@@ -590,9 +593,9 @@ async function build(cfg, opts = {}) {
     seg.extra_material_refs.push(m.id);
   }
 
-  function addText(track, text, st, dur, { size, color, bold, align, x, y, intro, bg }) {
+  function addText(track, text, st, dur, { size, color, bold, align, x, y, intro, bg, stroke }) {
     if (!text || dur <= 0.05) return null;
-    const m = textMat(text, px2size(size, H), color, bold, align, bg);
+    const m = textMat(text, px2size(size, H), color, bold, align, bg, stroke);
     const seg = baseSeg(track, m, st * SEC, dur * SEC);
     seg.clip = {
       alpha: 1.0, flip: { horizontal: false, vertical: false }, rotation: 0.0,
@@ -688,6 +691,9 @@ async function build(cfg, opts = {}) {
       const color = hexRgb(s.subColor || subStyle.color || '#ffffff');
       const align = s.subAlign === 'left' ? 0 : s.subAlign === 'right' ? 2 : 1;
       const y = -(1 - 2 * bn);
+      const stroke = Number(s.subStroke) > 0
+        ? { width: Number(s.subStroke) / Math.max(1, size), color: hexRgb(s.subStrokeColor || '#000000') }
+        : null;
       if (nar) addText(tt, nar, st, dur, {
         size,
         color,
@@ -695,6 +701,7 @@ async function build(cfg, opts = {}) {
         align,
         x: 0, y,
         intro: subStyle.in || 'slideUp',
+        stroke,
         bg: subStyle.bg
           ? {
             color: subStyle.bgColor || '#000000',
@@ -713,6 +720,7 @@ async function build(cfg, opts = {}) {
           x: 0, y: y - dy,
           intro: subStyle.in || 'slideUp',
           bg: null,
+          stroke,
         });
       }
     }
