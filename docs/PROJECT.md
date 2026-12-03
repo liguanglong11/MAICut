@@ -117,6 +117,7 @@
 | P1-5 | 用 eval 工具打分 | 基线可对比 | ☑ plan.mp4 得 **86 分**（visual 100 / encoding 71，静态卡片码率低属误判） |
 | P1-6 | **去气口 + 违规词** | 规则为主，LLM 只消歧 | ☑ `src/text/fillers.ts` + `src/compliance/banned.ts` + `adjudicate.ts`；`scripts/qa-text.ts`；68 测试 |
 | P1-7 | **逐句配音 + 音轨 + 响度归一** | 画面时长 = 配音时长；-14 LUFS | ☑ `src/tts/qwen.ts` + `tts-sentences.ts` + `plan-from-vo.ts` + Film 音轨 + `loudnorm.ts`；评测 91 分 |
+| P1-11 | **16:9 画幅验证** | 横屏能排能渲能出片 | ☑ 1920×1080 / 263 帧 / 8.8s / QC SSIM 1.0 / 评测 **91 分**；`src/render/layout.ts` 抽出版式（横屏卡文 0.155S vs 竖屏 0.13S）；5 条版式测试 |
 | P1-10 | **合规/去气口接入管线** | 生成时自动体检；渲染前拦 | ☑ `src/compliance/gate.ts`：扫字幕+卡文；`POST/PATCH` 返回 compliance；`POST /api/render` 遇 block 返回 **422 COMPLIANCE_BLOCK**（可 force）；plan CLI block 退出 1；修「第一，」序数误报 |
 | P1-9 | **文档持久化 + 版本快照** | 重启不丢、可回溯 | ☑ `data/docs/<id>.json` + `data/history/<id>/v<n>.json`（保留 20 版）；原子写；坏文件跳过；`GET /api/doc/:id/versions`；80 测试 |
 | P1-8 | **画面层：B-roll 背景** | 竖屏素材匹配 + 压暗保可读 | ☑ `assets/{catalog,match,semantic,embed}.ts` + `attach-broll.ts`；**语义匹配**（qwen embedding + 场景先验，cos 0.41–0.57）+ 角色兜底；抽帧背景 + 烘焙压暗 |

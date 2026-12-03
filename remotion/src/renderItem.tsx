@@ -1,4 +1,5 @@
 import React from 'react';
+import { cardFontSize } from '../../src/render/layout';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
 /**
@@ -16,7 +17,7 @@ export const Bigword: React.FC<{ params: Params; accent?: string }> = ({ params,
   const opacity = interpolate(p, [0, 1], [0, 1]);
 
   const lines: Array<{ text: string; color?: string }> = params.lines ?? [{ text: String(params.text ?? '') }];
-  const size = lines.length >= 3 ? 0.085 : lines.length === 2 ? 0.105 : 0.13;
+  const size = cardFontSize(lines.length, { width, height }) / Math.min(width, height);
 
   return (
     <AbsoluteFill style={{ backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center' }}>
