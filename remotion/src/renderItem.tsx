@@ -397,6 +397,7 @@ export const Broll: React.FC<{ params: Params }> = ({ params }) => {
         src={staticFile(src)}
         muted
         startFrom={startFrom}
+        playbackRate={Number(params.speed ?? 1)}
         style={{ width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover', filter: `brightness(${(1 - Number(params.dim ?? 0.3)).toFixed(2)})` }}
       />
     </AbsoluteFill>

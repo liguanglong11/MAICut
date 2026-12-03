@@ -297,6 +297,8 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     fit: z.enum(['cover', 'contain']).default('cover'),
     dim: z.number().min(0).max(0.7).default(0.3),
     startFromSec: z.number().min(0).default(0),
+    /** 播放倍速：素材比句子短时放慢铺满（0.25–2） */
+    speed: z.number().min(0.25).max(2).default(1),
   }),
   talking: z.object({
     src: z.string().optional(),

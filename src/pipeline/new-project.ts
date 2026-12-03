@@ -68,7 +68,7 @@ const splitScript = (text: string): string[] => {
   return out;
 };
 
-export type BrollMatchFn = (text: string, index: number) => Promise<{ src: string; score: number } | null>;
+export type BrollMatchFn = (text: string, index: number) => Promise<{ src: string; score: number; durationSec?: number } | null>;
 
 export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
   const script = String(input.script ?? '').trim();
@@ -130,12 +130,12 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       return durations.get(name)!;
     };
 
-    const download = async (url: string, score: number) => {
+    const download = async (url: string, score: number, durationSec = 0) => {
       try {
         const r = await fetch(url);
         if (!r.ok) return null;
         const put = putAsset(Buffer.from(await r.arrayBuffer()), 'video', 'mp4');
-        return { src: put.src, score };
+        return { src: put.src, score, durationSec };
       } catch {
         return null;
       }
@@ -155,12 +155,12 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
         }
         const q = (await embed([text]))[0];
         const hit = semanticMatch(q, cat.items, cache, { text, wantPortrait: aspect === '9:16', minCos: 0.4 });
-        if (hit) return download(hit.item.url, hit.score);
+        if (hit) return download(hit.item.url, hit.score, hit.item.durationSec);
         return null;
       } catch (e) {
         const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, cat.items);
         if (!hit || hit.score < 0.35) return null;
-        return download(hit.item.url, hit.score);
+        return download(hit.item.url, hit.score, hit.item.durationSec);
       }
     });
 
@@ -193,7 +193,10 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
         const hit = await matchBroll(s.text, i);
         if (hit) {
           kind = 'broll';
-          params = { src: hit.src, fit: 'cover', dim: 0.3, startFromSec: 0 };
+          // 素材比句子短 → 放慢铺满（最慢 0.5x，太短仍会定格在末帧）
+          const clipSec = Number(hit.durationSec ?? 0);
+          const speed = clipSec > 0 && clipSec < dur / fps ? Math.max(0.5, +(clipSec / (dur / fps)).toFixed(2)) : 1;
+          params = { src: hit.src, fit: 'cover', dim: 0.3, startFromSec: 0, speed };
           brollCount += 1;
         }
       }

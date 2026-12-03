@@ -97,6 +97,15 @@ describe('新建项目', () => {
     expect(shots.every((s: any) => s.kind === 'talking')).toBe(true);
   });
 
+  it('素材短于句子时放慢铺满', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'talking', broll: true, script: '一。二。三。' },
+      { tts: stubTts, matchBroll: async () => ({ src: 'assets/video/x.mp4', score: 0.9, durationSec: 0.5 }) },
+    );
+    const shot = (entry.doc.items as any[]).find((i: any) => i.kind === 'broll');
+    expect(shot.params.speed).toBe(0.5);
+  });
+
   it('画中画版式带背景图', async () => {
     const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
     const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');
