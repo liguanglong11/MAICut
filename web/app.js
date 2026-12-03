@@ -950,7 +950,7 @@ async function doRender() {
   const { ok, status, body } = await api('/api/render', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ docId: state.id, voDir: 'build/vo' }),
+    body: JSON.stringify({ docId: state.id, voDir: 'build/vo', withoutCaptions: $('#noCap')?.checked === true }),
   });
 
   if (status === 422) {
@@ -1130,6 +1130,12 @@ $('#jyBtn').addEventListener('click', async () => {
   } finally {
     btn.disabled = false;
   }
+});
+$('#srtBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = `/api/doc/${state.id}/subtitles.srt`;
+  a.download = `${state.id}.srt`;
+  a.click();
 });
 $('#verBtn').addEventListener('click', openVersions);
 $('#verClose').addEventListener('click', () => ($('#verModal').hidden = true));

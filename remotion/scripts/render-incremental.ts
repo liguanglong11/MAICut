@@ -25,6 +25,7 @@ import { qcAssembly } from '../../src/render/qc.js';
 import { relayoutByTransitions } from '../../src/timeline/overlap.js';
 import { assembleWithTransitions } from '../../src/render/assemble.js';
 import { planAudioMix } from '../../src/render/audio-mix.js';
+import { stripCaptions } from '../../src/text/captions.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -44,7 +45,13 @@ async function main() {
   const outPath = arg('out');
   if (!docPath || !outPath) throw new Error('用法：--doc <json> --vo <dir> --out <mp4>');
   // 统一规范化：CLI 传原始 JSON、API 传已校验的 doc，Zod 默认值必须一致，否则指纹对不上
-  const rawDoc = validateDocument(JSON.parse(readFileSync(resolve(docPath), 'utf8')));
+  let rawDoc = validateDocument(JSON.parse(readFileSync(resolve(docPath), 'utf8')));
+  let effectiveDocPath = resolve(docPath);
+  if (process.argv.includes('--no-captions')) {
+    rawDoc = stripCaptions(rawDoc);
+    effectiveDocPath = join(cacheDir, 'doc-nocap.json');
+    writeFileSync(effectiveDocPath, JSON.stringify(rawDoc, null, 2));
+  }
   const doc: any = relayoutByTransitions(rawDoc).doc;
   const fps = doc.project?.fps ?? 30;
   const width = doc.project?.width ?? 1080;
@@ -198,7 +205,8 @@ async function main() {
   for (const c of qc.checks) console.log(`QC ${c.pass ? 'pass' : 'FAIL'} ${c.name}: ${c.detail}`);
   if (!qc.pass) {
     console.log('QC fallback -> full render');
-    const args = ['remotion/scripts/render-document.ts', '--doc', resolve(docPath), '--out', outAbs];
+    const args = ['remotion/scripts/render-document.ts', '--doc', effectiveDocPath, '--out', outAbs];
+    if (process.argv.includes('--no-captions')) args.push('--no-captions');
     if (voDir) args.push('--vo', resolve(voDir));
     execFileSync(join(ROOT, 'node_modules/.bin/tsx'), args, { cwd: ROOT, stdio: 'inherit' });
     console.log('QC fallback done');

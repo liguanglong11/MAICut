@@ -29,6 +29,7 @@ import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { applyJCut } from '../timeline/audio-cuts.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
+import { toSrt } from '../text/captions.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
@@ -300,6 +301,18 @@ export function createApiServer() {
         }
       }
 
+      const mSrt = path.match(/^\/api\/doc\/([^/]+)\/subtitles\.srt$/);
+      if (mSrt && req.method === 'GET') {
+        const e = getDoc(mSrt[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const srt = toSrt(e.doc);
+        res.writeHead(200, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${mSrt[1]}.srt"`,
+        });
+        return res.end(srt);
+      }
+
       const mJy = path.match(/^\/api\/doc\/([^/]+)\/export\/jianying$/);
       if (mJy && req.method === 'POST') {
         const e = getDoc(mJy[1]);
@@ -384,6 +397,7 @@ export function createApiServer() {
         }
         const job = enqueueRender(e.id, e.version, e.doc, {
           voDir: typeof body.voDir === 'string' ? body.voDir : undefined,
+          withoutCaptions: body.withoutCaptions === true,
         });
         return json(res, 202, { jobId: job.id, status: job.status, compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
       }

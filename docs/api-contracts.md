@@ -258,3 +258,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### J-cut（2026-12-03）
 - `POST /api/doc/:id/apply-jcut` `{ baseVersion, jcut? }`：把每句旁白起点提前 `jcut` 秒（默认 0.3），画面/字幕不动
 - `POST /api/new-project` 支持 `jcutSec`（默认 0）
+
+### 字幕/无字版（2026-12-03）
+- `GET /api/doc/:id/subtitles.srt`：按 caption cues 导出 SRT（绝对时间）
+- `POST /api/render` 支持 `withoutCaptions: true`（渲染跳过 caption 层）

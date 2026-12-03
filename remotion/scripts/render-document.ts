@@ -6,6 +6,7 @@
  *   npx tsx scripts/render-document.ts --doc /tmp/doc.plan.json --out frames/plan.mp4
  */
 import { ensureBundle } from './bundle-cache.js';
+import { stripCaptions } from '../../src/text/captions.js';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 import { existsSync, readFileSync, rmSync, mkdirSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -26,7 +27,8 @@ async function main() {
   const docPath = arg('doc');
   const out = arg('out');
   if (!docPath || !out) throw new Error('用法：--doc <json> --out <mp4>');
-  const doc = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+  const docRaw = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : docRaw;
 
   // 配音文件：--vo <dir> 里的 wav 拷进 remotion/public/vo/（staticFile 只认 public 目录）
   const voDir = arg('vo');
