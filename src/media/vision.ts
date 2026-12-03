@@ -44,7 +44,7 @@ function mar(pts: any[]): number | null {
   return Math.hypot(up.x - low.x, up.y - low.y) / w;
 }
 
-export type MouthActivity = { samples: number; detected: number; activity: number; marMean: number };
+export type MouthActivity = { samples: number; detected: number; activity: number; marMean: number; marRange: number };
 
 /** 统计一段素材里的嘴部动作（activity = MAR 标准差） */
 export async function mouthActivity(file: string, startSec: number, durSec: number, opts: { samples?: number; scale?: [number, number] } = {}): Promise<MouthActivity> {
@@ -78,7 +78,8 @@ export async function mouthActivity(file: string, startSec: number, durSec: numb
 
   const mean = values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
   const varr = values.length ? values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length : 0;
-  return { samples: n, detected, activity: +Math.sqrt(varr).toFixed(4), marMean: +mean.toFixed(4) };
+  const range = values.length ? Math.max(...values) - Math.min(...values) : 0;
+  return { samples: n, detected, activity: +Math.sqrt(varr).toFixed(4), marMean: +mean.toFixed(4), marRange: +range.toFixed(4) };
 }
 
 /** 从多个机位里选嘴部动作最明显的；样本太少返回 null */

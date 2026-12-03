@@ -38,6 +38,7 @@ POST /api/new-project { "style":"talking", "visualSpeaker":true, ... }
 - 4 句口播 + 视觉检测：**83 秒**（4 机位 × 4 句 × 4 帧推理）
 - 推荐机位记录在 `item.reason = "visual:<file>"`
 - **可控多机位验证**：双人时间交换测试 4/4 窗口判定正确，详见 `docs/reports/multicam-validation.md`
+- **真实双人对话验证**：B 站对谈视频左右裁两机位，2s 窗口下人工抽帧发现至少 2 处误判，详见 `docs/reports/real-multicam-20261203.md`；结论：真实对话需要更高采样 + 音频包络相关性
 
 ## 限制
 
