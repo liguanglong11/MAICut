@@ -383,16 +383,27 @@ export const Document = z
     }
 
     // 同轨重叠检查（D5：时间轴模型下同轨 item 不得重叠）
-    const byTrack = new Map<string, Array<{ id: string; from: number; to: number }>>();
+    const byTrack = new Map<string, Array<{ id: string; from: number; to: number; item: any }>>();
     for (const it of doc.items as any[]) {
       const arr = byTrack.get(it.track) ?? [];
-      arr.push({ id: it.id, from: it.from, to: it.from + it.durationInFrames });
+      arr.push({ id: it.id, from: it.from, to: it.from + it.durationInFrames, item: it });
       byTrack.set(it.track, arr);
     }
+    const audioTracks = new Set((doc.tracks ?? []).filter((t: any) => t.type === 'audio').map((t: any) => t.id));
     for (const [track, arr] of byTrack) {
+      // 音频轨允许重叠（交叉转场时两段配音会自然叠一点）
+      if (audioTracks.has(track)) continue;
       arr.sort((a, b) => a.from - b.from);
+      const trackType = (doc.tracks ?? []).find((t: any) => t.id === track)?.type;
       for (let i = 1; i < arr.length; i++) {
-        if (arr[i].from < arr[i - 1].to) {
+        const overlap = arr[i - 1].to - arr[i].from;
+        if (overlap <= 0) continue;
+        // 视频轨允许「转场时长内」的重叠（交叉转场）
+        const allowed =
+          trackType === 'video' && arr[i].item.transitionIn
+            ? Math.round(Number(arr[i].item.transitionIn.dur ?? 0) * fps)
+            : 0;
+        if (overlap > allowed + 1e-6) {
           ctx.addIssue({
             code: 'custom',
             message: `track ${track} 上 ${arr[i - 1].id} 与 ${arr[i].id} 重叠`,
