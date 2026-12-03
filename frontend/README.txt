@@ -1,112 +1,110 @@
 ========================================================
-AI 导演剪辑工具 · 前端源码
-打包时间：2026-12-03
-文件数：17
-解压后：2.55 MB
+MAICut · 黑绿主题前端源码
+版本：v49
+日期：2026-11-25
+文件数：38
+解压后：5.95 MB
 ========================================================
 
 一、这是什么
 
-一套纯静态前端，没有构建步骤。浏览器直接打开就能看界面。
-除了两个 .js 是打包产物，其余都是单文件 HTML —— CSS 和 JS 全部内联在 HTML 里。
+MAICut（AI 导演剪辑工具）的可点击原型前端，深色黑绿主题。
+18 个页面，纯静态，没有构建步骤 —— 双击 html 就能在浏览器打开。
 
-技术栈：原生 HTML / CSS / JavaScript。没有 React、没有 Vue、没有框架。
-页面之间靠 fetch 调后端接口，不靠前端路由。
+技术栈：原生 HTML / CSS / JavaScript，无框架、无打包、无依赖。
+每个页面是一个独立 HTML 文件，样式和脚本全部内联。
 
-一个特点需要提前说：页面文件很大（最大的 168 KB），因为样式和逻辑全写在一个文件里。
+配色一句话：黑底（#191919）+ 亮绿（#3DFF7C），按钮、强调、状态全是这个绿。
+
+二、18 个页面
+
+主流程（从进入到达成）：
+
+  choice.html        怎么开始        入口，选「文案 / 口播视频 / 录音」三条路
+  input-copy.html    创建文案生成视频   输入一段文案
+  input-video.html   我有口播视频      上传已有的口播视频
+  input-audio.html   上传口播录音      上传录音
+  script.html        AI 编排视频      脚本 + 分句 + 配音，出初稿
+  design.html        视频全局设计      画幅、字幕、配乐、风格，全局参数
+  digital.html       数字人           选形象、选音色
+  materials.html     我的素材         上传 / 管理素材
+  library.html       拆片助手         把长视频拆成镜头片段
+  mix.html           视频混剪         多段拼接
+  storyboard.html    分镜控台         核心页面：逐镜改画面、换卡、调排布
+  render-wait.html   正在出片         渲染进度
+  done.html          出好了           成片预览 + 下载
+
+辅助：
+
+  index.html         创作视频         工作台首页
+  works.html         我的作品         作品列表
+  admin-works.html   成片管理         管理后台
+  admin-jobs.html    我的作品         任务记录
+  admin-materials.html 我的作品       素材台账
+
+三、主题机制（要改颜色看这里）
+
+两套配色写在同一个 <style> 里，靠 body 的 class 切换：
+
+  <body class="dark">    黑绿（18 个页面全部默认这个）
+  <body class="light">   白底绿
+
+黑绿这套的完整色值（storyboard.html 第 768 字符附近，18 个页面完全一致）：
+
+  --bg:#191919          页面底色（近黑）
+  --panel:#212121       面板
+  --raised:#292929      浮起层
+  --hover:#262626       悬停
+  --line:#2E2E2E        分割线
+  --line2:#3C3C3C       强分割线
+  --tx:#F5F5F3          主文字（近白）
+  --tx2:#A8A8A4         次文字
+  --tx3:#6B6B67         弱文字
+  --grn:#3DFF7C         主绿（强调、状态、图标）
+  --grn-t:#3DFF7C       绿字
+  --grn-btn:#3DFF7C     按钮底
+  --grn-btn-h:#6BFF9C   按钮悬停
+  --grn-line:rgba(61,255,124,.42)   绿描边
+  --grn-soft:rgba(61,255,124,.09)   绿底纹
+  --btn:#3DFF7C         主按钮
+  --btntx:#0A0A0A       按钮上的字（黑）
+  --ok:#3DFF7C          成功态
+  --risk:#C4553F        警示
+  --blue:#529CCA        链接
+
+白底那套（body.light）主绿是 #12B764，深一档。
+
+改主题只要改这一段变量，页面结构一行不用动。
+
+四、怎么打开
+
+最简单：双击任意 html，浏览器直接打开。页面之间互相跳转（都是相对路径）。
+
+要起服务也行，任意静态服务器指到这一层目录即可，没有路由要求。
+
+注意：页面里调后端接口的部分（上传、出片、保存）在这个包里没有后端，会报接口不存在；
+界面和交互都能走，只是数据是演示数据。
+
+五、assets 里是什么
+
+  maicut-motion.css    8.0 KB   动效包（页面进出淡出、列表错峰入场）
+  maicut-motion.js     6.4 KB   动效包的 JS 部分（可整包删除，删了就回到无动效）
+  favicon.svg          256 B    站点图标
+  works_seed.json      3.4 KB   作品列表的演示数据
+  broll/manifest.json  2.0 KB   B-roll 素材索引（演示）
+  broll/thumbs.json    630 B    B-roll 缩略图索引（演示）
+  *.jpg × 14           1.3 MB   演示图片（before/after 对比图、ar_* 风格示意）
+
+六、本包不含什么
+
+  - 后端：接口服务、出片渲染、配方库
+  - 素材库：真实 B-roll（本包只有 14 张演示图）
+  - 字体：页面用系统字体（PingFang SC / 微软雅黑），不需要额外字体文件
+  - 旧版备份：v49 目录里的 backups/（各页面的 .bak 文件）没有放进来
+
+七、页面规模说明
+
+18 个页面每个 130–350 KB，看起来大，是因为样式和脚本全部内联在一个文件里。
 读的时候按 <style> / <body> / <script> 三段切，会快很多。
-
-二、目录
-
-public/
-  home.html            20 KB   「我的项目」项目列表、新建、回收站
-  intake.html         145 KB   上传素材 → 生成脚本（四类输入：文案 / 图片 / 口播视频 / 配音）
-  index.html          168 KB   可视化分镜台 v272（核心页面：左项目树、中画布、右参数）
-  templates.html       52 KB   模板库（存 / 取 / 学 镜头配方）
-  library.html         14 KB   素材池（B-roll 索引、画幅、可用性标注）
-  split.html           19 KB   拆片工位（把长视频拆成镜头片段）
-  cmp.html            3.8 KB   对比页（两版成片并排）
-  _cmp/cmp.html       3.2 KB   对比页（子目录版，同功能）
-  player.html         1.0 KB   实时预览的壳（只做挂载）
-  player.js           743 KB   预览器运行时代码（esbuild 产物，勿手改）
-  player.bundle.js    809 KB   分镜台预览器（出片同源组件 + @remotion/player，esbuild 产物，勿手改）
-  upload-chunks.js     10 KB   大文件分片上传
-  assets/live_preview.js  4.6 KB   实时预览的薄封装
-  assets/default_cfg.js   2.7 KB   默认参数（画幅、字号、时长等）
-  fonts/fonts.css     667 KB   字体声明（@font-face + unicode-range 分片，由 build_player.mjs 生成，勿手改）
-  sfx-plan-map.json   6.4 KB   音效方案映射
-  sfx-map.json        641 B    音效名映射
-
-三、怎么起
-
-前端不编译。后端是原生 Node http（没用 express），手写路由，静态文件从 public/ 目录读。
-后端监听端口取环境变量 PORT，默认 5000。
-
-把 public/ 放到任意静态服务器根目录，或者用后端起。访问路径与文件对应关系：
-
-  /                 →  home.html
-  /home.html        →  home.html
-  /intake           →  intake.html
-  /editor           →  index.html
-  /templates        →  templates.html
-  /split            →  split.html
-  /index.html       →  index.html
-  /library.html     →  library.html
-  /player.html      →  player.html
-  /cmp.html         →  cmp.html
-
-四、页面之间怎么走
-
-  home（项目列表）
-    → intake（新建，上传素材，选配方）
-      → index（分镜台：改镜头 / 换卡 / 调排布 / 重排）
-        → 出片
-          → cmp（两版并排比）
-
-五、接口依赖（前端要能用，后端必须提供这些）
-
-  GET    /api/projects              项目列表
-  POST   /api/projects              新建项目
-  DELETE /api/projects/recycle/...  回收站
-  GET    /api/avatars               数字人形象
-  POST   /api/avatars/video/chunk   形象视频分片上传
-  POST   /api/avatars/select        选形象
-  GET    /api/voices                音色列表
-  POST   /api/upload/precheck       上传前预检（去重 / 大小）
-  GET    /split                     拆片列表
-  POST   /split/learn               学习拆片结果
-  GET    /split/clips               片段
-  GET    /template/list             模板列表
-  POST   /template/save             存模板
-  POST   /template/learn            学模板
-  POST   /template/delete           删模板
-  GET    /recipe/list               配方列表
-  POST   /build                     出片（核心，在 server.js 里，本包不含）
-  GET    /public/assets/...         静态素材
-
-六、本包不含什么（有意排除）
-
-  - 后端：server.js（819 KB，Node 服务，含 /build 出片逻辑）、lib/（渲染逻辑）、config/（配方库）
-  - 素材：public/assets/ 251 MB（B-roll 图与视频）、public/fonts/ 20 MB（字体分片）、
-          public/bgm/ 13 MB（配乐）、public/broll_preset/ 12 MB、public/sfx/ 720 KB
-  - 预览器源码：02_线上服务/remotion_app/src（React 组件，player.bundle.js 的源）
-  - 依赖：node_modules
-  - 密钥：所有 .env、带 token 的配置
-
-七、读代码的三个入口
-
-  1. 想知道「界面长什么样、有哪些操作」
-     直接读 index.html 的 <body> 部分，HTML 结构就是界面结构
-
-  2. 想知道「某个按钮点了干什么」
-     在 index.html 里搜按钮文案或同名函数，一般紧跟一个 fetch
-
-  3. 想知道「预览画面怎么画出来的」
-     player.bundle.js 是打包产物，源在 02_线上服务/remotion_app/src
-
-八、已知问题（这份代码现在的状态）
-
-  - 手机端窄屏下，表格右列会被切掉（已知，未修）
-  - index.html / intake.html 里部分中文以 UTF-8 转义形式存储，直接用 cat 看是乱码，用编辑器打开正常
 
 ========================================================

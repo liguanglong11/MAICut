@@ -1,0 +1,188 @@
+/* ============================================================================
+   MAICut Motion Kit · v1.3（2026-11-19，开发Agent02 / 派工单第二波 B 节）
+   ----------------------------------------------------------------------------
+   定位：门面动效备料包。零依赖、纯 CSS 变量驱动、可整包删除（删 link + body 类即回滚）。
+   基线：02_线上服务/主链A接真_20261111/成品化_v48（15 页，六页接入见《接入说明_五页行级.md》）
+   v1.3（v48 共存改造，A2-2 视觉落地后）：
+     · 抬升/描边不再碰 box-shadow、border-color —— v48 的 .card 自带渐变底+接触影+环境影、
+       .entc:hover 自带 border-color，本包若写 box-shadow/border-color 会把它们的表面覆盖掉。
+       抬升只动 transform；描边改用 outline（不占 box-shadow 通道）。
+     · 不再对 .btn/.chip 自动加按压 —— v48 前端已实现 .btn:active{transform:scale(.97)} 并配了
+       自己的 transition，本包再写会覆盖其 120ms 曲线。按压改为显式类 .mm-press。
+     · 新增 .mm-rise-2（延迟 110ms），用于 design 左栏先入→右栏后入。
+   色/尺寸全部继承 MAICut 现有变量（--grn-line / --panel / --line2 …），本包不新增配色。
+   设计口径：
+     · 页面过渡 200ms 进入 / 120ms 离开，只动 opacity —— 不对 body 做 transform，
+       因为页面内有 position:fixed（#tst 提示条）与 position:sticky（.top/.top2），
+       整页 translate 会把它们带偏；「slide-up」只用于内容块（.mm-rise）。
+     · 一切动效 ≤250ms，无滚动驱动、无无限循环、无延迟链，不拖节奏。
+     · prefers-reduced-motion: reduce 时全部降级为「无动画、终态直出」。
+   ============================================================================ */
+
+/* ---------- 1. 变量（可被页面 :root 覆盖） ---------- */
+:root,
+.maicut-motion {
+  /* 时长 */
+  --mm-dur-page-in: 200ms;   /* 页面进入（区间 150-250） */
+  --mm-dur-page-out: 120ms;  /* 页面离开 */
+  --mm-dur-rise: 220ms;      /* 内容块上浮入场 */
+  --mm-dur-hover: 140ms;     /* hover 抬升 */
+  --mm-dur-press: 90ms;      /* 按压反馈 */
+  /* 曲线 */
+  --mm-ease-out: cubic-bezier(.22, .61, .36, 1);
+  --mm-ease-in: cubic-bezier(.4, 0, 1, 1);
+  /* 位移 / 缩放 */
+  --mm-lift-y: -2px;         /* 卡片抬升距离（≥3px 会显得飘，勿调大） */
+  --mm-press-s: .97;         /* 按钮按压缩放 */
+  --mm-rise-y: 8px;          /* 内容块入场位移 */
+  /* 阴影：v1.3 起抬升/按压不再写 box-shadow（v48 卡片自带阴影，覆盖会毁表面）。
+     两个变量仅为兼容 v1.2 及以前的引用保留，已无规则使用。 */
+  --mm-shadow-lift: 0 8px 22px rgba(0, 0, 0, .34), 0 1px 0 rgba(255, 255, 255, .05) inset;
+  --mm-shadow-press: 0 1px 2px rgba(0, 0, 0, .25);
+  --mm-ring-color: var(--grn-line, rgba(61, 255, 124, .42));  /* 大卡描边（v1.3 起用 outline，不占 box-shadow） */
+  /* 列表错峰 */
+  --mm-stagger-step: 28ms;
+  --mm-stagger-max: 12;      /* 第 13 个起不再加延迟，避免长列表尾巴拖沓 */
+}
+
+body.light {
+  --mm-shadow-lift: 0 8px 20px rgba(0, 0, 0, .10), 0 1px 0 rgba(0, 0, 0, .03) inset;
+  --mm-shadow-press: 0 1px 2px rgba(0, 0, 0, .08);
+}
+
+/* ---------- 2. 页面过渡（纯 CSS 进入 + JS 离开，见 maicut-motion.js） ---------- */
+
+/* 进入：body 带 maicut-motion 即自动播放，无需 JS、无首屏闪白 */
+body.maicut-motion {
+  animation: mm-page-in var(--mm-dur-page-in) var(--mm-ease-out) both;
+}
+
+/* 离开：JS 给 <html> 挂 mm-leave，下一帧再跳转 */
+html.mm-leave body {
+  opacity: 0;
+  transition: opacity var(--mm-dur-page-out) var(--mm-ease-in);
+}
+
+@keyframes mm-page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- 3. 内容块入场：上浮（slide-up） ---------- */
+.mm-rise {
+  /* fill-mode 用 backwards 不用 both：both 会让终帧 transform:none 一直压着，
+     同一元素又挂 mm-lift 时 hover 抬升就失效了 */
+  animation: mm-rise var(--mm-dur-rise) var(--mm-ease-out) backwards;
+}
+
+@keyframes mm-rise {
+  from { opacity: 0; transform: translateY(var(--mm-rise-y)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 二级入场：晚 110ms 上浮（design 左画框先立 → 右参数区后展开） */
+.mm-rise-2 { animation-delay: 110ms; }
+
+/* 列表错峰：容器加 data-mm-stagger，JS 给命中子项打 .mm-stagger-item 并写 --mm-i（0..11）。
+   v1.3：选择器从「所有直接子项」收窄到 .mm-stagger-item —— 避免分隔条/装饰节点混进序号。 */
+.mm-stagger-item {
+  /* 同上：backwards —— 错峰元素常常同时是 mm-lift 卡片，终帧不许霸占 transform */
+  animation: mm-rise var(--mm-dur-rise) var(--mm-ease-out) backwards;
+  animation-delay: calc(var(--mm-i, 0) * var(--mm-stagger-step));
+}
+
+/* ---------- 4. 卡片 hover 抬升 ---------- */
+.mm-lift {
+  /* 只动 transform 的位移；box-shadow 归 v48 前端（.card 自带渐变影，写 shadow 会整条盖掉）。
+     border-color 仍列进 transition 且沿用前端的 150ms —— 本类会覆盖 .entc 自带的
+     `transition:border-color .15s`，不把它带上，前端的 hover 绿边就会变成硬切。 */
+  transition:
+    transform var(--mm-dur-hover) var(--mm-ease-out),
+    border-color .15s ease;
+  will-change: auto;
+}
+.mm-lift:hover {
+  transform: translateY(var(--mm-lift-y));
+  will-change: transform;
+}
+.mm-lift:active {
+  transform: translateY(0) scale(.995);
+  transition-duration: var(--mm-dur-press);
+}
+
+/* 大卡片（占屏 >60%）不要抬升，用描边高亮代替。
+   v1.3：用 outline 而非 box-shadow —— v48 的 .card 自带 box-shadow，写 box-shadow 会把卡面阴影整条盖掉。
+   outline 不占布局、跟随 border-radius（Chrome 94+），负 offset 让描边压在卡内沿。 */
+.mm-ring {
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color var(--mm-dur-hover) var(--mm-ease-out);
+}
+.mm-ring:hover {
+  outline-color: var(--mm-ring-color);
+}
+
+/* 触屏设备不做 hover 位移（避免点击后卡在抬起态） */
+@media (hover: none) {
+  .mm-lift:hover { transform: none; }
+  .mm-lift:active { transform: scale(.995); }
+}
+
+/* ---------- 5. 按压反馈：显式类 .mm-press ----------
+   v1.3：不再自动套 .btn/.chip —— v48 前端已在 .btn:active 做了 scale(.97) 并配了
+   transition(background/border/color .16s + transform .12s)，本包再写会整条覆盖它的曲线。
+   需要按压反馈的非 .btn 元素（.pickcard、.entc 导航卡）挂 .mm-press 即可。 */
+.mm-press {
+  /* 同上：把前端的 border-color 150ms 一起带上，避免覆盖 .entc 的 hover 过渡 */
+  transition:
+    transform var(--mm-dur-press) var(--mm-ease-out),
+    border-color .15s ease;
+}
+.mm-press:active {
+  transform: scale(var(--mm-press-s));
+}
+
+/* ---------- 6. 工具类（可选） ---------- */
+.mm-fade { animation: mm-fade var(--mm-dur-rise) var(--mm-ease-out) both; }
+@keyframes mm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.mm-fast { --mm-dur-rise: 150ms; --mm-dur-hover: 100ms; }
+.mm-slow { --mm-dur-rise: 250ms; --mm-dur-hover: 180ms; }
+
+/* 逃生门：任何容器加 mm-off 即整块不动 */
+.mm-off,
+.mm-off * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* ---------- 7. 降级：系统要求减少动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.maicut-motion,
+  html.mm-leave body {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+  .mm-rise,
+  .mm-fade,
+  .mm-stagger-item {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .mm-lift,
+  .mm-ring,
+  .mm-press {
+    transition: none !important;
+  }
+  .mm-lift:hover,
+  .mm-lift:active,
+  .mm-press:active {
+    transform: none !important;
+  }
+  .mm-ring {
+    outline-color: transparent !important;
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$comment": "作品列表离线展示数据（引擎未连接时页面用这份铺行）。字段：status=行状态(run/ok/draft/arc)，tagColor=标签色(grn/risk)，href=点击去向。type=notice 的是展开式说明块，非数据行。",
+  "rows": [
+    {
+      "status": "run",
+      "img": "assets/ar_scene.jpg",
+      "title": "小度 AR · 一个人拍出团队大片 · 6 镜",
+      "tag": "渲染中 73%",
+      "tagColor": "grn",
+      "meta": "第 4 镜在画 · 1,840 / 2,520 帧",
+      "action": "看进度",
+      "href": "render-wait.html"
+    },
+    {
+      "status": "run",
+      "img": "assets/ar_light.jpg",
+      "title": "小度 AR · 只重出第 4 镜",
+      "tag": "排队中 · 第 2 位",
+      "tagColor": "grn",
+      "meta": "前面那条渲完自动开始",
+      "action": "看进度",
+      "href": "render-wait.html?m=patch"
+    },
+    {
+      "status": "ok",
+      "img": "assets/ar_low.jpg",
+      "title": "小度 AR · 灯光版 · 6 镜",
+      "tag": "已出片",
+      "tagColor": "grn",
+      "meta": "6 镜 · 44 秒 · 质检 96 · 昨天",
+      "action": "看成片",
+      "href": "done.html"
+    },
+    {
+      "type": "notice",
+      "id": "failbox",
+      "note": "<b>挂在「生图回填」</b>，第 5 镜的图没回来（模型超时）。",
+      "actions": [
+        {
+          "cls": "btn pri sm",
+          "href": "render-wait.html?m=patch",
+          "text": "只重出第 5 镜（约 1 分钟）"
+        },
+        {
+          "cls": "btn gh sm",
+          "href": "render-wait.html",
+          "text": "整条重来"
+        },
+        {
+          "cls": "btn gh sm",
+          "href": "script.html",
+          "text": "回视频脚本改文案"
+        }
+      ]
+    },
+    {
+      "status": "ok",
+      "img": "assets/ar_vertical.jpg",
+      "title": "小度 AR · 一个人拍出团队大片",
+      "tag": "已出片",
+      "tagColor": "grn",
+      "meta": "6 镜 · 42 秒 · 质检 99 · 今天 14:20",
+      "action": "看成片",
+      "href": "done.html"
+    },
+    {
+      "status": "ok",
+      "img": "assets/ar_multi.jpg",
+      "title": "小度 AR · 竖屏版",
+      "tag": "已出片",
+      "tagColor": "grn",
+      "meta": "6 镜 · 42 秒 · 质检 97 · 昨天",
+      "action": "看成片",
+      "href": "done.html"
+    },
+    {
+      "status": "draft",
+      "img": "assets/ar_multi.jpg",
+      "title": "小度 AR · 一个人拍出团队大片 · 改版",
+      "tag": "草稿",
+      "meta": "6 镜 · 42 秒 · 9:16 · 停在分镜控台第 4 镜 · 3 小时前",
+      "action": "继续",
+      "href": "storyboard.html?shot=4"
+    },
+    {
+      "status": "draft",
+      "img": "assets/ar_light.jpg",
+      "title": "小度 AR · 灯光加长版",
+      "tag": "草稿",
+      "meta": "6 镜 · 48 秒 · 9:16 · 停在第 2 镜 · 昨天",
+      "action": "继续",
+      "href": "storyboard.html?shot=2"
+    },
+    {
+      "status": "draft",
+      "img": "assets/ar_low.jpg",
+      "title": "小度 AR · 换场景 · 横屏",
+      "tag": "草稿",
+      "meta": "6 镜 · 36 秒 · 16:9 · 停在输入文案，两版还没选 · 2 天前",
+      "action": "继续",
+      "href": "input-copy.html"
+    },
+    {
+      "status": "arc",
+      "img": "assets/ar_prop.jpg",
+      "title": "小度 AR · 旧版",
+      "tag": "已归档",
+      "meta": "归档不会删，随时能恢复",
+      "action": "看",
+      "href": "done.html"
+    }
+  ]
+}

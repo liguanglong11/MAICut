@@ -1,0 +1,15 @@
+{
+  "$comment": "随包素材清单（离线兜底）：mix / materials 两页在拿不到引擎 /api/assets 时读这份。thumbUrl 指向 assets/ 下的本地缩略图。",
+  "items": [
+    { "id": "broll_001", "name": "客厅 · 明亮",       "durationSec": 6, "thumbUrl": "assets/after_living.jpg",  "domain": "家居", "tags": ["客厅", "明亮", "改造后"] },
+    { "id": "broll_002", "name": "厨房 · 旧",         "durationSec": 5, "thumbUrl": "assets/before_kitchen.jpg","domain": "家居", "tags": ["厨房", "旧", "改造前"] },
+    { "id": "broll_003", "name": "卧室 · 暖光",       "durationSec": 6, "thumbUrl": "assets/after_bed.jpg",     "domain": "家居", "tags": ["卧室", "暖光", "改造后"] },
+    { "id": "broll_004", "name": "卧室 · 暗调",       "durationSec": 5, "thumbUrl": "assets/before_bed.jpg",    "domain": "家居", "tags": ["卧室", "暗调", "改造前"] },
+    { "id": "broll_005", "name": "卫生间 · 浅色大板", "durationSec": 5, "thumbUrl": "assets/after_bath.jpg",    "domain": "家居", "tags": ["卫生间", "浅色", "改造后"] },
+    { "id": "broll_006", "name": "卫生间 · 深灰",     "durationSec": 5, "thumbUrl": "assets/before_bath.jpg",   "domain": "家居", "tags": ["卫生间", "深灰", "改造前"] },
+    { "id": "broll_007", "name": "出镜人像 · 近景",   "durationSec": 8, "thumbUrl": "assets/ar_avatar.jpg",     "domain": "人物", "tags": ["人像", "口播"] },
+    { "id": "broll_008", "name": "竖屏口播",           "durationSec": 8, "thumbUrl": "assets/ar_vertical.jpg",   "domain": "人物", "tags": ["人像", "竖屏"] },
+    { "id": "broll_009", "name": "虚实场景",           "durationSec": 6, "thumbUrl": "assets/ar_scene.jpg",      "domain": "场景", "tags": ["科技", "场景"] },
+    { "id": "broll_010", "name": "影棚全景",           "durationSec": 6, "thumbUrl": "assets/ar_multi.jpg",      "domain": "场景", "tags": ["影棚", "拍摄"] }
+  ]
+}
