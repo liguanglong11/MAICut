@@ -149,6 +149,7 @@
 | **镜型补齐** | 17/18 种 | ☑ 仅剩 talking/pip（需视频素材）；RENDERER_VERSION r.6 |
 | **排镜按形态选型** | 数字/对比/清单/步骤/公式自动选镜型 | ☑ `src/plan/shape.ts`：两个数字→chart、单数字→stat、不是…而是→compare、步骤→timeline、序数→slide、等号→formula；识别不了回退角色默认 |
 | **片头/片尾模板** | 一键插入 title 镜型（可改标题） | ☑ `src/templates/title.ts` + `add-template` 命令 + 分镜台按钮 |
+| **手动切换镜型** | 分镜台下拉换 kind，自动推导合法默认参数 | ☑ `src/timeline/kind.ts` + `set-kind` 命令；17 种可选；有背景才能切 still_kenburns |
 | **播放与快捷键** | 空格播放/暂停、Delete 删除选中、Ctrl/⌘+Z 撤销、S 切开、D 复制、Esc 停止 | ☑ 播放按 30fps 推进播放头并逐镜切换预览 |
 | **时间轴编辑 v1** | 切开/波纹删除/插入/撤销/排序/复制/**多选批量** | ☑ `src/timeline/edit.ts` + 8 个命令接口；支持 Ctrl/Shift 多选、批量删除/复制 |
 | 时间轴拖拽/播放头 | 10 分钟连续编辑不卡 | ☑ 时间轴条（比例块 + 播放头），点击/拖动定位，在播放头切开 |

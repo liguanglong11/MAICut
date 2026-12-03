@@ -21,6 +21,7 @@ import { serveWeb } from './static.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc } from './store.js';
 import { addTemplate } from '../templates/title.js';
+import { changeKind } from '../timeline/kind.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -99,7 +100,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|set-kind)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -121,6 +122,10 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'set-kind') {
+            const r = changeKind(e.doc, String(body.itemId ?? ''), String(body.kind ?? ''), body.params);
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'add-template') {

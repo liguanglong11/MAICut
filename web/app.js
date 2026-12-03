@@ -1,6 +1,8 @@
 /* MAICut 分镜台（v1）：直接吃 document，不引入第二套模型 */
 'use strict';
 
+const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns'];
+
 const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0 };
 
 const $ = (s) => document.querySelector(s);
@@ -167,8 +169,18 @@ function renderShots() {
     input.addEventListener('focus', () => selectShot(s));
     input.addEventListener('change', () => editCard(s, input.value));
     mid.appendChild(input);
-    const kind = el('div', 'kind', s.kind);
-    mid.appendChild(kind);
+    const ksel = el('select', 'kind-sel');
+    for (const k of KINDS) {
+      const o = el('option', null, k);
+      o.value = k;
+      ksel.appendChild(o);
+    }
+    ksel.value = s.kind;
+    ksel.addEventListener('change', async (e) => {
+      selectShot(s);
+      await timelineCmd('set-kind', { itemId: s.id, kind: e.target.value }, { requireSelection: false });
+    });
+    mid.appendChild(ksel);
     row.appendChild(mid);
     row.appendChild(el('div', 'dur', `${durSec(s)}s`));
 

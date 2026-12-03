@@ -216,3 +216,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### `POST /api/doc/:id/add-template`（2026-12-03）
 `{ baseVersion, position: 'head'|'tail', title?, kicker?, durationSec? }`
 插入 title 镜型：head 插到 0（整体右移），tail 追加到总时长之后。
+
+### `POST /api/doc/:id/set-kind`（2026-12-03）
+`{ baseVersion, itemId, kind, params? }`
+切换 composite 镜头的 kind；不传 params 时按当前卡文推导合法默认参数（chart/slide/timeline 等）。`still_kenburns` 需要该镜有背景图。
