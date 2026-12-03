@@ -54,9 +54,18 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       }
     };
     let narration = '';
+    let narrationEn = '';
+    let subSize = 0;
+    let subColor = '#ffffff';
     for (const c of caps) {
       if (c.from < s.from + s.durationInFrames && c.from + c.durationInFrames > s.from) {
         narration += (c.cues ?? []).map((q: any) => q.text ?? '').join('，');
+        if (c.bilingual !== false) {
+          narrationEn += (c.cues ?? []).filter((q: any) => q.bilingual !== false).map((q: any) => q.textEn ?? '').filter(Boolean).join(' ');
+        }
+        const st = c.style ?? {};
+        subSize = Math.round(Number(st.sizePct ?? 0.06) * Math.min(W, H));
+        subColor = String(st.color ?? '#ffffff');
       }
     }
     const fp = shotFingerprint(doc as any, s.id);
@@ -65,13 +74,17 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       const name = `shot_${i}.mp4`;
       assets[name] = require('node:fs').readFileSync(clip);
       const dim = probeDims(clip);
-      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height, narration: narration.trim() });
+      shotCfg.push({
+      id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height,
+      narration: narration.trim(), narrationEn: narrationEn.trim(),
+      subSize: subSize, subColor: subColor,
+    });
     } else {
       const img = `shot_${i}.png`;
       warnings.push(`镜头 ${s.id} 无缓存片段，用黑底占位（先出片一次再导出更佳）`);
       const cv = new Canvas(W, H);
       assets[img] = cv.toPNG();
-      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), zoom0: 1, zoom1: 1.02 });
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), subSize, subColor, zoom0: 1, zoom1: 1.02 });
     }
   });
 
@@ -97,7 +110,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
     global: {
       accent: '#3DFF7C',
       transition: { type: 'fade', dur: 0.4 },
-      subtitle: { size: 34, bottomNorm: 0.06, color: '#ffffff', bold: true, in: 'slideUp' },
+      subtitle: { size: Math.round(0.06 * Math.min(W, H)), bottomNorm: 0.075, color: '#ffffff', bold: true, in: 'slideUp' },
     },
     shots: shotCfg,
     audio,

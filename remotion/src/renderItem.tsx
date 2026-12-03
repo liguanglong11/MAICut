@@ -130,7 +130,7 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
 };
 
 /** 字幕：底部安全区内单行/两行 */
-export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean }> = ({ cues, accent = '#3DFF7C', bilingual = true }) => {
+export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean; style?: any }> = ({ cues, accent = '#3DFF7C', bilingual = true, style }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
@@ -143,12 +143,12 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
       <div
         style={{
           maxWidth: '84%',
-          textAlign: 'center',
           fontFamily: 'sans-serif',
           fontWeight: 700,
-          fontSize: (en ? 0.055 : 0.06) * S,
+          fontSize: (en ? 0.055 : Number(style?.sizePct ?? 0.06)) * S,
           lineHeight: 1.25,
-          color: '#ffffff',
+          color: String(style?.color ?? '#ffffff'),
+          textAlign: (style?.align as any) ?? 'center',
           textShadow: '0 2px 8px rgba(0,0,0,0.9)',
         }}
       >

@@ -681,14 +681,19 @@ async function build(cfg, opts = {}) {
 
     // ---- 字幕
     const nar = String(s.narration || '').trim();
-    if (nar) {
+    const narEn = String(s.narrationEn || '').trim();
+    if (nar || narEn) {
       const bn = Math.max(0.10, Number(subStyle.bottomNorm) || 0.06);
-      addText(tt, nar, st, dur, {
-        size: Number(subStyle.size) || 34,
-        color: hexRgb(subStyle.color || '#ffffff'),
+      const size = Number(s.subSize) || Number(subStyle.size) || 34;
+      const color = hexRgb(s.subColor || subStyle.color || '#ffffff');
+      const align = s.subAlign === 'left' ? 0 : s.subAlign === 'right' ? 2 : 1;
+      const y = -(1 - 2 * bn);
+      if (nar) addText(tt, nar, st, dur, {
+        size,
+        color,
         bold: subStyle.bold !== false,
-        align: 1,
-        x: 0, y: -(1 - 2 * bn),
+        align,
+        x: 0, y,
         intro: subStyle.in || 'slideUp',
         bg: subStyle.bg
           ? {
@@ -698,6 +703,18 @@ async function build(cfg, opts = {}) {
           }
           : null,
       });
+      if (narEn) {
+        const dy = (size * 0.72 + 10) / (H / 2.0);
+        addText(tt, narEn, st, dur, {
+          size: size * 0.7,
+          color: hexRgb(s.subColorEn || '#E6E6E0'),
+          bold: false,
+          align,
+          x: 0, y: y - dy,
+          intro: subStyle.in || 'slideUp',
+          bg: null,
+        });
+      }
     }
 
     // ---- 卡片
