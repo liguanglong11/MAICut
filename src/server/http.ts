@@ -30,6 +30,7 @@ import { applyJCut } from '../timeline/audio-cuts.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { toSrt } from '../text/captions.js';
+import { findCueAt, setCueBilingual } from '../text/bilingual.js';
 import { translateBatch } from '../text/translate.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
@@ -151,7 +152,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -175,6 +176,15 @@ export function createApiServer() {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
             next = r.doc;
             changed = r.changed;
+          } else if (cmd === 'toggle-bilingual') {
+            const shot = (e.doc.items as any[]).find((i) => i.id === String(body.shotId ?? ''));
+            if (!shot) return json(res, 400, { code: 'NO_SHOT', error: '找不到镜头' });
+            const hit = findCueAt(e.doc, shot.from);
+            if (!hit) return json(res, 400, { code: 'NO_CUE', error: '该镜头没有字幕句' });
+            const r = setCueBilingual(e.doc, hit.captionId, hit.cueIndex, !hit.bilingual);
+            next = r.doc;
+            changed = r.changed;
+            (next as any)._toggled = !hit.bilingual;
           } else if (cmd === 'apply-jcut') {
             const r = applyJCut(e.doc, body.jcut != null ? Number(body.jcut) : 0.3);
             next = r.doc;

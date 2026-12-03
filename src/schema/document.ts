@@ -202,6 +202,8 @@ const Cue = z
     text: z.string(),
     /** 英文字幕（双语导出用） */
     textEn: z.string().optional(),
+    /** 这一句是否显示英文（默认显示） */
+    bilingual: z.boolean().default(true),
     words: z
       .array(
         z.object({

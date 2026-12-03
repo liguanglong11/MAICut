@@ -137,7 +137,7 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
   const t = f / fps;
   const cue = cues.find((c) => t >= c.from && t < c.to);
   if (!cue) return null;
-  const en = bilingual ? String(cue.textEn ?? '').trim() : '';
+  const en = bilingual && cue.bilingual !== false ? String(cue.textEn ?? '').trim() : '';
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 0.14 * height }}>
       <div

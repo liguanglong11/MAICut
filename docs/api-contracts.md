@@ -266,3 +266,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 双语字幕（2026-12-03）
 - `POST /api/doc/:id/translate-captions` `{ baseVersion, model? }`：批量翻译字幕 → 写入 `cue.textEn`
 - `GET /api/doc/:id/subtitles.srt?lang=zh|en|both`：中文 / 英文 / 双语 SRT
+
+### 按句双语（2026-12-03）
+- `POST /api/doc/:id/toggle-bilingual` `{ baseVersion, shotId }`：切换该镜头第一句字幕的英文显示（`cue.bilingual`）
+- 渲染时 `cue.bilingual === false` 则只显示中文
