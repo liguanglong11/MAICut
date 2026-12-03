@@ -21,6 +21,7 @@ import { serveWeb } from './static.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc } from './store.js';
 import { addTemplate } from '../templates/title.js';
+import { TEMPLATES, applyTemplate } from '../templates/library.js';
 import { changeKind } from '../timeline/kind.js';
 import { renderDocStill } from './still.js';
 
@@ -76,6 +77,10 @@ export function createApiServer() {
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
 
+      if (path === '/api/templates' && req.method === 'GET') {
+        return json(res, 200, { templates: TEMPLATES.map(({ id, position, label, variant, kicker, title, durationSec }) => ({ id, position, label, variant, kicker, title, durationSec })) });
+      }
+
       // 素材台账（只读）：读 build/catalog.json（由 attach-broll 生成）
       if (path === '/api/broll' && req.method === 'GET') {
         try {
@@ -101,7 +106,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|set-kind)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -123,6 +128,10 @@ export function createApiServer() {
           let changed: string[] = [];
           if (cmd === 'split') {
             const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'apply-template') {
+            const r = applyTemplate(e.doc, String(body.templateId ?? ''), typeof body.title === 'string' ? body.title : undefined);
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'set-kind') {

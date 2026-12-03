@@ -659,14 +659,14 @@ function bindTimeline() {
     return timelineCmd('batch-duplicate', { itemIds: sel.map((s) => s.id) });
   });
   $('#headBtn').addEventListener('click', () => {
-    const title = prompt('片头标题', '标题');
-    if (title == null) return;
-    return timelineCmd('add-template', { position: 'head', title }, { requireSelection: false });
+    const id = $('#tplHead').value;
+    if (!id) return toast('先选一个片头模板');
+    return timelineCmd('apply-template', { templateId: id }, { requireSelection: false });
   });
   $('#tailBtn').addEventListener('click', () => {
-    const title = prompt('片尾标题', '谢谢观看');
-    if (title == null) return;
-    return timelineCmd('add-template', { position: 'tail', title }, { requireSelection: false });
+    const id = $('#tplTail').value;
+    if (!id) return toast('先选一个片尾模板');
+    return timelineCmd('apply-template', { templateId: id }, { requireSelection: false });
   });
   $('#undoBtn').addEventListener('click', () => timelineCmd('undo', {}));
 }
@@ -735,11 +735,32 @@ function pollJob(jobId) {
   }, 1500);
 }
 
+async function loadTemplates() {
+  try {
+    const { ok, body } = await api('/api/templates');
+    if (!ok) return;
+    const fill = (sel, position) => {
+      const box = $(sel);
+      box.innerHTML = '';
+      for (const t of body.templates.filter((x) => x.position === position)) {
+        const o = el('option', null, t.label);
+        o.value = t.id;
+        box.appendChild(o);
+      }
+    };
+    fill('#tplHead', 'head');
+    fill('#tplTail', 'tail');
+  } catch {
+    /* 模板不可用不影响编辑 */
+  }
+}
+
 /* ---------- 启动 ---------- */
 
 $('#docSelect').addEventListener('change', (e) => loadDoc(e.target.value));
 $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
+loadTemplates();
 bindTimelineDrag();
 bindKeys();
 $('#realBtn').addEventListener('click', renderRealFrame);

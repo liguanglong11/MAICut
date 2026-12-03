@@ -81,6 +81,31 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
   const { fps, width, height } = useVideoConfig();
   const S = Math.min(width, height);
   const p = spring({ frame: f, fps, config: { damping: 200 }, durationInFrames: Math.round(0.3 * fps) });
+  const variant = String(params.variant ?? 'bar');
+
+  if (variant === 'center') {
+    return (
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', opacity: p }}>
+        <div style={{ textAlign: 'center', width: '84%' }}>
+          <div style={{ fontFamily: 'sans-serif', fontSize: 0.028 * S, color: accent, letterSpacing: 8 }}>{params.kicker ?? ''}</div>
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 900, fontSize: 0.115 * S, color: '#F5F5F3', lineHeight: 1.2, marginTop: 0.02 * S }}>{params.title}</div>
+          <div style={{ width: 0.16 * S, height: 0.005 * S, background: accent, margin: `${0.035 * S}px auto 0` }} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  if (variant === 'minimal') {
+    return (
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', opacity: p }}>
+        <div style={{ textAlign: 'center', width: '80%' }}>
+          <div style={{ fontFamily: 'sans-serif', fontSize: 0.022 * S, color: '#6B6B67', letterSpacing: 12 }}>{params.kicker ?? ''}</div>
+          <div style={{ fontFamily: 'sans-serif', fontWeight: 400, fontSize: 0.1 * S, color: '#F5F5F3', lineHeight: 1.35, marginTop: 0.04 * S, letterSpacing: 2 }}>{params.title}</div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
   return (
     <AbsoluteFill style={{ backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center' }}>
       <div style={{ opacity: p, textAlign: 'left', width: '76%' }}>

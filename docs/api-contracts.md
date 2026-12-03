@@ -224,3 +224,8 @@ POST /api/doc/:id/undo           { baseVersion }
 ### `POST /api/doc/:id/still`（2026-12-03）
 `{ frame, scale? }` → 返回 `image/png`。
 按「文档版本 + 帧号」缓存（改文档即失效）；串行渲染，避免抢浏览器。首帧约 40s，命中后 0.1s。
+
+### 模板库（2026-12-03）
+- `GET /api/templates`：返回 3 个片头 + 3 个片尾模板（id/position/label/variant/kicker/title/durationSec）
+- `POST /api/doc/:id/apply-template` `{ baseVersion, templateId, title? }`：插入 title 镜型；head 插到 0，tail 追加
+- title 镜型新增 `variant: 'bar' | 'center' | 'minimal'`
