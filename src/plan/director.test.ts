@@ -48,7 +48,7 @@ describe('规则排镜', () => {
   it('六句 → 六镜，角色/镜型符合预期', () => {
     const { doc, decisions } = planDocument(six, { fps: 30 });
     expect(decisions.map((d) => d.role)).toEqual(['hook', 'point', 'evidence', 'contrast', 'transition', 'cta']);
-    expect(decisions.map((d) => d.kind)).toEqual(['bigword', 'bigword', 'stat', 'bigword', 'title', 'bigword']);
+    expect(decisions.map((d) => d.kind)).toEqual(['bigword', 'bigword', 'stat', 'compare', 'title', 'bigword']);
     expect(() => validateDocument(doc)).not.toThrow();
   });
 
@@ -73,8 +73,9 @@ describe('规则排镜', () => {
   it('对比句拆成两行，第二行用 accent', () => {
     const { doc } = planDocument(six, { fps: 30 });
     const contrast = (doc.items as any[]).find((i) => i.reason?.startsWith('contrast'));
-    expect(contrast.params.lines).toHaveLength(2);
-    expect(contrast.params.lines[1].color).toBe('accent');
+    expect(contrast.kind).toBe('compare');
+    expect(contrast.params.left.text).toBe('不是房租贵');
+    expect(contrast.params.right.text).toBe('选址错了');
   });
 
   it('同输入两次 → 完全一致的 JSON（确定性）', () => {

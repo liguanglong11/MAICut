@@ -12,7 +12,7 @@ export const ROLE_TO_KIND: Record<Role, string> = {
   hook: 'bigword',
   point: 'bigword',
   evidence: 'stat',
-  contrast: 'bigword',
+  contrast: 'compare',
   transition: 'title',
   cta: 'bigword',
 };
@@ -64,7 +64,8 @@ export function planDocument(sentences: Sentence[], opts: PlanOptions = {}): Pla
     const capWords = opts.stripFillers === false ? s.words : stripFillers(s.words).words;
     const capText = capWords.length ? capWords.map((w) => w.w).join('') : s.text;
     const { role, reason } = detectRole(capText, i);
-    const kind = ROLE_TO_KIND[role];
+    const isCompare = role === 'contrast' && capText.includes(splitWord);
+    const kind = isCompare ? 'compare' : ROLE_TO_KIND[role];
     const durFrames = Math.max(1, Math.round((s.to - s.from) * fps));
     const id = `s${i + 1}`;
     const text = stripPunct(capText);
@@ -94,11 +95,15 @@ export function planDocument(sentences: Sentence[], opts: PlanOptions = {}): Pla
       }
       default: {
         // bigword：对比句拆两行，且不叠字幕（两行已经覆盖整句）
-        if (role === 'contrast' && capText.includes(splitWord)) {
+        if (isCompare) {
           const [a, b] = capText.split(splitWord);
-          params = { lines: [{ text: stripPunct(a) }, { text: stripPunct(b), color: 'accent' }] };
+          params = {
+            left: { label: '不是', text: stripPunct(a) },
+            right: { label: splitWord, text: stripPunct(b) },
+            vs: 'VS',
+          };
           hideCaption = true;
-          copyReason = '对比句拆两行';
+          copyReason = '对比句拆左右';
         } else {
           const c = condense(text);
           copyReason = c.reason;

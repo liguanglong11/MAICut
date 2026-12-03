@@ -23,7 +23,7 @@
 | `bigword` | 一句狠话砸屏（单行/双行大字） | ☑ 已实现 |
 | `kinetic` | 动态字：逐字蹦出 | ☐（当前回落成 bigword） |
 | `kinetic` · `bignews` 变体 | 新闻式大字（kinetic 的 template） | ☐ |
-| `reveal` | 逐条揭晓：多条依次点亮 | ☐ |
+| `reveal` | 逐条揭晓：多条依次点亮 | ☑ 已实现（按 staggerSec 依次点亮） |
 
 ### 图表（7）
 
@@ -32,7 +32,7 @@
 | `stat` | 单个大数（数值 + 单位 + 标签） | ☑ 已实现 |
 | `chart` | 柱状/折线图 | ☐ |
 | `datacard` | 数据卡（多指标） | ☐ |
-| `compare` | 左右对比（不是贵，是选址错了） | ☐ |
+| `compare` | 左右对比（不是贵，是选址错了） | ☑ 已实现（竖屏上下/横屏左右） |
 | `timeline` | 时间轴 | ☐ |
 | `diagram` | 结构图 | ☐ |
 | `formula` | 公式卡（逐项点亮） | ☐ |
@@ -58,7 +58,7 @@
 | `bigword` | 大字 |
 | 其它全部 | **回落到 bigword**（`default:` 分支） |
 
-所以现在只有 3 种真实镜型、1 种兜底。schema 里 `slide` 有参数定义但没渲染。
+现在有 **5 种真实镜型**（bigword / stat / title / compare / reveal）+ 1 种兜底。schema 里 `slide` 有参数定义但没渲染。
 
 ## 与其它层的关系
 

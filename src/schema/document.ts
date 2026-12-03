@@ -236,6 +236,16 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     lines: z.array(z.object({ text: z.string(), color: z.enum(['white', 'accent']).optional() })).min(1).max(3),
     sub: z.string().optional(),
   }),
+  compare: z.object({
+    left: z.object({ label: z.string().optional(), text: z.string() }),
+    right: z.object({ label: z.string().optional(), text: z.string() }),
+    vs: z.string().optional(),
+  }),
+  reveal: z.object({
+    title: z.string().optional(),
+    items: z.array(z.string().min(1)).min(2).max(6),
+    staggerSec: z.number().min(0.1).max(3).default(0.5),
+  }),
   slide: z.object({
     title: z.string(),
     items: z.array(z.object({ no: z.string(), title: z.string(), desc: z.string().optional() })).min(2).max(4),

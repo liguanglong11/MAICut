@@ -107,3 +107,32 @@ describe('document schema v0', () => {
     expect(() => validateDocument(d)).toThrow();
   });
 });
+
+describe('新增镜型参数', () => {
+  it('compare 需要左右两栏', () => {
+    const doc = {
+      version: '1.0',
+      source: { type: 'script' },
+      project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+      tracks: [{ id: 't_video', type: 'video', z: 10 }],
+      assets: {},
+      items: [
+        { id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind: 'compare', params: { left: { text: 'A' }, right: { label: '而是', text: 'B' } } },
+      ],
+    };
+    expect(() => validateDocument(doc as any)).not.toThrow();
+  });
+
+  it('reveal 的 items 至少 2 条', () => {
+    const base = (items: string[]) => ({
+      version: '1.0',
+      source: { type: 'script' },
+      project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+      tracks: [{ id: 't_video', type: 'video', z: 10 }],
+      assets: {},
+      items: [{ id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 90, kind: 'reveal', params: { items } }],
+    });
+    expect(() => validateDocument(base(['一', '二']) as any)).not.toThrow();
+    expect(() => validateDocument(base(['一']) as any)).toThrow();
+  });
+});

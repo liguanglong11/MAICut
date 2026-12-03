@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import type { DocumentT } from '../schema/document.js';
 
 /** 渲染器代码改动时手动 +1，触发全量重渲 */
-export const RENDERER_VERSION = 'r2026-12-03.2';
+export const RENDERER_VERSION = 'r2026-12-03.3';
 
 const strip = (o: any) => {
   if (!o) return null;
