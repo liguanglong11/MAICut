@@ -16,10 +16,14 @@ import { readdirSync } from 'node:fs';
 import { dataRoot } from '../assets/store.js';
 import { loadCatalog } from '../assets/catalog.js';
 import { matchAsset } from '../assets/match.js';
+import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../assets/semantic.js';
+import { embed } from '../assets/embed.js';
+import { writeFileSync } from 'node:fs';
 import { validateDocument } from '../schema/document.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe') : 'ffprobe';
+const EMBED_CACHE = join(ROOT, 'build/broll-embedding.json');
 
 export type NewProjectInput = {
   aspect: '9:16' | '16:9';
@@ -120,17 +124,37 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       return durations.get(name)!;
     };
 
-    const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text) => {
-      const cat = await loadCatalog();
-      const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, cat.items);
-      if (!hit || hit.score < 0.35) return null;
+    const download = async (url: string, score: number) => {
       try {
-        const r = await fetch(hit.item.url);
+        const r = await fetch(url);
         if (!r.ok) return null;
         const put = putAsset(Buffer.from(await r.arrayBuffer()), 'video', 'mp4');
-        return { src: put.src, score: hit.score };
+        return { src: put.src, score };
       } catch {
         return null;
+      }
+    };
+
+    const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text) => {
+      const cat = await loadCatalog();
+      // 优先语义（embedding）；失败退回词面，保证不会因为 embedding 不可用而完全不插
+      try {
+        let cache: EmbeddingCache;
+        if (existsSync(EMBED_CACHE)) {
+          cache = JSON.parse(readFileSync(EMBED_CACHE, 'utf8'));
+        } else {
+          cache = await buildEmbeddings(cat.items);
+          mkdirSync(join(ROOT, 'build'), { recursive: true });
+          writeFileSync(EMBED_CACHE, JSON.stringify(cache));
+        }
+        const q = (await embed([text]))[0];
+        const hit = semanticMatch(q, cat.items, cache, { text, wantPortrait: aspect === '9:16', minCos: 0.4 });
+        if (hit) return download(hit.item.url, hit.score);
+        return null;
+      } catch (e) {
+        const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, cat.items);
+        if (!hit || hit.score < 0.35) return null;
+        return download(hit.item.url, hit.score);
       }
     });
 
