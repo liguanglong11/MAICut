@@ -228,10 +228,34 @@ function renderTracks(innerW, total) {
       b.style.width = `${Math.max(14, (it.durationInFrames / total) * innerW)}px`;
       const text = it.type === 'caption' ? (it.cues?.[0]?.text ?? '字幕') : (it.src ?? '').split('/').pop() ?? it.type;
       b.textContent = text.slice(0, 24);
-      b.title = `${it.id} · ${(it.durationInFrames / fps()).toFixed(2)}s`;
-      b.addEventListener('click', (e) => {
+      b.title = `${it.id} · ${(it.durationInFrames / fps()).toFixed(2)}s（可拖动）`;
+      const baseLeft = (it.from / total) * innerW;
+      let drag = false;
+      let moved = false;
+      let startX = 0;
+      b.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
-        seek(it.from);
+        drag = true;
+        moved = false;
+        startX = e.clientX;
+        b.setPointerCapture(e.pointerId);
+      });
+      b.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 3) moved = true;
+        b.style.left = `${Math.max(0, baseLeft + dx)}px`;
+      });
+      b.addEventListener('pointerup', (e) => {
+        if (!drag) return;
+        drag = false;
+        const dx = e.clientX - startX;
+        if (!moved) {
+          seek(it.from);
+          return;
+        }
+        const frame = Math.round(((baseLeft + dx) / innerW) * total);
+        timelineCmd('move-item', { itemId: it.id, from: Math.max(0, frame) }, { requireSelection: false });
       });
       row.appendChild(b);
     }

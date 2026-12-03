@@ -294,3 +294,6 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 字幕动画（2026-12-03）
 - `caption.inAnim: none|fade|slideUp|slideDown|pop`、`caption.outAnim: none|fade`
 - `POST /api/doc/:id/apply-caption-animation` `{ baseVersion, inAnim, outAnim }`
+
+### 移动 item（2026-12-03）
+- `POST /api/doc/:id/move-item` `{ baseVersion, itemId, from }`：移动音频/字幕起点；composite 拒绝
