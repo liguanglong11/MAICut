@@ -381,7 +381,9 @@ export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
 /** 口播：全屏人像视频 + 底部压暗（字幕在 caption 层） */
 export const Talking: React.FC<{ params: Params }> = ({ params }) => {
   const src = String(params.src ?? '');
+  const { fps } = useVideoConfig();
   const S = Math.min(useVideoConfig().width, useVideoConfig().height);
+  const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
   if (!src) {
     return (
       <AbsoluteFill style={{ backgroundColor: '#111', justifyContent: 'center', alignItems: 'center' }}>
@@ -394,6 +396,7 @@ export const Talking: React.FC<{ params: Params }> = ({ params }) => {
       <OffthreadVideo
         src={staticFile(src)}
         muted
+        startFrom={startFrom}
         style={{
           width: '100%',
           height: '100%',
@@ -409,7 +412,8 @@ export const Talking: React.FC<{ params: Params }> = ({ params }) => {
 
 /** 画中画：背景图 + 角上圆形/圆角人像 */
 export const Pip: React.FC<{ params: Params; accent?: string }> = ({ params, accent = '#3DFF7C' }) => {
-  const { width, height } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
+  const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
   const S = Math.min(width, height);
   const bg = String(params.bg ?? '');
   const src = String(params.src ?? '');
@@ -427,7 +431,7 @@ export const Pip: React.FC<{ params: Params; accent?: string }> = ({ params, acc
       <AbsoluteFill style={{ background: `rgba(0,0,0,${Number(params.dim ?? 0.25)})` }} />
       <div style={{ position: 'absolute', width: box, height: box, borderRadius: Number(params.radius ?? 999), overflow: 'hidden', border: `3px solid ${accent}`, boxShadow: '0 12px 40px rgba(0,0,0,.5)', ...pos }}>
         {src ? (
-          <OffthreadVideo src={staticFile(src)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <OffthreadVideo src={staticFile(src)} muted startFrom={startFrom} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
           <AbsoluteFill style={{ background: '#1A1A1A', justifyContent: 'center', alignItems: 'center' }}>
             <div style={{ color: '#8A8A85', fontFamily: 'sans-serif', fontSize: box * 0.08 }}>人像</div>

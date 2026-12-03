@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createProject } from './new-project.js';
 import { putAsset } from '../assets/store.js';
+import { mkdirSync } from 'node:fs';
 import { validateDocument } from '../schema/document.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -41,6 +42,20 @@ describe('新建项目', () => {
     expect(shots[0].params.src).toMatch(/^assets\/video\//);
     expect(d.items.filter((i: any) => i.type === 'caption')).toHaveLength(2);
     expect(() => validateDocument(d)).not.toThrow();
+  });
+
+  it('多机位：同一素材按句连续切段', async () => {
+    // 造两个 3 秒素材（每句 1 秒），四句应轮换且各机位游标递进
+    const vdir = join(dir, 'assets', 'video');
+    mkdirSync(vdir, { recursive: true });
+    for (const f of require('node:fs').readdirSync(vdir)) require('node:fs').rmSync(join(vdir, f), { force: true });
+    for (const n of ['a.mp4', 'b.mp4']) {
+      execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=red:s=108x192:r=30:d=3', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', join(vdir, n)]);
+    }
+    const { entry } = await createProject({ aspect: '9:16', style: 'talking', script: '一。二。三。四。' }, { tts: stubTts });
+    const shots = (entry.doc.items as any[]).filter((i: any) => i.type === 'composite');
+    expect(shots.map((s: any) => s.params.startFromSec)).toEqual([0, 0, 1, 1]);
+    expect(shots.map((s: any) => s.params.src.split('/').pop())).toEqual(['a.mp4', 'b.mp4', 'a.mp4', 'b.mp4']);
   });
 
   it('画中画版式带背景图', async () => {

@@ -6,7 +6,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
 import { createDoc, type Entry } from '../server/store.js';
 import { planDocument } from '../plan/director.js';
 import { synthesize, type TtsOptions } from '../tts/qwen.js';
@@ -14,6 +15,9 @@ import { putAsset } from '../assets/store.js';
 import { readdirSync } from 'node:fs';
 import { dataRoot } from '../assets/store.js';
 import { validateDocument } from '../schema/document.js';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe') : 'ffprobe';
 
 export type NewProjectInput = {
   aspect: '9:16' | '16:9';
@@ -97,16 +101,35 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn 
     const stills = existsSync(stillDir) ? readdirSync(stillDir).filter((f) => /\.(jpg|png)$/.test(f)) : [];
     if (!videos.length) throw new Error('没有口播视频素材（data/assets/video）');
 
+    // 每个机位一条游标：同一素材按句子连续切，不每句从头播
+    const durations = new Map<string, number>();
+    const cursors = new Map<string, number>();
+    const clipDur = (name: string) => {
+      if (durations.has(name)) return durations.get(name)!;
+      let d = 0;
+      try {
+        d = Number(execFileSync(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', join(videoDir, name)], { encoding: 'utf8' }).trim());
+      } catch { d = 0; }
+      durations.set(name, d || 0);
+      return durations.get(name)!;
+    };
+
     const items: any[] = [];
     const caps: any[] = [];
     let from = 0;
     sentences.forEach((s, i) => {
       const dur = Math.max(1, Math.round((s.to - s.from) * fps));
-      const src = `assets/video/${videos[i % videos.length]}`;
+      const name = videos[i % videos.length];
+      const src = `assets/video/${name}`;
+      const durSec = dur / fps;
+      let start = cursors.get(name) ?? 0;
+      const total = clipDur(name);
+      if (start + durSec > total) start = 0;
+      cursors.set(name, start + durSec);
       const params =
         style === 'talking'
-          ? { src, fit: 'cover', dim: 0.12 }
-          : { src, bg: stills.length ? `assets/still/${stills[i % stills.length]}` : undefined, corner: 'br', size: 0.3, radius: 999, dim: 0.3 };
+          ? { src, fit: 'cover', dim: 0.12, startFromSec: +start.toFixed(3) }
+          : { src, bg: stills.length ? `assets/still/${stills[i % stills.length]}` : undefined, corner: 'br', size: 0.3, radius: 999, dim: 0.3, startFromSec: +start.toFixed(3) };
       items.push({ id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind: style, params, ...(i > 0 ? {} : {}) });
       caps.push({
         id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur,

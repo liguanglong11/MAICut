@@ -297,6 +297,8 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     fit: z.enum(['cover', 'contain']).default('cover'),
     dim: z.number().min(0).max(0.7).default(0.12),
     round: z.number().min(0).max(120).default(0),
+    /** 素材内入点（秒）：多句共用同一机位时连续播放 */
+    startFromSec: z.number().min(0).default(0),
   }),
   pip: z.object({
     bg: z.string().optional(),
@@ -305,6 +307,7 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
     size: z.number().min(0.15).max(0.6).default(0.3),
     radius: z.number().min(0).max(999).default(999),
     dim: z.number().min(0).max(0.7).default(0.25),
+    startFromSec: z.number().min(0).default(0),
   }),
   still_kenburns: z.object({
     src: z.string().min(1),
