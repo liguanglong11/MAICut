@@ -38,7 +38,7 @@ export function ordinalFirst(text: string, start: number, end: number): boolean 
   const after = text.slice(end, end + 3);
   const enumerated =
     /^[，、。：:\s]/.test(after) ||
-    /^(步|次|条|个|节|章|部|天|年|月|周|季|名|位|层|页|阶段|部分|点|句|段|课|招|条)/.test(after);
+    /^(步|次|条|个|节|章|部|天|年|月|周|季|名|位|层|页|阶段|部分|点|句|段|课|招|条|先|再|看|讲|说|要|需|把|从|用|做|加|减|时|轮|遍)/.test(after);
   return atClauseStart && enumerated;
 }
 

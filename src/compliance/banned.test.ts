@@ -16,6 +16,10 @@ describe('违规词检测', () => {
     expect(scanBanned('第一，先看成本结构').blocked).toBe(false);
   });
 
+  it('「第一先看」也是序数', () => {
+    expect(scanBanned('第一先看房租占比').blocked).toBe(false);
+  });
+
   it('「行业第一」算违规', () => {
     expect(scanBanned('我们是行业第一').blocked).toBe(true);
   });
