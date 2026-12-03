@@ -22,6 +22,7 @@ import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, r
 import { replaceDoc, undoDoc } from './store.js';
 import { addTemplate } from '../templates/title.js';
 import { changeKind } from '../timeline/kind.js';
+import { renderDocStill } from './still.js';
 
 import type { RenderJob } from './render.js';
 import { enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -178,6 +179,18 @@ export function createApiServer() {
           });
         } catch (err: any) {
           return json(res, 400, { code: 'TIMELINE_ERROR', error: String(err?.message ?? err) });
+        }
+      }
+
+      const mStill = path.match(/^\/api\/doc\/([^/]+)\/still$/);
+      if (mStill && req.method === 'POST') {
+        const body = await readBody(req);
+        try {
+          const file = await renderDocStill(mStill[1], Number(body.frame ?? 0), { scale: Number(body.scale ?? 0.5) });
+          res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
+          return createReadStream(file).pipe(res);
+        } catch (e: any) {
+          return json(res, e?.http ?? 500, { code: e?.code ?? 'STILL_FAILED', error: String(e?.message ?? e).slice(0, 400) });
         }
       }
 

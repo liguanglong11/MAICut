@@ -220,3 +220,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### `POST /api/doc/:id/set-kind`（2026-12-03）
 `{ baseVersion, itemId, kind, params? }`
 切换 composite 镜头的 kind；不传 params 时按当前卡文推导合法默认参数（chart/slide/timeline 等）。`still_kenburns` 需要该镜有背景图。
+
+### `POST /api/doc/:id/still`（2026-12-03）
+`{ frame, scale? }` → 返回 `image/png`。
+按「文档版本 + 帧号」缓存（改文档即失效）；串行渲染，避免抢浏览器。首帧约 40s，命中后 0.1s。

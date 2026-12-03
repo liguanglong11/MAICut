@@ -197,6 +197,8 @@ function selectedShots() {
 }
 
 function selectShot(s, opts = {}) {
+  const rf = $('#realFrame');
+  if (rf) rf.style.display = 'none';
   const list = shots();
   if (!s) {
     state.selected = null;
@@ -305,6 +307,40 @@ async function editCard(shot, value) {
   toast(`已保存 v${body.version}（影响 ${body.changedItems?.join(',')}）`);
 }
 
+
+/* ---------- 真实帧 ---------- */
+
+async function renderRealFrame() {
+  const shot = state.selected;
+  if (!shot) return toast('先选一个镜头');
+  const btn = $('#realBtn');
+  btn.disabled = true;
+  btn.textContent = '渲染中…';
+  try {
+    const r = await fetch(`/api/doc/${state.id}/still`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ frame: state.playhead, scale: 0.5 }),
+    });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error(j.error ?? `HTTP ${r.status}`);
+    }
+    const blob = await r.blob();
+    const img = $('#realFrame');
+    if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+    const url = URL.createObjectURL(blob);
+    img.dataset.url = url;
+    img.src = url;
+    img.style.display = 'block';
+    btn.textContent = '真实帧 ✓';
+  } catch (e) {
+    toast(`出帧失败：${e.message}`);
+    btn.textContent = '真实帧';
+  } finally {
+    btn.disabled = false;
+  }
+}
 
 /* ---------- 参数检查器 ---------- */
 
@@ -706,6 +742,7 @@ $('#renderBtn').addEventListener('click', doRender);
 bindTimeline();
 bindTimelineDrag();
 bindKeys();
+$('#realBtn').addEventListener('click', renderRealFrame);
 $('#playBtn').addEventListener('click', () => setPlaying(!state.playing));
 const qt = new URLSearchParams(location.search).get('t');
 loadDocs()
