@@ -75,7 +75,7 @@ const splitScript = (text: string): string[] => {
   return out.filter(Boolean).map((s) => s.trim()).filter(Boolean);
 };
 
-export type BrollMatchFn = (text: string, index: number, durationSec?: number) => Promise<{ src: string; score: number; durationSec?: number } | null>;
+export type BrollMatchFn = (text: string, index: number, durationSec?: number) => Promise<{ src: string; score: number; durationSec?: number; reason?: string } | null>;
 export type AlignFn = (file: string) => Promise<Array<{ w: string; from: number; to: number }>>;
 
 export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn; align?: AlignFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
@@ -170,10 +170,22 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       [...new Set(speakers)].forEach((sp, idx) => clipForSpeaker.set(sp, videos[idx % videos.length]));
     }
 
+    const usedBroll = new Set<string>();
     const matchBroll: BrollMatchFn = deps.matchBroll ?? (async (text, _i, needSec = 0) => {
       const cat = await loadCatalog();
       const pool = filterByMinDuration(cat.items, needSec * 0.9);
-      // 优先语义（embedding）；失败退回词面，保证不会因为 embedding 不可用而完全不插
+      const expanded = expandText(text).expanded;
+      const wantPortrait = aspect === '9:16';
+
+      // 1) 词面（同义词扩展后）够强就直接用
+      const lex = matchAsset({ text: expanded, wantPortrait, usedIds: usedBroll }, pool);
+      if (lex && lex.score >= 3) {
+        usedBroll.add(lex.item.id);
+        const d = await download(lex.item.url, lex.score, lex.item.durationSec);
+        return d ? { ...d, reason: `lex:${lex.item.topics.slice(0, 2).join('/')}` } : null;
+      }
+
+      // 2) 语义（扩展文本 embedding）
       try {
         let cache: EmbeddingCache;
         if (existsSync(EMBED_CACHE)) {
@@ -183,15 +195,24 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
           mkdirSync(join(ROOT, 'build'), { recursive: true });
           writeFileSync(EMBED_CACHE, JSON.stringify(cache));
         }
-        const q = (await embed([text]))[0];
-        const hit = semanticMatch(q, pool, cache, { text: expandText(text).expanded, wantPortrait: aspect === '9:16', minCos: 0.4 });
-        if (hit) return download(hit.item.url, hit.score, hit.item.durationSec);
-        return null;
-      } catch (e) {
-        const hit = matchAsset({ text, wantPortrait: aspect === '9:16' }, pool);
-        if (!hit || hit.score < 0.35) return null;
-        return download(hit.item.url, hit.score, hit.item.durationSec);
+        const q = (await embed([expanded]))[0];
+        const hit = semanticMatch(q, pool, cache, { text: expanded, wantPortrait, usedIds: usedBroll, minCos: 0.35 });
+        if (hit) {
+          usedBroll.add(hit.item.id);
+          const d = await download(hit.item.url, hit.score, hit.item.durationSec);
+          return d ? { ...d, reason: `sem:${hit.item.topics.slice(0, 2).join('/')}` } : null;
+        }
+      } catch {
+        /* 语义不可用时走弱词面兜底 */
       }
+
+      // 3) 弱词面兜底（分数 > 0）
+      if (lex && lex.score > 0) {
+        usedBroll.add(lex.item.id);
+        const d = await download(lex.item.url, lex.score, lex.item.durationSec);
+        return d ? { ...d, reason: `weak:${lex.item.topics.slice(0, 2).join('/')}` } : null;
+      }
+      return null;
     });
 
     // 视觉说话人：需要 face-api 依赖，失败就回退剧本映射
@@ -243,11 +264,13 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
           : { src, bg: stills.length ? `assets/still/${stills[i % stills.length]}` : undefined, corner: 'br', size: 0.3, radius: 999, dim: 0.3, startFromSec: +start.toFixed(3) };
 
       // 口播中按句插 B-roll：从第 2 句起、隔句插、最多 40%
+      let brollReason = '';
       const candidate = input.broll && style === 'talking' && i > 0 && i < sentences.length - 1 && (i - 1) % brollInterval === 0 && brollCount < brollCap;
       if (candidate && dur / fps >= brollMinSec) {
         const hit = await matchBroll(s.text, i, dur / fps);
         if (hit) {
           kind = 'broll';
+          brollReason = hit.reason ?? '';
           // 素材比句子短 → 循环播放（不再放慢）
           const clipSec = Number(hit.durationSec ?? 0);
           const short = clipSec > 0 && clipSec < dur / fps;
@@ -258,7 +281,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
 
       items.push({
         id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind, params,
-        ...(visualPick ? { reason: `visual:${visualPick}` } : speakerMode ? { reason: `speaker:${speakers[i]}` } : {}),
+        ...(brollReason ? { reason: `broll:${brollReason}` } : visualPick ? { reason: `visual:${visualPick}` } : speakerMode ? { reason: `speaker:${speakers[i]}` } : {}),
       });
       caps.push({
         id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur,
