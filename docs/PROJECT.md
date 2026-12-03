@@ -153,7 +153,7 @@
 | **参数检查器** | 按镜型生成表单，改参数即保存 | ☑ 侧栏 `#inspector`：chart series、datacard、compare、slide、timeline、formula、reveal、diagram 等；复用 set-kind 校验 |
 | **手动切换镜型** | 分镜台下拉换 kind，自动推导合法默认参数 | ☑ `src/timeline/kind.ts` + `set-kind` 命令；17 种可选；有背景才能切 still_kenburns |
 | **入场转场** | 19 种转场（fade/slide/wipe/zoom/flip/iris/glitch…） | ☑ 已实现「入场转场」：只作用本镜前 dur 秒，不改时间轴/音频 |
-| **真·交叉转场** | 视频重叠 + 音频交叉 | ◐ 模型层完成：`src/timeline/overlap.ts`（重叠布局/渲染区间）+ schema 允许转场时长内的视频重叠、音频轨重叠；**拼装层未接**（QC 帧数不一致，改动已回退） |
+| **真·交叉转场** | 视频重叠 + 音频交叉 | ☑ 拼装已通：`src/render/assemble.ts`（裁切+xfade+concat）；3 镜/2 转场实测 246 帧、QC pass（8.13s vs 8.20s）；混合段目前固定 fade |
 | **播放与快捷键** | 空格播放/暂停、Delete 删除选中、Ctrl/⌘+Z 撤销、S 切开、D 复制、Esc 停止 | ☑ 播放按 30fps 推进播放头并逐镜切换预览 |
 | **时间轴编辑 v1** | 切开/波纹删除/插入/撤销/排序/复制/**多选批量** | ☑ `src/timeline/edit.ts` + 8 个命令接口；支持 Ctrl/Shift 多选、批量删除/复制 |
 | 时间轴拖拽/播放头 | 10 分钟连续编辑不卡 | ☑ 时间轴条（比例块 + 播放头），点击/拖动定位，在播放头切开 |
@@ -192,6 +192,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-03 | **交叉转场拼装**：`assemble.ts` 裁切+xfade+concat；fixture（2镜×30帧/转场6帧=54帧）通过；3 镜实测 246 帧、QC pass；修 `-vsync 0` 导致的丢帧 | 转场可用 |
 | 2026-12-03 | **交叉转场模型**：重叠布局 + 渲染区间 + 校验放宽（视频重叠≤转场、音频轨可重叠）；拼装（xfade 段）QC 帧数对不上，已回退，保留模型与测试 | ◐ 下一步接拼装 |
 | 2026-12-03 | **入场转场**：schema 已有 19 种；渲染器实现入场效果（fade/slide/wipe/zoom/flip/iris/glitch）；`set-transition` 命令 + 检查器下拉；181 测试 | 转场可用（不重叠） |
 | 2026-12-03 | **BGM 配乐**：素材库 242 首，下载入库、循环铺满、0.12 音量+淡入淡出；出片验证 25.7s / audio 100 | 音频层完整 |

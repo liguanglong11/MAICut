@@ -59,9 +59,9 @@ function ssim(a: string, b: string): number {
   return m ? Number(m[1]) : 0;
 }
 
-export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; expectAudio: boolean }): QcResult {
+export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; expectAudio: boolean; expectedFrames?: number }): QcResult {
   const checks: QcCheck[] = [];
-  const expectedFrames = opts.shots.reduce((a, s) => a + s.frames, 0);
+  const expectedFrames = opts.expectedFrames ?? opts.shots.reduce((a, s) => a + s.frames, 0);
   const expectedSec = expectedFrames / opts.fps;
 
   // 1) 时长

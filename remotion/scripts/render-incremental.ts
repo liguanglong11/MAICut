@@ -22,6 +22,8 @@ import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
 import { syncAssetsToPublic } from '../../src/assets/store.js';
 import { qcAssembly } from '../../src/render/qc.js';
+import { relayoutByTransitions } from '../../src/timeline/overlap.js';
+import { assembleWithTransitions } from '../../src/render/assemble.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -41,7 +43,8 @@ async function main() {
   const outPath = arg('out');
   if (!docPath || !outPath) throw new Error('用法：--doc <json> --vo <dir> --out <mp4>');
   // 统一规范化：CLI 传原始 JSON、API 传已校验的 doc，Zod 默认值必须一致，否则指纹对不上
-  const doc: any = validateDocument(JSON.parse(readFileSync(resolve(docPath), 'utf8')));
+  const rawDoc = validateDocument(JSON.parse(readFileSync(resolve(docPath), 'utf8')));
+  const doc: any = relayoutByTransitions(rawDoc).doc;
   const fps = doc.project?.fps ?? 30;
   const width = doc.project?.width ?? 1080;
   const height = doc.project?.height ?? 1920;
@@ -102,13 +105,15 @@ async function main() {
     }
   }
 
-  // 视频拼装（流复制）
-  const listFile = join(cacheDir, 'concat.txt');
-  writeFileSync(listFile, plan.map((p) => `file '${p.file}'`).join('\n'));
-  const videoPath = join(cacheDir, 'video-only.mp4');
+  // 视频拼装：按转场裁切 + xfade 混合
   const tConcat = Date.now();
-  execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', videoPath]);
+  const shotPlans = plan
+    .map((p) => ({ id: p.shot.id, file: p.file, from: p.shot.from, duration: p.shot.durationInFrames, transitionIn: p.shot.transitionIn }))
+    .sort((a, b) => a.from - b.from);
+  const asm = assembleWithTransitions(shotPlans, join(cacheDir, 'seg'), fps);
+  const videoPath = asm.video;
   stats.concatMs = Date.now() - tConcat;
+  console.log(`assemble: ${asm.segments.length} 段 / ${asm.expectedFrames} 帧`);
 
   // 音频混音
   const totalSec = shots.reduce((a, s) => a + s.durationInFrames, 0) / fps;
@@ -155,15 +160,23 @@ async function main() {
   // 质检兜底：拼装不达标 → 退回全片渲染
   const qcShots: any[] = [];
   let acc = 0;
-  for (const p of plan) {
-    qcShots.push({ id: p.shot.id, fromFrames: acc, frames: p.shot.durationInFrames, cacheFile: p.file });
-    acc += p.shot.durationInFrames;
-  }
+  const ordered = plan.map((p) => p.shot).sort((a: any, b: any) => a.from - b.from);
+  ordered.forEach((shot: any, i: number) => {
+    const p = plan.find((x) => x.shot.id === shot.id)!;
+    const headTrim = i > 0 && shot.transitionIn ? Math.round(Number(shot.transitionIn.dur) * fps) : 0;
+    const next = ordered[i + 1];
+    const tailTrim = next?.transitionIn ? Math.round(Number(next.transitionIn.dur) * fps) : 0;
+    if (i > 0 && shot.transitionIn) acc += Math.round(Number(shot.transitionIn.dur) * fps);
+    const frames = shot.durationInFrames - headTrim - tailTrim;
+    if (frames <= 0) return;
+    qcShots.push({ id: shot.id, fromFrames: acc, frames, cacheFile: p.file, cacheOffset: headTrim });
+    acc += frames;
+  });
   let qc: any;
   if (process.env.QC_FORCE_FAIL === '1') {
     qc = { pass: false, checks: [{ name: 'forced', pass: false, detail: 'QC_FORCE_FAIL=1（测试）' }] };
   } else {
-    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0 });
+    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0, expectedFrames: asm.expectedFrames });
   }
   for (const c of qc.checks) console.log(`QC ${c.pass ? 'pass' : 'FAIL'} ${c.name}: ${c.detail}`);
   if (!qc.pass) {
