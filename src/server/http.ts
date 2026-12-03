@@ -93,6 +93,9 @@ export function createApiServer() {
             voice: typeof body.voice === 'string' ? body.voice : undefined,
             style: body.style === 'talking' ? 'talking' : body.style === 'pip' ? 'pip' : 'cards',
             broll: body.broll === true,
+            brollInterval: body.brollInterval != null ? Number(body.brollInterval) : undefined,
+            brollMinSec: body.brollMinSec != null ? Number(body.brollMinSec) : undefined,
+            brollMaxRatio: body.brollMaxRatio != null ? Number(body.brollMaxRatio) : undefined,
           });
           return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect });
         } catch (e: any) {

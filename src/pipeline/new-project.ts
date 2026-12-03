@@ -34,6 +34,12 @@ export type NewProjectInput = {
   style?: 'cards' | 'talking' | 'pip';
   /** 口播版式里按句插 B-roll（语义匹配） */
   broll?: boolean;
+  /** 每 N 句尝试插一条（默认 2） */
+  brollInterval?: number;
+  /** 句子短于该秒数不插（默认 1.0） */
+  brollMinSec?: number;
+  /** 全片 B-roll 占比上限（默认 0.4） */
+  brollMaxRatio?: number;
 };
 
 export type TtsFn = (text: string, outFile: string, opts: TtsOptions) => Promise<{ file: string; durationSec: number; chars: number }>;
@@ -162,7 +168,9 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
     const caps: any[] = [];
     let from = 0;
     let brollCount = 0;
-    const brollCap = Math.ceil(sentences.length * 0.4);
+    const brollCap = Math.ceil(sentences.length * (input.brollMaxRatio ?? 0.4));
+    const brollInterval = Math.max(2, Math.round(input.brollInterval ?? 2));
+    const brollMinSec = Math.max(0, input.brollMinSec ?? 1.0);
     for (let i = 0; i < sentences.length; i++) {
       const s = sentences[i];
       const dur = Math.max(1, Math.round((s.to - s.from) * fps));
@@ -180,7 +188,8 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
           : { src, bg: stills.length ? `assets/still/${stills[i % stills.length]}` : undefined, corner: 'br', size: 0.3, radius: 999, dim: 0.3, startFromSec: +start.toFixed(3) };
 
       // 口播中按句插 B-roll：从第 2 句起、隔句插、最多 40%
-      if (input.broll && style === 'talking' && i > 0 && i < sentences.length - 1 && i % 2 === 1 && brollCount < brollCap) {
+      const candidate = input.broll && style === 'talking' && i > 0 && i < sentences.length - 1 && (i - 1) % brollInterval === 0 && brollCount < brollCap;
+      if (candidate && dur / fps >= brollMinSec) {
         const hit = await matchBroll(s.text, i);
         if (hit) {
           kind = 'broll';

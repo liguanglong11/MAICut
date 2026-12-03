@@ -1082,7 +1082,7 @@ async function createNewProject() {
     const { ok, body } = await api('/api/new-project', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, script }),
+      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, brollInterval: Number($('#newBrollInterval').value), script }),
     });
     if (!ok) throw new Error(body.error ?? '生成失败');
     status.textContent = `已生成 ${body.sentences} 句，加载中…`;

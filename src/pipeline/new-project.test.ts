@@ -79,6 +79,24 @@ describe('新建项目', () => {
     expect(broll).toBeLessThanOrEqual(Math.ceil(6 * 0.4));
   });
 
+  it('B-roll 间隔：每 3 句才试一次', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'talking', broll: true, brollInterval: 3, script: '一。二。三。四。五。六。' },
+      { tts: stubTts, matchBroll: async () => ({ src: 'assets/video/x.mp4', score: 0.9 }) },
+    );
+    const shots = (entry.doc.items as any[]).filter((i: any) => i.type === 'composite');
+    expect(shots.map((s: any) => s.kind).filter((k: string) => k === 'broll')).toHaveLength(2); // 第 2、5 句
+  });
+
+  it('太短的句子不插 B-roll', async () => {
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'talking', broll: true, brollMinSec: 1.5, script: '一。二。三。四。' },
+      { tts: stubTts, matchBroll: async () => ({ src: 'assets/video/x.mp4', score: 0.9 }) },
+    );
+    const shots = (entry.doc.items as any[]).filter((i: any) => i.type === 'composite');
+    expect(shots.every((s: any) => s.kind === 'talking')).toBe(true);
+  });
+
   it('画中画版式带背景图', async () => {
     const { entry } = await createProject({ aspect: '9:16', style: 'pip', script: '一句。' }, { tts: stubTts });
     const shot = (entry.doc.items as any[]).find((i: any) => i.type === 'composite');
