@@ -59,6 +59,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
     let subColor = '#ffffff';
     let subStroke = 0;
     let subStrokeColor = '#000000';
+    let subBg: any = null;
     for (const c of caps) {
       if (c.from < s.from + s.durationInFrames && c.from + c.durationInFrames > s.from) {
         narration += (c.cues ?? []).map((q: any) => q.text ?? '').join('，');
@@ -70,6 +71,8 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
         subColor = String(st.color ?? '#ffffff');
         subStroke = Number(st.strokePct ?? 0) * Math.min(W, H);
         subStrokeColor = String(st.strokeColor ?? '#000000');
+        const op = Number(st.bgOpacity ?? 0);
+        subBg = op > 0 ? { color: String(st.bgColor ?? '#000000'), alpha: op, radius: Number(st.bgRadius ?? 0.2), height: 0.3, width: 0.3 } : null;
       }
     }
     const fp = shotFingerprint(doc as any, s.id);
@@ -81,14 +84,14 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       shotCfg.push({
       id: s.id, kind: 'still_kenburns', dur, video: name, videoW: dim.width, videoH: dim.height,
       narration: narration.trim(), narrationEn: narrationEn.trim(),
-      subSize: subSize, subColor: subColor, subStroke: subStroke, subStrokeColor: subStrokeColor,
+      subSize: subSize, subColor: subColor, subStroke: subStroke, subStrokeColor: subStrokeColor, subBg,
     });
     } else {
       const img = `shot_${i}.png`;
       warnings.push(`镜头 ${s.id} 无缓存片段，用黑底占位（先出片一次再导出更佳）`);
       const cv = new Canvas(W, H);
       assets[img] = cv.toPNG();
-      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), subSize, subColor, subStroke, subStrokeColor, zoom0: 1, zoom1: 1.02 });
+      shotCfg.push({ id: s.id, kind: 'still_kenburns', dur, img, narration: narration.trim(), narrationEn: narrationEn.trim(), subSize, subColor, subStroke, subStrokeColor, subBg, zoom0: 1, zoom1: 1.02 });
     }
   });
 

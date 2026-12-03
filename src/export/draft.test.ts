@@ -48,6 +48,14 @@ describe('剪映草稿', () => {
     expect(shots[0].subSize).toBe(Math.round(0.07 * 1080));
     expect(shots[0].subColor).toBe('#FF0000');
     expect(shots[0].subStroke).toBeCloseTo(0.005 * 1080);
+    expect(shots[0].subBg).toBeNull();
+  });
+
+  it('字幕背景条进草稿', () => {
+    const d = doc();
+    d.items[2].style = { sizePct: 0.06, bgColor: '#3DFF7C', bgOpacity: 0.5, bgRadius: 0.2 };
+    const { shots } = buildCfg(d);
+    expect(shots[0].subBg).toMatchObject({ color: '#3DFF7C', alpha: 0.5 });
   });
 
   it('黑底占位也能生成 PNG', () => {

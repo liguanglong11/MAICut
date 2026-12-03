@@ -190,6 +190,12 @@ const TextStyle = z.object({
   /** 描边宽度（相对短边，0 = 无） */
   strokePct: z.number().min(0).max(0.02).default(0),
   strokeColor: z.string().default('#000000'),
+  /** 阴影开关 */
+  shadow: z.boolean().default(true),
+  /** 背景条：颜色 / 不透明度（0 = 无）/ 圆角（相对短边） */
+  bgColor: z.string().default('#000000'),
+  bgOpacity: z.number().min(0).max(0.9).default(0),
+  bgRadius: z.number().min(0).max(0.4).default(0.2),
 });
 
 const TextItem = ItemBase.extend({

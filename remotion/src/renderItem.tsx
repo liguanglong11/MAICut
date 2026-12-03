@@ -138,6 +138,13 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
   const cue = cues.find((c) => t >= c.from && t < c.to);
   if (!cue) return null;
   const en = bilingual && cue.bilingual !== false ? String(cue.textEn ?? '').trim() : '';
+  const hex = (c: string) => {
+    const m = /^#([0-9a-f]{6})$/i.exec(String(c));
+    if (!m) return '0,0,0';
+    const n = parseInt(m[1], 16);
+    return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+  };
+  const bgOpacity = Number(style?.bgOpacity ?? 0);
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 0.14 * height }}>
       <div
@@ -149,13 +156,26 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
           lineHeight: 1.25,
           color: String(style?.color ?? '#ffffff'),
           textAlign: (style?.align as any) ?? 'center',
-          textShadow: '0 2px 8px rgba(0,0,0,0.9)',
+          ...(style?.shadow === false ? {} : { textShadow: '0 2px 8px rgba(0,0,0,0.9)' }),
           ...(Number(style?.strokePct ?? 0) > 0
             ? { WebkitTextStroke: `${(Number(style.strokePct) * S).toFixed(1)}px ${style.strokeColor ?? '#000000'}` }
             : {}),
         }}
       >
-        <div>{cue.text}</div>
+        <div
+          style={{
+            display: 'inline-block',
+            ...(bgOpacity > 0
+              ? {
+                  background: `rgba(${hex(String(style?.bgColor ?? '#000000'))},${bgOpacity})`,
+                  borderRadius: Number(style?.bgRadius ?? 0.2) * S,
+                  padding: `${0.006 * S}px ${0.02 * S}px`,
+                }
+              : {}),
+          }}
+        >
+          {cue.text}
+        </div>
         {en ? (
           <div style={{ fontSize: 0.038 * S, fontWeight: 500, color: '#E6E6E0', marginTop: 0.006 * S }}>
             {en}

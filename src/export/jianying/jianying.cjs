@@ -702,12 +702,12 @@ async function build(cfg, opts = {}) {
         x: 0, y,
         intro: subStyle.in || 'slideUp',
         stroke,
-        bg: subStyle.bg
-          ? {
+        bg: (s.subBg || subStyle.bg)
+          ? (s.subBg || {
             color: subStyle.bgColor || '#000000',
             alpha: Number(subStyle.bgOpacity) === undefined ? 0.55 : Number(subStyle.bgOpacity || 0.55),
             radius: 0.06, height: 0.30, width: 0.30,
-          }
+          })
           : null,
       });
       if (narEn) {
