@@ -12,7 +12,10 @@ function ms(n: number): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(x).padStart(3, '0')}`;
 }
 
-export function toSrt(doc: DocumentT): string {
+export type SrtLang = 'zh' | 'en' | 'both';
+
+export function toSrt(doc: DocumentT, opts: { lang?: SrtLang } = {}): string {
+  const lang = opts.lang ?? 'zh';
   const fps = doc.project.fps;
   const items = (doc.items as any[]).filter((i) => i.type === 'caption').sort((a, b) => a.from - b.from);
   const end = (doc.items as any[]).reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
@@ -23,7 +26,10 @@ export function toSrt(doc: DocumentT): string {
       const start = Math.max(0, (it.from + cue.from * fps) / fps) * 1000;
       const stop = Math.min(end, it.from + cue.to * fps) / fps * 1000;
       if (stop <= start) continue;
-      lines.push(String(idx++), `${ms(start)} --> ${ms(stop)}`, String(cue.text ?? ''), '');
+      const zh = String(cue.text ?? '');
+      const en = String(cue.textEn ?? '');
+      const text = lang === 'en' ? (en || zh) : lang === 'both' ? [zh, en].filter(Boolean).join('\n') : zh;
+      lines.push(String(idx++), `${ms(start)} --> ${ms(stop)}`, text, '');
     }
   }
   return lines.join('\n');

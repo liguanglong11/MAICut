@@ -30,6 +30,7 @@ import { applyJCut } from '../timeline/audio-cuts.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { toSrt } from '../text/captions.js';
+import { translateBatch } from '../text/translate.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
@@ -305,12 +306,36 @@ export function createApiServer() {
       if (mSrt && req.method === 'GET') {
         const e = getDoc(mSrt[1]);
         if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
-        const srt = toSrt(e.doc);
+        const lang = (url.searchParams.get('lang') ?? 'zh') as 'zh' | 'en' | 'both';
+        const srt = toSrt(e.doc, { lang: ['zh', 'en', 'both'].includes(lang) ? lang : 'zh' });
         res.writeHead(200, {
           'Content-Type': 'text/plain; charset=utf-8',
           'Content-Disposition': `attachment; filename="${mSrt[1]}.srt"`,
         });
         return res.end(srt);
+      }
+
+      const mTrans = path.match(/^\/api\/doc\/([^/]+)\/translate-captions$/);
+      if (mTrans && req.method === 'POST') {
+        const e = getDoc(mTrans[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const body = await readBody(req);
+        if (body.baseVersion != null && Number(body.baseVersion) !== e.version) {
+          return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：当前 v${e.version}` });
+        }
+        try {
+          const d = JSON.parse(JSON.stringify(e.doc)) as any;
+          const cues: any[] = [];
+          for (const it of d.items ?? []) if (it.type === 'caption') for (const c of it.cues ?? []) cues.push(c);
+          const texts = cues.map((c) => String(c.text ?? ''));
+          const translated = await translateBatch(texts, { model: body.model });
+          cues.forEach((c, i) => { c.textEn = translated[i]; });
+          validateDocument(d);
+          const saved = replaceDoc(e.id, d);
+          return json(res, 200, { version: saved.version, count: cues.length });
+        } catch (err: any) {
+          return json(res, 400, { code: 'TRANSLATE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
       }
 
       const mJy = path.match(/^\/api\/doc\/([^/]+)\/export\/jianying$/);

@@ -1133,9 +1133,29 @@ $('#jyBtn').addEventListener('click', async () => {
 });
 $('#srtBtn').addEventListener('click', () => {
   const a = document.createElement('a');
-  a.href = `/api/doc/${state.id}/subtitles.srt`;
+  const lang = $('#srtLang')?.value ?? 'zh';
+  a.href = `/api/doc/${state.id}/subtitles.srt?lang=${lang}`;
   a.download = `${state.id}.srt`;
   a.click();
+});
+$('#transBtn').addEventListener('click', async () => {
+  const btn = $('#transBtn');
+  btn.disabled = true;
+  toast('正在翻译字幕…');
+  try {
+    const r = await api(`/api/doc/${state.id}/translate-captions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ baseVersion: state.version }),
+    });
+    if (!r.ok) throw new Error(r.body.error ?? '翻译失败');
+    await loadDoc(state.id);
+    toast(`已翻译 ${r.body.count} 条字幕（v${r.body.version}）`);
+  } catch (e) {
+    toast(`翻译失败：${e.message}`);
+  } finally {
+    btn.disabled = false;
+  }
 });
 $('#verBtn').addEventListener('click', openVersions);
 $('#verClose').addEventListener('click', () => ($('#verModal').hidden = true));

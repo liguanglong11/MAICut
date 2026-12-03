@@ -262,3 +262,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 字幕/无字版（2026-12-03）
 - `GET /api/doc/:id/subtitles.srt`：按 caption cues 导出 SRT（绝对时间）
 - `POST /api/render` 支持 `withoutCaptions: true`（渲染跳过 caption 层）
+
+### 双语字幕（2026-12-03）
+- `POST /api/doc/:id/translate-captions` `{ baseVersion, model? }`：批量翻译字幕 → 写入 `cue.textEn`
+- `GET /api/doc/:id/subtitles.srt?lang=zh|en|both`：中文 / 英文 / 双语 SRT

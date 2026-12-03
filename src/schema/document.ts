@@ -200,6 +200,8 @@ const Cue = z
     from: z.number().min(0),
     to: z.number().min(0),
     text: z.string(),
+    /** 英文字幕（双语导出用） */
+    textEn: z.string().optional(),
     words: z
       .array(
         z.object({
