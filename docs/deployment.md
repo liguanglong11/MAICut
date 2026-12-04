@@ -32,9 +32,10 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 | `RENDER_VIDEO_THREADS` | 1 | OffthreadVideo 解码线程；8 核可试 2 |
 | `RENDER_X264_PRESET` | `veryfast` | 编码 preset |
 | `ENHANCE_CONCURRENCY` | 1 | 素材增强任务全局并发；默认串行避免版本冲突 |
+| `ENHANCE_REDIS_URL` / `REDIS_URL` | 空 | 配置后增强任务改用 Redis 队列/锁；空=共享文件 |
 
-增强任务状态存 `data/enhance-jobs/<id>.json`（旧 `enhance-jobs.json` 自动迁移）；重启后未完成任务会重新排队。
-多实例需共享 `data/enhance-jobs/` 与 `data/enhance-docs/`（共享盘）；同文档任务用文件锁串行，跨主机无共享盘时需接 Redis/SQS 等外部队列。
+增强任务默认存 `data/enhance-jobs/<id>.json`（旧 `enhance-jobs.json` 自动迁移）；多实例共享盘即可协调。
+配置 `ENHANCE_REDIS_URL=redis://host:6379/0` 后，任务 JSON/队列/claim/文档锁全部走 Redis，跨主机无需共享盘；Redis 侧持久化用 AOF/RDB，`npm run backup` 只覆盖文件后端任务。
 | `RENDER_FRAME_SEQ` | 0 | 1=抽帧序列快路径（JPEG，默认关） |
 | `LIPSYNC_PROVIDER` | 有 key 时 videoretalk | `fallback` 可强制静态回退 |
 | `WAN_I2V_MODEL` | `wan2.6-i2v-flash` | 图片动态底片模型 |

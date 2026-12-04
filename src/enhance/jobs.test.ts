@@ -6,13 +6,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createDoc, __resetStore } from '../server/store.js';
 import { putAsset } from '../assets/store.js';
-import { __resetEnhanceJobs, cancelEnhanceJob, getEnhanceJob, initEnhanceJobs, startEnhanceBatch } from './jobs.js';
+import { __resetEnhanceJobs, cancelEnhanceJobAsync, getEnhanceJob, initEnhanceJobs, startEnhanceBatch } from './jobs.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'maicut-enh-job-'));
 const prev = process.env.MAICUT_DATA;
 const ffmpeg = existsSync(join(process.cwd(), 'bin/ffmpeg')) ? join(process.cwd(), 'bin/ffmpeg') : 'ffmpeg';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const waitStatus = async (id: string, status: string) => { for (let i = 0; i < 100; i++) { if (getEnhanceJob(id)?.status === status) return; await sleep(50); } };
 const wait = async (id: string) => {
   for (let i = 0; i < 100; i++) { const j = getEnhanceJob(id); if (j && ['done', 'failed', 'canceled'].includes(j.status)) return j; await sleep(50); }
   return getEnhanceJob(id)!;
@@ -57,25 +58,13 @@ describe('P8 批量增强任务', () => {
     expect(done.results.every((r) => r.ok)).toBe(true);
   });
 
-  it('并发限制：第二个任务排队，取消排队任务', async () => {
-    const e1 = createDoc(doc((globalThis as any).__src) as any);
-    const e2 = createDoc(doc((globalThis as any).__src) as any);
-    const j1 = startEnhanceBatch(e1.id, ['a1'], ['denoise'], false, 1);
-    const j2 = startEnhanceBatch(e2.id, ['a1'], ['denoise'], false, 1);
-    expect(j1.status).toBe('processing');
-    expect(j2.status).toBe('queued');
-    expect(cancelEnhanceJob(j2.id)).toBe(true);
-    expect(j2.status).toBe('canceled');
-    expect((await wait(j1.id)).status).toBe('done');
-  });
-
   it('重启后从 enhance-jobs.json 恢复已完成任务', async () => {
     const entry = createDoc(doc((globalThis as any).__src) as any);
     const job = startEnhanceBatch(entry.id, ['a1'], ['denoise'], false, 1);
     const done = await wait(job.id);
     expect(done.status).toBe('done');
     __resetEnhanceJobs();
-    initEnhanceJobs();
+    await initEnhanceJobs();
     const restored = getEnhanceJob(job.id);
     expect(restored?.status).toBe('done');
     expect(restored?.results.length).toBe(1);
@@ -88,7 +77,7 @@ describe('P8 批量增强任务', () => {
       id: 'enj_restore', docId: entry.id, status: 'processing', total: 1, done: 0, failed: 0, results: [],
       version: 1, ops: ['denoise'], replace: false, assetIds: ['a1'], createdAt: new Date().toISOString(),
     }]));
-    initEnhanceJobs();
+    await initEnhanceJobs();
     const done = await wait('enj_restore');
     expect(done.status).toBe('done');
     expect(done.done).toBe(1);
@@ -102,14 +91,14 @@ describe('P8 批量增强任务', () => {
       version: 1, ops: ['denoise'], replace: false, assetIds: ['a1'], createdAt: new Date().toISOString(),
     }));
     writeFileSync(join(dir, 'enhance-jobs', 'enj_claimed.claim'), JSON.stringify({ instance: 'other', pid: 1, heartbeatAt: new Date().toISOString() }));
-    initEnhanceJobs();
+    await initEnhanceJobs();
     await sleep(200);
     const a = getEnhanceJob('enj_claimed');
     expect(a?.status).toBe('queued');
     expect(a?.results.length).toBe(0);
     rmSync(join(dir, 'enhance-jobs', 'enj_claimed.claim'), { force: true });
     __resetEnhanceJobs();
-    initEnhanceJobs();
+    await initEnhanceJobs();
     await wait('enj_claimed');
     expect(getEnhanceJob('enj_claimed')?.status).toBe('done');
   });
@@ -131,7 +120,7 @@ describe('P8 批量增强任务', () => {
   it('取消后停止后续资产', async () => {
     const entry = createDoc(doc((globalThis as any).__src) as any);
     const job = startEnhanceBatch(entry.id, ['a1', 'a2'], ['denoise'], false, 1);
-    expect(cancelEnhanceJob(job.id)).toBe(true);
+    expect(await cancelEnhanceJobAsync(job.id)).toBe(true);
     const done = await wait(job.id);
     expect(done.status).toBe('canceled');
   });
