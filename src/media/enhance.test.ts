@@ -20,6 +20,7 @@ describe('P8 本地增强', () => {
     const filters = audioEnhanceFilters();
     expect(filters.join(',')).toContain('afftdn');
     expect(filters.join(',')).toContain('loudnorm');
+    expect(audioEnhanceFilters({ eq: true }).join(',')).toContain('equalizer');
     const out = join(dir, 'clean.wav');
     enhanceAudioFile(join(dir, 'noise.wav'), out);
     expect(Number(probe(out))).toBeCloseTo(2, 1);

@@ -561,7 +561,7 @@ POST /api/enhance
 }
 ```
 
-- 视频 ops：`stabilize` / `denoise` / `sharpen`；音频 ops：`denoise` / `loudnorm` / `gate` / `deesser`。
+- 视频 ops：`stabilize` / `denoise` / `sharpen`；音频 ops：`denoise` / `loudnorm` / `gate` / `deesser` / `eq`。
 - 默认 A/B：只产出 `assets/enhanced/*` 新资产，不改引用。
 - `replace:true`：更新文档引用（audio assetId/src、composite src、source.assetId、project.avatar.assetId），原资产保留。
-- 返回 `{version?, assetId, src, enhancements, warnings, metrics?}`；音频 metrics 为噪声底 best-effort。
+- 返回 `{version?, assetId, src, enhancements, warnings, metrics?}`；视频 metrics 含 `videoSsim`，音频 metrics 为噪声底 best-effort。

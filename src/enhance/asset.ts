@@ -6,10 +6,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { putAssetFromFile } from '../assets/store.js';
 import { resolveAssetPath } from '../export/draft.js';
-import { enhanceAudioFile, enhanceVideo, noiseFloorDb } from '../media/enhance.js';
+import { enhanceAudioFile, enhanceVideo, noiseFloorDb, videoSsim } from '../media/enhance.js';
 import type { DocumentT } from '../schema/document.js';
 
-export type EnhanceMetrics = { noiseFloorBeforeDb?: number | null; noiseFloorAfterDb?: number | null; noiseFloorDeltaDb?: number | null };
+export type EnhanceMetrics = { noiseFloorBeforeDb?: number | null; noiseFloorAfterDb?: number | null; noiseFloorDeltaDb?: number | null; videoSsim?: number | null };
 
 export function enhanceDocAsset(doc: DocumentT, assetId: string, ops: string[], opts: { replace?: boolean } = {}) {
   const asset: any = (doc.assets as any)[assetId];
@@ -27,10 +27,11 @@ export function enhanceDocAsset(doc: DocumentT, assetId: string, ops: string[], 
   try {
     let out: string;
     if (isAudio) {
-      const aopts = { denoise: set.has('denoise') || set.size === 0, loudnorm: set.has('loudnorm') || set.size === 0, gate: set.has('gate'), deesser: set.has('deesser') };
+      const aopts = { denoise: set.has('denoise') || set.size === 0, loudnorm: set.has('loudnorm') || set.size === 0, gate: set.has('gate'), deesser: set.has('deesser'), eq: set.has('eq') };
       if (aopts.denoise) enhancements.push('audio:afftdn');
       if (aopts.gate) enhancements.push('audio:agate');
       if (aopts.deesser) enhancements.push('audio:deesser');
+      if (aopts.eq) enhancements.push('audio:eq');
       if (aopts.loudnorm) enhancements.push('audio:loudnorm');
       metrics.noiseFloorBeforeDb = noiseFloorDb(file);
       out = enhanceAudioFile(file, join(tmp, 'enhanced.wav'), aopts);
@@ -46,6 +47,8 @@ export function enhanceDocAsset(doc: DocumentT, assetId: string, ops: string[], 
       if (vopts.denoise) enhancements.push('video:hqdn3d');
       if (vopts.sharpen) enhancements.push('video:unsharp');
       out = enhanceVideo(file, join(tmp, 'enhanced.mp4'), vopts);
+      metrics.videoSsim = videoSsim(file, out);
+      if (metrics.videoSsim != null && metrics.videoSsim < 0.95) warnings.push(`视频 SSIM ${metrics.videoSsim} <0.95，增强可能导致明显画质下降`);
     }
     const put = putAssetFromFile(out, 'enhanced', isAudio ? 'wav' : 'mp4');
     const newId = `enh_${put.hash}`;

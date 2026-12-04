@@ -41,6 +41,19 @@ describe('P8 资产增强 API 逻辑', () => {
     expect(r.metrics?.noiseFloorBeforeDb).toBeTypeOf('number');
   });
 
+  it('视频增强返回 SSIM，replace 更新 composite src', () => {
+    const v = join(dir, 'v.mp4');
+    execFileSync(ffmpeg, ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=320x240:r=30:d=1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', v]);
+    const put = putAsset(require('node:fs').readFileSync(v), 'video', 'mp4');
+    const d: any = doc();
+    d.assets.v1 = { id: 'v1', hash: 'v1234567', type: 'video', durationSec: 1, url: put.src, width: 320, height: 240, provenance: { source: 'upload', aiGenerated: false } };
+    d.items = [{ id: 's1', type: 'composite', track: 't_video', from: 0, durationInFrames: 30, kind: 'broll', params: { src: put.src } }];
+    const r = enhanceDocAsset(d, 'v1', ['denoise'], { replace: true });
+    expect(r.metrics?.videoSsim).toBeTypeOf('number');
+    expect((r.doc.items as any[])[0].params.src).toBe(r.src);
+    expect(r.doc.assets.v1).toBeTruthy();
+  });
+
   it('replace=true 替换 audio item 引用，保留原资产', () => {
     const r = enhanceDocAsset(doc(), 'a1', ['denoise', 'loudnorm'], { replace: true });
     const it: any = (r.doc.items as any[])[0];

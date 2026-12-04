@@ -250,7 +250,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const aspect = aspectParam === '16:9' || aspectParam === '9:16' ? aspectParam : undefined;
         const enhanceParam = String(url.searchParams.get('enhance') ?? '');
         const parts = enhanceParam.split(',');
-        const enhance = { audio: parts.includes('audio'), stabilize: parts.includes('stabilize'), denoise: parts.includes('denoise'), sharpen: parts.includes('sharpen'), gate: parts.includes('gate'), deesser: parts.includes('deesser') };
+        const enhance = { audio: parts.includes('audio'), stabilize: parts.includes('stabilize'), denoise: parts.includes('denoise'), sharpen: parts.includes('sharpen'), gate: parts.includes('gate'), deesser: parts.includes('deesser'), eq: parts.includes('eq') };
         const maxBytes = Math.max(1, Number(process.env.MAICUT_MAX_UPLOAD_MB ?? 512)) * 1024 * 1024;
         const declared = Number(req.headers['content-length'] ?? 0);
         if (declared > maxBytes) {

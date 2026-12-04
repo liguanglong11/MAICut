@@ -13,7 +13,7 @@ const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') :
 
 export type AudioEnhanceOptions = {
   denoise?: boolean; loudnorm?: boolean; targetLufs?: number;
-  gate?: boolean; deesser?: boolean;
+  gate?: boolean; deesser?: boolean; eq?: boolean;
 };
 
 export function audioEnhanceFilters(opts: AudioEnhanceOptions = {}): string[] {
@@ -21,6 +21,7 @@ export function audioEnhanceFilters(opts: AudioEnhanceOptions = {}): string[] {
   if (opts.denoise !== false) f.push('afftdn=nf=-25');
   if (opts.gate) f.push('agate=threshold=0.02:ratio=2:attack=5:release=120');
   if (opts.deesser) f.push('deesser');
+  if (opts.eq) f.push('equalizer=f=250:t=q:w=1:g=-2', 'equalizer=f=3500:t=q:w=1:g=2');
   if (opts.loudnorm !== false) f.push(`loudnorm=I=${opts.targetLufs ?? -16}:TP=-1.5:LRA=11`);
   return f;
 }
@@ -82,6 +83,19 @@ export function noiseFloorDb(file: string): number | null {
     const ms = [...text.matchAll(/Noise floor dB:\s*(-?[\d.]+)/g)];
     const v = ms.length ? Number(ms[ms.length - 1][1]) : NaN;
     return Number.isFinite(v) ? +v.toFixed(1) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 视频 SSIM（原片 vs 增强）；无法测量返回 null */
+export function videoSsim(a: string, b: string): number | null {
+  try {
+    const r = spawnSync(FFMPEG, ['-hide_banner', '-i', a, '-i', b, '-lavfi', 'ssim', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+    const text = `${r.stderr ?? ''}\n${r.stdout ?? ''}`;
+    const m = [...text.matchAll(/All:\s*([\d.]+)/g)];
+    const v = m.length ? Number(m[m.length - 1][1]) : NaN;
+    return Number.isFinite(v) ? +v.toFixed(4) : null;
   } catch {
     return null;
   }
