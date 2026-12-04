@@ -13,7 +13,7 @@ const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+/, '').
 const outDir = join(ROOT, 'build/backups');
 mkdirSync(outDir, { recursive: true });
 const withAssets = process.argv.includes('--with-assets');
-const paths = ['data/docs', 'data/history', 'docs/PROJECT.md', ...(withAssets ? ['data/assets'] : [])].filter((p) => existsSync(join(ROOT, p)));
+const paths = ['data/docs', 'data/history', 'data/enhance-jobs', 'data/enhance-jobs.json', 'docs/PROJECT.md', ...(withAssets ? ['data/assets'] : [])].filter((p) => existsSync(join(ROOT, p)));
 if (!paths.length) throw new Error('没有可备份的数据（data/docs、data/history 均不存在）');
 const out = join(outDir, `maicut-${stamp}${withAssets ? '-assets' : ''}.tar.gz`);
 execFileSync('tar', ['-czf', out, '-C', ROOT, ...paths], { stdio: 'inherit' });

@@ -93,6 +93,26 @@ describe('P8 批量增强任务', () => {
     expect(done.done).toBe(1);
   });
 
+  it('其他实例持有 claim 时不重复执行', async () => {
+    const entry = createDoc(doc((globalThis as any).__src) as any);
+    __resetEnhanceJobs();
+    writeFileSync(join(dir, 'enhance-jobs', 'enj_claimed.json'), JSON.stringify({
+      id: 'enj_claimed', docId: entry.id, status: 'queued', total: 1, done: 0, failed: 0, results: [],
+      version: 1, ops: ['denoise'], replace: false, assetIds: ['a1'], createdAt: new Date().toISOString(),
+    }));
+    writeFileSync(join(dir, 'enhance-jobs', 'enj_claimed.claim'), JSON.stringify({ instance: 'other', pid: 1, heartbeatAt: new Date().toISOString() }));
+    initEnhanceJobs();
+    await sleep(200);
+    const a = getEnhanceJob('enj_claimed');
+    expect(a?.status).toBe('queued');
+    expect(a?.results.length).toBe(0);
+    rmSync(join(dir, 'enhance-jobs', 'enj_claimed.claim'), { force: true });
+    __resetEnhanceJobs();
+    initEnhanceJobs();
+    await wait('enj_claimed');
+    expect(getEnhanceJob('enj_claimed')?.status).toBe('done');
+  });
+
   it('取消后停止后续资产', async () => {
     const entry = createDoc(doc((globalThis as any).__src) as any);
     const job = startEnhanceBatch(entry.id, ['a1', 'a2'], ['denoise'], false, 1);
