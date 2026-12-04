@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { audioEnhanceFilters, enhanceAudioFile, stabilizeVideo } from './enhance.js';
+import { audioEnhanceFilters, enhanceAudioFile, noiseFloorDb, stabilizeVideo } from './enhance.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'maicut-enhance-'));
 const ffmpeg = existsSync(join(process.cwd(), 'bin/ffmpeg')) ? join(process.cwd(), 'bin/ffmpeg') : 'ffmpeg';
@@ -23,6 +23,12 @@ describe('P8 本地增强', () => {
     const out = join(dir, 'clean.wav');
     enhanceAudioFile(join(dir, 'noise.wav'), out);
     expect(Number(probe(out))).toBeCloseTo(2, 1);
+  });
+
+  it('噪声底可测', () => {
+    const v = noiseFloorDb(join(dir, 'noise.wav'));
+    expect(v).toBeTypeOf('number');
+    expect(v).toBeLessThan(0);
   });
 
   it('vidstab 两遍防抖输出可探测', () => {

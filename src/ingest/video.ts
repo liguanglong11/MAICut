@@ -17,7 +17,7 @@ import { splitSentences, relativeWords } from './sentences.js';
 import type { Sentence, Word } from './types.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
 import { createDoc, renameDoc, type Entry } from '../server/store.js';
-import { enhanceAudioFile, stabilizeVideo } from '../media/enhance.js';
+import { enhanceAudioFile, enhanceVideo } from '../media/enhance.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
@@ -316,7 +316,7 @@ export type IngestVideoInput = {
   /** 生成厂商（写 provenance.enhancedBy） */
   enhancedBy?: string;
   /** P8 预处理：音频降噪/响度、视频防抖（默认关） */
-  enhance?: { audio?: boolean; stabilize?: boolean };
+  enhance?: { audio?: boolean; stabilize?: boolean; denoise?: boolean; sharpen?: boolean; gate?: boolean; deesser?: boolean };
 };
 
 export type IngestVideoResult = {
@@ -335,6 +335,7 @@ export type IngestDeps = {
   transcribe?: TranscribePcmFn;
   enhanceAudio?: (input: string, out: string) => string;
   stabilize?: (input: string, out: string) => string;
+  enhanceVideo?: (input: string, out: string, opts?: any) => string;
 };
 
 const VIDEO_MIME: Record<string, string> = {
@@ -381,15 +382,20 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
     let assetSrc = upload.src;
     const warnings: string[] = [];
     const enhancements: string[] = [];
-    if (input.enhance?.stabilize) {
+    const vEnh = input.enhance;
+    if (vEnh && (vEnh.stabilize || vEnh.denoise || vEnh.sharpen)) {
       try {
-        const stab = (deps.stabilize ?? ((f, o) => stabilizeVideo(f, o)))(input.file, join(tmp, 'stabilized.mp4'));
-        upload = putAssetFromFile(stab, 'upload', 'mp4');
+        const outFile = join(tmp, 'enhanced.mp4');
+        const fn = deps.enhanceVideo ?? ((f: string, o: string, opts: any) => enhanceVideo(f, o, opts));
+        const enhanced = fn(input.file, outFile, { stabilize: !!vEnh.stabilize, denoise: !!vEnh.denoise, sharpen: !!vEnh.sharpen });
+        upload = putAssetFromFile(enhanced, 'upload', 'mp4');
         assetId = `src_${upload.hash}`;
         assetSrc = upload.src;
-        enhancements.push('video:vidstab');
+        if (vEnh.stabilize) enhancements.push('video:vidstab');
+        if (vEnh.denoise) enhancements.push('video:hqdn3d');
+        if (vEnh.sharpen) enhancements.push('video:unsharp');
       } catch (e: any) {
-        warnings.push(`视频防抖失败，保留原片：${String(e?.message ?? e).slice(0, 160)}`);
+        warnings.push(`视频增强失败，保留原片：${String(e?.message ?? e).slice(0, 160)}`);
       }
     }
 
@@ -399,9 +405,9 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
     if (input.enhance?.audio) {
       try {
         const raw = (deps.extractVo ?? ((f, out) => extractAudio(f, out, 'vo')))(input.file, join(tmp, 'vo-raw.wav'));
-        voPath = (deps.enhanceAudio ?? ((f, o) => enhanceAudioFile(f, o)))(raw, join(tmp, 'vo-enh.wav'));
+        voPath = (deps.enhanceAudio ?? ((f, o) => enhanceAudioFile(f, o, { denoise: true, loudnorm: true, gate: !!input.enhance?.gate, deesser: !!input.enhance?.deesser })))(raw, join(tmp, 'vo-enh.wav'));
         asrInput = voPath;
-        enhancements.push('audio:afftdn+loudnorm');
+        enhancements.push('audio:afftdn+loudnorm' + (input.enhance?.gate ? '+agate' : '') + (input.enhance?.deesser ? '+deesser' : ''));
       } catch (e: any) {
         warnings.push(`音质增强失败，使用原声：${String(e?.message ?? e).slice(0, 160)}`);
       }

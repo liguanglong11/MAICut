@@ -114,7 +114,7 @@ describe('P8 ingest 增强', () => {
     const deps = {
       ...stubDeps(async () => groups()),
       enhanceAudio: (_i: string, out: string) => { writeFileSync(out, Buffer.from('RIFFenhanced')); return out; },
-      stabilize: (_i: string, out: string) => { writeFileSync(out, Buffer.from('fake-stabilized')); return out; },
+      enhanceVideo: (_i: string, out: string) => { writeFileSync(out, Buffer.from('fake-stabilized')); return out; },
     };
     const r = await ingestVideo({ file, filename: 'talk-enh.mp4', title: '增强', enhance: { audio: true, stabilize: true } }, deps);
     expect(r.enhancements).toEqual(['video:vidstab', 'audio:afftdn+loudnorm']);

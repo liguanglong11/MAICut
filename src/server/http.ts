@@ -46,6 +46,7 @@ import { executeIntent } from '../chat/execute.js';
 import { Intent } from '../chat/intents.js';
 import { cancelLipSyncJob, createLipSyncJob, getLipSyncJob, listLipSyncJobs, listLipSyncProviders } from '../ai/lipsync.js';
 import { planAvatarLipSync } from '../avatar/plan.js';
+import { enhanceDocAsset } from '../enhance/asset.js';
 import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 import { dataRoot, putAssetFromFile } from '../assets/store.js';
@@ -166,6 +167,26 @@ export function createApiServer(deps: ApiDeps = {}) {
       if (path === '/health') return json(res, 200, { ok: true });
       if (path === '/api/system') return json(res, 200, systemInfo());
 
+      // P8 资产增强（A/B 或 replace）
+      if (path === '/api/enhance' && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(String(body.docId ?? ''));
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        if (body.replace && body.baseVersion != null && body.baseVersion !== e.version) return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        const ops = Array.isArray(body.ops) ? body.ops.map(String) : [];
+        try {
+          const r = enhanceDocAsset(e.doc, String(body.assetId ?? ''), ops, { replace: body.replace === true });
+          if (body.replace === true) {
+            validateDocument(r.doc);
+            const saved = replaceDoc(e.id, r.doc);
+            return json(res, 200, { version: saved.version, assetId: r.assetId, src: r.src, enhancements: r.enhancements, warnings: r.warnings, metrics: r.metrics });
+          }
+          return json(res, 200, { assetId: r.assetId, src: r.src, enhancements: r.enhancements, warnings: r.warnings, metrics: r.metrics });
+        } catch (err: any) {
+          return json(res, err?.http ?? 422, { code: err?.code ?? 'ENHANCE_FAILED', error: String(err?.message ?? err) });
+        }
+      }
+
       // 素材库：新建数字人模板/口型面板选图或视频
       if (path === '/api/assets' && req.method === 'GET') {
         const kindParam = String(url.searchParams.get('kind') ?? 'image,video').toLowerCase();
@@ -228,7 +249,8 @@ export function createApiServer(deps: ApiDeps = {}) {
         const aspectParam = url.searchParams.get('aspect');
         const aspect = aspectParam === '16:9' || aspectParam === '9:16' ? aspectParam : undefined;
         const enhanceParam = String(url.searchParams.get('enhance') ?? '');
-        const enhance = { audio: enhanceParam.split(',').includes('audio'), stabilize: enhanceParam.split(',').includes('stabilize') };
+        const parts = enhanceParam.split(',');
+        const enhance = { audio: parts.includes('audio'), stabilize: parts.includes('stabilize'), denoise: parts.includes('denoise'), sharpen: parts.includes('sharpen'), gate: parts.includes('gate'), deesser: parts.includes('deesser') };
         const maxBytes = Math.max(1, Number(process.env.MAICUT_MAX_UPLOAD_MB ?? 512)) * 1024 * 1024;
         const declared = Number(req.headers['content-length'] ?? 0);
         if (declared > maxBytes) {

@@ -546,3 +546,22 @@ POST /api/ingest/video?filename=...&enhance=audio,stabilize
 - `enhance=stabilize`：`vidstabdetect` + `vidstabtransform` 两遍防抖，新视频资产替换原片引用。
 - 响应新增 `warnings`、`enhancements`（如 `video:vidstab`、`audio:afftdn+loudnorm`）。
 - 文档 asset provenance 分别记录 `enhancements`；原片仍保留。
+
+
+### P8 独立资产增强（2026-12-04）
+
+```http
+POST /api/enhance
+{
+  "docId": "doc_1",
+  "assetId": "vo_xxx",
+  "ops": ["denoise", "loudnorm"],
+  "replace": false,
+  "baseVersion": 2
+}
+```
+
+- 视频 ops：`stabilize` / `denoise` / `sharpen`；音频 ops：`denoise` / `loudnorm` / `gate` / `deesser`。
+- 默认 A/B：只产出 `assets/enhanced/*` 新资产，不改引用。
+- `replace:true`：更新文档引用（audio assetId/src、composite src、source.assetId、project.avatar.assetId），原资产保留。
+- 返回 `{version?, assetId, src, enhancements, warnings, metrics?}`；音频 metrics 为噪声底 best-effort。
