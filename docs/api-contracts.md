@@ -534,3 +534,15 @@ POST /api/assets?filename=person.jpg&kind=image
 ### 系统自检（2026-12-04）
 
 `GET /api/system`：返回平台/CPU/cgroup/内存/磁盘、`checks`（node/ffmpeg/ffprobe/remotion-browser/data-dir/key/disk）、`render` 配置与 `dataDir`。密钥只返回 `configured/missing`，不返回值。
+
+
+### P8 ingest 增强（2026-12-04）
+
+```http
+POST /api/ingest/video?filename=...&enhance=audio,stabilize
+```
+
+- `enhance=audio`：`highpass + afftdn + loudnorm(-16 LUFS)`；增强后的 wav 同时用于 ASR 与原声资产。
+- `enhance=stabilize`：`vidstabdetect` + `vidstabtransform` 两遍防抖，新视频资产替换原片引用。
+- 响应新增 `warnings`、`enhancements`（如 `video:vidstab`、`audio:afftdn+loudnorm`）。
+- 文档 asset provenance 分别记录 `enhancements`；原片仍保留。

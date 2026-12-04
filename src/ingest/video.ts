@@ -17,6 +17,7 @@ import { splitSentences, relativeWords } from './sentences.js';
 import type { Sentence, Word } from './types.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
 import { createDoc, renameDoc, type Entry } from '../server/store.js';
+import { enhanceAudioFile, stabilizeVideo } from '../media/enhance.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
@@ -128,6 +129,9 @@ export type BuildVideoDocOptions = {
   maxChars?: number;
   /** 词间停顿 ≥ 该秒数即断句 */
   silenceSec?: number;
+  /** P8 预处理标记（分别写视频/音频 asset provenance） */
+  videoEnhancements?: string[];
+  audioEnhancements?: string[];
 };
 
 /** 纯词序列 → 句子（ASR 没给句级锚点时的兜底） */
@@ -266,6 +270,7 @@ export function assembleVideoDocument(sentences: Sentence[], opts: BuildVideoDoc
           ...(opts.enhancedBy ? { model: opts.enhancedBy, enhancedBy: opts.enhancedBy } : {}),
           ...(opts.consentId ? { consentId: opts.consentId } : {}),
           ...(opts.avatarId ? { avatarId: opts.avatarId } : {}),
+          ...(opts.videoEnhancements?.length ? { enhancements: opts.videoEnhancements } : {}),
         },
       },
       [opts.voAssetId]: {
@@ -275,7 +280,7 @@ export function assembleVideoDocument(sentences: Sentence[], opts: BuildVideoDoc
         durationSec: opts.durationSec,
         url: opts.voSrc,
         mime: 'audio/wav',
-        provenance: { source: 'upload', aiGenerated: false },
+        provenance: { source: 'upload', aiGenerated: false, ...(opts.audioEnhancements?.length ? { enhancements: opts.audioEnhancements } : {}) },
       },
     },
     items: [...videoItems, ...audioItems, ...captionItems] as any,
@@ -310,6 +315,8 @@ export type IngestVideoInput = {
   consentId?: string;
   /** 生成厂商（写 provenance.enhancedBy） */
   enhancedBy?: string;
+  /** P8 预处理：音频降噪/响度、视频防抖（默认关） */
+  enhance?: { audio?: boolean; stabilize?: boolean };
 };
 
 export type IngestVideoResult = {
@@ -317,6 +324,8 @@ export type IngestVideoResult = {
   sentences: number;
   probe: VideoProbe;
   stats: { asrMs: number; totalMs: number; chars: number };
+  warnings: string[];
+  enhancements: string[];
 };
 
 export type IngestDeps = {
@@ -324,6 +333,8 @@ export type IngestDeps = {
   extractPcm?: (file: string) => Buffer;
   extractVo?: (file: string, out: string) => string;
   transcribe?: TranscribePcmFn;
+  enhanceAudio?: (input: string, out: string) => string;
+  stabilize?: (input: string, out: string) => string;
 };
 
 const VIDEO_MIME: Record<string, string> = {
@@ -366,10 +377,36 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
       const proxyPath = transcodeForRender(input.file, join(tmp, 'proxy.mp4'));
       upload = putAssetFromFile(proxyPath, 'upload', 'mp4');
     }
-    const assetId = input.preUploaded?.assetId ?? `src_${upload.hash}`;
-    const assetSrc = upload.src;
+    let assetId = input.preUploaded?.assetId ?? `src_${upload.hash}`;
+    let assetSrc = upload.src;
+    const warnings: string[] = [];
+    const enhancements: string[] = [];
+    if (input.enhance?.stabilize) {
+      try {
+        const stab = (deps.stabilize ?? ((f, o) => stabilizeVideo(f, o)))(input.file, join(tmp, 'stabilized.mp4'));
+        upload = putAssetFromFile(stab, 'upload', 'mp4');
+        assetId = `src_${upload.hash}`;
+        assetSrc = upload.src;
+        enhancements.push('video:vidstab');
+      } catch (e: any) {
+        warnings.push(`视频防抖失败，保留原片：${String(e?.message ?? e).slice(0, 160)}`);
+      }
+    }
 
-    const pcm = (deps.extractPcm ?? toPcm)(input.file);
+    // P8：音频增强后同时用于 ASR 与原声资产
+    let voPath: string | null = null;
+    let asrInput = input.file;
+    if (input.enhance?.audio) {
+      try {
+        const raw = (deps.extractVo ?? ((f, out) => extractAudio(f, out, 'vo')))(input.file, join(tmp, 'vo-raw.wav'));
+        voPath = (deps.enhanceAudio ?? ((f, o) => enhanceAudioFile(f, o)))(raw, join(tmp, 'vo-enh.wav'));
+        asrInput = voPath;
+        enhancements.push('audio:afftdn+loudnorm');
+      } catch (e: any) {
+        warnings.push(`音质增强失败，使用原声：${String(e?.message ?? e).slice(0, 160)}`);
+      }
+    }
+    const pcm = (deps.extractPcm ?? toPcm)(asrInput);
     let groups: AsrSentence[];
     try {
       groups = await (deps.transcribe ?? ((p) => transcribeLong(p, { language: 'zh' })))(pcm);
@@ -383,7 +420,7 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
       throw err('没有识别到语音（视频可能没人说话或音量过低）', 'NO_SPEECH', 422, { original: { assetId: srcAssetId, src: original.src } });
     }
 
-    const voPath = (deps.extractVo ?? ((f, out) => extractAudio(f, out, 'vo')))(input.file, join(tmp, 'vo.wav'));
+    if (!voPath) voPath = (deps.extractVo ?? ((f, out) => extractAudio(f, out, 'vo')))(input.file, join(tmp, 'vo.wav'));
     const vo = putAssetFromFile(voPath, 'vo', 'wav');
     const voAssetId = `vo_${vo.hash}`;
     const title = (input.title ?? '').trim() || (input.filename ?? '').replace(/\.[^.]+$/, '').trim() || undefined;
@@ -408,6 +445,8 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
       ...(input.voiceId ? { voiceId: input.voiceId } : {}),
       ...(input.consentId ? { consentId: input.consentId } : {}),
       ...(input.enhancedBy ? { enhancedBy: input.enhancedBy } : {}),
+      ...(enhancements.filter((x) => x.startsWith('video:')).length ? { videoEnhancements: enhancements.filter((x) => x.startsWith('video:')) } : {}),
+      ...(enhancements.filter((x) => x.startsWith('audio:')).length ? { audioEnhancements: enhancements.filter((x) => x.startsWith('audio:')) } : {}),
       maxChars: input.maxChars,
       silenceSec: input.silenceSec,
     });
@@ -424,6 +463,8 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
         totalMs: Date.now() - t0,
         chars: groups.reduce((a, g) => a + g.words.reduce((b, w) => b + w.w.length, 0), 0),
       },
+      warnings,
+      enhancements,
     };
   } finally {
     rmSync(tmp, { recursive: true, force: true });

@@ -65,7 +65,7 @@ describe('编辑器静态页', () => {
     const html = await r.text();
     expect(html).toContain('分镜台');
     expect(html).toContain('转写');
-    for (const id of ['jyBtn', 'fcpBtn', 'srtBtn', 'transBtn', 'renameProjBtn', 'delProjBtn', 'noCap', 'chatInput', 'chatSend', 'chatLog', 'chatPreview', 'avatarAssetId', 'avatarConsent', 'avatarPlanBtn', 'avatarGenBtn', 'avatarStatus', 'newAvatarFields', 'newAvatarSrc', 'newAvatarFile', 'newAvatarConsent', 'newAvatarMax', 'renderQuality', 'audioSplitBtn', 'audioDelBtn', 'audioDupBtn', 'lcutBtn']) {
+    for (const id of ['jyBtn', 'fcpBtn', 'srtBtn', 'transBtn', 'renameProjBtn', 'delProjBtn', 'noCap', 'chatInput', 'chatSend', 'chatLog', 'chatPreview', 'avatarAssetId', 'avatarConsent', 'avatarPlanBtn', 'avatarGenBtn', 'avatarStatus', 'newAvatarFields', 'newAvatarSrc', 'newAvatarFile', 'newAvatarConsent', 'newAvatarMax', 'renderQuality', 'newEnhanceAudio', 'newEnhanceStabilize', 'audioSplitBtn', 'audioDelBtn', 'audioDupBtn', 'lcutBtn']) {
       expect(html).toContain(`id="${id}"`);
     }
   });

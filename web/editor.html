@@ -171,6 +171,8 @@
       <div class="help-sec">导入口播视频（原片 → 识别 → 逐句镜头）</div>
       <input type="file" id="newVideoFile" accept="video/*" class="kind-sel">
       <input type="text" id="newVideoTitle" class="kind-sel" placeholder="项目名（可选，默认用文件名）" style="margin-top:6px">
+      <label class="hint" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="newEnhanceAudio" checked> 音质增强（降噪 + 响度归一）</label>
+      <label class="hint" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="newEnhanceStabilize"> 视频防抖（较慢）</label>
       <div class="newbar">
         <button id="newVideoGo" class="btn">导入口播视频</button>
         <span id="newVideoStatus" class="hint"></span>

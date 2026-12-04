@@ -106,3 +106,24 @@ describe('P10 回流元数据', () => {
     expect(doc.assets.av_x.provenance).toMatchObject({ source: 'avatar', aiGenerated: true, enhancedBy: 'fake-provider', consentId: 'consent_1', avatarId: 'avatar_1' });
   });
 });
+
+describe('P8 ingest 增强', () => {
+  it('音频/防抖开启：写 enhancements、告警为空、源指向增强资产', async () => {
+    const file = join(tmp, 'talk-enh.mp4');
+    writeFileSync(file, Buffer.from('fake-mp4-enh'));
+    const deps = {
+      ...stubDeps(async () => groups()),
+      enhanceAudio: (_i: string, out: string) => { writeFileSync(out, Buffer.from('RIFFenhanced')); return out; },
+      stabilize: (_i: string, out: string) => { writeFileSync(out, Buffer.from('fake-stabilized')); return out; },
+    };
+    const r = await ingestVideo({ file, filename: 'talk-enh.mp4', title: '增强', enhance: { audio: true, stabilize: true } }, deps);
+    expect(r.enhancements).toEqual(['video:vidstab', 'audio:afftdn+loudnorm']);
+    expect(r.warnings).toEqual([]);
+    const doc = r.entry.doc as any;
+    const src = doc.assets[doc.source.assetId];
+    expect(src.provenance.enhancements).toEqual(['video:vidstab']);
+    expect(src.url).toMatch(/^assets\/upload\//);
+    const vo = doc.assets[doc.items.find((i: any) => i.type === 'audio').assetId];
+    expect(vo.provenance.enhancements).toEqual(['audio:afftdn+loudnorm']);
+  });
+});

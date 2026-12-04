@@ -227,6 +227,8 @@ export function createApiServer(deps: ApiDeps = {}) {
         const title = (url.searchParams.get('title') ?? '').trim() || undefined;
         const aspectParam = url.searchParams.get('aspect');
         const aspect = aspectParam === '16:9' || aspectParam === '9:16' ? aspectParam : undefined;
+        const enhanceParam = String(url.searchParams.get('enhance') ?? '');
+        const enhance = { audio: enhanceParam.split(',').includes('audio'), stabilize: enhanceParam.split(',').includes('stabilize') };
         const maxBytes = Math.max(1, Number(process.env.MAICUT_MAX_UPLOAD_MB ?? 512)) * 1024 * 1024;
         const declared = Number(req.headers['content-length'] ?? 0);
         if (declared > maxBytes) {
@@ -244,6 +246,7 @@ export function createApiServer(deps: ApiDeps = {}) {
             mime: String(req.headers['content-type'] ?? '') || undefined,
             title,
             aspect,
+            enhance,
           });
           return json(res, 201, {
             id: r.entry.id,
@@ -258,6 +261,8 @@ export function createApiServer(deps: ApiDeps = {}) {
             asrMs: r.stats.asrMs,
             totalMs: r.stats.totalMs,
             chars: r.stats.chars,
+            warnings: r.warnings,
+            enhancements: r.enhancements,
           });
         } catch (e: any) {
           return json(res, e?.http ?? 500, {

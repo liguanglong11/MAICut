@@ -1511,10 +1511,12 @@ function openNew(show) {
 }
 
 /** 口播视频上传：XHR 才能拿上传进度；服务端处理阶段单独提示 */
-function uploadVideo(file, title, onProgressTemplate) {
+function uploadVideo(file, title, onProgressTemplate, enhance = {}) {
   return new Promise((resolve, reject) => {
     const q = new URLSearchParams({ filename: file.name });
     if (title) q.set('title', title);
+    const e = [enhance.audio ? 'audio' : '', enhance.stabilize ? 'stabilize' : ''].filter(Boolean).join(',');
+    if (e) q.set('enhance', e);
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `/api/ingest/video?${q.toString()}`);
     xhr.upload.onprogress = (e) => {
@@ -1545,8 +1547,9 @@ async function importVideoProject() {
   };
   show(0);
   try {
-    const body = await uploadVideo(file, $('#newVideoTitle').value.trim(), show);
-    status.textContent = `识别完成：${body.sentences} 句 / ${Number(body.durationSec).toFixed(1)}s，加载中…`;
+    const body = await uploadVideo(file, $('#newVideoTitle').value.trim(), show, { audio: $('#newEnhanceAudio')?.checked === true, stabilize: $('#newEnhanceStabilize')?.checked === true });
+    const enh = body.enhancements?.length ? ` · 已增强 ${body.enhancements.join('/')}` : '';
+    status.textContent = `识别完成：${body.sentences} 句 / ${Number(body.durationSec).toFixed(1)}s${enh}，加载中…`;
     openNew(false);
     await loadDocs();
     await loadDoc(body.id);
