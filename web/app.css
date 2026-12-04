@@ -166,3 +166,13 @@ kbd{background:var(--raised);border:1px solid var(--line2);border-radius:5px;pad
 .avatar-limit{display:flex;align-items:center;gap:6px;color:var(--tx2);font-size:12px}
 .avatar-limit input{width:58px;background:var(--raised);border:1px solid var(--line2);border-radius:6px;color:var(--tx);padding:4px 6px}
 .avatar-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 素材增强 */
+.enh-assets{max-height:240px;overflow:auto;border:1px solid var(--line2);border-radius:8px;padding:6px;margin-bottom:8px}
+.enh-item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;font-size:12px;color:var(--tx2)}
+.enh-item:hover{background:var(--raised)}
+.enh-item input{accent-color:var(--brand)}
+.enh-item .enh-meta{margin-left:auto;color:var(--tx3);font-size:11px}
+.enh-ops{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;color:var(--tx2)}
+.enh-ops label{display:flex;gap:6px;align-items:center}
+.enh-ops input{accent-color:var(--brand)}

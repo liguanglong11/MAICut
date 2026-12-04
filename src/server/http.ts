@@ -172,16 +172,13 @@ export function createApiServer(deps: ApiDeps = {}) {
         const body = await readBody(req);
         const e = getDoc(String(body.docId ?? ''));
         if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
-        if (body.replace && body.baseVersion != null && body.baseVersion !== e.version) return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        if (body.baseVersion != null && body.baseVersion !== e.version) return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
         const ops = Array.isArray(body.ops) ? body.ops.map(String) : [];
         try {
           const r = enhanceDocAsset(e.doc, String(body.assetId ?? ''), ops, { replace: body.replace === true });
-          if (body.replace === true) {
-            validateDocument(r.doc);
-            const saved = replaceDoc(e.id, r.doc);
-            return json(res, 200, { version: saved.version, assetId: r.assetId, src: r.src, enhancements: r.enhancements, warnings: r.warnings, metrics: r.metrics });
-          }
-          return json(res, 200, { assetId: r.assetId, src: r.src, enhancements: r.enhancements, warnings: r.warnings, metrics: r.metrics });
+          validateDocument(r.doc);
+          const saved = replaceDoc(e.id, r.doc);
+          return json(res, 200, { version: saved.version, assetId: r.assetId, src: r.src, enhancements: r.enhancements, warnings: r.warnings, metrics: r.metrics });
         } catch (err: any) {
           return json(res, err?.http ?? 422, { code: err?.code ?? 'ENHANCE_FAILED', error: String(err?.message ?? err) });
         }

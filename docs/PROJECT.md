@@ -292,7 +292,7 @@
 |---|---|
 | 音频 | ☑ `highpass + afftdn 降噪 + loudnorm(-16 LUFS)`；导入时可选（默认开） |
 | 视频 | ☑ `vidstab` 两遍防抖、`hqdn3d` 降噪、`unsharp` 锐化；资产增强返回 SSIM，<0.95 warning |
-| 接口 | ☑ 导入 `?enhance=audio,stabilize,denoise,sharpen,gate,deesser,eq`；☑ 独立 `POST /api/enhance`（A/B 或 `replace`） |
+| 接口 | ☑ 导入 `?enhance=...`；☑ 独立 `POST /api/enhance`（A/B 或 `replace`）；☑ 编辑器「增强」弹窗（多选/批处理/逐项进度） |
 | provenance | ☑ 视频/音频资产分别记录 `enhancements`（`video:vidstab` / `audio:afftdn+loudnorm`） |
 | A/B | ☑ 原片/原声保留；真机 3 句 39s；mean -21.5→-16.3dB、峰值 -4.8→-1.5dB；噪声底指标为 best-effort（纯语音可能无值） |
 | 验收 | ◐ 响度提升已验证；视频增强返回 SSIM（阈值 0.95 warning）；噪声底 ≥3dB 仍为 best-effort |

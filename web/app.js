@@ -441,6 +441,84 @@ function renderTranscript(shot) {
   }
 }
 
+/* ---------- 素材增强（P8） ---------- */
+
+function openEnhance(show = true) {
+  const m = $('#enhanceModal');
+  m.hidden = show === undefined ? !m.hidden : !show;
+  if (!show) return;
+  const ids = new Set();
+  const sel = state.selected;
+  if (sel) {
+    const p = sel.params ?? {};
+    if (p.generatedAssetId) ids.add(p.generatedAssetId);
+    if (p.sourceAssetId) ids.add(p.sourceAssetId);
+    if (p.src) for (const [id, a] of Object.entries(state.doc?.assets ?? {})) if (a.url === p.src) ids.add(id);
+  }
+  const audio = selectedAudioItem();
+  if (audio?.assetId) ids.add(audio.assetId);
+  const box = $('#enhanceAssets');
+  box.innerHTML = '';
+  const assets = Object.values(state.doc?.assets ?? {}).filter((a) => a.type === 'video' || a.type === 'audio');
+  if (!assets.length) { box.appendChild(el('div', 'hint', '文档里没有视频/音频资产')); return; }
+  for (const a of assets) {
+    const row = el('label', 'enh-item');
+    const cb = el('input');
+    cb.type = 'checkbox';
+    cb.value = a.id;
+    cb.checked = ids.has(a.id);
+    const txt = el('span', null, `${a.type === 'audio' ? '音频' : '视频'} · ${a.id}`);
+    const meta = el('span', 'enh-meta', `${Number(a.durationSec ?? 0).toFixed(1)}s`);
+    row.appendChild(cb); row.appendChild(txt); row.appendChild(meta);
+    box.appendChild(row);
+  }
+  $('#enhanceStatus').textContent = ids.size ? `已预选 ${ids.size} 个资产` : '勾选要增强的资产';
+  $('#enhanceGo').disabled = false;
+}
+
+async function runEnhanceBatch() {
+  const selected = [...document.querySelectorAll('#enhanceAssets input[type=checkbox]:checked')].map((x) => x.value);
+  if (!selected.length) return toast('先勾选要增强的资产');
+  const denoise = $('#enhDenoise').checked, loudnorm = $('#enhLoudnorm').checked;
+  const stabilize = $('#enhStabilize').checked, sharpen = $('#enhSharpen').checked;
+  const gate = $('#enhGate').checked, deesser = $('#enhDeesser').checked, eq = $('#enhEq').checked;
+  const replace = $('#enhanceMode').value === 'replace';
+  const status = $('#enhanceStatus');
+  const go = $('#enhanceGo');
+  go.disabled = true;
+  let done = 0, failed = 0;
+  try {
+    for (const id of selected) {
+      const asset = state.doc?.assets?.[id];
+      if (!asset) continue;
+      const ops = asset.type === 'audio'
+        ? [denoise ? 'denoise' : '', loudnorm ? 'loudnorm' : '', gate ? 'gate' : '', deesser ? 'deesser' : '', eq ? 'eq' : ''].filter(Boolean)
+        : [denoise ? 'denoise' : '', stabilize ? 'stabilize' : '', sharpen ? 'sharpen' : ''].filter(Boolean);
+      status.textContent = `增强 ${done + failed + 1}/${selected.length}：${id}`;
+      if (!ops.length) { failed += 1; continue; }
+      const { ok, status: code, body } = await api('/api/enhance', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ docId: state.id, assetId: id, ops, replace, baseVersion: state.version }),
+      });
+      if (code === 409) { toast('版本冲突，重新加载'); await loadDoc(state.id); return; }
+      if (!ok) { failed += 1; status.textContent = `${id} 失败：${body.error ?? code}`; continue; }
+      state.version = body.version ?? state.version;
+      done += 1;
+      const meta = [body.metrics?.videoSsim != null ? `SSIM ${body.metrics.videoSsim}` : '', body.metrics?.noiseFloorDeltaDb != null ? `噪声底 Δ${body.metrics.noiseFloorDeltaDb}dB` : '', body.warnings?.length ? `${body.warnings.length} 提示` : ''].filter(Boolean).join(' · ');
+      const row = [...document.querySelectorAll('.enh-item')].find((r) => r.querySelector('input')?.value === id);
+      if (row) row.querySelector('.enh-meta').textContent = `${replace ? '已替换' : 'A/B'}${meta ? ' · ' + meta : ''}`;
+    }
+    await loadDoc(state.id);
+    status.textContent = `完成：${done} 成功 / ${failed} 失败`;
+    toast(`素材增强完成：${done} 成功${failed ? `，${failed} 失败` : ''}`);
+  } catch (e) {
+    status.textContent = `失败：${e.message}`;
+    toast(`增强失败：${e.message}`);
+  } finally {
+    go.disabled = false;
+  }
+}
+
 /* ---------- 数字人模板 ---------- */
 
 function loadAvatarPanel() {
@@ -1730,6 +1808,10 @@ $('#autoRealBtn').addEventListener('click', () => {
 });
 $('#playBtn').addEventListener('click', () => setPlaying(!state.playing));
 $('#chatSend').addEventListener('click', sendChat);
+$('#enhanceBtn').addEventListener('click', () => openEnhance(true));
+$('#enhanceClose').addEventListener('click', () => openEnhance(false));
+$('#enhanceModal').addEventListener('click', (e) => { if (e.target.id === 'enhanceModal') openEnhance(false); });
+$('#enhanceGo').addEventListener('click', runEnhanceBatch);
 $('#avatarPlanBtn').addEventListener('click', avatarPlan);
 $('#avatarGenBtn').addEventListener('click', avatarGenerate);
 $('#chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
