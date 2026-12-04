@@ -17,6 +17,7 @@ import { openBrowser, renderMedia, selectComposition } from '@remotion/renderer'
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { availableParallelism } from 'node:os';
 import { shotFingerprint } from '../../src/render/fingerprint.js';
 import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
@@ -84,11 +85,15 @@ async function main() {
   const missing = plan.filter((p) => !existsSync(p.file));
 
   const stats: Stats = { shots: shots.length, hits: plan.length - missing.length, renders: 0, renderMs: 0, concatMs: 0, audioMs: 0, muxMs: 0 };
-  const concurrency = Number(process.env.RENDER_CONCURRENCY ?? 0) || undefined;
+  const requestedConc = process.env.RENDER_CONCURRENCY ?? 'auto';
+  const concurrency = requestedConc === 'auto'
+    ? Math.max(1, Math.min(4, typeof availableParallelism === 'function' ? availableParallelism() : 1))
+    : (Number(requestedConc) || undefined);
   const x264Preset = (process.env.RENDER_X264_PRESET ?? 'veryfast') as any;
   const frameWidth = Number(process.env.RENDER_FRAME_WIDTH ?? 0) || Math.round(width * scale);
   const frameHeight = Number(process.env.RENDER_FRAME_HEIGHT ?? 0) || Math.round(height * scale);
   const offthreadVideoThreads = Number(process.env.RENDER_VIDEO_THREADS ?? 1) || undefined;
+  console.log(`render config: concurrency=${concurrency ?? 'auto'} threads=${offthreadVideoThreads ?? 1} preset=${x264Preset} scale=${scale} frameSeq=${process.env.RENDER_FRAME_SEQ === '1'}`);
   const offthreadVideoCacheSizeInBytes = Number(process.env.RENDER_VIDEO_CACHE_MB ?? 0) ? Number(process.env.RENDER_VIDEO_CACHE_MB) * 1024 * 1024 : undefined;
 
   if (missing.length) {

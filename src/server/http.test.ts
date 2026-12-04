@@ -693,3 +693,16 @@ describe('素材库', () => {
     expect(b.assets.some((a: any) => a.url === up.url)).toBe(true);
   });
 });
+
+
+describe('部署自检', () => {
+  it('GET /api/system 返回机器能力与 checks', async () => {
+    const r = await fetch(`${base}/api/system`);
+    expect(r.status).toBe(200);
+    const b = await r.json();
+    expect(b.cpu.cores).toBeGreaterThan(0);
+    expect(Array.isArray(b.checks)).toBe(true);
+    expect(b.checks.some((c: any) => c.name === 'ffmpeg')).toBe(true);
+    expect(b.dataDir).toContain('maicut-http-');
+  });
+});

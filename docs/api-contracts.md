@@ -529,3 +529,8 @@ POST /api/assets?filename=person.jpg&kind=image
 - `1080p`（默认）：按文档尺寸输出。
 - `720p`：`scale=2/3`，9:16 输出 720×1280、16:9 输出 1280×720；缓存按 scale 分目录。
 - 适用：数字人 i2v 源为 720P 时推荐；3s 视频镜实测 1080P 257s → 720P 179s（1.5 核容器）。
+
+
+### 系统自检（2026-12-04）
+
+`GET /api/system`：返回平台/CPU/cgroup/内存/磁盘、`checks`（node/ffmpeg/ffprobe/remotion-browser/data-dir/key/disk）、`render` 配置与 `dataDir`。密钥只返回 `configured/missing`，不返回值。

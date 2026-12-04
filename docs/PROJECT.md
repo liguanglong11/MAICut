@@ -238,7 +238,7 @@
 
 语音 / 文案 / 素材视频 / 数字人：每条 = adapter + 入口页，不动编辑器。
 
-### P5 · 渲染性能基线（2026-12-04）　状态：◐
+### P5 · 渲染性能与部署（2026-12-04）　状态：◐
 
 容器 cgroup 仅 **1.5 核**，Remotion 判定最大并发 1。实测 1080×1920 单镜：
 
@@ -254,6 +254,8 @@
 - 新增：**720P 出片档**（`quality:'720p'`，UI「出片」旁选择），裁剪/缩放后 720×1280；数字人 720P 源推荐。
 - 新增：`RENDER_FRAME_SEQ=1` 可选帧序列快路径（默认关，避免 JPEG 画质损失）。
 - 结论：13.7s 1080P 冷渲染约 14 分钟的主因是 **1.5 核 + 软件 GL 视频解码**；初始全片仍应走增量缓存，长片建议 8 核/GPU。
+- 部署：`npm run doctor` 自检（node/ffmpeg/chrome/data/key/磁盘）、`/api/system`、`npm run backup`（含 manifest）；换机指南见 [deployment.md](deployment.md)。
+- 并发：`RENDER_CONCURRENCY=auto` → `min(4, 可用核)`；当前容器自动 1，8 核自动 4。
 
 ### P5 · 质量闭环（持续）　状态：☐
 

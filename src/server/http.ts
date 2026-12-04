@@ -49,6 +49,7 @@ import { planAvatarLipSync } from '../avatar/plan.js';
 import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 import { dataRoot, putAssetFromFile } from '../assets/store.js';
+import { systemInfo } from './system.js';
 import { ingestVideo } from '../ingest/video.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
 
@@ -163,6 +164,7 @@ export function createApiServer(deps: ApiDeps = {}) {
       if (serveWeb(req, res, path)) return;
 
       if (path === '/health') return json(res, 200, { ok: true });
+      if (path === '/api/system') return json(res, 200, systemInfo());
 
       // 素材库：新建数字人模板/口型面板选图或视频
       if (path === '/api/assets' && req.method === 'GET') {
