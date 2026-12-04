@@ -12,8 +12,10 @@ export type EnhanceStore = {
   get(id: string): Promise<EnhanceJob | null>;
   list(): Promise<EnhanceJob[]>;
   enqueue(id: string): Promise<void>;
-  /** Redis Stream 消费组：取一批新任务 ID（文件后端不实现） */
-  pollQueue?(consumer: string, count?: number): Promise<string[]>;
+  /** Redis Stream 消费组：取一批新任务（不 ack；文件后端不实现） */
+  pollQueue?(consumer: string, count?: number): Promise<Array<{ jobId: string; messageId: string }>>;
+  /** 任务终态后确认；messageId 由 pollQueue 返回 */
+  ack?(jobId: string, messageId: string): Promise<void>;
   claim(id: string, instance: string): Promise<boolean>;
   heartbeat(id: string, instance: string): Promise<void>;
   release(id: string): Promise<void>;
@@ -85,16 +87,23 @@ export class RedisEnhanceStore implements EnhanceStore {
   async pollQueue(consumer: string, count = 20) {
     const stream = `${this.p}stream`, group = `${this.p}group`;
     try { await this.client.xgroup('CREATE', stream, group, '0', 'MKSTREAM'); } catch (e: any) { if (!String(e?.message ?? '').includes('BUSYGROUP')) throw e; }
+    const out: Array<{ jobId: string; messageId: string }> = [];
+    const parse = (entries: any[]) => {
+      for (const [msgId, fields] of entries) {
+        const i = (fields as string[]).indexOf('jobId');
+        if (i >= 0) out.push({ jobId: fields[i + 1], messageId: msgId });
+      }
+    };
+    // 接管崩溃实例遗留超过 60s 的 pending
+    try {
+      const claimed: any = await this.client.xautoclaim(stream, group, consumer, 60_000, '0-0', 'COUNT', count);
+      if (Array.isArray(claimed?.[1])) parse(claimed[1]);
+    } catch { /* Redis <6.2 / mock 不支持 */ }
     const res: any = await this.client.xreadgroup('GROUP', group, consumer, 'COUNT', count, 'STREAMS', stream, '>');
-    if (!res) return [];
-    const ids: string[] = [];
-    for (const [, entries] of res) for (const [msgId, fields] of entries) {
-      const i = (fields as string[]).indexOf('jobId');
-      if (i >= 0) ids.push(fields[i + 1]);
-      await this.client.xack(stream, group, msgId);
-    }
-    return ids;
+    if (res) for (const [, entries] of res) parse(entries);
+    return out;
   }
+  async ack(_jobId: string, messageId: string) { await this.client.xack(`${this.p}stream`, `${this.p}group`, messageId); }
   async claim(id: string, instance: string) { await this.client.srem(`${this.p}queued`, id); return (await this.client.set(this.claimKey(id), instance, 'PX', STALE_MS, 'NX')) === 'OK'; }
   async heartbeat(id: string, _instance: string) { await this.client.pexpire(this.claimKey(id), STALE_MS); }
   async release(id: string) { await this.client.del(this.claimKey(id)); }

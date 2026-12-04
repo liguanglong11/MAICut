@@ -42,7 +42,15 @@ d('P8 真实 Redis 集成', () => {
     const job: any = { id: 'rj1', docId: 'd1', status: 'queued', total: 1, done: 0, failed: 0, ops: ['denoise'], replace: false, assetIds: ['a1'], results: [], createdAt: new Date().toISOString() };
     await store.save(job);
     await store.enqueue('rj1');
-    expect(await store.pollQueue('consumer-a')).toContain('rj1');
+    const msgs = await store.pollQueue('consumer-a');
+    expect(msgs.map((m) => m.jobId)).toContain('rj1');
+    const msg = msgs.find((m) => m.jobId === 'rj1')!;
+    const stream = 'maicut:enhance:stream', group = 'maicut:enhance:group';
+    const pendingBefore: any = await client.xpending(stream, group);
+    expect(Number(pendingBefore?.[0] ?? 0)).toBeGreaterThan(0);
+    await store.ack('rj1', msg.messageId);
+    const pendingAfter: any = await client.xpending(stream, group);
+    expect(Number(pendingAfter?.[0] ?? 0)).toBe(0);
     expect(await store.pollQueue('consumer-a')).toEqual([]);
   });
 
@@ -64,5 +72,7 @@ d('P8 真实 Redis 集成', () => {
     expect(done?.status).toBe('done');
     expect(done?.done).toBe(1);
     expect(await store.get(job.id)).toBeTruthy();
+    const pending: any = await client.xpending('maicut:enhance:stream', 'maicut:enhance:group');
+    expect(Number(pending?.[0] ?? 0)).toBe(0);
   });
 });

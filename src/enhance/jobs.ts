@@ -17,6 +17,7 @@ const jobs = new Map<string, EnhanceJob>();
 const queue: EnhanceJob[] = [];
 const payloads = new Map<string, { ids: string[]; ops: string[] }>();
 const heartbeats = new Map<string, NodeJS.Timeout>();
+const streamMsgs = new Map<string, string>();
 const INSTANCE = randomUUID();
 const LIMIT = Math.max(1, Number(process.env.ENHANCE_CONCURRENCY ?? 1));
 let active = 0;
@@ -67,12 +68,15 @@ async function pump(): Promise<void> {
     // Redis Stream：发现其他实例新创建的任务
     if (s.pollQueue) {
       try {
-        for (const id of await s.pollQueue(INSTANCE, 20)) {
-          if (jobs.has(id) || queue.some((j) => j.id === id)) continue;
-          const job = await s.get(id);
-          if (!job) continue;
+        for (const m of await s.pollQueue(INSTANCE, 20)) {
+          if (streamMsgs.has(m.jobId)) continue;
+          streamMsgs.set(m.jobId, m.messageId);
+          if (jobs.has(m.jobId) || queue.some((j) => j.id === m.jobId)) continue;
+          const job = await s.get(m.jobId);
+          if (!job) { await s.ack?.(m.jobId, m.messageId); streamMsgs.delete(m.jobId); continue; }
+          if (['done', 'failed', 'canceled'].includes(job.status)) { await s.ack?.(m.jobId, m.messageId); streamMsgs.delete(m.jobId); continue; }
           const pending = (job.assetIds ?? []).filter((x) => !job.results.some((r) => r.assetId === x));
-          if (!pending.length) continue;
+          if (!pending.length) { await s.ack?.(m.jobId, m.messageId); streamMsgs.delete(m.jobId); continue; }
           job.status = 'queued'; job.current = undefined;
           jobs.set(job.id, job);
           payloads.set(job.id, { ids: pending, ops: job.ops ?? [] });
@@ -80,10 +84,14 @@ async function pump(): Promise<void> {
         }
       } catch { /* stream 不可用时退回 list/queue */ }
     }
+    const ackStream = async (id: string) => {
+      const m = streamMsgs.get(id);
+      if (m) { try { await s.ack?.(id, m); } catch { /* pending 保留 */ } streamMsgs.delete(id); }
+    };
     while (active < LIMIT && queue.length) {
       const job = queue.shift()!;
-      if (job.canceled || ['done', 'failed', 'canceled'].includes(job.status)) continue;
-      if (await s.isCanceled(job.id)) { job.canceled = true; job.status = 'canceled'; job.doneAt = job.doneAt ?? new Date().toISOString(); await s.save(job); continue; }
+      if (job.canceled || ['done', 'failed', 'canceled'].includes(job.status)) { await ackStream(job.id); continue; }
+      if (await s.isCanceled(job.id)) { job.canceled = true; job.status = 'canceled'; job.doneAt = job.doneAt ?? new Date().toISOString(); await s.save(job); await ackStream(job.id); continue; }
       if (!(await s.claim(job.id, INSTANCE))) continue;
       if (!(await s.lockDoc(job.docId, job.id, INSTANCE))) {
         await s.release(job.id);
@@ -97,6 +105,8 @@ async function pump(): Promise<void> {
         active -= 1;
         await s.release(job.id);
         await s.unlockDoc(job.docId, job.id, INSTANCE);
+        const msgId = streamMsgs.get(job.id);
+        if (msgId) { try { await s.ack?.(job.id, msgId); } catch { /* 保持 pending 等待重投 */ } streamMsgs.delete(job.id); }
         payloads.delete(job.id);
         void pump();
       });
@@ -205,6 +215,6 @@ export async function initEnhanceJobs(): Promise<void> {
 /** 测试/诊断：清空内存任务 */
 export function __resetEnhanceJobs(): void {
   for (const j of jobs.values()) { void store().then((s) => s.release(j.id)); }
-  jobs.clear(); queue.length = 0; payloads.clear(); active = 0; initialized = false; pumping = false;
+  jobs.clear(); queue.length = 0; payloads.clear(); streamMsgs.clear(); active = 0; initialized = false; pumping = false;
   if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
 }

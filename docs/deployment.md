@@ -35,7 +35,7 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 | `ENHANCE_REDIS_URL` / `REDIS_URL` | 空 | 配置后增强任务改用 Redis 队列/锁；空=共享文件 |
 
 增强任务默认存 `data/enhance-jobs/<id>.json`（旧 `enhance-jobs.json` 自动迁移）；多实例共享盘即可协调。
-配置 `ENHANCE_REDIS_URL=redis://host:6379/0` 后，任务 JSON/队列/claim/文档锁全部走 Redis，并用 **Streams 消费组**（`maicut:enhance:stream/group`）跨实例投递；Redis 侧持久化用 AOF/RDB，`npm run backup` 只覆盖文件后端任务。
+配置 `ENHANCE_REDIS_URL=redis://host:6379/0` 后，任务 JSON/队列/claim/文档锁全部走 Redis，并用 **Streams 消费组**（`maicut:enhance:stream/group`）跨实例投递；消息在任务终态后才 `XACK`，崩溃遗留 pending 用 `XAUTOCLAIM` 接管；Redis 侧持久化用 AOF/RDB，`npm run backup` 只覆盖文件后端任务。
 
 真实 Redis 集成测试：
 
