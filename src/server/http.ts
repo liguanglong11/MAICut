@@ -937,6 +937,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const job = enqueueRender(e.id, e.version, e.doc, {
           voDir: typeof body.voDir === 'string' ? body.voDir : undefined,
           withoutCaptions: body.withoutCaptions === true,
+          ...(body.quality === '720p' ? { scale: 2 / 3 } : {}),
         });
         return json(res, 202, { jobId: job.id, status: job.status, compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
       }

@@ -33,7 +33,7 @@ export type RenderJob = {
 };
 
 const jobs = new Map<string, RenderJob>();
-type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean };
+type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number };
 const queue: QueueItem[] = [];
 let running = false;
 let currentJobId: string | null = null;
@@ -53,7 +53,7 @@ export function jobFile(id: string): string | null {
   return j?.output?.file && existsSync(j.output.file) ? j.output.file : null;
 }
 
-export function enqueueRender(docId: string, version: number, doc: unknown, opts: { voDir?: string; withoutCaptions?: boolean } = {}): RenderJob {
+export function enqueueRender(docId: string, version: number, doc: unknown, opts: { voDir?: string; withoutCaptions?: boolean; scale?: number } = {}): RenderJob {
   mkdirSync(JOBS, { recursive: true });
   const disabled = process.env.RENDER_DISABLED === '1';
   const id = `job_${++seq}`;
@@ -81,7 +81,7 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
   }
   const docPath = join(JOBS, `${id}.json`);
   writeFileSync(docPath, JSON.stringify(doc, null, 2));
-  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions });
+  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale });
   void pump();
   return job;
 }
@@ -120,7 +120,7 @@ async function pump() {
   if (!item) return;
   running = true;
   currentJobId = item.id;
-  const { id, docPath, voDir, withoutCaptions } = item;
+  const { id, docPath, voDir, withoutCaptions, scale } = item;
   const job = jobs.get(id)!;
   job.status = 'rendering';
   job.startedAt = new Date().toISOString();
@@ -136,6 +136,7 @@ async function pump() {
   ];
   if (voDir) args.push('--vo', voDir);
   if (withoutCaptions) args.push('--no-captions');
+  if (scale && scale !== 1) args.push('--scale', String(scale));
 
   try {
     await runChild(args, (line) => {

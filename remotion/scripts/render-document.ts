@@ -28,6 +28,8 @@ async function main() {
   const out = arg('out');
   if (!docPath || !out) throw new Error('用法：--doc <json> --out <mp4>');
   const docRaw = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+  const scaleArg = Number(arg('scale') ?? process.env.RENDER_SCALE ?? 1);
+  const scale = Math.min(1, Math.max(0.25, Number.isFinite(scaleArg) ? scaleArg : 1));
 const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : docRaw;
 
   // 配音文件：--vo <dir> 里的 wav 拷进 remotion/public/vo/（staticFile 只认 public 目录）
@@ -68,6 +70,7 @@ const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : doc
     pixelFormat: 'yuv420p',
     colorSpace: 'bt709',
     crf: 18,
+    scale,
     outputLocation: outAbs,
     inputProps,
     chromiumOptions: { gl: 'swangle' },

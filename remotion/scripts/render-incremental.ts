@@ -22,6 +22,7 @@ import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
 import { syncAssetsToPublic } from '../../src/assets/store.js';
 import { qcAssembly } from '../../src/render/qc.js';
+import { cleanupFrames, prepareTalkingFrames } from '../../src/render/frame-seq.js';
 import { relayoutByTransitions } from '../../src/timeline/overlap.js';
 import { assembleWithTransitions } from '../../src/render/assemble.js';
 import { audioFilter, planAudioMix } from '../../src/render/audio-mix.js';
@@ -57,6 +58,8 @@ async function main() {
   const fps = doc.project?.fps ?? 30;
   const width = doc.project?.width ?? 1080;
   const height = doc.project?.height ?? 1920;
+  const scaleArg = Number(arg('scale') ?? process.env.RENDER_SCALE ?? 1);
+  const scale = Math.min(1, Math.max(0.25, Number.isFinite(scaleArg) ? scaleArg : 1));
 
   // 音频文件进 public
   const voDir = arg('vo');
@@ -69,7 +72,8 @@ async function main() {
     });
   }
 
-  const cacheDir = resolve(arg('cache') ?? join(ROOT, 'build/cache'));
+  const cacheBase = resolve(arg('cache') ?? join(ROOT, 'build/cache'));
+  const cacheDir = scale === 1 ? cacheBase : join(cacheBase, `scale-${scale.toFixed(3)}`);
   mkdirSync(cacheDir, { recursive: true });
 
   const shots = (doc.items as any[]).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
@@ -80,10 +84,27 @@ async function main() {
   const missing = plan.filter((p) => !existsSync(p.file));
 
   const stats: Stats = { shots: shots.length, hits: plan.length - missing.length, renders: 0, renderMs: 0, concatMs: 0, audioMs: 0, muxMs: 0 };
+  const concurrency = Number(process.env.RENDER_CONCURRENCY ?? 0) || undefined;
+  const x264Preset = (process.env.RENDER_X264_PRESET ?? 'veryfast') as any;
+  const frameWidth = Number(process.env.RENDER_FRAME_WIDTH ?? 0) || Math.round(width * scale);
+  const frameHeight = Number(process.env.RENDER_FRAME_HEIGHT ?? 0) || Math.round(height * scale);
+  const offthreadVideoThreads = Number(process.env.RENDER_VIDEO_THREADS ?? 1) || undefined;
+  const offthreadVideoCacheSizeInBytes = Number(process.env.RENDER_VIDEO_CACHE_MB ?? 0) ? Number(process.env.RENDER_VIDEO_CACHE_MB) * 1024 * 1024 : undefined;
 
   if (missing.length) {
     const copied = syncAssetsToPublic(publicDir);
     if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
+    // 必须在 ensureBundle 之前抽帧，否则新增的 public/frames 不会被静态服务看到
+    const frameFor = new Map<string, any>();
+    if (process.env.RENDER_FRAME_SEQ === '1') for (const p of missing) {
+      if (p.shot.kind !== 'talking' || Number(p.shot.params?.speed ?? 1) !== 1 || p.shot.params?.loop) continue;
+      const src = String(p.shot.params?.src ?? '');
+      const fs = prepareTalkingFrames({
+        srcFile: join(publicDir, src), startSec: Number(p.shot.params?.startFromSec ?? p.shot.params?.sourceInSec ?? 0),
+        durSec: p.shot.durationInFrames / fps, fps, width: frameWidth, height: frameHeight, publicDir, key: p.fp + '_' + frameWidth + 'x' + frameHeight,
+      });
+      if (fs) { frameFor.set(p.shot.id, fs); console.log(`  frames ${p.shot.id} ${fs.count} 张 ${(fs.extractedMs / 1000).toFixed(1)}s`); }
+    }
     const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
     const browserExecutable = existsSync(CHROME) ? CHROME : null;
     const reuseBrowser = process.argv.includes('--reuse');
@@ -97,7 +118,16 @@ async function main() {
     try {
     for (const p of missing) {
       const t0 = Date.now();
-      const inputProps = { doc, shotId: p.shot.id };
+      let renderDoc: any = doc;
+      let frameDir = '';
+      const fs = frameFor.get(p.shot.id);
+      if (fs) {
+        frameDir = fs.dir;
+        renderDoc = JSON.parse(JSON.stringify(doc));
+        const target = (renderDoc.items as any[]).find((i) => i.id === p.shot.id);
+        target.params = { ...(target.params ?? {}), frameDir: fs.dir, frameCount: fs.count };
+      }
+      const inputProps = { doc: renderDoc, shotId: p.shot.id };
       const composition = await selectComposition({ serveUrl, id: 'ShotClip', inputProps, ...(browser ? { puppeteerInstance: browser } : {}), ...(browserExecutable ? { browserExecutable } : {}) } as any);
       await renderMedia({
         composition,
@@ -106,6 +136,11 @@ async function main() {
         pixelFormat: 'yuv420p',
         colorSpace: 'bt709',
         crf: 18,
+        scale,
+        concurrency,
+        x264Preset,
+        ...(offthreadVideoThreads ? { offthreadVideoThreads } : {}),
+        ...(offthreadVideoCacheSizeInBytes ? { offthreadVideoCacheSizeInBytes } : {}),
         outputLocation: p.file,
         inputProps,
         chromiumOptions: { gl: 'swangle' },
@@ -116,6 +151,7 @@ async function main() {
       stats.renders += 1;
       stats.renderMs += Date.now() - t0;
       console.log(`  render ${p.shot.id}  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+      if (frameDir && process.env.RENDER_KEEP_FRAMES !== '1') cleanupFrames(publicDir, frameDir);
     }
     } finally {
       if (browser) await (browser as any).close();
@@ -201,7 +237,7 @@ async function main() {
   for (const c of qc.checks) console.log(`QC ${c.pass ? 'pass' : 'FAIL'} ${c.name}: ${c.detail}`);
   if (!qc.pass) {
     console.log('QC fallback -> full render');
-    const args = ['remotion/scripts/render-document.ts', '--doc', effectiveDocPath, '--out', outAbs];
+    const args = ['remotion/scripts/render-document.ts', '--doc', effectiveDocPath, '--out', outAbs, '--scale', String(scale)];
     if (process.argv.includes('--no-captions')) args.push('--no-captions');
     if (voDir) args.push('--vo', resolve(voDir));
     execFileSync(join(ROOT, 'node_modules/.bin/tsx'), args, { cwd: ROOT, stdio: 'inherit' });

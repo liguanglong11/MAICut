@@ -521,3 +521,11 @@ POST /api/assets?filename=person.jpg&kind=image
 - `GET` 扫描 `data/assets` 的 avatar/video/broll/still/vo/bgm，返回 `{assets:[{id,url,name,type,sizeBytes,folder}]}`。
 - `POST` body 为二进制；`kind=image|video|audio` 可选（缺省按扩展名）；存入 `assets/still` / `assets/avatar` / `assets/vo`。
 - 新建数字人口播页用该接口做素材选择；上传图片后走万相 i2v，上传视频可直接作为底片。
+
+### 渲染质量选项（2026-12-04）
+
+`POST /api/render` body 新增 `quality`：
+
+- `1080p`（默认）：按文档尺寸输出。
+- `720p`：`scale=2/3`，9:16 输出 720×1280、16:9 输出 1280×720；缓存按 scale 分目录。
+- 适用：数字人 i2v 源为 720P 时推荐；3s 视频镜实测 1080P 257s → 720P 179s（1.5 核容器）。

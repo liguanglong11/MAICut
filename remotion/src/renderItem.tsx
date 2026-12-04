@@ -498,13 +498,32 @@ export const Broll: React.FC<{ params: Params }> = ({ params }) => {
 /** 口播：全屏人像视频 + 底部压暗（字幕在 caption 层） */
 export const Talking: React.FC<{ params: Params }> = ({ params }) => {
   const src = String(params.src ?? '');
+  const frameDir = String(params.frameDir ?? '');
+  const cur = useCurrentFrame();
   const { fps } = useVideoConfig();
   const S = Math.min(useVideoConfig().width, useVideoConfig().height);
   const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
-  if (!src) {
+  if (!src && !frameDir) {
     return (
       <AbsoluteFill style={{ backgroundColor: '#111', justifyContent: 'center', alignItems: 'center' }}>
         <div style={{ color: '#8A8A85', fontFamily: 'sans-serif', fontSize: 0.03 * S }}>口播素材：设置 params.src</div>
+      </AbsoluteFill>
+    );
+  }
+  if (frameDir) {
+    const count = Math.max(1, Number(params.frameCount ?? 1));
+    const idx = Math.min(count, cur + 1);
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#000', overflow: 'hidden' }}>
+        <Img
+          src={staticFile(`${frameDir}/f_${String(idx).padStart(4, '0')}.jpg`)}
+          style={{
+            width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover',
+            filter: `brightness(${(1 - Number(params.dim ?? 0.12)).toFixed(2)})`,
+            borderRadius: Number(params.round ?? 0),
+          }}
+        />
+        <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)' }} />
       </AbsoluteFill>
     );
   }

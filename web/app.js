@@ -1355,7 +1355,7 @@ async function doRender() {
   const { ok, status, body } = await api('/api/render', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ docId: state.id, voDir: 'build/vo', withoutCaptions: $('#noCap')?.checked === true }),
+    body: JSON.stringify({ docId: state.id, voDir: 'build/vo', withoutCaptions: $('#noCap')?.checked === true, quality: $('#renderQuality')?.value ?? '1080p' }),
   });
 
   if (status === 422) {
