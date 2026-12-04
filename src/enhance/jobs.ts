@@ -64,6 +64,22 @@ async function pump(): Promise<void> {
   pumping = true;
   const s = await store();
   try {
+    // Redis Stream：发现其他实例新创建的任务
+    if (s.pollQueue) {
+      try {
+        for (const id of await s.pollQueue(INSTANCE, 20)) {
+          if (jobs.has(id) || queue.some((j) => j.id === id)) continue;
+          const job = await s.get(id);
+          if (!job) continue;
+          const pending = (job.assetIds ?? []).filter((x) => !job.results.some((r) => r.assetId === x));
+          if (!pending.length) continue;
+          job.status = 'queued'; job.current = undefined;
+          jobs.set(job.id, job);
+          payloads.set(job.id, { ids: pending, ops: job.ops ?? [] });
+          queue.push(job);
+        }
+      } catch { /* stream 不可用时退回 list/queue */ }
+    }
     while (active < LIMIT && queue.length) {
       const job = queue.shift()!;
       if (job.canceled || ['done', 'failed', 'canceled'].includes(job.status)) continue;

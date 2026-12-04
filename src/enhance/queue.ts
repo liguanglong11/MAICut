@@ -12,6 +12,8 @@ export type EnhanceStore = {
   get(id: string): Promise<EnhanceJob | null>;
   list(): Promise<EnhanceJob[]>;
   enqueue(id: string): Promise<void>;
+  /** Redis Stream 消费组：取一批新任务 ID（文件后端不实现） */
+  pollQueue?(consumer: string, count?: number): Promise<string[]>;
   claim(id: string, instance: string): Promise<boolean>;
   heartbeat(id: string, instance: string): Promise<void>;
   release(id: string): Promise<void>;
@@ -79,7 +81,20 @@ export class RedisEnhanceStore implements EnhanceStore {
   async save(job: EnhanceJob) { await this.client.set(this.jobKey(job.id), JSON.stringify(job)); await this.client.sadd(`${this.p}jobs`, job.id); }
   async get(id: string) { const s = await this.client.get(this.jobKey(id)); try { return s ? JSON.parse(s) : null; } catch { return null; } }
   async list() { const ids = await this.client.smembers(`${this.p}jobs`); if (!ids.length) return []; const vals = await this.client.mget(ids.map((id: string) => this.jobKey(id))); return vals.map((v: string | null) => { try { return v ? JSON.parse(v) : null; } catch { return null; } }).filter(Boolean) as EnhanceJob[]; }
-  async enqueue(id: string) { if (await this.client.sadd(`${this.p}queued`, id)) await this.client.lpush(`${this.p}queue`, id); }
+  async enqueue(id: string) { await this.client.xadd(`${this.p}stream`, '*', 'jobId', id); }
+  async pollQueue(consumer: string, count = 20) {
+    const stream = `${this.p}stream`, group = `${this.p}group`;
+    try { await this.client.xgroup('CREATE', stream, group, '0', 'MKSTREAM'); } catch (e: any) { if (!String(e?.message ?? '').includes('BUSYGROUP')) throw e; }
+    const res: any = await this.client.xreadgroup('GROUP', group, consumer, 'COUNT', count, 'STREAMS', stream, '>');
+    if (!res) return [];
+    const ids: string[] = [];
+    for (const [, entries] of res) for (const [msgId, fields] of entries) {
+      const i = (fields as string[]).indexOf('jobId');
+      if (i >= 0) ids.push(fields[i + 1]);
+      await this.client.xack(stream, group, msgId);
+    }
+    return ids;
+  }
   async claim(id: string, instance: string) { await this.client.srem(`${this.p}queued`, id); return (await this.client.set(this.claimKey(id), instance, 'PX', STALE_MS, 'NX')) === 'OK'; }
   async heartbeat(id: string, _instance: string) { await this.client.pexpire(this.claimKey(id), STALE_MS); }
   async release(id: string) { await this.client.del(this.claimKey(id)); }
