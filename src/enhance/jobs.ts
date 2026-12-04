@@ -5,7 +5,7 @@
  * 协调：执行前用 <jobId>.claim 原子抢占（heartbeat 15s，stale 60s 可接管）
  * 取消：任意实例写 <jobId>.cancel，执行实例在下一资产前停止，已完成版本保留。
  */
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { dataRoot } from '../assets/store.js';
@@ -51,12 +51,14 @@ const INSTANCE = randomUUID();
 const CLAIM_STALE_MS = Math.max(5000, Number(process.env.ENHANCE_CLAIM_STALE_MS ?? 60_000));
 const LIMIT = Math.max(1, Number(process.env.ENHANCE_CONCURRENCY ?? 1));
 let active = 0;
+let retryTimer: NodeJS.Timeout | null = null;
 let initialized = false;
 
 const dir = () => join(dataRoot(), 'enhance-jobs');
 const jobFile = (id: string) => join(dir(), `${id}.json`);
 const claimFile = (id: string) => join(dir(), `${id}.claim`);
 const cancelFile = (id: string) => join(dir(), `${id}.cancel`);
+const docLockFile = (docId: string) => join(dataRoot(), 'enhance-docs', `${createHash('sha1').update(docId).digest('hex').slice(0, 16)}.lock`);
 const ensureDir = () => mkdirSync(dir(), { recursive: true });
 
 function save(job: EnhanceJob): void {
@@ -102,6 +104,7 @@ function heartbeat(id: string): void {
 }
 
 function release(job: EnhanceJob): void {
+  releaseDocLock(job.docId, job.id);
   const hb = heartbeats.get(job.id);
   if (hb) { clearInterval(hb); heartbeats.delete(job.id); }
   try { rmSync(claimFile(job.id), { force: true }); } catch { /* ignore */ }
@@ -139,6 +142,42 @@ export function cancelEnhanceJob(id: string): boolean {
   return true;
 }
 
+function tryDocLock(docId: string, jobId: string): boolean {
+  const p = docLockFile(docId);
+  mkdirSync(join(dataRoot(), 'enhance-docs'), { recursive: true });
+  const body = JSON.stringify({ instance: INSTANCE, pid: process.pid, jobId, heartbeatAt: new Date().toISOString() });
+  try { writeFileSync(p, body, { flag: 'wx' }); return true; }
+  catch {
+    try {
+      const cur = JSON.parse(readFileSync(p, 'utf8'));
+      if (cur?.jobId === jobId && cur?.instance === INSTANCE) return true;
+      if (Date.now() - statSync(p).mtimeMs > CLAIM_STALE_MS) { rmSync(p, { force: true }); writeFileSync(p, body, { flag: 'wx' }); return true; }
+    } catch { /* race */ }
+    return false;
+  }
+}
+
+function heartbeatDocLock(docId: string, jobId: string): void {
+  try {
+    const p = docLockFile(docId);
+    const cur = JSON.parse(readFileSync(p, 'utf8'));
+    if (cur?.jobId === jobId && cur?.instance === INSTANCE) writeFileSync(p, JSON.stringify({ ...cur, heartbeatAt: new Date().toISOString() }));
+  } catch { /* ignore */ }
+}
+
+function releaseDocLock(docId: string, jobId: string): void {
+  try {
+    const p = docLockFile(docId);
+    const cur = JSON.parse(readFileSync(p, 'utf8'));
+    if (cur?.jobId === jobId && cur?.instance === INSTANCE) rmSync(p, { force: true });
+  } catch { /* ignore */ }
+}
+
+function scheduleRetry(): void {
+  if (retryTimer) return;
+  retryTimer = setTimeout(() => { retryTimer = null; pump(); }, 1500);
+}
+
 function pump(): void {
   while (active < LIMIT && queue.length) {
     const job = queue.shift()!;
@@ -147,6 +186,12 @@ function pump(): void {
       job.status = 'canceled'; job.canceled = true; job.doneAt = job.doneAt ?? new Date().toISOString(); save(job); continue;
     }
     if (!tryClaim(job)) continue; // 其他实例持有
+    if (!tryDocLock(job.docId, job.id)) {
+      rmSync(claimFile(job.id), { force: true });
+      queue.push(job);
+      scheduleRetry();
+      break; // 同一文档已有任务，等待锁释放
+    }
     const payload = payloads.get(job.id) ?? { ids: job.assetIds, ops: job.ops };
     active += 1;
     void run(job, payload.ids, payload.ops, job.replace).finally(() => {
@@ -179,7 +224,7 @@ async function run(job: EnhanceJob, ids: string[], ops: string[], replace: boole
   job.status = 'processing';
   job.startedAt = job.startedAt ?? new Date().toISOString();
   save(job);
-  const hb = setInterval(() => heartbeat(job.id), 15_000);
+  const hb = setInterval(() => { heartbeat(job.id); heartbeatDocLock(job.docId, job.id); }, 15_000);
   heartbeats.set(job.id, hb);
   try {
     for (const id of ids) {
@@ -258,4 +303,5 @@ export function initEnhanceJobs(): void {
 export function __resetEnhanceJobs(): void {
   for (const j of jobs.values()) release(j);
   jobs.clear(); queue.length = 0; payloads.clear(); active = 0; initialized = false;
+  if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
 }

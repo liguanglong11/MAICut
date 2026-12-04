@@ -593,3 +593,5 @@ GET    /api/enhance/jobs
 - 并发：`ENHANCE_CONCURRENCY`（默认 1）全局串行；超出进队列，queued 可取消。任务列表页 `/jobs.html` 展示渲染与增强任务。
 - 持久化：`data/enhance-jobs/<id>.json`；API 启动时加载，`queued/processing` 未完成项重新排队，已完成资产跳过。
 - 多实例：执行前原子 claim（heartbeat 15s / stale 60s 可接管）；同一任务只由一个实例跑。取消可跨实例写 marker。
+- 文档级锁：`data/enhance-docs/<docHash>.lock`；同一文档同一时刻只跑一个增强任务，其他任务排队并在 1.5s 后重试。
+- 外部队列：当前为共享文件队列（`data/enhance-jobs/`）适配多进程/共享盘；跨主机无共享盘时需替换为 Redis/SQS 等（未内置）。

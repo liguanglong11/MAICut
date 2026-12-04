@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createDoc, __resetStore } from '../server/store.js';
@@ -111,6 +112,20 @@ describe('P8 批量增强任务', () => {
     initEnhanceJobs();
     await wait('enj_claimed');
     expect(getEnhanceJob('enj_claimed')?.status).toBe('done');
+  });
+
+  it('同一文档被其他实例持锁时排队，锁释放后自动执行', async () => {
+    const entry = createDoc(doc((globalThis as any).__src) as any);
+    __resetEnhanceJobs();
+    const lock = join(dir, 'enhance-docs', createHash('sha1').update(entry.id).digest('hex').slice(0, 16) + '.lock');
+    mkdirSync(join(dir, 'enhance-docs'), { recursive: true });
+    writeFileSync(lock, JSON.stringify({ instance: 'other', pid: 1, jobId: 'other-job', heartbeatAt: new Date().toISOString() }));
+    const job = startEnhanceBatch(entry.id, ['a1'], ['denoise'], false, 1);
+    await sleep(200);
+    expect(getEnhanceJob(job.id)?.status).toBe('queued');
+    rmSync(lock, { force: true });
+    const done = await wait(job.id);
+    expect(done.status).toBe('done');
   });
 
   it('取消后停止后续资产', async () => {
