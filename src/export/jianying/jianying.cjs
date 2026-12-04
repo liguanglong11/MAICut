@@ -470,15 +470,16 @@ async function build(cfg, opts = {}) {
     return m;
   }
 
-  async function addVideo(ref, st, dur, { track, w, h } = {}) {
+  async function addVideo(ref, st, dur, { track, w, h, inSec = 0, volume = 1.0, sourceDurSec } = {}) {
     const rec = await getMedia(ref);
     if (!rec || dur <= 0.05) return null;
-    const m = videoMatFile(rec, dur, w || W, h || H);
+    // 素材时长应为原始文件时长（不是片段时长），否则 source_timerange 入点可能越界
+    const m = videoMatFile(rec, sourceDurSec || dur, w || W, h || H);
     const tk = track || tv;
     const seg = baseSeg(tk, m, st * SEC, dur * SEC);
-    seg.source_timerange = { start: 0, duration: Math.round(dur * SEC) };
+    seg.source_timerange = { start: Math.round((Number(inSec) || 0) * SEC), duration: Math.round(dur * SEC) };
     seg.clip = { alpha: 1.0, flip: { horizontal: false, vertical: false }, rotation: 0.0, scale: { x: 1.0, y: 1.0 }, transform: { x: 0.0, y: 0.0 } };
-    seg.volume = 1.0;
+    seg.volume = Number(volume);
     seg.extra_material_refs.push(speedMat().id);
     tk.segments.push(seg);
     return seg;
@@ -614,7 +615,7 @@ async function build(cfg, opts = {}) {
     seg.extra_material_refs.push(m.id);
   }
 
-  function addText(track, text, st, dur, { size, color, bold, align, x, y, intro, bg, stroke, runs }) {
+  function addText(track, text, st, dur, { size, color, bold, align, x, y, intro, bg, stroke, runs, outro }) {
     if (!text || dur <= 0.05) return null;
     const m = textMat(text, px2size(size, H), color, bold, align, bg, stroke, runs);
     const seg = baseSeg(track, m, st * SEC, dur * SEC);
@@ -628,15 +629,29 @@ async function build(cfg, opts = {}) {
       const a = IDS.text[nm];
       if (a) seg.extra_material_refs.push(animMat({ name: nm, e: a.e, r: a.r }, 350000, 'text').id);
     }
+    if (outro === 'fade') {
+      // 剪映没有现成的文字退场资源：用透明度关键帧做淡出（最后 0.35s）
+      const total = Math.round(dur * SEC);
+      const fade = Math.min(350000, Math.round(total * 0.4));
+      seg.common_keyframes.push({
+        id: rid(),
+        keyframe_list: [
+          { curveType: 'Line', graphID: '', left_control: { x: 0, y: 0 }, right_control: { x: 0, y: 0 }, id: rid(), time_offset: Math.max(0, total - fade), values: [1] },
+          { curveType: 'Line', graphID: '', left_control: { x: 0, y: 0 }, right_control: { x: 0, y: 0 }, id: rid(), time_offset: total, values: [0] },
+        ],
+        material_id: '', property_type: 'KFTypeAlpha',
+      });
+    }
     track.segments.push(seg);
     return seg;
   }
 
-  function addAudio(track, rec, st, dur, volume) {
+  function addAudio(track, rec, st, dur, volume, inSec = 0) {
     if (!rec || dur <= 0.05) return null;
     const m = audioMat(rec, audioDur(rec.buf));
     const seg = baseSeg(track, m, st * SEC, dur * SEC);
-    seg.source_timerange = { start: 0, duration: Math.round(dur * SEC) };
+    // 原声按 item.trimIn 从素材中段起播（口播导入的整段 wav 必须用）
+    seg.source_timerange = { start: Math.round((Number(inSec) || 0) * SEC), duration: Math.round(dur * SEC) };
     seg.volume = volume;
     seg.extra_material_refs.push(speedMat().id);
     track.segments.push(seg);
@@ -653,7 +668,12 @@ async function build(cfg, opts = {}) {
     const intro = (cards[0] && cards[0].in) || 'fade';
 
     if (s.video) {
-      const seg = await addVideo(s.video, st, dur, { w: Number(s.videoW) || W, h: Number(s.videoH) || H });
+      const seg = await addVideo(s.video, st, dur, {
+        w: Number(s.videoW) || W, h: Number(s.videoH) || H,
+        inSec: Number(s.videoInSec) || 0,
+        volume: s.volume == null ? 1.0 : Number(s.volume),
+        sourceDurSec: Number(s.sourceDurSec) || undefined,
+      });
       if (seg) mainSegs.push({ shot: s, seg });
     } else if (kind === 'reveal') {
       const at = Number(s.at) || 0.6;
@@ -720,7 +740,7 @@ async function build(cfg, opts = {}) {
         // 白色底句
         addText(tt, nar, st, dur, {
           size, color, bold: subStyle.bold !== false, align, x: 0, y,
-          intro: null, stroke,
+          intro: null, outro: s.subOut, stroke,
           bg: (s.subBg || subStyle.bg) ? (s.subBg || { color: subStyle.bgColor || '#000000', alpha: 0.55, radius: 0.06, height: 0.30, width: 0.30 }) : null,
         });
         // 逐词彩色覆盖（从该词开始到句尾）
@@ -731,7 +751,7 @@ async function build(cfg, opts = {}) {
           const x = (acc + ww / 2 - totalW / 2) / (W / 2.0);
           addText(tt, String(w.w), st + Number(w.from || 0), Math.max(0.1, dur - Number(w.from || 0)), {
             size, color: hexRgb(accent), bold: true, align, x: Math.max(-1, Math.min(1, x)), y,
-            intro: null, stroke, bg: null,
+            intro: null, outro: s.subOut, stroke, bg: null,
           });
           acc += ww;
         }
@@ -742,6 +762,7 @@ async function build(cfg, opts = {}) {
         align,
         x: 0, y,
         intro: subStyle.in || 'slideUp',
+        outro: s.subOut,
         stroke,
         runs: s.narrationRuns,
         bg: (s.subBg || subStyle.bg)
@@ -761,6 +782,7 @@ async function build(cfg, opts = {}) {
           align,
           x: 0, y: y - dy,
           intro: s.subIn || subStyle.in || 'slideUp',
+          outro: s.subOut,
           bg: null,
           stroke,
         });
@@ -963,7 +985,7 @@ async function build(cfg, opts = {}) {
     if (!d) { warn.push('配音时长未知（请在分镜台重新导出）：' + f); continue; }
     const dur = Math.min(d, Math.max(0.1, total - from));
     if (from >= total) { warn.push('配音起点超出片长：' + f); continue; }
-    addAudio(tvo, rec, from, dur, Number(v.volume) || 1);
+    addAudio(tvo, rec, from, dur, Number(v.volume) || 1, Number(v.inSec) || 0);
   }
 
   // ---- 收尾：路径改写 / 清空轨 / 元信息

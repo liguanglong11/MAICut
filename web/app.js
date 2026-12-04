@@ -3,11 +3,11 @@
 
 const Q0 = new URLSearchParams(location.search);
 
-const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight','wipeLeft','wipeRight','wipeUp','wipeDown','flip','clockWipe','iris','zoomIn','zoomOut','zoomBlur','glitch','pixelize','circleWipe'];
+const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight','wipeLeft','wipeRight','wipeUp','wipeDown','flip','clockWipe','iris','zoomIn','zoomOut','zoomBlur','glitch','pixelize','circleWipe','pinwheel','burn','ripple','bookFlip','crossWarp','swap'];
 
 const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns','talking','pip','broll'];
 
-const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null };
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null, selectedAudio: null, avatarTimer: null, chat: { messages: [], pending: null } };
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -66,6 +66,7 @@ async function loadDoc(id) {
   state.version = body.version;
   state.doc = body.doc;
   state.playhead = 0;
+  if (state.avatarTimer) { clearInterval(state.avatarTimer); state.avatarTimer = null; }
   setPlaying(false);
   const zq = Number(Q0.get('zoom'));
   if (Number.isFinite(zq) && zq > 0) state.zoom = Math.max(1, Math.min(12, zq));
@@ -76,6 +77,8 @@ async function loadDoc(id) {
   renderShots();
   selectShot(state.selected && shots().find((s) => s.id === state.selected.id) ? state.selected : shots()[0]);
   loadCompliance();
+  loadChat();
+  loadAvatarPanel();
   history.replaceState(null, '', `?doc=${id}`);
 }
 
@@ -224,6 +227,7 @@ function renderTracks(innerW, total) {
     row.appendChild(el('span', 'track-label', label));
     for (const it of items) {
       const b = el('div', `track-item ${cls}`);
+      if (state.selectedAudio === it.id) b.classList.add('active');
       b.style.left = `${(it.from / total) * innerW}px`;
       b.style.width = `${Math.max(14, (it.durationInFrames / total) * innerW)}px`;
       const text = it.type === 'caption' ? (it.cues?.[0]?.text ?? '字幕') : (it.src ?? '').split('/').pop() ?? it.type;
@@ -283,6 +287,8 @@ function renderTracks(innerW, total) {
         const dx = e.clientX - startX;
         if (!moved) {
           seek(it.from);
+          state.selectedAudio = it.id;
+          renderTimeline();
           return;
         }
         timelineCmd('move-item', { itemId: it.id, from: curFrame }, { requireSelection: false });
@@ -358,16 +364,322 @@ function renderShots() {
     if (s.transitionIn) dur.appendChild(el('div', 'kind', `◆ ${s.transitionIn.type}`));
     row.appendChild(dur);
 
-    row.addEventListener('click', (e) => selectShot(s, { toggle: e.metaKey || e.ctrlKey, range: e.shiftKey }));
+    row.addEventListener('click', (e) => {
+      state.selectedAudio = null;
+      selectShot(s, { toggle: e.metaKey || e.ctrlKey, range: e.shiftKey });
+    });
     box.appendChild(row);
   });
   renderTimeline();
+}
+
+/* ---------- 转写编辑 ---------- */
+
+function transcriptOf(shot) {
+  if (!shot || !state.doc) return null;
+  const cap = (state.doc.items ?? []).find((i) => i.type === 'caption' && i.from === shot.from);
+  if (!cap || !cap.cues?.length) return null;
+  const words = [];
+  cap.cues.forEach((cue, ci) => (cue.words ?? []).forEach((w, wi) => words.push({ ...w, ci, wi, cue })));
+  return { cap, cue: cap.cues[0], words };
+}
+
+function renderTranscript(shot) {
+  const box = $('#transcript');
+  const hint = $('#trHint');
+  if (!box) return;
+  box.innerHTML = '';
+  const t = transcriptOf(shot);
+  if (!t) {
+    hint.textContent = '';
+    box.innerHTML = '<div class="hint">该镜没有转写字幕（口播导入或口播版式才有）</div>';
+    return;
+  }
+  hint.textContent = `${t.words.length} 词 · ${(t.cue.text ?? '').length} 字`;
+  const ta = el('textarea', 'tr-text');
+  ta.value = t.cue.text ?? '';
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); save.click(); }
+  });
+  box.appendChild(ta);
+
+  const actions = el('div', 'tr-actions');
+  const save = el('button', 'tbtn', '保存改字');
+  save.addEventListener('click', () => {
+    const v = ta.value.trim();
+    if (!v) return toast('字幕不能为空');
+    return timelineCmd('update-transcript-text', { shotId: shot.id, text: v }, { requireSelection: false });
+  });
+  actions.appendChild(save);
+  const del = el('button', 'tbtn danger', '删除整句');
+  del.addEventListener('click', () => {
+    if (!confirm('删除整句？画面、原声、字幕会一起删，后面内容左移（可撤销）')) return;
+    return timelineCmd('delete-sentence', { shotId: shot.id }, { requireSelection: false });
+  });
+  actions.appendChild(del);
+  box.appendChild(actions);
+
+  const canWordCut = typeof shot.params?.startFromSec === 'number' && t.words.length > 0;
+  if (canWordCut) {
+    const words = el('div', 'words');
+    t.words.forEach((w, i) => {
+      const chip = el('span', 'word');
+      chip.appendChild(document.createTextNode(w.w));
+      const x = el('button', null, '×');
+      x.title = '删掉这个词（画面/原声一起剪）';
+      x.addEventListener('click', () => {
+        if (!confirm(`删除「${w.w}」？会剪掉该词对应的画面与原声（可撤销）`)) return;
+        return timelineCmd('delete-word', { shotId: shot.id, wordIndex: i }, { requireSelection: false });
+      });
+      chip.appendChild(x);
+      words.appendChild(chip);
+    });
+    box.appendChild(words);
+    box.appendChild(el('div', 'hint', '删词 = 按词边界跳剪；改字只改字幕，不动原声'));
+  } else if (t.words.length) {
+    box.appendChild(el('div', 'hint', '删词仅支持口播镜头（talking/pip）'));
+  }
+}
+
+/* ---------- 数字人模板 ---------- */
+
+function loadAvatarPanel() {
+  const cfg = state.doc?.project?.avatar;
+  const asset = $('#avatarAssetId');
+  const consent = $('#avatarConsent');
+  const max = $('#avatarMaxSec');
+  const hint = $('#avatarHint');
+  const status = $('#avatarStatus');
+  if (!asset) return;
+  const list = $('#avatarAssets');
+  list.innerHTML = '';
+  for (const [id, a] of Object.entries(state.doc?.assets ?? {})) {
+    if (a.type !== 'video' && a.type !== 'image') continue;
+    const o = el('option'); o.value = id; list.appendChild(o);
+  }
+  if (cfg) {
+    asset.value = cfg.assetId ?? '';
+    consent.value = cfg.consentId ?? '';
+    if (cfg.policy?.maxLipSyncSec) max.value = String(cfg.policy.maxLipSyncSec);
+    hint.textContent = `${cfg.provider ?? 'videoretalk'} · ${cfg.policy?.mode ?? 'head-tail'}`;
+  } else {
+    hint.textContent = '未配置';
+  }
+  const count = (state.doc?.items ?? []).filter((i) => i.type === 'composite' && i.params?.lipSync === true).length;
+  status.textContent = count ? `已标记 ${count} 镜（生成后可检查）` : '先规划片头/片尾，再生成';
+}
+
+async function avatarPlan() {
+  const assetId = $('#avatarAssetId').value.trim();
+  const consentId = $('#avatarConsent').value.trim();
+  const maxSec = Number($('#avatarMaxSec').value) || 45;
+  if (!assetId) return toast('填人像资产 id');
+  if (!consentId) return toast('填授权 consentId');
+  const status = $('#avatarStatus');
+  status.textContent = '规划中…';
+  const { ok, status: code, body } = await api(`/api/doc/${state.id}/avatar/plan`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ baseVersion: state.version, assetId, consentId, mode: 'head-tail', headCount: 1, tailCount: 1, maxLipSyncSec: maxSec, provider: 'videoretalk' }),
+  });
+  if (code === 409) { toast('版本冲突，已重新加载'); await loadDoc(state.id); return; }
+  if (!ok) { status.textContent = body.error ?? '规划失败'; return toast(body.error ?? '规划失败'); }
+  await loadDoc(state.id);
+  const secs = Number(body.totalSec ?? 0);
+  status.textContent = `已标记 ${body.changed?.length ?? 0} 镜 · ${secs}s · 预估 $${Number(body.estimateCostUsd ?? 0).toFixed(3)} / ${Math.round(Number(body.estimateSec ?? 0) / 60)}min`;
+  toast(`已规划 ${body.changed?.length ?? 0} 镜口型（${secs}s）`);
+}
+
+async function avatarGenerate() {
+  const status = $('#avatarStatus');
+  const btn = $('#avatarGenBtn');
+  btn.disabled = true;
+  status.textContent = '提交生成…';
+  try {
+    const { ok, status: code, body } = await api(`/api/doc/${state.id}/avatar/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ baseVersion: state.version }),
+    });
+    if (code === 409) { toast('版本冲突，已重新加载'); await loadDoc(state.id); return; }
+    if (!ok) { status.textContent = body.error ?? '提交失败'; return toast(body.error ?? '提交失败'); }
+    const jobId = body.job?.id;
+    status.textContent = `生成中… ${jobId}`;
+    const poll = async () => {
+      const r = await api(`/api/avatar/jobs/${jobId}`);
+      if (!r.ok) return;
+      const j = r.body;
+      status.textContent = `生成中 ${Math.round(Number(j.progress ?? 0) * 100)}% · 已生成 ${j.generated ?? 0} · 失败 ${j.failed ?? 0}`;
+      if (j.status === 'done') {
+        clearInterval(state.avatarTimer); state.avatarTimer = null;
+        await loadDoc(state.id);
+        status.textContent = `完成 · ${j.generated} 镜 · $${Number(j.costUsd ?? 0).toFixed(3)}`;
+        toast(j.warnings?.length ? `口型完成，${j.warnings.length} 条提示` : '口型生成完成');
+        btn.disabled = false;
+      } else if (j.status === 'failed' || j.status === 'canceled') {
+        clearInterval(state.avatarTimer); state.avatarTimer = null;
+        status.textContent = `失败：${j.error ?? j.status}`;
+        btn.disabled = false;
+      }
+    };
+    await poll();
+    state.avatarTimer = setInterval(poll, 4000);
+  } catch (e) {
+    status.textContent = `失败：${e.message}`;
+    btn.disabled = false;
+  }
+}
+
+/* ---------- 对话式编辑 ---------- */
+
+const CHAT_EXAMPLES = ['删除第 2 镜', '把第 1 镜改成标题', '全片开双语', '数字高亮', '加片头', '撤销'];
+
+function chatKey() { return `maicut.chat.${state.id}`; }
+
+function loadChat() {
+  state.chat = { messages: [], pending: null };
+  const hint = $('#chatHint');
+  if (hint) hint.textContent = '';
+  try {
+    const raw = JSON.parse(localStorage.getItem(chatKey()) || '[]');
+    if (Array.isArray(raw)) state.chat.messages = raw.slice(-40);
+  } catch { /* ignore */ }
+  renderChat();
+}
+
+function saveChat() {
+  try { localStorage.setItem(chatKey(), JSON.stringify(state.chat.messages.slice(-40))); } catch { /* ignore */ }
+}
+
+function chatPush(role, text) {
+  state.chat.messages.push({ role, text: String(text), ts: Date.now() });
+  saveChat();
+}
+
+function renderChat() {
+  const log = $('#chatLog');
+  if (!log) return;
+  log.innerHTML = '';
+  if (!state.chat.messages.length) log.appendChild(el('div', 'hint', '用一句话改片；先预览，确认后才落盘。'));
+  for (const m of state.chat.messages) {
+    const d = el('div', `chat-msg ${m.role}`, m.text);
+    if (m.role === 'user') {
+      d.style.cursor = 'pointer';
+      d.title = '点击复用这条指令';
+      d.addEventListener('click', () => { $('#chatInput').value = m.text; $('#chatInput').focus(); });
+    }
+    log.appendChild(d);
+  }
+  log.scrollTop = log.scrollHeight;
+
+  const box = $('#chatPreview');
+  const p = state.chat.pending;
+  if (p) {
+    box.innerHTML = '';
+    box.appendChild(el('div', null, `将执行：${p.preview?.summary ?? '变更'}`));
+    const ranges = (p.preview?.ranges ?? []).map((r) => `${(r.from / fps()).toFixed(2)}–${((r.to + 1) / fps()).toFixed(2)}s`).join('，');
+    if (ranges) box.appendChild(el('div', 'hint', `影响区间：${ranges}`));
+    if (p.preview?.changed?.length) box.appendChild(el('div', 'hint', `变更 item：${p.preview.changed.slice(0, 8).join(', ')}`));
+    if (p.preview?.sideEffect) box.appendChild(el('div', 'hint', '确认后会下载素材/执行副作用。'));
+    const acts = el('div', 'chat-actions');
+    const okBtn = el('button', 'tbtn', '确认应用');
+    okBtn.addEventListener('click', applyChat);
+    const cancel = el('button', 'tbtn ghost', '取消');
+    cancel.addEventListener('click', cancelChat);
+    acts.appendChild(okBtn);
+    acts.appendChild(cancel);
+    box.appendChild(acts);
+    box.hidden = false;
+  } else {
+    box.hidden = true;
+  }
+
+  const ex = $('#chatExamples');
+  ex.innerHTML = '';
+  for (const t of CHAT_EXAMPLES) {
+    const b = el('button', 'chat-ex', t);
+    b.addEventListener('click', () => { $('#chatInput').value = t; $('#chatInput').focus(); });
+    ex.appendChild(b);
+  }
+}
+
+async function sendChat() {
+  const input = $('#chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  chatPush('user', text);
+  renderChat();
+  const btn = $('#chatSend');
+  btn.disabled = true;
+  try {
+    const { ok, status, body } = await api(`/api/doc/${state.id}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text, baseVersion: state.version, currentShotId: state.selected?.id }),
+    });
+    if (status === 409) {
+      chatPush('system', '版本已变化，已重新加载，请重新发送这条指令');
+      await loadDoc(state.id);
+      return;
+    }
+    if (!ok) {
+      chatPush('system', `没执行：${body.error ?? '失败'}`);
+      return;
+    }
+    chatPush('assistant', body.reply);
+    $('#chatHint').textContent = body.clarify ? '需要补充' : `${body.source === 'rule' ? '规则' : 'LLM'} · ${Math.round(Number(body.confidence ?? 0) * 100)}%`;
+    state.chat.pending = body.needsConfirm ? { intent: body.intent, baseVersion: body.baseVersion, preview: body.preview } : null;
+  } catch (e) {
+    chatPush('system', `失败：${e.message}`);
+  } finally {
+    btn.disabled = false;
+    renderChat();
+  }
+}
+
+async function applyChat() {
+  const p = state.chat.pending;
+  if (!p) return;
+  try {
+    const { ok, status, body } = await api(`/api/doc/${state.id}/chat/apply`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ baseVersion: state.version, intent: p.intent }),
+    });
+    if (status === 409) {
+      chatPush('system', '版本已变化，已重新加载，请重新预览');
+      state.chat.pending = null;
+      await loadDoc(state.id);
+      return;
+    }
+    if (!ok) {
+      chatPush('system', `应用失败：${body.error ?? '失败'}`);
+      return;
+    }
+    state.chat.pending = null;
+    chatPush('system', body.jobId ? `已开始出片：${body.jobId}` : `已应用（v${body.version}）`);
+    await loadDoc(state.id);
+  } catch (e) {
+    chatPush('system', `应用失败：${e.message}`);
+  } finally {
+    renderChat();
+  }
+}
+
+function cancelChat() {
+  state.chat.pending = null;
+  renderChat();
 }
 
 /* ---------- 预览 ---------- */
 
 function selectedShots() {
   return shots().filter((s) => state.selectedIds.has(s.id));
+}
+
+function selectedAudioItem() {
+  return (state.doc?.items ?? []).find((i) => i.id === state.selectedAudio && i.type === 'audio');
 }
 
 function selectShot(s, opts = {}) {
@@ -394,6 +706,7 @@ function selectShot(s, opts = {}) {
     }
     state.selected = s;
   }
+  state.selectedAudio = null;
   updateSelectionUI();
   document.querySelectorAll('.shot').forEach((r) => r.classList.toggle('active', state.selectedIds.has(r.dataset.id)));
   const stage = $('#stage');
@@ -405,6 +718,7 @@ function selectShot(s, opts = {}) {
     $('#sub').textContent = '';
     $('#shotMeta').textContent = '';
     renderInspector(null);
+    renderTranscript(null);
     return;
   }
 
@@ -440,6 +754,7 @@ function selectShot(s, opts = {}) {
   $('#shotMeta').textContent = `第 ${shots().indexOf(s) + 1} 镜 · ${durSec(s)}s · 角色 ${String(s.reason ?? '').split('：')[0]}`;
   if (state.doc) renderTimeline();
   renderInspector(s);
+  renderTranscript(s);
   updateSelectionUI();
 }
 
@@ -942,12 +1257,38 @@ async function timelineCmd(cmd, payload, opts = {}) {
 
 function bindTimeline() {
   $('#splitBtn').addEventListener('click', () => {
+    const audio = selectedAudioItem();
+    if (audio) {
+      const local = state.playhead - audio.from;
+      if (local <= 0 || local >= audio.durationInFrames) return toast('把播放头放到音频块内部（不要贴边）再切');
+      return timelineCmd('split', { itemId: audio.id, localFrame: local }, { requireSelection: false });
+    }
     const s = state.selected;
-    if (!s) return toast('先选一个镜头');
+    if (!s) return toast('先选一个镜头或音频块');
     const local = state.playhead - s.from;
     if (local <= 0 || local >= s.durationInFrames) return toast('把播放头放到这一镜内部（不要贴边）再切');
     return timelineCmd('split', { itemId: s.id, localFrame: local });
   });
+  $('#audioSplitBtn').addEventListener('click', () => {
+    const audio = selectedAudioItem();
+    if (!audio) return toast('先点一个音频块');
+    const local = state.playhead - audio.from;
+    if (local <= 0 || local >= audio.durationInFrames) return toast('把播放头放到音频块内部再切');
+    return timelineCmd('split', { itemId: audio.id, localFrame: local }, { requireSelection: false });
+  });
+  $('#audioDelBtn').addEventListener('click', () => {
+    const audio = selectedAudioItem();
+    if (!audio) return toast('先点一个音频块');
+    if (!confirm(`删除音频 ${audio.id}？本轨后面内容会左移`)) return;
+    state.selectedAudio = null;
+    return timelineCmd('delete-audio', { itemId: audio.id }, { requireSelection: false });
+  });
+  $('#audioDupBtn').addEventListener('click', () => {
+    const audio = selectedAudioItem();
+    if (!audio) return toast('先点一个音频块');
+    return timelineCmd('duplicate-audio', { itemId: audio.id }, { requireSelection: false });
+  });
+  $('#lcutBtn').addEventListener('click', () => timelineCmd('apply-lcut', { lcut: 0.3 }, { requireSelection: false }));
   $('#delBtn').addEventListener('click', () => {
     const sel = selectedShots();
     if (!sel.length) return toast('先选镜头');
@@ -1130,14 +1471,104 @@ $('#zoomOutBtn').addEventListener('click', () => {
 });
 bindTimelineDrag();
 bindKeys();
+async function loadAvatarAssets(keep) {
+  const sel = $('#newAvatarSrc');
+  if (!sel) return;
+  const cur = keep ?? sel.value;
+  const { ok, body } = await api('/api/assets?kind=image,video');
+  if (!ok) return;
+  sel.innerHTML = '<option value="">选择素材库中的人像图/视频…</option>';
+  for (const a of body.assets ?? []) {
+    const o = el('option');
+    o.value = a.url;
+    o.textContent = `${a.type === 'image' ? '图片' : '视频'} · ${a.folder}/${a.name}`;
+    sel.appendChild(o);
+  }
+  if (cur && [...sel.options].some((o) => o.value === cur)) sel.value = cur;
+}
+
+async function uploadAvatarAsset(file) {
+  const status = $('#newStatus');
+  status.textContent = `上传 ${file.name}…`;
+  try {
+    const q = new URLSearchParams({ filename: file.name, kind: file.type.startsWith('image/') ? 'image' : 'video' });
+    const r = await fetch(`/api/assets?${q}`, { method: 'POST', body: file });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(b.error ?? `HTTP ${r.status}`);
+    await loadAvatarAssets(b.url);
+    status.textContent = `已上传：${b.url}`;
+    toast('人像素材已入库');
+  } catch (e) {
+    status.textContent = `上传失败：${e.message}`;
+    toast(`上传失败：${e.message}`);
+  }
+}
+
 function openNew(show) {
   const m = $('#newModal');
   m.hidden = show === undefined ? !m.hidden : !show;
-  if (show) $('#newScript').focus();
+  if (show) { $('#newScript').focus(); void loadAvatarAssets(); }
 }
 
-async function createNewProject() {
-  const script = $('#newScript').value.trim();
+/** 口播视频上传：XHR 才能拿上传进度；服务端处理阶段单独提示 */
+function uploadVideo(file, title, onProgressTemplate) {
+  return new Promise((resolve, reject) => {
+    const q = new URLSearchParams({ filename: file.name });
+    if (title) q.set('title', title);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `/api/ingest/video?${q.toString()}`);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgressTemplate(e.loaded / e.total);
+    };
+    xhr.upload.onload = () => onProgressTemplate(1);
+    xhr.onload = () => {
+      let body = {};
+      try { body = JSON.parse(xhr.responseText); } catch { /* 非 JSON */ }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(body);
+      else reject(new Error(body.error ?? `HTTP ${xhr.status}`));
+    };
+    xhr.onerror = () => reject(new Error('网络错误'));
+    xhr.onabort = () => reject(new Error('已取消'));
+    xhr.send(file);
+  });
+}
+
+async function importVideoProject() {
+  const input = $('#newVideoFile');
+  const file = input?.files?.[0];
+  if (!file) return toast('先选择一个口播视频');
+  const go = $('#newVideoGo');
+  const status = $('#newVideoStatus');
+  go.disabled = true;
+  const show = (ratio) => {
+    status.textContent = ratio < 1 ? `上传中 ${Math.round(ratio * 100)}%…` : '已上传，正在抽音 + 识别（长视频约 1–2 分钟）…';
+  };
+  show(0);
+  try {
+    const body = await uploadVideo(file, $('#newVideoTitle').value.trim(), show);
+    status.textContent = `识别完成：${body.sentences} 句 / ${Number(body.durationSec).toFixed(1)}s，加载中…`;
+    openNew(false);
+    await loadDocs();
+    await loadDoc(body.id);
+    setSaveState(`已保存 v${state.version}`);
+    toast(`口播视频已导入 ${body.id}（${body.sentences} 句）`);
+    status.textContent = '';
+    input.value = '';
+  } catch (e) {
+    status.textContent = `导入失败：${e.message}`;
+    toast(`导入失败：${e.message}`);
+  } finally {
+    go.disabled = false;
+  }
+}
+
+function toggleNewAvatarFields() {
+  const isAvatar = $('#newStyle').value === 'avatar';
+  $('#newAvatarFields').hidden = !isAvatar;
+}
+$('#newStyle').addEventListener('change', toggleNewAvatarFields);
+
+async function createNewProject() {  const script = $('#newScript').value.trim();
   if (!script) return toast('先粘贴文案');
   const status = $('#newStatus');
   const go = $('#newGo');
@@ -1147,15 +1578,16 @@ async function createNewProject() {
     const { ok, body } = await api('/api/new-project', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, brollInterval: Number($('#newBrollInterval').value), jcutSec: $('#newJcut').checked ? 0.3 : 0, script }),
+      body: JSON.stringify({ aspect: $('#newAspect').value, voice: $('#newVoice').value, style: $('#newStyle').value, broll: $('#newBroll').checked, brollInterval: Number($('#newBrollInterval').value), jcutSec: $('#newJcut').checked ? 0.3 : 0, script, ...($('#newStyle').value === 'avatar' ? { avatarSrc: $('#newAvatarSrc').value.trim(), avatarConsentId: $('#newAvatarConsent').value.trim(), avatarMaxSec: Number($('#newAvatarMax').value) || 45 } : {}) }),
     });
     if (!ok) throw new Error(body.error ?? '生成失败');
-    status.textContent = `已生成 ${body.sentences} 句，加载中…`;
+    const warn = body.warnings?.length ? `；${body.warnings.join('；')}` : '';
+    status.textContent = `已生成 ${body.sentences} 句${warn}，加载中…`;
     openNew(false);
     await loadDocs();
     await loadDoc(body.id);
     setSaveState(`已保存 v${state.version}`);
-    toast(`新项目 ${body.id} 已生成`);
+    toast(`新项目 ${body.id} 已生成${body.warnings?.length ? `（${body.warnings.length} 条提示）` : ''}`);
   } catch (e) {
     status.textContent = e.message;
     toast(`生成失败：${e.message}`);
@@ -1172,9 +1604,43 @@ $('#newBtn').addEventListener('click', () => openNew(true));
 $('#newClose').addEventListener('click', () => openNew(false));
 $('#newModal').addEventListener('click', (e) => { if (e.target.id === 'newModal') openNew(false); });
 $('#newGo').addEventListener('click', createNewProject);
+$('#newVideoGo').addEventListener('click', importVideoProject);
+$('#newAvatarFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f) void uploadAvatarAsset(f); });
+$('#newVideoFile').addEventListener('change', (e) => {
+  const f = e.target.files?.[0];
+  const title = $('#newVideoTitle');
+  if (f && !title.value.trim()) title.value = f.name.replace(/\.[^.]+$/, '');
+});
 $('#helpBtn').addEventListener('click', () => openHelp(true));
 $('#helpClose').addEventListener('click', () => openHelp(false));
 $('#helpModal').addEventListener('click', (e) => { if (e.target.id === 'helpModal') openHelp(false); });
+$('#fcpBtn').addEventListener('click', async () => {
+  const btn = $('#fcpBtn');
+  btn.disabled = true;
+  toast('正在生成 FCP7 XML…');
+  try {
+    const r = await fetch(`/api/doc/${state.id}/export/fcp7`, { method: 'POST' });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? `HTTP ${r.status}`);
+    const blob = await r.blob();
+    let warns = [];
+    try { warns = JSON.parse(decodeURIComponent(r.headers.get('X-Export-Warnings') ?? '[]')); } catch { /* ignore */ }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${state.id}-fcp7.xml`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    if (warns.length) {
+      console.warn('[fcp7] 导出提示', warns);
+      toast(`FCP7 XML 已下载，但有 ${warns.length} 条提示：${String(warns[0]).slice(0, 60)}`);
+    } else {
+      toast('FCP7 XML 已下载（Premiere / DaVinci 可导入）');
+    }
+  } catch (e) {
+    toast(`导出失败：${e.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+});
 $('#jyBtn').addEventListener('click', async () => {
   const btn = $('#jyBtn');
   btn.disabled = true;
@@ -1183,12 +1649,19 @@ $('#jyBtn').addEventListener('click', async () => {
     const r = await fetch(`/api/doc/${state.id}/export/jianying`, { method: 'POST' });
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? `HTTP ${r.status}`);
     const blob = await r.blob();
+    let warns = [];
+    try { warns = JSON.parse(decodeURIComponent(r.headers.get('X-Draft-Warnings') ?? '[]')); } catch { /* ignore */ }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `${state.id}-jianying.zip`;
     a.click();
     URL.revokeObjectURL(a.href);
-    toast('剪映草稿已下载（解压后放入剪映草稿目录）');
+    if (warns.length) {
+      console.warn('[jianying] 导出提示', warns);
+      toast(`剪映草稿已下载，但有 ${warns.length} 条提示：${String(warns[0]).slice(0, 60)}`);
+    } else {
+      toast('剪映草稿已下载（解压后放入剪映草稿目录）');
+    }
   } catch (e) {
     toast(`导出失败：${e.message}`);
   } finally {
@@ -1221,7 +1694,7 @@ $('#transBtn').addEventListener('click', async () => {
     btn.disabled = false;
   }
 });
-$('#renameBtn').addEventListener('click', async () => {
+$('#renameProjBtn').addEventListener('click', async () => {
   const cur = state.docs.find((d) => d.id === state.id);
   const name = prompt('项目名（最多 40 字）', cur?.name || state.id);
   if (name == null) return;
@@ -1235,7 +1708,7 @@ $('#renameBtn').addEventListener('click', async () => {
   await loadDoc(state.id);
   toast(`已重命名为「${r.body.name}」`);
 });
-$('#delBtn').addEventListener('click', async () => {
+$('#delProjBtn').addEventListener('click', async () => {
   if (!confirm(`删除项目「${state.id}」？含全部版本历史，不可恢复`)) return;
   const r = await api(`/api/doc/${state.id}`, { method: 'DELETE' });
   if (!r.ok) return toast(r.body.error ?? '删除失败');
@@ -1253,6 +1726,10 @@ $('#autoRealBtn').addEventListener('click', () => {
   if (state.autoReal) scheduleRealFrame(200);
 });
 $('#playBtn').addEventListener('click', () => setPlaying(!state.playing));
+$('#chatSend').addEventListener('click', sendChat);
+$('#avatarPlanBtn').addEventListener('click', avatarPlan);
+$('#avatarGenBtn').addEventListener('click', avatarGenerate);
+$('#chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
 const qt = new URLSearchParams(location.search).get('t');
 loadDocs()
   .then(async () => {

@@ -21,7 +21,7 @@ function byTrack(doc: DocumentT, track: string): any[] {
   return (doc.items as any[]).filter((i) => i.track === track);
 }
 
-function uniqueId(doc: DocumentT, base: string): string {
+export function uniqueId(doc: DocumentT, base: string): string {
   const ids = new Set((doc.items as any[]).map((i) => i.id));
   let n = 1;
   let id = `${base}_b`;
@@ -30,7 +30,7 @@ function uniqueId(doc: DocumentT, base: string): string {
 }
 
 /** 切分字幕：按秒切 cue，并平移后半段的词 */
-function splitCues(cues: any[], atSec: number): { left: any[]; right: any[] } {
+export function splitCues(cues: any[], atSec: number): { left: any[]; right: any[] } {
   const left: any[] = [];
   const right: any[] = [];
   for (const c of cues) {
@@ -41,8 +41,11 @@ function splitCues(cues: any[], atSec: number): { left: any[]; right: any[] } {
     } else {
       const lw = words.filter((w: any) => w.to <= atSec + 1e-6);
       const rw = words.filter((w: any) => w.from >= atSec - 1e-6).map((w: any) => ({ ...w, from: +(w.from - atSec).toFixed(3), to: +(w.to - atSec).toFixed(3) }));
-      left.push({ ...c, to: +atSec.toFixed(3), words: lw.length ? lw : undefined });
-      right.push({ ...c, from: 0, to: +(c.to - atSec).toFixed(3), words: rw.length ? rw : undefined });
+      // 切开后文本必须由保留的词重算，否则左右两段都会显示整句
+      const ltext = lw.length ? lw.map((w: any) => w.w).join('') : undefined;
+      const rtext = rw.length ? rw.map((w: any) => w.w).join('') : undefined;
+      left.push({ ...c, to: +atSec.toFixed(3), ...(ltext != null ? { text: ltext } : {}), words: lw.length ? lw : undefined });
+      right.push({ ...c, from: 0, to: +(c.to - atSec).toFixed(3), ...(rtext != null ? { text: rtext } : {}), words: rw.length ? rw : undefined });
     }
   }
   return { left, right };

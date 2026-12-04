@@ -22,6 +22,8 @@
 | TTS | `qwen3-tts-flash` | 逐句配音 | ✅ 已接（`src/tts/qwen.ts`） |
 | 文本向量 | `qwen3.7-text-embedding-flash` | B-roll 语义匹配 | ✅ 已接（`src/assets/embed.ts`） |
 | LLM（判断/翻译） | `qwen3.7-flash` 等 | 合规消歧、字幕翻译 | ✅ 已接（`adjudicate.ts` / `translate.ts`） |
+| 口型同步（授权） | 百炼 `videoretalk` | 数字人回流 P1 | ✅ 已接（`src/ai/videoretalk.ts`；临时 OSS 上传+异步任务） |
+| 图片人像动起来 | 百炼 `wan2.6-i2v-flash` | 图片模板动态底片 | ✅ 已接（`src/ai/image-to-video.ts`）；5s/720P/$0.18，无声；失败回退静态 |
 
 > 密钥在 `.env.local`（`API_KEY=`），不进仓库、不进文档。
 
@@ -57,8 +59,8 @@
 | 能力 | 可用 API 方向 | 接入点 | 产物 | 优先级 |
 |---|---|---|---|---|
 | 文生图 / 图生图 | 通义万相、Seedream、GPT Image | 素材库 | 图片资产 | P2（B-roll 补充） |
-| 文/图生视频 | 即梦/Seedance、可灵、通义万相、Runway、Luma | 素材库 | 视频资产（B-roll） | P2（成本高，按需） |
-| **口型同步 / 数字人驱动（授权）** | 火山引擎数字人、腾讯云、HeyGen、D-ID、Sync.so | 生成 → **P1 导入** | talking 视频资产 | **P0（数字人路线核心）** |
+| 文/图生视频 | 百炼 `wan2.6-i2v-flash`（已接）；即梦/Seedance、可灵、Runway、Luma | 素材库/数字人底片 | 视频资产 | ✅ 已接 |
+| **口型同步 / 数字人驱动（授权）** | 百炼 VideoRetalk（已接）；火山/腾讯/HeyGen/D-ID/Sync 适配位 | 生成 → **P1 导入** | talking 视频资产 | ✅ 已接（VideoRetalk） |
 | 音乐 / 音效生成 | Suno/Udio（版权需确认）、ElevenLabs SFX | 素材库 | BGM/SFX 资产 | P2（现有 242 首 + 合成音效够用） |
 
 ### D. 理解 / 文本

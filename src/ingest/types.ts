@@ -1,5 +1,5 @@
 /** 词级时间戳（秒，相对音频起点） */
-export type Word = { w: string; from: number; to: number };
+export type Word = { w: string; from: number; to: number; confidence?: number };
 
 /** 一句 = 一镜，startAt 用首词时间 */
 export type Sentence = { text: string; from: number; to: number; words: Word[] };

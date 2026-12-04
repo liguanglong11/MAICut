@@ -21,3 +21,8 @@ vendor/
 docs/reports/tts-ab/*.wav
 build/
 data/
+
+# 渲染前从 data/assets 同步的生成素材（不入库）
+remotion/public/assets/vo/
+remotion/public/assets/sfx/
+remotion/public/assets/bgm/

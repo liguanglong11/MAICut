@@ -6,17 +6,17 @@
  * POST   /api/doc            （建文档，便于联调）
  * PATCH  /api/doc/:id        {baseVersion, ops[]}
  * POST   /api/render         {docId, version?, aspect?, quality?}
+ * POST   /api/ingest/video   二进制上传口播原片（?filename=&title=&aspect=）
  * GET    /api/jobs/:id
  * GET    /api/docs
- *
- * 出片暂未接渲染管线：job 停在 queued 并带 note（P1-2 接 ASR/排镜/渲染）。
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { createReadStream, readFileSync, statSync } from 'node:fs';
+import { createReadStream, createWriteStream, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { extname, join, resolve } from 'node:path';
 import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameDoc, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
-import { resolve } from 'node:path';
 import { serveWeb } from './static.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc, getVersionDoc, restoreVersion } from './store.js';
@@ -26,8 +26,9 @@ import { changeKind } from '../timeline/kind.js';
 import { addTransitionSfx } from '../timeline/transition-sfx.js';
 import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
 import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
-import { applyJCut } from '../timeline/audio-cuts.js';
+import { applyJCut, applyLCut } from '../timeline/audio-cuts.js';
 import { moveItem } from '../timeline/move.js';
+import { deleteAudio, duplicateAudio, splitAudioAt } from '../timeline/audio-edit.js';
 import { renderDocStill } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { toSrt } from '../text/captions.js';
@@ -39,7 +40,17 @@ import { applyCaptionAnimation } from '../text/animation.js';
 import { translateBatch } from '../text/translate.js';
 import { createProject } from '../pipeline/new-project.js';
 import { exportJianying } from '../export/draft.js';
+import { exportFcp7 } from '../export/fcp7.js';
+import { parseChatMessage } from '../chat/parse.js';
+import { executeIntent } from '../chat/execute.js';
+import { Intent } from '../chat/intents.js';
+import { cancelLipSyncJob, createLipSyncJob, getLipSyncJob, listLipSyncJobs, listLipSyncProviders } from '../ai/lipsync.js';
+import { planAvatarLipSync } from '../avatar/plan.js';
+import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
+import { dataRoot, putAssetFromFile } from '../assets/store.js';
+import { ingestVideo } from '../ingest/video.js';
+import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
 
 import type { RenderJob } from './render.js';
 import { cancelJob, enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -79,7 +90,69 @@ function shape(e: Entry) {
   };
 }
 
-export function createApiServer() {
+/** 上传流 → 临时文件；超过上限直接中止，不把整段读进内存 */
+function statSyncSafe(p: string): ReturnType<typeof statSync> | null {
+  try { return statSync(p); } catch { return null; }
+}
+
+function saveUpload(req: IncomingMessage, file: string, maxBytes: number): Promise<number> {
+  return new Promise((ok, fail) => {
+    const ws = createWriteStream(file);
+    let bytes = 0;
+    let tooLarge = false;
+    let settled = false;
+    const done = (err?: Error) => {
+      if (settled) return;
+      settled = true;
+      if (err) fail(err);
+      else ok(bytes);
+    };
+    req.on('data', (chunk: Buffer) => {
+      if (tooLarge) return;
+      bytes += chunk.length;
+      if (bytes > maxBytes) {
+        tooLarge = true;
+        ws.end();
+        req.resume(); // 丢弃剩余数据，避免占用连接
+        return;
+      }
+      if (!ws.write(chunk)) {
+        req.pause();
+        ws.once('drain', () => req.resume());
+      }
+    });
+    req.on('end', () => ws.end());
+    req.on('error', (e) => done(e));
+    ws.on('error', (e) => done(e));
+    ws.on('finish', () => {
+      if (tooLarge) {
+        fail(Object.assign(new Error(`文件超过上限 ${Math.round(maxBytes / 1024 / 1024)}MB`), { code: 'PAYLOAD_TOO_LARGE', http: 413 }));
+      } else done();
+    });
+  });
+}
+
+export type ApiDeps = {
+  /** 测试可注入，避免真实 ASR/ffmpeg */
+  ingestVideo?: typeof ingestVideo;
+  /** 测试可注入，避免真实 LLM */
+  chatParse?: typeof parseChatMessage;
+  /** P10 测试可注入，避免真实供应商/ffmpeg */
+  lipsync?: {
+    create?: typeof createLipSyncJob;
+    get?: typeof getLipSyncJob;
+    list?: typeof listLipSyncJobs;
+    cancel?: typeof cancelLipSyncJob;
+  };
+  avatar?: {
+    start?: typeof startAvatarJob;
+    get?: typeof getAvatarJob;
+    cancel?: typeof cancelAvatarJob;
+    list?: typeof listAvatarJobs;
+  };
+};
+
+export function createApiServer(deps: ApiDeps = {}) {
   return createHttpServer(async (req, res) => {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     const url = new URL(req.url ?? '/', 'http://localhost');
@@ -91,16 +164,225 @@ export function createApiServer() {
 
       if (path === '/health') return json(res, 200, { ok: true });
 
+      // 素材库：新建数字人模板/口型面板选图或视频
+      if (path === '/api/assets' && req.method === 'GET') {
+        const kindParam = String(url.searchParams.get('kind') ?? 'image,video').toLowerCase();
+        const want = new Set(kindParam.split(',').map((x) => x.trim()).filter(Boolean));
+        const dirs: Array<{ dir: string; type: 'video' | 'image' | 'audio' }> = [
+          { dir: 'avatar', type: 'video' }, { dir: 'video', type: 'video' }, { dir: 'broll', type: 'video' },
+          { dir: 'still', type: 'image' }, { dir: 'vo', type: 'audio' }, { dir: 'bgm', type: 'audio' },
+        ];
+        const extType = (f: string): 'video' | 'image' | 'audio' | null => {
+          const e = extname(f).toLowerCase();
+          if (['.mp4', '.mov', '.webm', '.m4v'].includes(e)) return 'video';
+          if (['.jpg', '.jpeg', '.png', '.webp', '.bmp'].includes(e)) return 'image';
+          if (['.wav', '.mp3', '.m4a', '.aac'].includes(e)) return 'audio';
+          return null;
+        };
+        const out: any[] = [];
+        for (const d of dirs) {
+          if (!want.has(d.type) && !want.has('all')) continue;
+          const full = join(dataRoot(), 'assets', d.dir);
+          if (!statSyncSafe(full)) continue;
+          for (const f of readdirSync(full).slice(0, 300)) {
+            const t = extType(f);
+            if (!t) continue;
+            if (t !== d.type && t !== 'image') continue;
+            const fp = join(full, f);
+            const st = statSyncSafe(fp);
+            if (!st) continue;
+            out.push({ id: `assets/${d.dir}/${f}`, url: `assets/${d.dir}/${f}`, name: f, type: t, sizeBytes: st.size, folder: d.dir });
+          }
+        }
+        out.sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
+        return json(res, 200, { assets: out });
+      }
+      if (path === '/api/assets' && req.method === 'POST') {
+        const filename = String(url.searchParams.get('filename') ?? 'upload.bin');
+        const ext = extname(filename).toLowerCase();
+        const kind = ['video', 'image', 'audio'].includes(String(url.searchParams.get('kind'))) ? String(url.searchParams.get('kind')) : '';
+        const kindByExt = ['.mp4', '.mov', '.webm'].includes(ext) ? 'video' : ['.jpg', '.jpeg', '.png', '.webp', '.bmp'].includes(ext) ? 'image' : ['.wav', '.mp3', '.m4a', '.aac'].includes(ext) ? 'audio' : '';
+        const finalKind = kind || kindByExt;
+        if (!finalKind) return json(res, 415, { code: 'UNSUPPORTED_TYPE', error: `不支持的素材格式：${ext || '(无扩展名)'}` });
+        const maxBytes = Math.max(1, Number(process.env.MAICUT_MAX_ASSET_MB ?? 512)) * 1024 * 1024;
+        if (Number(req.headers['content-length'] ?? 0) > maxBytes) return json(res, 413, { code: 'PAYLOAD_TOO_LARGE', error: `素材超过 ${Math.round(maxBytes / 1024 / 1024)}MB` });
+        const tmp = mkdtempSync(join(tmpdir(), 'maicut-asset-'));
+        const file = join(tmp, `asset${ext}`);
+        try {
+          const bytes = await saveUpload(req, file, maxBytes);
+          if (!bytes) return json(res, 400, { code: 'EMPTY_UPLOAD', error: '没有收到文件内容' });
+          const folder = finalKind === 'image' ? 'still' : finalKind === 'audio' ? 'vo' : 'avatar';
+          const put = putAssetFromFile(file, folder, ext.replace(/^\./, ''));
+          return json(res, 201, { id: put.src, url: put.src, name: filename, type: finalKind, sizeBytes: put.sizeBytes });
+        } finally {
+          rmSync(tmp, { recursive: true, force: true });
+        }
+      }
+
+      // 口播视频导入：二进制上传（body = 原片），参数走 query
+      if (path === '/api/ingest/video' && req.method === 'POST') {
+        const filename = String(url.searchParams.get('filename') ?? 'upload.mp4');
+        const title = (url.searchParams.get('title') ?? '').trim() || undefined;
+        const aspectParam = url.searchParams.get('aspect');
+        const aspect = aspectParam === '16:9' || aspectParam === '9:16' ? aspectParam : undefined;
+        const maxBytes = Math.max(1, Number(process.env.MAICUT_MAX_UPLOAD_MB ?? 512)) * 1024 * 1024;
+        const declared = Number(req.headers['content-length'] ?? 0);
+        if (declared > maxBytes) {
+          return json(res, 413, { code: 'PAYLOAD_TOO_LARGE', error: `文件超过上限 ${Math.round(maxBytes / 1024 / 1024)}MB` });
+        }
+        const tmp = mkdtempSync(join(tmpdir(), 'maicut-upload-'));
+        const ext = extname(filename).toLowerCase() || '.mp4';
+        const file = join(tmp, `upload${ext}`);
+        try {
+          const bytes = await saveUpload(req, file, maxBytes);
+          if (!bytes) return json(res, 400, { code: 'EMPTY_UPLOAD', error: '没有收到文件内容' });
+          const r = await (deps.ingestVideo ?? ingestVideo)({
+            file,
+            filename,
+            mime: String(req.headers['content-type'] ?? '') || undefined,
+            title,
+            aspect,
+          });
+          return json(res, 201, {
+            id: r.entry.id,
+            version: r.entry.version,
+            name: r.entry.name,
+            sentences: r.sentences,
+            durationSec: r.probe.durationSec,
+            width: r.probe.width,
+            height: r.probe.height,
+            fps: r.probe.fps,
+            aspect: r.entry.doc.project.aspect,
+            asrMs: r.stats.asrMs,
+            totalMs: r.stats.totalMs,
+            chars: r.stats.chars,
+          });
+        } catch (e: any) {
+          return json(res, e?.http ?? 500, {
+            code: e?.code ?? 'INGEST_FAILED',
+            error: String(e?.message ?? e),
+            ...(e?.original ? { original: e.original } : {}),
+          });
+        } finally {
+          rmSync(tmp, { recursive: true, force: true });
+        }
+      }
+
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
+
+      // P10 选择性数字人口型模板
+      const mAvatarPlan = path.match(/^\/api\/doc\/([^/]+)\/avatar\/plan$/);
+      if (mAvatarPlan && req.method === 'POST') {
+        const e = getDoc(mAvatarPlan[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const body = await readBody(req);
+        if (body.baseVersion != null && body.baseVersion !== e.version) return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        const next: any = JSON.parse(JSON.stringify(e.doc));
+        const assetId = body.assetId ?? next.project?.avatar?.assetId;
+        const consentId = body.consentId ?? next.project?.avatar?.consentId;
+        if (!assetId) return json(res, 422, { code: 'AVATAR_ASSET_REQUIRED', error: '缺少人像 assetId' });
+        if (!consentId) return json(res, 422, { code: 'CONSENT_REQUIRED', error: '缺少 consentId' });
+        if (!next.assets?.[assetId]) return json(res, 422, { code: 'AVATAR_ASSET_MISSING', error: `assets 里没有 ${assetId}` });
+        next.project.avatar = {
+          assetId, consentId,
+          provider: body.provider ?? next.project.avatar?.provider ?? 'videoretalk',
+          ...(body.avatarId ?? next.project.avatar?.avatarId ? { avatarId: body.avatarId ?? next.project.avatar?.avatarId } : {}),
+          ...(body.voiceId ?? next.project.avatar?.voiceId ? { voiceId: body.voiceId ?? next.project.avatar?.voiceId } : {}),
+          policy: {
+            mode: body.mode ?? next.project.avatar?.policy?.mode ?? 'head-tail',
+            maxLipSyncSec: body.maxLipSyncSec != null ? Number(body.maxLipSyncSec) : next.project.avatar?.policy?.maxLipSyncSec ?? 45,
+            headCount: body.headCount != null ? Number(body.headCount) : next.project.avatar?.policy?.headCount ?? 1,
+            tailCount: body.tailCount != null ? Number(body.tailCount) : next.project.avatar?.policy?.tailCount ?? 1,
+            ...(body.shotIds ?? next.project.avatar?.policy?.shotIds ? { shotIds: body.shotIds ?? next.project.avatar?.policy?.shotIds } : {}),
+          },
+        };
+        try {
+          const r = planAvatarLipSync(next, { mode: next.project.avatar.policy.mode, headCount: next.project.avatar.policy.headCount, tailCount: next.project.avatar.policy.tailCount, shotIds: next.project.avatar.policy.shotIds, maxLipSyncSec: next.project.avatar.policy.maxLipSyncSec });
+          const docNext: any = { ...r.doc, meta: { ...(r.doc.meta ?? {}), lastEditSource: 'avatar' } };
+          validateDocument(docNext);
+          const saved = replaceDoc(e.id, docNext);
+          return json(res, 200, { version: saved.version, changed: r.plan.filter((p) => p.selected).map((p) => p.shotId), plan: r.plan, totalSec: r.totalSec, estimateCostUsd: r.estimateCostUsd, estimateSec: r.estimateSec, warnings: r.warnings });
+        } catch (err: any) {
+          return json(res, err?.http ?? 422, { code: err?.code ?? 'AVATAR_PLAN_FAILED', error: String(err?.message ?? err) });
+        }
+      }
+
+      const mAvatarGen = path.match(/^\/api\/doc\/([^/]+)\/avatar\/generate$/);
+      if (mAvatarGen && req.method === 'POST') {
+        const e = getDoc(mAvatarGen[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const body = await readBody(req);
+        if (body.baseVersion != null && body.baseVersion !== e.version) return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        const targets = (e.doc.items as any[]).filter((i) => i.type === 'composite' && i.params?.lipSync === true);
+        if (!targets.length) return json(res, 422, { code: 'NO_LIPSYNC_SHOTS', error: '没有 lipSync=true 的镜头，先调用 avatar/plan' });
+        const job = (deps.avatar?.start ?? startAvatarJob)(e.id, e.doc);
+        return json(res, 202, { job });
+      }
+
+      const mAvatarJob = path.match(/^\/api\/avatar\/jobs\/([^/]+)$/);
+      if (mAvatarJob && req.method === 'GET') {
+        const j = (deps.avatar?.get ?? getAvatarJob)(mAvatarJob[1]);
+        return j ? json(res, 200, j) : json(res, 404, { code: 'JOB_NOT_FOUND', error: '任务不存在' });
+      }
+      if (mAvatarJob && req.method === 'DELETE') {
+        const ok = (deps.avatar?.cancel ?? cancelAvatarJob)(mAvatarJob[1]);
+        return ok ? json(res, 200, { canceled: mAvatarJob[1] }) : json(res, 404, { code: 'JOB_NOT_CANCELABLE', error: '任务不存在或已结束' });
+      }
+      if (path === '/api/avatar/jobs' && req.method === 'GET') {
+        return json(res, 200, { jobs: (deps.avatar?.list ?? listAvatarJobs)() });
+      }
+
+      // P10 数字人/口型同步
+      if (path === '/api/lipsync/providers' && req.method === 'GET') {
+        return json(res, 200, { providers: listLipSyncProviders() });
+      }
+      if (path === '/api/lipsync/jobs' && req.method === 'GET') {
+        return json(res, 200, { jobs: (deps.lipsync?.list ?? listLipSyncJobs)() });
+      }
+      if (path === '/api/lipsync/jobs' && req.method === 'POST') {
+        const body = await readBody(req);
+        const consentId = String(body.consentId ?? '').trim();
+        if (!consentId) return json(res, 422, { code: 'CONSENT_REQUIRED', error: '数字人/口型仅限已授权形象：缺少 consentId' });
+        if (!body.image && !body.imageAssetId) return json(res, 422, { code: 'IMAGE_REQUIRED', error: '缺少人像 image 或 imageAssetId' });
+        if (!body.audio && !body.audioAssetId) return json(res, 422, { code: 'AUDIO_REQUIRED', error: '缺少音频 audio 或 audioAssetId' });
+        try {
+          const job = (deps.lipsync?.create ?? createLipSyncJob)({
+            image: body.image,
+            imageAssetId: body.imageAssetId,
+            audio: body.audio,
+            audioAssetId: body.audioAssetId,
+            consentId,
+            avatarId: body.avatarId,
+            voiceId: body.voiceId,
+            title: body.title,
+            provider: body.provider,
+            maxCostUsd: body.maxCostUsd != null ? Number(body.maxCostUsd) : undefined,
+            ingest: body.ingest !== false,
+            timeoutMs: body.timeoutMs != null ? Number(body.timeoutMs) : undefined,
+          });
+          return json(res, 202, { job });
+        } catch (e: any) {
+          return json(res, e?.http ?? 422, { code: e?.code ?? 'LIPSYNC_CREATE_FAILED', error: String(e?.message ?? e) });
+        }
+      }
+      const mLsJob = path.match(/^\/api\/lipsync\/jobs\/([^/]+)$/);
+      if (mLsJob && req.method === 'GET') {
+        const j = (deps.lipsync?.get ?? getLipSyncJob)(mLsJob[1]);
+        return j ? json(res, 200, j) : json(res, 404, { code: 'JOB_NOT_FOUND', error: '任务不存在' });
+      }
+      if (mLsJob && req.method === 'DELETE') {
+        const ok = (deps.lipsync?.cancel ?? cancelLipSyncJob)(mLsJob[1]);
+        return ok ? json(res, 200, { canceled: mLsJob[1] }) : json(res, 404, { code: 'JOB_NOT_CANCELABLE', error: '任务不存在或已结束' });
+      }
 
       if (path === '/api/new-project' && req.method === 'POST') {
         const body = await readBody(req);
         try {
-          const { entry, sentences } = await createProject({
+          const { entry, sentences, warnings } = await createProject({
             aspect: body.aspect === '16:9' ? '16:9' : '9:16',
             script: String(body.script ?? ''),
             voice: typeof body.voice === 'string' ? body.voice : undefined,
-            style: body.style === 'talking' ? 'talking' : body.style === 'pip' ? 'pip' : 'cards',
+            style: body.style === 'avatar' ? 'avatar' : body.style === 'talking' ? 'talking' : body.style === 'pip' ? 'pip' : 'cards',
             broll: body.broll === true,
             brollInterval: body.brollInterval != null ? Number(body.brollInterval) : undefined,
             brollMinSec: body.brollMinSec != null ? Number(body.brollMinSec) : undefined,
@@ -108,8 +390,9 @@ export function createApiServer() {
             speakerDetect: body.speakerDetect !== false,
             visualSpeaker: body.visualSpeaker === true,
             jcutSec: body.jcutSec != null ? Number(body.jcutSec) : 0,
+            ...(body.style === 'avatar' ? { avatarSrc: String(body.avatarSrc ?? ''), avatarConsentId: String(body.avatarConsentId ?? ''), avatarProvider: body.avatarProvider ? String(body.avatarProvider) : undefined, avatarMaxSec: body.avatarMaxSec != null ? Number(body.avatarMaxSec) : undefined } : {}),
           });
-          return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect, speakers: (entry.doc.items as any[]).filter((i) => i.reason?.startsWith('speaker:')).length });
+          return json(res, 201, { id: entry.id, version: entry.version, sentences: sentences.length, aspect: entry.doc.project.aspect, speakers: (entry.doc.items as any[]).filter((i) => i.reason?.startsWith('speaker:')).length, warnings });
         } catch (e: any) {
           return json(res, e?.http ?? 400, { code: e?.code ?? 'NEW_PROJECT_FAILED', error: String(e?.message ?? e) });
         }
@@ -157,7 +440,7 @@ export function createApiServer() {
       }
 
       // ---- 时间轴命令 ----
-      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles|apply-highlights|toggle-karaoke|apply-caption-animation|move-item)$/);
+      const mCmd = path.match(/^\/api\/doc\/([^/]+)\/(split|ripple-delete|insert|undo|reorder|duplicate|batch-delete|batch-duplicate|add-template|apply-template|set-kind|add-transition-sfx|add-bgm|set-transition|apply-jcut|toggle-bilingual|set-bilingual-batch|apply-sentence-styles|apply-highlights|toggle-karaoke|apply-caption-animation|move-item|delete-sentence|delete-word|update-transcript-text|split-audio|delete-audio|duplicate-audio|apply-lcut)$/);
       if (mCmd && req.method === 'POST') {
         const id = mCmd[1];
         const cmd = mCmd[2];
@@ -178,11 +461,45 @@ export function createApiServer() {
           let next: any;
           let changed: string[] = [];
           if (cmd === 'split') {
-            const r = splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            const target = (e.doc.items as any[]).find((i) => i.id === String(body.itemId ?? ''));
+            const r = target?.type === 'audio'
+              ? splitAudioAt(e.doc, target.id, Number(body.localFrame))
+              : splitAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
             next = r.doc;
             changed = r.changed;
+          } else if (cmd === 'split-audio') {
+            const r = splitAudioAt(e.doc, String(body.itemId ?? ''), Number(body.localFrame));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'delete-audio') {
+            const r = deleteAudio(e.doc, String(body.itemId ?? ''));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'duplicate-audio') {
+            const r = duplicateAudio(e.doc, String(body.itemId ?? ''));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'apply-lcut') {
+            const r = applyLCut(e.doc, body.lcut != null ? Number(body.lcut) : 0.3);
+            next = r.doc;
+            changed = r.changed;
+            (next as any)._count = r.count;
           } else if (cmd === 'move-item') {
             const r = moveItem(e.doc, String(body.itemId ?? ''), Number(body.from ?? 0));
+            next = r.doc;
+            changed = r.changed;
+          } else if (cmd === 'delete-sentence') {
+            const r = deleteSentence(e.doc, String(body.shotId ?? ''));
+            next = r.doc;
+            changed = r.changed;
+            (next as any)._text = r.text;
+          } else if (cmd === 'delete-word') {
+            const r = deleteWord(e.doc, String(body.shotId ?? ''), Number(body.wordIndex));
+            next = r.doc;
+            changed = r.changed;
+            (next as any)._word = r.word;
+          } else if (cmd === 'update-transcript-text') {
+            const r = updateTranscriptText(e.doc, String(body.shotId ?? ''), String(body.text ?? ''));
             next = r.doc;
             changed = r.changed;
           } else if (cmd === 'apply-caption-animation') {
@@ -408,10 +725,133 @@ export function createApiServer() {
             'Content-Disposition': `attachment; filename="${r.name}"`,
             'Content-Length': String(r.zip.length),
             'X-Draft-Stats': JSON.stringify(r.stats),
+            'X-Draft-Warnings': encodeURIComponent(JSON.stringify(r.warnings.slice(0, 20))),
           });
           return res.end(r.zip);
         } catch (err: any) {
           return json(res, 500, { code: 'JY_EXPORT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mFcp = path.match(/^\/api\/doc\/([^/]+)\/export\/fcp7$/);
+      if (mFcp && req.method === 'POST') {
+        const e = getDoc(mFcp[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        try {
+          const r = exportFcp7(mFcp[1], e.doc);
+          res.writeHead(200, {
+            'Content-Type': 'application/xml; charset=utf-8',
+            'Content-Disposition': `attachment; filename="${r.name}"`,
+            'Content-Length': String(Buffer.byteLength(r.xml)),
+            'X-Export-Stats': JSON.stringify(r.stats),
+            'X-Export-Warnings': encodeURIComponent(JSON.stringify(r.warnings.slice(0, 20))),
+          });
+          return res.end(r.xml);
+        } catch (err: any) {
+          return json(res, 500, { code: 'FCP7_EXPORT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mChat = path.match(/^\/api\/doc\/([^/]+)\/chat$/);
+      if (mChat && req.method === 'POST') {
+        const e = getDoc(mChat[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const body = await readBody(req);
+        const message = String(body.message ?? '').trim();
+        if (!message) return json(res, 400, { code: 'BAD_CHAT', error: 'message 不能为空' });
+        if (body.baseVersion != null && Number(body.baseVersion) !== e.version) {
+          return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        }
+        try {
+          const parsed = await (deps.chatParse ?? parseChatMessage)(message, e.doc, {
+            currentShotId: typeof body.currentShotId === 'string' ? body.currentShotId : undefined,
+            llm: body.llm !== false,
+          });
+          if (parsed.kind === 'clarify') {
+            return json(res, 200, { reply: parsed.question, clarify: true, needsConfirm: false });
+          }
+          if (parsed.intent.action === 'clarify') {
+            return json(res, 200, { reply: parsed.intent.question, clarify: true, needsConfirm: false });
+          }
+          const intent = parsed.intent;
+          if (intent.action === 'render') {
+            return json(res, 200, {
+              reply: `将开始出片${intent.withoutCaptions ? '（无字版）' : ''}，确认后执行。`,
+              intent, confidence: parsed.confidence, source: parsed.source, needsConfirm: true, baseVersion: e.version,
+              preview: { summary: '开始出片', changed: [], ranges: [] },
+            });
+          }
+          if (intent.action === 'undo') {
+            return json(res, 200, {
+              reply: '将撤销上一步，确认后执行。', intent, confidence: parsed.confidence, source: parsed.source,
+              needsConfirm: true, baseVersion: e.version, preview: { summary: '撤销上一步', changed: [], ranges: [] },
+            });
+          }
+          const out = await executeIntent(e.doc, intent, { dryRun: true });
+          return json(res, 200, {
+            reply: out.summary,
+            intent,
+            confidence: parsed.confidence,
+            source: parsed.source,
+            needsConfirm: true,
+            baseVersion: e.version,
+            preview: { summary: out.summary, changed: out.changed, ranges: out.affected, sideEffect: !!out.sideEffect },
+          });
+        } catch (err: any) {
+          return json(res, 422, { code: 'CHAT_PLAN_FAILED', error: String(err?.message ?? err) });
+        }
+      }
+
+      const mChatApply = path.match(/^\/api\/doc\/([^/]+)\/chat\/apply$/);
+      if (mChatApply && req.method === 'POST') {
+        const e = getDoc(mChatApply[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const body = await readBody(req);
+        if (!Number.isInteger(body.baseVersion)) return json(res, 400, { code: 'BAD_OP', error: '缺少 baseVersion' });
+        if (body.baseVersion !== e.version) {
+          return json(res, 409, { code: 'VERSION_CONFLICT', error: `版本冲突：base=${body.baseVersion} 当前=${e.version}` });
+        }
+        const parsed = Intent.safeParse(body.intent);
+        if (!parsed.success) {
+          return json(res, 400, { code: 'BAD_INTENT', error: parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('；') });
+        }
+        const intent = parsed.data;
+        try {
+          if (intent.action === 'clarify') return json(res, 400, { code: 'BAD_INTENT', error: 'clarify 不能应用' });
+          if (intent.action === 'render') {
+            const g = checkDocument(e.doc);
+            if (g.blocked) {
+              return json(res, 422, {
+                code: 'COMPLIANCE_BLOCK',
+                error: `有 ${g.blockCount} 处违规词未处理；先改完再出片`,
+                hits: g.hits.map((h) => ({ itemId: h.itemId, where: h.where, word: h.word, suggest: h.suggest })),
+              });
+            }
+            const job = enqueueRender(e.id, e.version, e.doc, { withoutCaptions: intent.withoutCaptions === true });
+            return json(res, 202, { jobId: job.id, version: e.version, reply: `已开始出片（${job.id}）` });
+          }
+          if (intent.action === 'undo') {
+            const u = undoDoc(e.id, e.version);
+            const g = checkDocument(u.doc);
+            return json(res, 200, {
+              version: u.version, changed: [], reply: '已撤销上一步',
+              compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount },
+            });
+          }
+          const out = await executeIntent(e.doc, intent, { dryRun: false });
+          const nextDoc: any = { ...out.doc, meta: { ...(out.doc.meta ?? {}), lastEditSource: 'chat' } };
+          validateDocument(nextDoc);
+          const saved = replaceDoc(e.id, nextDoc);
+          const g = checkDocument(saved.doc);
+          return json(res, 200, {
+            version: saved.version,
+            changed: out.changed,
+            affected: out.affected,
+            reply: out.summary,
+            compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount },
+          });
+        } catch (err: any) {
+          return json(res, err?.http ?? 422, { code: 'CHAT_APPLY_FAILED', error: String(err?.message ?? err) });
         }
       }
 

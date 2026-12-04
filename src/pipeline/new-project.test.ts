@@ -44,6 +44,50 @@ describe('新建项目', () => {
     expect(() => validateDocument(d)).not.toThrow();
   });
 
+  it('数字人模板：TTS + 片头/片尾自动标记口型', async () => {
+    const adir = join(dir, 'assets', 'avatar');
+    mkdirSync(adir, { recursive: true });
+    execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=blue:s=108x192:r=30:d=5', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', join(adir, 'a.mp4')]);
+    const tts3 = async (_text: string, out: string) => {
+      execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=8000:cl=mono', '-t', '3', out]);
+      return { file: out, durationSec: 3, chars: _text.length };
+    };
+    const { entry } = await createProject(
+      { aspect: '9:16', style: 'avatar', avatarSrc: 'assets/avatar/a.mp4', avatarConsentId: 'consent_1', avatarMaxSec: 10, script: '第一句。第二句。第三句。' },
+      { tts: tts3 },
+    );
+    const d = entry.doc as any;
+    const shots = d.items.filter((i: any) => i.type === 'composite');
+    expect(shots).toHaveLength(3);
+    expect(shots.every((s: any) => s.kind === 'talking')).toBe(true);
+    expect(shots.map((s: any) => s.params.lipSync)).toEqual([true, false, true]);
+    expect(d.project.avatar).toMatchObject({ assetId: 'avatar_src', consentId: 'consent_1', policy: { mode: 'head-tail', maxLipSyncSec: 10 } });
+    expect(d.assets.avatar_src.url).toMatch(/^assets\/avatar\//);
+    expect(d.assets.avatar_src.durationSec).toBe(9);
+    expect(shots.map((s: any) => s.params.startFromSec)).toEqual([0, 3, 6]);
+    expect(d.items.filter((i: any) => i.type === 'audio')).toHaveLength(3);
+    expect(() => validateDocument(d)).not.toThrow();
+  });
+
+  it('图片人像：i2v 失败回退静态底片，仍可标记口型', async () => {
+    const sdir = join(dir, 'assets', 'still');
+    mkdirSync(sdir, { recursive: true });
+    execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=green:s=720x1280', '-frames:v', '1', join(sdir, 'p.jpg')]);
+    const tts3 = async (_text: string, out: string) => {
+      execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=8000:cl=mono', '-t', '3', out]);
+      return { file: out, durationSec: 3, chars: _text.length };
+    };
+    const { entry, warnings } = await createProject(
+      { aspect: '9:16', style: 'avatar', avatarSrc: 'assets/still/p.jpg', avatarConsentId: 'consent_1', avatarMaxSec: 20, script: '第一句。第二句。第三句。' },
+      { tts: tts3, motion: async () => { throw new Error('403 Free quota exhausted'); } },
+    );
+    const d = entry.doc as any;
+    expect(warnings.join(' ')).toContain('回退静态人像底片');
+    expect(d.assets.avatar_src.url).toMatch(/^assets\/avatar\//);
+    expect(d.items.filter((i: any) => i.type === 'composite').map((s: any) => s.params.lipSync)).toEqual([true, false, true]);
+    expect(() => validateDocument(d)).not.toThrow();
+  });
+
   it('多机位：同一素材按句连续切段', async () => {
     // 造两个 3 秒素材（每句 1 秒），四句应轮换且各机位游标递进
     const vdir = join(dir, 'assets', 'video');

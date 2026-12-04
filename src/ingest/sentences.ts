@@ -63,10 +63,11 @@ export function splitSentences(words: Word[], opts: SplitOptions = {}): Sentence
 }
 
 /** 句内词时间 → 相对句起点（字幕 cue 用） */
-export function relativeWords(s: Sentence): Array<{ w: string; from: number; to: number }> {
+export function relativeWords(s: Sentence): Array<{ w: string; from: number; to: number; confidence?: number }> {
   return s.words.map((w) => ({
     w: w.w,
     from: Math.max(0, +(w.from - s.from).toFixed(3)),
     to: Math.max(0.001, +(w.to - s.from).toFixed(3)),
+    ...(w.confidence != null ? { confidence: w.confidence } : {}),
   }));
 }

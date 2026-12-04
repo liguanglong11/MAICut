@@ -24,9 +24,13 @@ import { buildEmbeddings, semanticMatch, type EmbeddingCache } from '../assets/s
 import { embed } from '../assets/embed.js';
 import { writeFileSync } from 'node:fs';
 import { validateDocument } from '../schema/document.js';
+import { resolveAssetPath } from '../export/draft.js';
+import { planAvatarLipSync } from '../avatar/plan.js';
+import { imageToMotion, imageToStaticVideo, type MotionResult } from '../ai/image-to-video.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe') : 'ffprobe';
+const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
 const EMBED_CACHE = join(ROOT, 'build/broll-embedding.json');
 
 export type NewProjectInput = {
@@ -34,8 +38,14 @@ export type NewProjectInput = {
   script: string;
   voice?: string;
   fps?: number;
-  /** cards=规则卡片（默认）；talking=全屏口播；pip=画中画口播 */
-  style?: 'cards' | 'talking' | 'pip';
+  /** cards=规则卡片（默认）；talking=全屏口播；pip=画中画口播；avatar=数字人选择性口型 */
+  style?: 'cards' | 'talking' | 'pip' | 'avatar';
+  /** avatar 模板：人像视频路径（assets/ 相对或本地绝对路径） */
+  avatarSrc?: string;
+  avatarConsentId?: string;
+  avatarProvider?: string;
+  /** 片头/片尾口型总时长上限 */
+  avatarMaxSec?: number;
   /** 口播版式里按句插 B-roll（语义匹配） */
   broll?: boolean;
   /** 每 N 句尝试插一条（默认 2） */
@@ -78,7 +88,7 @@ const splitScript = (text: string): string[] => {
 export type BrollMatchFn = (text: string, index: number, durationSec?: number) => Promise<{ src: string; score: number; durationSec?: number; reason?: string } | null>;
 export type AlignFn = (file: string) => Promise<Array<{ w: string; from: number; to: number }>>;
 
-export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn; align?: AlignFn } = {}): Promise<{ entry: Entry; sentences: string[] }> {
+export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn; align?: AlignFn; motion?: (imageFile: string) => Promise<MotionResult> } = {}): Promise<{ entry: Entry; sentences: string[]; warnings: string[] }> {
   const script = String(input.script ?? '').trim();
   if (!script) throw new Error('文案不能为空');
   const texts = splitScript(script);
@@ -91,6 +101,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
   const voice = input.voice ?? 'Cherry';
   const tts = deps.tts ?? (async (t, f, o) => synthesize(t, f, o));
 
+  const warnings: string[] = [];
   const tmpDir = join('build', `vo-${Date.now()}`);
   mkdirSync(tmpDir, { recursive: true });
   const clips: Array<{ src: string; durationSec: number; words?: Array<{ w: string; from: number; to: number }> }> = [];
@@ -131,6 +142,94 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
   let d: any;
   if (style === 'cards') {
     d = planDocument(sentences as any, { fps, width, height, aspect }).doc;
+  } else if (style === 'avatar') {
+    const raw = String(input.avatarSrc ?? '').trim();
+    if (!raw) throw new Error('数字人模板需要人像图片/视频路径（avatarSrc）');
+    if (!String(input.avatarConsentId ?? '').trim()) throw new Error('数字人模板需要授权 consentId');
+    let avatarSrc = raw;
+    let avatarFile = resolveAssetPath(raw);
+    if (!avatarFile) throw new Error(`人像文件不存在（仅支持本地 assets/绝对路径）：${raw}`);
+    if (avatarFile && !/^assets\//.test(raw)) {
+      // 本地绝对路径 → 复制进 assets/avatar，文档只引用 assets 相对路径
+      const buf = readFileSync(avatarFile);
+      const put = putAsset(buf, 'avatar', 'mp4');
+      avatarSrc = put.src;
+      avatarFile = resolveAssetPath(avatarSrc)!;
+    }
+    let durSec = avatarFile ? Math.max(0, Number(execFileSync(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', avatarFile], { encoding: 'utf8' }).trim()) || 0) : 0;
+    let motionMeta: { model: string; aiGenerated: boolean; costUsd?: number; cached?: boolean } | null = null;
+    // 图片人像：先图生视频“动起来”，失败回退静态底片（仍可变口型）
+    if (avatarFile && /\.(jpe?g|png|webp|bmp)$/i.test(avatarFile)) {
+      try {
+        const m = await (deps.motion ?? imageToMotion)(avatarFile);
+        const put = putAsset(readFileSync(m.file), 'avatar', 'mp4');
+        avatarSrc = put.src;
+        avatarFile = resolveAssetPath(avatarSrc)!;
+        durSec = m.durationSec;
+        motionMeta = { model: m.model, aiGenerated: true, costUsd: m.costUsd, cached: m.cached };
+        warnings.push(`图片已生成动态底片（${m.model}，${m.cached ? '缓存' : `$${m.costUsd}`}）`);
+      } catch (e: any) {
+        mkdirSync(tmpDir, { recursive: true });
+        const tmp = join(tmpDir, 'portrait.mp4');
+        imageToStaticVideo(avatarFile, tmp, 5, width, height);
+        const put = putAsset(readFileSync(tmp), 'avatar', 'mp4');
+        avatarSrc = put.src;
+        avatarFile = resolveAssetPath(avatarSrc)!;
+        durSec = 5;
+        motionMeta = { model: 'ffmpeg-static', aiGenerated: false };
+        warnings.push(`图生视频不可用（${String(e?.message ?? e).slice(0, 120)}），已回退静态人像底片；口型仍可用`);
+      }
+    }
+    // 底片短于整片时循环到全片时长，镜头间用 startFromSec 连续复用同一段运动
+    const totalSec = sentences.length ? sentences[sentences.length - 1].to : 0;
+    if (avatarFile && durSec > 0 && totalSec > durSec + 0.05 && totalSec <= 600) {
+      mkdirSync(tmpDir, { recursive: true });
+      const loopFile = join(tmpDir, 'avatar-loop.mp4');
+      const still = /\.(jpe?g|png|webp|bmp)$/i.test(avatarFile);
+      const inputArgs = still ? ['-loop', '1', '-i', avatarFile] : ['-stream_loop', '-1', '-i', avatarFile];
+      execFileSync(FFMPEG, ['-y', '-v', 'error', ...inputArgs, '-t', String(totalSec), '-an', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', loopFile], { maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+      const put = putAsset(readFileSync(loopFile), 'avatar', 'mp4');
+      avatarSrc = put.src;
+      avatarFile = resolveAssetPath(avatarSrc);
+      durSec = totalSec;
+      warnings.push(`动态底片循环到 ${totalSec.toFixed(1)}s，镜头间复用同一段运动`);
+    }
+    const items: any[] = [];
+    const caps: any[] = [];
+    let from = 0;
+    let motionCursor = 0;
+    for (let i = 0; i < sentences.length; i++) {
+      const s = sentences[i];
+      const dur = Math.max(1, Math.round((s.to - s.from) * fps));
+      const shotSec = dur / fps;
+      let start = motionCursor;
+      if (start + shotSec > durSec + 0.2) start = 0;
+      motionCursor = start + shotSec;
+      items.push({
+        id: `s${i + 1}`, type: 'composite', track: 't_video', from, durationInFrames: dur, kind: 'talking',
+        params: { src: avatarSrc, fit: 'cover', dim: 0.12, startFromSec: +start.toFixed(3), clipDurSec: +durSec.toFixed(3), lipSync: false, avatarAssetId: 'avatar_src' },
+      });
+      caps.push({ id: `cap${i + 1}`, type: 'caption', track: 't_sub', from, durationInFrames: dur, cues: [{ from: 0, to: +(dur / fps).toFixed(3), text: s.text }] });
+      from += dur;
+    }
+    d = {
+      version: '1.0',
+      source: { type: 'script' },
+      project: {
+        aspect, width, height, fps,
+        avatar: {
+          assetId: 'avatar_src',
+          consentId: String(input.avatarConsentId).trim(),
+          provider: input.avatarProvider ?? 'videoretalk',
+          policy: { mode: 'head-tail', maxLipSyncSec: input.avatarMaxSec ?? 45, headCount: 1, tailCount: 1 },
+        },
+      },
+      tracks: [{ id: 't_video', type: 'video', z: 10 }, { id: 't_sub', type: 'caption', z: 20 }],
+      assets: {
+        avatar_src: { id: 'avatar_src', hash: createHash('sha1').update(avatarSrc).digest('hex').slice(0, 16), type: 'video', durationSec: durSec, url: avatarSrc, provenance: { source: 'avatar', aiGenerated: !!motionMeta?.aiGenerated, ...(motionMeta ? { model: motionMeta.model, enhancedBy: motionMeta.model, derivedFrom: raw, ...(motionMeta.costUsd ? { costUsd: motionMeta.costUsd } : {}) } : {}) } },
+      },
+      items: [...items, ...caps],
+    };
   } else {
     const videoDir = join(dataRoot(), 'assets/video');
     const stillDir = join(dataRoot(), 'assets/still');
@@ -329,8 +428,12 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
     }
   }
   if (!d.tracks.find((x: any) => x.id === 't_voice')) d.tracks.push({ id: 't_voice', type: 'audio', z: 0 });
+  if (style === 'avatar') {
+    const planned = planAvatarLipSync(d, { mode: 'head-tail', headCount: 1, tailCount: 1, maxLipSyncSec: input.avatarMaxSec ?? 45 });
+    d = planned.doc;
+  }
   validateDocument(d);
 
   const entry = createDoc(d);
-  return { entry, sentences: texts };
+  return { entry, sentences: texts, warnings };
 }

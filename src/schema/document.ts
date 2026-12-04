@@ -56,6 +56,7 @@ export const Transition = z.object({
     'none', 'fade', 'slideUp', 'slideDown', 'slideLeft', 'slideRight',
     'wipeLeft', 'wipeRight', 'wipeUp', 'wipeDown', 'flip', 'clockWipe',
     'iris', 'zoomIn', 'zoomOut', 'zoomBlur', 'glitch', 'pixelize', 'circleWipe',
+    'pinwheel', 'burn', 'ripple', 'bookFlip', 'crossWarp', 'swap',
   ]),
   dur: z.number().min(0).max(1.5).default(0.4),
 });
@@ -77,6 +78,45 @@ export const DEFAULT_SAFE_AREA: Record<(typeof ASPECTS)[number], z.infer<typeof 
   '4:5': { top: 0.06, bottom: 0.12, left: 0.06, right: 0.06 },
 };
 
+/** P7 受限 Look：曝光/对比/饱和 + 可选 LUT */
+export const Look = z.object({
+  lut: z.string().optional(),
+  exposure: z.number().min(-2).max(2).default(0),
+  contrast: z.number().min(0.5).max(1.5).default(1),
+  saturation: z.number().min(0).max(2).default(1),
+});
+
+/** P7 蒙版：矩形/椭圆，归一化坐标；d 为羽化比例 */
+export const Mask = z.object({
+  shape: z.enum(['rect', 'ellipse']).default('rect'),
+  x: z.number().min(0).max(1).default(0),
+  y: z.number().min(0).max(1).default(0),
+  w: z.number().min(0.01).max(1).default(1),
+  h: z.number().min(0.01).max(1).default(1),
+  featherPct: z.number().min(0).max(0.5).default(0),
+  invert: z.boolean().default(false),
+});
+
+/** P10 选择性数字人：只对部分镜头做口型 */
+export const AvatarPolicy = z.object({
+  mode: z.enum(['head-tail', 'shots', 'all']).default('head-tail'),
+  maxLipSyncSec: z.number().min(1).max(120).default(45),
+  headCount: z.number().int().min(0).max(10).default(1),
+  tailCount: z.number().int().min(0).max(10).default(1),
+  shotIds: z.array(z.string()).optional(),
+});
+
+export const AvatarConfig = z.object({
+  /** 人像视频/照片资产（assets 键） */
+  assetId: z.string().min(1),
+  /** 授权凭证（仅本人/已授权形象） */
+  consentId: z.string().min(1),
+  voiceId: z.string().optional(),
+  avatarId: z.string().optional(),
+  provider: z.string().default('videoretalk'),
+  policy: AvatarPolicy.optional(),
+});
+
 export const Project = z
   .object({
     aspect: Aspect,
@@ -86,6 +126,10 @@ export const Project = z
     background: z.string().default('#000000'),
     colorSpace: z.literal('bt709').default('bt709'),
     safeArea: SafeArea.optional(),
+    /** 全片 Look（素材类镜头生效；卡片类保持品牌色） */
+    look: Look.optional(),
+    /** 选择性数字人模板配置 */
+    avatar: AvatarConfig.optional(),
   })
   .superRefine((p, ctx) => {
     const portrait = p.aspect === '9:16' || p.aspect === '4:5';
@@ -102,6 +146,20 @@ export const Project = z
 export const Source = z.object({
   type: z.enum(['talking', 'audio', 'script', 'video', 'avatar']),
   refId: z.string().optional(), // 原始素材/数字人/音频 id
+  /** 原片内容寻址 id（assets 键）：导出原始段 / 复跑 ASR 时解析 */
+  assetId: z.string().optional(),
+  /** 原片时长（秒）：校验句子入点不越界 */
+  durationSec: z.number().nonnegative().optional(),
+  /** ASR 语言，决定断句/标点策略 */
+  language: z.string().optional(),
+  /** ASR 模型名，便于复现与质量归因 */
+  asrModel: z.string().optional(),
+  /** 数字人形象 id（P10） */
+  avatarId: z.string().optional(),
+  /** 克隆/指定音色 id（P10） */
+  voiceId: z.string().optional(),
+  /** 授权凭证 id（数字人/口型必须） */
+  consentId: z.string().optional(),
 });
 
 export const Track = z.object({
@@ -126,6 +184,13 @@ export const Asset = z.object({
   fps: z.number().positive().optional(),
   orientation: z.enum(['portrait', 'landscape', 'square']).optional(),
   focus: NormPair.optional(), // 主体焦点，裁切用
+  /** 上传校验 / 下载头 */
+  mime: z.string().optional(),
+  sizeBytes: z.number().nonnegative().optional(),
+  /** 手机竖拍旋转修正（渲染 / 导出按此转正） */
+  rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).optional(),
+  /** 是否含音轨：决定是否需要抽音/混音 */
+  hasAudio: z.boolean().optional(),
   provenance: z
     .object({
       source: z.enum(['upload', 'ai-gen', 'library', 'avatar']),
@@ -133,6 +198,12 @@ export const Asset = z.object({
       model: z.string().optional(),
       seed: z.number().optional(),
       createdAt: z.string().optional(),
+      /** P8/P10：衍生来源、增强操作、厂商、授权/形象 */
+      derivedFrom: z.string().optional(),
+      enhancements: z.array(z.string()).optional(),
+      enhancedBy: z.string().optional(),
+      consentId: z.string().optional(),
+      avatarId: z.string().optional(),
     })
     .optional(),
 });
@@ -149,6 +220,10 @@ const ItemBase = z.object({
   transform: Transform.optional(),
   blend: z.enum(['normal', 'screen', 'overlay', 'multiply']).default('normal'),
   transitionIn: Transition.optional(),
+  /** 单镜 Look 覆盖（优先于 project.look） */
+  filter: Look.optional(),
+  /** 单镜蒙版（渲染/预览生效；剪映/XML 导出不还原） */
+  mask: Mask.optional(),
   keyframes: z.record(z.array(Keyframe)).optional(),
   reason: z.string().max(200).optional(), // 编排留痕：为什么这么排
 });
@@ -215,6 +290,10 @@ const Cue = z
     bilingual: z.boolean().default(true),
     /** 高亮词（整句里这些词变色） */
     highlights: z.array(z.string().min(1).max(20)).max(10).optional(),
+    /** 说话人（对话/访谈）；'0' = 未知/旁白 */
+    speaker: z.enum(['A', 'B', '0']).optional(),
+    /** 整句 ASR 置信度（0–1），低置信提示纠错 */
+    confidence: z.number().min(0).max(1).optional(),
     /** 逐句样式覆盖（字号/颜色/描边/背景等） */
     style: z
       .object({
@@ -237,6 +316,7 @@ const Cue = z
           w: z.string(),
           from: z.number().min(0),
           to: z.number().min(0),
+          confidence: z.number().min(0).max(1).optional(),
         }),
       )
       .optional(),
@@ -330,6 +410,10 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
   }),
   broll: z.object({
     src: z.string().optional(),
+    /** 指向 assets 的素材 id（导出原始段时优先解析） */
+    sourceAssetId: z.string().optional(),
+    /** 统一素材入点（秒）；startFromSec 保留为别名 */
+    sourceInSec: z.number().min(0).optional(),
     fit: z.enum(['cover', 'contain']).default('cover'),
     dim: z.number().min(0).max(0.7).default(0.3),
     startFromSec: z.number().min(0).default(0),
@@ -342,15 +426,25 @@ export const KIND_PARAMS: Record<string, z.ZodTypeAny> = {
   }),
   talking: z.object({
     src: z.string().optional(),
+    sourceAssetId: z.string().optional(),
+    sourceInSec: z.number().min(0).optional(),
     fit: z.enum(['cover', 'contain']).default('cover'),
     dim: z.number().min(0).max(0.7).default(0.12),
     round: z.number().min(0).max(120).default(0),
+    /** 本镜是否送口型；false 时保留静态人像/原视频 + TTS */
+    lipSync: z.boolean().optional(),
+    avatarAssetId: z.string().optional(),
+    generatedAssetId: z.string().optional(),
+    /** 口型生成时使用的底片入点（生成后 startFromSec 归零，但缓存键仍用原入点） */
+    lipSyncStartFromSec: z.number().min(0).optional(),
     /** 素材内入点（秒）：多句共用同一机位时连续播放 */
     startFromSec: z.number().min(0).default(0),
   }),
   pip: z.object({
     bg: z.string().optional(),
     src: z.string().optional(),
+    sourceAssetId: z.string().optional(),
+    sourceInSec: z.number().min(0).optional(),
     corner: z.enum(['br', 'bl', 'tr', 'tl']).default('br'),
     size: z.number().min(0.15).max(0.6).default(0.3),
     radius: z.number().min(0).max(999).default(999),
@@ -389,6 +483,16 @@ export const Item = z.discriminatedUnion('type', [
 export const Document = z
   .object({
     version: z.literal('1.0'),
+    /** JSON 自带标题/描述（工程名在 store，单独拿 JSON 也有标题） */
+    meta: z
+      .object({
+        title: z.string().max(80).optional(),
+        description: z.string().max(500).optional(),
+        createdAt: z.string().optional(),
+        /** 最近一次改动来源（P6 审计） */
+        lastEditSource: z.enum(['manual', 'chat', 'api', 'avatar']).optional(),
+      })
+      .optional(),
     source: Source,
     project: Project,
     tracks: z.array(Track).min(1),
@@ -479,6 +583,8 @@ export const Document = z
   });
 
 export type DocumentT = z.infer<typeof Document>;
+export type LookT = z.infer<typeof Look>;
+export type MaskT = z.infer<typeof Mask>;
 export type ItemT = z.infer<typeof Item>;
 
 /** 校验入口：抛错时带可读路径 */

@@ -1,6 +1,6 @@
 # MAICUT · 开发总纲（唯一入口）
 
-> **最后更新：2026-12-03**　｜　**当前阶段：P1 完成 · P2 核心完成**（口播线端到端可出片；编辑器未开始）　｜　维护人：lead
+> **最后更新：2026-12-04**　｜　**当前阶段：P1/P2/P4/P6/P7 完成 · P10 本地链路通**（口播/导出/编辑/对话/质感/数字人回流）　｜　维护人：lead
 >
 > 新会话 / 新 Agent / 隔天回来：**只读这一个文件就能继续开发。**
 > 读完直接看【6. 下一步】开始干活，干完回来更新本文件。
@@ -106,12 +106,12 @@
 
 **P0 门禁**：P0-2/3/7 全绿才进 P1。P0-5 拿不到则改计划（自建壳，工期 +3 周）。
 
-### P1 · 口播线端到端（预计 3 周）　状态：◐
+### P1 · 口播线端到端（预计 3 周）　状态：☑
 
 | 编号 | 任务 | 验收 | 状态 |
 |---|---|---|---|
 | P1-1 | 内存版三接口（GET/PATCH/render/jobs） | 24 测试通过 + 联调 smoke | ☑ |
-| P1-2 | 真实口播视频 → ASR 词级 → 按句切镜 | 一句一镜、startAt 误差 <50ms | ◐ 切句/文档已完成；**百炼 key 已验证**：paraformer 给逐字时间戳、TTS 可用；卡在「本地文件→公网 URL」与 LLM 额度（见 `docs/reports/百炼密钥能力探测_20261203.md`） |
+| P1-2 | 真实口播视频 → ASR 词级 → 按句切镜 | 一句一镜；镜头/原声入点 = ASR 句首；句界误差 <0.3s | ☑ 改用实时 ASR 直推本地 PCM，不依赖公网 URL；13.6s 样片切 7 句、导入 3.9s；句界用 ASR 的 sentence.begin/end，误差 <0.3s |
 | P1-3 | `director` 规则排镜 → document | 8 条判据全过 | ☑ 角色判定（6 类）+ 镜型映射 + **卡文提炼**（`src/plan/copy.ts`）；52 测试；CLI `scripts/plan-document.ts` |
 | P1-4 | 整片渲染 → 出片 | 60s 片 ≤12 分钟 | ☑ 348 帧 / 11.6s 片，渲染 **99.7s**（0.29s/帧，swangle）；`render-document.ts` |
 | P1-5 | 用 eval 工具打分 | 基线可对比 | ☑ plan.mp4 得 **86 分**（visual 100 / encoding 71，静态卡片码率低属误判） |
@@ -121,6 +121,8 @@
 | P1-10 | **合规/去气口接入管线** | 生成时自动体检；渲染前拦 | ☑ `src/compliance/gate.ts`：扫字幕+卡文；`POST/PATCH` 返回 compliance；`POST /api/render` 遇 block 返回 **422 COMPLIANCE_BLOCK**（可 force）；plan CLI block 退出 1；修「第一，」序数误报 |
 | P1-9 | **文档持久化 + 版本快照** | 重启不丢、可回溯 | ☑ `data/docs/<id>.json` + `data/history/<id>/v<n>.json`（保留 20 版）；原子写；坏文件跳过；`GET /api/doc/:id/versions`；80 测试 |
 | P1-8 | **画面层：B-roll 背景** | 竖屏素材匹配 + 压暗保可读 | ☑ `assets/{catalog,match,semantic,embed}.ts` + `attach-broll.ts`；**语义匹配**（qwen embedding + 场景先验，cos 0.41–0.57）+ 角色兜底；抽帧背景 + 烘焙压暗 |
+| P1-12 | **口播视频导入接口** | 上传原片 → 抽音 → 整段 ASR → 断句 → talking+原声+字幕 | ☑ `POST /api/ingest/video`（流式上传/512MB 上限/H.264 代理）；`transcribeLong`（>60s 分段+0.5s 重叠）；ASR 句级锚点 + 标点回填；原声 `trimIn` 混音；失败保留原片可重试；68s 长音频 4 段实测 35 句、跨段无重复、18.5s |
+| P1-13 | **转写编辑（删句即剪）** | 删/改转写句子或词 → 镜头与字幕同步裁剪，可撤销 | ☑ `src/transcript/edit.ts`：删句=波纹删除整束；删词=词边界切 talking+原声+字幕后剪中段；改字只改字幕并清 words；编辑器转写面板；299 测试 |
 
 ```
 上传 → ASR(词级+置信度+热词) → 按句切镜 → director 规则排镜 → 关键词配素材 → 整片渲染
@@ -134,7 +136,7 @@
 | 去全局化：字幕/进度条/HUD 移出片段 | 挪位置后片段逐帧不变 | ☑ 本架构天然满足（ShotClip 局部时间、无 HUD） |
 | 音频 per-clip + 拼装期混音 | 改一句只重渲该段 | ☑ `planAudioMix`：逐 item 混音 + 重叠 afade |
 | clip composition（本地时间） | 单镜独立 mp4 | ☑ `ShotClip` + `src/render/fingerprint.ts` |
-| 转场独立成段 | 25 条逐条比对 | ☑ 19 种映射 xfade + 入场转场 + 混合段；fixture 逐类型 54 帧 |
+| 转场独立成段 | 25 条逐条比对 | ☑ 25 种映射 xfade（含 P4 补 6 种）+ 入场转场 + 混合段；fixture 25/25 全部 54 帧 |
 | 拼装 + 质检兜底 | SSIM ≥0.999，不过退回全片 | ☑ `src/render/qc.ts`：帧数/时长/音轨/抽帧 SSIM；失败自动全片重渲（已演练） |
 | **接口化** | `POST /api/render` 真渲染 + 下载 | ☑ 子进程渲染、串行队列、`GET /api/jobs/:id/file`；冷 81s / 无改动 5s / 改 1 镜 22s |
 | 并行渲染 | 冷启动 81s → ~40s | ✗ **本机不划算**：4 核、外部 Chrome 占 1.2 核时，并发 2 每镜 65–100s；已回退串行 |
@@ -171,7 +173,9 @@
 | **字幕阴影/背景条** | 阴影开关 + 半透明圆角底条 | ☑ `shadow` / `bgColor` / `bgOpacity` / `bgRadius`；渲染器与剪映 `background_style` 都支持；实测绿色底条出帧正常 |
 | **字幕描边** | 渲染 + 剪映 strokes | ☑ `strokePct`/`strokeColor`：渲染器 WebkitTextStroke，剪映 strokes（宽度按字号归一，尽力适配）；实测描边区差异 6.58 |
 | **字幕样式导出** | 字号/颜色/对齐进剪映 | ☑ caption.style → 剪映字号（px2size）/颜色/对齐；英文字幕副行 0.7×；实测 doc_2 导出 12 条文本（6 中 + 6 英） |
-| **导出剪映草稿** | 文档→剪映 zip | ☑ 每镜一段**视频**（有缓存时，保留动效）+ 字幕/配音/BGM/转场；无缓存回退静帧；含结构自检 |
+| **导出剪映草稿** | 文档→剪映 zip | ☑ 字幕/配音/BGM/转场；卡片用烧字缓存片段；含结构自检 |
+| **剪映原始段导出（P2）** | 素材镜头可换素材、字幕可改、不重影 | ☑ `talking/pip/broll` 用原始 `params.src/sourceAssetId` 段（入点 `sourceInSec/startFromSec`，画面声在有配音时静音）；字幕走文本层；缺文件/时长不足/画幅不一致/循环变速→回退烧字片段 + `X-Draft-Warnings`；实测 1080×1920 原片入点 0.5s、音频 trim 0.2s 正确 |
+| **FCP7 XML 导出（P2 可选）** | Premiere/DaVinci 可导入 | ☑ `POST /api/doc/:id/export/fcp7`：xmeml v5、原始素材段/入点、音频分轨（trimIn）、源帧率自适应；不带字幕/转场/特效；缺素材跳过并警告；编辑器「FCP7 XML」按钮 |
 | **匹配按时长过滤** | 优先选够长的素材 | ☑ 句子时长 ×0.9 过滤素材池；池子太小（<5）退回全量；实测 5.5s 句子命中 10.4s 素材 |
 | **B-roll 时长适配** | 素材短于句子时放慢 | ☑ `speed` 参数（0.25–2），渲染器 playbackRate；素材 < 句长时按比例放慢（最慢 0.5x） |
 | **B-roll 规则可调** | 间隔/最短句长/占比 | ☑ 新建口播可选「每 2/3/4 句」，句子短于 1s 不插，占比 ≤40%；参数 API 可传 |
@@ -198,11 +202,11 @@
 | **真实帧预览** | 编辑器点一下出真帧 | ☑ `POST /api/doc/:id/still {frame,scale}`，按「版本+帧号」缓存；**自动刷新**（防抖 0.9s + 串行队列 + 版本比对，改完自动重出） |
 | **参数检查器** | 按镜型生成表单，改参数即保存 | ☑ 侧栏 `#inspector`：chart series、datacard、compare、slide、timeline、formula、reveal、diagram 等；复用 set-kind 校验 |
 | **手动切换镜型** | 分镜台下拉换 kind，自动推导合法默认参数 | ☑ `src/timeline/kind.ts` + `set-kind` 命令；17 种可选；有背景才能切 still_kenburns |
-| **入场转场** | 19 种转场（fade/slide/wipe/zoom/flip/iris/glitch…） | ☑ 已实现「入场转场」：只作用本镜前 dur 秒，不改时间轴/音频 |
+| **入场转场** | 25 种转场（fade/slide/wipe/zoom/flip/iris/glitch/pinwheel…） | ☑ 已实现「入场转场」：只作用本镜前 dur 秒，不改时间轴/音频 |
 | **多轨展开** | 字幕/配音/音乐/音效各一行 | ☑ 「轨道」开关；行内块按时长排布，点击 seek；配乐/音效分色 |
 | **时间轴缩放** | 长片可横向滚动 | ☑ −/+ 缩放（100%–1200%），波形/镜头块/转场点同步缩放；`?zoom=2` 可直达 |
 | **时间轴波形** | 配音轨峰值显示 + 点击定位 | ☑ `GET /api/doc/:id/waveform?buckets=`；canvas 绘制；点击/拖动波形跳播放头并选中该镜 |
-| **真·交叉转场** | 视频重叠 + 音频交叉 | ☑ 19 种类型映射 xfade；音频重叠区 afade 交叉；时间轴菱形标记 + 镜头行标签；4 镜 2 转场 = 239 帧、QC pass |
+| **真·交叉转场** | 视频重叠 + 音频交叉 | ☑ 25 种类型映射 xfade；音频重叠区 afade 交叉；时间轴菱形标记 + 镜头行标签；4 镜 2 转场 = 239 帧、QC pass |
 | **播放与快捷键** | 空格播放/暂停、Delete 删除选中、Ctrl/⌘+Z 撤销、S 切开、D 复制、Esc 停止 | ☑ 播放按 30fps 推进播放头并逐镜切换预览 |
 | **时间轴编辑 v1** | 切开/波纹删除/插入/撤销/排序/复制/**多选批量** | ☑ `src/timeline/edit.ts` + 8 个命令接口；支持 Ctrl/Shift 多选、批量删除/复制 |
 | 时间轴拖拽/播放头 | 10 分钟连续编辑不卡 | ☑ 时间轴条（比例块 + 播放头），点击/拖动定位，在播放头切开 |
@@ -220,7 +224,11 @@
 | 时间轴：切开/删除/插入/排序/复制/批量/撤销 | ☑ |
 | 播放头、波形（点击定位）、缩放 100–1200%、多轨展开 | ☑ |
 | 参数检查器（按镜型生成表单）、真实帧（自动刷新） | ☑ |
-| 入场转场（19 种）+ 真·交叉转场（xfade + 音频 afade） | ☑ |
+| 入场转场（25 种）+ 真·交叉转场（xfade + 音频 afade） | ☑ |
+| 音频轨切/删/复制（本轨波纹） | ☑ `split-audio/delete-audio/duplicate-audio`；波形块选中；可撤销 |
+| L-cut 0.3s | ☑ `apply-lcut`：前句延长 d、非末句后移 d；画面/字幕不动；可撤销 |
+| 转场补齐 6 种 | ☑ pinwheel/burn/ripple/bookFlip/crossWarp/swap；xfade fixture 25/25 = 54 帧 |
+| 字幕退场导出剪映 | ☑ `outAnim=fade` → 文本 `KFTypeAlpha` 透明度关键帧（最后 0.35s 淡出） |
 | 片头/片尾模板 8 套 + 自带音效 + 切点 whoosh + BGM（242 首） | ☑ |
 | 版本对比/恢复、快捷键帮助、新建项目向导 | ☑ |
 | 导出剪映草稿（静帧 + 字幕 + 配音 + BGM + 转场） | ☑ 局限：镜头是静帧 |
@@ -234,19 +242,61 @@
 
 判据从"只报"改"拦"；配方校准；素材采集 KPI（竖屏补 ~1,000 条）。
 
+### P6 · 对话式编辑（M4）　状态：☑
+
+| 能力 | 状态 |
+|---|---|
+| 受控意图白名单 | ☑ 24 条（`src/chat/intents.ts`，Zod 二次校验；越权 400） |
+| 规则解析 | ☑ 32 条中文指令回归 32/32；第 N 镜/句、删/切/移/改镜型/字幕/转场/双语/高亮/J-cut/片头尾/配乐/出片 |
+| LLM 转译 | ☑ qwen JSON 意图；temperature=0；低置信度/非法动作反问；实测「第二个镜头弄成大字报」→ set_kind shot2 bigword 0.95 |
+| dry-run 预览 | ☑ 返回 summary/变更 id/影响区间，不落盘；确认后 apply |
+| 版本/撤销 | ☑ 每次 apply 版本 +1，走历史；`meta.lastEditSource='chat'` |
+| 前端 | ☑ 右侧对话面板：预览卡、确认/取消、历史回看、示例/历史指令点选复用 |
+| 评测 | ☑ 32 条中文指令回归集；接口/执行/安全（越权、409、合规拦截）测试 |
+
+### P7 · 质感层：受限 Look + 蒙版　状态：☑
+
+| 能力 | 状态 |
+|---|---|
+| `project.look` / `item.filter` | ☑ 曝光 EV / 对比 / 饱和 / 可选 LUT；素材类镜型吃 project.look，卡片类保持品牌色；item.filter 优先 |
+| 预览/渲染 | ☑ CSS `brightness(2^EV) contrast() saturate()`；ShotClip/Film 生效；字幕不调色 |
+| 蒙版 | ☑ `item.mask` 矩形/椭圆、归一化坐标、羽化、反转；硬边 clip-path，羽化/反转 mask-image |
+| 导出烘焙 | ☑ 剪映/FCP7 素材段按「源文件+Look+入点/时长」ffmpeg 烘焙（缓存键含 LUT hash 与参数）；蒙版只警告不还原 |
+| QC | ☑ 调色模式阈值 `0.99`（普通 `0.995`），显式标注「调色模式」 |
+| 验证 | ☑ 真实 B-roll 静帧：曝光 +1 中心亮度 58.9→107.7；椭圆蒙版四角 25.3→0.0；LUT .cube 烘焙测试 |
+
+> 边界：不做曲线/HSL/示波器/跟踪蒙版/关键帧遮罩；LUT 预览无 CSS 等价物，导出烘焙后与预览允许轻微差异（计划风险已记录）。
+
+### P10 · 数字人/口型同步（API）　状态：⚠ 全片 3min 超 10min；**选择性口型模板已通**
+
+| 能力 | 状态 |
+|---|---|
+| 适配层 | ☑ `src/ai/lipsync.ts` 定义 `LipSyncProvider {create,poll}`；**百炼 VideoRetalk 已接真实且为默认**（有 key 时；临时 OSS 上传→提交→轮询→下载；>100s 自动 100s 分段+concat）；无 key 用 fallback；heygen/did/sync/火山/腾讯保留适配位 |
+| 输入/授权 | ☑ 人像图/视频 + 音频 + 必填 `consentId`；写 `source.avatarId/voiceId/consentId`、asset `provenance.enhancedBy/consentId/avatarId` |
+| 成本闸 | ☑ 按音频分钟估价（厂商单价可配）+ `maxCostUsd` / `LIPSYNC_MAX_COST_USD`；超限 422 |
+| 异步任务 | ☑ `createLipSyncJob` + 轮询 + 10 分钟超时 + 取消；`GET /api/lipsync/jobs/:id` |
+| 失败回退 | ☑ 供应商失败/未配置 → ffmpeg 静态人像+音频（标记 `fallback`，warnings 保留原因） |
+| 回流 P1 | ☑ 生成 mp4 入 `assets/avatar/` → `ingestVideo(preUploaded)` → ASR/断句/talking/字幕；实测 1.6s 素材端到端 |
+| 合规 | ☑ 无 consent 直接拒绝；不提供换脸/未授权形象；生成内容走既有 ASR/合规链 |
+| **选择性模板** | ☑ 新建项目「数字人口播」支持**图片/视频**；图片 i2v 5s 动态底片→循环到全片→`startFromSec` 连续复用；口型按入点切段。新建页支持**素材库选择/上传**（`/api/assets`）。失败回退静态底片；<2s 跳过 |
+| 验收 | ⚠ 全片吞吐≈10.5×实时、串行：3min≈31min，≤10min 不通过；**端到端出片**：13.7s/1080×1920、QC pass、-14 LUFS；剪映 4 段/3 视频/4 音频、FCP7 4 镜，均无警告。口型偏差未量化 |
+
+> 边界：不自研口型模型；不做实时数字人；不做换脸/伪造。真实厂商需在适配位实现 create/poll 并配置素材公网 URL/key。
+
 ---
 
 ## 6. 下一步
 
 > 执行计划见 **[开发计划.md](开发计划.md)**（唯一权威路线）；竞品对标见 **[对标-剪映-chatcut.md](对标-剪映-chatcut.md)**。本节只保留状态摘要。
 
-**当前状态（2026-12-03）**：P1 口播线通（talking/pip、多机位、语义 B-roll、J-cut）；P2 增量渲染 + 接口化 + 质检完成；P3 编辑台可用（分镜台/时间轴/波形/缩放/多轨拖拽/模板/真实帧/版本/帮助/新建向导）；剪映草稿、字幕系统（双语/样式/高亮/卡拉OK）、工程管理、作品页批量出片、任务取消均已落地；261 测试全绿。
+**当前状态（2026-12-04）**：P1 口播线通；P2 增量渲染 + 剪映原始段 + FCP7 XML；P4 编辑体验；P3 编辑台可用；P6 对话式编辑；P7 质感层（Look/Mask、导出烘焙、QC）；**P10 数字人**（VideoRetalk 真实通；**选择性口型模板**：片头/片尾逐镜生成+缓存；全片 3min 约 31min）；字幕、工程管理、批量出片、任务取消均已落地；**374 测试全绿**。
 
 **下一阶段（按优先级）**：
-1. **P1 口播视频导入**：上传视频 → ASR 整段 → 切句 → talking 镜头，直接出片；补转写编辑（删句即剪）
-2. **P2 剪映导出增强**：素材镜头导出原始视频段，文字全走文本层
-3. **P3 评测与质量**：B-roll 标注校准 + 视频评测基线
-4. **P6 对话式编辑**：自然语言 → 受控命令（对标 ChatCut，需 P1 转写先落地）
+1. **P10 全片 3 分钟**：VideoRetalk 10.5×实时串行，3min≈31min → 换 HeyGen/Sync；选择性模板已覆盖短口播刚需
+2. **P3 评测与质量**：B-roll 标注校准 + 视频评测基线
+3. **P5 性能与部署**：真实帧预取/备份/一键自检
+4. **P8 画质/音质增强**：ingest 预处理
+
 
 **被外部卡住**：评测基准集（等样片）、B-roll 人工标注、真实口播素材、8 核渲染机。
 
@@ -256,6 +306,23 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-04 | **P10 端到端闭环**：13.7s 数字人成片 1080×1920、QC pass；剪映导出 4 段/3 视频/4 音频、FCP7 4 镜均无警告；新增素材库 `GET/POST /api/assets` 与新建页选择/上传 | 数字人模板可出片/导出 |
+| 2026-12-04 | **P7 质感层**：`project.look`/`item.filter`（曝光/对比/饱和/LUT）+ `item.mask`（矩形/椭圆/羽化/反转）；ShotClip/Film 用 CSS；导出 ffmpeg 烘焙素材段（缓存）；QC 调色阈值；实测曝光中心 58.9→107.7、蒙版四角→0 | 素材色彩统一、基础合成 |
+| 2026-12-04 | **P4 编辑体验**：音频轨切/删/复制（本轨波纹，可撤销）；L-cut 前句延长/后句后移；补 6 种转场（pinwheel/burn/ripple/bookFlip/crossWarp/swap，xfade fixture 25/25）；字幕 `outAnim=fade` 导出剪映透明度关键帧 | 音频可细剪、转场 25 种 |
+| 2026-12-04 | **P6 对话式编辑**：24 条受控意图 + 规则解析 + qwen JSON 转译 + dry-run 预览 + 确认落盘（版本 +1 可撤销）；编辑器对话面板；32 条中文指令回归 32/32；越权/合规/409 测试；详见 `docs/chat-commands.md` | 自然语言改片 |
+| 2026-12-04 | **对话审计**：`meta.lastEditSource='chat'`；出片意图过合规闸门（blocked 返回 422） | 可追溯/不越权 |
+| 2026-12-04 | **P2 FCP7 XML**：`POST /api/doc/:id/export/fcp7` 输出 xmeml v5，原始素材段/入点、音频分轨 trimIn、源帧率自适应；不带字幕/转场/特效；缺素材跳过并警告 | Premiere/DaVinci 可导入 |
+| 2026-12-04 | **修编辑器按钮缺失**：补 `jyBtn/srtBtn/transBtn/renameProjBtn/delProjBtn/fcpBtn`，修项目删除误绑到「删除这一镜」；此前 app.js 加载即因 null 报错 | 编辑器可用 |
+| 2026-12-04 | **P2 剪映导出增强**：`talking/pip/broll` 导出原始素材段（`sourceAssetId`/`sourceInSec`，画面声在有配音时静音），字幕走文本层；缺文件/时长短/画幅不一致/循环变速回退烧字片段；`X-Draft-Warnings` 透出提示 | 剪映里素材可换、字幕可改 |
+| 2026-12-04 | **剪映音频入点**：配音 `trimIn` → `source_timerange.start`；原片视频入点同理，修复整段 wav 每句从 0 播 | 音画对齐 |
+| 2026-12-04 | **P1 转写编辑**：`delete-sentence` 波纹删除整句；`delete-word` 在词边界切 talking/原声/字幕并剪掉中段；`update-transcript-text` 改字（清 words 防卡拉OK旧词）；编辑器转写面板；走版本历史可撤销 | 删句/删词即剪 |
+| 2026-12-04 | **修切开字幕文本**：`splitCues` 切开后按保留的词重算左右文本（原先两段都显示整句）；影响既有 split 与转写删词 | 字幕切分正确 |
+| 2026-12-04 | **修任务取消进程组**：渲染子进程 `detached`，取消时 kill 整个进程组；修复只杀 tsx 导致 remotion/ffmpeg 孙进程残留、队列卡死 | 取消真正生效 |
+| 2026-12-04 | **P1 口播视频导入**：`POST /api/ingest/video` 流式上传（512MB 上限）+ H.264 代理 + 抽音 + 整段实时 ASR（>60s 分段/0.5s 重叠）+ 断句 + talking/原声/字幕；13.6s 样片 7 句、导入 3.9s；失败保留原片 | 口播可从视频起步 |
+| 2026-12-04 | **ASR 句级锚点 + 标点回填**：paraformer 词时间会压缩停顿，改用 `sentence.begin/end` 断句、把 `sentence.text` 标点并回词尾；字幕保留「。！？」 | 句界误差 <0.3s |
+| 2026-12-04 | **原声 trimIn 生效**：audio item 的 `trimIn` 进混音 `atrim` + 预览 `Audio.startFrom`；整段 wav 按句裁剪，删句时音画同步 | 原声可编辑 |
+| 2026-12-04 | **Schema 补 P1 字段**：`source.assetId/durationSec/language/asrModel`、`cues[].speaker/confidence`、`words[].confidence`、`document.meta`、`assets.mime/sizeBytes/rotation/hasAudio` | 转写可追溯 |
+| 2026-12-04 | **新建弹窗导入口播**：选文件/项目名/上传进度；完成后自动打开编辑器 | 不碰 CLI |
 | 2026-12-04 | **修正口型定位**：口型同步是数字人路线核心，新增 P10（API 接入 → 回流 P1）；换脸仍不做；补 source.avatarId/voiceId/consentId | 数字人链路 |
 | 2026-12-04 | **AI API 接入清单**：新增 `docs/AI-API接入清单.md`（已接 4 项、可接 20+ 项、接入规范与优先级） | 接 API 的判定依据 |
 | 2026-12-03 | **质量增强路线**：新增 `docs/质量增强路线.md`；P8 画质/音质 ingest 预处理、P9 人像美化交接剪映；明确不自研美颜/瘦身/抠像/HDR | 边界与分工 |

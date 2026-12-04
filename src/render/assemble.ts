@@ -36,6 +36,13 @@ export const XFADE_MAP: Record<string, string> = {
   glitch: 'dissolve',
   pixelize: 'pixelize',
   circleWipe: 'circlecrop',
+  // P4 补齐 6 种：ffmpeg 没有同名效果，映射到最接近的 xfade
+  pinwheel: 'radial',
+  burn: 'fadeblack',
+  ripple: 'hblur',
+  bookFlip: 'hlslice',
+  crossWarp: 'dissolve',
+  swap: 'coverleft',
 };
 
 export function xfadeName(type: string | undefined): string {

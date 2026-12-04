@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Caption, renderItem } from './renderItem';
+import { resolveLook, filterCss, maskStyle } from './look';
 
 /**
  * Film：按 document 渲染整片（P1-4）。
@@ -11,6 +12,7 @@ import { Caption, renderItem } from './renderItem';
 export type FilmProps = { doc?: any };
 
 export const Film: React.FC<FilmProps> = ({ doc }) => {
+  const { fps } = useVideoConfig();
   const items: any[] = doc?.items ?? [];
   const accent = doc?.project?.accent;
   const bgs = items.filter((i) => (i.type === 'video' || i.type === 'image') && i.src);
@@ -22,19 +24,26 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
       {/* 背景层：B-roll + 压暗（保证大字可读） */}
       {bgs.map((it) => (
         <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
-          <BgLayer item={it} />
+          <BgLayer item={it} doc={doc} />
         </Sequence>
       ))}
-      {video.map((it) => (
-        <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
-          {renderItem(it, accent)}
-        </Sequence>
-      ))}
+      {video.map((it) => {
+        const style = { filter: filterCss(resolveLook(doc, it)), ...maskStyle(it.mask) } as React.CSSProperties;
+        return (
+          <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
+            <AbsoluteFill style={style}>{renderItem(it, accent)}</AbsoluteFill>
+          </Sequence>
+        );
+      })}
       {items
         .filter((i) => i.type === 'audio' && i.src)
         .map((it) => (
           <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
-            <Audio src={staticFile(it.src)} volume={it.volume ?? 1} />
+            <Audio
+              src={staticFile(it.src)}
+              volume={it.volume ?? 1}
+              startFrom={Math.round((it.trimIn ?? 0) * fps)}
+            />
           </Sequence>
         ))}
       {captions.map((it) => (
@@ -47,13 +56,14 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
 };
 
 /** 背景层：静态图缓慢推近；视频走 OffthreadVideo */
-const BgLayer: React.FC<{ item: any }> = ({ item }) => {
+const BgLayer: React.FC<{ item: any; doc?: any }> = ({ item, doc }) => {
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = Math.min(1, Math.max(0, f / Math.max(1, durationInFrames - 1)));
   const scale = 1; // Ken Burns 暂时关闭：软件渲染下每帧重采样太慢（实测 1.3s/帧）
+  const style = { filter: filterCss(resolveLook(doc, item)), ...maskStyle(item.mask) } as React.CSSProperties;
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={style}>
       {item.type === 'video' ? (
         <OffthreadVideo
           src={item.src}

@@ -247,7 +247,7 @@ POST /api/doc/:id/undo           { baseVersion }
 - `POST /api/doc/:id/add-bgm` `{ baseVersion, trackId?, volume? }`：下载到内容寻址库并按总时长循环铺满 `t_music`；重复应用会替换旧 BGM
 
 ### 入场转场（2026-12-03）
-- `GET /api/transitions`：19 种类型
+- `GET /api/transitions`：25 种类型（P4 补 pinwheel/burn/ripple/bookFlip/crossWarp/swap）
 - `POST /api/doc/:id/set-transition` `{ baseVersion, itemId, type, dur? }`：设置 `transitionIn`；超过「较短相邻镜 50%」自动夹取
 - 渲染为**入场效果**（不重叠），音画同步不受影响
 
@@ -294,6 +294,7 @@ POST /api/doc/:id/undo           { baseVersion }
 ### 字幕动画（2026-12-03）
 - `caption.inAnim: none|fade|slideUp|slideDown|pop`、`caption.outAnim: none|fade`
 - `POST /api/doc/:id/apply-caption-animation` `{ baseVersion, inAnim, outAnim }`
+- 剪映导出：入场用 TEXT_INTRO；`outAnim=fade` 导出为文本透明度关键帧（`KFTypeAlpha`，最后约 0.35s 淡出）
 
 ### 移动 item（2026-12-03）
 - `POST /api/doc/:id/move-item` `{ baseVersion, itemId, from }`：移动音频/字幕起点；composite 拒绝
@@ -304,3 +305,219 @@ POST /api/doc/:id/undo           { baseVersion }
 
 ### 任务取消（2026-12-03）
 - `DELETE /api/jobs/:id`：取消排队或渲染中的任务（渲染中会 kill 子进程）
+
+### 口播视频导入（2026-12-04）
+
+```http
+POST /api/ingest/video?filename=talk.mp4&title=我的口播&aspect=9:16
+Content-Type: video/*
+Body: 原片二进制（流式落盘）
+```
+
+- 参数走 query（body 就是文件）：`filename` 决定扩展名、`title` 写 JSON `meta.title` + 工程名、`aspect` 可强制 `9:16|16:9`（缺省按画面方向）。
+- 上限 `MAICUT_MAX_UPLOAD_MB`（默认 512MB），超限 `413 PAYLOAD_TOO_LARGE`。
+- 流程：原片内容寻址入 `data/assets/upload/` → 非 H.264/非 MP4 先转 H.264 代理（手机 `.mov`/HEVC）→ 抽 16k PCM 整段 ASR（>60s 分段 + 0.5s 重叠）→ 按 ASR 句界断句 → talking 镜头 + 原声 wav（`assets/vo/`）+ caption。
+- 成功 `201`：
+
+```json
+{ "id":"doc_3", "version":1, "name":"我的口播", "sentences":7, "durationSec":13.61,
+  "width":1080, "height":1920, "fps":30, "aspect":"9:16", "asrMs":2897, "totalMs":3892, "chars":47 }
+```
+
+- 错误：`400 EMPTY_UPLOAD`、`413 PAYLOAD_TOO_LARGE`、`415 UNSUPPORTED_TYPE`、`422 NO_AUDIO / ASR_FAILED / NO_SPEECH`。
+- `ASR_FAILED` / `NO_SPEECH` 返回 `original: { assetId, src }`：原片已入库，用同一文件重试会命中内容寻址，不产生半成品文档。
+- 文档结构：每句一个 `composite(talking)`（`params.startFromSec` = 句首）+ 一个 `audio` item（同一 wav，`trimIn` = 句首）+ 一个 `caption`（`cue.words` 字级时间）；`source.assetId/durationSec/language/asrModel` 记录原片与模型。
+- 说明：实时 ASR 的 `words[].begin_time` 会压缩停顿（实测 0.7s → 0.24s），断句/入点用 `sentence.begin_time/end_time`；标点在 `sentence.text`，已回填到词尾。
+
+### 转写编辑（2026-12-04）
+
+```http
+POST /api/doc/:id/delete-sentence        { baseVersion, shotId }
+POST /api/doc/:id/delete-word            { baseVersion, shotId, wordIndex }
+POST /api/doc/:id/update-transcript-text { baseVersion, shotId, text }
+```
+
+- `delete-sentence`：把该句的镜头、`t_voice` 原声、字幕作为一束波纹删除，后面内容左移。
+- `delete-word`：在词的起止边界把 `talking/pip` 镜头 + 原声 + 字幕切成左/中/右，再波纹删除中段——画面和声音都跳过该词（跳剪），不是只改字幕。`wordIndex` 是该字幕所有 cue 展平后的词序号（0 基）；仅支持带原声的口播镜头。
+- `update-transcript-text`：只改字幕文本，不动原声；新文本与逐词时间不一致时清掉 `cue.words`，避免卡拉 OK 显示旧词。
+- 三个命令都要求 `baseVersion`，走版本历史，可用 `POST /api/doc/:id/undo` 撤销；成功返回 `{ version, changed, compliance }`。
+- 附带修复：`split`/转写切分后，左右字幕的 `text` 按保留的词重算（原先两段都显示整句）。
+
+### 剪映草稿导出（2026-12-04）
+
+```http
+POST /api/doc/:id/export/jianying
+Content-Type: application/zip
+```
+
+- 响应头：`X-Draft-Stats`（JSON：tracks/segments/materialShots/fallbackShots 等）、`X-Draft-Warnings`（URI 编码的字符串数组，前端已提示）。
+- `talking / pip / broll`：导出**原始素材段**（不烧字），入点取 `params.sourceInSec`（回退 `startFromSec`），并优先用 `params.sourceAssetId → assets[id].url` 解析文件；有 `t_voice` 配音覆盖该镜时画面声静音，避免与配音双声。字幕继续走文本层（narration/高亮/卡拉OK）。
+- 卡片类镜型（bigword/chart/title 等）仍用烧字缓存片段；这是架构限制（剪映无法重建程序化版式）。
+- 回退规则：原始文件不存在、读不到时长、入点+片段超过素材时长、画幅比例不一致、`loop`/`speed≠1` → 回退缓存片段（可能烧字）并写入 warnings；无缓存则黑底占位。
+- 音频：`t_voice` 的 `trimIn` 写入剪映 `source_timerange.start`，整段 wav 不再每句从 0 播；同一 wav 被多句引用时只入包一次。
+- 体积：原始素材按整段入包，zip 体积≈原片大小（大文件导出会慢）；这是保留“可替换原素材”的代价。
+
+### FCP7 XML 导出（2026-12-04，P2 可选）
+
+```http
+POST /api/doc/:id/export/fcp7
+Content-Type: application/xml; charset=utf-8
+```
+
+- 输出 xmeml v5，Premiere Pro / DaVinci Resolve 可导入。
+- 视频：`talking/pip/broll` 用原始素材段（`sourceInSec/startFromSec` 入点），卡片类用烧字缓存片段；源帧率与项目帧率不同时按源帧率换算 in/out。
+- 音频：按 `t_voice / t_music / t_sfx` 分轨；`trimIn` 写入 `in` 点。
+- **不带字幕、转场、特效**（计划内边界）；字幕请用 SRT/剪映文本层。
+- 缺素材且无缓存的镜头跳过并在 XML 中留空；响应头 `X-Export-Warnings` 返回提示（URI 编码数组），`X-Export-Stats` 返回 `{shots,videoClips,audioClips,materialShots,fallbackShots,cardClips,skippedShots}`。
+
+### 对话式编辑（2026-12-04，P6）
+
+```http
+POST /api/doc/:id/chat
+{ "message": "删除第2镜", "baseVersion": 3, "currentShotId": "s2", "llm": true }
+```
+
+- 自然语言 → 24 条受控意图之一（规则优先，未命中走 qwen JSON；`llm:false` 可只用规则）。
+- 返回 `{ reply, intent, confidence, source: rule|llm, needsConfirm, baseVersion, preview:{summary,changed,ranges,sideEffect?} }`。
+- **不落盘**；低置信度/缺参数/听不懂返回 `{ clarify:true, reply }`。
+- `baseVersion` 与当前不一致返回 409。
+
+```http
+POST /api/doc/:id/chat/apply
+{ "baseVersion": 3, "intent": { "action": "delete_shot", "shot": 2 } }
+```
+
+- 只接受 `Intent` 白名单（Zod）；任意 ops/脚本 → 400 `BAD_INTENT`。
+- 成功返回 `{ version, changed, affected, reply, compliance }`；每次 apply 生成一个新版本，可 `POST /api/doc/:id/undo` 撤销。
+- `render` 意图：先过合规闸门，blocked 返回 `422 COMPLIANCE_BLOCK`，否则 `202 {jobId}`。
+- 落盘文档写 `meta.lastEditSource='chat'`。
+- 完整指令表见 [chat-commands.md](chat-commands.md)。
+
+
+### P4 音频轨编辑 / L-cut（2026-12-04）
+
+```http
+POST /api/doc/:id/split-audio       { baseVersion, itemId, localFrame }
+POST /api/doc/:id/delete-audio      { baseVersion, itemId }
+POST /api/doc/:id/duplicate-audio   { baseVersion, itemId }
+POST /api/doc/:id/apply-lcut        { baseVersion, lcut? }
+```
+
+- `split-audio`：切开 audio item，右段 `trimIn += 切点秒数`，音频内容接续；`split` 命令也会自动识别 audio。
+- `delete-audio` / `duplicate-audio`：只在本轨波纹移动，不动画面/字幕；可撤销。
+- `apply-lcut`：与 J-cut 对称；前句音频延长 d、非末句后移 d（连续原声时形成跨切点）；画面/字幕/时间轴长度不变。
+
+### P7 Look / 蒙版（2026-12-04，字段级，无新接口）
+
+```jsonc
+"project": { "look": { "lut": "assets/lut/x.cube", "exposure": 0.3, "contrast": 1.1, "saturation": 1.05 } },
+"items": [{ "filter": { "exposure": -0.2 }, "mask": { "shape": "ellipse", "x": .2, "y": .2, "w": .6, "h": .6, "featherPct": .1, "invert": false } }]
+```
+
+- 生效范围：`project.look` 只作用于素材类镜型（talking/pip/broll/still_kenburns）与 video/image；卡片类保持品牌色。`item.filter` 优先。
+- 预览/渲染：CSS `brightness(2^EV) contrast() saturate()`；蒙版硬边 `clip-path`、羽化/反转 `mask-image`；字幕不调色。
+- 导出：剪映/FCP7 的素材段用 ffmpeg 烘焙 Look（`lut3d` + 乘法曝光 + eq），缓存键含源文件/Look/入点/时长；蒙版仅警告不还原。
+- QC：`colorMode=true` 时 SSIM 阈值 0.99（普通 0.995），日志标注「调色模式」。
+- 边界：LUT 预览无 CSS 等价物；CSS 与 ffmpeg 色彩允许轻微差异（已记录风险）。
+
+### P10 数字人 / 口型同步（2026-12-04）
+
+```http
+GET  /api/lipsync/providers
+POST /api/lipsync/jobs
+GET  /api/lipsync/jobs/:id
+DELETE /api/lipsync/jobs/:id
+```
+
+创建任务：
+```json
+{
+  "image": "assets/still/person.jpg",
+  "audio": "assets/vo/voice.wav",
+  "consentId": "consent_demo_1",
+  "avatarId": "avatar_demo",
+  "voiceId": "voice_demo",
+  "title": "数字人口播",
+  "provider": "fallback",
+  "maxCostUsd": 5,
+  "ingest": true
+}
+```
+
+- `consentId` 必填；无授权直接 422 `CONSENT_REQUIRED`，只支持本人/已授权形象。
+- `image`/`audio` 可用本地 `assets/` 相对路径或 `imageAssetId`/`audioAssetId`。
+- 成本：`provider` 单价 × 音频分钟；超过 `maxCostUsd`（缺省 `LIPSYNC_MAX_COST_USD=5`）返回 422 `COST_LIMIT`。
+- 异步：202 返回 `job{id,status,...}`；轮询 `GET /api/lipsync/jobs/:id`；10 分钟超时；`DELETE` 取消。
+- 供应商：`videoretalk`（阿里云百炼，已接真实；配置了 `DASHSCOPE_API_KEY` 时**默认**使用：临时 OSS 上传 → 异步任务 → 轮询下载）、`fallback`（无 key 或显式指定时用，ffmpeg 静态人像+音频，无口型同步）、`heygen/did/sync/volcengine/tencent`（适配位，未配置时自动回退）。
+- VideoRetalk 限制：2s<视频/音频<120s、视频≤300MB/音频≤30MB、视频 640–2048 边长/15–60fps；本地文件自动传百炼临时存储（`oss://`，48h）。
+- 长音频：>100s 自动按 100s 切段（末段 <2s 并入前段），每段提交，全部完成后 ffmpeg concat；单段仍受 120s 限制。
+- 实测短任务：5.63s 输出约 75–105s、$0.0563、回流 ASR 3 句/3 镜。
+- 吞吐定标（720p，串行队列）：30s 单段 323s/$0.2997；2×30s 619s/$0.5994（首段 322s，第二段等首段完成）。约 **10.5×实时** → 3min≈31min，**≤10min 不通过**；缩小分段（`LIPSYNC_VR_CHUNK_SEC`）不改善。
+- 长任务按预估自动放宽 `timeoutMs`（也可传 `timeoutMs` / `LIPSYNC_TIMEOUT_MS`），并在 job.warnings 提示超验收。
+- 生成产物入 `assets/avatar/`，然后 `ingestVideo(preUploaded)` 回流 P1（ASR/断句/talking/字幕）；返回 `{assetId,assetSrc,docId,fallback,warnings,costUsd}`。
+- 元数据：`source.type='avatar'`，`source.avatarId/voiceId/consentId`；asset `provenance.enhancedBy/consentId/avatarId`。
+- 任务状态为内存态（重启后丢失），但产物 `assets/avatar/` 与回流文档已落盘。
+- VideoRetalk 短任务已真实跑通；3 分钟分段代码已实现但实测超 10min，口型 <80ms 未量化。
+
+
+### P10 数字人口播模板（新建项目）
+
+`POST /api/new-project` 支持：
+```json
+{
+  "aspect": "9:16",
+  "style": "avatar",
+  "voice": "Cherry",
+  "script": "大家好。最后记得关注。",
+  "avatarSrc": "assets/video/person.mp4",
+  "avatarConsentId": "consent_1",
+  "avatarMaxSec": 20
+}
+```
+- 文案 → 逐句 TTS → 全屏 talking 镜 → 自动片头/片尾 `lipSync=true`（<2s 跳过）。
+- `avatarSrc` 支持本地图片或视频（`assets/` 或绝对路径）。图片会先走万相 `wan2.6-i2v-flash` 生成 5s 无声动态底片（720P，$0.18，可配 `WAN_I2V_MODEL/WAN_I2V_RESOLUTION`）；额度/接口失败时回退项目画幅的静态底片，仍可继续 VideoRetalk。响应 `warnings` 会说明。
+- 之后在编辑器「数字人」面板点“生成口型”。
+
+### P10 选择性口型模板（2026-12-04）
+
+```http
+POST   /api/doc/:id/avatar/plan
+POST   /api/doc/:id/avatar/generate
+GET    /api/avatar/jobs/:id
+DELETE /api/avatar/jobs/:id
+GET    /api/avatar/jobs
+```
+
+规划（持久化到新版本，返回预估）：
+```json
+{
+  "baseVersion": 1,
+  "assetId": "av_xxx",
+  "consentId": "consent_1",
+  "mode": "head-tail",
+  "headCount": 1,
+  "tailCount": 1,
+  "maxLipSyncSec": 45,
+  "provider": "videoretalk"
+}
+```
+
+- `mode`: `head-tail` 片头/片尾、`shots` 指定镜、`all` 全部 talking/pip。
+- 只标记 `talking/pip`；无 TTS 音频、<2s、或加入后超过 `maxLipSyncSec` 的镜头跳过并 warning。
+- 返回 `{version,changed,plan,totalSec,estimateCostUsd,estimateSec,warnings}`。
+- `POST /avatar/generate`：202 返回 `{job}`；任务逐镜调用 provider，按「人像+该句音频+时长+provider」缓存；失败镜头保留原人像+TTS，继续下一镜。
+- 生成完成写回 `params.src/startFromSec=0/generatedAssetId/lipSync=true`，并保留 `lipSyncStartFromSec` 作为底片入点/缓存键；asset provenance 记录 `enhancedBy/consentId/generatedForItem`。
+- 图片底片短于全片时自动循环到全片时长；talking 镜 `startFromSec` 连续递增，第二镜起不回到 0。
+- 只有选中镜头会产生 API 费用；相同人像+音频+时长的多个镜头复用同一生成资产。
+
+
+### 素材库（2026-12-04）
+
+```http
+GET  /api/assets?kind=image,video
+POST /api/assets?filename=person.jpg&kind=image
+```
+
+- `GET` 扫描 `data/assets` 的 avatar/video/broll/still/vo/bgm，返回 `{assets:[{id,url,name,type,sizeBytes,folder}]}`。
+- `POST` body 为二进制；`kind=image|video|audio` 可选（缺省按扩展名）；存入 `assets/still` / `assets/avatar` / `assets/vo`。
+- 新建数字人口播页用该接口做素材选择；上传图片后走万相 i2v，上传视频可直接作为底片。

@@ -1,0 +1,61 @@
+/**
+ * P7 Look/Mask → CSS（渲染端副本；纯函数语义与 src/render/look.ts 一致）
+ */
+export const LOOK_KINDS = new Set(['talking', 'pip', 'broll', 'still_kenburns']);
+export type StyleMap = Record<string, string | number>;
+
+export function resolveLook(doc: any, item: any): any | null {
+  if (item?.filter) return item.filter;
+  if (doc?.project?.look && (LOOK_KINDS.has(String(item?.kind)) || item?.type === 'video' || item?.type === 'image')) return doc.project.look;
+  return null;
+}
+
+export function hasLook(look: any): boolean {
+  if (!look) return false;
+  return !!look.lut || Math.abs(Number(look.exposure ?? 0)) > 1e-6 || Math.abs(Number(look.contrast ?? 1) - 1) > 1e-6 || Math.abs(Number(look.saturation ?? 1) - 1) > 1e-6;
+}
+
+export function filterCss(look: any): string | undefined {
+  if (!hasLook(look)) return undefined;
+  const parts: string[] = [];
+  const ev = Number(look.exposure ?? 0);
+  if (Math.abs(ev) > 1e-6) parts.push(`brightness(${(2 ** ev).toFixed(3)})`);
+  const c = Number(look.contrast ?? 1);
+  if (Math.abs(c - 1) > 1e-6) parts.push(`contrast(${c.toFixed(3)})`);
+  const s = Number(look.saturation ?? 1);
+  if (Math.abs(s - 1) > 1e-6) parts.push(`saturate(${s.toFixed(3)})`);
+  return parts.length ? parts.join(' ') : undefined;
+}
+
+export function maskStyle(mask: any): StyleMap {
+  if (!mask) return {};
+  const { shape, x, y, w, h, featherPct, invert } = mask;
+  const f = Math.max(0, Math.min(0.5, Number(featherPct) || 0));
+  const cx = (x + w / 2) * 100;
+  const cy = (y + h / 2) * 100;
+  if (!f && !invert) {
+    return {
+      clipPath: shape === 'ellipse'
+        ? `ellipse(${(w / 2) * 100}% ${(h / 2) * 100}% at ${cx}% ${cy}%)`
+        : `inset(${y * 100}% ${(1 - x - w) * 100}% ${(1 - y - h) * 100}% ${x * 100}%)`,
+    };
+  }
+  if (shape === 'ellipse') {
+    const gradient = invert
+      ? `radial-gradient(ellipse ${(w / 2) * 100}% ${(h / 2) * 100}% at ${cx}% ${cy}%, transparent ${(1 - f) * 100}%, #000 100%)`
+      : `radial-gradient(ellipse ${(w / 2) * 100}% ${(h / 2) * 100}% at ${cx}% ${cy}%, #000 ${(1 - f) * 100}%, transparent 100%)`;
+    return { maskImage: gradient, maskRepeat: 'no-repeat' };
+  }
+  const x0 = Math.max(0, x - f) * 100;
+  const x1 = Math.min(1, x + w + f) * 100;
+  const y0 = Math.max(0, y - f) * 100;
+  const y1 = Math.min(1, y + h + f) * 100;
+  if (invert) {
+    const gx = `linear-gradient(to right, #000 0 ${x0}%, transparent ${x * 100}%, transparent ${(x + w) * 100}%, #000 ${x1}% 100%)`;
+    const gy = `linear-gradient(to bottom, #000 0 ${y0}%, transparent ${y * 100}%, transparent ${(y + h) * 100}%, #000 ${y1}% 100%)`;
+    return { maskImage: `${gx}, ${gy}`, maskComposite: 'intersect', WebkitMaskComposite: 'source-in', maskRepeat: 'no-repeat' };
+  }
+  const gx = `linear-gradient(to right, transparent ${x * 100}%, #000 ${(x + f) * 100}%, #000 ${(x + w - f) * 100}%, transparent ${(x + w) * 100}%)`;
+  const gy = `linear-gradient(to bottom, transparent ${y * 100}%, #000 ${(y + f) * 100}%, #000 ${(y + h - f) * 100}%, transparent ${(y + h) * 100}%)`;
+  return { maskImage: `${gx}, ${gy}`, maskComposite: 'intersect', WebkitMaskComposite: 'source-in', maskRepeat: 'no-repeat' };
+}

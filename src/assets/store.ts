@@ -8,7 +8,7 @@
  *      同名=同内容，永不失效；渲染前把整个 data/assets 拷到 remotion/public/assets。
  */
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export function dataRoot(): string {
@@ -29,8 +29,29 @@ export function putAsset(buf: Buffer, folder: string, ext: string): { src: strin
   return { src: `assets/${rel}`, file };
 }
 
-/** 写一张静帧，返回文档里用的相对 src */
-export function putStill(buf: Buffer): { src: string; file: string } {
+/**
+ * 从本地大文件写入资产（流式 sha1，避免整文件进内存）。
+ * 同名 = 同内容；已存在则直接复用。
+ */
+export function putAssetFromFile(path: string, folder: string, ext: string): { src: string; file: string; hash: string; sizeBytes: number } {
+  const h = createHash('sha1');
+  const buf = Buffer.allocUnsafe(1 << 20);
+  const fd = openSync(path, 'r');
+  try {
+    let n: number;
+    while ((n = readSync(fd, buf, 0, buf.length, null)) > 0) h.update(buf.subarray(0, n));
+  } finally {
+    closeSync(fd);
+  }
+  const hash = h.digest('hex').slice(0, 16);
+  const rel = `${folder}/${hash}.${ext}`;
+  const file = join(assetsDir(), rel);
+  mkdirSync(join(assetsDir(), folder), { recursive: true });
+  if (!existsSync(file)) copyFileSync(path, file);
+  return { src: `assets/${rel}`, file, hash, sizeBytes: statSync(file).size };
+}
+
+/** 写一张静帧，返回文档里用的相对 src */export function putStill(buf: Buffer): { src: string; file: string } {
   const hash = createHash('sha1').update(buf).digest('hex').slice(0, 16);
   const rel = `still/${hash}.jpg`;
   const file = join(assetsDir(), rel);

@@ -24,7 +24,7 @@ import { syncAssetsToPublic } from '../../src/assets/store.js';
 import { qcAssembly } from '../../src/render/qc.js';
 import { relayoutByTransitions } from '../../src/timeline/overlap.js';
 import { assembleWithTransitions } from '../../src/render/assemble.js';
-import { planAudioMix } from '../../src/render/audio-mix.js';
+import { audioFilter, planAudioMix } from '../../src/render/audio-mix.js';
 import { stripCaptions } from '../../src/text/captions.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -136,7 +136,7 @@ async function main() {
   const totalSec = shots.reduce((a, s) => a + s.durationInFrames, 0) / fps;
   const audios = (doc.items as any[]).filter((i) => i.type === 'audio' && i.src);
   const mix = planAudioMix(
-    audios.map((a) => ({ id: a.id, track: a.track, from: a.from, durationInFrames: a.durationInFrames, src: a.src, volume: a.volume })),
+    audios.map((a) => ({ id: a.id, track: a.track, from: a.from, durationInFrames: a.durationInFrames, src: a.src, volume: a.volume, trimInSec: a.trimIn ?? 0 })),
     fps,
   );
   const audioPath = join(cacheDir, 'mix.wav');
@@ -147,13 +147,7 @@ async function main() {
     const labels: string[] = ['[0:a]'];
     mix.forEach((m, i) => {
       inputs.push('-i', join(publicDir, m.src));
-      const parts: string[] = [];
-      if (m.fadeInSec > 0) parts.push(`afade=t=in:st=0:d=${m.fadeInSec.toFixed(3)}`);
-      if (m.fadeOutSec > 0) parts.push(`afade=t=out:st=${Math.max(0, m.durSec - m.fadeOutSec).toFixed(3)}:d=${m.fadeOutSec.toFixed(3)}`);
-      const ms = Math.round(m.startSec * 1000);
-      parts.push(`adelay=${ms}|${ms}`);
-      if (m.volume != null && m.volume !== 1) parts.push(`volume=${m.volume}`);
-      filters.push(`[${i + 1}:a]${parts.join(',')}[a${i + 1}]`);
+      filters.push(`[${i + 1}:a]${audioFilter(m)}[a${i + 1}]`);
       labels.push(`[a${i + 1}]`);
     });
     const fc = `${filters.join(';')};${labels.join('')}amix=inputs=${labels.length}:normalize=0[aout]`;
@@ -197,11 +191,12 @@ async function main() {
     qcShots.push({ id: shot.id, fromFrames: acc, frames, cacheFile: p.file, cacheOffset: headTrim, skipSsim: !!shot.transitionIn });
     acc += frames;
   });
+  const colorMode = !!(doc.project?.look || (doc.items as any[]).some((i) => i.type === 'composite' && i.filter));
   let qc: any;
   if (process.env.QC_FORCE_FAIL === '1') {
     qc = { pass: false, checks: [{ name: 'forced', pass: false, detail: 'QC_FORCE_FAIL=1（测试）' }] };
   } else {
-    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0, expectedFrames: asm.expectedFrames, ssimThreshold: 0.995, skipSsim: shotPlans.every((s) => !s.transitionIn) });
+    qc = qcAssembly({ video: outAbs, shots: qcShots, fps, expectAudio: audios.length > 0, expectedFrames: asm.expectedFrames, ssimThreshold: colorMode ? 0.99 : 0.995, skipSsim: shotPlans.every((s) => !s.transitionIn), colorMode });
   }
   for (const c of qc.checks) console.log(`QC ${c.pass ? 'pass' : 'FAIL'} ${c.name}: ${c.detail}`);
   if (!qc.pass) {

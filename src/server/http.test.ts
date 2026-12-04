@@ -2,9 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
 import { createApiServer } from './http.js';
 import { __resetStore } from './store.js';
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { buildVideoDocument } from '../ingest/video.js';
 
 const dataDir = mkdtempSync(join(tmpdir(), 'maicut-http-'));
 
@@ -63,12 +64,18 @@ describe('编辑器静态页', () => {
     expect(r.status).toBe(200);
     const html = await r.text();
     expect(html).toContain('分镜台');
+    expect(html).toContain('转写');
+    for (const id of ['jyBtn', 'fcpBtn', 'srtBtn', 'transBtn', 'renameProjBtn', 'delProjBtn', 'noCap', 'chatInput', 'chatSend', 'chatLog', 'chatPreview', 'avatarAssetId', 'avatarConsent', 'avatarPlanBtn', 'avatarGenBtn', 'avatarStatus', 'newAvatarFields', 'newAvatarSrc', 'newAvatarFile', 'newAvatarConsent', 'newAvatarMax', 'audioSplitBtn', 'audioDelBtn', 'audioDupBtn', 'lcutBtn']) {
+      expect(html).toContain(`id="${id}"`);
+    }
   });
 
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
     expect(r.status).toBe(200);
-    expect(await r.text()).toContain('loadDocs');
+    const js = await r.text();
+    expect(js).toContain('loadDocs');
+    expect(js).toContain('renderTranscript');
   });
 
   it('未知静态路径 404', async () => {
@@ -280,5 +287,409 @@ describe('内存版三接口', () => {
     const bad = await post('/api/render', { docId: created.id, aspect: '16:9' });
     expect(bad.status).toBe(400);
     expect(((await bad.json()) as any).code).toBe('ASPECT_MISMATCH');
+  });
+});
+
+describe('口播视频导入接口', () => {
+  let srv: Server;
+  let b2 = '';
+  let seen: any = null;
+  const fakeIngest = async (input: any) => {
+    seen = {
+      filename: input.filename,
+      title: input.title,
+      aspect: input.aspect,
+      bytes: readFileSync(input.file).toString(),
+      fileExists: existsSync(input.file),
+    };
+    return {
+      entry: { id: 'doc_99', version: 1, name: input.title ?? 'upload', doc: { project: { aspect: '9:16' } } },
+      sentences: 3,
+      probe: { durationSec: 12.5, width: 1080, height: 1920, fps: 30, rotation: 0, hasAudio: true },
+      stats: { asrMs: 120, totalMs: 300, chars: 42 },
+    } as any;
+  };
+
+  beforeAll(async () => {
+    srv = createApiServer({ ingestVideo: fakeIngest as any });
+    await new Promise<void>((ok) => srv.listen(0, '127.0.0.1', () => ok()));
+    const addr = srv.address() as any;
+    b2 = `http://127.0.0.1:${addr.port}`;
+  });
+
+  afterAll(async () => {
+    await new Promise<void>((ok) => srv.close(() => ok()));
+  });
+
+  it('二进制上传 → 201，参数与文件内容透传', async () => {
+    const r = await fetch(`${b2}/api/ingest/video?filename=talk.mp4&title=${encodeURIComponent('我的口播')}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'video/mp4' },
+      body: Buffer.from('fake-video-bytes'),
+    });
+    expect(r.status).toBe(201);
+    const body = await r.json();
+    expect(body).toMatchObject({ id: 'doc_99', sentences: 3, durationSec: 12.5, aspect: '9:16', asrMs: 120 });
+    expect(seen).toMatchObject({ filename: 'talk.mp4', title: '我的口播', fileExists: true });
+    expect(seen.bytes).toBe('fake-video-bytes');
+  });
+
+  it('空 body → 400', async () => {
+    const r = await fetch(`${b2}/api/ingest/video?filename=x.mp4`, { method: 'POST' });
+    expect(r.status).toBe(400);
+    expect((await r.json()).code).toBe('EMPTY_UPLOAD');
+  });
+
+  it('导入失败 → 原片信息透出、可重试', async () => {
+    const s = createApiServer({
+      ingestVideo: (async () => {
+        throw Object.assign(new Error('ASR 失败：超时（原片已保留，可重试）'), {
+          code: 'ASR_FAILED', http: 422, original: { assetId: 'src_x', src: 'assets/upload/x.mp4' },
+        });
+      }) as any,
+    });
+    await new Promise<void>((ok) => s.listen(0, '127.0.0.1', () => ok()));
+    const addr = s.address() as any;
+    try {
+      const r = await fetch(`http://127.0.0.1:${addr.port}/api/ingest/video?filename=x.mp4`, { method: 'POST', body: Buffer.from('x') });
+      expect(r.status).toBe(422);
+      const body = await r.json();
+      expect(body.code).toBe('ASR_FAILED');
+      expect(body.original.assetId).toBe('src_x');
+    } finally {
+      await new Promise<void>((ok) => s.close(() => ok()));
+    }
+  });
+});
+
+describe('转写编辑命令', () => {
+  const makeTranscriptDoc = () => buildVideoDocument(
+    [
+      { w: '甲', from: 0, to: 0.5 }, { w: '乙', from: 0.5, to: 1 }, { w: '丙', from: 1, to: 1.5 }, { w: '丁', from: 1.5, to: 2 },
+      { w: '戊', from: 3, to: 3.5 }, { w: '己', from: 3.5, to: 4 },
+    ],
+    {
+      assetId: 'src_t', assetSrc: 'assets/upload/t.mp4', assetHash: 't1234567',
+      voAssetId: 'vo_t', voSrc: 'assets/vo/t.wav', voHash: 'v1234567',
+      durationSec: 5, width: 1080, height: 1920,
+    },
+  );
+
+  it('删句 → 波纹删除整束，undo 恢复', async () => {
+    const c = await post('/api/doc', { doc: makeTranscriptDoc() });
+    const created = await c.json();
+    const id = created.id;
+    const shots = (created.doc.items as any[]).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
+
+    const r = await post(`/api/doc/${id}/delete-sentence`, { baseVersion: 1, shotId: shots[0].id });
+    expect(r.status).toBe(200);
+    const rb = await r.json();
+    expect(rb.version).toBe(2);
+    const after = await (await fetch(`${base}/api/doc/${id}`)).json();
+    expect((after.doc.items as any[]).filter((i: any) => i.type === 'composite')).toHaveLength(1);
+
+    const u = await post(`/api/doc/${id}/undo`, { baseVersion: 2 });
+    expect(u.status).toBe(200);
+    const back = await (await fetch(`${base}/api/doc/${id}`)).json();
+    expect((back.doc.items as any[]).filter((i: any) => i.type === 'composite')).toHaveLength(2);
+  });
+
+  it('删词 → 切成两镜且字幕同步；改字清 words', async () => {
+    const c = await post('/api/doc', { doc: makeTranscriptDoc() });
+    const created = await c.json();
+    const id = created.id;
+    const shot = (created.doc.items as any[]).find((i) => i.type === 'composite' && i.from === 0);
+
+    const r = await post(`/api/doc/${id}/delete-word`, { baseVersion: 1, shotId: shot.id, wordIndex: 1 });
+    expect(r.status).toBe(200);
+    let doc = (await (await fetch(`${base}/api/doc/${id}`)).json()).doc;
+    const caps = (doc.items as any[]).filter((i) => i.type === 'caption').sort((a, b) => a.from - b.from);
+    expect(caps.map((x) => x.cues[0].text)).toEqual(['甲', '丙丁', '戊己']);
+
+    const r2 = await post(`/api/doc/${id}/update-transcript-text`, { baseVersion: 2, shotId: shot.id, text: '改过的句子' });
+    expect(r2.status).toBe(200);
+    doc = (await (await fetch(`${base}/api/doc/${id}`)).json()).doc;
+    const cap = (doc.items as any[]).find((i) => i.id === caps[0].id);
+    expect(cap.cues[0].text).toBe('改过的句子');
+    expect(cap.cues[0].words).toBeUndefined();
+  });
+
+  it('wordIndex 越界 → 400', async () => {
+    const c = await post('/api/doc', { doc: makeTranscriptDoc() });
+    const created = await c.json();
+    const shot = (created.doc.items as any[]).find((i) => i.type === 'composite' && i.from === 0);
+    const r = await post(`/api/doc/${created.id}/delete-word`, { baseVersion: 1, shotId: shot.id, wordIndex: 99 });
+    expect(r.status).toBe(400);
+  });
+});
+
+describe('剪映导出警告', () => {
+  it('无缓存/无素材时导出仍成功，警告走响应头', async () => {
+    const c = await post('/api/doc', { doc: sample() });
+    const created = await c.json();
+    const r = await fetch(`${base}/api/doc/${created.id}/export/jianying`, { method: 'POST' });
+    expect(r.status).toBe(200);
+    const stats = JSON.parse(r.headers.get('X-Draft-Stats') ?? '{}');
+    expect(stats.materialShots).toBe(0);
+    const warns = JSON.parse(decodeURIComponent(r.headers.get('X-Draft-Warnings') ?? '[]'));
+    expect(warns.length).toBeGreaterThan(0);
+  });
+});
+
+describe('FCP7 XML 导出', () => {
+  it('返回 xmeml，无缓存时带警告头', async () => {
+    const c = await post('/api/doc', { doc: sample() });
+    const created = await c.json();
+    const r = await fetch(`${base}/api/doc/${created.id}/export/fcp7`, { method: 'POST' });
+    expect(r.status).toBe(200);
+    expect(r.headers.get('Content-Type')).toContain('application/xml');
+    const xml = await r.text();
+    expect(xml).toContain('<xmeml version="5">');
+    expect(xml).toContain('<sequence');
+    const stats = JSON.parse(r.headers.get('X-Export-Stats') ?? '{}');
+    expect(stats.videoClips).toBe(0);
+    const warns = JSON.parse(decodeURIComponent(r.headers.get('X-Export-Warnings') ?? '[]'));
+    expect(warns.length).toBeGreaterThan(0);
+  });
+});
+
+describe('P6 对话式编辑接口', () => {
+  const makeDoc = () => buildVideoDocument(
+    [
+      { w: '甲', from: 0, to: 0.5 }, { w: '乙', from: 0.5, to: 1 },
+      { w: '丙', from: 2, to: 2.5 }, { w: '丁', from: 2.5, to: 3 },
+    ],
+    {
+      assetId: 'src_c', assetSrc: 'assets/upload/c.mp4', assetHash: 'c1234567',
+      voAssetId: 'vo_c', voSrc: 'assets/vo/c.wav', voHash: 'v1234567',
+      durationSec: 4, width: 1080, height: 1920,
+    },
+  );
+
+  it('dry-run 预览不落盘；确认后版本 +1，可撤销', async () => {
+    const c = await post('/api/doc', { doc: makeDoc() });
+    const created = await c.json();
+    const id = created.id;
+
+    const pv = await post(`/api/doc/${id}/chat`, { message: '删除第1镜', baseVersion: 1, llm: false });
+    expect(pv.status).toBe(200);
+    const pvb = await pv.json();
+    expect(pvb.needsConfirm).toBe(true);
+    expect(pvb.intent.action).toBe('delete_shot');
+    expect(pvb.preview.ranges.length).toBeGreaterThan(0);
+
+    const before = await (await fetch(`${base}/api/doc/${id}`)).json();
+    expect((before.doc.items as any[]).filter((i: any) => i.type === 'composite')).toHaveLength(2);
+
+    const ap = await post(`/api/doc/${id}/chat/apply`, { baseVersion: 1, intent: pvb.intent });
+    expect(ap.status).toBe(200);
+    const apb = await ap.json();
+    expect(apb.version).toBe(2);
+    const after = await (await fetch(`${base}/api/doc/${id}`)).json();
+    expect((after.doc.items as any[]).filter((i: any) => i.type === 'composite')).toHaveLength(1);
+    expect(after.doc.meta.lastEditSource).toBe('chat');
+
+    // 对话里撤销
+    const up = await post(`/api/doc/${id}/chat`, { message: '撤销', baseVersion: 2, llm: false });
+    const upb = await up.json();
+    const ua = await post(`/api/doc/${id}/chat/apply`, { baseVersion: 2, intent: upb.intent });
+    expect(ua.status).toBe(200);
+    const back = await (await fetch(`${base}/api/doc/${id}`)).json();
+    expect((back.doc.items as any[]).filter((i: any) => i.type === 'composite')).toHaveLength(2);
+  });
+
+  it('听不懂时返回 clarify，不落盘', async () => {
+    const c = await post('/api/doc', { doc: makeDoc() });
+    const created = await c.json();
+    const r = await post(`/api/doc/${created.id}/chat`, { message: '随便弄好看一点', baseVersion: 1, llm: false });
+    expect(r.status).toBe(200);
+    const b = await r.json();
+    expect(b.clarify).toBe(true);
+    expect(b.needsConfirm).toBe(false);
+  });
+
+  it('越权 intent 被拒绝', async () => {
+    const c = await post('/api/doc', { doc: makeDoc() });
+    const created = await c.json();
+    const r = await post(`/api/doc/${created.id}/chat/apply`, { baseVersion: 1, intent: { action: 'rm -rf' } });
+    expect(r.status).toBe(400);
+    expect((await r.json()).code).toBe('BAD_INTENT');
+  });
+
+  it('对话出片受合规闸门拦截', async () => {
+    const c = await post('/api/doc', { doc: violationDoc() });
+    const created = await c.json();
+    const pv = await post(`/api/doc/${created.id}/chat`, { message: '出片', baseVersion: 1, llm: false });
+    const pvb = await pv.json();
+    expect(pvb.intent.action).toBe('render');
+    const ap = await post(`/api/doc/${created.id}/chat/apply`, { baseVersion: 1, intent: pvb.intent });
+    expect(ap.status).toBe(422);
+    expect((await ap.json()).code).toBe('COMPLIANCE_BLOCK');
+  });
+
+  it('预览后版本变了 → apply 409', async () => {
+    const c = await post('/api/doc', { doc: makeDoc() });
+    const created = await c.json();
+    const r = await post(`/api/doc/${created.id}/chat/apply`, { baseVersion: 99, intent: { action: 'undo' } });
+    expect(r.status).toBe(409);
+  });
+});
+
+describe('P4 音频轨 / 新转场', () => {
+  const makeDoc = () => buildVideoDocument(
+    [
+      { w: '甲', from: 0, to: 0.5 }, { w: '乙', from: 0.5, to: 1 },
+      { w: '丙', from: 2, to: 2.5 }, { w: '丁', from: 2.5, to: 3 },
+    ],
+    {
+      assetId: 'src_a', assetSrc: 'assets/upload/a.mp4', assetHash: 'a1234567',
+      voAssetId: 'vo_a', voSrc: 'assets/vo/a.wav', voHash: 'v1234567',
+      durationSec: 4, width: 1080, height: 1920,
+    },
+  );
+
+  it('切音频 → 删音频 → 复制音频 → L-cut，全部走版本', async () => {
+    const c = await post('/api/doc', { doc: makeDoc() });
+    const created = await c.json();
+    const id = created.id;
+    const audio = (created.doc.items as any[]).filter((i) => i.type === 'audio' && i.track === 't_voice').sort((a, b) => a.from - b.from);
+
+    let r = await post(`/api/doc/${id}/split-audio`, { baseVersion: 1, itemId: audio[0].id, localFrame: 15 });
+    expect(r.status).toBe(200);
+    let doc = (await (await fetch(`${base}/api/doc/${id}`)).json()).doc;
+    expect((doc.items as any[]).filter((i: any) => i.type === 'audio' && i.track === 't_voice')).toHaveLength(3);
+
+    const first = (doc.items as any[]).filter((i: any) => i.type === 'audio' && i.track === 't_voice').sort((a, b) => a.from - b.from)[0];
+    r = await post(`/api/doc/${id}/delete-audio`, { baseVersion: 2, itemId: first.id });
+    expect(r.status).toBe(200);
+    doc = (await (await fetch(`${base}/api/doc/${id}`)).json()).doc;
+    expect((doc.items as any[]).filter((i: any) => i.type === 'audio' && i.track === 't_voice')).toHaveLength(2);
+
+    const voice = (doc.items as any[]).find((i: any) => i.type === 'audio' && i.track === 't_voice');
+    r = await post(`/api/doc/${id}/duplicate-audio`, { baseVersion: 3, itemId: voice.id });
+    expect(r.status).toBe(200);
+    doc = (await (await fetch(`${base}/api/doc/${id}`)).json()).doc;
+    expect((doc.items as any[]).filter((i: any) => i.type === 'audio' && i.track === 't_voice')).toHaveLength(3);
+
+    r = await post(`/api/doc/${id}/apply-lcut`, { baseVersion: 4, lcut: 0.3 });
+    expect(r.status).toBe(200);
+    expect((await r.json()).version).toBe(5);
+  });
+
+  it('set-transition 接受 P4 新类型 pinwheel', async () => {
+    const c = await post('/api/doc', { doc: sample() });
+    const created = await c.json();
+    const r = await post(`/api/doc/${created.id}/set-transition`, { baseVersion: 1, itemId: 'i2', type: 'pinwheel', dur: 0.2 });
+    expect(r.status).toBe(200);
+    const doc = (await (await fetch(`${base}/api/doc/${created.id}`)).json()).doc;
+    expect((doc.items as any[]).find((i: any) => i.id === 'i2').transitionIn.type).toBe('pinwheel');
+  });
+});
+
+describe('P10 数字人/口型接口', () => {
+  let srv: Server;
+  let b = '';
+  const job: any = { id: 'ls_1', status: 'processing', provider: 'fallback', consentId: 'c1', progress: 0.5, costUsd: 0, estimateUsd: 0, fallback: true, warnings: [], createdAt: new Date().toISOString() };
+
+  beforeAll(async () => {
+    srv = createApiServer({
+      lipsync: {
+        create: (() => job) as any,
+        get: ((id: string) => (id === 'ls_1' ? job : undefined)) as any,
+        list: (() => [job]) as any,
+        cancel: ((id: string) => id === 'ls_1') as any,
+      },
+    });
+    await new Promise<void>((ok) => srv.listen(0, '127.0.0.1', () => ok()));
+    b = `http://127.0.0.1:${(srv.address() as any).port}`;
+  });
+  afterAll(async () => { await new Promise<void>((ok) => srv.close(() => ok())); });
+
+  it('列出供应商 + 缺 consent 422 + 创建/查询/取消', async () => {
+    expect((await (await fetch(`${b}/api/lipsync/providers`)).json()).providers.some((p: any) => p.id === 'fallback')).toBe(true);
+
+    let r = await fetch(`${b}/api/lipsync/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: 'x.png', audio: 'x.wav' }) });
+    expect(r.status).toBe(422);
+    expect((await r.json()).code).toBe('CONSENT_REQUIRED');
+
+    r = await fetch(`${b}/api/lipsync/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: 'x.png', audio: 'x.wav', consentId: 'c1' }) });
+    expect(r.status).toBe(202);
+    expect((await r.json()).job.id).toBe('ls_1');
+    expect((await (await fetch(`${b}/api/lipsync/jobs/ls_1`)).json()).status).toBe('processing');
+    expect((await fetch(`${b}/api/lipsync/jobs/ls_1`, { method: 'DELETE' })).status).toBe(200);
+  });
+});
+
+describe('P10 选择性口型模板', () => {
+  const avatarDoc = (): any => ({
+    version: '1.0', source: { type: 'avatar' },
+    project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
+    tracks: [{ id: 't_video', type: 'video', z: 10 }, { id: 't_voice', type: 'audio', z: 0 }],
+    assets: {
+      av: { id: 'av', hash: 'av123456', type: 'video', durationSec: 30, url: 'assets/video/x.mp4', provenance: { source: 'avatar', aiGenerated: false } },
+      vo: { id: 'vo', hash: 'vo123456', type: 'audio', durationSec: 30, url: 'assets/vo/v.wav', provenance: { source: 'upload', aiGenerated: false } },
+    },
+    items: [0, 1, 2].flatMap((i) => [
+      { id: `s${i}`, type: 'composite', track: 't_video', from: i * 150, durationInFrames: 150, kind: 'talking', params: { src: 'assets/video/x.mp4' } },
+      { id: `a${i}`, type: 'audio', track: 't_voice', from: i * 150, durationInFrames: 150, assetId: 'vo', src: 'assets/vo/v.wav', trimIn: i * 5 },
+    ]),
+  });
+
+  it('plan 持久化片头/片尾 lipSync 标记并返回预估', async () => {
+    const c = await post('/api/doc', { doc: avatarDoc() });
+    const created = await c.json();
+    const r = await post(`/api/doc/${created.id}/avatar/plan`, { baseVersion: 1, assetId: 'av', consentId: 'c1', mode: 'head-tail', headCount: 1, tailCount: 1, maxLipSyncSec: 20 });
+    expect(r.status).toBe(200);
+    const b = await r.json();
+    expect(b.version).toBe(2);
+    expect(b.changed).toEqual(['s0', 's2']);
+    expect(b.plan.filter((x: any) => x.selected)).toHaveLength(2);
+    expect(b.estimateCostUsd).toBeGreaterThan(0);
+    const doc = (await (await fetch(`${base}/api/doc/${created.id}`)).json()).doc;
+    expect((doc.items as any[]).find((i: any) => i.id === 's0').params.lipSync).toBe(true);
+    expect((doc.items as any[]).find((i: any) => i.id === 's1').params.lipSync).toBe(false);
+  });
+
+  it('缺授权/资产时 422', async () => {
+    const c = await post('/api/doc', { doc: avatarDoc() });
+    const created = await c.json();
+    expect((await post(`/api/doc/${created.id}/avatar/plan`, { baseVersion: 1, assetId: 'av' })).status).toBe(422);
+    expect((await post(`/api/doc/${created.id}/avatar/plan`, { baseVersion: 1, assetId: 'nope', consentId: 'c1' })).status).toBe(422);
+  });
+
+  it('generate 启动异步任务；GET 查询 job', async () => {
+    const job = { id: 'av_job1', docId: 'doc_x', status: 'processing', progress: 0, generated: 0, failed: 0, costUsd: 0, warnings: [], createdAt: new Date().toISOString() };
+    const s = createApiServer({ avatar: { start: (() => job) as any, get: ((id: string) => (id === 'av_job1' ? job : undefined)) as any, list: (() => [job]) as any, cancel: (() => true) as any } });
+    await new Promise<void>((ok) => s.listen(0, '127.0.0.1', () => ok()));
+    const b = `http://127.0.0.1:${(s.address() as any).port}`;
+    try {
+      const c = await post('/api/doc', { doc: { ...avatarDoc(), items: (avatarDoc().items as any[]).map((i: any, idx: number) => idx === 0 ? { ...i, params: { ...i.params, lipSync: true } } : i) } });
+      const created = await c.json();
+      const r = await fetch(`${b}/api/doc/${created.id}/avatar/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ baseVersion: 1 }) });
+      expect(r.status).toBe(202);
+      expect((await r.json()).job.id).toBe('av_job1');
+      expect((await (await fetch(`${b}/api/avatar/jobs/av_job1`)).json()).id).toBe('av_job1');
+    } finally {
+      await new Promise<void>((ok) => s.close(() => ok()));
+    }
+  });
+});
+
+
+describe('素材库', () => {
+  it('列出图片/视频；上传图片入库后可见', async () => {
+    mkdirSync(join(dataDir, 'assets/still'), { recursive: true });
+    writeFileSync(join(dataDir, 'assets/still/existing.jpg'), Buffer.from('img'));
+    let r = await fetch(`${base}/api/assets?kind=image,video`);
+    let b = await r.json();
+    expect(b.assets.some((a: any) => a.url === 'assets/still/existing.jpg')).toBe(true);
+
+    r = await fetch(`${base}/api/assets?filename=up.png&kind=image`, { method: 'POST', body: Buffer.from('new-image') });
+    expect(r.status).toBe(201);
+    const up = await r.json();
+    expect(up.url).toMatch(/^assets\/still\//);
+
+    b = await (await fetch(`${base}/api/assets?kind=image`)).json();
+    expect(b.assets.some((a: any) => a.url === up.url)).toBe(true);
   });
 });

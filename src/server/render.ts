@@ -102,7 +102,13 @@ export function cancelJob(id: string): boolean {
     job.status = 'canceled';
     job.canceled = true;
     job.error = '已取消（渲染中）';
-    runningChild.kill('SIGKILL');
+    // 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
+    try {
+      if (runningChild.pid) process.kill(-runningChild.pid, 'SIGKILL');
+      else runningChild.kill('SIGKILL');
+    } catch {
+      try { runningChild.kill('SIGKILL'); } catch { /* ignore */ }
+    }
     return true;
   }
   return false;
@@ -194,7 +200,8 @@ async function pump() {
 
 function runChild(args: string[], onLine: (line: string) => void): Promise<void> {
   return new Promise((resolveP, rejectP) => {
-    const child = spawn(TSX, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    // detached：让子进程成为独立进程组，取消时可整组杀掉
+    const child = spawn(TSX, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     runningChild = child;
     const timer = setTimeout(() => {
       child.kill('SIGKILL');

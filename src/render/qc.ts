@@ -59,7 +59,7 @@ function ssim(a: string, b: string): number {
   return m ? Number(m[1]) : 0;
 }
 
-export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; expectAudio: boolean; expectedFrames?: number; ssimThreshold?: number; maxSamples?: number; skipSsim?: boolean }): QcResult {
+export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; expectAudio: boolean; expectedFrames?: number; ssimThreshold?: number; maxSamples?: number; skipSsim?: boolean; colorMode?: boolean }): QcResult {
   const checks: QcCheck[] = [];
   const expectedFrames = opts.expectedFrames ?? opts.shots.reduce((a, s) => a + s.frames, 0);
   const expectedSec = expectedFrames / opts.fps;
@@ -121,8 +121,10 @@ export function qcAssembly(opts: { video: string; shots: QcShot[]; fps: number; 
     }
     checks.push({
       name: 'ssim',
-      pass: minSsim >= (opts.ssimThreshold ?? 0.999),
-      detail: opts.skipSsim ? '跳过（流复制，帧与缓存一致）' : `最低 ${minSsim.toFixed(5)}${worst ? `（${worst}）` : ''}（阈值 ${(opts.ssimThreshold ?? 0.999).toFixed(3)}）`,
+      pass: minSsim >= (opts.ssimThreshold ?? (opts.colorMode ? 0.99 : 0.999)),
+      detail: opts.skipSsim
+        ? '跳过（流复制，帧与缓存一致）'
+        : `最低 ${minSsim.toFixed(5)}${worst ? `（${worst}）` : ''}（阈值 ${(opts.ssimThreshold ?? (opts.colorMode ? 0.99 : 0.999)).toFixed(3)}${opts.colorMode ? '，调色模式' : ''}）`,
     });
   } finally {
     rmSync(tmp, { recursive: true, force: true });

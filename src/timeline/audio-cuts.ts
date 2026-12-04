@@ -30,3 +30,50 @@ export function applyJCut(doc: DocumentT, jcutSec = 0.3): { doc: DocumentT; chan
 
   return { doc: d as DocumentT, changed };
 }
+
+/**
+ * L-cut：画面先切、声音后走（与 J-cut 对称的音频重排）。
+ *
+ * 逐句音频没有真实尾巴时，能做到的是「下一句声音延后 d」；有连续原声（口播导入的
+ * 整段 wav）时，前一句同时延长 d，形成声音跨过切点。最后一句不再后移，避免音轨
+ * 超出片尾被截断。只改 t_voice，不动画面/字幕/时间轴长度。
+ */
+export function applyLCut(doc: DocumentT, lcutSec = 0.3): { doc: DocumentT; changed: string[]; count: number } {
+  const d = JSON.parse(JSON.stringify(doc)) as any;
+  const fps = d.project.fps;
+  const delta = Math.max(0, Math.round(Number(lcutSec) * fps));
+  if (!delta) return { doc: d as DocumentT, changed: [], count: 0 };
+  const shots = (d.items as any[]).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
+  const voiceOf = (shot: any) => (d.items as any[]).find((i: any) => i.type === 'audio' && i.track === 't_voice' && i.from === shot.from);
+  const voices = shots.map(voiceOf);
+  // deltas[i] = 第 i 个切点（shots[i-1]→shots[i]）的延后帧数
+  const deltas: number[] = new Array(shots.length).fill(0);
+  for (let i = 1; i < shots.length; i++) {
+    const prev = voices[i - 1];
+    const next = voices[i];
+    if (!prev || !next) continue;
+    const assetDur = Number(d.assets?.[prev.assetId]?.durationSec);
+    const trim = Number(prev.trimIn ?? 0);
+    const prevDur = prev.durationInFrames / fps;
+    // 原声文件在句尾之后还有多少可用音频；TTS 句级文件通常为 0 → 不硬造
+    const available = Number.isFinite(assetDur) ? Math.max(0, Math.floor((assetDur - trim - prevDur) * fps)) : delta;
+    deltas[i] = Math.max(0, Math.min(delta, available, next.durationInFrames - 1));
+  }
+
+  const changed: string[] = [];
+  let count = 0;
+  for (let j = 0; j < shots.length; j++) {
+    const v = voices[j];
+    if (!v) continue;
+    // 最后一句不前移，避免超出片尾；其余后移 deltas[j] 帧
+    const shiftIn = j > 0 && j < shots.length - 1 ? deltas[j] : 0;
+    const extendOut = j < shots.length - 1 ? deltas[j + 1] : 0;
+    if (!shiftIn && !extendOut) continue;
+    v.from = Math.max(0, v.from + shiftIn);
+    v.durationInFrames = Math.max(1, v.durationInFrames + extendOut - shiftIn);
+    v.trimIn = +((Number(v.trimIn ?? 0) + shiftIn / fps)).toFixed(3);
+    changed.push(v.id);
+    if (extendOut > 0) count += 1;
+  }
+  return { doc: d as DocumentT, changed, count };
+}

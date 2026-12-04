@@ -10,6 +10,7 @@ export const TRANSITION_TYPES = [
   'none', 'fade', 'slideUp', 'slideDown', 'slideLeft', 'slideRight',
   'wipeLeft', 'wipeRight', 'wipeUp', 'wipeDown', 'flip', 'clockWipe',
   'iris', 'zoomIn', 'zoomOut', 'zoomBlur', 'glitch', 'pixelize', 'circleWipe',
+  'pinwheel', 'burn', 'ripple', 'bookFlip', 'crossWarp', 'swap',
 ] as const;
 
 export type TransitionType = (typeof TRANSITION_TYPES)[number];

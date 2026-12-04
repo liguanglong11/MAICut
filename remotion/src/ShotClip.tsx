@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { renderItem, Caption } from './renderItem';
 import { ShotTransition } from './transitions';
+import { resolveLook, filterCss, maskStyle } from './look';
 
 /**
  * 单镜片段（P2 增量渲染的基本单位）
@@ -20,17 +21,23 @@ export const ShotClip: React.FC<ShotClipProps> = ({ doc, shotId }) => {
   const from = shot.from;
   const bg = items.find((i) => i.track === 't_bg' && i.from === from && i.src);
   const cap = items.find((i) => i.type === 'caption' && i.from === from);
+  const contentStyle = {
+    filter: filterCss(resolveLook(doc, shot)),
+    ...maskStyle(shot.mask),
+  } as React.CSSProperties;
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <ShotTransition item={shot}>
-      {bg ? (
-        <Img
-          src={staticFile(bg.src)}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-      ) : null}
-      {renderItem(shot, doc?.project?.accent)}
+      <AbsoluteFill style={contentStyle}>
+        {bg ? (
+          <Img
+            src={staticFile(bg.src)}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        ) : null}
+        {renderItem(shot, doc?.project?.accent)}
+      </AbsoluteFill>
       {cap ? <Caption cues={cap.cues ?? []} accent={doc?.project?.accent} bilingual={cap.bilingual !== false} style={cap.style} karaoke={cap.karaoke === true} inAnim={cap.inAnim} outAnim={cap.outAnim} /> : null}
       </ShotTransition>
     </AbsoluteFill>

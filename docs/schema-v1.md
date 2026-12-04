@@ -21,6 +21,14 @@
 | `version` | `'1.0'` | 字面量 | 迁移器 | 版本不符 → 走迁移 |
 | `source.type` | 枚举 | talking / audio / script / video / avatar | 统计、质检、入口回显 | 缺省即报错（强制登记来源） |
 | `source.refId` | string? | 原始素材/数字人 id | 追溯 | 可选 |
+| `source.assetId` | string? | 原片在 `assets` 的键 | 导出原始段/复跑 | 可选；有则必须存在于 assets |
+| `source.durationSec` | number? | 原片时长 | 校验镜头入点 | 非负 |
+| `source.language` | string? | ASR 语言（如 zh） | 断句/标点策略 | 可选 |
+| `source.asrModel` | string? | 如 paraformer-realtime-v2 | 复现/质量归因 | 可选 |
+| `source.avatarId` | string? | 数字人形象 id | P10 回流 | 可选 |
+| `source.voiceId` | string? | 音色/克隆 id | P10 回流 | 可选 |
+| `source.consentId` | string? | 授权凭证 id | 合规审计 | 数字人/口型必须 |
+| `meta` | object? | `{title?,description?,createdAt?,lastEditSource?}` | 工程展示/审计 | title ≤80 / description ≤500；lastEditSource: manual/chat/api |
 | `project` | object | 见下 | 渲染/排版 | — |
 | `tracks[]` | 数组 | ≥1 | 渲染层序 | — |
 | `items[]` | 数组 | ≥1 | 渲染/编辑器 | 引用完整性 + 同轨不重叠 |
@@ -36,6 +44,7 @@
 | `background` | string | 默认 `#000000` | 渲染底 | — |
 | `colorSpace` | `'bt709'` | 钉死 | 编码 | 不支持其它值（避免段间不一致） |
 | `safeArea` | object? | 缺省按 aspect 取 `DEFAULT_SAFE_AREA` | 排版/质检 | 9:16 底部 0.14，16:9 底部 0.08 |
+| `look` | object? | `{lut?,exposure(-2..2),contrast(0.5..1.5),saturation(0..2)}` | 素材类镜型调色 | 卡片类不吃；LUT 预览无 CSS 等价物，导出烘焙 |
 
 **六问**：读方=渲染+质检；画法=画布尺寸与安全区；值域=枚举+正数；默认=30fps/黑底/按画幅安全区；耦合=aspect↔width/height；验证=启动校验 + 出片后越界检测。
 
@@ -60,7 +69,10 @@
 | `durationSec` / `width` / `height` / `fps` | number? | — | 探测得出 |
 | `orientation` | 枚举? | — | portrait/landscape/square，按画幅打分用 |
 | `focus` | [x,y]? | — | 主体焦点，裁切用（横素材进竖版必需） |
-| `provenance` | object? | — | source(ai-gen 等) / aiGenerated / model / seed |
+| `mime` / `sizeBytes` | string? / number? | — | 上传校验 / 下载头 |
+| `rotation` | 0/90/180/270? | — | 手机竖拍旋转修正 |
+| `hasAudio` | bool? | — | 决定是否抽音/混音 |
+| `provenance` | object? | source(ai-gen/avatar 等) / aiGenerated / model / seed / derivedFrom / enhancements / enhancedBy / consentId / avatarId | 来源审计、A/B、数字人合规 |
 
 ## 六、item（公共部分）
 
@@ -75,6 +87,8 @@
 | `transform` | object? | x/y 0~1，scale>0 | 渲染 | 越界由质检兜 |
 | `blend` | 枚举 | normal/screen/overlay/multiply | 渲染 | — |
 | `transitionIn` | object? | type + dur≤1.5s | 渲染 | **dur ≤ 较短侧 50%**（已校验） |
+| `filter` | object? | 同 `project.look` | 渲染/导出 | 覆盖 project.look |
+| `mask` | object? | `{shape,x,y,w,h,featherPct,invert}` | 渲染/预览 | 矩形/椭圆归一化坐标；导出不还原 |
 | `keyframes` | 字典? | 属性 → [{at,value,easing}] | 渲染（**未实现，死字段**） | 见 `docs/字段补充清单.md` C4 |
 | `reason` | string? | ≤200 字 | 审计/编辑器 | — |
 
@@ -86,6 +100,7 @@
 | `kind` | 20 种镜型之一 |
 | `params` | 按 kind 的结构；**19/20 已校验**（缺 `title`，见 `docs/字段补充清单.md` A0） |
 | `overrides` | 声明未用（清理项） |
+| `params.sourceAssetId` / `sourceInSec` | 素材类镜型（talking/pip/broll）的原片 asset id 与统一入点；`startFromSec` 保留为别名。导出原始段优先用它们 |
 
 ### video / image
 | 字段 | 说明 |
@@ -99,12 +114,14 @@
 `text` + `style{font,sizePct,color,align,maxLines}`
 
 ### caption
-`cues[{from,to,text,words[]}]` + `karaoke` + `style?`
-- `words` 是逐词高亮的唯一来源
+`cues[{from,to,text,words[],speaker?,confidence?}]` + `karaoke` + `style?`
+- `words` 是逐词高亮的唯一来源；`words[].confidence` 可选（词级置信度）
+- `speaker: 'A'|'B'|'0'`（'0' = 未知/旁白）
 - `to > from` 强制校验
 
 ### audio
 `assetId` + `volume(0~2)` + `fadeInSec/fadeOutSec(≤5)`
+- 继承 `item.trimIn`：混音时 `atrim` 从该秒起播，预览 `Audio.startFrom` 同源；口播导入的原声按句裁剪
 
 ## 八、校验规则清单（已实现）
 
@@ -135,9 +152,9 @@
 | 项 | 影响 | 优先级 |
 |---|---|---|
 | `title` params | 模板参数写错不报错 | P0（见补充清单 A0） |
-| 来源/转写元数据（`source.assetId`、`cues[].speaker` 等） | P1 口播导入与转写编辑缺字段 | P0（补充清单 A） |
+| ~~来源/转写元数据~~ | 已补：`source.assetId/durationSec/language/asrModel`、`cues[].speaker/confidence`、`meta`、asset 媒体元数据（2026-12-04） | ✅ |
 | `project.export` | 导出参数还在 API body，JSON 非唯一真值 | P0（补充清单 A9） |
-| 导出/互通字段（`sourceAssetId`、`assets.rotation` 等） | P2 剪映原始段导出 | P1（补充清单 B） |
+| ~~导出/互通字段~~ | 已补 `params.sourceAssetId/sourceInSec`、`assets.rotation/hasAudio`（2026-12-04）；Transition 补 6 种仍 P4 | ✅ |
 | `keyframes` 死字段 | 声明未渲染 | P2（补充清单 C4） |
 | `project.theme`（accent/字体） | 渲染器读 `project.accent` 但 schema 没有 | P1（补充清单 E） |
 | `project.safeArea` | 声明未用 | P2（补充清单 C3） |

@@ -86,6 +86,32 @@ export const ShotTransition: React.FC<{ item: any; children: React.ReactNode }> 
       style.opacity = e;
       style.filter = `blur(${(1 - e) * 6}px)`;
       break;
+    case 'pinwheel':
+      style.transform = `rotate(${(1 - e) * 90}deg) scale(${0.55 + 0.45 * e})`;
+      style.opacity = e;
+      break;
+    case 'burn':
+      style.opacity = 0.25 + 0.75 * e;
+      style.filter = `brightness(${0.35 + 0.65 * e}) contrast(${1.4 - 0.4 * e})`;
+      break;
+    case 'ripple':
+      style.transform = `scale(${1.06 - 0.06 * e + 0.03 * Math.sin(p * Math.PI * 4)})`;
+      style.opacity = e;
+      style.filter = `blur(${(1 - e) * 4}px)`;
+      break;
+    case 'bookFlip':
+      style.transform = `perspective(1200px) rotateY(${(1 - e) * -90}deg)`;
+      style.transformOrigin = 'left center';
+      style.opacity = e;
+      break;
+    case 'crossWarp':
+      style.transform = `scale(${1.12 - 0.12 * e}) rotate(${(1 - e) * -4}deg)`;
+      style.opacity = e;
+      break;
+    case 'swap':
+      style.transform = `translateX(${(1 - e) * 0.16 * width}px)`;
+      style.opacity = e;
+      break;
     default:
       style.opacity = e;
   }
