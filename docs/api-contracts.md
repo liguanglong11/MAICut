@@ -589,4 +589,5 @@ GET    /api/enhance/jobs
 - 202 返回 `{job}`；任务串行处理，每完成一个资产落一个新文档版本。
 - 服务端按资产类型过滤 ops；无适用操作记失败。
 - `DELETE` 取消：当前资产完成后停止，已完成版本保留。
-- job：`{status,total,done,failed,current,version,results[]}`；`results` 含每项 metrics/warnings/error。
+- job：`{status,total,done,failed,current,version,ops,replace,startedAt,results[]}`；`results` 含每项 metrics/warnings/error。
+- 并发：`ENHANCE_CONCURRENCY`（默认 1）全局串行；超出进队列，queued 可取消。任务列表页 `/jobs.html` 展示渲染与增强任务。

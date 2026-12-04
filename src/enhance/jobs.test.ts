@@ -56,6 +56,18 @@ describe('P8 批量增强任务', () => {
     expect(done.results.every((r) => r.ok)).toBe(true);
   });
 
+  it('并发限制：第二个任务排队，取消排队任务', async () => {
+    const e1 = createDoc(doc((globalThis as any).__src) as any);
+    const e2 = createDoc(doc((globalThis as any).__src) as any);
+    const j1 = startEnhanceBatch(e1.id, ['a1'], ['denoise'], false, 1);
+    const j2 = startEnhanceBatch(e2.id, ['a1'], ['denoise'], false, 1);
+    expect(j1.status).toBe('processing');
+    expect(j2.status).toBe('queued');
+    expect(cancelEnhanceJob(j2.id)).toBe(true);
+    expect(j2.status).toBe('canceled');
+    expect((await wait(j1.id)).status).toBe('done');
+  });
+
   it('取消后停止后续资产', async () => {
     const entry = createDoc(doc((globalThis as any).__src) as any);
     const job = startEnhanceBatch(entry.id, ['a1', 'a2'], ['denoise'], false, 1);

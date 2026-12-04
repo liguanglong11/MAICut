@@ -292,7 +292,7 @@
 |---|---|
 | 音频 | ☑ `highpass + afftdn 降噪 + loudnorm(-16 LUFS)`；导入时可选（默认开） |
 | 视频 | ☑ `vidstab` 两遍防抖、`hqdn3d` 降噪、`unsharp` 锐化；资产增强返回 SSIM，<0.95 warning |
-| 接口 | ☑ 导入 `?enhance=...`；☑ 独立 `POST /api/enhance`；☑ 编辑器「增强」弹窗 + **后台批处理任务**（`/api/enhance/batch`，可取消/逐项进度） |
+| 接口 | ☑ 导入 `?enhance=...`；☑ 独立 `POST /api/enhance`；☑ 编辑器「增强」弹窗 + 后台批处理（并发限制/排队/取消/`/jobs.html` 任务列表） |
 | provenance | ☑ 视频/音频资产分别记录 `enhancements`（`video:vidstab` / `audio:afftdn+loudnorm`） |
 | A/B | ☑ 原片/原声保留；真机 3 句 39s；mean -21.5→-16.3dB、峰值 -4.8→-1.5dB；噪声底指标为 best-effort（纯语音可能无值） |
 | 验收 | ◐ 响度提升已验证；视频增强返回 SSIM（阈值 0.95 warning）；噪声底 ≥3dB 仍为 best-effort |
@@ -321,7 +321,7 @@
 
 > 执行计划见 **[开发计划.md](开发计划.md)**（唯一权威路线）；竞品对标见 **[对标-剪映-chatcut.md](对标-剪映-chatcut.md)**。本节只保留状态摘要。
 
-**当前状态（2026-12-04）**：P1 口播线通；P2 增量渲染 + 剪映原始段 + FCP7 XML；P4 编辑体验；P3 编辑台可用；P6 对话式编辑；P7 质感层（Look/Mask、导出烘焙、QC）；**P8 ingest 增强**（音频降噪/响度、vidstab 防抖、provenance）；**P10 数字人**（VideoRetalk 真实通；选择性口型模板：片头/片尾逐镜生成+缓存；全片 3min 约 31min）；字幕、工程管理、批量出片、任务取消均已落地；**384 测试全绿**。
+**当前状态（2026-12-04）**：P1 口播线通；P2 增量渲染 + 剪映原始段 + FCP7 XML；P4 编辑体验；P3 编辑台可用；P6 对话式编辑；P7 质感层（Look/Mask、导出烘焙、QC）；**P8 ingest 增强**（音频降噪/响度、vidstab 防抖、provenance）；**P10 数字人**（VideoRetalk 真实通；选择性口型模板：片头/片尾逐镜生成+缓存；全片 3min 约 31min）；字幕、工程管理、批量出片、任务取消均已落地；**385 测试全绿**。
 
 **下一阶段（按优先级）**：
 1. **P10 全片 3 分钟**：VideoRetalk 10.5×实时串行，3min≈31min → 换 HeyGen/Sync；选择性模板已覆盖短口播刚需

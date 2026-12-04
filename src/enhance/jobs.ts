@@ -26,6 +26,9 @@ export type EnhanceJob = {
   failed: number;
   current?: string;
   version?: number;
+  ops: string[];
+  replace: boolean;
+  startedAt?: string;
   results: EnhanceResult[];
   error?: string;
   canceled?: boolean;
@@ -43,7 +46,23 @@ export function cancelEnhanceJob(id: string): boolean {
   const j = jobs.get(id);
   if (!j || j.status === 'done' || j.status === 'failed' || j.status === 'canceled') return false;
   j.canceled = true;
+  if (j.status === 'queued') { j.status = 'canceled'; j.doneAt = new Date().toISOString(); }
   return true;
+}
+
+const LIMIT = Math.max(1, Number(process.env.ENHANCE_CONCURRENCY ?? 1));
+const queue: EnhanceJob[] = [];
+const payloads = new Map<string, { ids: string[]; ops: string[] }>();
+let active = 0;
+
+function pump() {
+  while (active < LIMIT && queue.length) {
+    const job = queue.shift()!;
+    if (job.canceled) { job.status = 'canceled'; job.doneAt = new Date().toISOString(); continue; }
+    const payload = payloads.get(job.id)!;
+    active += 1;
+    void run(job, payload.ids, payload.ops, job.replace).finally(() => { active -= 1; payloads.delete(job.id); pump(); });
+  }
 }
 
 export function startEnhanceBatch(docId: string, assetIds: string[], ops: string[], replace: boolean, baseVersion?: number): EnhanceJob {
@@ -54,16 +73,21 @@ export function startEnhanceBatch(docId: string, assetIds: string[], ops: string
   if (!ids.length) throw Object.assign(new Error('没有要增强的资产'), { code: 'NO_ASSETS', http: 422 });
   const job: EnhanceJob = {
     id: `enj_${randomUUID()}`, docId, status: 'queued', total: ids.length, done: 0, failed: 0,
-    results: [], version: entry.version, createdAt: new Date().toISOString(),
+    results: [], version: entry.version, ops: ops.map(String), replace, createdAt: new Date().toISOString(),
   };
+  payloads.set(job.id, { ids, ops: ops.map(String) });
   jobs.set(job.id, job);
-  setImmediate(() => { void run(job, ids, ops.map(String), replace); });
+  queue.push(job);
+  pump();
   return job;
 }
 
 async function run(job: EnhanceJob, ids: string[], ops: string[], replace: boolean) {
+  if (job.canceled) { job.status = 'canceled'; job.doneAt = new Date().toISOString(); return; }
   job.status = 'processing';
+  job.startedAt = new Date().toISOString();
   for (const id of ids) {
+    await new Promise((r) => setImmediate(r));
     if (job.canceled) break;
     job.current = id;
     const entry = getDoc(job.docId);

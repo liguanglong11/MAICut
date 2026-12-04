@@ -3,6 +3,9 @@
 <div class="page">
   <div class="panel-h">渲染任务 <span id="count" class="hint"></span></div>
   <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>开始</th><th>成片</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+
+  <div class="panel-h" style="margin-top:24px">增强任务 <span id="enhCount" class="hint"></span></div>
+  <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>操作</th><th>版本</th><th>模式</th><th>开始</th></tr></thead><tbody id="enhRows"></tbody></table>
 </div>
 <script src="/ui.js"></script>
 <script>
@@ -22,6 +25,22 @@ async function load(){
     tb.appendChild(tr);
   }
 }
+async function loadEnhance(){
+  const { body } = await MC.api('/api/enhance/jobs');
+  const jobs = (body.jobs ?? []).slice().reverse();
+  document.querySelector('#enhCount').textContent = `${jobs.length} 个`;
+  const tb = document.querySelector('#enhRows');
+  if (!jobs.length) tb.innerHTML = '<tr><td colspan="8" class="hint">还没有增强任务</td></tr>';
+  tb.innerHTML = '';
+  for (const j of jobs) {
+    const processed = (j.done ?? 0) + (j.failed ?? 0);
+    const pill = j.status === 'done' ? 'ok' : (j.status === 'failed' || j.status === 'canceled') ? 'bad' : '';
+    const ops = (j.ops ?? []).join(',');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="id">${j.id}</td><td>${j.docId}</td><td><span class="pill ${pill}">${j.status}</span>${j.current ? `<div class="hint">${j.current}</div>` : ''}</td><td>${processed}/${j.total}（失败 ${j.failed ?? 0}）</td><td>${(j.status === 'queued' || j.status === 'processing') ? `<button class="tbtn" data-enh-cancel="${j.id}">取消</button>` : '-'}</td><td>${j.version ?? '-'}</td><td>${j.replace ? '替换' : 'A/B'} · ${ops}</td><td>${MC.fmtDate(j.startedAt || j.createdAt)}</td>`;
+    tb.appendChild(tr);
+  }
+}
 document.querySelector('#rows').addEventListener('click', async (e) => {
   const btn = e.target.closest('button[data-cancel]');
   if (!btn) return;
@@ -29,7 +48,14 @@ document.querySelector('#rows').addEventListener('click', async (e) => {
   await MC.api(`/api/jobs/${btn.dataset.cancel}`, { method: 'DELETE' });
   load();
 });
-load();
-setInterval(load, 4000);
+document.querySelector('#enhRows').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-enh-cancel]');
+  if (!btn) return;
+  if (!confirm('取消这个增强任务？已完成项会保留')) return;
+  await MC.api(`/api/enhance/jobs/${btn.dataset.enhCancel}`, { method: 'DELETE' });
+  loadEnhance();
+});
+load(); loadEnhance();
+setInterval(() => { load(); loadEnhance(); }, 4000);
 </script>
 </body></html>

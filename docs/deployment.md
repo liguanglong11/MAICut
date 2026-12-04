@@ -31,6 +31,7 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 | `RENDER_CONCURRENCY` | `auto` | `auto` 取 `min(4, 可用核)`；可设 1/2/4 |
 | `RENDER_VIDEO_THREADS` | 1 | OffthreadVideo 解码线程；8 核可试 2 |
 | `RENDER_X264_PRESET` | `veryfast` | 编码 preset |
+| `ENHANCE_CONCURRENCY` | 1 | 素材增强任务全局并发；默认串行避免版本冲突 |
 | `RENDER_FRAME_SEQ` | 0 | 1=抽帧序列快路径（JPEG，默认关） |
 | `LIPSYNC_PROVIDER` | 有 key 时 videoretalk | `fallback` 可强制静态回退 |
 | `WAN_I2V_MODEL` | `wan2.6-i2v-flash` | 图片动态底片模型 |
