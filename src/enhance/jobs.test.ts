@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createDoc, __resetStore } from '../server/store.js';
 import { putAsset } from '../assets/store.js';
-import { cancelEnhanceJob, getEnhanceJob, startEnhanceBatch } from './jobs.js';
+import { __resetEnhanceJobs, cancelEnhanceJob, getEnhanceJob, initEnhanceJobs, startEnhanceBatch } from './jobs.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'maicut-enh-job-'));
 const prev = process.env.MAICUT_DATA;
@@ -66,6 +66,31 @@ describe('P8 批量增强任务', () => {
     expect(cancelEnhanceJob(j2.id)).toBe(true);
     expect(j2.status).toBe('canceled');
     expect((await wait(j1.id)).status).toBe('done');
+  });
+
+  it('重启后从 enhance-jobs.json 恢复已完成任务', async () => {
+    const entry = createDoc(doc((globalThis as any).__src) as any);
+    const job = startEnhanceBatch(entry.id, ['a1'], ['denoise'], false, 1);
+    const done = await wait(job.id);
+    expect(done.status).toBe('done');
+    __resetEnhanceJobs();
+    initEnhanceJobs();
+    const restored = getEnhanceJob(job.id);
+    expect(restored?.status).toBe('done');
+    expect(restored?.results.length).toBe(1);
+  });
+
+  it('未完成 processing 任务重启后重新排队并完成', async () => {
+    const entry = createDoc(doc((globalThis as any).__src) as any);
+    __resetEnhanceJobs();
+    writeFileSync(join(dir, 'enhance-jobs.json'), JSON.stringify([{
+      id: 'enj_restore', docId: entry.id, status: 'processing', total: 1, done: 0, failed: 0, results: [],
+      version: 1, ops: ['denoise'], replace: false, assetIds: ['a1'], createdAt: new Date().toISOString(),
+    }]));
+    initEnhanceJobs();
+    const done = await wait('enj_restore');
+    expect(done.status).toBe('done');
+    expect(done.done).toBe(1);
   });
 
   it('取消后停止后续资产', async () => {

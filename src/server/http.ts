@@ -47,7 +47,7 @@ import { Intent } from '../chat/intents.js';
 import { cancelLipSyncJob, createLipSyncJob, getLipSyncJob, listLipSyncJobs, listLipSyncProviders } from '../ai/lipsync.js';
 import { planAvatarLipSync } from '../avatar/plan.js';
 import { enhanceDocAsset } from '../enhance/asset.js';
-import { cancelEnhanceJob, getEnhanceJob, listEnhanceJobs, startEnhanceBatch } from '../enhance/jobs.js';
+import { cancelEnhanceJob, getEnhanceJob, initEnhanceJobs, listEnhanceJobs, startEnhanceBatch } from '../enhance/jobs.js';
 import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 import { dataRoot, putAssetFromFile } from '../assets/store.js';
@@ -1033,6 +1033,7 @@ export function createApiServer(deps: ApiDeps = {}) {
 if (process.argv[1]?.endsWith('http.ts')) {
   const i = process.argv.indexOf('--port');
   const port = i >= 0 ? Number(process.argv[i + 1]) : 8902;
+  initEnhanceJobs();
   const server = createApiServer();
   server.listen(port, '127.0.0.1', () => {
     console.log(`api listening on http://127.0.0.1:${port}`);
