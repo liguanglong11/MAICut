@@ -47,6 +47,7 @@ import { Intent } from '../chat/intents.js';
 import { cancelLipSyncJob, createLipSyncJob, getLipSyncJob, listLipSyncJobs, listLipSyncProviders } from '../ai/lipsync.js';
 import { planAvatarLipSync } from '../avatar/plan.js';
 import { enhanceDocAsset } from '../enhance/asset.js';
+import { cancelEnhanceJob, getEnhanceJob, listEnhanceJobs, startEnhanceBatch } from '../enhance/jobs.js';
 import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 import { dataRoot, putAssetFromFile } from '../assets/store.js';
@@ -166,6 +167,29 @@ export function createApiServer(deps: ApiDeps = {}) {
 
       if (path === '/health') return json(res, 200, { ok: true });
       if (path === '/api/system') return json(res, 200, systemInfo());
+
+      // P8 批量增强任务
+      if (path === '/api/enhance/batch' && req.method === 'POST') {
+        const body = await readBody(req);
+        try {
+          const job = startEnhanceBatch(String(body.docId ?? ''), Array.isArray(body.assetIds) ? body.assetIds.map(String) : [], Array.isArray(body.ops) ? body.ops.map(String) : [], body.replace === true, body.baseVersion != null ? Number(body.baseVersion) : undefined);
+          return json(res, 202, { job });
+        } catch (e: any) {
+          return json(res, e?.http ?? 422, { code: e?.code ?? 'ENHANCE_BATCH_FAILED', error: String(e?.message ?? e) });
+        }
+      }
+      const mEnhJob = path.match(/^\/api\/enhance\/jobs\/([^/]+)$/);
+      if (mEnhJob && req.method === 'GET') {
+        const j = getEnhanceJob(mEnhJob[1]);
+        return j ? json(res, 200, j) : json(res, 404, { code: 'JOB_NOT_FOUND', error: '任务不存在' });
+      }
+      if (mEnhJob && req.method === 'DELETE') {
+        const ok = cancelEnhanceJob(mEnhJob[1]);
+        return ok ? json(res, 200, { canceled: mEnhJob[1] }) : json(res, 404, { code: 'JOB_NOT_CANCELABLE', error: '任务不存在或已结束' });
+      }
+      if (path === '/api/enhance/jobs' && req.method === 'GET') {
+        return json(res, 200, { jobs: listEnhanceJobs() });
+      }
 
       // P8 资产增强（A/B 或 replace）
       if (path === '/api/enhance' && req.method === 'POST') {

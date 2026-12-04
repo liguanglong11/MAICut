@@ -7,7 +7,7 @@ const TRANSITIONS = ['none','fade','slideUp','slideDown','slideLeft','slideRight
 
 const KINDS = ['bigword','title','kinetic','bignews','reveal','slide','timeline','datacard','chart','stat','formula','compare','diagram','fontspec','wavespec','rhythm','still_kenburns','talking','pip','broll'];
 
-const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null, selectedAudio: null, avatarTimer: null, chat: { messages: [], pending: null } };
+const state = { docs: [], id: null, version: 0, doc: null, selected: null, selectedIds: new Set(), anchorId: null, jobTimer: null, rendering: false, playhead: 0, playing: false, raf: null, lastTs: 0, zoom: 1, peaks: null, selectedAudio: null, avatarTimer: null, enhanceTimer: null, enhanceJobId: null, chat: { messages: [], pending: null } };
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -67,6 +67,7 @@ async function loadDoc(id) {
   state.doc = body.doc;
   state.playhead = 0;
   if (state.avatarTimer) { clearInterval(state.avatarTimer); state.avatarTimer = null; }
+  if (state.enhanceTimer) { clearInterval(state.enhanceTimer); state.enhanceTimer = null; }
   setPlaying(false);
   const zq = Number(Q0.get('zoom'));
   if (Number.isFinite(zq) && zq > 0) state.zoom = Math.max(1, Math.min(12, zq));
@@ -473,50 +474,55 @@ function openEnhance(show = true) {
     box.appendChild(row);
   }
   $('#enhanceStatus').textContent = ids.size ? `已预选 ${ids.size} 个资产` : '勾选要增强的资产';
-  $('#enhanceGo').disabled = false;
+  if (!state.enhanceTimer) { $('#enhanceGo').disabled = false; $('#enhanceCancel').hidden = true; }
 }
 
 async function runEnhanceBatch() {
   const selected = [...document.querySelectorAll('#enhanceAssets input[type=checkbox]:checked')].map((x) => x.value);
   if (!selected.length) return toast('先勾选要增强的资产');
-  const denoise = $('#enhDenoise').checked, loudnorm = $('#enhLoudnorm').checked;
-  const stabilize = $('#enhStabilize').checked, sharpen = $('#enhSharpen').checked;
-  const gate = $('#enhGate').checked, deesser = $('#enhDeesser').checked, eq = $('#enhEq').checked;
+  const ops = [
+    $('#enhDenoise').checked ? 'denoise' : '', $('#enhLoudnorm').checked ? 'loudnorm' : '',
+    $('#enhStabilize').checked ? 'stabilize' : '', $('#enhSharpen').checked ? 'sharpen' : '',
+    $('#enhGate').checked ? 'gate' : '', $('#enhDeesser').checked ? 'deesser' : '', $('#enhEq').checked ? 'eq' : '',
+  ].filter(Boolean);
+  if (!ops.length) return toast('至少选一个操作');
   const replace = $('#enhanceMode').value === 'replace';
   const status = $('#enhanceStatus');
   const go = $('#enhanceGo');
+  const cancelBtn = $('#enhanceCancel');
   go.disabled = true;
-  let done = 0, failed = 0;
-  try {
-    for (const id of selected) {
-      const asset = state.doc?.assets?.[id];
-      if (!asset) continue;
-      const ops = asset.type === 'audio'
-        ? [denoise ? 'denoise' : '', loudnorm ? 'loudnorm' : '', gate ? 'gate' : '', deesser ? 'deesser' : '', eq ? 'eq' : ''].filter(Boolean)
-        : [denoise ? 'denoise' : '', stabilize ? 'stabilize' : '', sharpen ? 'sharpen' : ''].filter(Boolean);
-      status.textContent = `增强 ${done + failed + 1}/${selected.length}：${id}`;
-      if (!ops.length) { failed += 1; continue; }
-      const { ok, status: code, body } = await api('/api/enhance', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ docId: state.id, assetId: id, ops, replace, baseVersion: state.version }),
-      });
-      if (code === 409) { toast('版本冲突，重新加载'); await loadDoc(state.id); return; }
-      if (!ok) { failed += 1; status.textContent = `${id} 失败：${body.error ?? code}`; continue; }
-      state.version = body.version ?? state.version;
-      done += 1;
-      const meta = [body.metrics?.videoSsim != null ? `SSIM ${body.metrics.videoSsim}` : '', body.metrics?.noiseFloorDeltaDb != null ? `噪声底 Δ${body.metrics.noiseFloorDeltaDb}dB` : '', body.warnings?.length ? `${body.warnings.length} 提示` : ''].filter(Boolean).join(' · ');
-      const row = [...document.querySelectorAll('.enh-item')].find((r) => r.querySelector('input')?.value === id);
-      if (row) row.querySelector('.enh-meta').textContent = `${replace ? '已替换' : 'A/B'}${meta ? ' · ' + meta : ''}`;
+  status.textContent = '提交后台任务…';
+  const { ok, status: code, body } = await api('/api/enhance/batch', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ docId: state.id, assetIds: selected, ops, replace, baseVersion: state.version }),
+  });
+  if (code === 409) { go.disabled = false; toast('版本冲突，重新加载'); await loadDoc(state.id); return; }
+  if (!ok) { go.disabled = false; status.textContent = body.error ?? '提交失败'; return toast(body.error ?? '提交失败'); }
+  state.enhanceJobId = body.job.id;
+  cancelBtn.hidden = false;
+  const poll = async () => {
+    const r = await api(`/api/enhance/jobs/${state.enhanceJobId}`);
+    if (!r.ok) return;
+    const j = r.body;
+    status.textContent = `后台处理中 ${j.done + j.failed}/${j.total}${j.current ? ` · ${j.current}` : ''}`;
+    for (const res of j.results ?? []) {
+      const row = [...document.querySelectorAll('.enh-item')].find((x) => x.querySelector('input')?.value === res.assetId);
+      if (!row) continue;
+      const meta = res.ok
+        ? `${replace ? '已替换' : 'A/B'}${res.metrics?.videoSsim != null ? ` · SSIM ${res.metrics.videoSsim}` : ''}${res.metrics?.noiseFloorDeltaDb != null ? ` · 噪声底 Δ${res.metrics.noiseFloorDeltaDb}dB` : ''}${res.warnings?.length ? ` · ${res.warnings.length} 提示` : ''}`
+        : `失败：${res.error ?? ''}`;
+      row.querySelector('.enh-meta').textContent = meta;
     }
-    await loadDoc(state.id);
-    status.textContent = `完成：${done} 成功 / ${failed} 失败`;
-    toast(`素材增强完成：${done} 成功${failed ? `，${failed} 失败` : ''}`);
-  } catch (e) {
-    status.textContent = `失败：${e.message}`;
-    toast(`增强失败：${e.message}`);
-  } finally {
-    go.disabled = false;
-  }
+    if (j.status === 'done' || j.status === 'failed' || j.status === 'canceled') {
+      clearInterval(state.enhanceTimer); state.enhanceTimer = null; state.enhanceJobId = null;
+      cancelBtn.hidden = true; go.disabled = false;
+      status.textContent = j.status === 'canceled' ? `已取消（完成 ${j.done} / 失败 ${j.failed}）` : j.status === 'failed' ? `失败：${j.error ?? ''}` : `完成：${j.done} 成功 / ${j.failed} 失败`;
+      await loadDoc(state.id);
+      toast(j.status === 'canceled' ? '增强任务已取消' : `增强完成：${j.done} 成功${j.failed ? `，${j.failed} 失败` : ''}`);
+    }
+  };
+  await poll();
+  if (state.enhanceJobId) state.enhanceTimer = setInterval(poll, 2500);
 }
 
 /* ---------- 数字人模板 ---------- */
@@ -1812,6 +1818,11 @@ $('#enhanceBtn').addEventListener('click', () => openEnhance(true));
 $('#enhanceClose').addEventListener('click', () => openEnhance(false));
 $('#enhanceModal').addEventListener('click', (e) => { if (e.target.id === 'enhanceModal') openEnhance(false); });
 $('#enhanceGo').addEventListener('click', runEnhanceBatch);
+$('#enhanceCancel').addEventListener('click', async () => {
+  if (!state.enhanceJobId) return;
+  const { ok, body } = await api(`/api/enhance/jobs/${state.enhanceJobId}`, { method: 'DELETE' });
+  if (ok) toast('取消中，已完成项会保留'); else toast(body.error ?? '取消失败');
+});
 $('#avatarPlanBtn').addEventListener('click', avatarPlan);
 $('#avatarGenBtn').addEventListener('click', avatarGenerate);
 $('#chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });

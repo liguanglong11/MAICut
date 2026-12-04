@@ -565,3 +565,28 @@ POST /api/enhance
 - 默认 A/B：产出 `assets/enhanced/*` 新资产并加入文档（新版本），不改引用；编辑器可批量多选。
 - `replace:true`：更新文档引用（audio assetId/src、composite src、source.assetId、project.avatar.assetId），原资产保留。
 - 返回 `{version, assetId, src, enhancements, warnings, metrics?}`；A/B 也会落新版本（只加资产，不替换引用）。视频 metrics 含 `videoSsim`，音频 metrics 为噪声底 best-effort。
+
+
+### P8 批量增强后台任务（2026-12-04）
+
+```http
+POST   /api/enhance/batch
+GET    /api/enhance/jobs/:id
+DELETE /api/enhance/jobs/:id
+GET    /api/enhance/jobs
+```
+
+```json
+{
+  "docId": "doc_1",
+  "assetIds": ["src_x", "vo_y"],
+  "ops": ["denoise", "loudnorm", "stabilize"],
+  "replace": false,
+  "baseVersion": 2
+}
+```
+
+- 202 返回 `{job}`；任务串行处理，每完成一个资产落一个新文档版本。
+- 服务端按资产类型过滤 ops；无适用操作记失败。
+- `DELETE` 取消：当前资产完成后停止，已完成版本保留。
+- job：`{status,total,done,failed,current,version,results[]}`；`results` 含每项 metrics/warnings/error。
