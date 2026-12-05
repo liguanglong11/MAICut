@@ -5,7 +5,11 @@
 <div class="page">
   <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M3.4 7.4a2 2 0 0 1 2-2h3.4l2.1 2.6h7.7a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2z"/></svg><span class="cn">我的素材</span><span class="eng">/ Assets</span></h1>
   <p class="sub">B-roll 与口播素材，导入时自动打标。</p>
-  <div class="two wide">
+  <div id="pickPanel" class="card" hidden style="margin-top:14px">
+  <div class="chd"><h2>为当前镜选择素材</h2><span class="mut" id="pickHint"></span><a class="tbtn" id="pickCancel" href="/">取消</a></div>
+  <div id="pickGrid" class="mgrid"></div>
+</div>
+<div class="two wide">
     <div class="card col pane">
       <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.4"/></svg><span class="cn">B-roll 素材</span><span class="eng">/ Library</span></h2><span class="mut" id="count"></span></div>
       <div class="cbody"><div id="grid" class="mgrid"></div></div>
@@ -22,6 +26,25 @@
 <script src="/ui.js"></script>
 <script>
 MC.nav('素材');
+const PICK = new URLSearchParams(location.search);
+if (PICK.get('pick') === '1') {
+  const doc = PICK.get('doc'); const shot = PICK.get('shot');
+  document.querySelector('.two.wide').style.display = 'none';
+  document.querySelector('#pickPanel').hidden = false;
+  document.querySelector('#pickHint').textContent = `文档 ${doc} · 镜头 ${shot}`;
+  document.querySelector('#pickCancel').href = doc ? `/?doc=${encodeURIComponent(doc)}` : '/';
+  fetch('/api/assets?kind=video').then((r) => r.json()).then((b) => {
+    const grid = document.querySelector('#pickGrid');
+    const items = b.assets ?? [];
+    if (!items.length) { grid.innerHTML = '<div class="empty">素材库没有视频素材</div>'; return; }
+    for (const a of items) {
+      const el = document.createElement('a');
+      el.className = 'mg-text'; el.href = `/?doc=${encodeURIComponent(doc)}&shot=${encodeURIComponent(shot)}&pickAsset=${encodeURIComponent(a.url)}`;
+      el.innerHTML = `<span class="mtop">${a.type}</span><span class="mid">${a.folder}/${a.name}</span><span class="mtag">${(a.sizeBytes / 1048576).toFixed(1)}MB</span>`;
+      grid.appendChild(el);
+    }
+  });
+}
 MC.api('/api/broll').then(({ ok, body }) => {
   const grid = document.querySelector('#grid');
   if (!ok) { grid.innerHTML = `<div class="hint">${body.error ?? '素材目录不可用'}</div>`; return; }

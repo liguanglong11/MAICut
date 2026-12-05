@@ -192,6 +192,9 @@
 
     // 素材
     const mat = s.params?.src || s.params?.sourceAssetId || '';
+    const materialKind = s.kind === 'talking' || s.kind === 'pip' || s.kind === 'broll';
+    const pick = $('#vMatPick');
+    if (pick) { pick.style.display = materialKind ? 'inline-flex' : 'none'; pick.href = `/materials.html?pick=1&doc=${encodeURIComponent(state.id)}&shot=${encodeURIComponent(s.id)}`; }
     $('#vMat').textContent = mat ? String(mat).split('/').pop() : (s.kind === 'talking' ? '口播原片' : '卡片内容');
     const mt = $('#vMatThumb');
     if (mt) { mt.style.display = 'block'; mt.src = `/api/doc/${state.id}/thumb?t=${state.version}`; }
@@ -256,6 +259,20 @@
       editCard(s, e.target.value);
     }
   });
+  async function applyPendingPick() {
+    const Qp = new URLSearchParams(location.search);
+    const url = Qp.get('pickAsset'); const shotId = Qp.get('shot');
+    if (!url || !state.doc) return;
+    history.replaceState(null, '', `?doc=${encodeURIComponent(state.id)}`);
+    const s = shots().find((x) => x.id === shotId);
+    if (!s) return;
+    if (!(s.kind === 'talking' || s.kind === 'pip' || s.kind === 'broll')) { toast('这个镜型暂不支持替换素材'); return; }
+    await saveParams(s, 'src', decodeURIComponent(url));
+    selectShot(s);
+    toast('已替换当前镜素材');
+  }
+  setTimeout(applyPendingPick, 900);
+
   let previewMode = false;
   $('#vPreview')?.addEventListener('click', () => {
     const q = $('#renderQuality'); if (q) q.value = '720p';

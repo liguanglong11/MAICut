@@ -83,6 +83,8 @@ describe('编辑器静态页', () => {
     expect(html).toContain('怎么开始');
     expect(html).toContain('创建文案生成视频');
     expect(html).toContain('我有口播视频');
+    expect(html).toContain('newAvatarSrc');
+    expect(html).toContain('newAvatarConsent');
   });
   it('GET /render.html 与 /done.html 返回出片页', async () => {
     for (const p of ['/render.html?doc=doc_1', '/done.html?job=x']) {

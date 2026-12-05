@@ -117,3 +117,10 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .home .fsep{display:none}
 .v49-page .home .fi{background:transparent;border-radius:10px;padding:12px 8px}
 .v49-page .home .fi:hover{background:var(--hover)}
+/* 新建数字人字段 */
+.v49-page #avatarFields{border-top:1px solid var(--line);margin-top:2px;padding-top:4px}
+.v49-page #avatarFields[hidden]{display:none!important}
+.v49-page #avatarFields .fld{padding:7px 0}
+.v49-page #pickPanel{margin-top:14px}
+.v49-page #pickPanel[hidden]{display:none!important}
+.v49-page #pickGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:10px}
