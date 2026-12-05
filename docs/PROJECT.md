@@ -460,12 +460,14 @@
   **必须**以容器内 `/host/dsh/apps/maicut` 为工作目录：
   `ExecStart=/usr/bin/docker exec -w /host/dsh/apps/maicut dsh /usr/local/bin/npm run serve:api`
   （unit 源文件：`/vol1/1000/dsh/apps/maicut.service`；`Restart=always`，开机自启）。
-  修改后需在宿主执行：
+  2026-12-05 已在宿主执行并验证：
   ```bash
   sudo cp /vol1/1000/dsh/apps/maicut.service /etc/systemd/system/maicut.service
   sudo systemctl daemon-reload
   sudo systemctl restart maicut
+  systemctl is-active maicut   # active
   ```
+  进程实际从 `/host/dsh/apps/maicut` 运行；公网 `/health` 200、`/api/docs` 25 条。
   验证：kill 进程后 5–10 秒自动拉起，`/health` 200。
 - 迁移状态（2026-12-05）：
   - `data/` 727M、`build/` 1.1G 已在宿主盘；迁移前 25 个文档、迁移后仍 25 个。
