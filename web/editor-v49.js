@@ -67,7 +67,86 @@
       tags.innerHTML = `<span class="tag">${list.length} 镜 · 横向滚动选择 · 点底部「镜头列表」可搜索</span>`;
     }
     $('#vTlMut').textContent = list.length > 20 ? '可按时间线滚动 · 点镜头切换' : `镜间转场点 ${Math.max(0, list.length - 1)} 处`;
+    drawVAll();
   }
+
+
+  let vPeaks = null;
+  let vWaveDoc = null;
+  let vTracksOn = true;
+  let vZoom = 1;
+  const vTotal = () => Math.max(1, (state.doc?.items ?? []).reduce((a, it) => Math.max(a, (it.from || 0) + (it.durationInFrames || 0)), 0));
+
+  async function loadV49Wave() {
+    if (!state.doc || vWaveDoc === state.id) return;
+    vWaveDoc = state.id;
+    vPeaks = null;
+    try {
+      const r = await fetch(`/api/doc/${state.id}/waveform?buckets=480`);
+      if (r.ok) { const j = await r.json(); vPeaks = j.peaks ?? null; }
+    } catch { /* 波形失败不影响编辑 */ }
+    drawV49Wave();
+  }
+  function drawV49Wave() {
+    const c = $('#vWave'); if (!c) return;
+    const w = c.clientWidth || c.parentElement?.clientWidth || 600;
+    const h = c.clientHeight || 32;
+    const dpr = window.devicePixelRatio || 1;
+    c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr));
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    const peaks = vPeaks ?? state.peaks;
+    if (!peaks?.length) return;
+    const bw = Math.max(1, w / peaks.length);
+    ctx.fillStyle = 'rgba(61,255,124,.38)';
+    for (let i = 0; i < peaks.length; i++) {
+      const bh = Math.max(1, Math.min(1, peaks[i] * 1.4) * (h - 4));
+      ctx.fillRect(i * bw, (h - bh) / 2, Math.max(1, bw - 1), bh);
+    }
+  }
+  function renderV49Ruler() {
+    const box = $('#vRuler'); if (!box) return;
+    const total = vTotal(); const fps = state.doc?.project?.fps || 30;
+    box.innerHTML = '';
+    const n = 5;
+    for (let i = 0; i <= n; i++) {
+      const t = (total / fps) * (i / n);
+      const sp = document.createElement('span');
+      sp.style.left = `${(i / n) * 100}%`;
+      sp.textContent = `${String(Math.floor(t / 60)).padStart(2,'0')}:${String(Math.round(t % 60)).padStart(2,'0')}`;
+      box.appendChild(sp);
+    }
+  }
+  function renderV49Tracks() {
+    const box = $('#vTracks'); if (!box) return;
+    box.innerHTML = '';
+    if (!vTracksOn || !state.doc) { box.hidden = true; return; }
+    box.hidden = false;
+    const total = vTotal();
+    const tracks = [['t_voice','配音','voice'],['t_music','音乐','music'],['t_sfx','音效','sfx'],['t_sub','字幕','sub']];
+    for (const [track,label,cls] of tracks) {
+      const items = (state.doc.items ?? []).filter((i) => i.track === track && i.type !== 'caption' || (track === 't_sub' && i.type === 'caption'));
+      if (!items.length) continue;
+      const row = document.createElement('div'); row.className = 'v-track';
+      const vl = document.createElement('span'); vl.className = 'vl'; vl.textContent = label;
+      const vc = document.createElement('span'); vc.className = 'vc';
+      for (const it of items) {
+        const b = document.createElement('span'); b.className = `vi ${cls}`;
+        b.style.left = `${((it.from || 0) / total) * 100}%`;
+        b.style.width = `${Math.max(1.5, ((it.durationInFrames || 0) / total) * 100)}%`;
+        b.title = `${label} · ${(it.durationInFrames / (state.doc.project.fps || 30)).toFixed(2)}s`;
+        b.addEventListener('click', (e) => { e.stopPropagation(); seek(it.from || 0); });
+        vc.appendChild(b);
+      }
+      row.append(vl, vc); box.appendChild(row);
+    }
+    if (!box.children.length) box.innerHTML = '<div class="v-empty">暂无音轨</div>';
+  }
+  function updateVPh() {
+    const ph = $('#vPh'); if (!ph) return;
+    const total = vTotal();
+    ph.style.left = `${Math.max(0, Math.min(1, (state.playhead || 0) / total)) * 100}%`;
+  }
+  function drawVAll() { drawV49Wave(); renderV49Ruler(); renderV49Tracks(); updateVPh(); }
 
   function syncV49() {
     if (!state.doc) return;
@@ -79,6 +158,7 @@
     $('#sbmut').textContent = s ? `第 ${idx} 镜 · ${q.aspect || '9:16'} · ${q.height}p` : '未选中镜头';
     if ($('#sbmut') && s) $('#sbmut').innerHTML = `第 ${idx} 镜 · ${q.aspect || '9:16'} · ${q.height}p <span id="previewHint"></span>`;
     $('#shotMeta').textContent = s ? `第 ${idx} 镜 · ${capText(s) || KIND_LABEL[s.kind] || s.kind} · ${(s.durationInFrames / q.fps).toFixed(2)}s` : '';
+    loadV49Wave();
     const cv = document.querySelector('.cv');
     if (cv) cv.style.aspectRatio = `${q.width}/${q.height}`;
     if (!s) return;
@@ -164,6 +244,19 @@
   $('#vOpenList')?.addEventListener('click', () => openDrawer('list'));
   $('#vDrawerClose')?.addEventListener('click', closeDrawer);
   $('#vMask')?.addEventListener('click', closeDrawer);
+  $('#vWaveWrap')?.addEventListener('click', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * vTotal();
+    seek(f);
+    updateVPh();
+  });
+  $('#vTracksToggle')?.addEventListener('click', () => { vTracksOn = !vTracksOn; renderV49Tracks(); });
+  $('#vTimelineMore')?.addEventListener('click', () => openDrawer('tools'));
+  $('#vZoomOut')?.addEventListener('click', () => { vZoom = Math.max(0.75, vZoom - 0.25); $('#vZoomLabel').textContent = `${Math.round(vZoom * 100)}%`; $('#vTl').style.width = `${vZoom * 100}%`; });
+  $('#vZoomIn')?.addEventListener('click', () => { vZoom = Math.min(3, vZoom + 0.25); $('#vZoomLabel').textContent = `${Math.round(vZoom * 100)}%`; $('#vTl').style.width = `${vZoom * 100}%`; });
+  const _seek = seek;
+  seek = function(f){ const r = _seek(f); updateVPh(); return r; };
+  window.addEventListener('resize', () => { drawV49Wave(); });
   $$('.mttab[data-vtab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.vtab)));
 
   // 初次进入 & 文档切换时同步

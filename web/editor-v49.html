@@ -122,8 +122,20 @@
 </div>
 
 <div class="card tl">
-  <div class="chd"><h2><svg class="ic"><use href="#i-clock"/></svg><span class="cn">时间线</span><span class="eng">/ Timeline</span> <span class="cnt" id="vTlCount">—</span></h2><span class="mut" id="vTlMut">点击镜头切换</span></div>
+  <div class="chd"><h2><svg class="ic"><use href="#i-clock"/></svg><span class="cn">时间线</span><span class="eng">/ Timeline</span> <span class="cnt" id="vTlCount">—</span></h2>
+    <div class="v-tl-tools">
+      <span class="mut" id="vTlMut">点击镜头切换</span>
+      <button class="tbtn icon" id="vZoomOut" type="button" title="缩小">−</button>
+      <span class="mut" id="vZoomLabel">100%</span>
+      <button class="tbtn icon" id="vZoomIn" type="button" title="放大">+</button>
+      <button class="tbtn" id="vTracksToggle" type="button">轨道</button>
+      <button class="tbtn" id="vTimelineMore" type="button">编辑</button>
+    </div>
+  </div>
+  <div class="v-ruler" id="vRuler"></div>
+  <div class="v-wave" id="vWaveWrap"><canvas id="vWave"></canvas><div class="v-ph" id="vPh"></div></div>
   <div class="tlbar" id="vTl"></div>
+  <div class="v-tracks" id="vTracks"></div>
   <div class="tlrow" id="vTlTags"></div>
 </div>
 <p class="foot">MAICut · 分镜控台 · 当前版本</p>

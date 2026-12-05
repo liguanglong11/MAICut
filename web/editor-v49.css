@@ -1330,3 +1330,48 @@ h1{font-size:30px;margin-bottom:4px}
 .col.pane2>.card>.cft{flex:none}
 .sb{height:calc(100vh - 320px)}
 .fld{padding:10px 0}
+/* 可见波形 / 时间刻度 / 播放头 / 音轨 */
+.v-tl-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.v-tl-tools .tbtn{height:24px;min-height:24px;padding:0 7px;font-size:10.5px}
+.v-tl-tools .tbtn.icon{width:24px;padding:0}
+.v-tl-tools #vZoomLabel{min-width:34px;text-align:center;font-size:10.5px}
+.v-ruler{position:relative;height:16px;margin:0 0 1px 48px;color:var(--tx3);font-size:9px;overflow:hidden}
+.v-ruler span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.v-ruler span:first-child{transform:none}
+.v-wave{position:relative;height:32px;margin:0 0 5px 48px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:crosshair}
+.v-wave canvas{display:block;width:100%;height:100%}
+.v-ph{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--grn);left:0;z-index:2;pointer-events:none;box-shadow:0 0 8px rgba(61,255,124,.5)}
+.v-ph::before{content:'';position:absolute;top:-2px;left:-4px;width:9px;height:7px;background:var(--grn);border-radius:2px}
+.v-tracks{display:flex;flex-direction:column;gap:2px;margin:2px 0 3px 48px}
+.v-track{display:flex;align-items:center;gap:4px;height:17px;position:relative}
+.v-track .vl{width:38px;flex:none;color:var(--tx3);font-size:9px;text-align:right}
+.v-track .vc{position:relative;flex:1;height:13px;background:rgba(255,255,255,.025);border-radius:3px;overflow:hidden}
+.v-track .vi{position:absolute;top:2px;height:9px;background:rgba(82,156,202,.45);border:1px solid rgba(82,156,202,.55);border-radius:2px;font-size:8px;color:#cfe8ff;white-space:nowrap;overflow:hidden;padding:0 3px;line-height:8px;cursor:pointer}
+.v-track .vi.voice{background:rgba(61,255,124,.22);border-color:rgba(61,255,124,.45);color:#baffd0}
+.v-track .vi.music{background:rgba(145,120,255,.22);border-color:rgba(145,120,255,.45);color:#ddd6ff}
+.v-track .vi.sfx{background:rgba(255,185,90,.2);border-color:rgba(255,185,90,.45);color:#ffe0b0}
+.v-track .vi.sub{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:var(--tx3)}
+.v-empty{color:var(--tx3);font-size:10px;margin-left:48px}
+@media(max-height:820px){.v-wave{height:28px}.v-track{height:15px}}
+/* 时间线高一点，容纳波形/音轨；相应缩短预览与控制台 */
+.sb{height:calc(100vh - 390px);min-height:420px;max-height:620px}
+.card.tl{min-height:186px;max-height:210px;overflow:hidden}
+@media(max-height:820px){.sb{height:calc(100vh - 360px)}.card.tl{min-height:165px}}
+/* 波形与音轨可见时保持 1440×900 首屏完整 */
+.sb{height:calc(100vh - 360px);min-height:460px;max-height:620px}
+.card.tl{min-height:156px;max-height:170px}
+.v-ruler{height:14px;font-size:8px}
+.v-wave{height:28px;margin-bottom:3px}
+.v-tracks{margin:1px 0 2px 48px}
+.v-track{height:14px}
+.v-track .vc{height:10px}
+.v-track .vi{top:1px;height:8px;line-height:7px;font-size:7px}
+#vTl .tlseg{height:30px}
+.tlbar{margin:7px 0 5px}
+.tlrow{font-size:10px;line-height:16px}
+@media(max-height:820px){.sb{height:calc(100vh - 340px)}.card.tl{min-height:145px}.v-wave{height:24px}.v-track{height:13px}}
+/* 让波形/音轨/转场标签在 1440×900 同时可见 */
+.sb{height:calc(100vh - 400px);min-height:460px;max-height:620px}
+.card.tl{min-height:190px;max-height:200px}
+#paneShot .fld{padding:7px 0}
+@media(max-height:820px){.sb{height:calc(100vh - 340px)}.card.tl{min-height:155px;max-height:165px}}
