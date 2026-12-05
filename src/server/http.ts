@@ -53,6 +53,7 @@ import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.j
 import { dataRoot, putAssetFromFile } from '../assets/store.js';
 import { systemInfo } from './system.js';
 import { ingestVideo } from '../ingest/video.js';
+import { ingestAudio } from '../ingest/audio.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
 
 import type { RenderJob } from './render.js';
@@ -316,6 +317,31 @@ export function createApiServer(deps: ApiDeps = {}) {
             error: String(e?.message ?? e),
             ...(e?.original ? { original: e.original } : {}),
           });
+        } finally {
+          rmSync(tmp, { recursive: true, force: true });
+        }
+      }
+
+      // 录音导入：音频 → 波形底片 → 现有口播管线
+      if (path === '/api/ingest/audio' && req.method === 'POST') {
+        const filename = String(url.searchParams.get('filename') ?? 'upload.wav');
+        const title = (url.searchParams.get('title') ?? '').trim() || undefined;
+        const aspectParam = url.searchParams.get('aspect');
+        const aspect = aspectParam === '16:9' ? '16:9' : '9:16';
+        const maxBytes = Math.max(1, Number(process.env.MAICUT_MAX_UPLOAD_MB ?? 512)) * 1024 * 1024;
+        const declared = Number(req.headers['content-length'] ?? 0);
+        if (declared > maxBytes) return json(res, 413, { code: 'PAYLOAD_TOO_LARGE', error: `文件超过上限 ${Math.round(maxBytes / 1024 / 1024)}MB` });
+        const tmp = mkdtempSync(join(tmpdir(), 'maicut-audio-upload-'));
+        const ext = extname(filename).toLowerCase() || '.wav';
+        if (!['.wav', '.mp3', '.m4a', '.aac', '.flac', '.ogg', '.opus'].includes(ext)) return json(res, 415, { code: 'UNSUPPORTED_TYPE', error: `不支持的音频格式：${ext}` });
+        const file = join(tmp, `upload${ext}`);
+        try {
+          const bytes = await saveUpload(req, file, maxBytes);
+          if (!bytes) return json(res, 400, { code: 'EMPTY_UPLOAD', error: '没有收到文件内容' });
+          const r = await ingestAudio({ file, filename, title, aspect });
+          return json(res, 201, { id: r.entry.id, version: r.entry.version, name: r.entry.name, sentences: r.sentences, durationSec: r.probe.durationSec, width: r.probe.width, height: r.probe.height, fps: r.probe.fps, aspect: r.entry.doc.project.aspect, asrMs: r.stats.asrMs, totalMs: r.stats.totalMs, chars: r.stats.chars, warnings: r.warnings, enhancements: r.enhancements });
+        } catch (e: any) {
+          return json(res, e?.http ?? 500, { code: e?.code ?? 'AUDIO_INGEST_FAILED', error: String(e?.message ?? e) });
         } finally {
           rmSync(tmp, { recursive: true, force: true });
         }

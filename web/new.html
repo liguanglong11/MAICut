@@ -20,12 +20,12 @@
         <span class="ul3"><i>自动转写</i><i>保留原画面</i><i>可选降噪/防抖</i></span></span>
       <span class="go">传视频 →</span>
     </button>
-    <button class="entc disabled" data-mode="audio" type="button" disabled>
-      <span class="tag2">即将支持</span>
+    <button class="entc" data-mode="audio" type="button">
+      <span class="tag2">波形成片</span>
       <span class="eb"><svg class="ic big" viewBox="0 0 24 24"><rect x="9.2" y="3.2" width="5.6" height="10" rx="2.8"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V20.8M9.2 20.8h5.6"/></svg>
-        <span class="t">上传口播录音</span><span class="d">录音原声直接当全片配音，后端接口尚未接入。</span>
-        <span class="ul3"><i>原声配音</i><i>停顿切镜</i><i>暂不可用</i></span></span>
-      <span class="go">暂未开放</span>
+        <span class="t">上传口播录音</span><span class="d">原声自动转写；先用波形画面出片，再继续精修。</span>
+        <span class="ul3"><i>原声配音</i><i>停顿切镜</i><i>波形可视化</i></span></span>
+      <span class="go">开始录音 →</span>
     </button>
   </div>
 
@@ -49,6 +49,16 @@
     <div class="form-foot"><span id="copyStatus" class="hint"></span><button id="copyGo" class="btn pri">生成初稿</button></div>
   </section>
 
+  <section class="card form-card" id="audioForm" hidden>
+    <div class="chd"><h2>上传口播录音</h2><button class="tbtn" id="audioClose" type="button">收起</button></div>
+    <div class="form-grid">
+      <label class="fld"><span class="fk">音频</span><span class="fv"><input id="audioFile" class="inp" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg"></span></label>
+      <label class="fld"><span class="fk">项目名</span><span class="fv"><input id="audioTitle" class="inp" placeholder="默认用文件名"></span></label>
+      <label class="fld"><span class="fk">画幅</span><span class="fv"><select id="audioAspect" class="inp"><option value="9:16">9:16 竖屏</option><option value="16:9">16:9 横屏</option></select></span></label>
+    </div>
+    <div class="form-foot"><span id="audioStatus" class="hint"></span><button id="audioGo" class="btn pri">生成波形初稿</button></div>
+  </section>
+
   <section class="card form-card" id="videoForm" hidden>
     <div class="chd"><h2>导入口播视频</h2><button class="tbtn" id="videoClose" type="button">收起</button></div>
     <div class="form-grid">
@@ -64,19 +74,21 @@
 MC.nav('主页');
 const $ = (s) => document.querySelector(s);
 function show(mode) {
-  const copy = mode === 'copy', video = mode === 'video';
-  $('#copyForm').hidden = !copy; $('#videoForm').hidden = !video;
+  const copy = mode === 'copy', video = mode === 'video', audio = mode === 'audio';
+  $('#copyForm').hidden = !copy; $('#videoForm').hidden = !video; $('#audioForm').hidden = !audio;
   document.querySelectorAll('.entc').forEach((b) => b.classList.toggle('hot', b.dataset.mode === mode));
   if (copy) $('#script').focus();
   if (video) $('#videoFile').focus();
-  const form = copy ? '#copyForm' : '#videoForm';
+  if (audio) $('#audioFile').focus();
+  const form = copy ? '#copyForm' : video ? '#videoForm' : '#audioForm';
   document.querySelector(form)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 document.querySelectorAll('.entc').forEach((b) => b.addEventListener('click', () => show(b.dataset.mode)));
 const initialMode = new URLSearchParams(location.search).get('mode');
-if (initialMode === 'copy' || initialMode === 'video') show(initialMode);
+if (initialMode === 'copy' || initialMode === 'video' || initialMode === 'audio') show(initialMode);
 $('#copyClose').onclick = () => { $('#copyForm').hidden = true; };
 $('#videoClose').onclick = () => { $('#videoForm').hidden = true; };
+$('#audioClose').onclick = () => { $('#audioForm').hidden = true; };
 const styleSel = $('#style');
 async function loadAvatarAssets(keep) {
   const sel = $('#newAvatarSrc'); const cur = keep ?? sel.value;
@@ -108,6 +120,22 @@ $('#newAvatarFile').addEventListener('change', async (e) => {
   if (!r.ok) { st.textContent = b.error || '上传失败'; return; }
   await loadAvatarAssets(b.url); $('#newAvatarSrc').value = b.url; st.textContent = '已上传';
 });
+$('#audioFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f && !$('#audioTitle').value) $('#audioTitle').value = f.name.replace(/\.[^.]+$/, ''); });
+$('#audioGo').onclick = () => {
+  const file = $('#audioFile').files?.[0];
+  if (!file) return $('#audioStatus').textContent = '先选择一个音频文件';
+  const btn = $('#audioGo'); btn.disabled = true;
+  const q = new URLSearchParams({ filename: file.name, aspect: $('#audioAspect').value });
+  if ($('#audioTitle').value.trim()) q.set('title', $('#audioTitle').value.trim());
+  const xhr = new XMLHttpRequest(); xhr.open('POST', `/api/ingest/audio?${q}`);
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) $('#audioStatus').textContent = `上传中 ${Math.round(e.loaded / e.total * 100)}%…`; };
+  xhr.onload = () => { let b = {}; try { b = JSON.parse(xhr.responseText); } catch {}
+    if (xhr.status >= 200 && xhr.status < 300) { $('#audioStatus').textContent = `识别完成 ${b.sentences} 句，进入分镜台…`; location.href = `/?doc=${b.id}`; }
+    else { $('#audioStatus').textContent = `失败：${b.error || xhr.status}`; btn.disabled = false; }
+  };
+  xhr.onerror = () => { $('#audioStatus').textContent = '上传失败'; btn.disabled = false; };
+  xhr.send(file);
+};
 $('#videoFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f && !$('#videoTitle').value) $('#videoTitle').value = f.name.replace(/\.[^.]+$/, ''); });
 $('#copyGo').onclick = async () => {
   const script = $('#script').value.trim();

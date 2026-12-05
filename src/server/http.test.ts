@@ -89,6 +89,7 @@ describe('编辑器静态页', () => {
     expect(html).toContain('avatarProvider');
     expect(html).toContain('brollMin');
     expect(html).toContain('brollMax');
+    expect(html).toContain('audioFile');
   });
   it('GET /render.html 与 /done.html 返回出片页', async () => {
     for (const p of ['/render.html?doc=doc_1', '/done.html?job=x']) {
