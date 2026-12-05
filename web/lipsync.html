@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 数字人任务</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><a href="/jobs.html">任务</a><i>/</i><b>数字人 / 口型</b></div><div class="tr"><a class="tbtn" href="/editor-v49.html">← 返回分镜台</a></div></div></div>
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.4c0-3.7 3.2-6.1 7.2-6.1s7.2 2.4 7.2 6.1"/></svg><span class="cn">数字人任务</span><span class="eng">/ LipSync</span></h1>
+  <p class="sub">数字人规划/生成与通用口型同步任务的进度。</p>
+
+  <div class="card jobcard">
+    <div class="chd"><h2>数字人任务</h2><span class="mut" id="avCount">0 个</span></div>
+    <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>生成/失败</th><th>成本</th><th>操作</th></tr></thead><tbody id="avRows"></tbody></table>
+  </div>
+
+  <div class="card jobcard">
+    <div class="chd"><h2>口型任务</h2><span class="mut" id="lsCount">0 个</span></div>
+    <table class="tbl"><thead><tr><th>任务</th><th>Provider</th><th>标题</th><th>状态</th><th>进度</th><th>成本</th><th>操作</th></tr></thead><tbody id="lsRows"></tbody></table>
+  </div>
+  <p class="hint" id="status" style="margin-top:10px"></p>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('任务');
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pill = (s) => `<span class="pill ${s === 'done' ? 'ok' : (s === 'failed' || s === 'canceled') ? 'bad' : ''}">${s}</span>`;
+async function load() {
+  try {
+    const [a, l] = await Promise.all([MC.api('/api/avatar/jobs'), MC.api('/api/lipsync/jobs')]);
+    const av = (a.body.jobs ?? []).slice().reverse();
+    const ls = (l.body.jobs ?? []).slice().reverse();
+    $('#avCount').textContent = `${av.length} 个`;
+    $('#lsCount').textContent = `${ls.length} 个`;
+    $('#avRows').innerHTML = av.length ? av.map((j) => `<tr><td class="id">${esc(j.id)}</td><td>${esc(j.docId)}</td><td>${pill(j.status)}</td><td>${Math.round((j.progress || 0) * 100)}%</td><td>${j.generated ?? 0} / ${j.failed ?? 0}</td><td>$${Number(j.costUsd ?? 0).toFixed(3)}</td><td>${['queued','processing'].includes(j.status) ? `<button class="tbtn" data-av="${esc(j.id)}">取消</button>` : '-'}</td></tr>`).join('') : '<tr><td colspan="7" class="hint">还没有数字人任务</td></tr>';
+    $('#lsRows').innerHTML = ls.length ? ls.map((j) => `<tr><td class="id">${esc(j.id)}</td><td>${esc(j.provider)}</td><td>${esc(j.title || j.docId || '-')}</td><td>${pill(j.status)}</td><td>${Math.round((j.progress || 0) * 100)}%</td><td>$${Number(j.costUsd ?? 0).toFixed(3)} / $${Number(j.estimateUsd ?? 0).toFixed(3)}</td><td>${['queued','processing'].includes(j.status) ? `<button class="tbtn" data-ls="${esc(j.id)}">取消</button>` : (j.assetSrc ? `<a class="link" href="/${j.assetSrc}" target="_blank">素材</a>` : '-')}</td></tr>`).join('') : '<tr><td colspan="7" class="hint">还没有口型任务</td></tr>';
+    $('#status').textContent = `更新于 ${new Date().toLocaleTimeString('zh-CN')}`;
+  } catch (e) { $('#status').textContent = e.message; }
+}
+document.addEventListener('click', async (e) => {
+  const av = e.target.closest('[data-av]'); const ls = e.target.closest('[data-ls]');
+  if (av) { await MC.api(`/api/avatar/jobs/${av.dataset.av}`, { method: 'DELETE' }); load(); }
+  if (ls) { await MC.api(`/api/lipsync/jobs/${ls.dataset.ls}`, { method: 'DELETE' }); load(); }
+});
+load(); setInterval(load, 3000);
+</script>
+</body></html>

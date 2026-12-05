@@ -87,6 +87,8 @@ describe('编辑器静态页', () => {
     expect(html).toContain('newAvatarConsent');
     expect(html).toContain('speakerDetect');
     expect(html).toContain('avatarProvider');
+    expect(html).toContain('brollMin');
+    expect(html).toContain('brollMax');
   });
   it('GET /render.html 与 /done.html 返回出片页', async () => {
     for (const p of ['/render.html?doc=doc_1', '/done.html?job=x']) {
@@ -111,6 +113,13 @@ describe('编辑器静态页', () => {
     const wh = await w.text();
     expect(wh).toContain('id="batchDel"');
     expect(wh).toContain('id="batchCopy"');
+  });
+  it('GET /lipsync.html 返回数字人任务页', async () => {
+    const r = await fetch(base + '/lipsync.html');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('数字人任务');
+    expect(html).toContain('口型任务');
   });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
