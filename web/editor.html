@@ -6,27 +6,33 @@
 <title>MAICut · 分镜台</title>
 <link rel="stylesheet" href="/app.css">
 </head>
-<body>
+<body class="editor-body">
 <header class="top">
   <div class="brand">MAICut <span>分镜台</span></div>
-  <a class="navlink on" href="/">分镜台</a><a class="navlink" href="/works.html">作品</a><a class="navlink" href="/jobs.html">任务</a><a class="navlink" href="/materials.html">素材</a>
+  <nav class="top-nav">
+    <a class="navlink on" href="/">分镜台</a><a class="navlink" href="/works.html">作品</a><a class="navlink" href="/jobs.html">任务</a><a class="navlink" href="/materials.html">素材</a>
+  </nav>
   <select id="docSelect" class="sel" title="选择文档"></select>
   <div class="spacer"></div>
-  <span id="saveState" class="hint"></span>
-  <button id="newBtn" class="tbtn" style="padding:4px 10px">新建</button>
-  <button id="enhanceBtn" class="tbtn" style="padding:4px 10px">增强</button>
-  <button id="verBtn" class="tbtn" style="padding:4px 10px">版本</button>
-  <button id="helpBtn" class="tbtn" style="padding:4px 10px" title="快捷键（?）">?</button>
+  <span id="saveState" class="save-state"></span>
   <span id="meta" class="meta"></span>
+  <div class="top-actions">
+    <button id="newBtn" class="tbtn quiet">新建</button>
+    <button id="enhanceBtn" class="tbtn quiet">增强</button>
+    <button id="verBtn" class="tbtn quiet">版本</button>
+    <button id="helpBtn" class="tbtn quiet icon" title="快捷键（?）">?</button>
+  </div>
   <button id="playBtn" class="btn ghost">▶ 播放</button>
   <button id="renderBtn" class="btn">出片</button>
 </header>
 
-<main class="grid">
+<main class="workspace">
   <section class="panel preview-panel">
-    <div class="panel-h">预览 <span id="previewHint" class="hint"></span>
-      <button id="realBtn" class="tbtn" style="padding:3px 8px;font-size:11px">真实帧</button>
-      <button id="autoRealBtn" class="tbtn" style="padding:3px 8px;font-size:11px">自动</button>
+    <div class="panel-h"><span>预览 <span id="previewHint" class="hint"></span></span>
+      <div class="seg">
+        <button id="realBtn" class="tbtn seg-btn">真实帧</button>
+        <button id="autoRealBtn" class="tbtn seg-btn">自动</button>
+      </div>
     </div>
     <div class="stage-wrap">
       <div id="stage" class="stage">
@@ -36,116 +42,139 @@
         <div id="sub" class="sub"></div>
       </div>
     </div>
-    <div id="shotMeta" class="shot-meta"></div>
+    <div class="preview-foot"><div id="shotMeta" class="shot-meta"></div><span class="hint">空格播放 · ←/→ 切镜</span></div>
   </section>
 
-  <section class="panel">
-    <div class="panel-h">镜头 <span id="shotCount" class="hint"></span></div>
+  <section class="panel shots-panel">
+    <div class="panel-h"><span>镜头 <span id="shotCount" class="hint"></span></span><span class="hint">点击选中 · 拖拽排序</span></div>
     <div id="shots" class="shots"></div>
   </section>
 
   <aside class="panel side">
-    <div class="panel-h">参数 <span class="hint" id="inspKind"></span></div>
-    <div id="inspector" class="inspector"></div>
-
-    <div class="panel-h" style="margin-top:18px">转写 <span id="trHint" class="hint"></span></div>
-    <div id="transcript" class="transcript"><div class="hint">选中一个口播镜头</div></div>
-
-    <div class="panel-h" style="margin-top:18px">数字人 <span id="avatarHint" class="hint"></span></div>
-    <div class="avatar-box">
-      <input id="avatarAssetId" class="kind-sel" list="avatarAssets" placeholder="人像资产 id（assets 键）">
-      <datalist id="avatarAssets"></datalist>
-      <input id="avatarConsent" class="kind-sel" placeholder="授权 consentId（必填）">
-      <label class="avatar-limit">口型上限 <input id="avatarMaxSec" type="number" min="1" max="120" value="45"> 秒</label>
-      <div class="avatar-actions">
-        <button id="avatarPlanBtn" class="tbtn">规划片头/片尾口型</button>
-        <button id="avatarGenBtn" class="tbtn">生成口型</button>
-      </div>
-      <div id="avatarStatus" class="hint"></div>
+    <div class="side-tabs" role="tablist">
+      <button class="side-tab active" data-tab="params" role="tab">参数</button>
+      <button class="side-tab" data-tab="transcript" role="tab">转写</button>
+      <button class="side-tab" data-tab="avatar" role="tab">数字人</button>
+      <button class="side-tab" data-tab="chat" role="tab">对话</button>
+      <button class="side-tab" data-tab="tools" role="tab">工具</button>
     </div>
+    <div class="side-body">
+      <section class="tab-pane active" data-pane="params">
+        <div class="panel-h"><span>参数</span><span class="hint" id="inspKind"></span></div>
+        <div id="inspector" class="inspector"></div>
+      </section>
 
-    <div class="panel-h" style="margin-top:18px">对话 <span id="chatHint" class="hint"></span></div>
-    <div class="chat">
-      <div id="chatLog" class="chat-log"></div>
-      <div id="chatPreview" class="chat-preview" hidden></div>
-      <div class="chat-row">
-        <input id="chatInput" class="chat-in" placeholder="一句话改片，例如：删除第 2 镜">
-        <button id="chatSend" class="tbtn">发送</button>
-      </div>
-      <div id="chatExamples" class="chat-examples"></div>
-    </div>
+      <section class="tab-pane" data-pane="transcript">
+        <div class="panel-h"><span>转写</span><span id="trHint" class="hint"></span></div>
+        <div id="transcript" class="transcript"><div class="hint">选中一个口播镜头</div></div>
+      </section>
 
-    <div class="panel-h" style="margin-top:18px">合规检查</div>
-    <div id="compliance" class="compliance">加载中…</div>
+      <section class="tab-pane" data-pane="avatar">
+        <div class="panel-h"><span>数字人</span><span id="avatarHint" class="hint"></span></div>
+        <div class="avatar-box">
+          <input id="avatarAssetId" class="kind-sel" list="avatarAssets" placeholder="人像资产 id（assets 键）">
+          <datalist id="avatarAssets"></datalist>
+          <input id="avatarConsent" class="kind-sel" placeholder="授权 consentId（必填）">
+          <label class="avatar-limit">口型上限 <input id="avatarMaxSec" type="number" min="1" max="120" value="45"> 秒</label>
+          <div class="avatar-actions">
+            <button id="avatarPlanBtn" class="tbtn">规划片头/片尾口型</button>
+            <button id="avatarGenBtn" class="tbtn">生成口型</button>
+          </div>
+          <div id="avatarStatus" class="hint"></div>
+        </div>
+      </section>
 
-    <div class="panel-h" style="margin-top:18px">时间轴</div>
-    <div class="tools">
-      <button id="splitBtn" class="tbtn">切开（播放头）</button>
-      <button id="delBtn" class="tbtn danger">删除这一镜</button>
-      <button id="audioSplitBtn" class="tbtn">切音频</button>
-      <button id="audioDelBtn" class="tbtn danger">删音频</button>
-      <button id="audioDupBtn" class="tbtn">复制音频</button>
-      <button id="lcutBtn" class="tbtn">L-cut 0.3s</button>
-      <button id="insBtn" class="tbtn">后面插入卡片</button>
-      <button id="dupBtn" class="tbtn">复制这一镜</button>
-      <select id="tplHead" class="kind-sel" style="margin-top:0"></select>
-      <button id="headBtn" class="tbtn">加片头</button>
-      <select id="tplTail" class="kind-sel" style="margin-top:0"></select>
-      <button id="tailBtn" class="tbtn">加片尾</button>
-      <button id="sfxBtn" class="tbtn">加转场音</button>
-      <button id="jcutBtn" class="tbtn">J-cut 0.3s</button>
-      <button id="biBtn" class="tbtn">双语（选中句）</button>
-      <button id="styleBtn" class="tbtn" style="margin-top:6px">按句样式（标题高亮）</button>
-      <button id="numHlBtn" class="tbtn" style="margin-top:6px">数字高亮</button>
-      <button id="karaokeBtn" class="tbtn" style="margin-top:6px">卡拉OK 逐字</button>
-      <button id="animBtn" class="tbtn" style="margin-top:6px">字幕动画（淡入淡出）</button>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <select id="biMode" class="kind-sel" style="margin:0;flex:1">
-          <option value="titles">仅标题句</option>
-          <option value="all">全部双语</option>
-          <option value="none">全部关</option>
-          <option value="first">每条首句</option>
-        </select>
-        <button id="biBatchBtn" class="tbtn">应用</button>
-      </div>
-      <select id="bgmSel" class="kind-sel" style="margin-top:0"></select>
-      <button id="bgmBtn" class="tbtn">加配乐</button>
-      <button id="undoBtn" class="tbtn ghost">撤销</button>
-    </div>
+      <section class="tab-pane" data-pane="chat">
+        <div class="panel-h"><span>对话式编辑</span><span id="chatHint" class="hint"></span></div>
+        <div class="chat">
+          <div id="chatLog" class="chat-log"></div>
+          <div id="chatPreview" class="chat-preview" hidden></div>
+          <div class="chat-row">
+            <input id="chatInput" class="chat-in" placeholder="一句话改片，例如：删除第 2 镜">
+            <button id="chatSend" class="tbtn">发送</button>
+          </div>
+          <div id="chatExamples" class="chat-examples"></div>
+        </div>
+      </section>
 
-    <div class="panel-h" style="margin-top:18px">导出</div>
-    <div class="tools">
-      <button id="jyBtn" class="tbtn">剪映草稿</button>
-      <button id="fcpBtn" class="tbtn">FCP7 XML</button>
-      <select id="srtLang" class="kind-sel" style="margin:0;flex:1">
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="both">双语</option>
-      </select>
-      <button id="srtBtn" class="tbtn">下载 SRT</button>
-      <button id="transBtn" class="tbtn">翻译字幕</button>
-      <button id="renameProjBtn" class="tbtn">项目改名</button>
-      <button id="delProjBtn" class="tbtn danger">删项目</button>
+      <section class="tab-pane" data-pane="tools">
+        <div class="panel-h"><span>合规检查</span><span class="hint">出片前自动执行</span></div>
+        <div id="compliance" class="compliance">加载中…</div>
+
+        <div class="panel-h" style="margin-top:18px"><span>时间轴工具</span></div>
+        <div class="tools">
+          <button id="audioSplitBtn" class="tbtn">切音频</button>
+          <button id="audioDelBtn" class="tbtn danger">删音频</button>
+          <button id="audioDupBtn" class="tbtn">复制音频</button>
+          <button id="lcutBtn" class="tbtn">L-cut 0.3s</button>
+          <button id="insBtn" class="tbtn">后面插入卡片</button>
+          <button id="dupBtn" class="tbtn">复制这一镜</button>
+          <select id="tplHead" class="kind-sel" style="margin-top:0"></select>
+          <button id="headBtn" class="tbtn">加片头</button>
+          <select id="tplTail" class="kind-sel" style="margin-top:0"></select>
+          <button id="tailBtn" class="tbtn">加片尾</button>
+          <button id="sfxBtn" class="tbtn">加转场音</button>
+          <button id="jcutBtn" class="tbtn">J-cut 0.3s</button>
+          <button id="biBtn" class="tbtn">双语（选中句）</button>
+          <button id="styleBtn" class="tbtn" style="margin-top:6px">按句样式（标题高亮）</button>
+          <button id="numHlBtn" class="tbtn" style="margin-top:6px">数字高亮</button>
+          <button id="karaokeBtn" class="tbtn" style="margin-top:6px">卡拉OK 逐字</button>
+          <button id="animBtn" class="tbtn" style="margin-top:6px">字幕动画（淡入淡出）</button>
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <select id="biMode" class="kind-sel" style="margin:0;flex:1">
+              <option value="titles">仅标题句</option>
+              <option value="all">全部双语</option>
+              <option value="none">全部关</option>
+              <option value="first">每条首句</option>
+            </select>
+            <button id="biBatchBtn" class="tbtn">应用</button>
+          </div>
+          <select id="bgmSel" class="kind-sel" style="margin-top:0"></select>
+          <button id="bgmBtn" class="tbtn">加配乐</button>
+        </div>
+
+        <div class="panel-h" style="margin-top:18px"><span>导出</span></div>
+        <div class="tools">
+          <button id="jyBtn" class="tbtn">剪映草稿</button>
+          <button id="fcpBtn" class="tbtn">FCP7 XML</button>
+          <select id="srtLang" class="kind-sel" style="margin:0;flex:1">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="both">双语</option>
+          </select>
+          <button id="srtBtn" class="tbtn">下载 SRT</button>
+          <button id="transBtn" class="tbtn">翻译字幕</button>
+          <button id="renameProjBtn" class="tbtn">项目改名</button>
+          <button id="delProjBtn" class="tbtn danger">删项目</button>
+        </div>
+
+        <div class="panel-h" style="margin-top:18px"><span>出片</span></div>
+        <label class="render-opts">
+          <input type="checkbox" id="noCap"> 无字版（不烧字幕）
+          <select id="renderQuality" class="kind-sel"><option value="1080p">1080P</option><option value="720p">720P（快约 2×）</option></select>
+        </label>
+        <div id="jobBox" class="jobbox">
+          <div class="hint">点「出片」开始；只重渲改过的镜头。</div>
+        </div>
+        <a id="download" class="dl" target="_blank" style="display:none">下载成片</a>
+      </section>
     </div>
-    <div class="panel-h" style="margin-top:18px">出片</div>
-    <label style="display:flex;gap:8px;align-items:center;margin:0 0 8px;color:var(--tx2);font-size:13px">
-      <input type="checkbox" id="noCap"> 无字版（不烧字幕）
-      <select id="renderQuality" class="kind-sel" style="margin-left:8px"><option value="1080p">1080P</option><option value="720p">720P（快约 2×）</option></select>
-    </label>
-    <div id="jobBox" class="jobbox">
-      <div class="hint">点「出片」开始；只重渲改过的镜头。</div>
-    </div>
-    <a id="download" class="dl" target="_blank" style="display:none">下载成片</a>
   </aside>
 </main>
 
 <section class="panel timeline-panel">
-  <div class="panel-h">时间轴 <span id="tlInfo" class="hint"></span></div>
-  <div class="tl-tools">
-    <button id="zoomOutBtn" class="tbtn" style="padding:2px 10px">−</button>
-    <span id="zoomLabel" class="hint">100%</span>
-    <button id="zoomInBtn" class="tbtn" style="padding:2px 10px">+</button>
-    <button id="tracksBtn" class="tbtn" style="padding:2px 10px">轨道</button>
+  <div class="timeline-head">
+    <div class="panel-h"><span>时间轴 <span id="tlInfo" class="hint"></span></span></div>
+    <div class="tl-quick">
+      <button id="splitBtn" class="tbtn">切开</button>
+      <button id="delBtn" class="tbtn danger">删除这一镜</button>
+      <button id="undoBtn" class="tbtn ghost">撤销</button>
+      <span class="tl-divider"></span>
+      <button id="zoomOutBtn" class="tbtn narrow">−</button>
+      <span id="zoomLabel" class="hint">100%</span>
+      <button id="zoomInBtn" class="tbtn narrow">+</button>
+      <button id="tracksBtn" class="tbtn narrow">轨道</button>
+    </div>
   </div>
   <div id="tlScroll" class="tl-scroll">
     <div id="tlInner" class="tl-inner">

@@ -32,7 +32,7 @@ function render() {
         <input type="checkbox" data-id="${d.id}" ${selected.has(d.id) ? 'checked' : ''} style="accent-color:var(--grn)">
       </label>
       <a href="/?doc=${d.id}" style="display:block;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:9/16;margin-bottom:8px">
-        <img src="/api/doc/${d.id}/thumb" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.style.background='#141414'">
+        <img src="/api/doc/${d.id}/thumb" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.classList.add('thumb-empty')">
       </a>
       <div class="t">${esc(d.name || d.id)}</div>
       <div class="d">${d.aspect ?? '-'} · ${d.shots ?? '-'} 镜 · ${d.durationSec ?? '-'}s · v${d.version}</div>

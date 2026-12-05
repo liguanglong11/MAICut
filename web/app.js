@@ -32,6 +32,7 @@ async function api(path, opts) {
 }
 
 const shots = () => (state.doc?.items ?? []).filter((i) => i.type === 'composite').sort((a, b) => a.from - b.from);
+const KIND_SHORT = { bigword: '大字', datacard: '数据', slide: '清单', chart: '图表', timeline: '时间', formula: '公式', broll: 'B-roll', talking: '口播', pip: '画中画', still_kenburns: '静帧', cover: '封面' };
 const fps = () => state.doc?.project?.fps ?? 30;
 const cardText = (s) => s?.params?.lines?.[0]?.text ?? s?.params?.title ?? '';
 const durSec = (s) => +((s?.durationInFrames ?? 0) / fps()).toFixed(2);
@@ -81,6 +82,13 @@ async function loadDoc(id) {
   loadChat();
   loadAvatarPanel();
   history.replaceState(null, '', `?doc=${id}`);
+  // 首次打开自动出当前帧；之后仍由「真实帧/自动」控制，避免切镜频繁重渲染
+  state.previewAutoLoaded = false;
+  setTimeout(() => {
+    if (state.previewAutoLoaded || state.playing || !state.selected) return;
+    state.previewAutoLoaded = true;
+    renderRealFrame();
+  }, 600);
 }
 
 /* ---------- 镜头列表 ---------- */
@@ -329,6 +337,16 @@ function bindTimelineDrag() {
   });
 }
 
+function shotDisplayText(s) {
+  if (s.kind === 'talking' || s.kind === 'pip' || s.kind === 'broll') {
+    const cap = (state.doc?.items ?? []).find((i) => i.type === 'caption' && i.from === s.from);
+    const text = (cap?.cues ?? []).map((c) => c.text).join(' ').trim();
+    if (text) return text.length > 32 ? text.slice(0, 32) + '…' : text;
+    return s.kind === 'broll' ? 'B-roll 画面' : '口播画面';
+  }
+  return cardText(s);
+}
+
 function renderShots() {
 
   const box = $('#shots');
@@ -341,13 +359,23 @@ function renderShots() {
     row.dataset.id = s.id;
 
     row.appendChild(el('div', 'no', String(i + 1)));
-    const mid = el('div');
-    const input = el('input', 'card-in');
-    input.value = cardText(s);
-    input.placeholder = '卡文（≤8 字）';
-    input.addEventListener('focus', () => selectShot(s));
-    input.addEventListener('change', () => editCard(s, input.value));
-    mid.appendChild(input);
+    const thumb = el('div', 'shot-thumb', KIND_SHORT[s.kind] ?? String(s.kind).slice(0, 2));
+    thumb.dataset.kind = s.kind;
+    thumb.title = s.kind;
+    row.appendChild(thumb);
+    const mid = el('div', 'shot-main');
+    if (s.kind === 'talking' || s.kind === 'pip' || s.kind === 'broll') {
+      const text = el('div', 'shot-title', shotDisplayText(s));
+      text.title = shotDisplayText(s);
+      mid.appendChild(text);
+    } else {
+      const input = el('input', 'card-in');
+      input.value = cardText(s);
+      input.placeholder = '卡文（≤8 字）';
+      input.addEventListener('focus', () => selectShot(s));
+      input.addEventListener('change', () => editCard(s, input.value));
+      mid.appendChild(input);
+    }
     const ksel = el('select', 'kind-sel');
     for (const k of KINDS) {
       const o = el('option', null, k);
@@ -1826,6 +1854,24 @@ $('#enhanceCancel').addEventListener('click', async () => {
 $('#avatarPlanBtn').addEventListener('click', avatarPlan);
 $('#avatarGenBtn').addEventListener('click', avatarGenerate);
 $('#chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
+
+/* P0：右栏 Tabs */
+function setupSideTabs() {
+  const tabs = [...document.querySelectorAll('.side-tab')];
+  const panes = [...document.querySelectorAll('.tab-pane')];
+  const activate = (name) => {
+    for (const t of tabs) {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (const p of panes) p.classList.toggle('active', p.dataset.pane === name);
+  };
+  for (const t of tabs) t.addEventListener('click', () => activate(t.dataset.tab));
+  if (tabs.length) activate(tabs[0].dataset.tab);
+}
+setupSideTabs();
+
 const qt = new URLSearchParams(location.search).get('t');
 loadDocs()
   .then(async () => {
