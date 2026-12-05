@@ -20,7 +20,7 @@ const TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
 };
 
-export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/ui.js'];
+export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/ui.js'];
 
 /** 命中并已响应则返回 true */
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {

@@ -1,13 +1,22 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 任务</title><link rel="stylesheet" href="/app.css"></head>
-<body>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 任务</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>任务</b></div><div class="tr"><a class="tbtn" href="/">← 返回分镜台</a></div></div></div>
 <div class="page">
-  <div class="panel-h">增强队列 <span id="enhQueueHint" class="hint"></span></div>
-  <div id="enhQueue" class="hint" style="margin-bottom:10px"></div>
-  <div class="panel-h">渲染任务 <span id="count" class="hint"></span></div>
-  <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>开始</th><th>成片</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
-
-  <div class="panel-h" style="margin-top:24px">增强任务 <span id="enhCount" class="hint"></span></div>
-  <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>操作</th><th>版本</th><th>模式</th><th>开始</th></tr></thead><tbody id="enhRows"></tbody></table>
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg><span class="cn">任务</span><span class="eng">/ Tasks</span></h1>
+  <p class="sub">渲染、增强与队列状态。</p>
+  <div class="card jobcard">
+    <div class="chd"><h2>增强队列</h2><span class="mut" id="enhQueueHint"></span></div>
+    <div id="enhQueue" class="hint"></div>
+  </div>
+  <div class="card jobcard">
+    <div class="chd"><h2>渲染任务</h2><span class="mut" id="count"></span></div>
+    <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>开始</th><th>成片</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div class="card jobcard">
+    <div class="chd"><h2>增强任务</h2><span class="mut" id="enhCount"></span></div>
+    <table class="tbl"><thead><tr><th>任务</th><th>文档</th><th>状态</th><th>进度</th><th>操作</th><th>版本</th><th>模式</th><th>开始</th></tr></thead><tbody id="enhRows"></tbody></table>
+  </div>
 </div>
 <script src="/ui.js"></script>
 <script>

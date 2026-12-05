@@ -1,14 +1,24 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 作品</title><link rel="stylesheet" href="/app.css"></head>
-<body>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 作品</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in">
+  <div class="crumb"><a href="/">首页</a><i>/</i><b>我的作品</b></div>
+  <div class="tr"><a class="tbtn" href="/">← 返回分镜台</a></div>
+</div></div>
 <div class="page">
-  <div class="panel-h">作品 <span id="count" class="hint"></span></div>
-  <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
-    <input id="q" placeholder="按项目名或 ID 筛选" style="flex:1;background:var(--raised);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px">
-    <button id="newBtn" class="btn" style="padding:8px 16px">新建项目</button>
-    <button id="batchBtn" class="tbtn" style="padding:8px 14px">批量出片（0）</button>
-    <span id="batchState" class="hint"></span>
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.2"/><path d="M7.6 4.6v14.8M16.4 4.6v14.8M2.8 9.4h4.8M2.8 14.6h4.8M16.4 9.4h4.8M16.4 14.6h4.8"/></svg><span class="cn">我的作品</span><span class="eng">/ My Works</span></h1>
+  <p class="sub">渲着的、渲完的、草稿、归档的，都在这一个列表里。</p>
+  <div class="works-toolbar">
+    <input id="q" class="inp" placeholder="按项目名或 ID 筛选">
+    <span id="count" class="mut"></span>
+    <span class="spacer"></span>
+    <button id="batchBtn" class="btn gh sm">批量出片（0）</button>
+    <button id="newBtn" class="btn pri sm">新建项目</button>
   </div>
-  <div id="grid" class="grid3"></div>
+  <div class="card col pane" style="margin-top:4px">
+    <div class="cbody"><div id="grid" class="wlist"></div><div id="batchResult"></div></div>
+  </div>
+  <p class="foot" id="batchState"></p>
 </div>
 <script src="/ui.js"></script>
 <script>
@@ -22,33 +32,23 @@ function render() {
   document.querySelector('#count').textContent = `${list.length}/${docs.length} 份`;
   const grid = document.querySelector('#grid');
   grid.innerHTML = '';
-  if (!list.length) { grid.innerHTML = '<div class="hint">没有匹配的项目</div>'; return; }
+  if (!list.length) { grid.innerHTML = '<div class="empty">没有匹配的项目</div>'; return; }
   for (const d of list) {
-    const card = document.createElement('div');
-    card.className = 'mat';
-    card.style.position = 'relative';
-    card.innerHTML = `
-      <label style="position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 6px">
-        <input type="checkbox" data-id="${d.id}" ${selected.has(d.id) ? 'checked' : ''} style="accent-color:var(--grn)">
-      </label>
-      <a href="/?doc=${d.id}" style="display:block;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:9/16;margin-bottom:8px">
-        <img src="/api/doc/${d.id}/thumb" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.classList.add('thumb-empty')">
-      </a>
-      <div class="t">${esc(d.name || d.id)}</div>
-      <div class="d">${d.aspect ?? '-'} · ${d.shots ?? '-'} 镜 · ${d.durationSec ?? '-'}s · v${d.version}</div>
-      <div class="d">${MC.fmtDate(d.updatedAt)}</div>
-      <div style="margin-top:8px;display:flex;gap:8px">
-        <a class="link" href="/?doc=${d.id}">打开编辑</a>
-      </div>`;
-    grid.appendChild(card);
+    const row = document.createElement('div');
+    row.className = 'wrow';
+    row.innerHTML = `
+      <input type="checkbox" data-id="${d.id}" ${selected.has(d.id) ? 'checked' : ''}>
+      <span class="wth"><img src="/api/doc/${d.id}/thumb" alt="" onerror="this.style.display='none'"></span>
+      <span class="win"><span class="wt">${esc(d.name || d.id)} <span class="pill">v${d.version}</span></span><span class="wb">${d.aspect ?? '-'} · ${d.shots ?? '-'} 镜 · ${d.durationSec ?? '-'}s · ${d.width ?? ''}×${d.height ?? ''} · ${MC.fmtDate(d.updatedAt)}</span></span>
+      <span class="wgo">打开编辑 →</span>`;
+    row.addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') location.href = `/?doc=${d.id}`; });
+    row.querySelector('input').addEventListener('change', (e) => {
+      if (e.target.checked) selected.add(d.id); else selected.delete(d.id);
+      document.querySelector('#batchBtn').textContent = `批量出片（${selected.size}）`;
+    });
+    grid.appendChild(row);
   }
 }
-document.querySelector('#grid').addEventListener('change', (e) => {
-  const cb = e.target.closest('input[type=checkbox]');
-  if (!cb) return;
-  if (cb.checked) selected.add(cb.dataset.id); else selected.delete(cb.dataset.id);
-  document.querySelector('#batchBtn').textContent = `批量出片（${selected.size}）`;
-});
 document.querySelector('#batchBtn').addEventListener('click', async () => {
   const ids = [...selected];
   if (!ids.length) return;
@@ -75,11 +75,7 @@ document.querySelector('#batchBtn').addEventListener('click', async () => {
   state.textContent = '';
   btn.disabled = false;
   const links = [...done.entries()].map(([jobId, v]) => `<a class="link" href="/api/jobs/${jobId}/file" download>${v.id}.mp4</a>`).join(' · ');
-  const box = document.createElement('div');
-  box.className = 'hint';
-  box.style.marginTop = '10px';
-  box.innerHTML = `出片完成：${links}`;
-  document.querySelector('#grid').prepend(box);
+  document.querySelector('#batchResult').innerHTML = `<p class="hint">出片完成：${links}</p>`;
 });
 document.querySelector('#q').addEventListener('input', render);
 document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/?new=1'; });

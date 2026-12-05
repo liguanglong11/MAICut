@@ -1,15 +1,23 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 素材</title><link rel="stylesheet" href="/app.css"></head>
-<body>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>MAICut · 素材</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>我的素材</b></div><div class="tr"><a class="tbtn" href="/">← 返回分镜台</a></div></div></div>
 <div class="page">
-  <div class="panel-h">素材台账 <span id="count" class="hint"></span></div>
-  <div id="grid" class="grid3"></div>
-
-  <div class="panel-h" style="margin-top:22px">口播素材（自动排镜会用） <span id="spkCount" class="hint"></span></div>
-  <div class="row" style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
-    <input id="spkUrl" placeholder="素材库 ID（如 br_0002）或 http(s) 视频 URL" style="flex:1;background:var(--raised);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px">
-    <button id="spkGo" class="btn" style="padding:8px 16px">导入</button>
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M3.4 7.4a2 2 0 0 1 2-2h3.4l2.1 2.6h7.7a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2z"/></svg><span class="cn">我的素材</span><span class="eng">/ Assets</span></h1>
+  <p class="sub">B-roll 与口播素材，导入时自动打标。</p>
+  <div class="two wide">
+    <div class="card col pane">
+      <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.4"/></svg><span class="cn">B-roll 素材</span><span class="eng">/ Library</span></h2><span class="mut" id="count"></span></div>
+      <div class="cbody"><div id="grid" class="mgrid"></div></div>
+    </div>
+    <div class="card col pane">
+      <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><rect x="9.2" y="3.2" width="5.6" height="10" rx="2.8"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V20.8M9.2 20.8h5.6"/></svg><span class="cn">口播素材</span><span class="eng">/ Voice</span></h2><span class="mut" id="spkCount"></span></div>
+      <div class="cbody">
+        <div class="spk-import"><input id="spkUrl" class="inp" placeholder="素材库 ID 或 http(s) 视频 URL"><button id="spkGo" class="btn pri sm">导入</button></div>
+        <div id="spkGrid" class="spk-list"></div>
+      </div>
+    </div>
   </div>
-  <div id="spkGrid" class="grid3"></div>
 </div>
 <script src="/ui.js"></script>
 <script>
@@ -20,9 +28,10 @@ MC.api('/api/broll').then(({ ok, body }) => {
   const items = body.items ?? [];
   document.querySelector('#count').textContent = `${items.length} 条`;
   for (const it of items) {
-    const d = document.createElement('div');
-    d.className = 'mat';
-    d.innerHTML = `<div class="t">${it.id}</div><div class="d">${(it.topics ?? []).slice(0, 4).join(' / ') || '-'}</div><div class="d">${(it.durationSec ?? 0).toFixed(1)}s · ${it.width}×${it.height}</div><div style="margin-top:6px"><a class="link" href="${it.url}" target="_blank">预览</a></div>`;
+    const d = document.createElement('a');
+    d.className = 'mg-text';
+    d.href = it.url; d.target = '_blank';
+    d.innerHTML = `<span class="mtop">${it.id}</span><span class="mid">${(it.topics ?? []).slice(0, 2).join(' / ') || it.description || '-'}</span><span class="mtag">${(it.durationSec ?? 0).toFixed(1)}s · ${it.width}×${it.height}</span>`;
     grid.appendChild(d);
   }
 });
@@ -38,12 +47,11 @@ async function loadSpeakers() {
   if (!items.length) { grid.innerHTML = '<div class="hint">还没有口播素材，导入一段视频试试</div>'; return; }
   for (const it of items) {
     const d = document.createElement('div');
-    d.className = 'mat';
-    d.innerHTML = `<div class="t">${it.name}</div><div class="d">${it.durationSec.toFixed(1)}s · ${(it.size / 1048576).toFixed(1)}MB</div>`;
+    d.className = 'spk-row';
+    d.innerHTML = `<span class="sn">${it.name}</span><span class="sd">${it.durationSec.toFixed(1)}s · ${(it.size / 1048576).toFixed(1)}MB</span>`;
     const del = document.createElement('button');
     del.className = 'tbtn';
     del.textContent = '删除';
-    del.style.marginTop = '6px';
     del.onclick = async () => {
       if (!confirm(`删除 ${it.name}？引用它的项目会失去素材`)) return;
       await MC.api(`/api/speaker-assets/${encodeURIComponent(it.name)}`, { method: 'DELETE' });
