@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 设置</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>设置</b></div><div class="tr"><a class="tbtn" href="/">← 返回首页</a></div></div></div>
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M4 7.4h5.2M14.6 7.4H20M4 16.6h8.4M17.8 16.6H20"/><circle cx="12" cy="7.4" r="2.2"/><circle cx="15.4" cy="16.6" r="2.2"/></svg><span class="cn">设置</span><span class="eng">/ Settings</span></h1>
+  <p class="sub">偏好保存在当前浏览器；系统状态来自服务端。</p>
+
+  <div class="two wide settings-grid">
+    <div class="card col">
+      <div class="chd"><h2>新建默认</h2><span class="mut">只影响新项目</span></div>
+      <div class="settings-form">
+        <label class="srow"><span>画幅</span><select id="defAspect" class="inp"><option value="9:16">9:16 竖屏</option><option value="16:9">16:9 横屏</option></select></label>
+        <label class="srow"><span>版式</span><select id="defStyle" class="inp"><option value="cards">规则卡片</option><option value="talking">全屏口播</option><option value="pip">画中画口播</option><option value="avatar">数字人口播</option></select></label>
+        <label class="srow"><span>音色</span><select id="defVoice" class="inp"><option>Cherry</option><option>Serena</option><option>Ethan</option></select></label>
+        <label class="srow"><span>出片清晰度</span><select id="defQuality" class="inp"><option value="1080p">1080P</option><option value="720p">720P（快约 2×）</option></select></label>
+        <label class="srow"><span>自动真实帧</span><input id="defAutoReal" type="checkbox"></label>
+        <label class="srow"><span>时间线缩放</span><select id="defZoom" class="inp"><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+      </div>
+      <div class="settings-actions"><button id="save" class="btn pri">保存偏好</button><button id="reset" class="btn gh">恢复默认</button><span id="status" class="hint"></span></div>
+    </div>
+
+    <div class="card col">
+      <div class="chd"><h2>系统状态</h2><span class="mut" id="sysAt">读取中…</span></div>
+      <div id="sys" class="sys-list"></div>
+      <div class="chd" style="margin-top:18px"><h2>部署</h2></div>
+      <div class="sys-list">
+        <div class="sys-row"><span>数据目录</span><b id="dataDir">—</b></div>
+        <div class="sys-row"><span>渲染并发</span><b id="renderInfo">—</b></div>
+        <div class="sys-row"><span>公网入口</span><b>fnos-nas-1-2.tail2b10a6.ts.net</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('');
+const $ = (s) => document.querySelector(s);
+const DEFAULTS = { aspect: '9:16', style: 'cards', voice: 'Cherry', quality: '1080p', autoReal: false, zoom: '1' };
+function loadPrefs() {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem('maicut.prefs') || '{}'); } catch {}
+  return { ...DEFAULTS, ...p };
+}
+function applyPrefs(p) {
+  $('#defAspect').value = p.aspect; $('#defStyle').value = p.style; $('#defVoice').value = p.voice;
+  $('#defQuality').value = p.quality; $('#defAutoReal').checked = !!p.autoReal; $('#defZoom').value = String(p.zoom);
+}
+$('#save').onclick = () => {
+  const p = { aspect: $('#defAspect').value, style: $('#defStyle').value, voice: $('#defVoice').value, quality: $('#defQuality').value, autoReal: $('#defAutoReal').checked, zoom: $('#defZoom').value };
+  localStorage.setItem('maicut.prefs', JSON.stringify(p));
+  localStorage.setItem('maicut.autoReal', p.autoReal ? '1' : '0');
+  $('#status').textContent = '已保存，新页面生效';
+};
+$('#reset').onclick = () => { localStorage.removeItem('maicut.prefs'); localStorage.removeItem('maicut.autoReal'); applyPrefs(DEFAULTS); $('#status').textContent = '已恢复默认'; };
+applyPrefs(loadPrefs());
+fetch('/api/system').then((r) => r.json()).then((s) => {
+  $('#sysAt').textContent = '刚刚';
+  const checks = (s.checks || []).map((c) => `<div class="sys-row"><span>${c.name}</span><b class="${c.ok ? 'ok' : 'bad'}">${c.ok ? '正常' : '异常'} · ${c.detail || ''}</b></div>`).join('');
+  $('#sys').innerHTML = `<div class="sys-row"><span>Node</span><b>${s.node}</b></div><div class="sys-row"><span>CPU</span><b>${s.cpu?.cores ?? '-'} 核</b></div><div class="sys-row"><span>内存</span><b>${s.memory?.freeGB ?? '-'} / ${s.memory?.totalGB ?? '-'} GB</b></div><div class="sys-row"><span>磁盘</span><b>${s.disk?.freeGB ?? '-'} GB 可用</b></div>${checks}`;
+  $('#dataDir').textContent = s.dataDir || '—';
+  $('#renderInfo').textContent = `${s.render?.concurrency || '-'} · ${s.render?.x264Preset || '-'}`;
+}).catch(() => { $('#sysAt').textContent = '读取失败'; });
+</script>
+</body></html>

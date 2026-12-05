@@ -139,6 +139,11 @@ $('#videoGo').onclick = () => {
   xhr.onerror = () => { $('#videoStatus').textContent = '上传失败'; btn.disabled = false; };
   xhr.send(file);
 };
+let prefs = {};
+try { prefs = JSON.parse(localStorage.getItem('maicut.prefs') || '{}'); } catch {}
+if (prefs.aspect) $('#aspect').value = prefs.aspect;
+if (prefs.style) { $('#style').value = prefs.style; }
+if (prefs.voice) { const v = [...$('#voice').options].find((o) => o.value === prefs.voice); if (v) $('#voice').value = prefs.voice; }
 syncAvatar();
 </script>
 </body></html>

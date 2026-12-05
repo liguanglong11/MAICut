@@ -273,6 +273,10 @@
   }
   setTimeout(applyPendingPick, 900);
 
+  let prefs = {};
+  try { prefs = JSON.parse(localStorage.getItem('maicut.prefs') || '{}'); } catch {}
+  if (prefs.quality) { const q = $('#renderQuality'); if (q) q.value = prefs.quality; }
+  if (prefs.zoom) { vZoom = Math.max(0.75, Math.min(3, Number(prefs.zoom) || 1)); }
   let previewMode = false;
   $('#vPreview')?.addEventListener('click', () => {
     const q = $('#renderQuality'); if (q) q.value = '720p';
@@ -287,7 +291,6 @@
     const nc = $('#noCap')?.checked ? '&nocap=1' : '';
     location.href = `/render.html?doc=${encodeURIComponent(state.id)}&quality=${q}${nc}`;
   }, true);
-  $('#vMore')?.addEventListener('click', () => openDrawer());
   $('#vNavAvatar')?.addEventListener('click', (e) => { e.preventDefault(); openDrawer(); $('#avatarAssetId')?.scrollIntoView({ block:'center' }); });
   $('#vOpenTools')?.addEventListener('click', () => openDrawer('tools'));
   $('#vOpenTools2')?.addEventListener('click', () => openDrawer('tools'));

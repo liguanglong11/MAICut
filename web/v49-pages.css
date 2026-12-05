@@ -124,3 +124,17 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page #pickPanel{margin-top:14px}
 .v49-page #pickPanel[hidden]{display:none!important}
 .v49-page #pickGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:10px}
+/* 设置 */
+.v49-page .settings-grid{margin-top:18px}
+.v49-page .settings-form{display:flex;flex-direction:column;gap:0}
+.v49-page .srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--tx2)}
+.v49-page .srow:last-child{border-bottom:0}
+.v49-page .srow .inp{width:180px;background:var(--bg);border:1px solid var(--line2);border-radius:7px;color:var(--tx);padding:6px 8px;font:inherit;font-size:12.5px}
+.v49-page .srow input[type=checkbox]{accent-color:var(--grn);width:16px;height:16px}
+.v49-page .settings-actions{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.v49-page .sys-list{display:flex;flex-direction:column;gap:0}
+.v49-page .sys-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--tx3)}
+.v49-page .sys-row:last-child{border-bottom:0}
+.v49-page .sys-row b{color:var(--tx2);font-weight:400;text-align:right;word-break:break-all}
+.v49-page .sys-row b.ok{color:var(--grn)}
+.v49-page .sys-row b.bad{color:var(--risk)}

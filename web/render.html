@@ -35,7 +35,8 @@ const $ = (s) => document.querySelector(s);
 const Q = new URLSearchParams(location.search);
 const docId = Q.get('doc');
 let jobId = Q.get('job');
-const quality = Q.get('quality') === '720p' ? '720p' : '1080p';
+let prefs = {}; try { prefs = JSON.parse(localStorage.getItem('maicut.prefs') || '{}'); } catch {}
+const quality = Q.get('quality') === '720p' ? '720p' : Q.get('quality') === '1080p' ? '1080p' : (prefs.quality === '720p' ? '720p' : '1080p');
 const nocap = Q.get('nocap') === '1';
 let pollTimer = null;
 let doneRedirect = false;

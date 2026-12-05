@@ -94,6 +94,14 @@ describe('编辑器静态页', () => {
       expect(html).toContain('MAICut');
     }
   });
+  it('GET /settings.html 返回设置页', async () => {
+    const r = await fetch(base + '/settings.html');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('系统状态');
+    expect(html).toContain('defAspect');
+    expect(html).toContain('defQuality');
+  });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
     expect(r.status).toBe(200);
