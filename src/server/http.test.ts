@@ -68,7 +68,7 @@ describe('编辑器静态页', () => {
     const html = await r.text();
     expect(html).toContain('分镜控台');
     expect(html).toContain('这一镜');
-    for (const id of ['vKind', 'vSub', 'vWave', 'vTracks', 'vMatThumb', 'vTl', 'renderBtn', 'docSelect']) {
+    for (const id of ['vKind', 'vSub', 'vWave', 'vTracks', 'vMatThumb', 'vTl', 'vLookExp', 'vMaskShape', 'renderBtn', 'docSelect']) {
       expect(html).toContain(`id="${id}"`);
     }
     for (const id of ['jyBtn', 'fcpBtn', 'srtBtn', 'transBtn', 'renameProjBtn', 'delProjBtn', 'noCap', 'chatInput', 'chatSend', 'chatLog', 'chatPreview', 'avatarAssetId', 'avatarConsent', 'avatarPlanBtn', 'avatarGenBtn', 'avatarStatus', 'newAvatarFields', 'newAvatarSrc', 'newAvatarFile', 'newAvatarConsent', 'newAvatarMax', 'renderQuality', 'newEnhanceAudio', 'newEnhanceStabilize', 'enhanceBtn', 'enhanceModal', 'enhanceClose', 'enhanceAssets', 'enhanceGo', 'enhanceStatus', 'enhanceMode', 'enhDenoise', 'enhLoudnorm', 'enhStabilize', 'enhSharpen', 'enhGate', 'enhDeesser', 'enhEq', 'enhanceCancel', 'audioSplitBtn', 'audioDelBtn', 'audioDupBtn', 'lcutBtn']) {
@@ -101,6 +101,12 @@ describe('编辑器静态页', () => {
     expect(html).toContain('系统状态');
     expect(html).toContain('defAspect');
     expect(html).toContain('defQuality');
+  });
+  it('素材上传与作品批量删除入口存在', async () => {
+    const m = await fetch(base + '/materials.html');
+    expect(await m.text()).toContain('id="assetGo"');
+    const w = await fetch(base + '/works.html');
+    expect(await w.text()).toContain('id="batchDel"');
   });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');

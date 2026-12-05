@@ -12,7 +12,7 @@
     <input id="q" class="inp" placeholder="按项目名或 ID 筛选">
     <span id="count" class="mut"></span>
     <span class="spacer"></span>
-    <button id="batchBtn" class="btn gh sm">批量出片（0）</button>
+    <button id="batchBtn" class="btn gh sm">批量出片（0）</button><button id="batchDel" class="btn gh sm danger">批量删除</button>
     <button id="newBtn" class="btn pri sm">新建项目</button>
   </div>
   <div class="card col pane" style="margin-top:4px">
@@ -76,6 +76,16 @@ document.querySelector('#batchBtn').addEventListener('click', async () => {
   btn.disabled = false;
   const links = [...done.entries()].map(([jobId, v]) => `<a class="link" href="/api/jobs/${jobId}/file" download>${v.id}.mp4</a>`).join(' · ');
   document.querySelector('#batchResult').innerHTML = `<p class="hint">出片完成：${links}</p>`;
+});
+document.querySelector('#batchDel').addEventListener('click', async () => {
+  const ids = [...selected];
+  if (!ids.length) return;
+  if (!confirm(`删除选中的 ${ids.length} 个项目？不可恢复。`)) return;
+  for (const id of ids) await fetch(`/api/doc/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  selected.clear();
+  document.querySelector('#batchBtn').textContent = '批量出片（0）';
+  docs = (await MC.api('/api/docs')).body.docs ?? [];
+  render();
 });
 document.querySelector('#q').addEventListener('input', render);
 document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/new.html'; });

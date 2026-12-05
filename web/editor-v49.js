@@ -175,6 +175,60 @@
     pop.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.left - w / 2))}px`;
     pop.style.top = `${Math.min(window.innerHeight - 150, r.bottom + 6)}px`;
   }
+
+  function lookCss(look) {
+    if (!look) return '';
+    const parts = [];
+    const ev = Number(look.exposure ?? 0); if (Math.abs(ev) > 1e-6) parts.push(`brightness(${(2 ** ev).toFixed(3)})`);
+    const c = Number(look.contrast ?? 1); if (Math.abs(c - 1) > 1e-6) parts.push(`contrast(${c.toFixed(3)})`);
+    const sat = Number(look.saturation ?? 1); if (Math.abs(sat - 1) > 1e-6) parts.push(`saturate(${sat.toFixed(3)})`);
+    return parts.join(' ');
+  }
+  function maskCss(mask) {
+    if (!mask) return null;
+    const { shape = 'rect', x = 0, y = 0, w = 1, h = 1, featherPct = 0, invert = false } = mask;
+    const f = Math.max(0, Math.min(0.5, Number(featherPct) || 0));
+    const cx = (x + w / 2) * 100, cy = (y + h / 2) * 100;
+    if (!f && !invert) {
+      return { clipPath: shape === 'ellipse' ? `ellipse(${w * 50}% ${h * 50}% at ${cx}% ${cy}%)` : `inset(${y * 100}% ${(1 - x - w) * 100}% ${(1 - y - h) * 100}% ${x * 100}%)` };
+    }
+    if (shape === 'ellipse') {
+      const g = invert ? `radial-gradient(ellipse ${w * 50}% ${h * 50}% at ${cx}% ${cy}%, transparent ${(1 - f) * 100}%, #000 100%)` : `radial-gradient(ellipse ${w * 50}% ${h * 50}% at ${cx}% ${cy}%, #000 ${(1 - f) * 100}%, transparent 100%)`;
+      return { maskImage: g, WebkitMaskImage: g, maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat' };
+    }
+    return { clipPath: `inset(${y * 100}% ${(1 - x - w) * 100}% ${(1 - y - h) * 100}% ${x * 100}%)` };
+  }
+  function applyLookPreview() {
+    const look = state.selected?.filter ?? state.doc?.project?.look;
+    const f = lookCss(look);
+    for (const sel of ['#realFrame', '#bg']) { const el = document.querySelector(sel); if (el) el.style.filter = f; }
+    const m = maskCss(state.selected?.mask);
+    for (const sel of ['#realFrame', '#bg']) {
+      const el = document.querySelector(sel); if (!el) continue;
+      el.style.clipPath = m?.clipPath || ''; el.style.maskImage = m?.maskImage || ''; el.style.webkitMaskImage = m?.WebkitMaskImage || '';
+    }
+  }
+  function syncLook() {
+    const look = state.doc?.project?.look ?? {};
+    const setv = (id, v) => { const el = document.querySelector(id); if (el) el.value = v; };
+    setv('#vLookExp', Number(look.exposure ?? 0)); setv('#vLookContrast', Number(look.contrast ?? 1)); setv('#vLookSat', Number(look.saturation ?? 1));
+    const m = state.selected?.mask ?? {};
+    const setm = (id, v) => { const el = document.querySelector(id); if (el) el.value = v; };
+    setm('#vMaskX', Number(m.x ?? 0)); setm('#vMaskY', Number(m.y ?? 0)); setm('#vMaskW', Number(m.w ?? 1)); setm('#vMaskH', Number(m.h ?? 1)); setm('#vMaskFeather', Number(m.featherPct ?? 0));
+    const shape = document.querySelector('#vMaskShape'); if (shape) shape.value = m.shape ?? 'rect';
+    const inv = document.querySelector('#vMaskInvert'); if (inv) inv.checked = !!m.invert;
+    const hint = document.querySelector('#lookHint'); if (hint) hint.textContent = state.doc?.project?.look ? '全片素材镜生效' : '未设置全片 Look';
+    const mh = document.querySelector('#vMaskHint'); if (mh) mh.textContent = state.selected ? (state.selected.mask ? '当前镜已设置' : '仅当前镜') : '先选镜头';
+    applyLookPreview();
+  }
+  async function vPatch(ops) {
+    const r = await fetch(`/api/doc/${state.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ baseVersion: state.version, ops }) });
+    const b = await r.json().catch(() => ({}));
+    if (r.status === 409) { await loadDoc(state.id); return; }
+    if (!r.ok) { toast(b.error || `HTTP ${r.status}`); return; }
+    await loadDoc(state.id);
+  }
+
   function syncV49() {
     if (!state.doc) return;
     const list = shots();
@@ -186,6 +240,7 @@
     if ($('#sbmut') && s) $('#sbmut').innerHTML = `第 ${idx} 镜 · ${q.aspect || '9:16'} · ${q.height}p <span id="previewHint"></span>`;
     $('#shotMeta').textContent = s ? `第 ${idx} 镜 · ${capText(s) || KIND_LABEL[s.kind] || s.kind} · ${(s.durationInFrames / q.fps).toFixed(2)}s` : '';
     loadV49Wave();
+    syncLook();
     const cv = document.querySelector('.cv');
     if (cv) cv.style.aspectRatio = `${q.width}/${q.height}`;
     if (!s) return;
@@ -277,6 +332,28 @@
   try { prefs = JSON.parse(localStorage.getItem('maicut.prefs') || '{}'); } catch {}
   if (prefs.quality) { const q = $('#renderQuality'); if (q) q.value = prefs.quality; }
   if (prefs.zoom) { vZoom = Math.max(0.75, Math.min(3, Number(prefs.zoom) || 1)); }
+  $('#vLookApply')?.addEventListener('click', async () => {
+    const look = { exposure: Number($('#vLookExp').value), contrast: Number($('#vLookContrast').value), saturation: Number($('#vLookSat').value) };
+    const same = look.exposure === 0 && look.contrast === 1 && look.saturation === 1;
+    const has = !!state.doc?.project?.look;
+    await vPatch(same ? (has ? [{ op: 'remove', path: '/project/look' }] : []) : [{ op: 'set', path: '/project/look', value: look }]);
+    $('#vLookStatus').textContent = same ? '已清除' : '已应用';
+  });
+  $('#vLookReset')?.addEventListener('click', () => { syncLook(); $('#vLookStatus').textContent = '未保存'; });
+  $('#vMaskApply')?.addEventListener('click', async () => {
+    const s = state.selected; if (!s) return toast('先选一个镜头');
+    const idx = state.doc.items.findIndex((i) => i.id === s.id); if (idx < 0) return;
+    const mask = { shape: $('#vMaskShape').value, x: Number($('#vMaskX').value), y: Number($('#vMaskY').value), w: Number($('#vMaskW').value), h: Number($('#vMaskH').value), featherPct: Number($('#vMaskFeather').value), invert: $('#vMaskInvert').checked };
+    await vPatch([{ op: 'set', path: `/items/${idx}/mask`, value: mask }]);
+    $('#vMaskStatus').textContent = '已应用';
+  });
+  $('#vMaskClear')?.addEventListener('click', async () => {
+    const s = state.selected; if (!s?.mask) return;
+    const idx = state.doc.items.findIndex((i) => i.id === s.id);
+    await vPatch([{ op: 'remove', path: `/items/${idx}/mask` }]);
+    $('#vMaskStatus').textContent = '已清除';
+  });
+
   let previewMode = false;
   $('#vPreview')?.addEventListener('click', () => {
     const q = $('#renderQuality'); if (q) q.value = '720p';

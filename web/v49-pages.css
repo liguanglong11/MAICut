@@ -138,3 +138,21 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .sys-row b{color:var(--tx2);font-weight:400;text-align:right;word-break:break-all}
 .v49-page .sys-row b.ok{color:var(--grn)}
 .v49-page .sys-row b.bad{color:var(--risk)}
+/* Look / 蒙版 */
+.v49-page .look-grid{display:flex;flex-direction:column;gap:0;margin-bottom:2px}
+.v49-page .look-grid .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--tx2)}
+.v49-page .look-grid .srow input[type=range]{width:180px;accent-color:var(--grn)}
+.v49-page .look-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:8px}
+.v49-page .look-actions .hint{font-size:10px}
+.v49-page .mask-row{display:flex;align-items:center;gap:10px;padding:4px 0}
+.v49-page .mask-row .inp{width:110px;background:var(--bg);border:1px solid var(--line2);border-radius:6px;color:var(--tx);padding:5px 7px;font:inherit;font-size:12px}
+.v49-page .mask-row label{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:4px}
+.v49-page .mask-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px 0}
+.v49-page .mask-grid label{display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--tx3)}
+.v49-page .mask-grid input{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:5px;color:var(--tx);padding:4px;font:inherit;font-size:11px}
+.v49-page .local-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px;font-size:11px;color:var(--tx2)}
+.v49-page .local-head .sp{flex:1}
+.v49-page .local-head .asset-file{max-width:190px;font-size:10px;color:var(--tx3)}
+.v49-page .local-head .asset-file::file-selector-button{background:var(--raised);border:1px solid var(--line2);border-radius:5px;color:var(--tx2);padding:2px 6px;font-size:10px;margin-right:5px}
+.v49-page .btn.danger{color:var(--risk);border-color:rgba(196,85,63,.45)}
+.v49-page .btn.danger:hover{background:rgba(196,85,63,.1);color:#ffb0a0}
