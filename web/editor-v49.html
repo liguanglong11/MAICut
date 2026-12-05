@@ -55,6 +55,7 @@
 <div class="top2"><div class="top2in">
   <div class="crumb"><a href="/">首页</a><i>/</i><a href="/">分镜台</a><i>/</i><b>分镜控台</b></div>
   <div class="tr">
+    <button class="tbtn" id="vBack" type="button">← 返回主页</button>
     <select id="docSelect" class="v-docsel" title="选择文档"></select>
     <span id="meta" class="mut"></span>
     <button class="tbtn" id="vOpenList" type="button">镜头列表</button>
@@ -97,17 +98,17 @@
     <div class="card pane" id="paneShot">
       <div class="chd"><h2><svg class="ic"><use href="#i-grid"/></svg><span class="cn">控台</span><span class="eng">/ Controls</span></h2><span class="mut">只改这一镜，不动全片</span></div>
       <div class="cbody">
-        <div class="fld"><span class="fk">素材</span><div class="fv"><span id="vMat" class="v-mat">—</span><a class="btn gh sm" href="/materials.html">素材池</a></div></div>
+        <div class="fld"><span class="fk">素材</span><div class="fv"><div class="thumbs" id="vMatThumbs"><img id="vMatThumb" alt="当前画面" onerror="this.style.display='none'"></div><span id="vMat" class="v-mat">—</span><a class="btn gh sm" href="/materials.html">素材池</a></div></div>
         <div class="fld"><span class="fk">镜型</span><div class="fv" style="display:block"><select id="vKind" class="inp"></select><div id="vKindHint" class="hint">只改这一镜 · 出片按这个形态走</div></div></div>
         <div class="fld"><span class="fk">字体</span><div class="fv soon"><span>思源宋体 Bold</span><span class="mut">· 全片统一</span><span class="soonTag">即将支持</span></div></div>
-        <div class="fld"><span class="fk">字号 / 位置</span><div class="fv"><button class="chip on" type="button">大</button><button class="chip on" type="button">底部</button><span class="soonTag">即将支持</span></div></div>
+        <div class="fld"><span class="fk">字号 / 位置</span><div class="fv"><button class="chip v-chip" data-g="size" type="button">小</button><button class="chip v-chip" data-g="size" type="button">中</button><button class="chip on v-chip" data-g="size" type="button">大</button><span style="width:8px"></span><button class="chip on v-chip" data-g="pos" type="button">底部</button><button class="chip v-chip" data-g="pos" type="button">居中</button><span class="soonTag">即将支持</span></div></div>
         <div class="fld" style="align-items:flex-start"><span class="fk">字幕文案</span><div class="fv"><input class="inp" id="vSub" placeholder="选中口播镜后可改字幕"></div></div>
         <div class="fld" style="align-items:flex-start"><span class="fk">字幕</span><div class="fv cuebox" style="display:block"><div class="mut" id="vCueMut" style="margin-bottom:4px">—</div><div id="vCues"></div></div></div>
-        <div class="fld"><span class="fk">标注</span><div class="fv"><button class="chip" type="button">箭头</button><button class="chip" type="button">圈</button><button class="chip" type="button">文字贴</button><span class="soonTag">即将支持</span></div></div>
+        <div class="fld"><span class="fk">标注</span><div class="fv"><button class="chip" type="button">箭头</button><button class="chip" type="button">圈</button><button class="chip" type="button">文字贴</button><button class="chip" type="button">跟手指</button><span class="soonTag">即将支持</span></div></div>
         <div class="fld"><span class="fk">音色</span><div class="fv soon"><span>张工的声音 · 我的</span><span class="soonTag">即将支持</span></div></div>
       </div>
       <div class="cft">
-        <button class="btn gh" id="vPreview" type="button">▷ 先看 720p 预览</button>
+        <button class="btn gh" id="vPreview" type="button">▷ 整条 720P 预览</button>
         <button class="btn pri" id="renderBtn" type="button">生成本条视频</button>
       </div>
     </div>
@@ -138,9 +139,15 @@
   <div class="v-tracks" id="vTracks"></div>
   <div class="tlrow" id="vTlTags"></div>
 </div>
-<p class="foot">MAICut · 分镜控台 · 当前版本</p>
+<p class="foot" id="vFoot">MAICut · 分镜控台 · 当前版本</p>
 </div>
 </main>
+</div>
+<div class="v-trans-pop" id="vTransPop" hidden>
+  <div class="vt-head">转场</div>
+  <select id="vTransType"></select>
+  <div class="vt-row"><span>时长</span><input id="vTransDur" type="number" step="0.1" value="0.4"><span>秒</span></div>
+  <div class="vt-actions"><button class="tbtn" id="vTransCancel" type="button">取消</button><button class="btn pri sm" id="vTransApply" type="button">应用</button></div>
 </div>
 <div class="v-drawer-mask" id="vMask" hidden></div>
 <aside class="v-drawer" id="vDrawer" hidden>

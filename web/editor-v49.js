@@ -51,6 +51,13 @@
       b.style.flex = `${Math.max(1, Math.round(s.durationInFrames / 12))} 1 0`;
       b.addEventListener('click', () => { selectShot(s); seek(s.from); });
       box.appendChild(b);
+      if (list.length <= 24 && s !== list[list.length - 1]) {
+        const dot = document.createElement('span');
+        dot.className = 'tldot';
+        dot.title = `${String(list.indexOf(s)+1).padStart(2,'0')}–${String(list.indexOf(s)+2).padStart(2,'0')} 改转场`;
+        dot.addEventListener('click', (e) => openTransPop(e.currentTarget, list[list.indexOf(s) + 1]));
+        box.appendChild(dot);
+      }
     }
     $('#vTlCount').textContent = `${list.length} 镜 · ${(total / (state.doc.project.fps || 30)).toFixed(1)} 秒`;
     const tags = $('#vTlTags');
@@ -68,6 +75,7 @@
     }
     $('#vTlMut').textContent = list.length > 20 ? '可按时间线滚动 · 点镜头切换' : `镜间转场点 ${Math.max(0, list.length - 1)} 处`;
     drawVAll();
+    if ($('#vFoot')) $('#vFoot').textContent = `MAICut · 分镜控台 · 第 ${state.selected ? list.indexOf(state.selected) + 1 : 1} / ${list.length} 镜 · ${(total / (state.doc.project.fps || 30)).toFixed(1)}s`;
   }
 
 
@@ -148,6 +156,25 @@
   }
   function drawVAll() { drawV49Wave(); renderV49Ruler(); renderV49Tracks(); updateVPh(); }
 
+  let transTarget = null;
+  function hideTransPop() { const p = $('#vTransPop'); if (p) p.hidden = true; transTarget = null; }
+  function openTransPop(anchorEl, nextShot) {
+    if (!nextShot) return;
+    transTarget = nextShot;
+    const pop = $('#vTransPop');
+    if (!pop) return;
+    const sel = $('#vTransType'); sel.innerHTML = '';
+    for (const t of TRANSITIONS) {
+      const o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o);
+    }
+    sel.value = nextShot.transitionIn?.type ?? 'none';
+    $('#vTransDur').value = nextShot.transitionIn?.dur ?? 0.4;
+    const r = anchorEl.getBoundingClientRect();
+    pop.hidden = false;
+    const w = 190;
+    pop.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.left - w / 2))}px`;
+    pop.style.top = `${Math.min(window.innerHeight - 150, r.bottom + 6)}px`;
+  }
   function syncV49() {
     if (!state.doc) return;
     const list = shots();
@@ -166,6 +193,8 @@
     // 素材
     const mat = s.params?.src || s.params?.sourceAssetId || '';
     $('#vMat').textContent = mat ? String(mat).split('/').pop() : (s.kind === 'talking' ? '口播原片' : '卡片内容');
+    const mt = $('#vMatThumb');
+    if (mt) { mt.style.display = 'block'; mt.src = `/api/doc/${state.id}/thumb?t=${state.version}`; }
 
     // 镜型
     const k = $('#vKind');
@@ -252,6 +281,25 @@
   });
   $('#vTracksToggle')?.addEventListener('click', () => { vTracksOn = !vTracksOn; renderV49Tracks(); });
   $('#vTimelineMore')?.addEventListener('click', () => openDrawer('tools'));
+  $('#vBack')?.addEventListener('click', () => { location.href = '/'; });
+  $$('.v-chip').forEach((b) => b.addEventListener('click', () => {
+    const group = b.dataset.g;
+    $$(`.v-chip[data-g="${group}"]`).forEach((x) => x.classList.remove('on'));
+    b.classList.add('on');
+    toast('字号/位置即将支持');
+  }));
+  $('#vTransCancel')?.addEventListener('click', hideTransPop);
+  $('#vTransApply')?.addEventListener('click', async () => {
+    if (!transTarget) return;
+    const type = $('#vTransType').value;
+    const dur = Number($('#vTransDur').value) || 0.4;
+    hideTransPop();
+    await timelineCmd('set-transition', { itemId: transTarget.id, type, dur }, { requireSelection: false });
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const pop = $('#vTransPop');
+    if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.closest('.tldot')) hideTransPop();
+  });
   $('#vZoomOut')?.addEventListener('click', () => { vZoom = Math.max(0.75, vZoom - 0.25); $('#vZoomLabel').textContent = `${Math.round(vZoom * 100)}%`; $('#vTl').style.width = `${vZoom * 100}%`; });
   $('#vZoomIn')?.addEventListener('click', () => { vZoom = Math.min(3, vZoom + 0.25); $('#vZoomLabel').textContent = `${Math.round(vZoom * 100)}%`; $('#vTl').style.width = `${vZoom * 100}%`; });
   const _seek = seek;
