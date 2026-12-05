@@ -12,7 +12,7 @@
     <input id="q" class="inp" placeholder="按项目名或 ID 筛选">
     <span id="count" class="mut"></span>
     <span class="spacer"></span>
-    <button id="batchBtn" class="btn gh sm">批量出片（0）</button><button id="batchDel" class="btn gh sm danger">批量删除</button>
+    <button id="batchBtn" class="btn gh sm">批量出片（0）</button><button id="batchDel" class="btn gh sm danger">批量删除</button><button id="batchCopy" class="btn gh sm">批量复制</button>
     <button id="newBtn" class="btn pri sm">新建项目</button>
   </div>
   <div class="card col pane" style="margin-top:4px">
@@ -83,6 +83,24 @@ document.querySelector('#batchDel').addEventListener('click', async () => {
   if (!confirm(`删除选中的 ${ids.length} 个项目？不可恢复。`)) return;
   for (const id of ids) await fetch(`/api/doc/${encodeURIComponent(id)}`, { method: 'DELETE' });
   selected.clear();
+  document.querySelector('#batchBtn').textContent = '批量出片（0）';
+  docs = (await MC.api('/api/docs')).body.docs ?? [];
+  render();
+});
+document.querySelector('#batchCopy').addEventListener('click', async () => {
+  const ids = [...selected];
+  if (!ids.length) return;
+  const st = document.querySelector('#batchState'); st.textContent = '复制中…';
+  for (const id of ids) {
+    const r = await MC.api(`/api/doc/${encodeURIComponent(id)}`);
+    if (!r.ok) continue;
+    const old = r.body.doc;
+    const c = await MC.api('/api/doc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ doc: old }) });
+    if (!c.ok) continue;
+    const oldName = (docs.find((d) => d.id === id)?.name) || id;
+    await MC.api(`/api/doc/${c.body.id}/meta`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: `${oldName} 副本` }) });
+  }
+  selected.clear(); st.textContent = '复制完成';
   document.querySelector('#batchBtn').textContent = '批量出片（0）';
   docs = (await MC.api('/api/docs')).body.docs ?? [];
   render();

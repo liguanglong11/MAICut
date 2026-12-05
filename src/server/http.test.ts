@@ -85,6 +85,8 @@ describe('编辑器静态页', () => {
     expect(html).toContain('我有口播视频');
     expect(html).toContain('newAvatarSrc');
     expect(html).toContain('newAvatarConsent');
+    expect(html).toContain('speakerDetect');
+    expect(html).toContain('avatarProvider');
   });
   it('GET /render.html 与 /done.html 返回出片页', async () => {
     for (const p of ['/render.html?doc=doc_1', '/done.html?job=x']) {
@@ -106,7 +108,9 @@ describe('编辑器静态页', () => {
     const m = await fetch(base + '/materials.html');
     expect(await m.text()).toContain('id="assetGo"');
     const w = await fetch(base + '/works.html');
-    expect(await w.text()).toContain('id="batchDel"');
+    const wh = await w.text();
+    expect(wh).toContain('id="batchDel"');
+    expect(wh).toContain('id="batchCopy"');
   });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');

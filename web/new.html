@@ -36,6 +36,7 @@
       <label class="fld"><span class="fk">画幅</span><span class="fv"><select id="aspect" class="inp"><option value="9:16">9:16 竖屏 1080×1920</option><option value="16:9">16:9 横屏 1920×1080</option></select></span></label>
       <label class="fld"><span class="fk">版式</span><span class="fv"><select id="style" class="inp"><option value="cards">规则卡片（默认）</option><option value="talking">全屏口播</option><option value="pip">画中画口播</option><option value="avatar">数字人口播（选择性口型）</option></select></span></label>
       <label class="fld"><span class="fk">音色</span><span class="fv"><select id="voice" class="inp"><option>Cherry</option><option>Serena</option><option>Ethan</option></select></span></label>
+        <label class="fld" id="providerRow" hidden><span class="fk">数字人引擎</span><span class="fv"><select id="avatarProvider" class="inp"></select></span></label>
       <div id="avatarFields" hidden>
         <label class="fld"><span class="fk">人像</span><span class="fv"><select id="newAvatarSrc" class="inp"><option value="">选择素材库人像图/视频…</option></select></span></label>
         <label class="fld"><span class="fk">上传人像</span><span class="fv"><input id="newAvatarFile" class="inp" type="file" accept="image/*,video/*"><span id="avatarStatus" class="hint"></span></span></label>
@@ -43,6 +44,7 @@
         <label class="fld"><span class="fk">口型上限</span><span class="fv"><input id="newAvatarMax" class="inp small" type="number" min="1" max="120" value="45"><span class="hint">秒</span></span></label>
       </div>
       <label class="fld"><span class="fk">选项</span><span class="fv inline"><label><input type="checkbox" id="jcut" checked> 旁白 J-cut 0.3s</label><label><input type="checkbox" id="broll"> 按句插 B-roll</label><select id="brollInterval" class="inp small"><option value="2">每 2 句</option><option value="3">每 3 句</option><option value="4">每 4 句</option></select></span></label>
+      <label class="fld"><span class="fk">说话人</span><span class="fv inline"><label><input type="checkbox" id="speakerDetect" checked> 检测多说话人</label><label><input type="checkbox" id="visualSpeaker"> 按画面识别说话人</label></span></label>
     </div>
     <div class="form-foot"><span id="copyStatus" class="hint"></span><button id="copyGo" class="btn pri">生成初稿</button></div>
   </section>
@@ -83,10 +85,18 @@ async function loadAvatarAssets(keep) {
   for (const a of b.assets ?? []) { const o = document.createElement('option'); o.value = a.url; o.textContent = `${a.type === 'image' ? '图片' : '视频'} · ${a.folder}/${a.name}`; sel.appendChild(o); }
   if (cur && [...sel.options].some((o) => o.value === cur)) sel.value = cur;
 }
+async function loadProviders() {
+  const sel = $('#avatarProvider'); if (!sel || sel.options.length) return;
+  const r = await fetch('/api/lipsync/providers'); if (!r.ok) return;
+  const b = await r.json(); sel.innerHTML = '';
+  for (const p of b.providers ?? []) { const o = document.createElement('option'); o.value = p.id; o.textContent = `${p.label} · $${p.pricePerMinUsd}/min${p.configured ? '' : '（未配置）'}`; o.disabled = !p.configured; sel.appendChild(o); }
+  const vt = [...sel.options].find((o) => o.value === 'videoretalk' && !o.disabled); if (vt) sel.value = 'videoretalk';
+}
 function syncAvatar() {
   const on = styleSel.value === 'avatar';
   $('#avatarFields').hidden = !on;
-  if (on) loadAvatarAssets();
+  $('#providerRow').hidden = !on;
+  if (on) { loadAvatarAssets(); loadProviders(); }
 }
 styleSel.addEventListener('change', syncAvatar);
 $('#newAvatarFile').addEventListener('change', async (e) => {
@@ -111,9 +121,9 @@ $('#copyGo').onclick = async () => {
       const consent = $('#newAvatarConsent').value.trim();
       if (!src) throw new Error('数字人需要选择人像图片/视频');
       if (!consent) throw new Error('数字人需要填写授权 consentId');
-      extra.avatarSrc = src; extra.avatarConsentId = consent; extra.avatarMaxSec = Number($('#newAvatarMax').value) || 45;
+      extra.avatarSrc = src; extra.avatarConsentId = consent; extra.avatarMaxSec = Number($('#newAvatarMax').value) || 45; extra.avatarProvider = $('#avatarProvider').value || undefined;
     }
-    const r = await fetch('/api/new-project', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ script, aspect: $('#aspect').value, voice: $('#voice').value, style, broll: $('#broll').checked, brollInterval: Number($('#brollInterval').value), jcutSec: $('#jcut').checked ? 0.3 : 0, ...extra }) });
+    const r = await fetch('/api/new-project', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ script, aspect: $('#aspect').value, voice: $('#voice').value, style, broll: $('#broll').checked, brollInterval: Number($('#brollInterval').value), jcutSec: $('#jcut').checked ? 0.3 : 0, speakerDetect: $('#speakerDetect').checked, visualSpeaker: $('#visualSpeaker').checked, ...extra }) });
     const b = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
     $('#copyStatus').textContent = `已生成 ${b.sentences} 句，进入分镜台…`;
