@@ -59,8 +59,11 @@ const violationDoc = (): any => ({
 });
 
 describe('编辑器静态页', () => {
-  it('GET / 返回 v49 分镜控台', async () => {
-    const r = await fetch(base + '/');
+  it('GET / 返回首页，/?doc= 返回 v49 分镜控台', async () => {
+    const home = await fetch(base + '/');
+    expect(home.status).toBe(200);
+    expect(await home.text()).toContain('创作视频');
+    const r = await fetch(base + '/?doc=doc_1');
     expect(r.status).toBe(200);
     const html = await r.text();
     expect(html).toContain('分镜控台');

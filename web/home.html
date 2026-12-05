@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 创作视频</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M3.2 9.4h17.6v8.4a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><path d="M3.6 9.4 5 4.8l15.4 2.9-.7 3.2"/><path d="M9 5.6l1.4 2.9M14.2 6.6l1.4 2.9"/></svg><span class="cn">创作视频</span><span class="eng">/ Create Video</span></h1>
+  <p class="sub">一段文案、一段口播视频、一段录音，MAICut 都能帮你 AI 创作视频。</p>
+
+  <div class="home">
+    <div class="col bare">
+      <div class="card hcard">
+        <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><path d="M3.2 9.4h17.6v8.4a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><path d="M3.6 9.4 5 4.8l15.4 2.9-.7 3.2"/></svg><span class="cn">从哪开始</span><span class="eng">/ Start</span></h2><span class="mut">点一个入口，3 分钟出一条</span></div>
+        <div class="acts"><a class="btn pri lg" href="/new.html">开始创作吧！Let's go!</a><span class="scis">✂</span></div>
+        <div class="fgroup">
+          <a class="fi" href="/new.html?mode=copy"><span class="fii">✎</span><span class="fn">创建文案生成视频</span><span class="fd">贴一段文案</span></a><span class="fsep"></span>
+          <a class="fi" href="/new.html?mode=video"><span class="fii">▣</span><span class="fn">我有口播视频</span><span class="fd">传一条口播</span></a><span class="fsep"></span>
+          <a class="fi disabled" href="javascript:;"><span class="fii">◉</span><span class="fn">上传口播录音</span><span class="fd">接口即将接入</span></a><span class="fsep"></span>
+          <a class="fi disabled" href="javascript:;"><span class="fii">✂</span><span class="fn">视频混剪</span><span class="fd">即将支持</span></a>
+        </div>
+      </div>
+
+      <div class="card hcard queue-card">
+        <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.2"/><path d="M7.6 4.6v14.8M16.4 4.6v14.8"/></svg><span class="cn">视频队列</span><span class="eng">/ Video Queue</span></h2><span class="mut" id="vqSum"></span><a class="vqa" href="/jobs.html">看全部</a></div>
+        <div class="vqbody" id="vqList"></div>
+        <div class="vqempty" id="vqEmpty">现在没有在跑的任务，新建一个视频试试。</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card recent-card">
+        <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><path d="M8.4 6.6h11.2M8.4 12h11.2M8.4 17.4h11.2"/><circle cx="4.4" cy="6.6" r="1.1"/><circle cx="4.4" cy="12" r="1.1"/><circle cx="4.4" cy="17.4" r="1.1"/></svg><span class="cn">草稿</span><span class="eng">/ Drafts</span> <span class="cnt" id="draftCnt"></span></h2><span class="mut" id="lastEdit"></span></div>
+        <div id="recentList" class="recent-list"></div>
+        <div class="recent-empty" id="recentEmpty">还没有草稿，去新建一条。</div>
+        <a class="btn gh sm" href="/works.html" style="margin-top:12px">查看全部作品</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('主页');
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let docs = [];
+function fmtAgo(iso) {
+  if (!iso) return '-';
+  const d = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (d < 3600) return `${Math.max(1, Math.round(d / 60))} 分钟前`;
+  if (d < 86400) return `${Math.round(d / 3600)} 小时前`;
+  return `${Math.round(d / 86400)} 天前`;
+}
+async function loadRecent() {
+  const r = await fetch('/api/docs'); const b = await r.json();
+  docs = (b.docs ?? []).slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  $('#draftCnt').textContent = `${docs.length} 条`;
+  $('#lastEdit').textContent = docs[0] ? `最近改于 ${fmtAgo(docs[0].updatedAt)}` : '';
+  const box = $('#recentList'); box.innerHTML = '';
+  if (!docs.length) { $('#recentEmpty').style.display = 'block'; return; }
+  $('#recentEmpty').style.display = 'none';
+  for (const d of docs.slice(0, 5)) {
+    const a = document.createElement('a'); a.className = 'recent-row'; a.href = `/?doc=${d.id}`;
+    a.innerHTML = `<span class="rth"><img src="/api/doc/${d.id}/thumb" alt="" onerror="this.style.display='none'"></span><span class="rin"><b>${esc(d.name || d.id)}</b><small>${d.aspect || '-'} · ${d.shots ?? '-'} 镜 · ${d.durationSec ?? '-'}s · ${fmtAgo(d.updatedAt)}</small></span><span class="rgo">继续改 →</span>`;
+    box.appendChild(a);
+  }
+}
+async function loadQueue() {
+  const r = await fetch('/api/jobs'); const b = await r.json();
+  const active = (b.jobs ?? []).filter((j) => ['queued', 'rendering'].includes(j.status));
+  $('#vqSum').textContent = `${active.length} 个进行中`;
+  const box = $('#vqList'); box.innerHTML = '';
+  if (!active.length) { $('#vqEmpty').style.display = 'block'; return; }
+  $('#vqEmpty').style.display = 'none';
+  for (const j of active.slice(0, 4)) {
+    const a = document.createElement('a'); a.className = 'vqrow'; a.href = `/render.html?job=${encodeURIComponent(j.id)}&doc=${encodeURIComponent(j.docId)}`;
+    a.innerHTML = `<span class="vqdot"></span><span class="vqin"><b>${esc(j.docId)}</b><small>${j.status === 'queued' ? '排队中' : '渲染中'} · ${Math.round((j.progress || 0) * 100)}%</small></span><span class="vqp">${Math.round((j.progress || 0) * 100)}%</span>`;
+    box.appendChild(a);
+  }
+}
+loadRecent(); loadQueue();
+</script>
+</body></html>

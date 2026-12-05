@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 新建项目</title>
 <link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
 <body class="v49-page">
-<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>新建项目</b></div><div class="tr"><a class="tbtn" href="/">← 返回分镜台</a></div></div></div>
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>新建项目</b></div><div class="tr"><a class="tbtn" href="/editor-v49.html">← 返回分镜台</a></div></div></div>
 <div class="page">
   <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M12 3.8l1.9 4.8 4.8 1.9-4.8 1.9L12 17.2l-1.9-4.8-4.8-1.9 4.8-1.9z"/></svg><span class="cn">怎么开始？</span><span class="eng">/ How to Start</span></h1>
   <p class="sub">手里有什么，就从哪儿进。</p>
@@ -65,6 +65,8 @@ function show(mode) {
   document.querySelector(form)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 document.querySelectorAll('.entc').forEach((b) => b.addEventListener('click', () => show(b.dataset.mode)));
+const initialMode = new URLSearchParams(location.search).get('mode');
+if (initialMode === 'copy' || initialMode === 'video') show(initialMode);
 $('#copyClose').onclick = () => { $('#copyForm').hidden = true; };
 $('#videoClose').onclick = () => { $('#videoForm').hidden = true; };
 $('#videoFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f && !$('#videoTitle').value) $('#videoTitle').value = f.name.replace(/\.[^.]+$/, ''); });

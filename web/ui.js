@@ -34,7 +34,7 @@ window.MC = (function () {
     h.innerHTML = `<div class="topin">
       <a class="logo" href="/"><span>MAI</span><span class="cut">Cut</span></a>
       <nav>${items.map(([href, cn, en, ic, key], i) => `${i ? '<span class="nsep">|</span>' : ''}<a class="ni${key === active ? ' on' : ''}" href="${href}">${icon(ic)}<span>${cn}<span class="eng">/ ${en}</span></span></a>`).join('')}</nav>
-      <div class="topr"><a class="ni" href="/">分镜台<span class="eng">/ Console</span></a><span class="user"><span class="av">M</span>Martin</span></div>
+      <div class="topr"><a class="ni" href="/editor-v49.html">分镜台<span class="eng">/ Console</span></a><span class="user"><span class="av">M</span>Martin</span></div>
     </div>`;
     document.body.prepend(h);
   };
