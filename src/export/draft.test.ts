@@ -164,12 +164,13 @@ describe('P2 原始素材段', () => {
     expect(warnings.some((w) => w.includes('素材时长不足'))).toBe(true);
   });
 
-  it('画幅比例不一致 → 回退并警告', () => {
+  it('画幅比例不一致 → 生成项目画幅适配代理', () => {
     const d = talkingDoc();
     d.items[0].params.src = 'assets/upload/land.mp4';
     const { shots, warnings } = buildCfg(d);
-    expect(shots[0].materialVideo).toBe(false);
-    expect(warnings.some((w) => w.includes('画幅比例不一致'))).toBe(true);
+    expect(shots[0].materialVideo).toBe(true);
+    expect(shots[0].videoW / shots[0].videoH).toBeCloseTo(1080 / 1920, 2);
+    expect(warnings.some((w) => w.includes('画幅适配代理'))).toBe(true);
   });
 
   it('配音 trimIn 透传到草稿', () => {

@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { dataRoot } from '../assets/store.js';
 import { shotFingerprint } from '../render/fingerprint.js';
+import { fitAspectProxy } from './fit.js';
 import { hasLook, resolveLook } from '../render/look.js';
 import { bakeLookClip } from '../render/grade.js';
 import type { DocumentT } from '../schema/document.js';
@@ -98,6 +99,7 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
   const caps = items.filter((i) => i.type === 'caption');
   const assets: Record<string, Buffer> = {};
   const warnings: string[] = [];
+  const fittedWarned = new Set<string>();
   const shotCfg: any[] = [];
   const sourceNames = new Map<string, string>();
   const audioNames = new Map<string, string>();
@@ -182,15 +184,20 @@ export function buildCfg(doc: DocumentT): { cfg: any; assets: Record<string, Buf
       const inSec = Number(p.sourceInSec ?? p.startFromSec ?? 0) || 0;
       if (!file) materialReason = '原始素材文件不存在';
       else {
-        const info = probeMedia(file, W, H);
+        let info = probeMedia(file, W, H);
+        let useFile = file;
         if (!info) materialReason = '无法读取原始素材信息';
         else if (p.loop === true) materialReason = '循环素材暂不导出原始段';
         else if (Math.abs(Number(p.speed ?? 1) - 1) > 1e-6) materialReason = '变速素材暂不导出原始段';
-        else if (Math.abs(info.width / info.height - W / H) > 0.01) materialReason = `画幅比例不一致（${info.width}x${info.height}）`;
-        else if (inSec + dur > info.durationSec + 0.05) materialReason = `素材时长不足（入点 ${inSec.toFixed(2)}s + 片段 ${dur.toFixed(2)}s > ${info.durationSec.toFixed(2)}s）`;
-        else {
+        else if (Math.abs(info.width / info.height - W / H) > 0.01) {
+          const fit = fitAspectProxy(file, W, H);
+          if (!fit) materialReason = `画幅比例不一致（${info.width}x${info.height}），适配代理失败`;
+          else { useFile = fit.file; info = fit.info; if (!fittedWarned.has(fit.file)) { fittedWarned.add(fit.file); warnings.push('源画幅与项目不一致：已生成项目画幅适配代理（cover 裁切，原片保留）'); } }
+        }
+        if (!materialReason && info && inSec + dur > info.durationSec + 0.05) materialReason = `素材时长不足（入点 ${inSec.toFixed(2)}s + 片段 ${dur.toFixed(2)}s > ${info.durationSec.toFixed(2)}s）`;
+        if (!materialReason && info) {
           const look = resolveLook(doc, s);
-          let outFile = file;
+          let outFile = useFile;
           let outIn = inSec;
           let outDur = info.durationSec;
           if (look && hasLook(look)) {

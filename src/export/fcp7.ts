@@ -12,13 +12,14 @@ import { probeDuration, probeMedia, resolveAssetPath, type MediaInfo } from './d
 import { hasLook, resolveLook } from '../render/look.js';
 import { bakeLookClip } from '../render/grade.js';
 import { shotFingerprint } from '../render/fingerprint.js';
+import { fitAspectProxy } from './fit.js';
 import type { DocumentT } from '../schema/document.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const CACHE = join(ROOT, 'build/cache');
 const MATERIAL_KINDS = new Set(['talking', 'pip', 'broll']);
 
-type Material = { file: string; info: MediaInfo; inSec: number };
+type Material = { file: string; info: MediaInfo; inSec: number; fitted?: boolean };
 type MaterialMiss = { reason: string };
 
 function materialFor(doc: DocumentT, shot: any, W: number, H: number): Material | MaterialMiss {
@@ -26,15 +27,21 @@ function materialFor(doc: DocumentT, shot: any, W: number, H: number): Material 
   const srcs = [p.src, p.sourceAssetId ? doc.assets?.[p.sourceAssetId]?.url : null].filter(Boolean).map(String);
   const file = srcs.map((x) => resolveAssetPath(x)).find(Boolean) ?? null;
   if (!file) return { reason: '原始素材文件不存在' };
-  const info = probeMedia(file, W, H);
+  let info = probeMedia(file, W, H);
   if (!info) return { reason: '无法读取原始素材信息' };
   if (p.loop === true) return { reason: '循环素材暂不导出 XML' };
   if (Math.abs(Number(p.speed ?? 1) - 1) > 1e-6) return { reason: '变速素材暂不导出 XML' };
-  if (Math.abs(info.width / info.height - W / H) > 0.01) return { reason: `画幅比例不一致（${info.width}x${info.height}）` };
+  let target = file;
+  let fitted = false;
+  if (Math.abs(info.width / info.height - W / H) > 0.01) {
+    const f = fitAspectProxy(file, W, H);
+    if (!f) return { reason: `画幅比例不一致（${info.width}x${info.height}），适配代理失败` };
+    target = f.file; info = f.info; fitted = true;
+  }
   const inSec = Number(p.sourceInSec ?? p.startFromSec ?? 0) || 0;
   const durSec = shot.durationInFrames / doc.project.fps;
   if (inSec + durSec > info.durationSec + 0.05) return { reason: `素材时长不足（${(inSec + durSec).toFixed(2)}s > ${info.durationSec.toFixed(2)}s）` };
-  return { file, info, inSec };
+  return { file: target, info, inSec, ...(fitted ? { fitted: true } : {}) };
 }
 
 const esc = (s: string) =>
@@ -93,6 +100,7 @@ export function exportFcp7(docId: string, doc: DocumentT): Fcp7Result {
   let fallbackShots = 0;
   let skippedShots = 0;
   let cardClips = 0;
+  const fittedWarned = new Set<string>();
 
   for (const s of shots) {
     let file: string | null = null;
@@ -106,6 +114,7 @@ export function exportFcp7(docId: string, doc: DocumentT): Fcp7Result {
         file = m.file;
         info = m.info;
         inSec = m.inSec;
+        if (m.fitted && !fittedWarned.has(m.file)) { fittedWarned.add(m.file); warnings.push('源画幅与项目不一致：已生成项目画幅适配代理（cover 裁切，原片保留）'); }
         const look = resolveLook(doc, s);
         if (look && hasLook(look)) {
           try {
