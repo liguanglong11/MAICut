@@ -454,10 +454,22 @@
 - 公网地址：`https://fnos-nas-1-2.tail2b10a6.ts.net/`（Tailscale Funnel 443 根路径 → `127.0.0.1:8902`）。
   - DSH 仍在 `/dsh`；8443 也映射了 8902，但国内网络到 8443 会被重置，实际走 443。
   - 原 443 根路径的 LiveShare relay（8787）让位给 MAICUT；需要时挪到 `/relay`。
+- 项目目录：`/vol1/1000/dsh/apps/maicut`（容器内 `/host/dsh/apps/maicut`）。
+  - 容器内 `/root/MAICUT剪辑工具` 是指向它的 symlink；容器重建后 symlink 会丢。
 - 进程：宿主 systemd 单元 `maicut.service`（`/etc/systemd/system/maicut.service`），
-  `docker exec -w /root/MAICUT剪辑工具 dsh npm run serve:api`，`Restart=always`，开机自启。
+  **必须**以容器内 `/host/dsh/apps/maicut` 为工作目录：
+  `ExecStart=/usr/bin/docker exec -w /host/dsh/apps/maicut dsh /usr/local/bin/npm run serve:api`
+  （unit 源文件：`/vol1/1000/dsh/apps/maicut.service`；`Restart=always`，开机自启）。
+  修改后需在宿主执行：
+  ```bash
+  sudo cp /vol1/1000/dsh/apps/maicut.service /etc/systemd/system/maicut.service
+  sudo systemctl daemon-reload
+  sudo systemctl restart maicut
+  ```
   验证：kill 进程后 5–10 秒自动拉起，`/health` 200。
+- 迁移状态（2026-12-05）：
+  - `data/` 727M、`build/` 1.1G 已在宿主盘；迁移前 25 个文档、迁移后仍 25 个。
+  - 公网 `/health`、`/api/docs` 正常；Tailscale Funnel 未改。
 - 待办：
-  - `data/`（727M）与 `build/`（514M，jobs/cache）仍在容器层，容器重建会丢；计划迁到 `/vol1/1000/dsh/apps/maicut`。
   - 公网无鉴权，任何人可触发百炼付费调用；后续加口令或改 Tailscale 内访问。
   - 前端资源是根路径的 `/app.js`、`/api/...`，所以只能挂 443 根或独立端口，不能挂子路径。
