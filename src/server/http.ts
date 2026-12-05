@@ -47,7 +47,7 @@ import { Intent } from '../chat/intents.js';
 import { cancelLipSyncJob, createLipSyncJob, getLipSyncJob, listLipSyncJobs, listLipSyncProviders } from '../ai/lipsync.js';
 import { planAvatarLipSync } from '../avatar/plan.js';
 import { enhanceDocAsset } from '../enhance/asset.js';
-import { cancelEnhanceJobAsync, getEnhanceJobAsync, initEnhanceJobs, listEnhanceJobsAsync, startEnhanceBatch } from '../enhance/jobs.js';
+import { cancelEnhanceJobAsync, getEnhanceJobAsync, getEnhanceQueueStats, initEnhanceJobs, listEnhanceJobsAsync, startEnhanceBatch } from '../enhance/jobs.js';
 import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
 import { dataRoot, putAssetFromFile } from '../assets/store.js';
@@ -189,6 +189,9 @@ export function createApiServer(deps: ApiDeps = {}) {
       }
       if (path === '/api/enhance/jobs' && req.method === 'GET') {
         return json(res, 200, { jobs: await listEnhanceJobsAsync() });
+      }
+      if (path === '/api/enhance/queue' && req.method === 'GET') {
+        return json(res, 200, await getEnhanceQueueStats());
       }
 
       // P8 资产增强（A/B 或 replace）

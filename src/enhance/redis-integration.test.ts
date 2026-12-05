@@ -46,11 +46,15 @@ d('P8 真实 Redis 集成', () => {
     expect(msgs.map((m) => m.jobId)).toContain('rj1');
     const msg = msgs.find((m) => m.jobId === 'rj1')!;
     const stream = 'maicut:enhance:stream', group = 'maicut:enhance:group';
+    const stats1 = await store.stats();
+    expect(stats1.pending).toBeGreaterThan(0);
+    expect(stats1.messages?.length).toBeGreaterThan(0);
     const pendingBefore: any = await client.xpending(stream, group);
     expect(Number(pendingBefore?.[0] ?? 0)).toBeGreaterThan(0);
     await store.ack('rj1', msg.messageId);
     const pendingAfter: any = await client.xpending(stream, group);
     expect(Number(pendingAfter?.[0] ?? 0)).toBe(0);
+    expect((await store.stats()).pending).toBe(0);
     expect(await store.pollQueue('consumer-a')).toEqual([]);
   });
 

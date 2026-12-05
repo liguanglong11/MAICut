@@ -18,6 +18,9 @@ describe('P8 Redis 增强队列适配器', () => {
     await store.enqueue('j1');
     expect((await store.get('j1'))?.docId).toBe('doc_1');
     expect((await store.list()).map((j) => j.id)).toContain('j1');
+    const st = await store.stats();
+    expect(st.backend).toBe('redis');
+    expect(st.streamLength).toBeTypeOf('number');
   });
 
   it('claim 互斥、取消 marker、文档锁', async () => {

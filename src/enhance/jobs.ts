@@ -34,6 +34,14 @@ export async function getEnhanceJobAsync(id: string): Promise<EnhanceJob | undef
   return jobs.get(id) ?? (await (await store()).get(id)) ?? undefined;
 }
 export function listEnhanceJobs(): EnhanceJob[] { return [...jobs.values()]; }
+export async function getEnhanceQueueStats() {
+  const s = await store();
+  const q = (await s.stats?.()) ?? { backend: 'file' as const, streamLength: null, pending: 0 };
+  const all = await listEnhanceJobsAsync();
+  const counts: Record<string, number> = { queued: 0, processing: 0, done: 0, failed: 0, canceled: 0 };
+  for (const j of all) counts[j.status] = (counts[j.status] ?? 0) + 1;
+  return { backend: q.backend, jobs: { total: all.length, ...counts }, queue: q };
+}
 export async function listEnhanceJobsAsync(): Promise<EnhanceJob[]> {
   const out = new Map<string, EnhanceJob>();
   for (const j of await (await store()).list()) out.set(j.id, j);

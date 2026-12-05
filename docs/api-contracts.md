@@ -596,3 +596,24 @@ GET    /api/enhance/jobs
 - 文档级锁：`data/enhance-docs/<docHash>.lock`；同一文档同一时刻只跑一个增强任务，其他任务排队并在 1.5s 后重试。
 - 外部队列：默认共享文件（`data/enhance-jobs/`）；设置 `ENHANCE_REDIS_URL`/`REDIS_URL` 后切换 Redis 存储/队列/claim/文档锁，跨主机无需共享盘。
 - Redis 队列：`XADD maicut:enhance:stream`；消费组 `maicut:enhance:group`，`XREADGROUP` 投递；**任务 done/failed/canceled 后才 XACK**；崩溃遗留 pending 由 `XAUTOCLAIM`(60s) 接管。实例用 claim/文档锁兜底幂等。
+
+
+### P8 增强队列监控（2026-12-05）
+
+`GET /api/enhance/queue`：
+
+```json
+{
+  "backend": "redis",
+  "jobs": { "total": 3, "queued": 1, "processing": 1, "done": 1, "failed": 0, "canceled": 0 },
+  "queue": {
+    "backend": "redis",
+    "streamLength": 12,
+    "pending": 1,
+    "consumers": [{ "name": "instance-a", "pending": 1 }],
+    "messages": [{ "id": "1730-0", "consumer": "instance-a", "idleMs": 3200, "deliveries": 1 }]
+  }
+}
+```
+
+文件后端返回 `streamLength:null, pending:0`。`/jobs.html` 顶部展示 backend/pending/stream/pending 明细。

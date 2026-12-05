@@ -7,6 +7,14 @@ import { join } from 'node:path';
 import { dataRoot } from '../assets/store.js';
 import type { EnhanceJob } from './types.js';
 
+export type QueueStats = {
+  backend: 'file' | 'redis';
+  streamLength: number | null;
+  pending: number;
+  consumers?: Array<{ name: string; pending: number }>;
+  messages?: Array<{ id: string; consumer: string; idleMs: number; deliveries: number }>;
+};
+
 export type EnhanceStore = {
   save(job: EnhanceJob): Promise<void>;
   get(id: string): Promise<EnhanceJob | null>;
@@ -16,6 +24,7 @@ export type EnhanceStore = {
   pollQueue?(consumer: string, count?: number): Promise<Array<{ jobId: string; messageId: string }>>;
   /** 任务终态后确认；messageId 由 pollQueue 返回 */
   ack?(jobId: string, messageId: string): Promise<void>;
+  stats?(): Promise<QueueStats>;
   claim(id: string, instance: string): Promise<boolean>;
   heartbeat(id: string, instance: string): Promise<void>;
   release(id: string): Promise<void>;
@@ -70,6 +79,7 @@ export class FileEnhanceStore implements EnhanceStore {
   }
   async heartbeatDoc(docId: string, jobId: string, instance: string) { try { const p = this.docFile(docId); const cur = JSON.parse(readFileSync(p, 'utf8')); if (cur?.jobId === jobId && cur?.instance === instance) writeFileSync(p, JSON.stringify({ ...cur, heartbeatAt: new Date().toISOString() })); } catch { /* ignore */ } }
   async unlockDoc(docId: string, jobId: string, instance: string) { try { const p = this.docFile(docId); const cur = JSON.parse(readFileSync(p, 'utf8')); if (cur?.jobId === jobId && cur?.instance === instance) rmSync(p, { force: true }); } catch { /* ignore */ } }
+  async stats(): Promise<QueueStats> { return { backend: 'file', streamLength: null, pending: 0 }; }
 }
 
 /** Redis 后端：任务 JSON + 列表集合 + 队列 list + NX/PX 锁 */
@@ -112,6 +122,26 @@ export class RedisEnhanceStore implements EnhanceStore {
   async lockDoc(docId: string, jobId: string, _instance: string) { return (await this.client.set(this.docKey(docId), jobId, 'PX', STALE_MS, 'NX')) === 'OK'; }
   async heartbeatDoc(docId: string, _jobId: string, _instance: string) { await this.client.pexpire(this.docKey(docId), STALE_MS); }
   async unlockDoc(docId: string, jobId: string, _instance: string) { const cur = await this.client.get(this.docKey(docId)); if (cur === jobId) await this.client.del(this.docKey(docId)); }
+  async stats(): Promise<QueueStats> {
+    const stream = `${this.p}stream`, group = `${this.p}group`;
+    let streamLength: number | null = null;
+    let pending = 0;
+    let consumers: Array<{ name: string; pending: number }> = [];
+    let messages: Array<{ id: string; consumer: string; idleMs: number; deliveries: number }> = [];
+    try { streamLength = Number(await this.client.xlen(stream)); } catch { /* no stream */ }
+    try {
+      const p: any = await this.client.xpending(stream, group);
+      if (Array.isArray(p)) {
+        pending = Number(p[0] ?? 0);
+        consumers = Array.isArray(p[3]) ? p[3].map((x: any) => ({ name: String(x[0]), pending: Number(x[1] ?? 0) })) : [];
+      }
+    } catch { /* no group */ }
+    try {
+      const rows: any = await this.client.xpending(stream, group, '-', '+', 20);
+      if (Array.isArray(rows)) messages = rows.map((r: any) => ({ id: String(r[0]), consumer: String(r[1]), idleMs: Number(r[2] ?? 0), deliveries: Number(r[3] ?? 0) }));
+    } catch { /* no pending detail */ }
+    return { backend: 'redis', streamLength, pending, consumers, messages };
+  }
   async close() { try { await this.client.quit(); } catch { /* ignore */ } }
 }
 
