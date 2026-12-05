@@ -341,3 +341,7 @@ body:not(.editor-body){min-height:100%;overflow:auto}
 
 .thumb-empty{background:linear-gradient(145deg,#202523,#151817)!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .thumb-empty::after{content:'无预览';color:var(--tx3);font-size:11px;position:static;letter-spacing:.05em}
+.insp-group{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--grn);opacity:.85;margin:14px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line);font-weight:600}
+.insp-group:first-child{margin-top:0}
+.insp-field label{font-size:10px;color:var(--tx3);letter-spacing:.03em}
+.insp-field input,.insp-field select{font-size:12px}

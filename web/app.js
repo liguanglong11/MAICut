@@ -1004,9 +1004,46 @@ const FORMS = {
   pip: { bg: 'text', src: 'text', corner: { select: ['br', 'bl', 'tr', 'tl'] }, size: 'number', radius: 'number', dim: 'number', startFromSec: 'number' },
 };
 
+const FIELD_LABELS = {
+  src: '素材路径', fit: '适配方式', dim: '压暗', round: '圆角', startFromSec: '入点（秒）', lines: '文案内容',
+  speed: '倍速', clipDurSec: '素材时长（秒）', loop: '循环', bg: '背景', corner: '画中画位置',
+  size: '尺寸', radius: '圆角', zoomFrom: '起始缩放', zoomTo: '结束缩放',
+  kicker: '眉题', title: '标题', variant: '样式', overlay: '遮罩', time: '时间',
+  value: '数值', suffix: '后缀', type: '图表类型', unit: '单位', series: '数据系列',
+  items: '条目', label: '标签', text: '正文', desc: '说明', no: '序号',
+  expression: '表达式', terms: '项', center: '中心', nodes: '节点', families: '字体',
+  sample: '示例', bars: '柱数', rows: '行', beats: '拍数', left: '左', right: '右',
+};
+const GROUP_MAP = {
+  bigword: { lines: '文案' }, kinetic: { lines: '文案' },
+  title: { kicker: '文案', title: '文案', variant: '样式', bg: '样式', overlay: '样式' },
+  bignews: { kicker: '文案', title: '文案', time: '样式' },
+  stat: { title: '文案', value: '文案', suffix: '文案' },
+  chart: { title: '文案', type: '数据', unit: '数据', series: '数据' },
+  datacard: { title: '文案', items: '数据' },
+  compare: { left: '对比', right: '对比' },
+  reveal: { title: '文案', items: '内容' },
+  slide: { title: '文案', items: '内容' },
+  timeline: { title: '文案', items: '时间线' },
+  formula: { title: '文案', expression: '内容', terms: '内容' },
+  diagram: { title: '文案', center: '结构', nodes: '结构' },
+  fontspec: { title: '文案', sample: '字体', families: '字体' },
+  wavespec: { title: '文案', bars: '样式' },
+  rhythm: { title: '文案', rows: '节奏' },
+  still_kenburns: { zoomFrom: '画面', zoomTo: '画面' },
+  talking: { src: '画面', fit: '画面', dim: '画面', round: '画面', startFromSec: '时间' },
+  broll: { src: '画面', fit: '画面', dim: '画面', startFromSec: '时间', speed: '时间', clipDurSec: '时间', loop: '时间' },
+  pip: { bg: '画面', src: '画面', corner: '画面', size: '画面', radius: '画面', dim: '画面', startFromSec: '时间' },
+};
+function inspGroup(kind, path) {
+  const m = GROUP_MAP[kind] ?? {};
+  for (const [k, g] of Object.entries(m)) if (path === k || path.startsWith(k + '.')) return g;
+  return '参数';
+}
 function fieldEl(kind, shot, path, type, onSave) {
   const wrap = el('div', 'insp-field');
-  wrap.appendChild(el('label', null, path.split('.').pop()));
+  const short = path.split('.').pop();
+  wrap.appendChild(el('label', null, FIELD_LABELS[short] ?? short));
   let input;
   if (type && type.select) {
     input = el('select');
@@ -1041,8 +1078,15 @@ function renderInspector(shot) {
   }
 
   const save = (path, value) => saveParams(shot, path, value);
+  let lastGroup = null;
+  const addGroup = (g) => {
+    if (!g || g === lastGroup) return;
+    lastGroup = g;
+    box.appendChild(el('div', 'insp-group', g));
+  };
 
   // 入场转场
+  addGroup('转场');
   {
     const tw = el('div', 'insp-field');
     tw.appendChild(el('label', null, '入场转场'));
@@ -1070,6 +1114,7 @@ function renderInspector(shot) {
   }
 
   for (const [path, type] of Object.entries(form)) {
+    addGroup(inspGroup(shot.kind, path));
     if (type && type.list) {
       const wrap = el('div', 'insp-field');
       wrap.appendChild(el('label', null, path));
