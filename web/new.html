@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 新建项目</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>新建项目</b></div><div class="tr"><a class="tbtn" href="/">← 返回分镜台</a></div></div></div>
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M12 3.8l1.9 4.8 4.8 1.9-4.8 1.9L12 17.2l-1.9-4.8-4.8-1.9 4.8-1.9z"/></svg><span class="cn">怎么开始？</span><span class="eng">/ How to Start</span></h1>
+  <p class="sub">手里有什么，就从哪儿进。</p>
+
+  <div class="ent3" id="choices">
+    <button class="entc hot" data-mode="copy" type="button">
+      <span class="tag2">最常见</span>
+      <span class="eb"><svg class="ic big" viewBox="0 0 24 24"><path d="M4.6 19.4l4.3-1 10.6-10.6a1.9 1.9 0 0 0-2.7-2.7L6.2 15.7z"/><path d="M14.9 6.9l2.6 2.6"/></svg>
+        <span class="t">创建文案生成视频</span><span class="d">把写好的稿子贴进来，按句切镜、配音；也能选数字人念稿。</span>
+        <span class="ul3"><i>一句话一镜</i><i>自动配音与字幕</i><i>卡片 / 口播 / 画中画</i></span></span>
+      <span class="go">贴文案 →</span>
+    </button>
+    <button class="entc" data-mode="video" type="button">
+      <span class="eb"><svg class="ic big" viewBox="0 0 24 24"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.2"/><path d="M7.6 4.6v14.8M16.4 4.6v14.8M2.8 9.4h4.8M2.8 14.6h4.8M16.4 9.4h4.8M16.4 14.6h4.8"/></svg>
+        <span class="t">我有口播视频</span><span class="d">传自己的口播原片，自动转写并按停顿切镜。</span>
+        <span class="ul3"><i>自动转写</i><i>保留原画面</i><i>可选降噪/防抖</i></span></span>
+      <span class="go">传视频 →</span>
+    </button>
+    <button class="entc disabled" data-mode="audio" type="button" disabled>
+      <span class="tag2">即将支持</span>
+      <span class="eb"><svg class="ic big" viewBox="0 0 24 24"><rect x="9.2" y="3.2" width="5.6" height="10" rx="2.8"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V20.8M9.2 20.8h5.6"/></svg>
+        <span class="t">上传口播录音</span><span class="d">录音原声直接当全片配音，后端接口尚未接入。</span>
+        <span class="ul3"><i>原声配音</i><i>停顿切镜</i><i>暂不可用</i></span></span>
+      <span class="go">暂未开放</span>
+    </button>
+  </div>
+
+  <section class="card form-card" id="copyForm" hidden>
+    <div class="chd"><h2>文案生成视频</h2><button class="tbtn" id="copyClose" type="button">收起</button></div>
+    <div class="form-grid">
+      <label class="fld"><span class="fk">文案</span><span class="fv"><textarea id="script" class="inp" rows="7" placeholder="粘贴口播文案，按标点自动分句"></textarea></span></label>
+      <label class="fld"><span class="fk">画幅</span><span class="fv"><select id="aspect" class="inp"><option value="9:16">9:16 竖屏 1080×1920</option><option value="16:9">16:9 横屏 1920×1080</option></select></span></label>
+      <label class="fld"><span class="fk">版式</span><span class="fv"><select id="style" class="inp"><option value="cards">规则卡片（默认）</option><option value="talking">全屏口播</option><option value="pip">画中画口播</option><option value="avatar">数字人口播（选择性口型）</option></select></span></label>
+      <label class="fld"><span class="fk">音色</span><span class="fv"><select id="voice" class="inp"><option>Cherry</option><option>Serena</option><option>Ethan</option></select></span></label>
+      <label class="fld"><span class="fk">选项</span><span class="fv inline"><label><input type="checkbox" id="jcut" checked> 旁白 J-cut 0.3s</label><label><input type="checkbox" id="broll"> 按句插 B-roll</label><select id="brollInterval" class="inp small"><option value="2">每 2 句</option><option value="3">每 3 句</option><option value="4">每 4 句</option></select></span></label>
+    </div>
+    <div class="form-foot"><span id="copyStatus" class="hint"></span><button id="copyGo" class="btn pri">生成初稿</button></div>
+  </section>
+
+  <section class="card form-card" id="videoForm" hidden>
+    <div class="chd"><h2>导入口播视频</h2><button class="tbtn" id="videoClose" type="button">收起</button></div>
+    <div class="form-grid">
+      <label class="fld"><span class="fk">视频</span><span class="fv"><input id="videoFile" class="inp" type="file" accept="video/*"></span></label>
+      <label class="fld"><span class="fk">项目名</span><span class="fv"><input id="videoTitle" class="inp" placeholder="默认用文件名"></span></label>
+      <label class="fld"><span class="fk">增强</span><span class="fv inline"><label><input type="checkbox" id="enhAudio" checked> 降噪 + 响度归一</label><label><input type="checkbox" id="enhStab"> 视频防抖（较慢）</label></span></label>
+    </div>
+    <div class="form-foot"><span id="videoStatus" class="hint"></span><button id="videoGo" class="btn pri">开始导入</button></div>
+  </section>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('主页');
+const $ = (s) => document.querySelector(s);
+function show(mode) {
+  const copy = mode === 'copy', video = mode === 'video';
+  $('#copyForm').hidden = !copy; $('#videoForm').hidden = !video;
+  document.querySelectorAll('.entc').forEach((b) => b.classList.toggle('hot', b.dataset.mode === mode));
+  if (copy) $('#script').focus();
+  if (video) $('#videoFile').focus();
+  const form = copy ? '#copyForm' : '#videoForm';
+  document.querySelector(form)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('.entc').forEach((b) => b.addEventListener('click', () => show(b.dataset.mode)));
+$('#copyClose').onclick = () => { $('#copyForm').hidden = true; };
+$('#videoClose').onclick = () => { $('#videoForm').hidden = true; };
+$('#videoFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f && !$('#videoTitle').value) $('#videoTitle').value = f.name.replace(/\.[^.]+$/, ''); });
+$('#copyGo').onclick = async () => {
+  const script = $('#script').value.trim();
+  if (!script) return $('#copyStatus').textContent = '先粘贴文案';
+  const btn = $('#copyGo'); btn.disabled = true; $('#copyStatus').textContent = '生成中：逐句配音 + 排镜…';
+  try {
+    const r = await fetch('/api/new-project', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ script, aspect: $('#aspect').value, voice: $('#voice').value, style: $('#style').value, broll: $('#broll').checked, brollInterval: Number($('#brollInterval').value), jcutSec: $('#jcut').checked ? 0.3 : 0 }) });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+    $('#copyStatus').textContent = `已生成 ${b.sentences} 句，进入分镜台…`;
+    location.href = `/?doc=${b.id}`;
+  } catch (e) { $('#copyStatus').textContent = `失败：${e.message}`; btn.disabled = false; }
+};
+$('#videoGo').onclick = () => {
+  const file = $('#videoFile').files?.[0];
+  if (!file) return $('#videoStatus').textContent = '先选择一个视频';
+  const btn = $('#videoGo'); btn.disabled = true;
+  const q = new URLSearchParams({ filename: file.name });
+  if ($('#videoTitle').value.trim()) q.set('title', $('#videoTitle').value.trim());
+  const enh = [$('#enhAudio').checked ? 'audio' : '', $('#enhStab').checked ? 'stabilize' : ''].filter(Boolean).join(',');
+  if (enh) q.set('enhance', enh);
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', `/api/ingest/video?${q}`);
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) $('#videoStatus').textContent = `上传中 ${Math.round(e.loaded / e.total * 100)}%…`; };
+  xhr.onload = () => {
+    let b = {}; try { b = JSON.parse(xhr.responseText); } catch {}
+    if (xhr.status >= 200 && xhr.status < 300) { $('#videoStatus').textContent = `识别完成 ${b.sentences} 句，进入分镜台…`; location.href = `/?doc=${b.id}`; }
+    else { $('#videoStatus').textContent = `失败：${b.error || xhr.status}`; btn.disabled = false; }
+  };
+  xhr.onerror = () => { $('#videoStatus').textContent = '上传失败'; btn.disabled = false; };
+  xhr.send(file);
+};
+</script>
+</body></html>

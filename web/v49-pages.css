@@ -42,3 +42,20 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .spk-row .sd{font-size:10.5px;color:var(--tx3);white-space:nowrap}
 .v49-page .spk-row .tbtn{height:24px;padding:0 7px;font-size:10.5px}
 @media (max-width:900px){body.v49-page .page{padding:16px 14px 28px}.v49-page .two.wide{grid-template-columns:1fr}}
+/* 新建项目 */
+.v49-page .entc{font:inherit;text-align:left;cursor:pointer}
+.v49-page .entc.disabled{opacity:.55;cursor:not-allowed}
+.v49-page .form-card{margin-top:18px;width:100%}
+.v49-page .form-card[hidden]{display:none!important}
+.v49-page .form-grid{display:flex;flex-direction:column;gap:0}
+.v49-page .form-card .fld{align-items:flex-start;padding:9px 0}
+.v49-page .form-card .fk{padding-top:7px}
+.v49-page .form-card .inp{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:7px;color:var(--tx);padding:7px 9px;font:inherit;font-size:13px;outline:none}
+.v49-page .form-card .inp:focus{border-color:var(--grn-line)}
+.v49-page .form-card .inp.small{width:auto}
+.v49-page .form-card textarea.inp{resize:vertical;min-height:150px;line-height:1.55}
+.v49-page .form-card .fv.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2)}
+.v49-page .form-card .fv.inline input[type=checkbox]{accent-color:var(--grn)}
+.v49-page .form-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.v49-page .form-foot .hint{flex:1}
+@media(max-width:900px){.v49-page .ent3{grid-template-columns:1fr}}

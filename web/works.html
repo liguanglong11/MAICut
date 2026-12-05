@@ -78,7 +78,7 @@ document.querySelector('#batchBtn').addEventListener('click', async () => {
   document.querySelector('#batchResult').innerHTML = `<p class="hint">出片完成：${links}</p>`;
 });
 document.querySelector('#q').addEventListener('input', render);
-document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/?new=1'; });
+document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/new.html'; });
 MC.api('/api/docs').then(({ body }) => { docs = body.docs ?? []; render(); });
 </script>
 </body></html>

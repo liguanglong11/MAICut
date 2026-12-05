@@ -73,6 +73,14 @@ describe('编辑器静态页', () => {
     }
   });
 
+  it('GET /new.html 返回新建流程', async () => {
+    const r = await fetch(base + '/new.html');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('怎么开始');
+    expect(html).toContain('创建文案生成视频');
+    expect(html).toContain('我有口播视频');
+  });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
     expect(r.status).toBe(200);

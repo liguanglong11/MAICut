@@ -281,6 +281,7 @@
   });
   $('#vTracksToggle')?.addEventListener('click', () => { vTracksOn = !vTracksOn; renderV49Tracks(); });
   $('#vTimelineMore')?.addEventListener('click', () => openDrawer('tools'));
+  $('#newBtn')?.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); location.href = '/new.html'; }, true);
   $('#vBack')?.addEventListener('click', () => { location.href = '/'; });
   $$('.v-chip').forEach((b) => b.addEventListener('click', () => {
     const group = b.dataset.g;
