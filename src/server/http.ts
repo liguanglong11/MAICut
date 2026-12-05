@@ -54,6 +54,7 @@ import { dataRoot, putAssetFromFile } from '../assets/store.js';
 import { systemInfo } from './system.js';
 import { ingestVideo } from '../ingest/video.js';
 import { ingestAudio } from '../ingest/audio.js';
+import { buildMixProject } from '../pipeline/mix.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
 
 import type { RenderJob } from './render.js';
@@ -452,6 +453,16 @@ export function createApiServer(deps: ApiDeps = {}) {
       if (mLsJob && req.method === 'DELETE') {
         const ok = (deps.lipsync?.cancel ?? cancelLipSyncJob)(mLsJob[1]);
         return ok ? json(res, 200, { canceled: mLsJob[1] }) : json(res, 404, { code: 'JOB_NOT_CANCELABLE', error: '任务不存在或已结束' });
+      }
+
+      if (path === '/api/mix/project' && req.method === 'POST') {
+        const body = await readBody(req);
+        try {
+          const entry = buildMixProject({ title: body.title, aspect: body.aspect === '16:9' ? '16:9' : '9:16', clips: Array.isArray(body.clips) ? body.clips : [] });
+          return json(res, 201, { id: entry.id, version: entry.version, name: entry.name, aspect: entry.doc.project.aspect });
+        } catch (e: any) {
+          return json(res, e?.http ?? 400, { code: e?.code ?? 'MIX_FAILED', error: String(e?.message ?? e) });
+        }
       }
 
       if (path === '/api/new-project' && req.method === 'POST') {

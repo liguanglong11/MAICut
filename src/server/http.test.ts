@@ -122,6 +122,13 @@ describe('编辑器静态页', () => {
     expect(html).toContain('数字人任务');
     expect(html).toContain('口型任务');
   });
+  it('GET /mix.html 返回视频混剪页', async () => {
+    const r = await fetch(base + '/mix.html');
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('视频混剪');
+    expect(html).toContain('剪辑序列');
+  });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
     expect(r.status).toBe(200);
