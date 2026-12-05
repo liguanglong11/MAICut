@@ -25,7 +25,7 @@ export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css',
 /** 命中并已响应则返回 true */
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
   if (req.method !== 'GET') return false;
-  const p = pathname === '/' ? '/editor.html' : pathname;
+  const p = pathname === '/' ? '/editor-v49.html' : pathname;
 
   // 内容寻址资产（静帧等）
   if (p.startsWith('/assets/')) {
