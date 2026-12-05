@@ -168,3 +168,11 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .mix-row input{width:58px;background:var(--bg);border:1px solid var(--line2);border-radius:4px;color:var(--tx);padding:3px 4px;font:inherit;font-size:10.5px}
 .v49-page .mix-row .macts{display:flex;gap:2px}
 .v49-page .mix-row .macts .tbtn{height:22px;min-height:22px;padding:0 5px;font-size:10px}
+/* 拆片助手 */
+.v49-page .ref-shots{display:flex;flex-direction:column;gap:0;max-height:520px;overflow:auto}
+.v49-page .ref-row{display:grid;grid-template-columns:28px 60px 50px minmax(0,1fr);gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--tx2)}
+.v49-page .ref-row:last-child{border-bottom:0}
+.v49-page .ref-row .rno{color:var(--grn);font-variant-numeric:tabular-nums}
+.v49-page .ref-row .rkind{font-size:10px;color:var(--tx3);border:1px solid var(--line2);border-radius:99px;padding:0 6px;width:fit-content}
+.v49-page .ref-row .rdur{color:var(--tx3);font-size:10.5px}
+.v49-page .ref-row .rtext{color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

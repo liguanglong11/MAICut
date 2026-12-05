@@ -129,6 +129,11 @@ describe('编辑器静态页', () => {
     expect(html).toContain('视频混剪');
     expect(html).toContain('剪辑序列');
   });
+  it('GET /library.html 返回拆片助手', async () => {
+    const r = await fetch(base + '/library.html');
+    expect(r.status).toBe(200);
+    expect(await r.text()).toContain('拆片助手');
+  });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
     expect(r.status).toBe(200);

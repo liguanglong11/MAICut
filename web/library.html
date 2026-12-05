@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 拆片助手</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>拆片助手</b></div><div class="tr"><a class="tbtn" href="/">← 返回首页</a></div></div></div>
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><circle cx="6.2" cy="6.2" r="2.6"/><circle cx="6.2" cy="17.8" r="2.6"/><path d="M8.4 7.6 19.8 18M8.4 16.4 19.8 6"/></svg><span class="cn">拆片助手</span><span class="eng">/ Clip Assistant</span></h1>
+  <p class="sub">拆一条参考视频：逐镜、时长、字幕结构，直接对照着做自己的片子。</p>
+
+  <div class="card" id="uploadCard">
+    <div class="chd"><h2>上传参考视频</h2><span class="mut">MP4 / MOV / WebM</span></div>
+    <div class="form-grid">
+      <label class="fld"><span class="fk">视频</span><span class="fv"><input id="refFile" class="inp" type="file" accept="video/*"></span></label>
+      <label class="fld"><span class="fk">标题</span><span class="fv"><input id="refTitle" class="inp" placeholder="默认用文件名"></span></label>
+    </div>
+    <div class="form-foot"><span id="refStatus" class="hint"></span><button id="refGo" class="btn pri">开始拆片</button></div>
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="chd"><h2>拆片结果</h2><span class="mut" id="refMeta"></span><a class="btn gh sm" id="openRef" href="/">打开参考片</a></div>
+    <div id="refShots" class="ref-shots"></div>
+  </div>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('');
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+$('#refFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f && !$('#refTitle').value) $('#refTitle').value = f.name.replace(/\.[^.]+$/, ''); });
+$('#refGo').onclick = () => {
+  const file = $('#refFile').files?.[0];
+  if (!file) return $('#refStatus').textContent = '先选择一个视频';
+  const btn = $('#refGo'); btn.disabled = true;
+  const q = new URLSearchParams({ filename: file.name, title: $('#refTitle').value.trim() || '拆片参考' });
+  const xhr = new XMLHttpRequest(); xhr.open('POST', `/api/ingest/video?${q}`);
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) $('#refStatus').textContent = `上传中 ${Math.round(e.loaded / e.total * 100)}%…`; };
+  xhr.onload = async () => {
+    let b = {}; try { b = JSON.parse(xhr.responseText); } catch {}
+    if (xhr.status < 200 || xhr.status >= 300) { $('#refStatus').textContent = `失败：${b.error || xhr.status}`; btn.disabled = false; return; }
+    $('#refStatus').textContent = `识别完成 ${b.sentences} 句，正在整理镜头…`;
+    const d = await fetch(`/api/doc/${b.id}`).then((r) => r.json());
+    const doc = d.doc; const shots = (doc.items || []).filter((i) => i.type === 'composite');
+    const caps = (doc.items || []).filter((i) => i.type === 'caption');
+    $('#refMeta').textContent = `${doc.project.width}×${doc.project.height} · ${shots.length} 镜 · ${b.durationSec.toFixed(1)}s`;
+    $('#openRef').href = `/?doc=${b.id}`;
+    const box = $('#refShots'); box.innerHTML = '';
+    shots.forEach((s, i) => {
+      const cap = caps.find((c) => c.from === s.from);
+      const text = (cap?.cues || []).map((c) => c.text).join(' ');
+      const row = document.createElement('div'); row.className = 'ref-row';
+      row.innerHTML = `<span class="rno">${String(i + 1).padStart(2, '0')}</span><span class="rkind">${esc(s.kind)}</span><span class="rdur">${(s.durationInFrames / doc.project.fps).toFixed(2)}s</span><span class="rtext">${esc(text || '（无字幕）')}</span>`;
+      box.appendChild(row);
+    });
+    $('#resultCard').hidden = false;
+    $('#uploadCard').hidden = true;
+    $('#refStatus').textContent = '';
+  };
+  xhr.onerror = () => { $('#refStatus').textContent = '上传失败'; btn.disabled = false; };
+  xhr.send(file);
+};
+</script>
+</body></html>
