@@ -263,8 +263,12 @@
     $('#renderBtn')?.click();
     setTimeout(() => { previewMode = false; if (q) q.value = '1080p'; }, 1200);
   });
-  $('#renderBtn')?.addEventListener('click', () => {
-    if (!previewMode) { const q = $('#renderQuality'); if (q) q.value = '1080p'; }
+  $('#renderBtn')?.addEventListener('click', (e) => {
+    if (!state.id) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const q = previewMode ? '720p' : ($('#renderQuality')?.value === '720p' ? '720p' : '1080p');
+    const nc = $('#noCap')?.checked ? '&nocap=1' : '';
+    location.href = `/render.html?doc=${encodeURIComponent(state.id)}&quality=${q}${nc}`;
   }, true);
   $('#vMore')?.addEventListener('click', () => openDrawer());
   $('#vNavAvatar')?.addEventListener('click', (e) => { e.preventDefault(); openDrawer(); $('#avatarAssetId')?.scrollIntoView({ block:'center' }); });

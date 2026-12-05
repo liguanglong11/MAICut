@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 出好了</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><a href="/works.html">我的作品</a><i>/</i><b>出好了</b></div><div class="tr"><a class="tbtn" href="/">← 返回分镜台</a></div></div></div>
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4"/></svg><span class="cn">出好了</span><span class="eng">/ Done</span></h1>
+  <p class="sub" id="dsub">正在读取成片信息…</p>
+  <div class="two g280 done-layout">
+    <div class="card col">
+      <div class="done-player" id="playerBox">
+        <video id="player" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="render-meta" id="dmeta">—</div>
+    </div>
+    <div class="card col">
+      <div class="chd"><h2>成片</h2><span class="mut" id="dsize"></span></div>
+      <div class="done-actions">
+        <a id="dl" class="btn pri" href="#" download>下载 MP4</a>
+        <a id="edit" class="btn gh" href="/">回分镜台继续改</a>
+        <a class="btn gh" href="/works.html">我的作品</a>
+      </div>
+      <div class="est" id="dinfo"></div>
+      <p class="hint" style="margin-top:12px" id="dnote"></p>
+    </div>
+  </div>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('作品');
+const $ = (s) => document.querySelector(s);
+const Q = new URLSearchParams(location.search);
+const jobId = Q.get('job');
+const docId = Q.get('doc');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function init() {
+  if (!jobId) throw new Error('缺少任务 ID');
+  const r = await fetch(`/api/jobs/${jobId}`);
+  if (!r.ok) throw new Error('任务不存在或已过期');
+  const job = await r.json();
+  if (job.status !== 'done') {
+    $('#dsub').textContent = '这个任务还没完成，去进度页看看。';
+    $('#dnote').innerHTML = `<a class="link" href="/render.html?doc=${encodeURIComponent(docId || job.docId)}&job=${encodeURIComponent(jobId)}">打开出片进度</a>`;
+    return;
+  }
+  const src = `/api/jobs/${jobId}/file`;
+  $('#player').src = src;
+  $('#dl').href = src;
+  $('#edit').href = `/?doc=${encodeURIComponent(docId || job.docId)}`;
+  const doneAt = job.doneAt ? new Date(job.doneAt) : null;
+  const startedAt = job.startedAt ? new Date(job.startedAt) : null;
+  const sec = doneAt && startedAt ? Math.round((doneAt - startedAt) / 1000) : null;
+  $('#dsub').textContent = `${docId || job.docId} · ${job.version ? 'v' + job.version : ''} · ${sec != null ? sec + ' 秒' : ''}`;
+  $('#dinfo').innerHTML = `<div class="kv">任务 <b>${esc(jobId)}</b></div><div class="kv">文档 <b>${esc(docId || job.docId)}</b></div><div class="kv">完成 <b>${doneAt ? doneAt.toLocaleString('zh-CN') : '-'}</b></div><div class="kv">版本 <b>v${job.version ?? '-'}</b></div>`;
+  if (job.output?.sizeMB) $('#dsize').textContent = `${job.output.sizeMB} MB`;
+  $('#dnote').textContent = '成片在服务器 build/jobs 下；下载后可导入剪映继续精修。';
+}
+init().catch((e) => { $('#dsub').textContent = '读取失败'; $('#dnote').textContent = e.message; });
+</script>
+</body></html>

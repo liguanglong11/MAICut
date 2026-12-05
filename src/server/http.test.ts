@@ -81,6 +81,14 @@ describe('编辑器静态页', () => {
     expect(html).toContain('创建文案生成视频');
     expect(html).toContain('我有口播视频');
   });
+  it('GET /render.html 与 /done.html 返回出片页', async () => {
+    for (const p of ['/render.html?doc=doc_1', '/done.html?job=x']) {
+      const r = await fetch(base + p);
+      expect(r.status).toBe(200);
+      const html = await r.text();
+      expect(html).toContain('MAICut');
+    }
+  });
   it('GET /app.js 可加载', async () => {
     const r = await fetch(base + '/app.js');
     expect(r.status).toBe(200);

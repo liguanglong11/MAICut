@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MAICut · 正在出片</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page">
+<div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>正在出片</b></div><div class="tr"><a class="tbtn" id="backEdit" href="/">← 返回分镜台</a></div></div></div>
+<div class="page">
+  <h1><svg class="ic lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg><span class="cn" id="hd">正在出片</span><span class="eng">/ Rendering</span></h1>
+  <p class="sub" id="sb">正在提交渲染任务…</p>
+
+  <div class="two g280 render-layout">
+    <div class="card col">
+      <div class="chd"><h2><svg class="ic" viewBox="0 0 24 24"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.2"/><path d="M7.6 4.6v14.8M16.4 4.6v14.8"/></svg><span class="cn" id="h2shot">准备画面</span></h2><span class="mut" id="mtag">—</span></div>
+      <div class="render-thumb"><img id="dthumb" alt="项目预览" onerror="this.style.display='none'"></div>
+      <div class="render-meta" id="dmeta">—</div>
+      <div class="pbar2"><i id="pbar" style="width:0%"></i></div>
+      <div class="render-row"><span id="pct">0%</span><span class="mut" id="stageHint">等待开始</span></div>
+    </div>
+
+    <div class="card col">
+      <div class="chd"><h2>步骤</h2><span class="mut" id="jobid"></span></div>
+      <div id="stages" class="stages"></div>
+      <div id="err" class="render-error" hidden></div>
+      <div class="render-actions">
+        <a id="cancelBtn" class="btn gh sm" href="javascript:;">取消任务</a>
+        <a id="openDone" class="btn pri sm" href="#" hidden>查看成片</a>
+        <a class="btn gh sm" href="/works.html">我的作品</a>
+      </div>
+      <p class="hint" style="margin-top:12px">可以关闭页面，任务会在后台继续；完成后会出现在「我的作品」。</p>
+    </div>
+  </div>
+</div>
+<script src="/ui.js"></script>
+<script>
+MC.nav('主页');
+const $ = (s) => document.querySelector(s);
+const Q = new URLSearchParams(location.search);
+const docId = Q.get('doc');
+let jobId = Q.get('job');
+const quality = Q.get('quality') === '720p' ? '720p' : '1080p';
+const nocap = Q.get('nocap') === '1';
+let pollTimer = null;
+let doneRedirect = false;
+const STAGE_LABEL = { clips: '镜头片段', assemble: '合成 / 音频', qc: '质检', done: '收尾' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function loadDocMeta() {
+  if (!docId) return;
+  const r = await fetch(`/api/doc/${docId}`);
+  if (!r.ok) return;
+  const b = await r.json(); const d = b.doc;
+  $('#backEdit').href = `/?doc=${docId}`;
+  $('#dthumb').src = `/api/doc/${docId}/thumb?t=${b.version}`;
+  $('#dmeta').textContent = `${d.project?.width || ''}×${d.project?.height || ''} · ${d.project?.fps || ''}fps · ${(d.items || []).filter((i) => i.type === 'composite').length} 镜`;
+  $('#sb').textContent = `${d.meta?.title || docId} · 正在出片；只重渲改过的镜头。`;
+}
+function setStage(job) {
+  const box = $('#stages'); box.innerHTML = '';
+  for (const s of job.stages || []) {
+    const row = document.createElement('div'); row.className = 'stage-row';
+    row.innerHTML = `<span class="sdot ${s.state}"></span><span class="sname">${STAGE_LABEL[s.key] || s.key}</span><span class="sstate">${s.state === 'done' ? '完成' : s.state === 'running' ? '进行中' : s.state === 'failed' ? '失败' : '等待'}</span><span class="sdet">${esc(s.detail || '')}</span>`;
+    box.appendChild(row);
+  }
+  const pct = Math.round((job.progress || 0) * 100);
+  $('#pbar').style.width = `${pct}%`;
+  $('#pct').textContent = `${pct}%`;
+  $('#jobid').textContent = job.id + ' · ' + (job.status || '');
+  const running = (job.stages || []).find((s) => s.state === 'running');
+  $('#stageHint').textContent = running ? (STAGE_LABEL[running.key] || running.key) : job.status === 'queued' ? '排队中' : '';
+  $('#h2shot').textContent = running ? `${STAGE_LABEL[running.key] || running.key}中` : job.status === 'done' ? '出片完成' : '准备中';
+  $('#mtag').textContent = quality === '720p' ? '720P 预览' : '1080P 正式片';
+}
+async function poll() {
+  if (!jobId) return;
+  try {
+    const r = await fetch(`/api/jobs/${jobId}`);
+    if (!r.ok) throw new Error('任务不存在');
+    const job = await r.json(); setStage(job);
+    if (job.status === 'done') {
+      if (!doneRedirect) { doneRedirect = true; location.href = `/done.html?job=${encodeURIComponent(jobId)}&doc=${encodeURIComponent(docId || job.docId)}`; }
+      return;
+    }
+    if (job.status === 'failed' || job.status === 'canceled') {
+      $('#err').hidden = false;
+      $('#err').textContent = job.error || (job.status === 'canceled' ? '任务已取消' : '渲染失败');
+      $('#cancelBtn').hidden = true;
+      $('#hd').textContent = job.status === 'canceled' ? '已取消' : '出片失败';
+      return;
+    }
+    pollTimer = setTimeout(poll, 2000);
+  } catch (e) {
+    $('#err').hidden = false; $('#err').textContent = e.message;
+  }
+}
+async function start() {
+  if (!docId) throw new Error('缺少文档 ID');
+  await loadDocMeta();
+  if (jobId) { poll(); return; }
+  const r = await fetch('/api/render', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ docId, quality, withoutCaptions: nocap }) });
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(b.error || (r.status === 422 ? '合规检查未通过' : `HTTP ${r.status}`));
+  jobId = b.jobId;
+  history.replaceState(null, '', `/render.html?doc=${encodeURIComponent(docId)}&job=${encodeURIComponent(jobId)}&quality=${quality}${nocap ? '&nocap=1' : ''}`);
+  poll();
+}
+$('#cancelBtn').addEventListener('click', async () => {
+  if (!jobId) return;
+  if (!confirm('取消这次出片？已完成镜头会保留。')) return;
+  await fetch(`/api/jobs/${jobId}`, { method: 'DELETE' });
+  $('#err').hidden = false; $('#err').textContent = '取消中…';
+});
+start().catch((e) => { $('#cancelBtn').hidden = true; $('#hd').textContent = '无法开始'; $('#err').hidden = false; $('#err').textContent = e.message; $('#sb').textContent = '返回分镜台后重新点「生成」。'; });
+</script>
+</body></html>
