@@ -68,7 +68,7 @@ describe('编辑器静态页', () => {
     const html = await r.text();
     expect(html).toContain('分镜控台');
     expect(html).toContain('这一镜');
-    for (const id of ['vKind', 'vSub', 'vWave', 'vTracks', 'vMatThumb', 'vTl', 'vLookExp', 'vMaskShape', 'renderBtn', 'docSelect']) {
+    for (const id of ['vKind', 'vSub', 'vWave', 'vTracks', 'vMatThumb', 'vTl', 'vLookExp', 'vMaskShape', 'vFont', 'renderBtn', 'docSelect']) {
       expect(html).toContain(`id="${id}"`);
     }
     for (const id of ['jyBtn', 'fcpBtn', 'srtBtn', 'transBtn', 'renameProjBtn', 'delProjBtn', 'noCap', 'chatInput', 'chatSend', 'chatLog', 'chatPreview', 'avatarAssetId', 'avatarConsent', 'avatarPlanBtn', 'avatarGenBtn', 'avatarStatus', 'newAvatarFields', 'newAvatarSrc', 'newAvatarFile', 'newAvatarConsent', 'newAvatarMax', 'renderQuality', 'newEnhanceAudio', 'newEnhanceStabilize', 'enhanceBtn', 'enhanceModal', 'enhanceClose', 'enhanceAssets', 'enhanceGo', 'enhanceStatus', 'enhanceMode', 'enhDenoise', 'enhLoudnorm', 'enhStabilize', 'enhSharpen', 'enhGate', 'enhDeesser', 'enhEq', 'enhanceCancel', 'audioSplitBtn', 'audioDelBtn', 'audioDupBtn', 'lcutBtn']) {

@@ -229,6 +229,23 @@
     await loadDoc(state.id);
   }
 
+
+  function syncCaptionStyle() {
+    const s = state.selected; const cap = s ? (state.doc?.items ?? []).find((i) => i.type === 'caption' && i.from === s.from) : null;
+    const st = cap?.cues?.[0]?.style ?? {};
+    const font = document.querySelector('#vFont'); if (font) font.value = st.font ?? 'CnBlack';
+    const size = Number(st.sizePct ?? 0.095);
+    document.querySelectorAll('.v-size').forEach((b) => b.classList.toggle('on', Math.abs(Number(b.dataset.size) - size) < 0.006));
+  }
+  async function applyCueStyle(patch) {
+    const s = state.selected; if (!s) return toast('先选一个镜头');
+    const items = state.doc.items;
+    const capIdx = items.findIndex((i) => i.type === 'caption' && i.from === s.from);
+    if (capIdx < 0) return toast('这个镜头没有字幕');
+    const cur = items[capIdx].cues?.[0]?.style ?? {};
+    await vPatch([{ op: 'set', path: `/items/${capIdx}/cues/0/style`, value: { ...cur, ...patch } }]);
+  }
+
   function syncV49() {
     if (!state.doc) return;
     const list = shots();
@@ -241,6 +258,7 @@
     $('#shotMeta').textContent = s ? `第 ${idx} 镜 · ${capText(s) || KIND_LABEL[s.kind] || s.kind} · ${(s.durationInFrames / q.fps).toFixed(2)}s` : '';
     loadV49Wave();
     syncLook();
+    syncCaptionStyle();
     const cv = document.querySelector('.cv');
     if (cv) cv.style.aspectRatio = `${q.width}/${q.height}`;
     if (!s) return;
@@ -353,6 +371,9 @@
     await vPatch([{ op: 'remove', path: `/items/${idx}/mask` }]);
     $('#vMaskStatus').textContent = '已清除';
   });
+
+  $('#vFont')?.addEventListener('change', (e) => applyCueStyle({ font: e.target.value }));
+  $$('.v-size').forEach((b) => b.addEventListener('click', () => { $$('.v-size').forEach((x) => x.classList.remove('on')); b.classList.add('on'); applyCueStyle({ sizePct: Number(b.dataset.size) }); }));
 
   let previewMode = false;
   $('#vPreview')?.addEventListener('click', () => {

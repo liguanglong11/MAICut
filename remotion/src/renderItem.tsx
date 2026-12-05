@@ -130,6 +130,14 @@ export const ChapterTitle: React.FC<{ params: Params; accent?: string }> = ({ pa
 };
 
 /** 字幕：底部安全区内单行/两行 */
+const FONT_FAMILIES: Record<string, string> = {
+  CnBlack: '"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif',
+  SourceHanSans: '"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif',
+  SourceHanSerif: '"Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif',
+  Inter: 'Inter,"SF Pro Display","Helvetica Neue",sans-serif',
+  system: '-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif',
+};
+
 export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boolean; style?: any; karaoke?: boolean; inAnim?: string; outAnim?: string }> = ({ cues, accent = '#3DFF7C', bilingual = true, style, karaoke = false, inAnim = 'none', outAnim = 'none' }) => {
   const f = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -163,7 +171,7 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
         style={{
           ...animStyle,
           maxWidth: '84%',
-          fontFamily: 'sans-serif',
+          fontFamily: FONT_FAMILIES[String(st.font ?? 'CnBlack')] ?? 'sans-serif',
           fontWeight: 700,
           fontSize: (en ? 0.055 : Number(st.sizePct ?? 0.06)) * S,
           lineHeight: 1.25,
