@@ -111,6 +111,7 @@ async function loadWaveform() {
     if (r.ok) {
       state.peaks = r.body.peaks;
       drawWave();
+      requestAnimationFrame(() => drawWave());
     }
   } catch {
     /* 波形不可用不影响编辑 */
@@ -152,13 +153,15 @@ function drawWave() {
   ctx.clearRect(0, 0, w, h);
   const n = state.peaks.length;
   const bw = Math.max(1, w / n);
-  ctx.fillStyle = 'rgba(61,255,124,.45)';
+  ctx.fillStyle = 'rgba(61,255,124,.34)';
   for (let i = 0; i < n; i++) {
     const v = Math.min(1, state.peaks[i] * 1.6);
     const bh = Math.max(1, v * (h - 6));
     ctx.fillRect(i * bw, (h - bh) / 2, Math.max(1, bw - 1), bh);
   }
 }
+
+window.addEventListener('resize', () => { drawWave(); });
 
 function renderTimeline() {
   const total = Math.max(1, totalFrames());

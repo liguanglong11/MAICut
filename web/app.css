@@ -268,7 +268,7 @@ body.editor-body{height:100dvh;overflow:hidden;display:flex;flex-direction:colum
 .tl-divider{width:1px;height:18px;background:var(--line2);margin:0 2px}
 .timeline-panel .tl-scroll{flex:1;min-height:0;overflow:auto;padding-bottom:2px}
 .timeline-panel .tl-inner{min-height:100%}
-.timeline-panel .wave{height:38px;margin-bottom:5px}
+.timeline-panel .wave{height:32px;margin-bottom:5px;opacity:.72}
 .timeline-panel .tl{height:58px}
 .timeline-panel .tracks{margin-top:5px}
 .timeline-panel .track{height:22px;margin-top:3px}
