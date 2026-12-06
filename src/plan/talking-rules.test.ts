@@ -65,4 +65,23 @@ describe('planTalkingShots', () => {
     const shot = doc.items.find((i: any) => i.type === 'composite');
     expect(shot.kind).toBe('timeline');
   });
+
+  it('跨句多指标归并为 datacard', () => {
+    const { doc } = planTalkingShots(docWith([
+      '园区有2400平的创业空间。',
+      '我们投500万造这个场景。',
+    ]));
+    const shots = doc.items.filter((i: any) => i.type === 'composite');
+    expect(shots[0].kind).toBe('datacard');
+    expect(shots[0].params.items).toHaveLength(2);
+  });
+
+  it('增长/占比语义的多数值归并为 chart', () => {
+    const { doc } = planTalkingShots(docWith([
+      '去年增长10%，今年增长20%，明年增长30%。',
+    ]));
+    const shot = doc.items.find((i: any) => i.type === 'composite');
+    expect(shot.kind).toBe('chart');
+    expect(shot.params.series).toHaveLength(3);
+  });
 });

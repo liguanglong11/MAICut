@@ -728,3 +728,20 @@ doc_32 副本命中 5 镜：
 - HUD 保留，响度 -14.05 LUFS
 - 成片：`build/jobs/job_4.mp4`
 - 证据：`docs/screenshots/final-timeline-labels.png`
+
+
+## 43. chart / datacard 规则（2026-12-06）
+
+新增：
+
+- 跨句多指标（≥2 个不同镜，60 秒窗口）→ `datacard`
+- 单句 3 个以上数值 + 增长/下降/占比/比例/趋势 → `chart`
+- 单句两个数字仍交给 `stat`，避免一镜变 datacard
+- datacard/chart 切镜时删除 caption
+
+单测：
+
+- “2400平 / 500万” → datacard 2 项
+- “增长10% / 20% / 30%” → chart 3 点
+
+边界：`doc_42` 中段没有满足“多镜指标”的句子，所以这条真实片暂不命中；整条 241 秒项目里有 2400 平/500 万，具备命中条件。

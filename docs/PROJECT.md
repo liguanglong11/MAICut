@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **chart/datacard 规则**：多镜指标→datacard；3数值+趋势→chart；单测通过 | 数据镜型补齐 |
 | 2026-12-06 | **中段最终720P**：timeline 标签修正；39.27s/720P/HUD；成片 `job_4` | 最终版 |
 | 2026-12-06 | **中段原生卡片720P**：39.27s；reveal三点/time双节点/HUD；成片 `job_3`；帧证据归档 | 真片动态验证 |
 | 2026-12-06 | **真实中段 reveal/timeline 命中**：doc_42 的 3 点→reveal、半年/半年→timeline；帧证据归档 | 跨句三型真实落地 |

@@ -18,6 +18,7 @@ const NUM_UNIT = /(\d+(?:\.\d+)?)\s*(岁|万|亿|%|年|个|人|天|个月)/g;
 const SEQ_MARK = /(第[一二三四五六七八九十百]+|首先|其次|再次|然后|最后|一是|二是|三是)[，,、：:\s]*/g;
 const COUNT_LIST = /(?<!第)([二三四五六七八九十\d]+)\s*(个|点|种|方面|条)/;
 const TIME_WORD = /(过去|现在|未来|早期|后来|最终|之前|之后|一开始|半年|一年|个月|春天|夏天|秋天|冬天|四季|先|再|最后)/g;
+const METRIC = /(\d+(?:\.\d+)?)\s*(平方米|平|万|亿|%|年|个|人|岁|天|个月|元)/g;
 
 
 function labelFor(text: string): string {
@@ -78,8 +79,39 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       dropCaption(first.from);
       changes.push({ shotId: first.shot.id, from: 'talking', to: reveal ? 'reveal' : 'slide', kind: reveal ? 'reveal' : 'slide', label: `跨句要点 ×${within.length}` });
       within.forEach((x) => { if (x.shot.id !== first.shot.id) grouped.add(x.shot.id); });
+      }
+    }
+  // 跨句多指标：≥2 个数值 → datacard；带增长/占比语义 → chart
+  const metricShots: Array<{ shot: any; text: string; value: string; unit: string; from: number }> = [];
+  for (const shot of doc.items) {
+    if (shot.type !== 'composite' || shot.kind !== 'talking' || grouped.has(shot.id)) continue;
+    const cap = doc.items.find((c: any) => c.type === 'caption' && c.from === shot.from);
+    const text = String(cap?.cues?.[0]?.text ?? '').trim();
+    const ms = [...text.matchAll(METRIC)];
+    for (const m of ms) metricShots.push({ shot, text, value: m[1], unit: m[2], from: shot.from });
+  }
+  if (metricShots.length >= 2) {
+    const first = metricShots[0];
+    const within = metricShots.filter((x) => x.from - first.from <= 60 * (doc.project?.fps ?? 30)).slice(0, 4);
+    if (within.length >= 2) {
+      const dataText = within.map((x) => x.text).join(' ');
+      const uniqueShots = new Set(within.map((x) => x.shot.id));
+      const chart = within.length >= 3 && /增长|下降|占比|比例|趋势/.test(dataText);
+      if (uniqueShots.size < 2 && !chart) {
+        // 单句两个数字留给 stat；只有 3 个以上且带趋势语义才强制 chart。
+      } else {
+      first.shot.kind = chart ? 'chart' : 'datacard';
+      first.shot.params = chart
+        ? { title: '数据', unit: '', series: within.map((x) => ({ label: labelFor(x.text).slice(0, 10), value: Number(x.value) })) }
+        : { title: '关键数据', items: within.map((x) => ({ label: labelFor(x.text).slice(0, 12), value: x.value, unit: x.unit })) };
+      first.shot.reason = chart ? 'planner:chart' : 'planner:datacard';
+      dropCaption(first.from);
+      changes.push({ shotId: first.shot.id, from: 'talking', to: chart ? 'chart' : 'datacard', kind: chart ? 'chart' : 'datacard', label: `多指标 ×${within.length}` });
+      within.forEach((x) => { if (x.shot.id !== first.shot.id) grouped.add(x.shot.id); });
+      }
     }
   }
+
   let converted = 0;
   let bigworded = 0;
   let overlaid = 0;
