@@ -323,4 +323,4 @@ vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` �
 - `hasBg` 判断：同镜已有背景层时不启用 `bgFill`，避免暗舞台盖住背景
 - 截图：`docs/screenshots/preview-real-frame.png`
 
-注意：当前 doc_1 的 `t_bg` 图片文件在 public/data 中缺失，所以真帧显示黑底；这是素材同步问题，不是预览层问题。
+注意：doc_1 的 t_bg 图片实际在 `remotion/public/still/`，之前黑底是旧单帧缓存与 `bgFill` 误覆盖共同导致；清缓存并修 hasBg 后已恢复。
