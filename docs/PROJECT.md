@@ -339,6 +339,7 @@
 | 日期 | 变更 | 影响 |
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
+| 2026-12-06 | **B-roll 候选排序 v2**：支持 query 覆盖、具体题材加分、confidence；自动文本 low 时提示补词 | 候选可控 |
 | 2026-12-06 | **B-roll 候选选择**：`/broll/candidates` + `/broll/thumb` + `/broll/apply`；编辑器 3 候选缩略图，插入 t_bg 不毁卡 | 手动选素材 |
 | 2026-12-06 | **B-roll 弱命中门槛**：弱词面默认≥3 分才插；真实口播中「手/白纸」已被拒绝 | 相关性优先 |
 | 2026-12-06 | **真实 talking+B-roll 验收**：第2镜落 NAS `mx_39856` 为 broll；抽帧见 `docs/screenshots/nas-talking-broll.png`；命中为 weak 兜底 | NAS 链路通 |

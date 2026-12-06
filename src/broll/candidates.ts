@@ -12,7 +12,9 @@ const FFMPEG = join(ROOT, 'bin/ffmpeg');
 const CACHE = join(ROOT, 'build/broll-embedding.json');
 const THUMBS = join(ROOT, 'build/broll-thumbs');
 
-export type Candidate = { id: string; topics: string[]; description: string; score: number; cos: number; thumb: string };
+export type Candidate = { id: string; topics: string[]; description: string; score: number; cos: number; thumb: string; reasons: string[] };
+
+const GENERIC = new Set(['人物','特写','室内','户外','背景','竖屏','横屏','氛围','光线','镜头','画面','视频','生活','日常','白纸','手','木桌','桌面']);
 
 export async function brollCandidates(text: string, limit = 3): Promise<Candidate[]> {
   const cat = await loadCatalog();
@@ -20,7 +22,14 @@ export async function brollCandidates(text: string, limit = 3): Promise<Candidat
   if (existsSync(CACHE)) cache = JSON.parse(readFileSync(CACHE, 'utf8'));
   else cache = await buildEmbeddings(cat.items);
   const q = (await embed([expandText(text).expanded]))[0];
-  const hits = semanticRank(q, cat.items, cache, { text: expandText(text).expanded, wantPortrait: true, minCos: 0.25, topK: limit });
+  const hits = semanticRank(q, cat.items, cache, { text: expandText(text).expanded, wantPortrait: true, minCos: 0.25, topK: Math.max(10, limit) })
+    .map((h) => {
+      const specific = h.item.topics.filter((t) => !GENERIC.has(t));
+      const bonus = Math.min(0.10, specific.length * 0.02);
+      return { ...h, score: h.score + bonus, reasons: [...h.reasons, `specific:${specific.length}`] };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
   mkdirSync(THUMBS, { recursive: true });
   return hits.map((h) => {
     const safe = h.item.id.replace(/[^a-zA-Z0-9_.-]/g, '_');
@@ -30,7 +39,7 @@ export async function brollCandidates(text: string, limit = 3): Promise<Candidat
         execFileSync(FFMPEG, ['-y', '-v', 'error', '-ss', '1', '-i', h.item.localPath, '-vf', 'scale=360:-2', '-frames:v', '1', '-q:v', '5', thumb], { timeout: 30_000 });
       } catch { /* 缩略图失败不阻塞候选 */ }
     }
-    return { id: h.item.id, topics: h.item.topics, description: h.item.description, score: h.score, cos: h.cos, thumb: `/api/broll/thumb/${encodeURIComponent(h.item.id)}` };
+    return { id: h.item.id, topics: h.item.topics, description: h.item.description, score: h.score, cos: h.cos, thumb: `/api/broll/thumb/${encodeURIComponent(h.item.id)}`, reasons: h.reasons };
   });
 }
 

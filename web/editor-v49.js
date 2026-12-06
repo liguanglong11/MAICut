@@ -295,17 +295,18 @@
     if (st) st.textContent = '匹配中…';
     if (box) box.innerHTML = '';
     try {
-      const r = await fetch(`/api/doc/${state.id}/broll/candidates`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: s.id }) });
+      const r = await fetch(`/api/doc/${state.id}/broll/candidates`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: s.id, query: document.querySelector('#vBrollQuery')?.value.trim() || '' }) });
       const b = await r.json();
       if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
       const cs = b.candidates ?? [];
-      if (st) st.textContent = cs.length ? `${cs.length} 个候选` : '没有足够确定的候选';
+      const conf = b.confidence === 'high' ? '高' : b.confidence === 'medium' ? '中' : '低';
+      if (st) st.textContent = cs.length ? `${cs.length} 个候选 · 置信度${conf}` : '没有足够确定的候选';
       for (const c of cs) {
         const row = document.createElement('div'); row.className = 'broll-cand';
         const img = document.createElement('img'); img.src = c.thumb; img.alt = '';
         const main = document.createElement('div'); main.className = 'bc-main';
         const b1 = document.createElement('b'); b1.textContent = (c.topics ?? []).slice(0, 3).join(' / ');
-        const sm = document.createElement('small'); sm.textContent = c.description || c.id;
+        const sm = document.createElement('small'); sm.textContent = `${c.description || c.id}${b.confidence === 'low' ? ' · 匹配偏弱' : ''}`;
         const btn = document.createElement('button'); btn.className = 'btn pri sm'; btn.textContent = '用这个';
         btn.onclick = async () => {
           btn.disabled = true; btn.textContent = '插入中…';

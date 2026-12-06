@@ -1004,9 +1004,14 @@ export function createApiServer(deps: ApiDeps = {}) {
         if (!shot) return json(res, 404, { code: 'SHOT_NOT_FOUND', error: '镜头不存在' });
         const cap = items.find((i) => i.type === 'caption' && i.from === shot.from);
         const cardText = [shot.params?.title, ...(shot.params?.lines ?? []).map((l: any) => l.text), ...(Array.isArray(shot.card?.items) ? shot.card.items : [])].filter(Boolean).join(' ');
-        const text = `${cap?.cues?.[0]?.text ?? ''} ${cardText}`.trim() || String(shot.narration ?? '');
+        const shotText = `${cap?.cues?.[0]?.text ?? ''} ${cardText}`.trim() || String(shot.narration ?? '');
+        const text = String(body.query ?? '').trim() || shotText;
         try {
-          return json(res, 200, { candidates: await brollCandidates(text, 3), text });
+          const candidates = await brollCandidates(text, 3);
+          const top = candidates[0]?.cos ?? 0;
+          const second = candidates[1]?.cos ?? 0;
+          const confidence = top >= 0.45 && top - second >= 0.03 ? 'high' : top >= 0.35 ? 'medium' : 'low';
+          return json(res, 200, { candidates, text, shotText, confidence });
         } catch (e: any) {
           return json(res, 500, { code: 'BROLL_CANDIDATES_FAILED', error: String(e?.message ?? e).slice(0, 300) });
         }
