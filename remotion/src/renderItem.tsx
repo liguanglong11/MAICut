@@ -950,15 +950,15 @@ export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud
   const params = item?.params ?? {};
   switch (item?.kind) {
     case 'stat':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <Stat params={params} accent={accent} />;
     case 'bigword':
       return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'title':
       return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'compare':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <Compare params={params} accent={accent} />;
     case 'reveal':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <Reveal params={params} accent={accent} />;
     case 'chart':
       return <Chart params={params} accent={accent} />;
     case 'slide':
@@ -972,15 +972,15 @@ export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud
     case 'still_kenburns':
       return <StillKenBurns params={params} />;
     case 'datacard':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <DataCard params={params} accent={accent} />;
     case 'timeline':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <Timeline params={params} accent={accent} />;
     case 'formula':
       return <Formula params={params} accent={accent} />;
     case 'kinetic':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <Kinetic params={params} accent={accent} />;
     case 'bignews':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
+      return <BigNews params={params} accent={accent} />;
     case 'diagram':
       return <Diagram params={params} accent={accent} />;
     case 'fontspec':

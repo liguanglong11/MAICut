@@ -683,3 +683,24 @@ doc_32 副本命中 5 镜：
 - `docs/screenshots/real-timeline-mid.png`
 
 说明：reveal/timeline 在采样帧只看到首项，是组件逐项入场/播放头位置；不是只生成一项。
+
+
+## 40. 原生 Reveal/Timeline 恢复（2026-12-06）
+
+病：之前把 `stat/compare/reveal/datacard/timeline/kinetic/bignews` 都映射到 Card2，导致：
+- reveal 渲染成 list_line，不是逐条揭晓
+- timeline 渲染成 list_line，不是时间轴
+
+修：
+
+- Card2 只保留 `bigword/title/slide`
+- `stat/compare/reveal/datacard/timeline/kinetic/bignews` 恢复原生组件
+- 单帧验证：
+  - reveal 3 条依次点亮
+  - timeline 双节点 + 进度线
+
+帧证据：
+- `build/native-reveal.png`
+- `build/native-timeline.png`
+
+中段 720P 需按新渲染器复渲。
