@@ -801,13 +801,19 @@ function previewCardModel(s) {
   if (!s) return null;
   if (s.card?.layout) return s.card;
   const p = s.params ?? {};
-  if (s.kind === 'bigword') {
+  if (s.kind === 'bigword' || s.kind === 'kinetic') {
     const lines = (Array.isArray(p.lines) ? p.lines : []).map((l) => String(l?.text ?? '')).filter(Boolean);
     if (lines.length > 1) return { layout: 'list_line', title: lines[0], items: lines.slice(1) };
     return { layout: 'big_dark', title: lines[0] ?? String(p.title ?? '') };
   }
   if (s.kind === 'title') return { layout: 'big_dark', title: String(p.title ?? ''), sub: String(p.kicker ?? '') };
   if (s.kind === 'slide') return { layout: 'list_line', title: String(p.title ?? ''), items: (Array.isArray(p.items) ? p.items : []).map((it) => String(it?.title ?? it?.text ?? it ?? '')).filter(Boolean) };
+  if (s.kind === 'stat') return { layout: 'big_dark', title: String(p.title ?? ''), value: String(p.value ?? ''), sub: String(p.suffix ?? '') };
+  if (s.kind === 'compare') return { layout: 'vs_split', title: String(p.title ?? ''), leftLabel: String(p.left?.label ?? 'A'), left: String(p.left?.text ?? ''), rightLabel: String(p.right?.label ?? 'B'), right: String(p.right?.text ?? '') };
+  if (s.kind === 'datacard') return { layout: 'list_line', title: String(p.title ?? ''), items: (Array.isArray(p.items) ? p.items : []).map((it) => [it?.label, it?.value, it?.unit].filter(Boolean).join(' ')).filter(Boolean) };
+  if (s.kind === 'reveal') return { layout: 'list_line', title: String(p.title ?? ''), items: (Array.isArray(p.items) ? p.items : []).map((x) => String(x)).filter(Boolean) };
+  if (s.kind === 'timeline') return { layout: 'list_line', title: String(p.title ?? ''), items: (Array.isArray(p.items) ? p.items : []).map((it) => [it?.time, it?.label].filter(Boolean).join(' ')).filter(Boolean) };
+  if (s.kind === 'bignews') return { layout: 'paper_big', title: String(p.title ?? ''), value: String(p.time ?? ''), sub: String(p.kicker ?? '') };
   return null;
 }
 
@@ -815,10 +821,10 @@ function renderCard2Preview(s) {
   const card = previewCardModel(s);
   const el = $('#card');
   if (!card) return false;
-  el.className = `card card2 ${card.layout === 'list_line' ? 'list' : 'dark'}`;
+  el.className = `card card2 ${card.layout === 'list_line' ? 'list' : 'dark'} layout-${card.layout}`;
   const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const items = Array.isArray(card.items) ? card.items.filter(Boolean) : [];
-  el.innerHTML = `<div class="c2-inner">${card.kicker ? `<div class="c2-kicker">${esc(card.kicker)}</div>` : ''}${card.title ? `<div class="c2-title">${esc(card.title)}</div>` : ''}${card.value ? `<div class="c2-value">${esc(card.value)}</div>` : ''}${card.sub ? `<div class="c2-sub">${esc(card.sub)}</div>` : ''}${items.length ? `<div class="c2-items">${items.map((x, i) => `<div class="c2-item"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(x)}</span></div>`).join('')}</div>` : ''}</div>`;
+  el.innerHTML = `<div class="c2-inner">${card.kicker ? `<div class="c2-kicker">${esc(card.kicker)}</div>` : ''}${card.title ? `<div class="c2-title">${esc(card.title)}</div>` : ''}${card.value ? `<div class="c2-value">${esc(card.value)}</div>` : ''}${card.left || card.right ? `<div class="c2-split"><div><small>${esc(card.leftLabel || 'A')}</small><b>${esc(card.left || '')}</b></div><div><small>${esc(card.rightLabel || 'B')}</small><b>${esc(card.right || '')}</b></div></div>` : ''}${card.sub ? `<div class="c2-sub">${esc(card.sub)}</div>` : ''}${items.length ? `<div class="c2-items">${items.map((x, i) => `<div class="c2-item"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(x)}</span></div>`).join('')}</div>` : ''}</div>`;
   el.style.fontSize = '';
   el.style.color = '';
   return true;

@@ -339,6 +339,7 @@
 | 日期 | 变更 | 影响 |
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
+| 2026-12-06 | **Card2 12 版式选择器**：卡版式/卡动效写入 item.card；stat/compare/datacard/reveal/timeline/kinetic/bignews 自动映射 | 版式铺满 |
 | 2026-12-06 | **HUD + Card2 动效**：project.hud 项目级层（Film only）；编辑器 HUD 控件/预览；card.motion 五档 | 成片有角标/进度，卡可动 |
 | 2026-12-06 | **Card2 Web 预览同步**：bigword/title/slide 编辑器预览按 Card2 结构渲染，字号随舞台缩放 | 编辑所见接近成片 |
 | 2026-12-06 | **Card2 正式接入三型**：bigword/title/slide 自动映射原包 cards2；文档新增 card 字段；doc_1 真帧验证 | 卡版式升级 |

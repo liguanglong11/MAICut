@@ -368,3 +368,17 @@ body:not(.editor-body){min-height:100%;overflow:auto}
 .card2 .c2-value{font-size:clamp(34px,22cqw,90px)}
 .card2 .c2-sub{font-size:clamp(8px,3.4cqw,14px)}
 .card2 .c2-item{font-size:clamp(9px,4cqw,16px)}
+/* Card2 layout preview variants */
+.stage .card.card2.layout-paper_big,.stage .card.card2.layout-paper_note{background:rgba(242,236,224,.96);color:#1a1a1a}
+.card2.layout-paper_big .c2-title,.card2.layout-paper_note .c2-title{color:#b03a1a}
+.card2.layout-paper_big .c2-value,.card2.layout-paper_note .c2-item{color:#1a1a1a}
+.card2.layout-neon_block{background:#3dff7c;color:#0a0a0a}
+.card2.layout-neon_block .c2-title,.card2.layout-neon_block .c2-value{color:#0a0a0a}
+.card2.layout-vs_split{background:linear-gradient(180deg,rgba(0,0,0,.82) 50%,#3dff7c 50%)}
+.card2 .c2-split{display:flex;flex-direction:column;gap:6%;margin-top:7%}
+.card2 .c2-split div{display:flex;flex-direction:column;gap:2px}
+.card2 .c2-split small{font-size:clamp(8px,2.6cqw,12px);color:#9aa3ad}
+.card2 .c2-split b{font-size:clamp(14px,7cqw,28px);line-height:1.15}
+.card2.layout-vs_split .c2-split div:last-child b{color:#0a0a0a}
+.card2.layout-overlay_giant,.card2.layout-overlay_title,.card2.layout-overlay_tag{background:rgba(0,0,0,.18)}
+.card2.layout-overlay_giant .c2-title,.card2.layout-overlay_title .c2-title{color:#fff;text-shadow:0 2px 8px #000}

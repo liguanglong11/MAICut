@@ -240,3 +240,20 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
 - 真实文档 HUD 帧：`docs/screenshots/card2-hud.png`
 
 未启用：原包完整 HUD 变体、头像 HUD、HUD 四角避让全链路。
+
+
+## 15. 12 版式选择器与更多映射（2026-12-06）
+
+编辑器新增「卡版式」选择器（12 个 layout）和「卡动效」（5 档），写入 `item.card`。
+
+新增自动映射：
+
+- `stat` → `big_dark`
+- `compare` → `vs_split`
+- `datacard` → `list_line`
+- `reveal` → `list_line`
+- `timeline` → `list_line`
+- `kinetic` → `big_dark/list_line`
+- `bignews` → `paper_big`
+
+仍保留原渲染 fallback：`chart / formula / diagram / fontspec / wavespec / rhythm`。

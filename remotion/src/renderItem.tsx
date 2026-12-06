@@ -878,18 +878,31 @@ export const Rhythm: React.FC<{ params: Params; accent?: string }> = ({ params, 
 export function cardForItem(item: any): any | null {
   if (item?.card?.layout) return item.card;
   const p = item?.params ?? {};
-  if (item?.kind === 'bigword') {
+  if (item?.kind === 'bigword' || item?.kind === 'kinetic') {
     const lines = (Array.isArray(p.lines) ? p.lines : []).map((l: any) => String(l?.text ?? '')).filter(Boolean);
     if (lines.length > 1) return { layout: 'list_line', title: lines[0], items: lines.slice(1) };
     return { layout: 'big_dark', title: lines[0] ?? String(p.title ?? ''), sub: String(p.sub ?? '') };
   }
-  if (item?.kind === 'title') {
-    return { layout: 'big_dark', title: String(p.title ?? ''), sub: String(p.kicker ?? '') };
-  }
+  if (item?.kind === 'title') return { layout: 'big_dark', title: String(p.title ?? ''), sub: String(p.kicker ?? '') };
   if (item?.kind === 'slide') {
     const items = (Array.isArray(p.items) ? p.items : []).map((it: any) => String(it?.title ?? it?.text ?? it ?? '')).filter(Boolean);
     return { layout: 'list_line', title: String(p.title ?? ''), items };
   }
+  if (item?.kind === 'stat') return { layout: 'big_dark', title: String(p.title ?? ''), value: String(p.value ?? ''), sub: String(p.suffix ?? '') };
+  if (item?.kind === 'compare') return { layout: 'vs_split', title: String(p.title ?? ''), leftLabel: String(p.left?.label ?? 'A'), left: String(p.left?.text ?? ''), rightLabel: String(p.right?.label ?? 'B'), right: String(p.right?.text ?? '') };
+  if (item?.kind === 'datacard') {
+    const items = (Array.isArray(p.items) ? p.items : []).map((it: any) => [it?.label, it?.value, it?.unit].filter(Boolean).join(' ')).filter(Boolean);
+    return { layout: 'list_line', title: String(p.title ?? ''), items };
+  }
+  if (item?.kind === 'reveal') {
+    const items = (Array.isArray(p.items) ? p.items : []).map((x: any) => String(x)).filter(Boolean);
+    return { layout: 'list_line', title: String(p.title ?? ''), items };
+  }
+  if (item?.kind === 'timeline') {
+    const items = (Array.isArray(p.items) ? p.items : []).map((it: any) => [it?.time, it?.label].filter(Boolean).join(' ')).filter(Boolean);
+    return { layout: 'list_line', title: String(p.title ?? ''), items };
+  }
+  if (item?.kind === 'bignews') return { layout: 'paper_big', title: String(p.title ?? ''), value: String(p.time ?? ''), sub: String(p.kicker ?? '') };
   return null;
 }
 
@@ -904,15 +917,15 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
     case 'stat':
-      return <Stat params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'bigword':
       return <Card2Shot item={item} accent={accent} />;
     case 'title':
       return <Card2Shot item={item} accent={accent} />;
     case 'compare':
-      return <Compare params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'reveal':
-      return <Reveal params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'chart':
       return <Chart params={params} accent={accent} />;
     case 'slide':
@@ -926,15 +939,15 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
     case 'still_kenburns':
       return <StillKenBurns params={params} />;
     case 'datacard':
-      return <DataCard params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'timeline':
-      return <Timeline params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'formula':
       return <Formula params={params} accent={accent} />;
     case 'kinetic':
-      return <Kinetic params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'bignews':
-      return <BigNews params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'diagram':
       return <Diagram params={params} accent={accent} />;
     case 'fontspec':

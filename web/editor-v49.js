@@ -261,18 +261,31 @@
     const total = vTotal(); const pct = Math.max(0, Math.min(100, ((state.playhead || 0) / total) * 100));
     el.innerHTML = `<div class="ph-tl">${h.brand ? `<div>${escHud(h.brand)}</div>` : ''}${h.chapter ? `<div>// ${escHud(h.chapter)}</div>` : ''}</div><div class="ph-tr">${h.author ? `<div>${escHud(h.author)}</div>` : ''}<div>MOTION</div></div><div class="ph-bl">TC 00:00:00:00</div>${h.tag ? `<div class="ph-br">${escHud(h.tag)}</div>` : ''}${h.progress !== false ? `<div class="ph-bar" style="width:${pct}%"></div>` : ''}`;
   }
+  const CARD_KINDS = ['bigword', 'title', 'slide', 'stat', 'compare', 'datacard', 'reveal', 'timeline', 'kinetic', 'bignews'];
   function syncCardMotion() {
-    const el = document.querySelector('#vCardMotion'); if (!el) return;
+    const motion = document.querySelector('#vCardMotion');
+    const layout = document.querySelector('#vCardLayout');
     const s = state.selected;
-    const isCard = s && ['bigword', 'title', 'slide'].includes(s.kind);
-    el.disabled = !isCard;
-    el.value = String(s?.card?.motion ?? 'fade_up');
+    const isCard = s && CARD_KINDS.includes(s.kind);
+    if (motion) { motion.disabled = !isCard; motion.value = String(s?.card?.motion ?? 'fade_up'); }
+    if (layout) {
+      layout.disabled = !isCard;
+      const model = s ? previewCardModel(s) : null;
+      layout.value = String(s?.card?.layout ?? model?.layout ?? 'big_dark');
+    }
+  }
+  async function applyCardLayout(layout) {
+    const s = state.selected; if (!s || !CARD_KINDS.includes(s.kind)) return;
+    const idx = state.doc.items.findIndex((i) => i.id === s.id); if (idx < 0) return;
+    const model = previewCardModel(s) ?? {};
+    await vPatch([{ op: 'set', path: `/items/${idx}/card`, value: { ...model, layout, motion: s.card?.motion ?? 'fade_up' } }]);
   }
   async function applyCardMotion(motion) {
-    const s = state.selected; if (!s || !['bigword', 'title', 'slide'].includes(s.kind)) return;
+    const s = state.selected; if (!s || !CARD_KINDS.includes(s.kind)) return;
     const idx = state.doc.items.findIndex((i) => i.id === s.id); if (idx < 0) return;
-    const layout = s.card?.layout ?? (s.kind === 'slide' ? 'list_line' : s.kind === 'bigword' && (s.params?.lines?.length ?? 0) > 1 ? 'list_line' : 'big_dark');
-    await vPatch([{ op: 'set', path: `/items/${idx}/card`, value: { ...(s.card ?? {}), layout, motion } }]);
+    const model = previewCardModel(s) ?? {};
+    const layout = s.card?.layout ?? model.layout ?? 'big_dark';
+    await vPatch([{ op: 'set', path: `/items/${idx}/card`, value: { ...model, ...(s.card ?? {}), layout, motion } }]);
   }
 
   function syncV49() {
@@ -414,6 +427,7 @@
     $('#vHudStatus').textContent = '已关闭';
   });
   $('#vCardMotion')?.addEventListener('change', (e) => applyCardMotion(e.target.value));
+  $('#vCardLayout')?.addEventListener('change', (e) => applyCardLayout(e.target.value));
   $('#vFont')?.addEventListener('change', (e) => applyCueStyle({ font: e.target.value }));
   $$('.v-size').forEach((b) => b.addEventListener('click', () => { $$('.v-size').forEach((x) => x.classList.remove('on')); b.classList.add('on'); applyCueStyle({ sizePct: Number(b.dataset.size) }); }));
 
