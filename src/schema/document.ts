@@ -234,6 +234,8 @@ const CompositeItem = ItemBase.extend({
   params: z.record(z.unknown()).default({}),
   /** 手工编辑产生的覆盖值；折叠时写回，不破坏语义 */
   overrides: z.record(z.unknown()).optional(),
+  /** v49 重版式卡：layout/title/value/sub/items 等，优先于 params 自动映射 */
+  card: z.record(z.unknown()).optional(),
 });
 
 const VideoItem = ItemBase.extend({

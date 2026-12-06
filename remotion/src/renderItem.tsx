@@ -1,5 +1,6 @@
 import React from 'react';
 import { cardFontSize } from '../../src/render/layout';
+import { Card2 } from './vendor/cards2';
 import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 /**
@@ -873,13 +874,41 @@ export const Rhythm: React.FC<{ params: Params; accent?: string }> = ({ params, 
   );
 };
 
+/** v49 Card2 适配：bigword/title/slide 自动映射到原包 12 版式；item.card 显式优先。 */
+export function cardForItem(item: any): any | null {
+  if (item?.card?.layout) return item.card;
+  const p = item?.params ?? {};
+  if (item?.kind === 'bigword') {
+    const lines = (Array.isArray(p.lines) ? p.lines : []).map((l: any) => String(l?.text ?? '')).filter(Boolean);
+    if (lines.length > 1) return { layout: 'list_line', title: lines[0], items: lines.slice(1) };
+    return { layout: 'big_dark', title: lines[0] ?? String(p.title ?? ''), sub: String(p.sub ?? '') };
+  }
+  if (item?.kind === 'title') {
+    return { layout: 'big_dark', title: String(p.title ?? ''), sub: String(p.kicker ?? '') };
+  }
+  if (item?.kind === 'slide') {
+    const items = (Array.isArray(p.items) ? p.items : []).map((it: any) => String(it?.title ?? it?.text ?? it ?? '')).filter(Boolean);
+    return { layout: 'list_line', title: String(p.title ?? ''), items };
+  }
+  return null;
+}
+
+const Card2Shot: React.FC<{ item: any; accent?: string }> = ({ item, accent }) => {
+  const { fps } = useVideoConfig();
+  const card = cardForItem(item);
+  if (!card) return null;
+  return <Card2 shot={{ ...item, card }} fps={fps} accent={accent ?? '#3DFF7C'} />;
+};
+
 export function renderItem(item: any, accent?: string): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
     case 'stat':
       return <Stat params={params} accent={accent} />;
+    case 'bigword':
+      return <Card2Shot item={item} accent={accent} />;
     case 'title':
-      return <ChapterTitle params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'compare':
       return <Compare params={params} accent={accent} />;
     case 'reveal':
@@ -887,7 +916,7 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
     case 'chart':
       return <Chart params={params} accent={accent} />;
     case 'slide':
-      return <Slide params={params} accent={accent} />;
+      return <Card2Shot item={item} accent={accent} />;
     case 'broll':
       return <Broll params={params} />;
     case 'talking':
@@ -914,7 +943,6 @@ export function renderItem(item: any, accent?: string): React.ReactNode {
       return <WaveSpec params={params} accent={accent} />;
     case 'rhythm':
       return <Rhythm params={params} accent={accent} />;
-    case 'bigword':
     default:
       return <Bigword params={params} accent={accent} />;
   }

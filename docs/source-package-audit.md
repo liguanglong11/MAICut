@@ -201,3 +201,17 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
 结果：原包卡的层级（眉题/大数字/分隔线/副行）明显更完整；当前版只有单行大字。
 
 **尚未替换正式渲染器**，等 Martin 确认是否把 Card2 接入 `renderItem` / 文档卡字段。
+
+
+## 12. 正式链路接入：bigword / title / slide（2026-12-06）
+
+- 新增文档字段：`CompositeItem.card`（可选，显式 layout 优先）
+- `renderItem` 对 `bigword/title/slide` 自动映射：
+  - 多行 bigword → `list_line`
+  - 单行 bigword / title → `big_dark`
+  - slide → `list_line`
+- 显式 `item.card.layout` 优先于自动映射
+- 旧 `Bigword/ChapterTitle/Slide` 保留为 fallback
+- 真实 `doc_1` 第 30 帧验证：`docs/screenshots/card2-real-doc1.png`
+
+未启用：HUD、12 版式全量映射、fx 动效参数、正式预览同步。
