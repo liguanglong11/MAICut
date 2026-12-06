@@ -27,6 +27,7 @@ const BATCHES = ['broll_cloud_batch01', 'broll_cloud_batch02', 'broll_cloud_batc
 
 export async function loadCatalog(baseUrl = 'http://127.0.0.1:8899'): Promise<Catalog> {
   const items: CatalogItem[] = [];
+  const seen = new Set<string>();
   for (const b of BATCHES) {
     let j: any;
     try {
@@ -42,8 +43,11 @@ export async function loadCatalog(baseUrl = 'http://127.0.0.1:8899'): Promise<Ca
       const rawPath = String(it.path ?? `video/${it.filename}`);
       // manifest 里的 path 可能已带批次前缀，避免拼成 broll_cloud_batch01/broll_cloud_batch01/...
       const path = rawPath.startsWith(`${b}/`) ? rawPath.slice(b.length + 1) : rawPath;
+      let id = String(it.id ?? it.filename ?? `${b}-${items.length}`);
+      if (seen.has(id)) id = `${id}__${b}`;
+      seen.add(id);
       items.push({
-        id: String(it.id ?? it.filename ?? `${b}-${items.length}`),
+        id,
         url: `${baseUrl}/${b}/${path}`,
         topics: Array.isArray(it.topics) ? it.topics.map(String) : [],
         description: String(it.description ?? ''),

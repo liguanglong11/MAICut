@@ -324,3 +324,18 @@ vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` �
 - 截图：`docs/screenshots/preview-real-frame.png`
 
 注意：doc_1 的 t_bg 图片实际在 `remotion/public/still/`，之前黑底是旧单帧缓存与 `bgFill` 误覆盖共同导致；清缓存并修 hasBg 后已恢复。
+
+
+## 21. B-roll 索引可用性验收（2026-12-06）
+
+当前不再依赖原包 339 条旧向量；现有 catalog 已有 qwen 1024 维缓存。
+
+发现并修复：
+
+- catalog 149 条里有 4 个 ID 跨批次重复（`mx_39855/39857/4953/101370`）
+- 重复 ID 会让向量覆盖、usedIds 去重错误
+- `loadCatalog` 现在对重复 ID 追加批次后缀
+- `scripts/build-broll-cache.ts` 重建缓存：149/149
+- `scripts/eval-broll.ts` 30 条查询：组合策略 30/30
+
+结论：当前 B-roll 语义匹配可用；原包 339 条旧向量不需要接。
