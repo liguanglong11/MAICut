@@ -360,3 +360,14 @@ Martin 确认素材在 NAS，不在项目本地。
 - 8899 仍保留，作为非 NAS 环境和远程兜底
 
 注意：B-roll 插入仍只在 `talking/pip` 口播版式生效；`cards` 版式本来就不插 B-roll。
+
+
+## 23. 真实 talking + B-roll 验收（2026-12-06）
+
+- API 创建 `style=talking, broll=true`
+- 文档第 2 镜成功变成 `broll`
+- 落库文件：`assets/broll/a8fa3f94d0c46647.mp4`（3.1MB）
+- 反查 SHA1 前缀 = NAS `broll_cloud_batch01/video/mx_39856.mp4`
+- 抽帧：`docs/screenshots/nas-talking-broll.png`
+
+说明：该句命中为 `broll:weak:手/白纸`，属于弱词面兜底；NAS 链路通了，但素材相关性还需继续调。
