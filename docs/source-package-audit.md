@@ -296,3 +296,17 @@ vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` �
   - `gauge` 无 value/pct → `big_dark`
   - `paper_note` 少于 2 条 → `big_dark`
 - 注意：`cornerInset` 只对卡内 svg 图形生效；`vs_split` 顶部标题仍可能和 HUD 相撞，待后续做 HUD 文本避让。
+
+
+## 19. HUD × vs_split 安全区（2026-12-06）
+
+复现：`vs_split` 顶部标题与 HUD 左上品牌/章节重叠。
+
+修复：
+
+- `L_vs_split` 读取 `card.avoidCorners`
+- 有 HUD 时上半区整体下移 `0.075H`
+- 标题/左标签/左值同步下移，右半区不动
+- 真帧：`docs/screenshots/hud-vs-split-safe.png`
+
+未做：其他版式顶部文本的 HUD 避让（目前只有 vs_split 有顶部标题位）。

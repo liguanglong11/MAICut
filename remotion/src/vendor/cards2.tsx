@@ -702,6 +702,8 @@ const L_vs_split: React.FC<LArgs> = ({c, P, W, H, f, fps, dur, mo}) => {
      字号跟着画布走并设下限 30px：1920 竖版 56px、720 横版 30px，顶部净高 0.140H 都放得下。 */
   const title = String(c.title ?? '');
   const tFs = fitSize(title, W * 0.60, 56, 30);
+  /* HUD 安全区：四角 HUD 占用顶部时，整块上半区下移，避免标题压住品牌/章节。 */
+  const hudShift = c.avoidCorners ? H * 0.075 : 0;
   const ll = String(c.leftLabel ?? 'A');
   const lv = String(c.left ?? '');
   const rl = String(c.rightLabel ?? 'B');
@@ -714,16 +716,16 @@ const L_vs_split: React.FC<LArgs> = ({c, P, W, H, f, fps, dur, mo}) => {
     <AbsoluteFill style={{backgroundColor: 'transparent'}}>
       <Box x={0} y={0} w={W} h={H / 2 - 3} c="rgba(0,0,0,0.80)" />
       {title ? <>
-        <Box x={x} y={H * 0.030 + tFs * 0.18} w={Math.max(5, Math.round(tFs * 0.11))} h={tFs * 0.72} c={P.accent}
+        <Box x={x} y={H * 0.030 + hudShift + tFs * 0.18} w={Math.max(5, Math.round(tFs * 0.11))} h={tFs * 0.72} c={P.accent}
           anim={{opacity: f >= 2 ? 1 : 0}} />
-        <T t={title} fs={tFs} color={P.accent} x={x + Math.max(5, Math.round(tFs * 0.11)) + 18} y={H * 0.030}
+        <T t={title} fs={tFs} color={P.accent} x={x + Math.max(5, Math.round(tFs * 0.11)) + 18} y={H * 0.030 + hudShift}
           W={W} H={H} weight={700} anim={motionOf('fade_up', f, fps, 0.0, dur)} />
       </> : null}
       <Box x={0} y={H / 2 + 3} w={W} h={H / 2} c={P.accent} op={0.95} />
       <Box x={0} y={H / 2 - 3} w={W} h={6} c="rgba(255,255,255,0.9)" />
-      <T t={ll} fs={46} color="#9AA3AD" x={x} y={H * 0.140} W={W} H={H} weight={400}
+      <T t={ll} fs={46} color="#9AA3AD" x={x} y={H * 0.140 + hudShift} W={W} H={H} weight={400}
         anim={motionOf('fade_up', f, fps, 0.0, dur)} />
-      <T t={lv} fs={lf} color={P.ink} x={x} y={H * 0.195} W={W} H={H} weight={800}
+      <T t={lv} fs={lf} color={P.ink} x={x} y={H * 0.195 + hudShift} W={W} H={H} weight={800}
         anim={mo === 'roll' ? motionOf('fade_up', f, fps, 0.06, dur) : motionOf(mo, f, fps, 0.06, dur)} />
       <T t={rl} fs={46} color={onColor(P.accent) === '#0A0A0A' ? 'rgba(26,18,8,0.78)' : 'rgba(255,255,255,0.72)'} x={x} y={H * 0.575} W={W} H={H} weight={400}
         anim={motionOf('fade_up', f, fps, 0.46, dur)} />
