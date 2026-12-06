@@ -185,3 +185,11 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .preview-hud .ph-bar{position:absolute;left:0;top:0;height:2px;background:var(--grn)}
 .v49-page .look-grid .srow .inp{width:150px;background:var(--bg);border:1px solid var(--line2);border-radius:5px;color:var(--tx);padding:4px 6px;font:inherit;font-size:11px}
 @media(max-height:820px){.v49-page .preview-hud{font-size:7px}}
+/* B-roll 候选 */
+.v49-page .broll-cands{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.v49-page .broll-cand{display:flex;gap:7px;align-items:center;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.v49-page .broll-cand img{width:54px;height:72px;object-fit:cover;border-radius:4px;background:#111;flex:none}
+.v49-page .broll-cand .bc-main{flex:1;min-width:0}
+.v49-page .broll-cand b{display:block;font-size:10.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v49-page .broll-cand small{display:block;color:var(--tx3);font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.v49-page .broll-cand .btn{height:22px;min-height:22px;padding:0 7px;font-size:10px}

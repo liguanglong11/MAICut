@@ -1,0 +1,41 @@
+/** B-roll 候选：按语义排序，提供缩略图与“应用到 t_bg 背景层”。 */
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { loadCatalog } from '../assets/catalog.js';
+import { embed } from '../assets/embed.js';
+import { buildEmbeddings, semanticRank, type EmbeddingCache } from '../assets/semantic.js';
+import { expandText } from '../assets/synonyms.js';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+const FFMPEG = join(ROOT, 'bin/ffmpeg');
+const CACHE = join(ROOT, 'build/broll-embedding.json');
+const THUMBS = join(ROOT, 'build/broll-thumbs');
+
+export type Candidate = { id: string; topics: string[]; description: string; score: number; cos: number; thumb: string };
+
+export async function brollCandidates(text: string, limit = 3): Promise<Candidate[]> {
+  const cat = await loadCatalog();
+  let cache: EmbeddingCache;
+  if (existsSync(CACHE)) cache = JSON.parse(readFileSync(CACHE, 'utf8'));
+  else cache = await buildEmbeddings(cat.items);
+  const q = (await embed([expandText(text).expanded]))[0];
+  const hits = semanticRank(q, cat.items, cache, { text: expandText(text).expanded, wantPortrait: true, minCos: 0.25, topK: limit });
+  mkdirSync(THUMBS, { recursive: true });
+  return hits.map((h) => {
+    const safe = h.item.id.replace(/[^a-zA-Z0-9_.-]/g, '_');
+    const thumb = join(THUMBS, `${safe}.jpg`);
+    if (!existsSync(thumb) && h.item.localPath && existsSync(h.item.localPath)) {
+      try {
+        execFileSync(FFMPEG, ['-y', '-v', 'error', '-ss', '1', '-i', h.item.localPath, '-vf', 'scale=360:-2', '-frames:v', '1', '-q:v', '5', thumb], { timeout: 30_000 });
+      } catch { /* 缩略图失败不阻塞候选 */ }
+    }
+    return { id: h.item.id, topics: h.item.topics, description: h.item.description, score: h.score, cos: h.cos, thumb: `/api/broll/thumb/${encodeURIComponent(h.item.id)}` };
+  });
+}
+
+export function thumbFile(id: string): string | null {
+  const safe = id.replace(/[^a-zA-Z0-9_.-]/g, '_');
+  const f = join(THUMBS, `${safe}.jpg`);
+  return existsSync(f) ? f : null;
+}

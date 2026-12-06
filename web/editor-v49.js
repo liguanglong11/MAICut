@@ -288,6 +288,43 @@
     await vPatch([{ op: 'set', path: `/items/${idx}/card`, value: { ...model, ...(s.card ?? {}), layout, motion } }]);
   }
 
+  async function findBrollCandidates() {
+    const s = state.selected;
+    if (!s) return;
+    const st = document.querySelector('#vBrollStatus'); const box = document.querySelector('#vBrollList');
+    if (st) st.textContent = '匹配中…';
+    if (box) box.innerHTML = '';
+    try {
+      const r = await fetch(`/api/doc/${state.id}/broll/candidates`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: s.id }) });
+      const b = await r.json();
+      if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      const cs = b.candidates ?? [];
+      if (st) st.textContent = cs.length ? `${cs.length} 个候选` : '没有足够确定的候选';
+      for (const c of cs) {
+        const row = document.createElement('div'); row.className = 'broll-cand';
+        const img = document.createElement('img'); img.src = c.thumb; img.alt = '';
+        const main = document.createElement('div'); main.className = 'bc-main';
+        const b1 = document.createElement('b'); b1.textContent = (c.topics ?? []).slice(0, 3).join(' / ');
+        const sm = document.createElement('small'); sm.textContent = c.description || c.id;
+        const btn = document.createElement('button'); btn.className = 'btn pri sm'; btn.textContent = '用这个';
+        btn.onclick = async () => {
+          btn.disabled = true; btn.textContent = '插入中…';
+          try {
+            const ar = await fetch(`/api/doc/${state.id}/broll/apply`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: s.id, candidateId: c.id }) });
+            const ab = await ar.json();
+            if (!ar.ok) throw new Error(ab.error || `HTTP ${ar.status}`);
+            await loadDoc(state.id);
+            toast('B-roll 已插入背景层');
+          } catch (e) { toast(`插入失败：${e.message}`); btn.disabled = false; btn.textContent = '用这个'; }
+        };
+        main.append(b1, sm); row.append(img, main, btn); box?.appendChild(row);
+      }
+    } catch (e) {
+      if (st) st.textContent = `失败：${e.message}`;
+    }
+  }
+  document.querySelector('#vBrollFind')?.addEventListener('click', findBrollCandidates);
+
   function syncV49() {
     if (!state.doc) return;
     const list = shots();

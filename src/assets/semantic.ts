@@ -40,6 +40,33 @@ export async function buildEmbeddings(items: CatalogItem[], model = EMBED_MODEL)
 
 export type SemanticHit = { item: CatalogItem; score: number; cos: number; reasons: string[] };
 
+export function semanticRank(
+  queryVec: number[],
+  items: CatalogItem[],
+  cache: EmbeddingCache,
+  opts: { text?: string; usedIds?: Set<string>; wantPortrait?: boolean; minCos?: number; topK?: number } = {},
+): SemanticHit[] {
+  const minCos = opts.minCos ?? 0.25;
+  const text = opts.text ?? '';
+  const ranked: SemanticHit[] = [];
+  for (const it of items) {
+    const v = cache.items[it.id];
+    if (!v) continue;
+    const cos = cosine(queryVec, v);
+    if (cos < minCos) continue;
+    const reasons: string[] = [`cos:${cos.toFixed(3)}`];
+    let score = cos;
+    for (const t of it.topics) {
+      if (t.length >= 2 && text.includes(t)) { score += 0.12; reasons.push(`topic:${t}`); }
+    }
+    if (opts.wantPortrait && it.orientation === 'portrait') score += 0.02;
+    if (opts.usedIds?.has(it.id)) score -= 0.25;
+    ranked.push({ item: it, score, cos, reasons });
+  }
+  ranked.sort((a, b) => b.score - a.score);
+  return ranked.slice(0, opts.topK ?? 3);
+}
+
 export function semanticMatch(
   queryVec: number[],
   items: CatalogItem[],

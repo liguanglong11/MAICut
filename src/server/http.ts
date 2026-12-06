@@ -11,7 +11,7 @@
  * GET    /api/docs
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { createReadStream, createWriteStream, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameDoc, fingerprintsOf, type Entry } from './store.js';
@@ -56,6 +56,8 @@ import { ingestVideo } from '../ingest/video.js';
 import { ingestAudio } from '../ingest/audio.js';
 import { buildMixProject } from '../pipeline/mix.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
+import { brollCandidates, thumbFile } from '../broll/candidates.js';
+import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
 import { cancelJob, enqueueRender, getJob, jobFile, listJobs } from './render.js';
@@ -981,6 +983,60 @@ export function createApiServer(deps: ApiDeps = {}) {
         if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
         const g = checkDocument(e.doc);
         return json(res, 200, { id: e.id, version: e.version, blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount, hits: g.hits });
+      }
+
+      // B-roll 候选与缩略图
+      const mBrollThumb = path.match(/^\/api\/broll\/thumb\/(.+)$/);
+      if (mBrollThumb && req.method === 'GET') {
+        const f = thumbFile(decodeURIComponent(mBrollThumb[1]));
+        if (!f) return json(res, 404, { code: 'THUMB_NOT_FOUND', error: '缩略图不存在' });
+        res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=3600' });
+        return createReadStream(f).pipe(res);
+      }
+
+      const mBrollCand = path.match(/^\/api\/doc\/([^/]+)\/broll\/candidates$/);
+      if (mBrollCand && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mBrollCand[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const items = e.doc.items as any[];
+        const shot = items.find((i) => i.id === String(body.shotId ?? ''));
+        if (!shot) return json(res, 404, { code: 'SHOT_NOT_FOUND', error: '镜头不存在' });
+        const cap = items.find((i) => i.type === 'caption' && i.from === shot.from);
+        const cardText = [shot.params?.title, ...(shot.params?.lines ?? []).map((l: any) => l.text), ...(Array.isArray(shot.card?.items) ? shot.card.items : [])].filter(Boolean).join(' ');
+        const text = `${cap?.cues?.[0]?.text ?? ''} ${cardText}`.trim() || String(shot.narration ?? '');
+        try {
+          return json(res, 200, { candidates: await brollCandidates(text, 3), text });
+        } catch (e: any) {
+          return json(res, 500, { code: 'BROLL_CANDIDATES_FAILED', error: String(e?.message ?? e).slice(0, 300) });
+        }
+      }
+
+      const mBrollApply = path.match(/^\/api\/doc\/([^/]+)\/broll\/apply$/);
+      if (mBrollApply && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mBrollApply[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const shot = (e.doc.items as any[]).find((i) => i.id === String(body.shotId ?? ''));
+        if (!shot) return json(res, 404, { code: 'SHOT_NOT_FOUND', error: '镜头不存在' });
+        const cat = await loadCatalog();
+        const item = cat.items.find((x) => x.id === String(body.candidateId ?? ''));
+        if (!item?.localPath || !existsSync(item.localPath)) return json(res, 422, { code: 'BROLL_ASSET_MISSING', error: '候选素材不在 NAS 本地' });
+        try {
+          const put = putAssetFromFile(item.localPath, 'broll', 'mp4');
+          const aid = `broll_${String(item.id).replace(/[^a-zA-Z0-9_]/g, '_')}`;
+          const asset = { id: aid, hash: put.hash, type: 'video', url: put.src, durationSec: item.durationSec, width: item.width, height: item.height, orientation: item.orientation, mime: 'video/mp4', sizeBytes: put.sizeBytes, provenance: { source: 'library', aiGenerated: !!item.aiGeneratedLook } };
+          const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
+          const ops: any[] = [{ op: 'set', path: `/assets/${aid}`, value: asset }];
+          const idx = (e.doc.items as any[]).findIndex((i) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
+          if (idx >= 0) ops.push({ op: 'set', path: `/items/${idx}`, value: bg });
+          else ops.push({ op: 'append', path: '/items', value: bg });
+          if (!(e.doc.tracks as any[]).some((t) => t.id === 't_bg')) ops.push({ op: 'append', path: '/tracks', value: { id: 't_bg', type: 'video', z: 5, hidden: false, muted: true } });
+          const r = patchDoc(e.id, e.version, ops);
+          return json(res, 200, { version: r.version, assetId: aid, src: put.src, replaced: idx >= 0 });
+        } catch (err: any) {
+          return json(res, err?.http ?? 400, { code: err?.code ?? 'BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
       }
 
       const mDoc = path.match(/^\/api\/doc\/([^/]+)$/);

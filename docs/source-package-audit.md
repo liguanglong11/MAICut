@@ -384,3 +384,25 @@ Martin 确认素材在 NAS，不在项目本地。
 - 真实 `talking` 复跑：同一句不再插「手/白纸」，三镜均保持 talking
 
 代价：B-roll 数量会下降；这是“宁可少插，不插泛素材”的取舍。
+
+
+## 25. B-roll 候选选择（2026-12-06）
+
+新增：
+
+- `POST /api/doc/:id/broll/candidates` `{shotId}`
+  - 取该镜字幕 + 卡文
+  - 返回 3 条候选（id/topics/description/cos/thumb）
+- `GET /api/broll/thumb/:id`
+  - 从 NAS 本地素材 ffmpeg 抽 360px 缩略图，缓存到 `build/broll-thumbs`
+- `POST /api/doc/:id/broll/apply` `{shotId,candidateId}`
+  - NAS 文件 `putAssetFromFile`
+  - 以 `t_bg` 视频层插入，不把整镜改成 broll，卡和字幕保留
+  - 同 from 已有背景则替换
+- 编辑器控台新增「B-roll 候选」：找 3 个候选、缩略图、点「用这个」插入
+
+实测：
+
+- doc_1 复制后候选 3 条；
+- 应用 `mx_34486` 成功替换 t_bg；
+- 缩略图 200，JPEG 360×640。
