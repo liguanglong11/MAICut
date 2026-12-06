@@ -66,7 +66,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     if (within.length >= 2) {
       const items = within.map((x, i) => ({
         no: String(i + 1).padStart(2, '0'),
-        title: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).slice(0, 22),
+        title: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).replace(/[呃啊嗯哦]/g, '').slice(0, 22),
         desc: '',
       }));
       first.shot.kind = 'slide';
@@ -74,7 +74,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       first.shot.reason = 'planner:slide-group';
       dropCaption(first.from);
       changes.push({ shotId: first.shot.id, from: 'talking', to: 'slide', kind: 'slide', label: `跨句要点 ×${within.length}` });
-      within.slice(1).forEach((x) => grouped.add(x.shot.id));
+      within.forEach((x) => { if (x.shot.id !== first.shot.id) grouped.add(x.shot.id); });
     }
   }
   let converted = 0;

@@ -47,4 +47,15 @@ describe('planTalkingShots', () => {
     expect(shots[1].card).toBeUndefined();
     expect(changes).toHaveLength(1);
   });
+
+  it('乱序“第二个/第一个”归并时，不把已汇总镜重新加回叠卡', () => {
+    const { doc, changes } = planTalkingShots(docWith([
+      '第二个就是我们的流量赋能。',
+      '第一个就是我们免费送的门店设计。',
+    ]));
+    const shots = doc.items.filter((i: any) => i.type === 'composite');
+    expect(shots[0].kind).toBe('slide');
+    expect(shots[1].card).toBeUndefined();
+    expect(changes).toHaveLength(1);
+  });
 });
