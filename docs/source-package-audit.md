@@ -563,3 +563,26 @@ doc_32 副本实测 4 镜命中：
 样例：`docs/screenshots/planner-overlay-tag.png`
 
 边界：大数字仍会压脸；完整 plan.js 的镜头时长/卡片数量/LLM 语义判断还没迁。
+
+
+## 34. 排镜 v0.1：stat / title / 去重复字幕（2026-12-06）
+
+- 数字句从 overlay_giant 升级为 `stat` 切镜（doc_32 s3）
+- 主题句升级为 `title` 切镜（doc_32 s15）
+- 切镜时删除同 from 的 caption，避免卡文和字幕重复；音频轨不动
+- 继续保留 `overlay_tag` 给不换脸的主题/案例句
+- 主题词提炼：`传统行业`、`文旅行业`，去“呃/尤其是/着重要讲一下”
+
+doc_32 副本命中 5 镜：
+
+| 镜 | 结果 |
+|---|---|
+| s3 | stat：35岁 / 40岁 |
+| s10 | talking + overlay_tag：案例 / 00后 |
+| s14 | talking + overlay_tag：传统行业 |
+| s15 | title：重点 / 文旅行业 |
+| s16 | talking + overlay_tag：文旅行业 |
+
+样例：`docs/screenshots/planner-contact.png`
+
+边界：stat/title 正在替换整镜，会暂时没有人脸；这是源码“内容镜型”的取舍，不是 bug。完整 plan.js 的时长/卡数/LLM 语义规则仍未迁。
