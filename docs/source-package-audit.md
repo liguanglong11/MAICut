@@ -704,3 +704,18 @@ doc_32 副本命中 5 镜：
 - `build/native-timeline.png`
 
 中段 720P 需按新渲染器复渲。
+
+
+## 41. 中段 720P 原生卡片成片（2026-12-06）
+
+- 中段 38–78s，39.27s / 720×1280 / 35.8MB
+- HUD 开
+- s6 原生 `reveal`：3 条依次点亮
+- s8 原生 `timeline`：半年/半年双节点
+- 响度 -14.05 LUFS
+- 成片：`build/jobs/job_3.mp4`
+- 证据：
+  - `docs/screenshots/final-reveal-mid.png`
+  - `docs/screenshots/final-timeline-mid.png`
+
+说明：timeline 标签仍是旧 doc 参数“然后休 / 挣的钱”；代码已修标签，但这条成片未再复渲。
