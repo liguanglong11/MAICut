@@ -96,4 +96,16 @@ describe('planTalkingShots', () => {
     expect(shots[texts.length - 2].kind).toBe('datacard');
     expect(shots[texts.length - 1].kind).toBe('talking');
   });
+
+  it('要点组附近出现“维度”时生成 diagram', () => {
+    const { doc } = planTalkingShots(docWith([
+      '第二个就是气候。',
+      '第三个就是商场对立。',
+      '第四个就是配套少。',
+      '这个赋能总共四个维度来体现。',
+    ]));
+    const shot = doc.items.find((i: any) => i.type === 'composite');
+    expect(shot.kind).toBe('diagram');
+    expect(shot.params.nodes).toHaveLength(3);
+  });
 });

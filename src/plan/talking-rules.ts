@@ -82,14 +82,21 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
         title: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).replace(/[呃啊嗯哦]/g, '').slice(0, 22),
         desc: '',
       }));
-      const reveal = within.length >= 3;
-      first.shot.kind = reveal ? 'reveal' : 'slide';
-      first.shot.params = reveal
-        ? { title: '要点', items: items.map((x) => x.title), staggerSec: 0.45 }
-        : { title: '要点', items };
-      first.shot.reason = reveal ? 'planner:reveal-group' : 'planner:slide-group';
+      const context = doc.items
+        .filter((c: any) => c.type === 'caption' && c.from >= first.from && c.from <= first.from + 45 * (doc.project?.fps ?? 30))
+        .map((c: any) => String(c.cues?.[0]?.text ?? ''))
+        .join(' ');
+      const diagram = /维度|要素|结构|组成/.test(context);
+      const reveal = !diagram && within.length >= 3;
+      first.shot.kind = diagram ? 'diagram' : reveal ? 'reveal' : 'slide';
+      first.shot.params = diagram
+        ? { title: '结构', center: '四个维度', nodes: items.map((x) => ({ label: x.title, desc: '' })) }
+        : reveal
+          ? { title: '要点', items: items.map((x) => x.title), staggerSec: 0.45 }
+          : { title: '要点', items };
+      first.shot.reason = diagram ? 'planner:diagram-group' : reveal ? 'planner:reveal-group' : 'planner:slide-group';
       dropCaption(first.from);
-      changes.push({ shotId: first.shot.id, from: 'talking', to: reveal ? 'reveal' : 'slide', kind: reveal ? 'reveal' : 'slide', label: `跨句要点 ×${within.length}` });
+      changes.push({ shotId: first.shot.id, from: 'talking', to: diagram ? 'diagram' : reveal ? 'reveal' : 'slide', kind: diagram ? 'diagram' : reveal ? 'reveal' : 'slide', label: `跨句要点 ×${within.length}` });
       within.forEach((x) => { if (x.shot.id !== first.shot.id) grouped.add(x.shot.id); });
       }
     }
