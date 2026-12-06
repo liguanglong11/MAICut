@@ -33,7 +33,7 @@ export type RenderJob = {
 };
 
 const jobs = new Map<string, RenderJob>();
-type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number };
+type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number; film?: boolean };
 const queue: QueueItem[] = [];
 let running = false;
 let currentJobId: string | null = null;
@@ -81,7 +81,9 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
   }
   const docPath = join(JOBS, `${id}.json`);
   writeFileSync(docPath, JSON.stringify(doc, null, 2));
-  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale });
+  /** HUD 只在 Film 合成层存在；ShotClip 不含 HUD。启用 HUD 的项目必须整片渲染。 */
+  const film = !!(doc as any)?.project?.hud?.on;
+  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film });
   void pump();
   return job;
 }
@@ -120,20 +122,17 @@ async function pump() {
   if (!item) return;
   running = true;
   currentJobId = item.id;
-  const { id, docPath, voDir, withoutCaptions, scale } = item;
+  const { id, docPath, voDir, withoutCaptions, scale, film } = item;
   const job = jobs.get(id)!;
   job.status = 'rendering';
   job.startedAt = new Date().toISOString();
   job.stages[0].state = 'running';
-  job.stages[0].detail = '计算指纹 / 查缓存';
+  job.stages[0].detail = film ? '整片渲染（HUD）' : '计算指纹 / 查缓存';
 
   const outFile = join(JOBS, `${id}.mp4`);
-  const args = [
-    'remotion/scripts/render-incremental.ts',
-    '--doc', docPath,
-    '--out', outFile,
-    '--cache', join(ROOT, 'build/cache'),
-  ];
+  const args = film
+    ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', outFile]
+    : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', outFile, '--cache', join(ROOT, 'build/cache')];
   if (voDir) args.push('--vo', voDir);
   if (withoutCaptions) args.push('--no-captions');
   if (scale && scale !== 1) args.push('--scale', String(scale));
