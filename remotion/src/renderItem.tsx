@@ -910,7 +910,11 @@ const Card2Shot: React.FC<{ item: any; accent?: string }> = ({ item, accent }) =
   const { fps } = useVideoConfig();
   const card = cardForItem(item);
   if (!card) return null;
-  return <Card2 shot={{ ...item, card }} fps={fps} accent={accent ?? '#3DFF7C'} />;
+  const darkFull = ['big_dark', 'list_line', 'quote_dark', 'gauge', 'collage'].includes(String(card.layout));
+  const withBg = (darkFull && !item?.img && card.bgFill === undefined)
+    ? { ...card, bgFill: true, sub: card.sub || item?.params?.sub || '' }
+    : card;
+  return <Card2 shot={{ ...item, card: withBg }} fps={fps} accent={accent ?? '#3DFF7C'} />;
 };
 
 export function renderItem(item: any, accent?: string): React.ReactNode {

@@ -274,3 +274,13 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
   - `paper_note` 的便签条颜色/对比度依赖 palette，当前默认色可读；
   - `neon_block` 大面积荧光色，适合短促强调，不适合连续镜。
 - 未做：真实视频背景、字幕带让位、像素级对比。
+
+
+## 17. 暗色卡无背景修复（2026-12-06）
+
+- `Card2Shot` 对 `big_dark/list_line/quote_dark/gauge/collage` 且无 `item.img` 的卡自动置 `card.bgFill=true`
+- 启用原包 `BgDeco` 暗舞台装饰（暖深底/柔光/底部几何/斜纹/底沿）
+- 移除 vendor 对缺失素材 `assets/backgrounds/noise-grain.png` 的依赖；斜纹保留，颗粒层暂缺
+- 真帧：`docs/screenshots/card2-bgfill.png`
+
+vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` 内容或 palette 调节。

@@ -566,8 +566,6 @@ const BgDeco: React.FC<{c: any; P: any; W: number; H: number; f: number; fps: nu
         比再加一层光更有效 —— 光会让画面发灰，纹理不会。斜纹用 CSS 画（零素材），颗粒用现成 noise-grain。 */}
     <AbsoluteFill style={{background:
       'repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 7px)'}} />
-    <Img src={staticFile('assets/backgrounds/noise-grain.png')}
-      style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.05}} />
     {/* ⑤ 底沿渐深：把底边压住，让③不「悬在半空」 */}
     <AbsoluteFill style={{background:
       'linear-gradient(180deg, rgba(0,0,0,0) 54%, rgba(0,0,0,0.28) 84%, rgba(0,0,0,0.52) 100%)'}} />

@@ -339,6 +339,7 @@
 | 日期 | 变更 | 影响 |
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
+| 2026-12-06 | **暗色卡无背景修复**：无图 big_dark/list_line/quote_dark/gauge/collage 自动 bgFill 暗舞台；移除缺失 grain 依赖 | 卡不再空黑 |
 | 2026-12-06 | **Card2 12 版式验收**：12/12 出帧，联系表归档；发现无背景空黑、vs_split 空块、overlay_tag 偏小等 | 版式可用，按场景使用 |
 | 2026-12-06 | **Card2 12 版式选择器**：卡版式/卡动效写入 item.card；stat/compare/datacard/reveal/timeline/kinetic/bignews 自动映射 | 版式铺满 |
 | 2026-12-06 | **HUD + Card2 动效**：project.hud 项目级层（Film only）；编辑器 HUD 控件/预览；card.motion 五档 | 成片有角标/进度，卡可动 |
