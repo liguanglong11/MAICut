@@ -1,0 +1,136 @@
+# 源码包 ↔ 当前实现 ↔ v49 前端 三方审计
+
+> 2026-12-06 · 依据：`下载源包/`、`/tmp/coze_dl/src`、当前 `src/`、`remotion/`、`web/`、`frontend/`
+> 目的：确认哪些是参考、哪些是重写、哪些原包已有但当前没接，避免继续凭空补功能。
+
+## 0. 结论
+
+1. **源码包确实存在，而且包含后端/渲染器/拆片工具**，不是只有前端原型。
+2. 当前 `src/` 是另一套实现，不是原包 `02_线上服务/render_probe/server.js` 的直接移植。
+3. 最近 UI 工作主要参考 `frontend/` v49 静态页；对 `下载源包/` 的复用很有限。
+4. 原包能力明显大于当前实现；但原包自身也有已记录的成片质量问题，不能盲目全量迁。
+
+## 1. 资产盘点
+
+| 目录 | 文件数 | 内容 |
+|---|---:|---|
+| `下载源包/01_渲染器/` | 182 | `rs_build`：原 Remotion 渲染器、`plan.js` 278KB、`qc.js` 138KB、18 种镜型、cards2、fx、HUD、pip |
+| `下载源包/02_线上服务/` | 244 | `render_probe`：原线上服务、B-roll 索引/匹配、任务队列、素材/配方 |
+| `下载源包/03_拆片/` | 381 | 拆片方法论、DNA、打标、ASR、人脸/深度、overlay/SFX planner |
+| `下载源包/05_设计/` | 83 | 设计稿、mix 页、look 行、M8 建议区 |
+| `下载源包/07_运维/` | 42 | 体检、发版单、诊断、容量 |
+| 当前 `src/` | 153 | 我们重写的服务/管线/测试 |
+| 当前 `remotion/` | 10 | 简化渲染器 |
+| `frontend/` | 38 | v49 18 页静态 UI 原型 |
+
+## 2. 原包已有、当前没接的能力
+
+### 2.1 线上服务 API
+
+原 `server.js` 中可见的关键路由（节选）：
+
+| 域 | 原包路由 | 当前 |
+|---|---|---|
+| B-roll 索引 | `/api/broll/index|commit|keys|keywords|match|normalize|purge|put|retire|thumb|thumbs` | 只有 `/api/broll` 只读目录 + 简化匹配；无入库/退役/关键帧 |
+| Look/LUT | `/api/looks`、`/api/look/apply`、`lut.js` | 当前只有 exposure/contrast/saturation 字段，无 LUT 预设/应用 |
+| 动效 | `/api/motion/schema`、motion-guard/wire | 当前无动效 API/字段入口 |
+| 混剪 | `/api/montage/plan`、`/api/montage/transitions` | 当前只有 mix v1（选片/入出点/音量），无转场/自动编排 |
+| 数字人 | `/api/avatar/premake`、`selftest`、`avatars/upload|video/chunk|finish`、`avatars/voice`、`/api/voices`、`/api/tts/preview` | 当前只有 plan/generate + lipsync providers；无 premake/自检/音色克隆/试听 |
+| 文案 | `/api/copy/classify`、`/api/copy/optimize` | 当前无 |
+| 项目/回收站/备份 | `/api/projects`、`/api/projects/recycle`、`/api/backup/*` | 当前只有文档 CRUD，无项目级/回收站/备份 UI |
+| 媒体上传 | `/api/upload/precheck`、`/api/media/chunk`、`finish`、`status` | 当前直接整文件上传 |
+| 生成/构建 | `/api/gen`、`gen/status`、`build`、`build/status` | 当前是 render jobs；没有 gen/L2 分层 |
+| 拆片库 | `/library`、`/library/add|list|remove|retag|update` | 当前只有 `/api/broll` + `/library.html` v1 分析页 |
+| 素材 | `/api/broll` 的向量索引/缩略图/提交 | 当前有 assets/catalog/embedding，但没有完整索引维护 |
+
+### 2.2 渲染器
+
+| 能力 | 原包 | 当前 |
+|---|---|---|
+| 镜型 | `kind-render.tsx` 完整 18 种 | `renderItem.tsx` 约 20 个简化组件 |
+| 卡版式 | `cards2.tsx` 12 种 + 自适应 | 无 cards2，简化卡片 |
+| 动效 | `fx.ts` 13 种、motion schema/guard | 无 |
+| 四角 HUD | `components.tsx` + `cornerInset.ts` | 无 |
+| 持续层/重叠 | `persistent.tsx`、layers | 无 |
+| 口播小窗 | `pip.tsx` | 有简化 `Pip` |
+| 逐词/beat | `wordbeat.tsx`、`subband.ts` | 有简化字幕，无逐词 beat |
+| 转场 | `transitions-extra.tsx` | 有基础 `transitions.tsx` |
+| 镜内音效/音量 | `shot-sfx.ts`、`shot-vol.ts` | 无 |
+| 横屏版式 | `landscape-grid.ts` | 无 |
+| QC | `qc.js` 138KB | 简化 QC |
+
+**判断**：当前渲染器是“能出片的最小实现”，不是原渲染器的移植版；原包的版式/HUD/动效/逐词能力没有系统搬过来。
+
+### 2.3 拆片
+
+原包 `03_拆片` 有 381 个文件：方法论、DNA、打标、ASR、人脸/深度、overlay/SFX planner、拆片报告。
+
+当前 `/library.html` 只是：
+
+- 上传参考视频
+- 复用导入/ASR
+- 展示逐镜/时长/字幕
+
+**差距**：没有原包的模板/DNA/结构分析/打标/配方产出。
+
+## 3. 当前实现与原包行为不一致
+
+1. **渲染默认风格**：当前 v49 UI 是黑绿卡；原包 cards2/fx/HUD 是另一套更重的版式系统，二者没有对齐。
+2. **Look**：当前只有基础三参数；原包有 LUT 预设与 `look/apply`。
+3. **B-roll**：当前匹配是 catalog/embedding 简化；原包有索引/向量/提交/退役/关键帧。
+4. **数字人**：当前只有选择性口型；原包有 premake、自检、人像视频分片、音色克隆、TTS 试听。
+5. **混剪**：当前 mix v1 只做拼接；原包 montage 有转场/自动编排。
+6. **项目管理**：当前没有回收站/项目级备份；原包有。
+7. **上传**：当前整文件；原包有 precheck/chunk/status。
+8. **前端页面**：当前 10 个真实路由；v49 原型 18 页，`script/design/digital/admin-*` 没有对应真实页。
+
+## 4. 原包已知问题（不要盲目迁）
+
+来自原包自己的 `07_运维/v7成片逐帧体检_20261202.md`：
+
+- B-roll 选材命中率低（报告写 1.7%，后续有改善但仍低）；
+- 卡文案直接截口播，出现「这一镜的要点 / 看完就懂」；
+- 卡与字幕重复；
+- 版式大片空白、HUD/小窗冲突；
+- 音频层未混音：响度低、静音段、0.1s 内 20dB 硬切；
+- 字幕字号偏小；
+- 原包 `功能完成度清单` 也明确：口播画面/数字人/音色克隆等链路当时并未真正走通。
+
+**结论**：原包适合参考架构/接口/版式/工具，不适合当“已完成后端”整体覆盖当前实现。
+
+## 5. 建议迁移顺序
+
+### P0：先对表，不要先写代码
+
+1. 建立**页面级**对照：v49 18 页 ↔ 当前 10 路由 ↔ 原包 `05_设计`；
+2. 建立**能力级**对照：原包 API ↔ 当前 API，标“可直接迁 / 需适配 / 原包本身有问题”；
+3. 先选一条垂直链做试点，不要同时搬 B-roll、动效、数字人。
+
+### P1：优先考虑复用
+
+- 原包 **cards2/fx/HUD/persistent**：若当前版式质量不足，优先评估移植；
+- 原包 **B-roll 索引/向量匹配**：与当前 assets/embedding 对照；
+- 原包 **montage plan/transitions**：补当前 mix v1；
+- 原包 **look/LUT**：补当前 Look；
+- 原包 **media chunk/precheck**：大文件上传稳定性。
+
+### P2：谨慎
+
+- 原包数字人/音色克隆：链路多、外部依赖多，先确认当前 API key/供应商；
+- 原包拆片 DNA/配方：先明确产品目标，不要直接搬 381 个工具；
+- 原包 QC/判据：可借鉴指标，但原包自己也存在“只报不拦”。
+
+## 6. 当前 UI 的定位
+
+- `frontend/` v49：**视觉/交互参考 + 编辑器 CSS 直接复用**；
+- 当前 `web/`：按真实 API 适配的 10 个路由；
+- 原包 `01/02`：**尚未成为当前 UI 的后端基线**。
+
+## 7. 待确认
+
+1. 是否以原包 `02_线上服务/server.js` 为权威，而不是当前 `src/`？
+2. 是否接受原包的重版式/动效方向，还是保持现在 v49 黑绿简洁风？
+3. 是否要迁原包数字人/音色克隆链路？
+4. 原包 B-roll 索引数据（`data/broll_vec_i8.json`）是否可用，还是必须重建？
+
+以上四项确认后，才能决定“搬原包”还是“继续当前实现 + 选择性参考”。
