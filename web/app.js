@@ -797,6 +797,33 @@ function selectedAudioItem() {
   return (state.doc?.items ?? []).find((i) => i.id === state.selectedAudio && i.type === 'audio');
 }
 
+function previewCardModel(s) {
+  if (!s) return null;
+  if (s.card?.layout) return s.card;
+  const p = s.params ?? {};
+  if (s.kind === 'bigword') {
+    const lines = (Array.isArray(p.lines) ? p.lines : []).map((l) => String(l?.text ?? '')).filter(Boolean);
+    if (lines.length > 1) return { layout: 'list_line', title: lines[0], items: lines.slice(1) };
+    return { layout: 'big_dark', title: lines[0] ?? String(p.title ?? '') };
+  }
+  if (s.kind === 'title') return { layout: 'big_dark', title: String(p.title ?? ''), sub: String(p.kicker ?? '') };
+  if (s.kind === 'slide') return { layout: 'list_line', title: String(p.title ?? ''), items: (Array.isArray(p.items) ? p.items : []).map((it) => String(it?.title ?? it?.text ?? it ?? '')).filter(Boolean) };
+  return null;
+}
+
+function renderCard2Preview(s) {
+  const card = previewCardModel(s);
+  const el = $('#card');
+  if (!card) return false;
+  el.className = `card card2 ${card.layout === 'list_line' ? 'list' : 'dark'}`;
+  const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const items = Array.isArray(card.items) ? card.items.filter(Boolean) : [];
+  el.innerHTML = `<div class="c2-inner">${card.kicker ? `<div class="c2-kicker">${esc(card.kicker)}</div>` : ''}${card.title ? `<div class="c2-title">${esc(card.title)}</div>` : ''}${card.value ? `<div class="c2-value">${esc(card.value)}</div>` : ''}${card.sub ? `<div class="c2-sub">${esc(card.sub)}</div>` : ''}${items.length ? `<div class="c2-items">${items.map((x, i) => `<div class="c2-item"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(x)}</span></div>`).join('')}</div>` : ''}</div>`;
+  el.style.fontSize = '';
+  el.style.color = '';
+  return true;
+}
+
 function selectShot(s, opts = {}) {
   const rf = $('#realFrame');
   if (rf) rf.style.display = 'none';
@@ -837,14 +864,19 @@ function selectShot(s, opts = {}) {
     return;
   }
 
-  const text = cardText(s);
-  const lines = text ? 1 : 0;
-  const S = Math.min(p.width, p.height);
-  const land = p.width > p.height;
-  const sizePx = lines === 0 ? 0 : S * (land ? 0.155 : 0.13) * (stage.clientWidth / p.width);
-  $('#card').textContent = text;
-  $('#card').style.fontSize = `${sizePx * 0.92}px`;
-  $('#card').style.color = s.params?.lines?.[1]?.color === 'accent' ? '#3DFF7C' : '#F5F5F3';
+  const cardEl = $('#card');
+  cardEl.className = 'card';
+  cardEl.innerHTML = '';
+  if (!renderCard2Preview(s)) {
+    const text = cardText(s);
+    const lines = text ? 1 : 0;
+    const S = Math.min(p.width, p.height);
+    const land = p.width > p.height;
+    const sizePx = lines === 0 ? 0 : S * (land ? 0.155 : 0.13) * (stage.clientWidth / p.width);
+    cardEl.textContent = text;
+    cardEl.style.fontSize = `${sizePx * 0.92}px`;
+    cardEl.style.color = s.params?.lines?.[1]?.color === 'accent' ? '#3DFF7C' : '#F5F5F3';
+  }
 
   // 预览背景：优先用同镜的 B-roll 静帧
   const bgItem = (state.doc.items ?? []).find((i) => (i.type === 'image' || i.type === 'video') && i.from === s.from && i.src);

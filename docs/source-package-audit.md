@@ -215,3 +215,16 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
 - 真实 `doc_1` 第 30 帧验证：`docs/screenshots/card2-real-doc1.png`
 
 未启用：HUD、12 版式全量映射、fx 动效参数、正式预览同步。
+
+
+## 13. Web 预览同步（2026-12-06）
+
+`web/app.js` 的 `selectShot` 预览已对 `bigword/title/slide` 使用 Card2 结构：
+
+- 单行 bigword / title → `big_dark` HTML 预览
+- 多行 bigword / slide → `list_line` HTML 预览
+- 字号按舞台宽度（container query）缩放，不再用 vw
+- `#card` 层级提到真实帧上方；字幕保持在最上
+- 旧非 Card2 镜型继续走原预览
+
+截图：`docs/screenshots/card2-preview-web.png`
