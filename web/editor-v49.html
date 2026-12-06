@@ -79,6 +79,7 @@
           <div id="bg" class="bg"></div>
           <div id="card" class="card"></div>
           <div id="sub" class="sub"></div>
+          <div id="previewHud" class="preview-hud" hidden></div>
         </div>
       </div>
     </div>
@@ -101,6 +102,7 @@
         <div class="fld"><span class="fk">素材</span><div class="fv"><div class="thumbs" id="vMatThumbs"><img id="vMatThumb" alt="当前画面" onerror="this.style.display='none'"></div><span id="vMat" class="v-mat">—</span><a class="btn gh sm" id="vMatPick" href="/materials.html">素材池</a></div></div>
         <div class="fld"><span class="fk">镜型</span><div class="fv" style="display:block"><select id="vKind" class="inp"></select><div id="vKindHint" class="hint">只改这一镜 · 出片按这个形态走</div></div></div>
         <div class="fld"><span class="fk">字体</span><div class="fv"><select id="vFont" class="inp" style="max-width:170px"><option value="CnBlack">黑体</option><option value="SourceHanSans">思源黑体</option><option value="SourceHanSerif">思源宋体</option><option value="Inter">Inter</option><option value="system">系统字体</option></select></div></div>
+        <div class="fld"><span class="fk">卡动效</span><div class="fv"><select id="vCardMotion" class="inp" style="max-width:170px"><option value="fade_up">上浮淡入</option><option value="slide_left">左滑</option><option value="pop">弹出</option><option value="roll">数字滚动</option><option value="wipe">擦除</option></select></div></div>
         <div class="fld"><span class="fk">字号 / 位置</span><div class="fv"><button class="chip v-size" data-size="0.05" type="button">小</button><button class="chip v-size" data-size="0.065" type="button">中</button><button class="chip on v-size" data-size="0.095" type="button">大</button><span style="width:8px"></span><button class="chip on" type="button">底部</button><button class="chip" type="button" disabled>居中</button><span class="soonTag">位置即将支持</span></div></div>
         <div class="fld" style="align-items:flex-start"><span class="fk">字幕文案</span><div class="fv"><input class="inp" id="vSub" placeholder="选中口播镜后可改字幕"></div></div>
         <div class="fld" style="align-items:flex-start"><span class="fk">字幕</span><div class="fv cuebox" style="display:block"><div class="mut" id="vCueMut" style="margin-bottom:4px">—</div><div id="vCues"></div></div></div>
@@ -182,6 +184,16 @@
         <label>羽化<input id="vMaskFeather" type="number" min="0" max="0.5" step="0.01" value="0"></label>
       </div>
       <div class="look-actions"><button id="vMaskApply" class="btn pri sm" type="button">应用蒙版</button><button id="vMaskClear" class="btn gh sm" type="button">清除</button><span id="vMaskStatus" class="hint"></span></div>
+    </div>
+    <div class="chd"><h2>HUD</h2><span class="hint" id="vHudHint">项目级；默认关</span></div>
+    <div class="look-grid">
+      <label class="srow"><span>启用</span><input id="vHudOn" type="checkbox"></label>
+      <label class="srow"><span>品牌</span><input id="vHudBrand" class="inp" placeholder="MAICut"></label>
+      <label class="srow"><span>作者</span><input id="vHudAuthor" class="inp" placeholder="Martin"></label>
+      <label class="srow"><span>章节</span><input id="vHudChapter" class="inp" placeholder="可选"></label>
+      <label class="srow"><span>角标</span><input id="vHudTag" class="inp" placeholder="可选"></label>
+      <label class="srow"><span>进度条</span><input id="vHudProgress" type="checkbox" checked></label>
+      <div class="look-actions"><button id="vHudApply" class="btn pri sm" type="button">应用 HUD</button><button id="vHudClear" class="btn gh sm" type="button">关闭</button><span id="vHudStatus" class="hint"></span></div>
     </div>
     <div class="chd"><h2>转写</h2><span class="hint" id="trHint"></span></div>
     <div id="transcript"></div>

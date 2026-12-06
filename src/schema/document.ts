@@ -117,6 +117,16 @@ export const AvatarConfig = z.object({
   policy: AvatarPolicy.optional(),
 });
 
+export const Hud = z.object({
+  on: z.boolean().default(true),
+  brand: z.string().optional(),
+  author: z.string().optional(),
+  chapter: z.string().optional(),
+  tag: z.string().optional(),
+  progress: z.boolean().default(true),
+  avatar: z.string().optional(),
+});
+
 export const Project = z
   .object({
     aspect: Aspect,
@@ -130,6 +140,8 @@ export const Project = z
     look: Look.optional(),
     /** 选择性数字人模板配置 */
     avatar: AvatarConfig.optional(),
+    /** 项目级 HUD（可选；默认不启用） */
+    hud: Hud.optional(),
   })
   .superRefine((p, ctx) => {
     const portrait = p.aspect === '9:16' || p.aspect === '4:5';

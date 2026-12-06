@@ -246,6 +246,35 @@
     await vPatch([{ op: 'set', path: `/items/${capIdx}/cues/0/style`, value: { ...cur, ...patch } }]);
   }
 
+
+  const escHud = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function syncHud() {
+    const h = state.doc?.project?.hud ?? {};
+    const on = !!h.on;
+    const set = (id, v, prop = 'value') => { const el = document.querySelector(id); if (el) el[prop] = v; };
+    set('#vHudOn', on, 'checked'); set('#vHudBrand', h.brand ?? 'MAICut'); set('#vHudAuthor', h.author ?? 'Martin');
+    set('#vHudChapter', h.chapter ?? ''); set('#vHudTag', h.tag ?? ''); set('#vHudProgress', h.progress !== false, 'checked');
+    const el = document.querySelector('#previewHud');
+    if (!el) return;
+    if (!on) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    const total = vTotal(); const pct = Math.max(0, Math.min(100, ((state.playhead || 0) / total) * 100));
+    el.innerHTML = `<div class="ph-tl">${h.brand ? `<div>${escHud(h.brand)}</div>` : ''}${h.chapter ? `<div>// ${escHud(h.chapter)}</div>` : ''}</div><div class="ph-tr">${h.author ? `<div>${escHud(h.author)}</div>` : ''}<div>MOTION</div></div><div class="ph-bl">TC 00:00:00:00</div>${h.tag ? `<div class="ph-br">${escHud(h.tag)}</div>` : ''}${h.progress !== false ? `<div class="ph-bar" style="width:${pct}%"></div>` : ''}`;
+  }
+  function syncCardMotion() {
+    const el = document.querySelector('#vCardMotion'); if (!el) return;
+    const s = state.selected;
+    const isCard = s && ['bigword', 'title', 'slide'].includes(s.kind);
+    el.disabled = !isCard;
+    el.value = String(s?.card?.motion ?? 'fade_up');
+  }
+  async function applyCardMotion(motion) {
+    const s = state.selected; if (!s || !['bigword', 'title', 'slide'].includes(s.kind)) return;
+    const idx = state.doc.items.findIndex((i) => i.id === s.id); if (idx < 0) return;
+    const layout = s.card?.layout ?? (s.kind === 'slide' ? 'list_line' : s.kind === 'bigword' && (s.params?.lines?.length ?? 0) > 1 ? 'list_line' : 'big_dark');
+    await vPatch([{ op: 'set', path: `/items/${idx}/card`, value: { ...(s.card ?? {}), layout, motion } }]);
+  }
+
   function syncV49() {
     if (!state.doc) return;
     const list = shots();
@@ -259,6 +288,8 @@
     loadV49Wave();
     syncLook();
     syncCaptionStyle();
+    syncHud();
+    syncCardMotion();
     const cv = document.querySelector('.cv');
     if (cv) cv.style.aspectRatio = `${q.width}/${q.height}`;
     if (!s) return;
@@ -372,6 +403,17 @@
     $('#vMaskStatus').textContent = '已清除';
   });
 
+  $('#vHudApply')?.addEventListener('click', async () => {
+    const hud = { on: $('#vHudOn').checked, brand: $('#vHudBrand').value.trim(), author: $('#vHudAuthor').value.trim(), chapter: $('#vHudChapter').value.trim(), tag: $('#vHudTag').value.trim(), progress: $('#vHudProgress').checked };
+    if (!hud.on) { if (state.doc?.project?.hud) await vPatch([{ op: 'remove', path: '/project/hud' }]); }
+    else await vPatch([{ op: 'set', path: '/project/hud', value: hud }]);
+    $('#vHudStatus').textContent = hud.on ? '已启用' : '已关闭';
+  });
+  $('#vHudClear')?.addEventListener('click', async () => {
+    if (state.doc?.project?.hud) await vPatch([{ op: 'remove', path: '/project/hud' }]);
+    $('#vHudStatus').textContent = '已关闭';
+  });
+  $('#vCardMotion')?.addEventListener('change', (e) => applyCardMotion(e.target.value));
   $('#vFont')?.addEventListener('change', (e) => applyCueStyle({ font: e.target.value }));
   $$('.v-size').forEach((b) => b.addEventListener('click', () => { $$('.v-size').forEach((x) => x.classList.remove('on')); b.classList.add('on'); applyCueStyle({ sizePct: Number(b.dataset.size) }); }));
 

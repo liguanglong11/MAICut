@@ -228,3 +228,15 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
 - 旧非 Card2 镜型继续走原预览
 
 截图：`docs/screenshots/card2-preview-web.png`
+
+
+## 14. HUD + 卡动效（2026-12-06）
+
+- `project.hud` 可选字段：品牌/作者/章节/tag/进度/开关
+- HUD 只在 `Film` 合成层渲染；`ShotClip` 不包含 HUD，保持增量缓存纯净
+- 编辑器高级工具新增 HUD 控件与舞台预览
+- `bigword/title/slide` 的 `card.motion` 已暴露到「卡动效」：
+  `fade_up / slide_left / pop / roll / wipe`
+- 真实文档 HUD 帧：`docs/screenshots/card2-hud.png`
+
+未启用：原包完整 HUD 变体、头像 HUD、HUD 四角避让全链路。

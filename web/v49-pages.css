@@ -176,3 +176,12 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .ref-row .rkind{font-size:10px;color:var(--tx3);border:1px solid var(--line2);border-radius:99px;padding:0 6px;width:fit-content}
 .v49-page .ref-row .rdur{color:var(--tx3);font-size:10.5px}
 .v49-page .ref-row .rtext{color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* HUD 预览 / 控件 */
+.v49-page .preview-hud{position:absolute;inset:0;z-index:5;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;mix-blend-mode:difference;font-size:8px}
+.v49-page .preview-hud .ph-tl{position:absolute;left:4.2%;top:3.4%;line-height:1.35}
+.v49-page .preview-hud .ph-tr{position:absolute;right:4.2%;top:3.4%;text-align:right;line-height:1.35}
+.v49-page .preview-hud .ph-bl{position:absolute;left:4.2%;bottom:3%;color:rgba(255,255,255,.6)}
+.v49-page .preview-hud .ph-br{position:absolute;right:4.2%;bottom:3%;color:rgba(255,255,255,.6)}
+.v49-page .preview-hud .ph-bar{position:absolute;left:0;top:0;height:2px;background:var(--grn)}
+.v49-page .look-grid .srow .inp{width:150px;background:var(--bg);border:1px solid var(--line2);border-radius:5px;color:var(--tx);padding:4px 6px;font:inherit;font-size:11px}
+@media(max-height:820px){.v49-page .preview-hud{font-size:7px}}

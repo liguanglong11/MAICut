@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Caption, renderItem } from './renderItem';
 import { resolveLook, filterCss, maskStyle } from './look';
+import { Hud } from './Hud';
 
 /**
  * Film：按 document 渲染整片（P1-4）。
@@ -12,7 +13,7 @@ import { resolveLook, filterCss, maskStyle } from './look';
 export type FilmProps = { doc?: any };
 
 export const Film: React.FC<FilmProps> = ({ doc }) => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const items: any[] = doc?.items ?? [];
   const accent = doc?.project?.accent;
   const bgs = items.filter((i) => (i.type === 'video' || i.type === 'image') && i.src);
@@ -51,6 +52,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
           <Caption cues={it.cues ?? []} accent={accent} bilingual={it.bilingual !== false} style={it.style} karaoke={it.karaoke === true} inAnim={it.inAnim} outAnim={it.outAnim} />
         </Sequence>
       ))}
+      <Hud hud={doc?.project?.hud} totalSec={durationInFrames / fps} accent={accent} />
     </AbsoluteFill>
   );
 };
