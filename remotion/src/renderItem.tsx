@@ -935,6 +935,17 @@ const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any;
   return <Card2 shot={shot} fps={fps} accent={accent ?? '#3DFF7C'} subCfg={subCfg} />;
 };
 
+const TalkingWithCard: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any }> = ({ item, accent, subCfg, hud }) => {
+  const { fps } = useVideoConfig();
+  const card = normalizeCard(item.card);
+  return (
+    <AbsoluteFill>
+      <Talking params={item.params ?? {}} />
+      <Card2 shot={{ ...item, card }} fps={fps} accent={accent ?? '#3DFF7C'} subCfg={subCfg} />
+    </AbsoluteFill>
+  );
+};
+
 export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud?: any; hasBg?: boolean }): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
@@ -955,7 +966,7 @@ export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud
     case 'broll':
       return <Broll params={params} />;
     case 'talking':
-      return <Talking params={params} />;
+      return item.card ? <TalkingWithCard item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} /> : <Talking params={params} />;
     case 'pip':
       return <Pip params={params} accent={accent} />;
     case 'still_kenburns':

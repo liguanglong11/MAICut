@@ -57,6 +57,7 @@ import { ingestAudio } from '../ingest/audio.js';
 import { buildMixProject } from '../pipeline/mix.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
 import { brollCandidates, ensureCandidateThumb, thumbFile } from '../broll/candidates.js';
+import { planTalkingShots } from '../plan/talking-rules.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1122,6 +1123,18 @@ export function createApiServer(deps: ApiDeps = {}) {
         } catch (err: any) {
           return json(res, err?.http ?? 400, { code: err?.code ?? 'BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
+      }
+
+      const mPlanShots = path.match(/^\/api\/doc\/([^/]+)\/plan-shots$/);
+      if (mPlanShots && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mPlanShots[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const planned = planTalkingShots(e.doc);
+        if (body.dryRun === true) return json(res, 200, { changes: planned.changes, dryRun: true });
+        if (!planned.changes.length) return json(res, 200, { changes: [], version: e.version });
+        const next = replaceDoc(e.id, planned.doc);
+        return json(res, 200, { changes: planned.changes, version: next.version });
       }
 
       const mDoc = path.match(/^\/api\/doc\/([^/]+)$/);

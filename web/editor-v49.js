@@ -261,6 +261,19 @@
     const total = vTotal(); const pct = Math.max(0, Math.min(100, ((state.playhead || 0) / total) * 100));
     el.innerHTML = `<div class="ph-tl">${h.brand ? `<div>${escHud(h.brand)}</div>` : ''}${h.chapter ? `<div>// ${escHud(h.chapter)}</div>` : ''}</div><div class="ph-tr">${h.author ? `<div>${escHud(h.author)}</div>` : ''}<div>MOTION</div></div><div class="ph-bl">TC 00:00:00:00</div>${h.tag ? `<div class="ph-br">${escHud(h.tag)}</div>` : ''}${h.progress !== false ? `<div class="ph-bar" style="width:${pct}%"></div>` : ''}`;
   }
+  document.querySelector('#vPlanShots')?.addEventListener('click', async () => {
+    const st = document.querySelector('#vPlanStatus');
+    if (st) st.textContent = '排镜中…';
+    try {
+      const r = await fetch(`/api/doc/${state.id}/plan-shots`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+      const b = await r.json();
+      if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      if (!b.changes?.length) { if (st) st.textContent = '没有命中规则'; return; }
+      await loadDoc(state.id);
+      toast(`已排 ${b.changes.length} 镜：${b.changes.map((x) => x.kind).join(' / ')}`);
+    } catch (e) { if (st) st.textContent = `失败：${e.message}`; }
+  });
+
   const CARD_KINDS = ['bigword', 'title', 'slide', 'stat', 'compare', 'datacard', 'reveal', 'timeline', 'kinetic', 'bignews'];
   function syncCardMotion() {
     const motion = document.querySelector('#vCardMotion');

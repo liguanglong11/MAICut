@@ -534,3 +534,32 @@ Martin 确认素材在 NAS，不在项目本地。
 - 预览：`docs/screenshots/real-pip-preview.png`
 
 正式 1080P（doc_32 v8）已出：1080×1920 / 39.466s / 71MB；当前为 3 切镜版，尚未加 PIP。
+
+
+## 33. 源码排镜规则移植 v0（2026-12-06）
+
+不是完整 `plan.js`，先落最稳的三类：
+
+- 数字句 → talking 上叠 `overlay_giant`（数值，不带重复副行）
+- 案例句 → talking 上叠 `overlay_tag`
+- 主题句 → talking 上叠 `overlay_tag`（去口癖/取主题短语）
+- “不是 A，而是 B” → `compare` 切镜
+- 强结论句（一定/必须/核心/关键/本质）→ `bigword` 切镜
+
+新增：
+
+- `src/plan/talking-rules.ts`
+- `POST /api/doc/:id/plan-shots`（dryRun 可预览）
+- 编辑器「按源码规则排镜」按钮
+- talking 卡片叠加渲染 `TalkingWithCard`
+
+doc_32 副本实测 4 镜命中：
+
+- s3 `overlay_giant`：35岁 / 40岁
+- s10 `overlay_tag`：案例 / 比如00后
+- s14 `overlay_tag`：传统行业
+- s15 `overlay_tag`：文旅行业
+
+样例：`docs/screenshots/planner-overlay-tag.png`
+
+边界：大数字仍会压脸；完整 plan.js 的镜头时长/卡片数量/LLM 语义判断还没迁。
