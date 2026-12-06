@@ -4,6 +4,7 @@ import { Clip, type ClipProps } from './Clip';
 import { Film, totalFramesOf } from './Film';
 import { renderItem } from './renderItem';
 import { ShotClip, shotFrames } from './ShotClip';
+import { PilotCurrent, PilotSource } from './Pilot';
 
 const FPS = 30;
 const W = 1080;
@@ -77,6 +78,24 @@ export const Root: React.FC = () => (
         width: props?.doc?.project?.width ?? W,
         height: props?.doc?.project?.height ?? H,
       })}
+    />
+
+    <Composition
+      id="PilotSource"
+      component={PilotSource as any}
+      durationInFrames={90}
+      fps={FPS}
+      width={W}
+      height={H}
+      defaultProps={{ shot: undefined } as any}
+    />
+    <Composition
+      id="PilotCurrent"
+      component={PilotCurrent as any}
+      durationInFrames={90}
+      fps={FPS}
+      width={W}
+      height={H}
     />
   </>
 );

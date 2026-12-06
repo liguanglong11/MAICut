@@ -176,3 +176,28 @@ Martin 确认：
 4. 通过后再决定是否替换 `renderItem.tsx`。
 
 B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
+
+## 11. 视觉试点结果（2026-12-06）
+
+已把原包 vendor 为：
+
+- `remotion/src/vendor/cards2.tsx`
+- `remotion/src/vendor/fx.ts`
+- `remotion/src/vendor/fonts.tsx`
+- `remotion/src/vendor/cornerInset.ts`
+- `remotion/src/vendor/subband.ts`
+- `remotion/src/subband.js`（CJS 转 ESM）
+
+新增试点 composition：
+
+- `PilotSource`：原包 `big_dark` 卡
+- `PilotCurrent`：当前 `Bigword`
+
+同文案、同画幅 1080×1920 出帧对比：
+
+- `docs/screenshots/pilot-card-source.png`
+- `docs/screenshots/pilot-card-current.png`
+
+结果：原包卡的层级（眉题/大数字/分隔线/副行）明显更完整；当前版只有单行大字。
+
+**尚未替换正式渲染器**，等 Martin 确认是否把 Card2 接入 `renderItem` / 文档卡字段。
