@@ -44,10 +44,39 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
   const items = doc.items ?? [];
   const caps = items.filter((i: any) => i.type === 'caption');
   const changes: PlannedChange[] = [];
+  const grouped = new Set<string>();
+  const pointShots: Array<{ shot: any; text: string; n: number; from: number }> = [];
+  for (const shot of doc.items) {
+    if (shot.type !== 'composite' || shot.kind !== 'talking' || grouped.has(shot.id)) continue;
+    const cap = doc.items.find((c: any) => c.type === 'caption' && c.from === shot.from);
+    const text = String(cap?.cues?.[0]?.text ?? '').trim();
+    const m = text.match(/第([一二三四五六七八九十]+)(?:个|点|条|方面)/);
+    if (!m) continue;
+    const cn: Record<string, number> = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+    pointShots.push({ shot, text, n: cn[m[1]] ?? 99, from: shot.from });
+  }
   const dropCaption = (from: number) => {
     const i = doc.items.findIndex((x: any) => x.type === 'caption' && x.from === from);
     if (i >= 0) doc.items.splice(i, 1);
   };
+
+  if (pointShots.length >= 2) {
+    const first = pointShots[0];
+    const within = pointShots.filter((x) => x.from - first.from <= 45 * (doc.project?.fps ?? 30)).sort((a, b) => a.n - b.n).slice(0, 4);
+    if (within.length >= 2) {
+      const items = within.map((x, i) => ({
+        no: String(i + 1).padStart(2, '0'),
+        title: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).slice(0, 22),
+        desc: '',
+      }));
+      first.shot.kind = 'slide';
+      first.shot.params = { title: '要点', items };
+      first.shot.reason = 'planner:slide-group';
+      dropCaption(first.from);
+      changes.push({ shotId: first.shot.id, from: 'talking', to: 'slide', kind: 'slide', label: `跨句要点 ×${within.length}` });
+      within.slice(1).forEach((x) => grouped.add(x.shot.id));
+    }
+  }
   let converted = 0;
   let bigworded = 0;
   let overlaid = 0;
@@ -57,7 +86,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
   let reveals = 0;
   let timelines = 0;
   for (const shot of items) {
-    if (shot.type !== 'composite' || shot.kind !== 'talking') continue;
+    if (shot.type !== 'composite' || shot.kind !== 'talking' || grouped.has(shot.id)) continue;
     const cap = caps.find((c: any) => c.from === shot.from);
     const text = String(cap?.cues?.[0]?.text ?? '').trim();
     if (!text || shot.durationInFrames < (doc.project?.fps ?? 30) * 1.2) continue;
