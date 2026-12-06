@@ -382,3 +382,5 @@ body:not(.editor-body){min-height:100%;overflow:auto}
 .card2.layout-vs_split .c2-split div:last-child b{color:#0a0a0a}
 .card2.layout-overlay_giant,.card2.layout-overlay_title,.card2.layout-overlay_tag{background:rgba(0,0,0,.18)}
 .card2.layout-overlay_giant .c2-title,.card2.layout-overlay_title .c2-title{color:#fff;text-shadow:0 2px 8px #000}
+/* 真实帧是唯一像素真源：出帧成功后隐藏 HTML 兜底层 */
+.stage.real-on .card,.stage.real-on .sub,.stage.real-on #bg,.stage.real-on .preview-hud{display:none!important}

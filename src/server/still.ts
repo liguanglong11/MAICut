@@ -16,6 +16,8 @@ const TSX = join(ROOT, 'node_modules/.bin/tsx');
 let chain: Promise<unknown> = Promise.resolve();
 let worker: { proc: any; ready: boolean } | null = null;
 const PORT = Number(process.env.STILL_PORT ?? 8910);
+/** 渲染器视觉版本：改 renderItem/Card2/HUD 时递增，避免真实帧命中旧缓存。 */
+const CACHE = process.env.MAICUT_STILL_CACHE_VERSION ?? 'card2-20261206-2';
 const BASE = `http://127.0.0.1:${PORT}`;
 
 async function workerHealthy(): Promise<boolean> {
@@ -97,7 +99,7 @@ export async function renderDocStill(docId: string, frame: number, opts: { scale
 
   const scale = opts.scale ?? 0.4;
   const docPath = join(DIR, `${docId}_v${e.version}.json`);
-  const out = join(DIR, `${docId}_v${e.version}_f${f}_s${scale}.png`);
+  const out = join(DIR, `${docId}_v${e.version}_${CACHE}_f${f}_s${scale}.png`);
   if (existsSync(out)) return out;
 
   const job = chain.then(async () => {

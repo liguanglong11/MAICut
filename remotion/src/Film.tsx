@@ -39,7 +39,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
         const style = { filter: filterCss(resolveLook(doc, it)), ...maskStyle(it.mask) } as React.CSSProperties;
         return (
           <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
-            <AbsoluteFill style={style}>{renderItem(it, accent, { subCfg: subCfgFor(it), hud: doc?.project?.hud })}</AbsoluteFill>
+            <AbsoluteFill style={style}>{renderItem(it, accent, { subCfg: subCfgFor(it), hud: doc?.project?.hud, hasBg: bgs.some((b: any) => b.from === it.from) })}</AbsoluteFill>
           </Sequence>
         );
       })}

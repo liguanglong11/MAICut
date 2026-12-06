@@ -920,14 +920,14 @@ function normalizeCard(card: any): any {
   return card;
 }
 
-const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any }> = ({ item, accent, subCfg, hud }) => {
+const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any; hasBg?: boolean }> = ({ item, accent, subCfg, hud, hasBg }) => {
   const { fps } = useVideoConfig();
   const card = normalizeCard(cardForItem(item));
   if (!card) return null;
   const darkFull = ['big_dark', 'list_line', 'quote_dark', 'gauge', 'collage'].includes(String(card.layout));
-  let withBg = (darkFull && !item?.img && card.bgFill === undefined)
+  let withBg = (darkFull && !item?.img && !hasBg && card.bgFill === undefined)
     ? { ...card, bgFill: true, sub: card.sub || item?.params?.sub || '' }
-    : card;
+    : (hasBg && card.bgFill === true ? { ...card, bgFill: false } : card);
   if (hud?.on) {
     withBg = { ...withBg, avoidCorners: true, hudBrand: hud.brand, hudAuthor: hud.author, hudChapter: hud.chapter, hudTag: hud.tag, hudAvatar: !!hud.avatar, hudProgress: hud.progress !== false };
   }
@@ -935,23 +935,23 @@ const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any 
   return <Card2 shot={shot} fps={fps} accent={accent ?? '#3DFF7C'} subCfg={subCfg} />;
 };
 
-export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud?: any }): React.ReactNode {
+export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud?: any; hasBg?: boolean }): React.ReactNode {
   const params = item?.params ?? {};
   switch (item?.kind) {
     case 'stat':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'bigword':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'title':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'compare':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'reveal':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'chart':
       return <Chart params={params} accent={accent} />;
     case 'slide':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'broll':
       return <Broll params={params} />;
     case 'talking':
@@ -961,15 +961,15 @@ export function renderItem(item: any, accent?: string, ctx?: { subCfg?: any; hud
     case 'still_kenburns':
       return <StillKenBurns params={params} />;
     case 'datacard':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'timeline':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'formula':
       return <Formula params={params} accent={accent} />;
     case 'kinetic':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'bignews':
-      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} />;
+      return <Card2Shot item={item} accent={accent} subCfg={ctx?.subCfg} hud={ctx?.hud} hasBg={ctx?.hasBg} />;
     case 'diagram':
       return <Diagram params={params} accent={accent} />;
     case 'fontspec':

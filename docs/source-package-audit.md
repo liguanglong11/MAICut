@@ -310,3 +310,17 @@ vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` �
 - 真帧：`docs/screenshots/hud-vs-split-safe.png`
 
 未做：其他版式顶部文本的 HUD 避让（目前只有 vs_split 有顶部标题位）。
+
+
+## 20. Web 预览真实帧对齐（2026-12-06）
+
+- 预览改为「真实帧优先」：
+  - 出帧成功后隐藏 HTML card/sub/bg/HUD 覆盖层
+  - 只显示 Remotion 真帧，预览与成片同一路径
+  - 出帧前/失败时才用 HTML 近似层
+- 真实帧请求避开镜首第 0 帧（入场动画全透明），取 `from + 0.5s`
+- 单帧缓存加入 `CACHE=card2-20261206-2`，Card2/HUD 改动后不会命中旧帧
+- `hasBg` 判断：同镜已有背景层时不启用 `bgFill`，避免暗舞台盖住背景
+- 截图：`docs/screenshots/preview-real-frame.png`
+
+注意：当前 doc_1 的 `t_bg` 图片文件在 public/data 中缺失，所以真帧显示黑底；这是素材同步问题，不是预览层问题。

@@ -839,6 +839,7 @@ function renderCard2Preview(s) {
 function selectShot(s, opts = {}) {
   const rf = $('#realFrame');
   if (rf) rf.style.display = 'none';
+  $('#stage')?.classList.remove('real-on');
   const list = shots();
   if (!s) {
     state.selected = null;
@@ -977,6 +978,10 @@ async function renderRealFrame(auto = false) {
   const shot = state.selected;
   if (!shot) return toast('先选一个镜头');
   const btn = $('#realBtn');
+  /* 预览取镜首后 0.5s，避开入场动画第 0 帧的全透明状态；时间轴拖动仍按 playhead。 */
+  const previewFrame = state.playhead <= shot.from
+    ? Math.min(shot.from + Math.min(Math.round(fps() * 0.5), shot.durationInFrames - 1), totalFrames() - 1)
+    : state.playhead;
   state.stillBusy = true;
   const versionAtStart = state.version;
   btn.disabled = true;
@@ -985,7 +990,7 @@ async function renderRealFrame(auto = false) {
     const r = await fetch(`/api/doc/${state.id}/still`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ frame: state.playhead, scale: 0.5 }),
+      body: JSON.stringify({ frame: previewFrame, scale: 0.5 }),
     });
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
@@ -998,6 +1003,7 @@ async function renderRealFrame(auto = false) {
     img.dataset.url = url;
     img.src = url;
     img.style.display = 'block';
+    $('#stage')?.classList.add('real-on');
     btn.textContent = '真实帧 ✓';
     state.lastStillVersion = versionAtStart;
   } catch (e) {

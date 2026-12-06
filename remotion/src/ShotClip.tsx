@@ -38,7 +38,7 @@ export const ShotClip: React.FC<ShotClipProps> = ({ doc, shotId }) => {
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : null}
-        {renderItem(shot, doc?.project?.accent, { subCfg, hud: doc?.project?.hud })}
+        {renderItem(shot, doc?.project?.accent, { subCfg, hud: doc?.project?.hud, hasBg: !!bg })}
       </AbsoluteFill>
       {cap ? <Caption cues={cap.cues ?? []} accent={doc?.project?.accent} bilingual={cap.bilingual !== false} style={cap.style} karaoke={cap.karaoke === true} inAnim={cap.inAnim} outAnim={cap.outAnim} /> : null}
       </ShotTransition>
