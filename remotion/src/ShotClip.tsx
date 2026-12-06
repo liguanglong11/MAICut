@@ -21,6 +21,8 @@ export const ShotClip: React.FC<ShotClipProps> = ({ doc, shotId }) => {
   const from = shot.from;
   const bg = items.find((i) => i.track === 't_bg' && i.from === from && i.src);
   const cap = items.find((i) => i.type === 'caption' && i.from === from);
+  const S = Math.min(doc?.project?.width ?? 1080, doc?.project?.height ?? 1920);
+  const subCfg = cap?.cues?.length ? { cues: cap.cues, size: Math.round(Number(cap.cues[0]?.style?.sizePct ?? 0.06) * S), bottomNorm: 0.14, maxLines: 2, wrap: true } : undefined;
   const contentStyle = {
     filter: filterCss(resolveLook(doc, shot)),
     ...maskStyle(shot.mask),
@@ -36,7 +38,7 @@ export const ShotClip: React.FC<ShotClipProps> = ({ doc, shotId }) => {
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : null}
-        {renderItem(shot, doc?.project?.accent)}
+        {renderItem(shot, doc?.project?.accent, { subCfg, hud: doc?.project?.hud })}
       </AbsoluteFill>
       {cap ? <Caption cues={cap.cues ?? []} accent={doc?.project?.accent} bilingual={cap.bilingual !== false} style={cap.style} karaoke={cap.karaoke === true} inAnim={cap.inAnim} outAnim={cap.outAnim} /> : null}
       </ShotTransition>

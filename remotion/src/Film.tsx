@@ -19,6 +19,13 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
   const bgs = items.filter((i) => (i.type === 'video' || i.type === 'image') && i.src);
   const video = items.filter((i) => i.type === 'composite');
   const captions = items.filter((i) => i.type === 'caption');
+  const S = Math.min(doc?.project?.width ?? 1080, doc?.project?.height ?? 1920);
+  const subCfgFor = (shot: any) => {
+    const cap = captions.find((c: any) => c.from === shot.from);
+    if (!cap?.cues?.length) return undefined;
+    const cue = cap.cues[0];
+    return { cues: cap.cues, size: Math.round(Number(cue?.style?.sizePct ?? 0.06) * S), bottomNorm: 0.14, maxLines: 2, wrap: true };
+  };
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -32,7 +39,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
         const style = { filter: filterCss(resolveLook(doc, it)), ...maskStyle(it.mask) } as React.CSSProperties;
         return (
           <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
-            <AbsoluteFill style={style}>{renderItem(it, accent)}</AbsoluteFill>
+            <AbsoluteFill style={style}>{renderItem(it, accent, { subCfg: subCfgFor(it), hud: doc?.project?.hud })}</AbsoluteFill>
           </Sequence>
         );
       })}

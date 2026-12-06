@@ -284,3 +284,15 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
 - 真帧：`docs/screenshots/card2-bgfill.png`
 
 vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` 内容或 palette 调节。
+
+
+## 18. 安全区/内容下限（2026-12-06）
+
+- Film/ShotClip 把本镜 caption 传给 Card2 的 `subCfg`（size/bottomNorm/cues）
+- Card2 调用原包 `measureSub/cardShift`，有副行时按字幕带让位
+- HUD 开启时自动给 Card2 传 `avoidCorners` 与 HUD 品牌/作者/章节/tag
+- 内容下限 guard：
+  - `vs_split` 缺一侧 → `big_dark`
+  - `gauge` 无 value/pct → `big_dark`
+  - `paper_note` 少于 2 条 → `big_dark`
+- 注意：`cornerInset` 只对卡内 svg 图形生效；`vs_split` 顶部标题仍可能和 HUD 相撞，待后续做 HUD 文本避让。

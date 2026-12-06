@@ -799,7 +799,13 @@ function selectedAudioItem() {
 
 function previewCardModel(s) {
   if (!s) return null;
-  if (s.card?.layout) return s.card;
+  if (s.card?.layout) {
+    const c = s.card;
+    if (c.layout === 'vs_split' && (!String(c.left ?? '').trim() || !String(c.right ?? '').trim())) return { ...c, layout: 'big_dark', title: String(c.title || c.left || c.right || ''), sub: String(c.sub || '') };
+    if (c.layout === 'gauge' && !String(c.value ?? '').trim() && c.pct == null) return { ...c, layout: 'big_dark', title: String(c.title ?? '') };
+    if (c.layout === 'paper_note' && (!Array.isArray(c.items) || c.items.length < 2)) return { ...c, layout: 'big_dark', title: String(c.title ?? ''), value: String(c.value ?? ''), sub: String(c.sub ?? '') };
+    return c;
+  }
   const p = s.params ?? {};
   if (s.kind === 'bigword' || s.kind === 'kinetic') {
     const lines = (Array.isArray(p.lines) ? p.lines : []).map((l) => String(l?.text ?? '')).filter(Boolean);
