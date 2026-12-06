@@ -5,8 +5,12 @@
  * 这些是 1080×1920 竖屏、带 topics/description/scene/tone/motion 标签的片段，
  * 比本地那 194 条「探店切片」（带烧死字幕）更适合当 B-roll。
  */
+import { existsSync } from 'node:fs';
+
 export type CatalogItem = {
   id: string;
+  /** NAS 本地绝对路径（存在时优先于 URL） */
+  localPath?: string;
   url: string;
   topics: string[];
   description: string;
@@ -23,6 +27,7 @@ export type CatalogItem = {
 
 export type Catalog = { baseUrl: string; items: CatalogItem[]; generatedAt: string };
 
+const NAS_ROOT = process.env.MAICUT_NAS_BROLL_ROOT ?? '/host/longvideo';
 const BATCHES = ['broll_cloud_batch01', 'broll_cloud_batch02', 'broll_cloud_batch03', 'broll_cloud_batch04', 'mx_cloud_batch05'];
 
 export async function loadCatalog(baseUrl = 'http://127.0.0.1:8899'): Promise<Catalog> {
@@ -46,8 +51,10 @@ export async function loadCatalog(baseUrl = 'http://127.0.0.1:8899'): Promise<Ca
       let id = String(it.id ?? it.filename ?? `${b}-${items.length}`);
       if (seen.has(id)) id = `${id}__${b}`;
       seen.add(id);
+      const localPath = `${NAS_ROOT}/${b}/${path}`;
       items.push({
         id,
+        ...(existsSync(localPath) ? { localPath } : {}),
         url: `${baseUrl}/${b}/${path}`,
         topics: Array.isArray(it.topics) ? it.topics.map(String) : [],
         description: String(it.description ?? ''),

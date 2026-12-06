@@ -13,7 +13,7 @@ import { planDocument } from '../plan/director.js';
 import { detectSpeakers, speakerStats } from '../plan/dialogue.js';
 import { initVision, mouthActivity, pickSpeaker } from '../media/vision.js';
 import { synthesize, type TtsOptions } from '../tts/qwen.js';
-import { putAsset } from '../assets/store.js';
+import { putAsset, putAssetFromFile } from '../assets/store.js';
 import { readdirSync } from 'node:fs';
 import { dataRoot } from '../assets/store.js';
 import { loadCatalog } from '../assets/catalog.js';
@@ -250,8 +250,12 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       return durations.get(name)!;
     };
 
-    const download = async (url: string, score: number, durationSec = 0) => {
+    const download = async (url: string, score: number, durationSec = 0, localPath?: string) => {
       try {
+        if (localPath && existsSync(localPath)) {
+          const put = putAssetFromFile(localPath, 'broll', 'mp4');
+          return { src: put.src, score, durationSec };
+        }
         const r = await fetch(url);
         if (!r.ok) return null;
         const put = putAsset(Buffer.from(await r.arrayBuffer()), 'broll', 'mp4');
@@ -280,7 +284,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       const lex = matchAsset({ text: expanded, wantPortrait, usedIds: usedBroll }, pool);
       if (lex && lex.score >= 3) {
         usedBroll.add(lex.item.id);
-        const d = await download(lex.item.url, lex.score, lex.item.durationSec);
+        const d = await download(lex.item.url, lex.score, lex.item.durationSec, lex.item.localPath);
         return d ? { ...d, reason: `lex:${lex.item.topics.slice(0, 2).join('/')}` } : null;
       }
 
@@ -298,7 +302,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
         const hit = semanticMatch(q, pool, cache, { text: expanded, wantPortrait, usedIds: usedBroll, minCos: 0.35 });
         if (hit) {
           usedBroll.add(hit.item.id);
-          const d = await download(hit.item.url, hit.score, hit.item.durationSec);
+          const d = await download(hit.item.url, hit.score, hit.item.durationSec, hit.item.localPath);
           return d ? { ...d, reason: `sem:${hit.item.topics.slice(0, 2).join('/')}` } : null;
         }
       } catch {
@@ -308,7 +312,7 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
       // 3) 弱词面兜底（分数 > 0）
       if (lex && lex.score > 0) {
         usedBroll.add(lex.item.id);
-        const d = await download(lex.item.url, lex.score, lex.item.durationSec);
+        const d = await download(lex.item.url, lex.score, lex.item.durationSec, lex.item.localPath);
         return d ? { ...d, reason: `weak:${lex.item.topics.slice(0, 2).join('/')}` } : null;
       }
       return null;

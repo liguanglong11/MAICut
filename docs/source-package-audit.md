@@ -339,3 +339,24 @@ vs_split 下半空块属于源版式本身，暂不改；后续可用 `right` �
 - `scripts/eval-broll.ts` 30 条查询：组合策略 30/30
 
 结论：当前 B-roll 语义匹配可用；原包 339 条旧向量不需要接。
+
+
+## 22. NAS 素材优先（2026-12-06）
+
+Martin 确认素材在 NAS，不在项目本地。
+
+实测：
+
+- NAS 根：`/host/longvideo`
+- B-roll 批次：`broll_cloud_batch01..04`
+- catalog 149 条，**149/149** 有 `localPath`
+- 取 `mx_10401` 直接 `putAssetFromFile` 落库：3,922,715 bytes
+
+实现：
+
+- `CatalogItem.localPath`（存在才带）
+- `MAICUT_NAS_BROLL_ROOT` 可覆盖，默认 `/host/longvideo`
+- `new-project` 的 `download` 优先读 NAS 本地文件，再回落 HTTP URL
+- 8899 仍保留，作为非 NAS 环境和远程兜底
+
+注意：B-roll 插入仍只在 `talking/pip` 口播版式生效；`cards` 版式本来就不插 B-roll。
