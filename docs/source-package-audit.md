@@ -516,3 +516,21 @@ Martin 确认素材在 NAS，不在项目本地。
 - 切镜处不再被全屏 talking 盖住，t_bg 问题已绕开；
 - 切镜点字幕仍跟随原句；
 - B-roll 语义仍一般（咖啡/办公/绿植），但已经是可见的真实切镜。
+
+
+## 32. 真实口播 PIP 画中画（2026-12-06）
+
+- 候选「画中画」模式：`POST /api/doc/:id/broll/apply` `mode:'pip'`
+  - 从候选生成背景静帧
+  - 口播镜转为 `pip`：B-roll 背景 + 右下圆形真人小窗
+  - 音频轨不动
+- 合成预览支持 `mode:'pip'`
+- 编辑器候选卡新增「画中画」按钮，先看合成帧再确认
+
+实测（doc_32 副本 s2，mx_42639）：
+
+- apply 后 s2 kind=pip
+- bg=assets/still/9a818c1b9d45d984.jpg
+- 预览：`docs/screenshots/real-pip-preview.png`
+
+正式 1080P（doc_32 v8）已出：1080×1920 / 39.466s / 71MB；当前为 3 切镜版，尚未加 PIP。

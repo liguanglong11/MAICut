@@ -12,6 +12,21 @@ const FFMPEG = join(ROOT, 'bin/ffmpeg');
 const CACHE = join(ROOT, 'build/broll-embedding.json');
 const THUMBS = join(ROOT, 'build/broll-thumbs');
 
+export function ensureCandidateThumb(item: { id: string; localPath?: string }): string | null {
+  if (!item?.localPath || !existsSync(item.localPath)) return null;
+  mkdirSync(THUMBS, { recursive: true });
+  const safe = item.id.replace(/[^a-zA-Z0-9_.-]/g, '_');
+  const thumb = join(THUMBS, `${safe}.jpg`);
+  if (!existsSync(thumb)) {
+    try {
+      execFileSync(FFMPEG, ['-y', '-v', 'error', '-ss', '1', '-i', item.localPath, '-vf', 'scale=360:-2', '-frames:v', '1', '-q:v', '5', thumb], { timeout: 30_000 });
+    } catch { return null; }
+  }
+  return existsSync(thumb) ? thumb : null;
+}
+
+
+
 export type Candidate = { id: string; topics: string[]; description: string; score: number; cos: number; thumb: string; preview: string; reasons: string[] };
 
 const GENERIC = new Set(['人物','特写','室内','户外','背景','竖屏','横屏','氛围','光线','镜头','画面','视频','生活','日常','白纸','手','木桌','桌面']);
@@ -32,13 +47,7 @@ export async function brollCandidates(text: string, limit = 3): Promise<Candidat
     .slice(0, limit);
   mkdirSync(THUMBS, { recursive: true });
   return hits.map((h) => {
-    const safe = h.item.id.replace(/[^a-zA-Z0-9_.-]/g, '_');
-    const thumb = join(THUMBS, `${safe}.jpg`);
-    if (!existsSync(thumb) && h.item.localPath && existsSync(h.item.localPath)) {
-      try {
-        execFileSync(FFMPEG, ['-y', '-v', 'error', '-ss', '1', '-i', h.item.localPath, '-vf', 'scale=360:-2', '-frames:v', '1', '-q:v', '5', thumb], { timeout: 30_000 });
-      } catch { /* 缩略图失败不阻塞候选 */ }
-    }
+    ensureCandidateThumb(h.item);
     return { id: h.item.id, topics: h.item.topics, description: h.item.description, score: h.score, cos: h.cos, thumb: `/api/broll/thumb/${encodeURIComponent(h.item.id)}`, preview: `/api/broll/preview/${encodeURIComponent(h.item.id)}`, reasons: h.reasons };
   });
 }

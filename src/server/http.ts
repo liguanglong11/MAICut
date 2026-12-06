@@ -50,13 +50,13 @@ import { enhanceDocAsset } from '../enhance/asset.js';
 import { cancelEnhanceJobAsync, getEnhanceJobAsync, getEnhanceQueueStats, initEnhanceJobs, listEnhanceJobsAsync, startEnhanceBatch } from '../enhance/jobs.js';
 import { cancelAvatarJob, getAvatarJob, listAvatarJobs, startAvatarJob } from '../avatar/jobs.js';
 import { importSpeaker, listSpeakers, removeSpeaker } from '../assets/speakers.js';
-import { dataRoot, putAssetFromFile } from '../assets/store.js';
+import { dataRoot, putAssetFromFile, putStillFromFile } from '../assets/store.js';
 import { systemInfo } from './system.js';
 import { ingestVideo } from '../ingest/video.js';
 import { ingestAudio } from '../ingest/audio.js';
 import { buildMixProject } from '../pipeline/mix.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
-import { brollCandidates, thumbFile } from '../broll/candidates.js';
+import { brollCandidates, ensureCandidateThumb, thumbFile } from '../broll/candidates.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1056,7 +1056,13 @@ export function createApiServer(deps: ApiDeps = {}) {
           const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
           tmp.assets[aid] = asset;
           const shotIdx = tmp.items.findIndex((i: any) => i.id === shot.id);
-          if (shot.kind === 'talking') {
+          const mode = body.mode === 'pip' ? 'pip' : shot.kind === 'talking' ? 'cutaway' : 'background';
+          if (mode === 'pip') {
+            const thumb = ensureCandidateThumb(item);
+            if (!thumb) throw Object.assign(new Error('候选缩略图不可用'), { http: 422, code: 'BROLL_THUMB_MISSING' });
+            const still = putStillFromFile(thumb);
+            tmp.items[shotIdx] = { ...shot, kind: 'pip', params: { src: shot.params?.src ?? '', bg: still.src, corner: 'br', size: 0.34, radius: 999, dim: 0.18, startFromSec: shot.params?.startFromSec ?? 0 }, reason: 'broll:pip' };
+          } else if (mode === 'cutaway') {
             tmp.items[shotIdx] = { ...shot, kind: 'broll', params: { src: put.src, fit: 'cover', dim: 0.3, startFromSec: 0, clipDurSec: item.durationSec, loop: false }, reason: 'broll:manual' };
           } else {
             const idx = tmp.items.findIndex((i: any) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
@@ -1094,7 +1100,14 @@ export function createApiServer(deps: ApiDeps = {}) {
           const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
           const ops: any[] = [{ op: 'set', path: `/assets/${aid}`, value: asset }];
           const shotIdx = (e.doc.items as any[]).findIndex((i) => i.id === shot.id);
-          if (shot.kind === 'talking') {
+          const mode = body.mode === 'pip' ? 'pip' : shot.kind === 'talking' ? 'cutaway' : 'background';
+          if (mode === 'pip') {
+            const thumb = ensureCandidateThumb(item);
+            if (!thumb) throw Object.assign(new Error('候选缩略图不可用'), { http: 422, code: 'BROLL_THUMB_MISSING' });
+            const still = putStillFromFile(thumb);
+            const pip = { ...shot, kind: 'pip', params: { src: shot.params?.src ?? '', bg: still.src, corner: 'br', size: 0.34, radius: 999, dim: 0.18, startFromSec: shot.params?.startFromSec ?? 0 }, reason: 'broll:pip' };
+            ops.push({ op: 'set', path: `/items/${shotIdx}`, value: pip });
+          } else if (mode === 'cutaway') {
             // 全屏口播会盖住 t_bg；直接切成 B-roll 切镜，音频轨不动。
             const cut = { ...shot, kind: 'broll', params: { src: put.src, fit: 'cover', dim: 0.3, startFromSec: 0, clipDurSec: item.durationSec, loop: false }, reason: 'broll:manual' };
             ops.push({ op: 'set', path: `/items/${shotIdx}`, value: cut });
@@ -1105,7 +1118,7 @@ export function createApiServer(deps: ApiDeps = {}) {
             if (!(e.doc.tracks as any[]).some((t) => t.id === 't_bg')) ops.push({ op: 'append', path: '/tracks', value: { id: 't_bg', type: 'video', z: 5, hidden: false, muted: true } });
           }
           const r = patchDoc(e.id, e.version, ops);
-          return json(res, 200, { version: r.version, assetId: aid, src: put.src, mode: shot.kind === 'talking' ? 'cutaway' : 'background' });
+          return json(res, 200, { version: r.version, assetId: aid, src: put.src, mode });
         } catch (err: any) {
           return json(res, err?.http ?? 400, { code: err?.code ?? 'BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
