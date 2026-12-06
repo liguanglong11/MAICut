@@ -17,7 +17,7 @@ let chain: Promise<unknown> = Promise.resolve();
 let worker: { proc: any; ready: boolean } | null = null;
 const PORT = Number(process.env.STILL_PORT ?? 8910);
 /** 渲染器视觉版本：改 renderItem/Card2/HUD 时递增，避免真实帧命中旧缓存。 */
-const CACHE = process.env.MAICUT_STILL_CACHE_VERSION ?? 'card2-20261206-3';
+const CACHE = process.env.MAICUT_STILL_CACHE_VERSION ?? 'card2-20261206-4';
 const BASE = `http://127.0.0.1:${PORT}`;
 
 async function workerHealthy(): Promise<boolean> {

@@ -288,6 +288,41 @@
     await vPatch([{ op: 'set', path: `/items/${idx}/card`, value: { ...model, ...(s.card ?? {}), layout, motion } }]);
   }
 
+  let pendingBroll = null;
+  async function applyBrollCandidate(c, btn) {
+    if (!pendingBroll && c) pendingBroll = c;
+    try {
+      if (btn) { btn.disabled = true; btn.textContent = '插入中…'; }
+      const ar = await fetch(`/api/doc/${state.id}/broll/apply`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: state.selected.id, candidateId: c.id }) });
+      const ab = await ar.json();
+      if (!ar.ok) throw new Error(ab.error || `HTTP ${ar.status}`);
+      document.querySelector('#brollModal').hidden = true;
+      await loadDoc(state.id);
+      toast('B-roll 已插入背景层');
+      pendingBroll = null;
+    } catch (e) {
+      toast(`插入失败：${e.message}`);
+      if (btn) { btn.disabled = false; btn.textContent = '用这个'; }
+    }
+  }
+  async function previewBrollComposite(c) {
+    pendingBroll = c;
+    const m = document.querySelector('#brollModal'); const body = document.querySelector('#brollModalBody');
+    const st = document.querySelector('#brollModalStatus'); const apply = document.querySelector('#brollModalApply');
+    body.innerHTML = '<div class="hint" style="padding:20px">生成合成帧…</div>'; st.textContent = ''; apply.disabled = true; m.hidden = false;
+    try {
+      const r = await fetch(`/api/doc/${state.id}/broll/preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: state.selected.id, candidateId: c.id }) });
+      if (!r.ok) { const b = await r.json().catch(() => ({})); throw new Error(b.error || `HTTP ${r.status}`); }
+      const blob = await r.blob(); const url = URL.createObjectURL(blob);
+      body.innerHTML = `<img src="${url}" alt="">`; apply.disabled = false; st.textContent = '确认后写入背景层';
+    } catch (e) {
+      body.innerHTML = `<div class="hint" style="padding:20px">预览失败：${e.message}</div>`; st.textContent = '';
+    }
+  }
+  document.querySelector('#brollModalClose')?.addEventListener('click', () => { document.querySelector('#brollModal').hidden = true; pendingBroll = null; });
+  document.querySelector('#brollModalCancel')?.addEventListener('click', () => { document.querySelector('#brollModal').hidden = true; pendingBroll = null; });
+  document.querySelector('#brollModalApply')?.addEventListener('click', () => { if (pendingBroll) applyBrollCandidate(pendingBroll); });
+
   async function findBrollCandidates() {
     const s = state.selected;
     if (!s) return;
@@ -308,17 +343,10 @@
         const b1 = document.createElement('b'); b1.textContent = (c.topics ?? []).slice(0, 3).join(' / ');
         const sm = document.createElement('small'); sm.textContent = `${c.description || c.id}${b.confidence === 'low' ? ' · 匹配偏弱' : ''}`;
         const btn = document.createElement('button'); btn.className = 'btn pri sm'; btn.textContent = '用这个';
-        btn.onclick = async () => {
-          btn.disabled = true; btn.textContent = '插入中…';
-          try {
-            const ar = await fetch(`/api/doc/${state.id}/broll/apply`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: s.id, candidateId: c.id }) });
-            const ab = await ar.json();
-            if (!ar.ok) throw new Error(ab.error || `HTTP ${ar.status}`);
-            await loadDoc(state.id);
-            toast('B-roll 已插入背景层');
-          } catch (e) { toast(`插入失败：${e.message}`); btn.disabled = false; btn.textContent = '用这个'; }
-        };
-        main.append(b1, sm); row.append(vid, main, btn); box?.appendChild(row);
+        btn.onclick = () => applyBrollCandidate(c, btn);
+        const pv = document.createElement('button'); pv.className = 'btn gh sm'; pv.textContent = '合成预览';
+        pv.onclick = () => previewBrollComposite(c);
+        main.append(b1, sm); row.append(vid, main, pv, btn); box?.appendChild(row);
       }
     } catch (e) {
       if (st) st.textContent = `失败：${e.message}`;

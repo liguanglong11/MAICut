@@ -1037,6 +1037,41 @@ export function createApiServer(deps: ApiDeps = {}) {
         }
       }
 
+      const mBrollPreviewDoc = path.match(/^\/api\/doc\/([^/]+)\/broll\/preview$/);
+      if (mBrollPreviewDoc && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mBrollPreviewDoc[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const shot = (e.doc.items as any[]).find((i) => i.id === String(body.shotId ?? ''));
+        if (!shot) return json(res, 404, { code: 'SHOT_NOT_FOUND', error: '镜头不存在' });
+        const cat = await loadCatalog();
+        const item = cat.items.find((x) => x.id === String(body.candidateId ?? ''));
+        if (!item?.localPath || !existsSync(item.localPath)) return json(res, 422, { code: 'BROLL_ASSET_MISSING', error: '候选素材不在 NAS 本地' });
+        let tempId = '';
+        try {
+          const put = putAssetFromFile(item.localPath, 'broll', 'mp4');
+          const aid = `broll_preview_${String(item.id).replace(/[^a-zA-Z0-9_]/g, '_')}`;
+          const tmp: any = structuredClone(e.doc);
+          const asset = { id: aid, hash: put.hash, type: 'video', url: put.src, durationSec: item.durationSec, width: item.width, height: item.height, orientation: item.orientation, mime: 'video/mp4', sizeBytes: put.sizeBytes, provenance: { source: 'library', aiGenerated: !!item.aiGeneratedLook } };
+          const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
+          tmp.assets[aid] = asset;
+          const idx = tmp.items.findIndex((i: any) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
+          if (idx >= 0) tmp.items[idx] = bg; else tmp.items.push(bg);
+          if (!tmp.tracks.some((t: any) => t.id === 't_bg')) tmp.tracks.push({ id: 't_bg', type: 'video', z: 5, hidden: false, muted: true });
+          const temp = createDoc(tmp);
+          tempId = temp.id;
+          const f = Math.min(shot.durationInFrames - 1, Math.round((e.doc.project.fps ?? 30) * 0.5));
+          const file = await renderDocStill(tempId, shot.from + f, { scale: 0.5 });
+          res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' });
+          createReadStream(file).pipe(res);
+        } catch (err: any) {
+          json(res, err?.http ?? 500, { code: err?.code ?? 'BROLL_PREVIEW_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        } finally {
+          if (tempId) deleteDoc(tempId);
+        }
+        return;
+      }
+
       const mBrollApply = path.match(/^\/api\/doc\/([^/]+)\/broll\/apply$/);
       if (mBrollApply && req.method === 'POST') {
         const body = await readBody(req);

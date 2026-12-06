@@ -436,3 +436,17 @@ Martin 确认素材在 NAS，不在项目本地。
 
 - `mx_44748` 预览 200，3,539,487 bytes，`video/mp4`
 - Range `bytes=0-1023` 返回 206，1024 bytes
+
+
+## 28. B-roll 合成预览 → 确认插入（2026-12-06）
+
+- `POST /api/doc/:id/broll/preview` `{shotId,candidateId}`
+  - 用候选临时构造成 t_bg 背景层
+  - 创建临时文档并渲染真实合成帧
+  - 返回 PNG，不落正式文档；渲染后删除临时文档
+- 编辑器候选卡：视频预览 + 「合成预览」按钮
+- 弹窗显示真实合成帧，确认后才写 t_bg
+- 修复：Film 的 t_bg 视频层现在走 `staticFile`，否则候选视频无法被 Remotion 加载
+- 截图：`docs/screenshots/broll-composite-preview.png`
+
+实测：办公室候选 + 卡 + 字幕合成帧 200，540×960。

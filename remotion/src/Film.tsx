@@ -71,18 +71,19 @@ const BgLayer: React.FC<{ item: any; doc?: any }> = ({ item, doc }) => {
   const t = Math.min(1, Math.max(0, f / Math.max(1, durationInFrames - 1)));
   const scale = 1; // Ken Burns 暂时关闭：软件渲染下每帧重采样太慢（实测 1.3s/帧）
   const style = { filter: filterCss(resolveLook(doc, item)), ...maskStyle(item.mask) } as React.CSSProperties;
+  const src = /^https?:/i.test(String(item.src ?? '')) ? String(item.src) : staticFile(String(item.src ?? ''));
   return (
     <AbsoluteFill style={style}>
       {item.type === 'video' ? (
         <OffthreadVideo
-          src={item.src}
+          src={src}
           muted
           startFrom={Math.round((item.trimIn ?? 0) * 30)}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       ) : (
         <Img
-          src={staticFile(item.src)}
+          src={src}
           style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale})` }}
         />
       )}

@@ -194,3 +194,12 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .broll-cand small{display:block;color:var(--tx3);font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .v49-page .broll-cand .btn{height:22px;min-height:22px;padding:0 7px;font-size:10px}
 .v49-page .broll-cand .bc-vid{width:64px;height:96px;object-fit:cover;border-radius:4px;background:#111;flex:none}
+/* B-roll 合成预览弹窗 */
+.broll-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.broll-modal[hidden]{display:none}
+.broll-modal-box{width:min(420px,94vw);background:var(--panel);border:1px solid var(--line2);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bmod-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--tx);font-size:12px}
+.bmod-body{display:flex;align-items:center;justify-content:center;background:#050807;min-height:180px;max-height:70vh;overflow:auto}
+.bmod-body img{display:block;max-width:100%;max-height:68vh}
+.bmod-ft{display:flex;align-items:center;gap:6px;padding:9px 12px;border-top:1px solid var(--line)}
+.bmod-ft .hint{flex:1}
