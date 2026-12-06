@@ -15,6 +15,9 @@ const TOPIC = /行业|业态|场景|模式|孵化器/;
 const CASE = /举个例子|比如|例如/;
 const TITLE = /重点讲|接下来|下面|最后讲|首先讲|着重要讲|我想讲/;
 const NUM_UNIT = /(\d+(?:\.\d+)?)\s*(岁|万|亿|%|年|个|人|天|个月)/g;
+const SEQ_MARK = /(第[一二三四五六七八九十百]+|首先|其次|再次|然后|最后|一是|二是|三是)[，,、：:\s]*/g;
+const COUNT_LIST = /([二三四五六七八九十\d]+)\s*(个|点|种|方面|条)/;
+const TIME_WORD = /(过去|现在|未来|早期|后来|最终|之前|之后|一开始|先|再|最后)/g;
 
 
 function labelFor(text: string): string {
@@ -50,6 +53,9 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
   let overlaid = 0;
   let stats = 0;
   let titles = 0;
+  let slides = 0;
+  let reveals = 0;
+  let timelines = 0;
   for (const shot of items) {
     if (shot.type !== 'composite' || shot.kind !== 'talking') continue;
     const cap = caps.find((c: any) => c.from === shot.from);
@@ -80,6 +86,62 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       changes.push({ shotId: shot.id, from: 'talking', to: 'compare', kind: 'compare', label: text.slice(0, 28) });
       converted++;
       continue;
+    }
+
+    // 序数/步骤：至少两个标记 → slide
+    if (slides < 1) {
+      const marks = [...text.matchAll(SEQ_MARK)];
+      if (marks.length >= 2) {
+        const items: any[] = [];
+        for (let k = 0; k < marks.length; k++) {
+          const start = (marks[k].index ?? 0) + marks[k][0].length;
+          const end = k + 1 < marks.length ? (marks[k + 1].index ?? text.length) : text.length;
+          const body = text.slice(start, end).replace(/[。；;]$/, '').trim();
+          if (body) items.push({ no: String(items.length + 1).padStart(2, '0'), title: body, desc: '' });
+        }
+        if (items.length >= 2) {
+          shot.kind = 'slide';
+          shot.params = { title: labelFor(text).slice(0, 12), items };
+          shot.reason = 'planner:slide';
+          dropCaption(shot.from);
+          changes.push({ shotId: shot.id, from: 'talking', to: 'slide', kind: 'slide', label: text.slice(0, 28) });
+          slides++;
+          continue;
+        }
+      }
+    }
+
+    // 数量词 + 顿号/分号枚举 → reveal
+    if (reveals < 1 && COUNT_LIST.test(text)) {
+      const body = text.replace(/^.*?[：:]/, '').replace(/[。]$/, '');
+      const parts = body.split(/[、,，;；]/).map((x) => x.trim()).filter((x) => x.length >= 2);
+      if (parts.length >= 2) {
+        shot.kind = 'reveal';
+        shot.params = { title: labelFor(text).slice(0, 14), items: parts.slice(0, 4), staggerSec: 0.4 };
+        shot.reason = 'planner:reveal';
+        dropCaption(shot.from);
+        changes.push({ shotId: shot.id, from: 'talking', to: 'reveal', kind: 'reveal', label: text.slice(0, 28) });
+        reveals++;
+        continue;
+      }
+    }
+
+    // 时间词/年份序列 → timeline
+    if (timelines < 1) {
+      const clauses = text.split(/[，,。；;]/).map((x) => x.trim()).filter(Boolean);
+      const timed = clauses.map((c) => {
+        const m = c.match(TIME_WORD) ?? c.match(/(\d{4})年?/);
+        return m ? { time: m[1] ?? m[0], label: c.replace(m[0], '').trim() || c } : null;
+      }).filter(Boolean) as Array<{ time: string; label: string }>;
+      if (timed.length >= 2) {
+        shot.kind = 'timeline';
+        shot.params = { title: labelFor(text).slice(0, 14), items: timed.slice(0, 4) };
+        shot.reason = 'planner:timeline';
+        dropCaption(shot.from);
+        changes.push({ shotId: shot.id, from: 'talking', to: 'timeline', kind: 'timeline', label: text.slice(0, 28) });
+        timelines++;
+        continue;
+      }
     }
 
     const nums = text.match(NUM) ?? [];

@@ -586,3 +586,20 @@ doc_32 副本命中 5 镜：
 样例：`docs/screenshots/planner-contact.png`
 
 边界：stat/title 正在替换整镜，会暂时没有人脸；这是源码“内容镜型”的取舍，不是 bug。完整 plan.js 的时长/卡数/LLM 语义规则仍未迁。
+
+
+## 35. slide / reveal / timeline 规则（2026-12-06）
+
+新增：
+
+- 序数/步骤句（第一/第二/第三/首先/其次/最后）→ `slide`
+- 数量词 + 顿号/分号枚举（三个要点：A、B、C）→ `reveal`
+- 时间词/年份序列（过去/现在/未来，2024/2025）→ `timeline`
+- 切到这些整镜卡型时删除同镜 caption；talking 叠卡保留字幕
+
+单测：`src/plan/talking-rules.test.ts`
+
+- 6 句合成口播一次命中 slide/reveal/timeline/stat/title/overlay_tag
+- 断言切镜后字幕从 6 条降到 1 条（只留 talking 叠卡的那条）
+
+边界：`doc_32` 前 40 秒没有“第一/第二”“三个要点：A、B、C”“过去/现在/未来”这类句式，所以真实片不会硬套；这是规则准确性的取舍。
