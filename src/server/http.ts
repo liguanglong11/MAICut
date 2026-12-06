@@ -1055,9 +1055,14 @@ export function createApiServer(deps: ApiDeps = {}) {
           const asset = { id: aid, hash: put.hash, type: 'video', url: put.src, durationSec: item.durationSec, width: item.width, height: item.height, orientation: item.orientation, mime: 'video/mp4', sizeBytes: put.sizeBytes, provenance: { source: 'library', aiGenerated: !!item.aiGeneratedLook } };
           const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
           tmp.assets[aid] = asset;
-          const idx = tmp.items.findIndex((i: any) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
-          if (idx >= 0) tmp.items[idx] = bg; else tmp.items.push(bg);
-          if (!tmp.tracks.some((t: any) => t.id === 't_bg')) tmp.tracks.push({ id: 't_bg', type: 'video', z: 5, hidden: false, muted: true });
+          const shotIdx = tmp.items.findIndex((i: any) => i.id === shot.id);
+          if (shot.kind === 'talking') {
+            tmp.items[shotIdx] = { ...shot, kind: 'broll', params: { src: put.src, fit: 'cover', dim: 0.3, startFromSec: 0, clipDurSec: item.durationSec, loop: false }, reason: 'broll:manual' };
+          } else {
+            const idx = tmp.items.findIndex((i: any) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
+            if (idx >= 0) tmp.items[idx] = bg; else tmp.items.push(bg);
+            if (!tmp.tracks.some((t: any) => t.id === 't_bg')) tmp.tracks.push({ id: 't_bg', type: 'video', z: 5, hidden: false, muted: true });
+          }
           const temp = createDoc(tmp);
           tempId = temp.id;
           const f = Math.min(shot.durationInFrames - 1, Math.round((e.doc.project.fps ?? 30) * 0.5));
@@ -1088,12 +1093,19 @@ export function createApiServer(deps: ApiDeps = {}) {
           const asset = { id: aid, hash: put.hash, type: 'video', url: put.src, durationSec: item.durationSec, width: item.width, height: item.height, orientation: item.orientation, mime: 'video/mp4', sizeBytes: put.sizeBytes, provenance: { source: 'library', aiGenerated: !!item.aiGeneratedLook } };
           const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
           const ops: any[] = [{ op: 'set', path: `/assets/${aid}`, value: asset }];
-          const idx = (e.doc.items as any[]).findIndex((i) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
-          if (idx >= 0) ops.push({ op: 'set', path: `/items/${idx}`, value: bg });
-          else ops.push({ op: 'append', path: '/items', value: bg });
-          if (!(e.doc.tracks as any[]).some((t) => t.id === 't_bg')) ops.push({ op: 'append', path: '/tracks', value: { id: 't_bg', type: 'video', z: 5, hidden: false, muted: true } });
+          const shotIdx = (e.doc.items as any[]).findIndex((i) => i.id === shot.id);
+          if (shot.kind === 'talking') {
+            // 全屏口播会盖住 t_bg；直接切成 B-roll 切镜，音频轨不动。
+            const cut = { ...shot, kind: 'broll', params: { src: put.src, fit: 'cover', dim: 0.3, startFromSec: 0, clipDurSec: item.durationSec, loop: false }, reason: 'broll:manual' };
+            ops.push({ op: 'set', path: `/items/${shotIdx}`, value: cut });
+          } else {
+            const idx = (e.doc.items as any[]).findIndex((i) => i.track === 't_bg' && i.from === shot.from && (i.type === 'video' || i.type === 'image'));
+            if (idx >= 0) ops.push({ op: 'set', path: `/items/${idx}`, value: bg });
+            else ops.push({ op: 'append', path: '/items', value: bg });
+            if (!(e.doc.tracks as any[]).some((t) => t.id === 't_bg')) ops.push({ op: 'append', path: '/tracks', value: { id: 't_bg', type: 'video', z: 5, hidden: false, muted: true } });
+          }
           const r = patchDoc(e.id, e.version, ops);
-          return json(res, 200, { version: r.version, assetId: aid, src: put.src, replaced: idx >= 0 });
+          return json(res, 200, { version: r.version, assetId: aid, src: put.src, mode: shot.kind === 'talking' ? 'cutaway' : 'background' });
         } catch (err: any) {
           return json(res, err?.http ?? 400, { code: err?.code ?? 'BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
