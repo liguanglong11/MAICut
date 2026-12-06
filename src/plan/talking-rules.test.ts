@@ -74,6 +74,7 @@ describe('planTalkingShots', () => {
     const shots = doc.items.filter((i: any) => i.type === 'composite');
     expect(shots[0].kind).toBe('datacard');
     expect(shots[0].params.items).toHaveLength(2);
+    expect(shots[0].params.items.map((x: any) => x.label)).toEqual(['空间', '投入']);
   });
 
   it('增长/占比语义的多数值归并为 chart', () => {
@@ -83,5 +84,16 @@ describe('planTalkingShots', () => {
     const shot = doc.items.find((i: any) => i.type === 'composite');
     expect(shot.kind).toBe('chart');
     expect(shot.params.series).toHaveLength(3);
+  });
+
+  it('指标组从真正的簇开始，不被前段单个数字带偏', () => {
+    const texts = ['他们可能是35岁、40岁。'];
+    for (let i = 0; i < 20; i++) texts.push('中间过渡一句。');
+    texts.push('园区有2400平空间。');
+    texts.push('我们投500万造场景。');
+    const { doc } = planTalkingShots(docWith(texts));
+    const shots = doc.items.filter((i: any) => i.type === 'composite');
+    expect(shots[texts.length - 2].kind).toBe('datacard');
+    expect(shots[texts.length - 1].kind).toBe('talking');
   });
 });

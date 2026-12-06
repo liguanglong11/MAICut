@@ -38,6 +38,18 @@ function topicLabel(text: string): string {
   return m ? `${head}${m[2]}`.slice(0, 12) : labelFor(text).slice(0, 12);
 }
 
+
+function metricLabel(unit: string): string {
+  if (/平方米|平/.test(unit)) return '空间';
+  if (/万|亿|元/.test(unit)) return '投入';
+  if (/%/.test(unit)) return '占比';
+  if (/岁/.test(unit)) return '年龄';
+  if (/年|个月/.test(unit)) return '周期';
+  if (/人/.test(unit)) return '人数';
+  if (/个/.test(unit)) return '数量';
+  return '指标';
+}
+
 export type PlannedChange = { shotId: string; from: string; to: string; kind: string; label: string };
 
 export function planTalkingShots(input: any): { doc: any; changes: PlannedChange[] } {
@@ -91,8 +103,16 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     for (const m of ms) metricShots.push({ shot, text, value: m[1], unit: m[2], from: shot.from });
   }
   if (metricShots.length >= 2) {
-    const first = metricShots[0];
-    const within = metricShots.filter((x) => x.from - first.from <= 60 * (doc.project?.fps ?? 30)).slice(0, 4);
+    // 找最大的 60 秒指标簇，而不是从整条片第一个数字起算（真实片前段也有 35/40 岁）。
+    let best: typeof metricShots = [];
+    let bestScore = 0;
+    for (let i = 0; i < metricShots.length; i++) {
+      const win = metricShots.filter((x) => x.from >= metricShots[i].from && x.from - metricShots[i].from <= 60 * (doc.project?.fps ?? 30)).slice(0, 4);
+      const score = new Set(win.map((x) => x.shot.id)).size * 10 + win.length;
+      if (score > bestScore) { best = win; bestScore = score; }
+    }
+    const first = best[0];
+    const within = best;
     if (within.length >= 2) {
       const dataText = within.map((x) => x.text).join(' ');
       const uniqueShots = new Set(within.map((x) => x.shot.id));
@@ -102,8 +122,8 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       } else {
       first.shot.kind = chart ? 'chart' : 'datacard';
       first.shot.params = chart
-        ? { title: '数据', unit: '', series: within.map((x) => ({ label: labelFor(x.text).slice(0, 10), value: Number(x.value) })) }
-        : { title: '关键数据', items: within.map((x) => ({ label: labelFor(x.text).slice(0, 12), value: x.value, unit: x.unit })) };
+        ? { title: '数据', unit: '', series: within.map((x) => ({ label: metricLabel(x.unit), value: Number(x.value) })) }
+        : { title: '关键数据', items: within.map((x) => ({ label: metricLabel(x.unit), value: x.value, unit: x.unit })) };
       first.shot.reason = chart ? 'planner:chart' : 'planner:datacard';
       dropCaption(first.from);
       changes.push({ shotId: first.shot.id, from: 'talking', to: chart ? 'chart' : 'datacard', kind: chart ? 'chart' : 'datacard', label: `多指标 ×${within.length}` });
