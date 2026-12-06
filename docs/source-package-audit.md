@@ -719,3 +719,12 @@ doc_32 副本命中 5 镜：
   - `docs/screenshots/final-timeline-mid.png`
 
 说明：timeline 标签仍是旧 doc 参数“然后休 / 挣的钱”；代码已修标签，但这条成片未再复渲。
+
+
+## 42. 中段最终 720P（2026-12-06）
+
+- timeline 标签改为：周期 / 半年 / 休 / 挣
+- 39.27s / 720×1280 / 35.8MB
+- HUD 保留，响度 -14.05 LUFS
+- 成片：`build/jobs/job_4.mp4`
+- 证据：`docs/screenshots/final-timeline-labels.png`
