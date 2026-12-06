@@ -994,6 +994,26 @@ export function createApiServer(deps: ApiDeps = {}) {
         return createReadStream(f).pipe(res);
       }
 
+      const mBrollPreview = path.match(/^\/api\/broll\/preview\/(.+)$/);
+      if (mBrollPreview && req.method === 'GET') {
+        const id = decodeURIComponent(mBrollPreview[1]);
+        const cat = await loadCatalog();
+        const item = cat.items.find((x) => x.id === id);
+        if (!item?.localPath || !existsSync(item.localPath)) return json(res, 404, { code: 'PREVIEW_NOT_FOUND', error: '预览素材不存在' });
+        const st = statSync(item.localPath);
+        const range = String(req.headers.range ?? '');
+        const m = range.match(/^bytes=(\d*)-(\d*)$/);
+        if (m) {
+          const start = m[1] ? Number(m[1]) : 0;
+          const end = m[2] ? Math.min(Number(m[2]), st.size - 1) : st.size - 1;
+          if (start > end) { res.writeHead(416, { 'Content-Range': `bytes */${st.size}` }); return res.end(); }
+          res.writeHead(206, { 'Content-Type': 'video/mp4', 'Content-Length': String(end - start + 1), 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': 'max-age=3600' });
+          return createReadStream(item.localPath, { start, end }).pipe(res);
+        }
+        res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': String(st.size), 'Accept-Ranges': 'bytes', 'Cache-Control': 'max-age=3600' });
+        return createReadStream(item.localPath).pipe(res);
+      }
+
       const mBrollCand = path.match(/^\/api\/doc\/([^/]+)\/broll\/candidates$/);
       if (mBrollCand && req.method === 'POST') {
         const body = await readBody(req);

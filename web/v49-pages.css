@@ -193,3 +193,4 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .broll-cand b{display:block;font-size:10.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v49-page .broll-cand small{display:block;color:var(--tx3);font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .v49-page .broll-cand .btn{height:22px;min-height:22px;padding:0 7px;font-size:10px}
+.v49-page .broll-cand .bc-vid{width:64px;height:96px;object-fit:cover;border-radius:4px;background:#111;flex:none}

@@ -303,7 +303,7 @@
       if (st) st.textContent = cs.length ? `${cs.length} 个候选 · 置信度${conf}` : '没有足够确定的候选';
       for (const c of cs) {
         const row = document.createElement('div'); row.className = 'broll-cand';
-        const img = document.createElement('img'); img.src = c.thumb; img.alt = '';
+        const vid = document.createElement('video'); vid.className = 'bc-vid'; vid.src = c.preview; vid.poster = c.thumb; vid.controls = true; vid.muted = true; vid.playsInline = true; vid.preload = 'metadata';
         const main = document.createElement('div'); main.className = 'bc-main';
         const b1 = document.createElement('b'); b1.textContent = (c.topics ?? []).slice(0, 3).join(' / ');
         const sm = document.createElement('small'); sm.textContent = `${c.description || c.id}${b.confidence === 'low' ? ' · 匹配偏弱' : ''}`;
@@ -318,7 +318,7 @@
             toast('B-roll 已插入背景层');
           } catch (e) { toast(`插入失败：${e.message}`); btn.disabled = false; btn.textContent = '用这个'; }
         };
-        main.append(b1, sm); row.append(img, main, btn); box?.appendChild(row);
+        main.append(b1, sm); row.append(vid, main, btn); box?.appendChild(row);
       }
     } catch (e) {
       if (st) st.textContent = `失败：${e.message}`;

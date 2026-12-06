@@ -422,3 +422,17 @@ Martin 确认素材在 NAS，不在项目本地。
   - mx_44748 0.550 办公室/职场
   - mx_39850 0.506 办公室/电脑
   - mx_101540 0.488 办公室/打字
+
+
+## 27. B-roll 候选动态预览（2026-12-06）
+
+- `GET /api/broll/preview/:id`
+  - 按 catalog ID 从 NAS 本地流式返回 MP4
+  - 支持 `Range`（206），可拖动进度
+- 候选接口返回 `preview` URL
+- 编辑器候选卡从缩略图改为 `<video poster=thumb controls>`，可先看 2–3 秒再插入
+
+实测：
+
+- `mx_44748` 预览 200，3,539,487 bytes，`video/mp4`
+- Range `bytes=0-1023` 返回 206，1024 bytes
