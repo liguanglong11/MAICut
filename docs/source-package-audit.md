@@ -666,3 +666,20 @@ doc_32 副本命中 5 镜：
 - 截图：`docs/screenshots/late-slide-real.png`
 
 注意：渲染过程中服务重启导致 job 状态丢失，但渲染子进程完成，文件有效。
+
+
+## 39. 真实中段 reveal / timeline 命中（2026-12-06）
+
+中段 38–78 秒重新建项目 `doc_42`，跨句归并 + 时长规则：
+
+- s6 → `reveal`：3 个“第 N 点”
+- s8 → `timeline`：休半年 / 挣半年
+- s1 → `overlay_tag`
+- s6 的 caption 已删除，音频不动
+
+帧证据：
+
+- `docs/screenshots/real-reveal-mid.png`
+- `docs/screenshots/real-timeline-mid.png`
+
+说明：reveal/timeline 在采样帧只看到首项，是组件逐项入场/播放头位置；不是只生成一项。

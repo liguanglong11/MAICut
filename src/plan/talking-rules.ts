@@ -17,7 +17,7 @@ const TITLE = /重点讲|接下来|下面|最后讲|首先讲|着重要讲|我�
 const NUM_UNIT = /(\d+(?:\.\d+)?)\s*(岁|万|亿|%|年|个|人|天|个月)/g;
 const SEQ_MARK = /(第[一二三四五六七八九十百]+|首先|其次|再次|然后|最后|一是|二是|三是)[，,、：:\s]*/g;
 const COUNT_LIST = /(?<!第)([二三四五六七八九十\d]+)\s*(个|点|种|方面|条)/;
-const TIME_WORD = /(过去|现在|未来|早期|后来|最终|之前|之后|一开始|先|再|最后)/g;
+const TIME_WORD = /(过去|现在|未来|早期|后来|最终|之前|之后|一开始|半年|一年|个月|春天|夏天|秋天|冬天|四季|先|再|最后)/g;
 
 
 function labelFor(text: string): string {
@@ -69,11 +69,14 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
         title: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).replace(/[呃啊嗯哦]/g, '').slice(0, 22),
         desc: '',
       }));
-      first.shot.kind = 'slide';
-      first.shot.params = { title: '要点', items };
-      first.shot.reason = 'planner:slide-group';
+      const reveal = within.length >= 3;
+      first.shot.kind = reveal ? 'reveal' : 'slide';
+      first.shot.params = reveal
+        ? { title: '要点', items: items.map((x) => x.title), staggerSec: 0.45 }
+        : { title: '要点', items };
+      first.shot.reason = reveal ? 'planner:reveal-group' : 'planner:slide-group';
       dropCaption(first.from);
-      changes.push({ shotId: first.shot.id, from: 'talking', to: 'slide', kind: 'slide', label: `跨句要点 ×${within.length}` });
+      changes.push({ shotId: first.shot.id, from: 'talking', to: reveal ? 'reveal' : 'slide', kind: reveal ? 'reveal' : 'slide', label: `跨句要点 ×${within.length}` });
       within.forEach((x) => { if (x.shot.id !== first.shot.id) grouped.add(x.shot.id); });
     }
   }
@@ -160,7 +163,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       const clauses = text.split(/[，,。；;]/).map((x) => x.trim()).filter(Boolean);
       const timed = clauses.map((c) => {
         const m = c.match(TIME_WORD) ?? c.match(/(\d{4})年?/);
-        return m ? { time: m[1] ?? m[0], label: c.replace(m[0], '').trim() || c } : null;
+        return m ? { time: m[1] ?? m[0], label: c.replace(/^(然后|再|最后|先)+/, '').replace(m[0], '').trim() || c } : null;
       }).filter(Boolean) as Array<{ time: string; label: string }>;
       if (timed.length >= 2) {
         shot.kind = 'timeline';

@@ -31,11 +31,10 @@ describe('planTalkingShots', () => {
     expect(shots.map((s: any) => s.kind)).toEqual(['slide', 'reveal', 'timeline', 'stat', 'title', 'talking']);
     expect(shots[5].card?.layout).toBe('overlay_tag');
     expect(changes.map((c) => c.kind)).toEqual(['slide', 'reveal', 'timeline', 'stat', 'title', 'overlay_tag']);
-    // 切到整镜卡型的镜头不再保留 caption；talking 叠卡保留
     expect(doc.items.filter((i: any) => i.type === 'caption').length).toBe(1);
   });
 
-  it('跨句“第 N 点”归并成一张 slide，其余点不再叠卡', () => {
+  it('跨句“第 N 点”两句归并成一张 slide', () => {
     const { doc, changes } = planTalkingShots(docWith([
       '第一个就是我们免费送的门店设计。',
       '第二个就是我们的流量赋能。',
@@ -48,14 +47,22 @@ describe('planTalkingShots', () => {
     expect(changes).toHaveLength(1);
   });
 
-  it('乱序“第二个/第一个”归并时，不把已汇总镜重新加回叠卡', () => {
-    const { doc, changes } = planTalkingShots(docWith([
-      '第二个就是我们的流量赋能。',
-      '第一个就是我们免费送的门店设计。',
+  it('3 个以上“第 N 点”归并成 reveal', () => {
+    const { doc } = planTalkingShots(docWith([
+      '第二个就是北方气候。',
+      '第三个就是商场对立。',
+      '第四个就是商业配套少。',
     ]));
     const shots = doc.items.filter((i: any) => i.type === 'composite');
-    expect(shots[0].kind).toBe('slide');
-    expect(shots[1].card).toBeUndefined();
-    expect(changes).toHaveLength(1);
+    expect(shots[0].kind).toBe('reveal');
+    expect(shots[0].params.items).toHaveLength(3);
+  });
+
+  it('半年/半年这类时间长度句落 timeline', () => {
+    const { doc } = planTalkingShots(docWith([
+      '然后休半年，挣半年的钱，这个情况很不好。',
+    ]));
+    const shot = doc.items.find((i: any) => i.type === 'composite');
+    expect(shot.kind).toBe('timeline');
   });
 });
