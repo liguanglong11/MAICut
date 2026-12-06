@@ -32,6 +32,8 @@ const ROOT = resolve(import.meta.dirname, '../..');
 const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe') : 'ffprobe';
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
 const EMBED_CACHE = join(ROOT, 'build/broll-embedding.json');
+/** 弱词面兜底下限：低于 3 分宁可不插 B-roll，避免“手/白纸”这类泛素材。 */
+const BROLL_WEAK_MIN = Math.max(1, Number(process.env.MAICUT_BROLL_WEAK_MIN ?? 3));
 
 export type NewProjectInput = {
   aspect: '9:16' | '16:9';
@@ -309,8 +311,8 @@ export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn;
         /* 语义不可用时走弱词面兜底 */
       }
 
-      // 3) 弱词面兜底（分数 > 0）
-      if (lex && lex.score > 0) {
+      // 3) 弱词面兜底（默认至少 3 分，避免泛素材）
+      if (lex && lex.score >= BROLL_WEAK_MIN) {
         usedBroll.add(lex.item.id);
         const d = await download(lex.item.url, lex.score, lex.item.durationSec, lex.item.localPath);
         return d ? { ...d, reason: `weak:${lex.item.topics.slice(0, 2).join('/')}` } : null;

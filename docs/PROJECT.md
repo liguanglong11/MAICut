@@ -339,6 +339,7 @@
 | 日期 | 变更 | 影响 |
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
+| 2026-12-06 | **B-roll 弱命中门槛**：弱词面默认≥3 分才插；真实口播中「手/白纸」已被拒绝 | 相关性优先 |
 | 2026-12-06 | **真实 talking+B-roll 验收**：第2镜落 NAS `mx_39856` 为 broll；抽帧见 `docs/screenshots/nas-talking-broll.png`；命中为 weak 兜底 | NAS 链路通 |
 | 2026-12-06 | **NAS 素材优先**：catalog 149/149 本地路径；new-project 直接读 `/host/longvideo`，HTTP 兜底；单文件 3.9MB 实测 | B-roll 不再依赖下载 |
 | 2026-12-06 | **B-roll 索引修复**：catalog 4 个跨批次重复 ID 加批次后缀；重建 149 条 qwen 向量；eval 组合策略 30/30 | 素材匹配可用 |

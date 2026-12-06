@@ -371,3 +371,16 @@ Martin 确认素材在 NAS，不在项目本地。
 - 抽帧：`docs/screenshots/nas-talking-broll.png`
 
 说明：该句命中为 `broll:weak:手/白纸`，属于弱词面兜底；NAS 链路通了，但素材相关性还需继续调。
+
+
+## 24. B-roll 弱命中门槛（2026-12-06）
+
+病：`先定结构，再改画面` 词面只有 2 分（`desc×1` + 竖屏），却走了 weak 兜底，命中「手/白纸」。
+
+修：
+
+- `MAICUT_BROLL_WEAK_MIN`，默认 **3**
+- 弱词面低于 3 分不再插 B-roll
+- 真实 `talking` 复跑：同一句不再插「手/白纸」，三镜均保持 talking
+
+代价：B-roll 数量会下降；这是“宁可少插，不插泛素材”的取舍。
