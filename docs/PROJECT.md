@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **chart 合成验收**：3点增长柱状图正常；真实片无对应句式不硬套 | chart 可视化可用 |
 | 2026-12-06 | **全片241s数据镜型**：113句；datacard 2400平/500万；reveal/timeline/stat/title命中；chart无真实句式 | 数据镜型真实落地 |
 | 2026-12-06 | **chart/datacard 规则**：多镜指标→datacard；3数值+趋势→chart；单测通过 | 数据镜型补齐 |
 | 2026-12-06 | **中段最终720P**：timeline 标签修正；39.27s/720P/HUD；成片 `job_4` | 最终版 |
