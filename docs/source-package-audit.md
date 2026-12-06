@@ -257,3 +257,20 @@ B-roll 索引并行做映射/重建，不与视觉试点混在一个提交里。
 - `bignews` → `paper_big`
 
 仍保留原渲染 fallback：`chart / formula / diagram / fontspec / wavespec / rhythm`。
+
+
+## 16. 12 版式真实抽帧验收（2026-12-06）
+
+生成 12 镜测试文档，每镜一个 layout，同文案真实出帧；联系表：`docs/screenshots/card2-12-layouts.png`。
+
+结果：
+
+- 12/12 均能渲染，无崩溃；
+- 版式顺序与 `LAYOUTS2` 对齐；
+- 观察到的问题：
+  - `big_dark` 无背景素材时下半屏空黑（依赖 b-roll/背景图）；
+  - `vs_split` 下半绿色块在无文案时显得很空；
+  - `overlay_tag` 在 216×384 缩略图上字号偏小，正式 1080 下需复核；
+  - `paper_note` 的便签条颜色/对比度依赖 palette，当前默认色可读；
+  - `neon_block` 大面积荧光色，适合短促强调，不适合连续镜。
+- 未做：真实视频背景、字幕带让位、像素级对比。
