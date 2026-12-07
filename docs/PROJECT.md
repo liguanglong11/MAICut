@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **slide/overlay 标签清洗**：去口癖/短碎片/重复第N点；不足2条回退；单测覆盖 | 断句碎片修复 |
 | 2026-12-06 | **完整241s 720P**：113镜/240.8s/198MB/QC pass；增量无HUD；末尾slide有ASR断句碎片 | 整机成型，待清洗 |
 | 2026-12-06 | **手动数据镜**：编辑器填 label/value/unit → chart/datacard；真实镜副本验证；自动仍不硬命中 | chart 可控 |
 | 2026-12-06 | **still_kenburns 入口**：候选抽1080静帧→静图推拉；预览/确认/写入；音频不动 | 18镜型入口补齐 |

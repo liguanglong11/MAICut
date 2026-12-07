@@ -41,7 +41,7 @@ describe('planTalkingShots', () => {
     ]));
     const shots = doc.items.filter((i: any) => i.type === 'composite');
     expect(shots[0].kind).toBe('slide');
-    expect(shots[0].params.items.map((x: any) => x.title)).toEqual(['就是我们免费送的门店设计', '就是我们的流量赋能']);
+    expect(shots[0].params.items.map((x: any) => x.title)).toEqual(['我们免费送的门店设计', '我们的流量赋能']);
     expect(shots[1].kind).toBe('talking');
     expect(shots[1].card).toBeUndefined();
     expect(changes).toHaveLength(1);
@@ -140,5 +140,16 @@ describe('planTalkingShots', () => {
       '这段节奏要快一点。',
     ]));
     expect(doc.items.filter((i: any) => i.type === 'composite').map((x: any) => x.kind)).toEqual(['formula', 'fontspec', 'wavespec', 'rhythm']);
+  });
+
+  it('slide 组会丢弃“个呃/个”碎片，清洗后不足两条不转换', () => {
+    const { doc } = planTalkingShots(docWith([
+      '第一个就是门店设计。',
+      '第二个就是呃个然后。',
+      '第三个就是我们流量赋能。',
+    ]));
+    const shots = doc.items.filter((i: any) => i.type === 'composite');
+    const slide = shots.find((x: any) => x.kind === 'slide' || x.kind === 'reveal');
+    expect(slide?.params?.items?.every((x: any) => String(x.title ?? x).length >= 3)).toBe(true);
   });
 });

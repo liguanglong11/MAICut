@@ -56,6 +56,21 @@ function metricLabel(unit: string): string {
   return '指标';
 }
 
+
+function cleanPoint(raw: string): string {
+  return String(raw)
+    .replace(/^.*第[一二三四五六七八九十百]+(?:个|点|条|方面)[，,：:\s]*/, '')
+    .replace(/^[个条点，,：:\s]+/, '')
+    .replace(/[呃啊嗯哦]/g, '')
+    .replace(/^(然后|就是|那就是|那|这个|那个)+/g, '')
+    .replace(/[。；;，,]+$/, '')
+    .trim();
+}
+
+function usefulPoint(text: string): boolean {
+  return cleanPoint(text).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, '').length >= 2;
+}
+
 export type PlannedChange = { shotId: string; from: string; to: string; kind: string; label: string };
 
 export function planTalkingShots(input: any): { doc: any; changes: PlannedChange[] } {
@@ -108,11 +123,12 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     const first = pointShots[0];
     const within = pointShots.filter((x) => x.from - first.from <= 45 * (doc.project?.fps ?? 30)).sort((a, b) => a.n - b.n).slice(0, 4);
     if (within.length >= 2) {
-      const items = within.map((x, i) => ({
-        no: String(i + 1).padStart(2, '0'),
-        title: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).replace(/[呃啊嗯哦]/g, '').slice(0, 22),
-        desc: '',
-      }));
+      const cleaned = within.map((x) => cleanPoint(x.text)).filter(usefulPoint);
+      const uniq: string[] = [];
+      for (const t of cleaned) if (!uniq.includes(t)) uniq.push(t);
+      if (uniq.length < 2) { /* 清洗后不足两条，放弃整组转换 */ }
+      else {
+      const items = uniq.slice(0, 4).map((title, i) => ({ no: String(i + 1).padStart(2, '0'), title: title.slice(0, 22), desc: '' }));
       const context = doc.items
         .filter((c: any) => c.type === 'caption' && c.from >= first.from && c.from <= first.from + 45 * (doc.project?.fps ?? 30))
         .map((c: any) => String(c.cues?.[0]?.text ?? ''))
@@ -129,6 +145,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       dropCaption(first.from);
       changes.push({ shotId: first.shot.id, from: 'talking', to: diagram ? 'diagram' : reveal ? 'reveal' : 'slide', kind: diagram ? 'diagram' : reveal ? 'reveal' : 'slide', label: `跨句要点 ×${within.length}` });
       within.forEach((x) => { if (x.shot.id !== first.shot.id) grouped.add(x.shot.id); });
+      }
       }
     }
   // 跨句多指标：≥2 个数值 → datacard；带增长/占比语义 → chart
@@ -244,8 +261,8 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
         for (let k = 0; k < marks.length; k++) {
           const start = (marks[k].index ?? 0) + marks[k][0].length;
           const end = k + 1 < marks.length ? (marks[k + 1].index ?? text.length) : text.length;
-          const body = text.slice(start, end).replace(/[。；;]$/, '').trim();
-          if (body) items.push({ no: String(items.length + 1).padStart(2, '0'), title: body, desc: '' });
+          const body = cleanPoint(text.slice(start, end).replace(/[。；;]$/, ''));
+          if (usefulPoint(body)) items.push({ no: String(items.length + 1).padStart(2, '0'), title: body, desc: '' });
         }
         if (items.length >= 2) {
           shot.kind = 'slide';
@@ -262,7 +279,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     // 数量词 + 顿号/分号枚举 → reveal
     if (reveals < 1 && COUNT_LIST.test(text)) {
       const body = text.replace(/^.*?[：:]/, '').replace(/[。]$/, '');
-      const parts = body.split(/[、,，;；]/).map((x) => x.trim()).filter((x) => x.length >= 2);
+      const parts = body.split(/[、,，;；]/).map(cleanPoint).filter(usefulPoint);
       if (parts.length >= 2) {
         shot.kind = 'reveal';
         shot.params = { title: labelFor(text).slice(0, 14), items: parts.slice(0, 4), staggerSec: 0.4 };
@@ -337,7 +354,9 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     }
 
     if (SEQ.test(text)) {
-      shot.card = { layout: 'overlay_title', value: labelFor(text), sub: '' };
+      const v = cleanPoint(text).slice(0, 22);
+      if (v.length < 2) continue;
+      shot.card = { layout: 'overlay_title', value: v, sub: '' };
       shot.reason = 'planner:overlay-title';
       changes.push({ shotId: shot.id, from: 'talking', to: 'talking + overlay_title', kind: 'overlay_title', label: text.slice(0, 28) });
     }
