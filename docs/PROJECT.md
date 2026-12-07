@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **自动音频编排**：auto-audio 一键选曲+BGM+19切点whoosh；真实副本验证 | 音频自动化 |
 | 2026-12-06 | **BGM/切点音效验证**：242曲库；add-bgm写入t_music；19切点whoosh写入；已有链路可用 | 音频层确认 |
 | 2026-12-06 | **镜头运动**：talking/broll zoomFrom→zoomTo；轻推/轻拉/慢推；当前/全片 | 画面动感 |
 | 2026-12-06 | **Look/LUT预设**：清透/电影/暖/冷/胶片；lut+数值写入，渲染器消费；真实帧验证 | 质感层可用 |

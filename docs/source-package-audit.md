@@ -1033,3 +1033,20 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 内容寻址资产 `assets/bgm`、`assets/sfx` 正常
 
 结论：BGM/切点音效已可用，UI 入口在时间轴工具。
+
+
+## 62. 自动音频编排（2026-12-06）
+
+- `POST /api/doc/:id/auto-audio`
+  - 按片长从 242 首曲库选曲
+  - 铺 t_music，默认音量 0.1
+  - 自动补 19 个切点 whoosh
+- 编辑器时间轴工具新增「自动音频编排」
+
+实测 doc_32 副本：
+
+- 曲目 `Origami`（mus_coverr_0DduDudFm4）
+- 1 个 BGM item：0–2367 帧，音量 0.1
+- 19 个 t_sfx 切点
+
+边界：选曲是“时长优先”的确定性策略，不是情绪推荐；BGM 还没有 sidechain ducking。

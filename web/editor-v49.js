@@ -208,6 +208,16 @@
   document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
   document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
 
+  document.querySelector('#autoAudioBtn')?.addEventListener('click', async () => {
+    const btn = document.querySelector('#autoAudioBtn'); if (btn) { btn.disabled = true; btn.textContent = '编排中…'; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/auto-audio`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ volume: 0.1 }) });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      await loadDoc(state.id); toast(`已自动配乐：${b.title}，${b.cuts} 个切点音效`);
+    } catch (e) { toast(`自动音频失败：${e.message}`); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '自动音频编排'; } }
+  });
+
   function maskCss(mask) {
     if (!mask) return null;
     const { shape = 'rect', x = 0, y = 0, w = 1, h = 1, featherPct = 0, invert = false } = mask;

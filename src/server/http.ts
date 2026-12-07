@@ -1207,6 +1207,28 @@ export function createApiServer(deps: ApiDeps = {}) {
         }
       }
 
+      const mAutoAudio = path.match(/^\/api\/doc\/([^/]+)\/auto-audio$/);
+      if (mAutoAudio && req.method === 'POST') {
+        const e = getDoc(mAutoAudio[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        try {
+          const body = await readBody(req);
+          const k = Number.isFinite(Number(body?.volume)) ? Number(body.volume) : 0.1;
+          const tracks = await getMusicCatalog();
+          const totalSec = (e.doc.items as any[]).reduce((a, it) => Math.max(a, it.from + it.durationInFrames), 0) / (e.doc.project.fps || 30);
+          const track = tracks.find((t) => t.durationSec >= Math.min(totalSec, 60)) ?? tracks[0];
+          if (!track) return json(res, 400, { code: 'NO_MUSIC', error: '没有可用配乐' });
+          const file = await ensureBgmFile(track);
+          let next: any = addBgm(e.doc, { id: track.id, src: file.src, durationSec: file.durationSec }, { volume: k }).doc;
+          const sfx = addTransitionSfx(next, { volume: 0.4 });
+          next = sfx.doc;
+          const r = replaceDoc(e.id, next);
+          return json(res, 200, { version: r.version, bgm: track.id, title: track.title, cuts: sfx.added });
+        } catch (err: any) {
+          return json(res, 500, { code: 'AUTO_AUDIO_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
       const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);
       if (mDataShot && req.method === 'POST') {
         const body = await readBody(req);
