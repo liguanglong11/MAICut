@@ -1088,3 +1088,22 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 无超上限（schema 50% 规则）
 
 边界：默认 soft fade；动态 wipe/slide 需要接口传 `style:'dynamic'`，UI 暂未暴露。
+
+
+## 65. 风格组合渲染失败（2026-12-06）
+
+应用：
+
+- Look cinematic
+- 全片 talking/broll 轻推 1→1.035
+- 8 个自动 fade 转场
+- HUD
+
+渲染 `build/full-241-styled.mp4` 720P：
+
+- 运行约 1 小时 38 分
+- 失败：waiting for page to render React component failed: timeout 303000ms exceeded
+- 不是 schema/内容错误
+- 判断为整片 Film 下 filter+transform+transition 叠加导致单帧过重
+
+未交付风格版成片；720P HUD 基础版仍有效。
