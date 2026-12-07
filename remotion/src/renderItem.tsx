@@ -473,9 +473,10 @@ export const StillKenBurns: React.FC<{ params: Params }> = ({ params }) => {
 /** B-roll：全屏素材视频（压暗，字幕仍由 caption 层）；短素材可循环 */
 export const Broll: React.FC<{ params: Params }> = ({ params }) => {
   const src = String(params.src ?? '');
-  const { width, height, fps } = useVideoConfig();
+  const { width, height, fps, durationInFrames } = useVideoConfig();
   const S = Math.min(width, height);
   const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
+  const bmotion = motionStyle(params, useCurrentFrame(), durationInFrames);
   const loopFrames = Math.max(1, Math.round(Number(params.clipDurSec ?? 0) * fps));
   const video = (
     <OffthreadVideo
@@ -483,7 +484,7 @@ export const Broll: React.FC<{ params: Params }> = ({ params }) => {
       muted
       startFrom={startFrom}
       playbackRate={Number(params.speed ?? 1)}
-      style={{ width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover', filter: `brightness(${(1 - Number(params.dim ?? 0.3)).toFixed(2)})` }}
+      style={{ width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover', filter: `brightness(${(1 - Number(params.dim ?? 0.3)).toFixed(2)})`, ...bmotion }}
     />
   );
   if (!src) {
@@ -504,13 +505,23 @@ export const Broll: React.FC<{ params: Params }> = ({ params }) => {
   );
 };
 
+function motionStyle(params: Params, frame: number, durationInFrames: number): React.CSSProperties {
+  const from = Number(params.zoomFrom ?? 1);
+  const to = Number(params.zoomTo ?? 1);
+  if (Math.abs(from - 1) < 1e-6 && Math.abs(to - 1) < 1e-6) return {};
+  const t = Math.min(1, Math.max(0, frame / Math.max(1, durationInFrames - 1)));
+  const eased = t * t * (3 - 2 * t);
+  return { transform: `scale(${(from + (to - from) * eased).toFixed(4)})`, transformOrigin: 'center center' };
+}
+
 /** 口播：全屏人像视频 + 底部压暗（字幕在 caption 层） */
 export const Talking: React.FC<{ params: Params }> = ({ params }) => {
   const src = String(params.src ?? '');
   const frameDir = String(params.frameDir ?? '');
   const cur = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const S = Math.min(useVideoConfig().width, useVideoConfig().height);
+  const motion = motionStyle(params, cur, durationInFrames);
   const startFrom = Math.max(0, Math.round(Number(params.startFromSec ?? 0) * fps));
   if (!src && !frameDir) {
     return (
@@ -530,6 +541,7 @@ export const Talking: React.FC<{ params: Params }> = ({ params }) => {
             width: '100%', height: '100%', objectFit: (params.fit as any) ?? 'cover',
             filter: `brightness(${(1 - Number(params.dim ?? 0.12)).toFixed(2)})`,
             borderRadius: Number(params.round ?? 0),
+            ...motion,
           }}
         />
         <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)' }} />
@@ -548,6 +560,7 @@ export const Talking: React.FC<{ params: Params }> = ({ params }) => {
           objectFit: (params.fit as any) ?? 'cover',
           filter: `brightness(${(1 - Number(params.dim ?? 0.12)).toFixed(2)})`,
           borderRadius: Number(params.round ?? 0),
+          ...motion,
         }}
       />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)' }} />

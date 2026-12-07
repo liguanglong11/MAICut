@@ -1006,3 +1006,17 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 真实口播帧 cinematic 验证：`docs/screenshots/look-cinematic.png`
 
 不是 3D LUT 文件；是 CSS 滤镜组合，渲染/预览一致。
+
+
+## 60. 镜头运动效果（2026-12-06）
+
+- talking / broll 支持 `zoomFrom` → `zoomTo`
+- 编辑器「镜头运动」：
+  - 无
+  - 轻推近 1→1.04
+  - 轻拉远 1.04→1
+  - 慢推 1→1.08
+  - 应用到当前镜 / 全片
+- 真实口播副本验证出帧：`docs/screenshots/motion-frame.png`
+
+这是缓慢 scale，不做抖动/复杂运镜，避免在真人脸上产生廉价感。

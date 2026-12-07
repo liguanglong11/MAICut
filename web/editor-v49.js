@@ -193,6 +193,21 @@
     const tint = LOOK_TINT[look.lut]; if (tint) parts.push(tint);
     return parts.join(' ');
   }
+  const MOTIONS = { none: [1, 1], push: [1, 1.04], pull: [1.04, 1], slow: [1, 1.08] };
+  async function applyMotion(all) {
+    const mode = document.querySelector('#vMotion')?.value || 'none';
+    const [zoomFrom, zoomTo] = MOTIONS[mode] ?? MOTIONS.none;
+    const targets = all
+      ? state.doc.items.filter((i) => i.type === 'composite' && (i.kind === 'talking' || i.kind === 'broll'))
+      : (state.selected && (state.selected.kind === 'talking' || state.selected.kind === 'broll') ? [state.selected] : []);
+    if (!targets.length) return toast('先选 talking / broll 镜');
+    const ops = targets.map((it) => ({ op: 'set', path: `/items/${state.doc.items.indexOf(it)}/params`, value: { ...(it.params ?? {}), zoomFrom, zoomTo } }));
+    await vPatch(ops);
+    document.querySelector('#vMotionStatus').textContent = `已应用 ${targets.length} 镜`;
+  }
+  document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
+  document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
+
   function maskCss(mask) {
     if (!mask) return null;
     const { shape = 'rect', x = 0, y = 0, w = 1, h = 1, featherPct = 0, invert = false } = mask;

@@ -1049,8 +1049,8 @@ const FORMS = {
   wavespec: { title: 'text', bars: 'number' },
   rhythm: { title: 'text', rows: { list: { label: 'text', beats: 'number' } } },
   still_kenburns: { zoomFrom: 'number', zoomTo: 'number' },
-  talking: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', round: 'number', startFromSec: 'number' },
-  broll: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', startFromSec: 'number', speed: 'number', clipDurSec: 'number', loop: { select: ['true', 'false'] } },
+  talking: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', round: 'number', startFromSec: 'number', zoomFrom: 'number', zoomTo: 'number' },
+  broll: { src: 'text', fit: { select: ['cover', 'contain'] }, dim: 'number', startFromSec: 'number', speed: 'number', clipDurSec: 'number', loop: { select: ['true', 'false'] }, zoomFrom: 'number', zoomTo: 'number' },
   pip: { bg: 'text', src: 'text', corner: { select: ['br', 'bl', 'tr', 'tl'] }, size: 'number', radius: 'number', dim: 'number', startFromSec: 'number' },
 };
 
