@@ -208,6 +208,16 @@
   document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
   document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
 
+  document.querySelector('#bgmDuckBtn')?.addEventListener('click', async () => {
+    const btn = document.querySelector('#bgmDuckBtn'); if (btn) { btn.disabled = true; btn.textContent = '避让中…'; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/bgm-duck`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ low: 0.04, high: 0.1 }) });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      await loadDoc(state.id); toast(`BGM 已分段避让：${b.segments} 段`);
+    } catch (e) { toast(`避让失败：${e.message}`); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '人声避让'; } }
+  });
+
   document.querySelector('#autoAudioBtn')?.addEventListener('click', async () => {
     const btn = document.querySelector('#autoAudioBtn'); if (btn) { btn.disabled = true; btn.textContent = '编排中…'; }
     try {

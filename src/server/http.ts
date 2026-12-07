@@ -26,6 +26,7 @@ import { TEMPLATES, applyTemplate } from '../templates/library.js';
 import { changeKind } from '../timeline/kind.js';
 import { addTransitionSfx } from '../timeline/transition-sfx.js';
 import { addBgm, ensureBgmFile, getMusicCatalog } from '../audio/bgm.js';
+import { duckBgm } from '../audio/duck.js';
 import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { applyJCut, applyLCut } from '../timeline/audio-cuts.js';
 import { moveItem } from '../timeline/move.js';
@@ -1204,6 +1205,21 @@ export function createApiServer(deps: ApiDeps = {}) {
           return json(res, 200, { version: r.version, applied });
         } catch (err: any) {
           return json(res, err?.http ?? 400, { code: err?.code ?? 'AUTO_BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mBgmDuck = path.match(/^\/api\/doc\/([^/]+)\/bgm-duck$/);
+      if (mBgmDuck && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mBgmDuck[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        try {
+          const r = duckBgm(e.doc, { low: Number(body.low ?? 0.04), high: Number(body.high ?? 0.1), fadeSec: Number(body.fadeSec ?? 0.08) });
+          if (!r.segments) return json(res, 400, { code: 'NO_BGM', error: '没有 BGM 或人声轨' });
+          const next = replaceDoc(e.id, r.doc);
+          return json(res, 200, { version: next.version, segments: r.segments });
+        } catch (err: any) {
+          return json(res, 500, { code: 'BGM_DUCK_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
       }
 
