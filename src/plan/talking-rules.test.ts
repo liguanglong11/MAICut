@@ -131,4 +131,14 @@ describe('planTalkingShots', () => {
     expect(shots[0].kind).toBe('kinetic');
     expect(shots[1].kind).toBe('bignews');
   });
+
+  it('公式/字体/波形/节奏句分别落对应镜型', () => {
+    const { doc } = planTalkingShots(docWith([
+      '这个公式等于流量乘以转化。',
+      '字体和字号要统一。',
+      '声音波形要稳。',
+      '这段节奏要快一点。',
+    ]));
+    expect(doc.items.filter((i: any) => i.type === 'composite').map((x: any) => x.kind)).toEqual(['formula', 'fontspec', 'wavespec', 'rhythm']);
+  });
 });

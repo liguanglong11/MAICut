@@ -13,6 +13,10 @@ const CONTRAST = /不是(.{1,28}?)[，,]\s*而是(.{1,36})/;
 const STRONG = /一定|必须|核心|关键|本质|最重要|最值钱/;
 const KINETIC = /一定|必须|就是|这才是|核心|关键/;
 const NEWS = /最新|刚刚|宣布|重磅|快讯|消息|正式启动/;
+const FORMULA = /公式|等于|[=＝]/;
+const FONT = /字体|字号|字重|排版/;
+const WAVE = /波形|音频|声音|音量/;
+const RHYTHM = /节奏|卡点|节拍|快慢/;
 const TOPIC = /行业|业态|场景|模式|孵化器/;
 const CASE = /举个例子|比如|例如/;
 const TITLE = /重点讲|接下来|下面|最后讲|首先讲|着重要讲|我想讲/;
@@ -173,6 +177,10 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
   let titles = 0;
   let kinetics = 0;
   let news = 0;
+  let formulas = 0;
+  let fonts = 0;
+  let waves = 0;
+  let rhythms = 0;
   let slides = 0;
   let reveals = 0;
   let timelines = 0;
@@ -333,6 +341,47 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       shot.reason = 'planner:overlay-title';
       changes.push({ shotId: shot.id, from: 'talking', to: 'talking + overlay_title', kind: 'overlay_title', label: text.slice(0, 28) });
     }
+
+    if (formulas < 1 && FORMULA.test(text)) {
+      shot.kind = 'formula';
+      shot.params = { title: '公式', expression: labelFor(text).slice(0, 24), terms: [] };
+      shot.reason = 'planner:formula';
+      dropCaption(shot.from);
+      changes.push({ shotId: shot.id, from: 'talking', to: 'formula', kind: 'formula', label: text.slice(0, 28) });
+      formulas++;
+      continue;
+    }
+
+    if (fonts < 1 && FONT.test(text)) {
+      shot.kind = 'fontspec';
+      shot.params = { title: '字体', sample: labelFor(text).slice(0, 18), families: ['PingFang SC', 'Source Han Sans SC'] };
+      shot.reason = 'planner:fontspec';
+      dropCaption(shot.from);
+      changes.push({ shotId: shot.id, from: 'talking', to: 'fontspec', kind: 'fontspec', label: text.slice(0, 28) });
+      fonts++;
+      continue;
+    }
+
+    if (waves < 1 && WAVE.test(text)) {
+      shot.kind = 'wavespec';
+      shot.params = { title: '声音', bars: 36 };
+      shot.reason = 'planner:wavespec';
+      dropCaption(shot.from);
+      changes.push({ shotId: shot.id, from: 'talking', to: 'wavespec', kind: 'wavespec', label: text.slice(0, 28) });
+      waves++;
+      continue;
+    }
+
+    if (rhythms < 1 && RHYTHM.test(text)) {
+      shot.kind = 'rhythm';
+      shot.params = { title: '节奏', rows: [{ label: labelFor(text).slice(0, 12), beats: 4 }] };
+      shot.reason = 'planner:rhythm';
+      dropCaption(shot.from);
+      changes.push({ shotId: shot.id, from: 'talking', to: 'rhythm', kind: 'rhythm', label: text.slice(0, 28) });
+      rhythms++;
+      continue;
+    }
+
   }
   return { doc, changes };
 }
