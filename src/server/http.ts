@@ -174,7 +174,7 @@ export function createApiServer(deps: ApiDeps = {}) {
       // 砚坪乐模型规格回写：浏览器改完摆件 → 存回服务器，作为下一版调整的输入
       if (path === '/api/yp-spec' && req.method === 'GET') {
         const rec = readUserSpec();
-        if (!rec) return json(res, 404, { code: 'YP_SPEC_NONE', error: '还没有保存过用户修改' });
+        if (!rec) { res.writeHead(204, { 'Access-Control-Allow-Origin': '*' }); return res.end(); } // 204：没有，且不在控制台留 404 红字
         return json(res, 200, rec);
       }
       if (path === '/api/yp-spec' && req.method === 'POST') {
