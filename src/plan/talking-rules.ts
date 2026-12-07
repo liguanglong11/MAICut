@@ -109,7 +109,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     anchorShot.params = {
       title: '结构',
       center: '四个维度',
-      nodes: near.map((x) => ({ label: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).replace(/[呃啊嗯哦]/g, '').slice(0, 18), desc: '' })),
+      nodes: near.map((x) => ({ label: cleanPoint(x.text).slice(0, 18), desc: '' })),
     };
     anchorShot.reason = 'planner:diagram-anchor';
     dropCaption(cap.from);
@@ -220,7 +220,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
 
     if (kinetics < 1 && [...text].length <= 18 && KINETIC.test(text)) {
       shot.kind = 'kinetic';
-      shot.params = { lines: [{ text: text.replace(/[，。！？]$/, '') }], staggerSec: 0.06 };
+      shot.params = { lines: [{ text: cleanPoint(text) }], staggerSec: 0.06 };
       shot.reason = 'planner:kinetic';
       dropCaption(shot.from);
       changes.push({ shotId: shot.id, from: 'talking', to: 'kinetic', kind: 'kinetic', label: text.slice(0, 28) });
@@ -230,7 +230,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
 
     if (STRONG.test(text) && bigworded < 2) {
       shot.kind = 'bigword';
-      shot.params = { lines: [{ text: text.replace(/[，。！？]$/, '') }] };
+      shot.params = { lines: [{ text: cleanPoint(text) }] };
       shot.reason = 'planner:bigword';
       dropCaption(shot.from);
       changes.push({ shotId: shot.id, from: 'talking', to: 'bigword', kind: 'bigword', label: text.slice(0, 28) });
@@ -300,7 +300,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       }).filter(Boolean) as Array<{ time: string; label: string }>;
       if (timed.length >= 2) {
         shot.kind = 'timeline';
-        shot.params = { title: labelFor(text).slice(0, 14), items: timed.slice(0, 4) };
+        shot.params = { title: cleanPoint(text).slice(0, 14), items: timed.slice(0, 4) };
         shot.reason = 'planner:timeline';
         dropCaption(shot.from);
         changes.push({ shotId: shot.id, from: 'talking', to: 'timeline', kind: 'timeline', label: text.slice(0, 28) });
@@ -358,6 +358,7 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
       if (v.length < 2) continue;
       shot.card = { layout: 'overlay_title', value: v, sub: '' };
       shot.reason = 'planner:overlay-title';
+      dropCaption(shot.from);
       changes.push({ shotId: shot.id, from: 'talking', to: 'talking + overlay_title', kind: 'overlay_title', label: text.slice(0, 28) });
     }
 

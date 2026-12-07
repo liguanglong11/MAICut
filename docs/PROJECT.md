@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **清洗版241s重渲**：113镜/240.8s/199MB；overlay去重字幕；末尾碎片消失 | 成片可用 |
 | 2026-12-06 | **slide/overlay 标签清洗**：去口癖/短碎片/重复第N点；不足2条回退；单测覆盖 | 断句碎片修复 |
 | 2026-12-06 | **完整241s 720P**：113镜/240.8s/198MB/QC pass；增量无HUD；末尾slide有ASR断句碎片 | 整机成型，待清洗 |
 | 2026-12-06 | **手动数据镜**：编辑器填 label/value/unit → chart/datacard；真实镜副本验证；自动仍不硬命中 | chart 可控 |
@@ -514,6 +515,8 @@
   - 原 443 根路径的 LiveShare relay（8787）让位给 MAICUT；需要时挪到 `/relay`。
 - 项目目录：`/vol1/1000/dsh/apps/maicut`（容器内 `/host/dsh/apps/maicut`）。
   - 容器内 `/root/MAICUT剪辑工具` 是指向它的 symlink；容器重建后 symlink 会丢。
+- 2026-12-07 起多了两个回写接口：`GET/POST/DELETE /api/yp-spec`（砚坪乐页面改完存回，落 `data/yp-spec/latest.json`）。
+  改 `src/server/*.ts` 后要重启 8902 才生效（静态页 `web/MAIBuild.html` 替换即时生效）。
 - 进程：宿主 systemd 单元 `maicut.service`（`/etc/systemd/system/maicut.service`），
   **必须**以容器内 `/host/dsh/apps/maicut` 为工作目录：
   `ExecStart=/usr/bin/docker exec -w /host/dsh/apps/maicut dsh /usr/local/bin/npm run serve:api`

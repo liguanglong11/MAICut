@@ -904,3 +904,24 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 单测覆盖碎片过滤
 
 边界：完整 241s 旧成片未重渲，新规则已写入排镜。
+
+
+## 54. 清洗版完整 241s 重渲（2026-12-06）
+
+- 113 镜 / 240.8s / 199MB / 720P
+- 缓存命中 109，重渲 4（overlay_title 去重字幕）
+- QC pass
+- 成片：`build/full-241-clean2.mp4`
+- 联系表：`docs/screenshots/full-241-clean.png`
+- 末尾帧：`docs/screenshots/full-241-clean-tail.png`
+
+修复：
+
+- 末尾 slide/overlay 不再出现“个呃/第四个第四个”
+- overlay_title 镜删除同镜字幕，避免同一句说两遍
+- diagram/kinetic 节点去口癖
+
+剩余：
+
+- 50s 处 overlay_title 长句仍有横向裁切；需要按 16 字截断或自动缩字号
+- 本版仍无 HUD
