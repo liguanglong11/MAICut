@@ -61,6 +61,7 @@ import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/
 import { brollCandidates, ensureCandidateStill, ensureCandidateThumb, thumbFile } from '../broll/candidates.js';
 import { planTalkingShots } from '../plan/talking-rules.js';
 import { planAutoBroll } from '../broll/auto-plan.js';
+import { planAutoTransitions } from '../timeline/auto-transition.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1243,6 +1244,18 @@ export function createApiServer(deps: ApiDeps = {}) {
         } catch (err: any) {
           return json(res, 500, { code: 'AUTO_AUDIO_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
+      }
+
+      const mAutoTransition = path.match(/^\/api\/doc\/([^/]+)\/auto-transition$/);
+      if (mAutoTransition && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mAutoTransition[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const planned = planAutoTransitions(e.doc, { style: body.style === 'dynamic' ? 'dynamic' : 'soft', max: Number(body.max ?? 8) });
+        if (body.dryRun === true) return json(res, 200, { proposals: planned.proposals, dryRun: true });
+        if (!planned.proposals.length) return json(res, 200, { proposals: [], version: e.version });
+        const next = replaceDoc(e.id, planned.doc);
+        return json(res, 200, { proposals: planned.proposals, version: next.version });
       }
 
       const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);

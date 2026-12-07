@@ -208,6 +208,16 @@
   document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
   document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
 
+  document.querySelector('#autoTransitionBtn')?.addEventListener('click', async () => {
+    const btn = document.querySelector('#autoTransitionBtn'); if (btn) { btn.disabled = true; btn.textContent = '转场中…'; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/auto-transition`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ style: 'soft', max: 8 }) });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      await loadDoc(state.id); toast(`已加 ${b.proposals?.length ?? 0} 个自动转场`);
+    } catch (e) { toast(`自动转场失败：${e.message}`); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '自动转场'; } }
+  });
+
   document.querySelector('#bgmDuckBtn')?.addEventListener('click', async () => {
     const btn = document.querySelector('#bgmDuckBtn'); if (btn) { btn.disabled = true; btn.textContent = '避让中…'; }
     try {

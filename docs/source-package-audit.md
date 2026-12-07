@@ -1068,3 +1068,23 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 没有高音量段，因为原片没有可用句间空隙
 
 边界：当前是“按人声区间分段”的静态避让，不是连续 sidechain 包络。
+
+
+## 64. 自动转场编排（2026-12-06）
+
+- `POST /api/doc/:id/auto-transition`
+  - `soft` / `dynamic`
+  - 只在镜型变化或间隔 ≥3 秒的切点加
+  - 最多 8 个
+  - 镜型变化 0.35s，普通段落 0.25s
+  - 会先清掉旧 transitionIn
+- 编辑器时间轴新增「自动转场」
+
+实测 doc_32 副本：
+
+- 8 个 fade
+- B-roll → talking 用 0.35s
+- 普通 talking 切点 0.25s
+- 无超上限（schema 50% 规则）
+
+边界：默认 soft fade；动态 wipe/slide 需要接口传 `style:'dynamic'`，UI 暂未暴露。
