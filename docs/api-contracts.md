@@ -617,3 +617,19 @@ GET    /api/enhance/jobs
 ```
 
 文件后端返回 `streamLength:null, pending:0`。`/jobs.html` 顶部展示 backend/pending/stream/pending 明细。
+
+
+### 砚坪乐模型规格回写 `/api/yp-spec`（2026-12-07）
+
+给 `web/MAIBuild.html` 用：用户在页面里改摆件（位置/旋转/尺寸），保存后落成 JSON，代理读它做下一版。
+
+| 方法 | 说明 |
+|---|---|
+| `GET` | 返回 `{baseHash, savedAt, savedAtLocal, hash, bytes, spec}`；没有则 404 `YP_SPEC_NONE` |
+| `POST` | body `{baseHash, spec}`；校验 `spec.园区` 存在，否则 400 `YP_SPEC_INVALID`；>32 MB 返回 413 |
+| `DELETE` | 把 latest 归档到 `history/applied-<时间>.json`，返回 200 `{ok, archived}`；无则 404 |
+
+- 落盘：`data/yp-spec/latest.json`（原子写 tmp+rename；上一版自动挪 `history/`，保留 20 份）。
+- `baseHash` = 页面内嵌规格的 sha256 前 16 位（构建期注入 `data-hash`）。页面加载时只认 `baseHash` 与本构建一致的修改，
+  避免重建后被旧修改悄悄覆盖。
+- 目录可用 `YP_SPEC_DIR` 覆盖；实现 `src/server/user-spec.ts`。

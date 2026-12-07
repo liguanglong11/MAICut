@@ -18,6 +18,7 @@ import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameD
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { serveWeb } from './static.js';
+import { archiveUserSpec, readUserSpec, userSpecInfo, writeUserSpec } from './user-spec.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc, getVersionDoc, restoreVersion } from './store.js';
 import { addTemplate } from '../templates/title.js';
@@ -70,7 +71,7 @@ function json(res: ServerResponse, code: number, body: unknown) {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(s),
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET,POST,PATCH,OPTIONS',
+    'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   });
   res.end(s);
@@ -169,6 +170,24 @@ export function createApiServer(deps: ApiDeps = {}) {
     try {
       // 我们的编辑器页面（同源托管，避免 CORS）
       if (serveWeb(req, res, path)) return;
+
+      // 砚坪乐模型规格回写：浏览器改完摆件 → 存回服务器，作为下一版调整的输入
+      if (path === '/api/yp-spec' && req.method === 'GET') {
+        const rec = readUserSpec();
+        if (!rec) return json(res, 404, { code: 'YP_SPEC_NONE', error: '还没有保存过用户修改' });
+        return json(res, 200, rec);
+      }
+      if (path === '/api/yp-spec' && req.method === 'POST') {
+        if (Number(req.headers['content-length'] ?? 0) > 32 * 1024 * 1024) {
+          return json(res, 413, { code: 'YP_SPEC_TOO_LARGE', error: '规格超过 32 MB' });
+        }
+        const body = await readBody(req);
+        return json(res, 200, { ok: true, ...writeUserSpec(body), file: userSpecInfo().file });
+      }
+      if (path === '/api/yp-spec' && req.method === 'DELETE') {
+        const archived = archiveUserSpec();
+        return archived ? json(res, 200, { ok: true, archived }) : json(res, 404, { code: 'YP_SPEC_NONE', error: '没有可归档的用户修改' });
+      }
 
       if (path === '/health') return json(res, 200, { ok: true });
       if (path === '/api/system') return json(res, 200, systemInfo());

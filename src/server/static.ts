@@ -4,6 +4,7 @@
  * 只白名单几个路径，避免目录穿越；API 仍走 /api/*。
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
+import { basename } from 'node:path';
 import { extname, join, normalize, resolve } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
@@ -20,12 +21,14 @@ const TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
 };
 
-export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js'];
+export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/spec.json', '/yp-spec.json', '/砚坪乐_渲染器规格.json'];
 
 /** 命中并已响应则返回 true */
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
   if (req.method !== 'GET') return false;
-  const p = pathname === '/' ? (new URL(req.url ?? '/', 'http://x').searchParams.has('doc') ? '/editor-v49.html' : '/home.html') : pathname;
+  const p0 = pathname === '/' ? (new URL(req.url ?? '/', 'http://x').searchParams.has('doc') ? '/editor-v49.html' : '/home.html') : pathname
+  let p = p0
+  try { p = decodeURIComponent(p0) } catch (e) { /* 保留原样 */ }
 
   // 内容寻址资产（静帧等）
   if (p.startsWith('/assets/')) {
@@ -63,11 +66,17 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
     return true;
   }
 
-  res.writeHead(200, {
+  const hdrs = {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': 'no-cache',
     'Access-Control-Allow-Origin': '*',
-  });
+  } as Record<string, string>
+  // 规格 JSON：强制下载而不是在浏览器里预览
+  if (extname(file) === '.json') {
+    const dl = basename(file)
+    hdrs['Content-Disposition'] = `attachment; filename="yepingle-spec.json"; filename*=UTF-8''${encodeURIComponent(dl)}`
+  }
+  res.writeHead(200, hdrs);
   createReadStream(file).pipe(res);
   return true;
 }
