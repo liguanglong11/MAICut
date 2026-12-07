@@ -21,7 +21,7 @@ const TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
 };
 
-export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/MAIBuild-vena.html', '/MAIBuild-yanping.html', '/maibuild-index.html', '/maibuild-manifest.json', '/spec.json', '/yp-spec.json', '/砚坪乐_渲染器规格.json'];
+export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/MAIBuild-vena.html', '/MAIBuild-yanping.html', '/MAIBuild-martins.html', '/maibuild-index.html', '/maibuild-manifest.json', '/spec.json', '/yp-spec.json', '/砚坪乐_渲染器规格.json'];
 
 /** 命中并已响应则返回 true */
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
@@ -76,7 +76,21 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
     const dl = basename(file)
     hdrs['Content-Disposition'] = `attachment; filename="yepingle-spec.json"; filename*=UTF-8''${encodeURIComponent(dl)}`
   }
-  res.writeHead(200, hdrs);
-  createReadStream(file).pipe(res);
+  // gzip：单文件渲染器 6~10MB，公网裸传要 40~70s。发布时预压缩成同名 .gz（不解压不重建），
+  // 客户端支持就直发压缩流。.json 例外——要带 Content-Disposition 下载，gzip 会干扰部分客户端。
+  const gz = file + '.gz'
+  const acceptsGzip = String(req.headers['accept-encoding'] ?? '').includes('gzip')
+  if (acceptsGzip && extname(file) !== '.json' && existsSync(gz) && statSync(gz).isFile()) {
+    hdrs['Content-Encoding'] = 'gzip'
+    hdrs['Content-Length'] = String(statSync(gz).size)
+    hdrs['Vary'] = 'Accept-Encoding'
+    res.writeHead(200, hdrs)
+    createReadStream(gz).pipe(res)
+    return true
+  }
+  hdrs['Content-Length'] = String(statSync(file).size)
+  hdrs['Vary'] = 'Accept-Encoding'
+  res.writeHead(200, hdrs)
+  createReadStream(file).pipe(res)
   return true;
 }
