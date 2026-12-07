@@ -1020,3 +1020,16 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 真实口播副本验证出帧：`docs/screenshots/motion-frame.png`
 
 这是缓慢 scale，不做抖动/复杂运镜，避免在真人脸上产生廉价感。
+
+
+## 61. BGM / 切点音效验证（2026-12-06）
+
+不是新开发，是验证现有链路：
+
+- `/api/music`：242 首，60 首返回
+- `add-bgm`：写入 t_music，0.12 音量，fadeIn 0.8 / fadeOut 1.2
+- `add-transition-sfx`：19 个切点各插入 whoosh
+- 实测 doc_32 副本：1 个 BGM item + 19 个 t_sfx
+- 内容寻址资产 `assets/bgm`、`assets/sfx` 正常
+
+结论：BGM/切点音效已可用，UI 入口在时间轴工具。
