@@ -986,3 +986,23 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 应用 s3 成功，kind=broll
 
 边界：自动提案质量仍依赖 ASR 文本，low 只作为建议，不默认应用。
+
+
+## 59. Look / LUT 预设（2026-12-06）
+
+新增预设：
+
+- 清透 clean
+- 电影感 cinematic
+- 暖调 warm
+- 冷调 cool
+- 胶片 film
+
+实现：
+
+- 预设写入 `project.look.lut` + 数值 exposure/contrast/saturation
+- 渲染器 `filterCss` 追加 preset tint（sepia/hue-rotate/saturate）
+- 编辑器 Look 区新增预设下拉，选预设自动填参数
+- 真实口播帧 cinematic 验证：`docs/screenshots/look-cinematic.png`
+
+不是 3D LUT 文件；是 CSS 滤镜组合，渲染/预览一致。

@@ -176,12 +176,21 @@
     pop.style.top = `${Math.min(window.innerHeight - 150, r.bottom + 6)}px`;
   }
 
+  const LOOK_PRESETS = {
+    clean: { exposure: 0.06, contrast: 1.04, saturation: 1.02 },
+    cinematic: { exposure: -0.10, contrast: 1.14, saturation: 0.82 },
+    warm: { exposure: 0.04, contrast: 1.06, saturation: 1.10 },
+    cool: { exposure: -0.02, contrast: 1.08, saturation: 0.92 },
+    film: { exposure: -0.06, contrast: 1.20, saturation: 0.72 },
+  };
+  const LOOK_TINT = { clean: 'saturate(1.02)', cinematic: 'sepia(0.12) contrast(1.04)', warm: 'sepia(0.18) saturate(1.06)', cool: 'hue-rotate(8deg) saturate(0.95)', film: 'sepia(0.2) contrast(1.06) saturate(0.85)' };
   function lookCss(look) {
     if (!look) return '';
     const parts = [];
     const ev = Number(look.exposure ?? 0); if (Math.abs(ev) > 1e-6) parts.push(`brightness(${(2 ** ev).toFixed(3)})`);
     const c = Number(look.contrast ?? 1); if (Math.abs(c - 1) > 1e-6) parts.push(`contrast(${c.toFixed(3)})`);
     const sat = Number(look.saturation ?? 1); if (Math.abs(sat - 1) > 1e-6) parts.push(`saturate(${sat.toFixed(3)})`);
+    const tint = LOOK_TINT[look.lut]; if (tint) parts.push(tint);
     return parts.join(' ');
   }
   function maskCss(mask) {
@@ -211,7 +220,7 @@
   function syncLook() {
     const look = state.doc?.project?.look ?? {};
     const setv = (id, v) => { const el = document.querySelector(id); if (el) el.value = v; };
-    setv('#vLookExp', Number(look.exposure ?? 0)); setv('#vLookContrast', Number(look.contrast ?? 1)); setv('#vLookSat', Number(look.saturation ?? 1));
+    setv('#vLookExp', Number(look.exposure ?? 0)); setv('#vLookContrast', Number(look.contrast ?? 1)); setv('#vLookSat', Number(look.saturation ?? 1)); setv('#vLookPreset', look.lut ?? '');
     const m = state.selected?.mask ?? {};
     const setm = (id, v) => { const el = document.querySelector(id); if (el) el.value = v; };
     setm('#vMaskX', Number(m.x ?? 0)); setm('#vMaskY', Number(m.y ?? 0)); setm('#vMaskW', Number(m.w ?? 1)); setm('#vMaskH', Number(m.h ?? 1)); setm('#vMaskFeather', Number(m.featherPct ?? 0));
@@ -530,9 +539,16 @@
   try { prefs = JSON.parse(localStorage.getItem('maicut.prefs') || '{}'); } catch {}
   if (prefs.quality) { const q = $('#renderQuality'); if (q) q.value = prefs.quality; }
   if (prefs.zoom) { vZoom = Math.max(0.75, Math.min(3, Number(prefs.zoom) || 1)); }
+  $('#vLookPreset')?.addEventListener('change', () => {
+    const name = $('#vLookPreset').value; const p = LOOK_PRESETS[name];
+    if (!p) return;
+    $('#vLookExp').value = String(p.exposure); $('#vLookContrast').value = String(p.contrast); $('#vLookSat').value = String(p.saturation);
+    $('#vLookStatus').textContent = `预设：${name}（未应用）`;
+  });
   $('#vLookApply')?.addEventListener('click', async () => {
-    const look = { exposure: Number($('#vLookExp').value), contrast: Number($('#vLookContrast').value), saturation: Number($('#vLookSat').value) };
-    const same = look.exposure === 0 && look.contrast === 1 && look.saturation === 1;
+    const preset = $('#vLookPreset').value;
+    const look = { exposure: Number($('#vLookExp').value), contrast: Number($('#vLookContrast').value), saturation: Number($('#vLookSat').value), ...(preset ? { lut: preset } : {}) };
+    const same = !preset && look.exposure === 0 && look.contrast === 1 && look.saturation === 1;
     const has = !!state.doc?.project?.look;
     await vPatch(same ? (has ? [{ op: 'remove', path: '/project/look' }] : []) : [{ op: 'set', path: '/project/look', value: look }]);
     $('#vLookStatus').textContent = same ? '已清除' : '已应用';

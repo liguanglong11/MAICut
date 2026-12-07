@@ -25,6 +25,7 @@ describe('P7 Look', () => {
 
   it('曝光转 CSS brightness(2^EV)，并组合对比/饱和', () => {
     expect(filterCss({ exposure: 1, contrast: 1, saturation: 1 })).toBe('brightness(2.000)');
+    expect(filterCss({ lut: 'cinematic', exposure: 0, contrast: 1, saturation: 1 })).toContain('sepia');
     const f = filterCss({ exposure: 0, contrast: 1.2, saturation: 0.8 });
     expect(f).toBe('contrast(1.200) saturate(0.800)');
     expect(hasLook({ exposure: 0, contrast: 1, saturation: 1 })).toBe(false);

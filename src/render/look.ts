@@ -19,6 +19,15 @@ export function resolveLook(doc: DocumentT, item: any): LookT | null {
   return null;
 }
 
+
+const LUT_TINT: Record<string, string> = {
+  clean: 'saturate(1.02)',
+  cinematic: 'sepia(0.12) contrast(1.04)',
+  warm: 'sepia(0.18) saturate(1.06)',
+  cool: 'hue-rotate(8deg) saturate(0.95)',
+  film: 'sepia(0.2) contrast(1.06) saturate(0.85)',
+};
+
 export function hasLook(look?: LookT | null): boolean {
   if (!look) return false;
   return !!look.lut || Math.abs(Number(look.exposure ?? 0)) > 1e-6 || Math.abs(Number(look.contrast ?? 1) - 1) > 1e-6 || Math.abs(Number(look.saturation ?? 1) - 1) > 1e-6;
@@ -34,6 +43,8 @@ export function filterCss(look?: LookT | null): string | undefined {
   if (Math.abs(c - 1) > 1e-6) parts.push(`contrast(${c.toFixed(3)})`);
   const s = Number(look.saturation ?? 1);
   if (Math.abs(s - 1) > 1e-6) parts.push(`saturate(${s.toFixed(3)})`);
+  const tint = LUT_TINT[String(look.lut ?? '')];
+  if (tint) parts.push(tint);
   return parts.length ? parts.join(' ') : undefined;
 }
 
