@@ -834,3 +834,21 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 
 - `still_kenburns` 需要静图 src，不能从纯口播文本凭空生成；
 - 这四类规则在真实口播里出现概率低，不硬套。
+
+
+## 50. still_kenburns 独立入口（2026-12-06）
+
+- 候选 B-roll 抽 1080 静帧 → `putStillFromFile`
+- 转 `still_kenburns`（zoomFrom 1 → zoomTo 1.07）
+- 音频轨不动
+- 预览支持 `mode:'still'`，确认后才写入
+- 编辑器候选卡新增「静图」按钮
+
+实测：
+
+- doc_32 副本 s2
+- 静帧：`assets/still/afe9f9c34fe51d38.jpg`
+- 预览 200，540×960
+- 截图：`docs/screenshots/still-kenburns.png`
+
+这补上了纯口播文本无法生成的最后一种镜型入口。

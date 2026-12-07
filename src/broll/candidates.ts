@@ -12,6 +12,18 @@ const FFMPEG = join(ROOT, 'bin/ffmpeg');
 const CACHE = join(ROOT, 'build/broll-embedding.json');
 const THUMBS = join(ROOT, 'build/broll-thumbs');
 
+export function ensureCandidateStill(item: { id: string; localPath?: string }): { src: string; file: string } | null {
+  if (!item?.localPath || !existsSync(item.localPath)) return null;
+  const safe = item.id.replace(/[^a-zA-Z0-9_.-]/g, '_');
+  const out = join(THUMBS, `${safe}-still.jpg`);
+  if (!existsSync(out)) {
+    try {
+      execFileSync(FFMPEG, ['-y', '-v', 'error', '-ss', '1', '-i', item.localPath, '-vf', 'scale=1080:-2', '-frames:v', '1', '-q:v', '3', out], { timeout: 30_000 });
+    } catch { return null; }
+  }
+  return existsSync(out) ? { src: `build/broll-thumbs/${safe}-still.jpg`, file: out } : null;
+}
+
 export function ensureCandidateThumb(item: { id: string; localPath?: string }): string | null {
   if (!item?.localPath || !existsSync(item.localPath)) return null;
   mkdirSync(THUMBS, { recursive: true });

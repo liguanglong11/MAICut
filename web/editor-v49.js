@@ -312,7 +312,7 @@
       if (!ar.ok) throw new Error(ab.error || `HTTP ${ar.status}`);
       document.querySelector('#brollModal').hidden = true;
       await loadDoc(state.id);
-      toast(ab.mode === 'pip' ? '已转为画中画' : ab.mode === 'cutaway' ? '已插入 B-roll 切镜' : 'B-roll 已插入背景层');
+      toast(ab.mode === 'pip' ? '已转为画中画' : ab.mode === 'still' ? '已转为静图推拉' : ab.mode === 'cutaway' ? '已插入 B-roll 切镜' : 'B-roll 已插入背景层');
       pendingBroll = null; pendingBrollMode = '';
     } catch (e) {
       toast(`插入失败：${e.message}`);
@@ -328,7 +328,7 @@
       const r = await fetch(`/api/doc/${state.id}/broll/preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: state.selected.id, candidateId: c.id, mode: mode || pendingBrollMode }) });
       if (!r.ok) { const b = await r.json().catch(() => ({})); throw new Error(b.error || `HTTP ${r.status}`); }
       const blob = await r.blob(); const url = URL.createObjectURL(blob);
-      body.innerHTML = `<img src="${url}" alt="">`; apply.disabled = false; st.textContent = mode === 'pip' ? '确认后转为画中画' : '确认后写入';
+      body.innerHTML = `<img src="${url}" alt="">`; apply.disabled = false; st.textContent = mode === 'pip' ? '确认后转为画中画' : mode === 'still' ? '确认后转为静图推拉' : '确认后写入';
     } catch (e) {
       body.innerHTML = `<div class="hint" style="padding:20px">预览失败：${e.message}</div>`; st.textContent = '';
     }
@@ -362,7 +362,9 @@
         pv.onclick = () => previewBrollComposite(c);
         const pip = document.createElement('button'); pip.className = 'btn gh sm'; pip.textContent = '画中画';
         pip.onclick = () => previewBrollComposite(c, 'pip');
-        main.append(b1, sm); row.append(vid, main, pv, pip, btn); box?.appendChild(row);
+        const still = document.createElement('button'); still.className = 'btn gh sm'; still.textContent = '静图';
+        still.onclick = () => previewBrollComposite(c, 'still');
+        main.append(b1, sm); row.append(vid, main, pv, pip, still, btn); box?.appendChild(row);
       }
     } catch (e) {
       if (st) st.textContent = `失败：${e.message}`;

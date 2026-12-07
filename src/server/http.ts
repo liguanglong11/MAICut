@@ -56,7 +56,7 @@ import { ingestVideo } from '../ingest/video.js';
 import { ingestAudio } from '../ingest/audio.js';
 import { buildMixProject } from '../pipeline/mix.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
-import { brollCandidates, ensureCandidateThumb, thumbFile } from '../broll/candidates.js';
+import { brollCandidates, ensureCandidateStill, ensureCandidateThumb, thumbFile } from '../broll/candidates.js';
 import { planTalkingShots } from '../plan/talking-rules.js';
 import { loadCatalog } from '../assets/catalog.js';
 
@@ -1057,8 +1057,13 @@ export function createApiServer(deps: ApiDeps = {}) {
           const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
           tmp.assets[aid] = asset;
           const shotIdx = tmp.items.findIndex((i: any) => i.id === shot.id);
-          const mode = body.mode === 'pip' ? 'pip' : shot.kind === 'talking' ? 'cutaway' : 'background';
-          if (mode === 'pip') {
+          const mode = body.mode === 'pip' ? 'pip' : body.mode === 'still' ? 'still' : shot.kind === 'talking' ? 'cutaway' : 'background';
+          if (mode === 'still') {
+            const stillFile = ensureCandidateStill(item);
+            if (!stillFile) throw Object.assign(new Error('候选静帧不可用'), { http: 422, code: 'BROLL_STILL_MISSING' });
+            const still = putStillFromFile(stillFile.file);
+            tmp.items[shotIdx] = { ...shot, kind: 'still_kenburns', params: { src: still.src, zoomFrom: 1, zoomTo: 1.07 }, reason: 'broll:still' };
+          } else if (mode === 'pip') {
             const thumb = ensureCandidateThumb(item);
             if (!thumb) throw Object.assign(new Error('候选缩略图不可用'), { http: 422, code: 'BROLL_THUMB_MISSING' });
             const still = putStillFromFile(thumb);
@@ -1101,8 +1106,14 @@ export function createApiServer(deps: ApiDeps = {}) {
           const bg = { id: `bg_${aid}`, type: 'video', track: 't_bg', from: shot.from, durationInFrames: shot.durationInFrames, assetId: aid, src: put.src, trimIn: 0, fit: 'cover', muted: true };
           const ops: any[] = [{ op: 'set', path: `/assets/${aid}`, value: asset }];
           const shotIdx = (e.doc.items as any[]).findIndex((i) => i.id === shot.id);
-          const mode = body.mode === 'pip' ? 'pip' : shot.kind === 'talking' ? 'cutaway' : 'background';
-          if (mode === 'pip') {
+          const mode = body.mode === 'pip' ? 'pip' : body.mode === 'still' ? 'still' : shot.kind === 'talking' ? 'cutaway' : 'background';
+          if (mode === 'still') {
+            const stillFile = ensureCandidateStill(item);
+            if (!stillFile) throw Object.assign(new Error('候选静帧不可用'), { http: 422, code: 'BROLL_STILL_MISSING' });
+            const still = putStillFromFile(stillFile.file);
+            const stillItem = { ...shot, kind: 'still_kenburns', params: { src: still.src, zoomFrom: 1, zoomTo: 1.07 }, reason: 'broll:still' };
+            ops.push({ op: 'set', path: `/items/${shotIdx}`, value: stillItem });
+          } else if (mode === 'pip') {
             const thumb = ensureCandidateThumb(item);
             if (!thumb) throw Object.assign(new Error('候选缩略图不可用'), { http: 422, code: 'BROLL_THUMB_MISSING' });
             const still = putStillFromFile(thumb);
