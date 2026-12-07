@@ -353,6 +353,42 @@
   document.querySelector('#brollModalCancel')?.addEventListener('click', () => { document.querySelector('#brollModal').hidden = true; pendingBroll = null; pendingBrollMode = ''; });
   document.querySelector('#brollModalApply')?.addEventListener('click', () => { if (pendingBroll) applyBrollCandidate(pendingBroll, null, pendingBrollMode); });
 
+  let autoProposals = [];
+  async function findAutoBroll() {
+    const st = document.querySelector('#vAutoBrollStatus'); const box = document.querySelector('#vAutoBrollList');
+    if (st) st.textContent = '分析切点…'; if (box) box.innerHTML = '';
+    try {
+      const r = await fetch(`/api/doc/${state.id}/auto-broll-plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      autoProposals = b.proposals ?? [];
+      if (st) st.textContent = autoProposals.length ? `${autoProposals.length} 个切点建议` : '没有足够确定的切点';
+      for (const p of autoProposals) {
+        const row = document.createElement('label'); row.className = 'broll-cand';
+        const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = p.confidence !== 'low';
+        const vid = document.createElement('video'); vid.className = 'bc-vid'; vid.src = p.preview; vid.poster = p.thumb; vid.muted = true; vid.playsInline = true; vid.controls = true; vid.preload = 'metadata';
+        const main = document.createElement('div'); main.className = 'bc-main';
+        const b1 = document.createElement('b'); b1.textContent = `${p.confidence === 'high' ? '高' : p.confidence === 'medium' ? '中' : '低'} · ${(p.topics ?? []).slice(0, 3).join(' / ')}`;
+        const sm = document.createElement('small'); sm.textContent = p.text.slice(0, 28);
+        main.append(b1, sm); row.append(cb, vid, main); row.dataset.shot = p.shotId; row.dataset.cand = p.candidateId; box?.appendChild(row);
+      }
+      if (autoProposals.length && box) {
+        const btn = document.createElement('button'); btn.className = 'btn pri sm'; btn.textContent = '应用选中切点';
+        btn.onclick = async () => {
+          const selected = [...box.querySelectorAll('label.broll-cand')].filter((el) => el.querySelector('input')?.checked).map((el) => ({ shotId: el.dataset.shot, candidateId: el.dataset.cand }));
+          if (!selected.length) return;
+          btn.disabled = true; btn.textContent = '写入中…';
+          try {
+            const ar = await fetch(`/api/doc/${state.id}/auto-broll-apply`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ proposals: selected }) });
+            const ab = await ar.json(); if (!ar.ok) throw new Error(ab.error || `HTTP ${ar.status}`);
+            await loadDoc(state.id); toast(`已应用 ${ab.applied} 个 B-roll 切点`);
+          } catch (e) { toast(`应用失败：${e.message}`); btn.disabled = false; btn.textContent = '应用选中切点'; }
+        };
+        box.appendChild(btn);
+      }
+    } catch (e) { if (st) st.textContent = `失败：${e.message}`; }
+  }
+  document.querySelector('#vAutoBrollPlan')?.addEventListener('click', findAutoBroll);
+
   async function findBrollCandidates() {
     const s = state.selected;
     if (!s) return;

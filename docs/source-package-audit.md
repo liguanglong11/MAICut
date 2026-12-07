@@ -966,3 +966,23 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 已把 `timeoutInMilliseconds` 从 120s 提到 300s，但未重跑（预计仍约 2 小时且可能再现）
 
 当前可交付为 720P HUD 版 `build/full-241-hud.mp4`。
+
+
+## 58. 自动 B-roll 编排提案（2026-12-06）
+
+- `POST /api/doc/:id/auto-broll-plan`
+  - 从 talking 镜中挑 1–4 个切点
+  - 复用候选排序，输出候选/缩略图/预览/置信度
+  - 不自动改片
+- `POST /api/doc/:id/auto-broll-apply`
+  - 只应用勾选提案
+  - 写成 `kind=broll` 切镜，保留 caption 与音频
+- 编辑器「自动编排」：low 置信度默认不勾选，high/medium 默认勾选
+
+实测 doc_32 副本：
+
+- s3 cos 0.39 medium：女性/办公/电脑
+- s8/s13/s17 low：孩子上学/编程/浴室
+- 应用 s3 成功，kind=broll
+
+边界：自动提案质量仍依赖 ASR 文本，low 只作为建议，不默认应用。

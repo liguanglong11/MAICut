@@ -59,6 +59,7 @@ import { buildMixProject } from '../pipeline/mix.js';
 import { deleteSentence, deleteWord, updateTranscriptText } from '../transcript/edit.js';
 import { brollCandidates, ensureCandidateStill, ensureCandidateThumb, thumbFile } from '../broll/candidates.js';
 import { planTalkingShots } from '../plan/talking-rules.js';
+import { planAutoBroll } from '../broll/auto-plan.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1163,6 +1164,46 @@ export function createApiServer(deps: ApiDeps = {}) {
           return json(res, 200, { version: r.version, assetId: aid, src: put.src, mode });
         } catch (err: any) {
           return json(res, err?.http ?? 400, { code: err?.code ?? 'BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mAutoBroll = path.match(/^\/api\/doc\/([^/]+)\/auto-broll-plan$/);
+      if (mAutoBroll && req.method === 'POST') {
+        const e = getDoc(mAutoBroll[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        try {
+          return json(res, 200, { proposals: await planAutoBroll(e.doc, { max: 4 }) });
+        } catch (err: any) {
+          return json(res, 500, { code: 'AUTO_BROLL_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mApplyAutoBroll = path.match(/^\/api\/doc\/([^/]+)\/auto-broll-apply$/);
+      if (mApplyAutoBroll && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mApplyAutoBroll[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const cat = await loadCatalog();
+        const ops: any[] = [];
+        let applied = 0;
+        for (const p of Array.isArray(body.proposals) ? body.proposals : []) {
+          const shot = (e.doc.items as any[]).find((i) => i.id === String(p.shotId ?? ''));
+          if (!shot || shot.kind !== 'talking') continue;
+          const item = cat.items.find((x) => x.id === String(p.candidateId ?? ''));
+          if (!item?.localPath || !existsSync(item.localPath)) continue;
+          const put = putAssetFromFile(item.localPath, 'broll', 'mp4');
+          const aid = `broll_${String(item.id).replace(/[^a-zA-Z0-9_]/g, '_')}`;
+          ops.push({ op: 'set', path: `/assets/${aid}`, value: { id: aid, hash: put.hash, type: 'video', url: put.src, durationSec: item.durationSec, width: item.width, height: item.height, orientation: item.orientation, mime: 'video/mp4', sizeBytes: put.sizeBytes, provenance: { source: 'library', aiGenerated: !!item.aiGeneratedLook } } });
+          const idx = (e.doc.items as any[]).findIndex((i) => i.id === shot.id);
+          ops.push({ op: 'set', path: `/items/${idx}`, value: { ...shot, kind: 'broll', params: { src: put.src, fit: 'cover', dim: 0.3, startFromSec: 0, clipDurSec: item.durationSec, loop: false }, reason: 'auto-broll' } });
+          applied++;
+        }
+        if (!applied) return json(res, 400, { code: 'NO_PROPOSAL', error: '没有可应用的提案' });
+        try {
+          const r = patchDoc(e.id, e.version, ops);
+          return json(res, 200, { version: r.version, applied });
+        } catch (err: any) {
+          return json(res, err?.http ?? 400, { code: err?.code ?? 'AUTO_BROLL_APPLY_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
       }
 
