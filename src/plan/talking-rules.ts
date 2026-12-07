@@ -11,6 +11,8 @@ const SEQ = /第[一二三四五六七八九十百]+|首先|其次|最后/;
 const NUM = /\d+(?:\.\d+)?\s*(?:岁|万|亿|%|年|个|人|天|个月)/g;
 const CONTRAST = /不是(.{1,28}?)[，,]\s*而是(.{1,36})/;
 const STRONG = /一定|必须|核心|关键|本质|最重要|最值钱/;
+const KINETIC = /一定|必须|就是|这才是|核心|关键/;
+const NEWS = /最新|刚刚|宣布|重磅|快讯|消息|正式启动/;
 const TOPIC = /行业|业态|场景|模式|孵化器/;
 const CASE = /举个例子|比如|例如/;
 const TITLE = /重点讲|接下来|下面|最后讲|首先讲|着重要讲|我想讲/;
@@ -169,6 +171,8 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
   let overlaid = 0;
   let stats = 0;
   let titles = 0;
+  let kinetics = 0;
+  let news = 0;
   let slides = 0;
   let reveals = 0;
   let timelines = 0;
@@ -178,6 +182,26 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     const text = String(cap?.cues?.[0]?.text ?? '').trim();
     if (!text || shot.durationInFrames < (doc.project?.fps ?? 30) * 1.2) continue;
     if (shot.card) continue;
+
+    if (news < 1 && NEWS.test(text)) {
+      shot.kind = 'bignews';
+      shot.params = { kicker: '快讯', title: labelFor(text).slice(0, 18), time: '' };
+      shot.reason = 'planner:bignews';
+      dropCaption(shot.from);
+      changes.push({ shotId: shot.id, from: 'talking', to: 'bignews', kind: 'bignews', label: text.slice(0, 28) });
+      news++;
+      continue;
+    }
+
+    if (kinetics < 1 && [...text].length <= 18 && KINETIC.test(text)) {
+      shot.kind = 'kinetic';
+      shot.params = { lines: [{ text: text.replace(/[，。！？]$/, '') }], staggerSec: 0.06 };
+      shot.reason = 'planner:kinetic';
+      dropCaption(shot.from);
+      changes.push({ shotId: shot.id, from: 'talking', to: 'kinetic', kind: 'kinetic', label: text.slice(0, 28) });
+      kinetics++;
+      continue;
+    }
 
     if (STRONG.test(text) && bigworded < 2) {
       shot.kind = 'bigword';

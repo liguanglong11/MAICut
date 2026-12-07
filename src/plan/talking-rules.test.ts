@@ -121,4 +121,14 @@ describe('planTalkingShots', () => {
     expect(diag).toBeTruthy();
     expect(diag.params.nodes).toHaveLength(3);
   });
+
+  it('强钩子短句落 kinetic，新闻句落 bignews', () => {
+    const { doc } = planTalkingShots(docWith([
+      '一定要做自己的品牌。',
+      '最新消息，项目正式启动。',
+    ]));
+    const shots = doc.items.filter((i: any) => i.type === 'composite');
+    expect(shots[0].kind).toBe('kinetic');
+    expect(shots[1].kind).toBe('bignews');
+  });
 });
