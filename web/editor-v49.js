@@ -261,6 +261,22 @@
     const total = vTotal(); const pct = Math.max(0, Math.min(100, ((state.playhead || 0) / total) * 100));
     el.innerHTML = `<div class="ph-tl">${h.brand ? `<div>${escHud(h.brand)}</div>` : ''}${h.chapter ? `<div>// ${escHud(h.chapter)}</div>` : ''}</div><div class="ph-tr">${h.author ? `<div>${escHud(h.author)}</div>` : ''}<div>MOTION</div></div><div class="ph-bl">TC 00:00:00:00</div>${h.tag ? `<div class="ph-br">${escHud(h.tag)}</div>` : ''}${h.progress !== false ? `<div class="ph-bar" style="width:${pct}%"></div>` : ''}`;
   }
+  async function applyDataShot(type) {
+    const s = state.selected; if (!s) return;
+    const rows = (document.querySelector('#vDataRows')?.value ?? '').split('\n').map((line) => {
+      const m = line.trim().match(/^(.+?)\s+(-?\d+(?:\.\d+)?)\s*(.*)$/);
+      return m ? { label: m[1].trim(), value: Number(m[2]), unit: m[3].trim() } : null;
+    }).filter(Boolean);
+    if (rows.length < 2) { document.querySelector('#vDataStatus').textContent = '至少填两行：标签 数值 单位'; return; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/data-shot`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shotId: s.id, type, title: document.querySelector('#vDataTitle')?.value.trim() || '数据', rows }) });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      await loadDoc(state.id); toast(type === 'chart' ? '已设为图表' : '已设为数据卡');
+    } catch (e) { document.querySelector('#vDataStatus').textContent = `失败：${e.message}`; }
+  }
+  document.querySelector('#vDataChart')?.addEventListener('click', () => applyDataShot('chart'));
+  document.querySelector('#vDataCard')?.addEventListener('click', () => applyDataShot('datacard'));
+
   document.querySelector('#vPlanShots')?.addEventListener('click', async () => {
     const st = document.querySelector('#vPlanStatus');
     if (st) st.textContent = '排镜中…';

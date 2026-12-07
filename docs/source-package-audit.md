@@ -852,3 +852,20 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 截图：`docs/screenshots/still-kenburns.png`
 
 这补上了纯口播文本无法生成的最后一种镜型入口。
+
+
+## 51. 手动数据镜（2026-12-06）
+
+真实 241s 没有可成序列的数据（35/40岁、2400平、500万，单位不同且无趋势），因此 chart 不自动硬命中。
+
+新增手动入口：
+
+- 编辑器「数据镜」：标题 + 每行“标签 数值 单位”
+- `POST /api/doc/:id/data-shot`
+  - `type: chart | datacard`
+  - 至少 2 行
+  - 改当前镜 kind/params，移除同镜 caption，音频不动
+- 实拍副本 s25 填 2024/2025/2026 10/20/30%，chart 正常
+- 截图：`docs/screenshots/data-chart-manual.png`
+
+这样 chart 不再依赖“刚好有趋势句”，但也不会从口播里硬造数据。

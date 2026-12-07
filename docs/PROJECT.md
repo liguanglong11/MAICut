@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **手动数据镜**：编辑器填 label/value/unit → chart/datacard；真实镜副本验证；自动仍不硬命中 | chart 可控 |
 | 2026-12-06 | **still_kenburns 入口**：候选抽1080静帧→静图推拉；预览/确认/写入；音频不动 | 18镜型入口补齐 |
 | 2026-12-06 | **formula/fontspec/wavespec/rhythm 规则**：文本判定+单测；放在主规则后避免抢镜 | 镜型规则补齐 |
 | 2026-12-06 | **kinetic/bignews 规则**：短钩子→kinetic；新闻句→bignews；单测通过；真实片无短句不硬套 | 剩余镜型补齐 |

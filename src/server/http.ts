@@ -1136,6 +1136,33 @@ export function createApiServer(deps: ApiDeps = {}) {
         }
       }
 
+      const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);
+      if (mDataShot && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mDataShot[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const shot = (e.doc.items as any[]).find((i) => i.id === String(body.shotId ?? ''));
+        if (!shot) return json(res, 404, { code: 'SHOT_NOT_FOUND', error: '镜头不存在' });
+        const type = body.type === 'datacard' ? 'datacard' : 'chart';
+        const rows = Array.isArray(body.rows) ? body.rows : [];
+        const clean = rows.map((r: any) => ({ label: String(r.label ?? '').trim(), value: Number(r.value), unit: String(r.unit ?? '').trim() })).filter((r: any) => r.label && Number.isFinite(r.value));
+        if (clean.length < 2) return json(res, 400, { code: 'BAD_DATA', error: '至少需要两条有 label/value 的数据' });
+        const idx = (e.doc.items as any[]).findIndex((i) => i.id === shot.id);
+        const title = String(body.title ?? '').trim() || '数据';
+        const params = type === 'chart'
+          ? { title, type: 'bar', unit: clean[0].unit, series: clean.map((r: any) => ({ label: r.label, value: r.value })) }
+          : { title, items: clean };
+        const ops: any[] = [{ op: 'set', path: `/items/${idx}`, value: { ...shot, kind: type, params, reason: 'manual:data' } }];
+        const ci = (e.doc.items as any[]).findIndex((i) => i.type === 'caption' && i.from === shot.from);
+        if (ci >= 0) ops.push({ op: 'remove', path: `/items/${ci}` });
+        try {
+          const r = patchDoc(e.id, e.version, ops);
+          return json(res, 200, { version: r.version, type, count: clean.length });
+        } catch (err: any) {
+          return json(res, err?.http ?? 400, { code: err?.code ?? 'DATA_SHOT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
       const mPlanShots = path.match(/^\/api\/doc\/([^/]+)\/plan-shots$/);
       if (mPlanShots && req.method === 'POST') {
         const body = await readBody(req);
