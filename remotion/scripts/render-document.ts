@@ -67,6 +67,7 @@ const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : doc
     composition,
     serveUrl,
     codec: 'h264',
+    timeoutInMilliseconds: 120000,
     pixelFormat: 'yuv420p',
     colorSpace: 'bt709',
     crf: 18,

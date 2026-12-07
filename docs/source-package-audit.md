@@ -941,3 +941,15 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - QC pass
 - 成片：`build/full-241-clean3.mp4`
 - 证据：`docs/screenshots/full-241-clean3.png`、`docs/screenshots/full-241-overlay-tag.png`
+
+
+## 56. HUD 版完整 241s（2026-12-06）
+
+- 720×1280 / 240.8s / 221MB
+- 整片 Film 渲染（含 HUD）
+- HUD：左上 MAICut · Martin / 右上 Martin / TC
+- QC 通过，响度 -14.95 LUFS
+- 成片：`build/full-241-hud.mp4`
+- 证据：`docs/screenshots/full-241-hud.png`、`docs/screenshots/full-241-hud-frame.png`
+
+修复：Remotion 默认单帧 30s 超时 → `render-document.ts` 改为 120s；此前在 frame 4481 失败。
