@@ -925,3 +925,19 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 
 - 50s 处 overlay_title 长句仍有横向裁切；需要按 16 字截断或自动缩字号
 - 本版仍无 HUD
+
+
+## 55. overlay 长句降级最终版（2026-12-06）
+
+- overlay 内容 ≤10 字 → `overlay_title`
+- 超过 10 字 → 底部 `overlay_tag`
+- 两者都删除同镜字幕，避免重复
+- 长句不再横向裁切
+
+重渲：
+
+- 113 镜 / 240.8s / 199.8MB / 720P
+- 缓存命中 110，重渲 3
+- QC pass
+- 成片：`build/full-241-clean3.mp4`
+- 证据：`docs/screenshots/full-241-clean3.png`、`docs/screenshots/full-241-overlay-tag.png`

@@ -354,12 +354,15 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     }
 
     if (SEQ.test(text)) {
-      const v = cleanPoint(text).slice(0, 22);
+      const v = cleanPoint(text);
       if (v.length < 2) continue;
-      shot.card = { layout: 'overlay_title', value: v, sub: '' };
-      shot.reason = 'planner:overlay-title';
+      const short = [...v].length <= 10;
+      shot.card = short
+        ? { layout: 'overlay_title', value: v.slice(0, 10), sub: '' }
+        : { layout: 'overlay_tag', value: v.slice(0, 14), sub: '' };
+      shot.reason = short ? 'planner:overlay-title' : 'planner:overlay-tag';
       dropCaption(shot.from);
-      changes.push({ shotId: shot.id, from: 'talking', to: 'talking + overlay_title', kind: 'overlay_title', label: text.slice(0, 28) });
+      changes.push({ shotId: shot.id, from: 'talking', to: short ? 'talking + overlay_title' : 'talking + overlay_tag', kind: short ? 'overlay_title' : 'overlay_tag', label: text.slice(0, 28) });
     }
 
     if (formulas < 1 && FORMULA.test(text)) {

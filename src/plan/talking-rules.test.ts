@@ -152,4 +152,12 @@ describe('planTalkingShots', () => {
     const slide = shots.find((x: any) => x.kind === 'slide' || x.kind === 'reveal');
     expect(slide?.params?.items?.every((x: any) => String(x.title ?? x).length >= 3)).toBe(true);
   });
+
+  it('长 overlay 句降级为 overlay_tag，避免大字裁切', () => {
+    const { doc } = planTalkingShots(docWith([
+      '第五个就是传统商场和商户天然的是一种对立的状。',
+    ]));
+    const shot = doc.items.find((i: any) => i.type === 'composite');
+    expect(shot.card?.layout).toBe('overlay_tag');
+  });
 });
