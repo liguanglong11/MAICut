@@ -73,7 +73,32 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     if (i >= 0) doc.items.splice(i, 1);
   };
 
-  if (pointShots.length >= 2) {
+  // 维度/结构锚点：从锚点向两侧找第 N 点，优先于“从第一个点起算”的窗口。
+  let anchorDiagram = false;
+  const anchorCaps = doc.items.filter((c: any) => c.type === 'caption' && /维度|要素|结构|组成/.test(String(c.cues?.[0]?.text ?? '')));
+  for (const cap of anchorCaps) {
+    const anchorShot = doc.items.find((x: any) => x.type === 'composite' && x.kind === 'talking' && x.from === cap.from);
+    if (!anchorShot) continue;
+    const near = pointShots
+      .filter((x) => Math.abs(x.from - cap.from) <= 60 * (doc.project?.fps ?? 30))
+      .sort((a, b) => a.from - b.from)
+      .slice(0, 4);
+    if (near.length < 2) continue;
+    anchorShot.kind = 'diagram';
+    anchorShot.params = {
+      title: '结构',
+      center: '四个维度',
+      nodes: near.map((x) => ({ label: labelFor(x.text.replace(/^.*?第[一二三四五六七八九十]+(?:个|点|条|方面)[，,：:\s]*/, '')).replace(/[呃啊嗯哦]/g, '').slice(0, 18), desc: '' })),
+    };
+    anchorShot.reason = 'planner:diagram-anchor';
+    dropCaption(cap.from);
+    changes.push({ shotId: anchorShot.id, from: 'talking', to: 'diagram', kind: 'diagram', label: `维度锚点 ×${near.length}` });
+    near.forEach((x) => grouped.add(x.shot.id));
+    anchorDiagram = true;
+    break;
+  }
+
+  if (!anchorDiagram && pointShots.length >= 2) {
     const first = pointShots[0];
     const within = pointShots.filter((x) => x.from - first.from <= 45 * (doc.project?.fps ?? 30)).sort((a, b) => a.n - b.n).slice(0, 4);
     if (within.length >= 2) {

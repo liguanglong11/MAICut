@@ -104,8 +104,21 @@ describe('planTalkingShots', () => {
       '第四个就是配套少。',
       '这个赋能总共四个维度来体现。',
     ]));
-    const shot = doc.items.find((i: any) => i.type === 'composite');
-    expect(shot.kind).toBe('diagram');
+    const shot = doc.items.find((i: any) => i.type === 'composite' && i.kind === 'diagram');
+    expect(shot).toBeTruthy();
     expect(shot.params.nodes).toHaveLength(3);
+  });
+
+  it('以维度句为锚点反查邻近要点生成 diagram', () => {
+    const { doc } = planTalkingShots(docWith([
+      '第一个就是门店设计。',
+      '第二个就是流量赋能。',
+      '这个赋能总共四个维度来体现。',
+      '第三个就是电商体系。',
+    ]));
+    const shots = doc.items.filter((i: any) => i.type === 'composite');
+    const diag = shots.find((x: any) => x.kind === 'diagram');
+    expect(diag).toBeTruthy();
+    expect(diag.params.nodes).toHaveLength(3);
   });
 });
