@@ -21,7 +21,7 @@ const TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
 };
 
-export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/MAIBuild-vena.html', '/MAIBuild-public.html', '/maibuild-index.html', '/spec.json', '/yp-spec.json', '/砚坪乐_渲染器规格.json'];
+export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/MAIBuild-vena.html', '/MAIBuild-yanping.html', '/maibuild-index.html', '/spec.json', '/yp-spec.json', '/砚坪乐_渲染器规格.json'];
 
 /** 命中并已响应则返回 true */
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
