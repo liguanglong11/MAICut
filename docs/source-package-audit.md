@@ -869,3 +869,22 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 截图：`docs/screenshots/data-chart-manual.png`
 
 这样 chart 不再依赖“刚好有趋势句”，但也不会从口播里硬造数据。
+
+
+## 52. 完整 241 秒 720P 成片（2026-12-06）
+
+- 113 镜 / 14399 帧 / 240.8s
+- 720×1280 / 198MB
+- QC pass
+- 响度 -14.95 LUFS
+- 成片：`build/full-241.mp4`
+- 联系表：`docs/screenshots/full-241-contact.png`
+
+本次是增量渲染，**不含 HUD**（HUD 项目走整片 Film 路径，未启用）。
+
+验收发现：
+
+- 中段 reveal/slide/diagram 可见；
+- 末尾 slide 组被 ASR 断句污染，出现“个呃/个/个就是…”条目；
+- 完整片没有 B-roll 和 datacard 在抽样帧内出现；
+- 需要下一版做“要点标签清洗 + 低于长度阈值的条目丢弃”。
