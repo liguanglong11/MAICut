@@ -80,17 +80,22 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   // 客户端支持就直发压缩流。.json 例外——要带 Content-Disposition 下载，gzip 会干扰部分客户端。
   const gz = file + '.gz'
   const acceptsGzip = String(req.headers['accept-encoding'] ?? '').includes('gzip')
-  if (acceptsGzip && extname(file) !== '.json' && existsSync(gz) && statSync(gz).isFile()) {
-    hdrs['Content-Encoding'] = 'gzip'
-    hdrs['Content-Length'] = String(statSync(gz).size)
-    hdrs['Vary'] = 'Accept-Encoding'
-    res.writeHead(200, hdrs)
-    createReadStream(gz).pipe(res)
+  const useGz = acceptsGzip && extname(file) !== '.json' && existsSync(gz) && statSync(gz).isFile()
+  const served = useGz ? gz : file
+  const st = statSync(served)
+  // ETag：内容变了（重建/重新部署）就自动变号；配合 304 让重复访问只走几十字节。
+  // Cache-Control 仍保持 no-cache —— 永远拿最新，代价只是一次廉价的重验证。
+  const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`
+  if (String(req.headers['if-none-match'] ?? '') === etag) {
+    res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding', 'Access-Control-Allow-Origin': '*' })
+    res.end()
     return true
   }
-  hdrs['Content-Length'] = String(statSync(file).size)
+  hdrs['ETag'] = etag
+  if (useGz) hdrs['Content-Encoding'] = 'gzip'
+  hdrs['Content-Length'] = String(st.size)
   hdrs['Vary'] = 'Accept-Encoding'
   res.writeHead(200, hdrs)
-  createReadStream(file).pipe(res)
+  createReadStream(served).pipe(res)
   return true;
 }
