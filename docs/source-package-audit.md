@@ -953,3 +953,16 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 证据：`docs/screenshots/full-241-hud.png`、`docs/screenshots/full-241-hud-frame.png`
 
 修复：Remotion 默认单帧 30s 超时 → `render-document.ts` 改为 120s；此前在 frame 4481 失败。
+
+
+## 57. 1080P 尝试失败（2026-12-06）
+
+尝试 `render-document.ts --doc build/hud-full.json --out build/full-241-1080.mp4`（无 scale，1080×1920）：
+
+- 运行约 100 分钟
+- 在 frame 7722 失败
+- 错误：waiting for page to render React component failed: timeout 123000ms exceeded
+- 不是内容错误，是整片 Film 1080P 单帧渲染超过 Remotion 页面等待上限
+- 已把 `timeoutInMilliseconds` 从 120s 提到 300s，但未重跑（预计仍约 2 小时且可能再现）
+
+当前可交付为 720P HUD 版 `build/full-241-hud.mp4`。
