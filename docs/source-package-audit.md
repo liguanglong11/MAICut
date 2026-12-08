@@ -1127,3 +1127,26 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 帧：`docs/screenshots/full-241-styled-540.png`
 
 720P 风格版仍因页面超时失败；540P 是当前可用风格版。
+
+
+## 67. 生成视频默认归档目录（2026-12-06）
+
+用户指定：
+
+- 宿主机：`/vol1/1000/剪辑素材/生成视频素材`
+- 容器内映射：`/host/剪辑素材/生成视频素材`
+
+实现：
+
+- 服务端渲染完成后 `publishRender` 自动复制
+- 默认目录可用 `MAICUT_OUTPUT_DIR` 覆盖
+- 文件命名：`项目名_jobId_日期.mp4`
+- 复制失败不影响渲染任务（`published:null`）
+- 文件 chmod 644，便于 NAS 侧读取
+
+已归位：
+
+- `MAICUT_241s_HUD_720p_20261208.mp4`
+- `MAICUT_241s_clean_720p_20261208.mp4`
+- `MAICUT_241s_styled_540p_20261208.mp4`
+- `MAICUT_mid_39s_HUD_720p_20261208.mp4`

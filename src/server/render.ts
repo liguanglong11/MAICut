@@ -11,6 +11,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { publishRender } from './output.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const JOBS = join(ROOT, 'build/jobs');
@@ -26,6 +27,7 @@ export type RenderJob = {
   progress: number;
   stages: RenderStage[];
   output: { file: string; sizeMB?: number } | null;
+  published?: string | null;
   error?: string;
   createdAt: string;
   startedAt?: string;
@@ -33,7 +35,7 @@ export type RenderJob = {
 };
 
 const jobs = new Map<string, RenderJob>();
-type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number; film?: boolean };
+type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number; film?: boolean; filmDoc?: any };
 const queue: QueueItem[] = [];
 let running = false;
 let currentJobId: string | null = null;
@@ -83,7 +85,7 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
   writeFileSync(docPath, JSON.stringify(doc, null, 2));
   /** HUD 只在 Film 合成层存在；ShotClip 不含 HUD。启用 HUD 的项目必须整片渲染。 */
   const film = !!(doc as any)?.project?.hud?.on;
-  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film });
+  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film, filmDoc: doc });
   void pump();
   return job;
 }
@@ -122,7 +124,7 @@ async function pump() {
   if (!item) return;
   running = true;
   currentJobId = item.id;
-  const { id, docPath, voDir, withoutCaptions, scale, film } = item;
+  const { id, docPath, voDir, withoutCaptions, scale, film, filmDoc } = item;
   const job = jobs.get(id)!;
   job.status = 'rendering';
   job.startedAt = new Date().toISOString();
@@ -180,6 +182,7 @@ async function pump() {
     job.status = 'done';
     job.progress = 1;
     job.output = { file: outFile };
+    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
     job.doneAt = new Date().toISOString();
   } catch (e: any) {
     if (!job.canceled) {
