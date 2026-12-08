@@ -22,6 +22,7 @@ import {
 import { join, resolve } from 'node:path';
 import { applyOps, documentFingerprints, type Op } from '../ops/apply.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
+import { normalizeCaptionDoc } from '../captions/split.js';
 
 export type Entry = { id: string; version: number; doc: DocumentT; updatedAt: string; name?: string };
 
@@ -139,7 +140,7 @@ function saveHistory(entry: Entry) {
 
 export function createDoc(input: unknown): Entry {
   ensureLoaded();
-  const doc = validateDocument(input);
+  const doc = validateDocument(normalizeCaptionDoc(input, 12).doc);
   const id = `doc_${++seq}`;
   const entry: Entry = { id, version: 1, doc, updatedAt: new Date().toISOString(), name: `项目 ${seq}` };
   docs.set(id, entry);

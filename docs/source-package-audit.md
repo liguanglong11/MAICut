@@ -1174,3 +1174,13 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 无逗号句号，出帧单行
 
 截图：`docs/screenshots/caption-single-line.png`
+
+
+## 69. 字幕单行化自动执行（2026-12-06）
+
+- `createDoc` 入库前统一 `normalizeCaptionDoc`
+- `planTalkingShots` 返回前再跑一次
+- 因此：新导入 / 新建项目 / 规则排镜都会自动单行化
+- 已有文档可点「字幕单行化」补跑
+
+验证：doc_32 副本 POST 入库后，c1 已自动变成两行 cue，无标点。

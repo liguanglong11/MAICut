@@ -1,3 +1,4 @@
+import { normalizeCaptionDoc } from '../captions/split.js';
 /**
  * 真实口播的规则排镜（源码 plan.js 的最小可执行子集）
  *
@@ -406,5 +407,5 @@ export function planTalkingShots(input: any): { doc: any; changes: PlannedChange
     }
 
   }
-  return { doc, changes };
+  return { doc: normalizeCaptionDoc(doc, 12).doc, changes };
 }
