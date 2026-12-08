@@ -208,6 +208,17 @@
   document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
   document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
 
+  document.querySelector('#silenceCutBtn')?.addEventListener('click', async () => {
+    if (!confirm('将删除检测到的静音并重排时间轴，是否继续？')) return;
+    const btn = document.querySelector('#silenceCutBtn'); if (btn) { btn.disabled = true; btn.textContent = '重排中…'; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/remove-silence`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ thresholdDb: -25, minDuration: 0.2 }) });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      await loadDoc(state.id); toast(b.removedSec ? `已去气口 ${Number(b.removedSec).toFixed(1)}s / ${b.changed} 段` : '没有可切除静音');
+    } catch (e) { toast(`去气口失败：${e.message}`); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '去气口'; } }
+  });
+
   document.querySelector('#silenceBtn')?.addEventListener('click', async () => {
     const btn = document.querySelector('#silenceBtn'); if (btn) { btn.disabled = true; btn.textContent = '检测中…'; }
     try {

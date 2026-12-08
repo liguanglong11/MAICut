@@ -11,7 +11,7 @@
  * GET    /api/docs
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createReadStream, createWriteStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
@@ -68,6 +68,7 @@ import { planAutoBroll } from '../broll/auto-plan.js';
 import { planAutoTransitions } from '../timeline/auto-transition.js';
 import { normalizeCaptionDoc } from '../captions/split.js';
 import { parseSilenceLog, summarizeSilence } from '../audio/silence.js';
+import { removeSilence } from '../timeline/silence-edit.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1275,6 +1276,37 @@ export function createApiServer(deps: ApiDeps = {}) {
         return json(res, 200, { version: next.version, changed: r.changed, cues: r.cues, maxChars });
       }
 
+      const mRemoveSilence = path.match(/^\/api\/doc\/([^/]+)\/remove-silence$/);
+      if (mRemoveSilence && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mRemoveSilence[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const shot = (e.doc.items as any[]).find((i) => i.type === 'composite' && i.kind === 'talking');
+        const src = shot?.params?.sourceAssetId ? (e.doc.assets as any)?.[shot.params.sourceAssetId]?.url : shot?.params?.src;
+        const file = src ? join(ROOT, 'data', String(src)) : '';
+        if (!file || !existsSync(file)) return json(res, 404, { code: 'SOURCE_NOT_FOUND', error: '找不到口播源文件' });
+        try {
+          const db = Number(body.thresholdDb ?? -25);
+          const minDur = Number(body.minDuration ?? 0.2);
+          const proc = spawnSync(FFMPEG, ['-hide_banner', '-i', file, '-af', `silencedetect=noise=${db}dB:d=${minDur}`, '-f', 'null', '-'], { encoding: 'utf8', timeout: 180_000 });
+          const ranges = parseSilenceLog(`${proc.stderr ?? ''}\n${proc.stdout ?? ''}`);
+          if (!ranges.length) return json(res, 200, { ranges: [], removedSec: 0, changed: 0, message: '没有检测到可切除静音' });
+          const r = removeSilence(e.doc, ranges);
+          if (body.dryRun === true) return json(res, 200, { ranges, removedSec: r.removedSec, changed: r.changed.length, dryRun: true });
+          const next = replaceDoc(e.id, r.doc);
+          return json(res, 200, { version: next.version, ranges, removedSec: r.removedSec, changed: r.changed.length });
+        } catch (err: any) {
+          const ranges = parseSilenceLog(String(err?.stderr ?? ''));
+          if (ranges.length) {
+            const r = removeSilence(e.doc, ranges);
+            if (body.dryRun === true) return json(res, 200, { ranges, removedSec: r.removedSec, changed: r.changed.length, dryRun: true });
+            const next = replaceDoc(e.id, r.doc);
+            return json(res, 200, { version: next.version, ranges, removedSec: r.removedSec, changed: r.changed.length });
+          }
+          return json(res, 500, { code: 'REMOVE_SILENCE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
       const mSilence = path.match(/^\/api\/doc\/([^/]+)\/silence-plan$/);
       if (mSilence && req.method === 'POST') {
         const e = getDoc(mSilence[1]);
@@ -1284,8 +1316,8 @@ export function createApiServer(deps: ApiDeps = {}) {
         const file = src ? join(ROOT, 'data', String(src)) : '';
         if (!file || !existsSync(file)) return json(res, 404, { code: 'SOURCE_NOT_FOUND', error: '找不到口播源文件' });
         try {
-          const out = execFileSync(FFMPEG, ['-hide_banner', '-i', file, '-af', 'silencedetect=noise=-30dB:d=0.25', '-f', 'null', '-'], { encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], timeout: 180_000 });
-          const ranges = parseSilenceLog(String((out as any) ?? ''));
+          const proc = spawnSync(FFMPEG, ['-hide_banner', '-i', file, '-af', 'silencedetect=noise=-25dB:d=0.20', '-f', 'null', '-'], { encoding: 'utf8', timeout: 180_000 });
+          const ranges = parseSilenceLog(`${proc.stderr ?? ''}\n${proc.stdout ?? ''}`);
           return json(res, 200, { file: src, ranges, summary: summarizeSilence(ranges) });
         } catch (err: any) {
           // ffmpeg 把日志写 stderr；execFileSync 失败时也带 stderr

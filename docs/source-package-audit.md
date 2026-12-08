@@ -1219,3 +1219,24 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 不硬切，避免削掉真实停顿
 
 注意：音频层切除尚未做，因为会重排字幕、原片入点、B-roll/转场；字幕层去口癖已有。
+
+
+## 72. 音频去气口（2026-12-06）
+
+流程：
+
+1. `silencedetect=noise=-25dB:d=0.20`
+2. `removeSilence` 按区间切分 composite / caption / audio
+3. 原片 `sourceInSec/startFromSec`、音频 `trimIn` 前移
+4. 所有 item `from` ripple 重排
+5. 字幕 cue 按区间裁剪
+6. 编辑器「去气口」写回文档
+
+真实 doc_32 副本：
+
+- 检测 5 段静音，合计 1.835s
+- 40s 片缩到 37.62s
+- 19 个 talking 仍存在
+- 67 个 item，字幕/音频同步
+
+修复：`execFileSync` 只读 stdout，ffmpeg 日志在 stderr，导致此前一直检测为 0；改 `spawnSync` 读 stderr。
