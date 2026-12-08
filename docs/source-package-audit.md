@@ -1240,3 +1240,26 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 67 个 item，字幕/音频同步
 
 修复：`execFileSync` 只读 stdout，ffmpeg 日志在 stderr，导致此前一直检测为 0；改 `spawnSync` 读 stderr。
+
+
+## 73. 40 秒组合验收（2026-12-06）
+
+链路：
+
+- 音频去气口：删 1.835s，40s → 37.62s
+- 字幕单行化
+- cinematic Look
+- 全片轻推
+- 6 个自动 fade 转场
+- 自动 BGM + 19 切点 whoosh
+- HUD
+
+成片：
+
+- 37.632s / 720×1280 / 38.8MB
+- QC pass
+- `build/accept-40.mp4`
+- 证据：`docs/screenshots/accept-40-combo.png`
+- NAS：`MAICUT_40s_combo_720p_20261208.mp4`
+
+修复：去气口拆分时，未切开的后继 item 也要按删除前缀 ripple，否则 s17/s18 重叠 14 帧。

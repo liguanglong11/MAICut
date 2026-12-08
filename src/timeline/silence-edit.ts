@@ -53,14 +53,20 @@ export function removeSilence(doc: DocumentT, cutRanges: CutRange[]): { doc: Doc
     const pieces = piecesOf(oldStart, oldEnd, ranges);
     if (!pieces.length) { changed.push(it.id); continue; }
     if (pieces.length === 1 && Math.abs(pieces[0][0] - oldStart) < 1e-6 && Math.abs(pieces[0][1] - oldEnd) < 1e-6) {
-      items.push(it);
+      const copy = JSON.parse(JSON.stringify(it));
+      copy.from = Math.round((oldStart - removedBefore(ranges, oldStart)) * fps);
+      const newEnd = Math.round((oldEnd - removedBefore(ranges, oldEnd)) * fps);
+      copy.durationInFrames = Math.max(1, newEnd - copy.from);
+      items.push(copy);
       continue;
     }
     pieces.forEach(([a, b], pi) => {
       const copy = JSON.parse(JSON.stringify(it));
       copy.id = pi === 0 ? it.id : `${it.id}_cut${++serial}`;
-      copy.from = Math.round((a - removedBefore(ranges, a)) * fps);
-      copy.durationInFrames = Math.max(1, Math.round((b - a) * fps));
+      const newStart = Math.round((a - removedBefore(ranges, a)) * fps);
+      const newEnd = Math.round((b - removedBefore(ranges, b)) * fps);
+      copy.from = newStart;
+      copy.durationInFrames = Math.max(1, newEnd - newStart);
       const offset = a - oldStart;
       if (copy.type === 'composite') {
         const p = copy.params ?? {};
