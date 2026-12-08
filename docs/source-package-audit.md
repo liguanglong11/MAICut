@@ -1107,3 +1107,23 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 判断为整片 Film 下 filter+transform+transition 叠加导致单帧过重
 
 未交付风格版成片；720P HUD 基础版仍有效。
+
+
+## 66. 540P 风格版成片（2026-12-06）
+
+`build/full-styled.json`：
+
+- Look cinematic
+- 全片 talking 轻推 1→1.035
+- 8 个 fade 转场
+- HUD
+
+渲染：
+
+- 540×960 / 240.8s / 153.6MB
+- 约 80 分钟
+- 成功
+- 成片：`build/full-241-styled-540.mp4`
+- 帧：`docs/screenshots/full-241-styled-540.png`
+
+720P 风格版仍因页面超时失败；540P 是当前可用风格版。
