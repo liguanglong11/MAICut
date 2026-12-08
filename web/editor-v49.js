@@ -208,6 +208,17 @@
   document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
   document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
 
+  document.querySelector('#silenceBtn')?.addEventListener('click', async () => {
+    const btn = document.querySelector('#silenceBtn'); if (btn) { btn.disabled = true; btn.textContent = '检测中…'; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/silence-plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      const s = b.summary ?? {};
+      toast(`气口 ${s.count ?? 0} 段 / ${Number(s.total ?? 0).toFixed(1)}s（最长 ${Number(s.longest ?? 0).toFixed(2)}s）`);
+    } catch (e) { toast(`气口检测失败：${e.message}`); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '气口检测'; } }
+  });
+
   document.querySelector('#capNormBtn')?.addEventListener('click', async () => {
     const btn = document.querySelector('#capNormBtn'); if (btn) { btn.disabled = true; btn.textContent = '切字幕中…'; }
     try {

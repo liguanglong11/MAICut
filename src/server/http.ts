@@ -11,6 +11,7 @@
  * GET    /api/docs
  */
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { execFileSync } from 'node:child_process';
 import { createReadStream, createWriteStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
@@ -18,6 +19,9 @@ import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameD
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { serveWeb } from './static.js';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
 import { archiveUserSpec, readUserSpec, userSpecInfo, writeUserSpec } from './user-spec.js';
 import { batchDelete, batchDuplicate, duplicateShot, insertItem, reorderShots, rippleDelete, splitAt } from '../timeline/edit.js';
 import { replaceDoc, undoDoc, getVersionDoc, restoreVersion } from './store.js';
@@ -63,6 +67,7 @@ import { planTalkingShots } from '../plan/talking-rules.js';
 import { planAutoBroll } from '../broll/auto-plan.js';
 import { planAutoTransitions } from '../timeline/auto-transition.js';
 import { normalizeCaptionDoc } from '../captions/split.js';
+import { parseSilenceLog, summarizeSilence } from '../audio/silence.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1268,6 +1273,27 @@ export function createApiServer(deps: ApiDeps = {}) {
         const r = normalizeCaptionDoc(e.doc, maxChars);
         const next = replaceDoc(e.id, r.doc);
         return json(res, 200, { version: next.version, changed: r.changed, cues: r.cues, maxChars });
+      }
+
+      const mSilence = path.match(/^\/api\/doc\/([^/]+)\/silence-plan$/);
+      if (mSilence && req.method === 'POST') {
+        const e = getDoc(mSilence[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const shot = (e.doc.items as any[]).find((i) => i.type === 'composite' && i.kind === 'talking');
+        const src = shot?.params?.sourceAssetId ? (e.doc.assets as any)?.[shot.params.sourceAssetId]?.url : shot?.params?.src;
+        const file = src ? join(ROOT, 'data', String(src)) : '';
+        if (!file || !existsSync(file)) return json(res, 404, { code: 'SOURCE_NOT_FOUND', error: '找不到口播源文件' });
+        try {
+          const out = execFileSync(FFMPEG, ['-hide_banner', '-i', file, '-af', 'silencedetect=noise=-30dB:d=0.25', '-f', 'null', '-'], { encoding: 'utf8', stdio: ['ignore', 'ignore', 'pipe'], timeout: 180_000 });
+          const ranges = parseSilenceLog(String((out as any) ?? ''));
+          return json(res, 200, { file: src, ranges, summary: summarizeSilence(ranges) });
+        } catch (err: any) {
+          // ffmpeg 把日志写 stderr；execFileSync 失败时也带 stderr
+          const log = String(err?.stderr ?? '');
+          const ranges = parseSilenceLog(log);
+          if (ranges.length) return json(res, 200, { file: src, ranges, summary: summarizeSilence(ranges) });
+          return json(res, 500, { code: 'SILENCE_DETECT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
       }
 
       const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);
