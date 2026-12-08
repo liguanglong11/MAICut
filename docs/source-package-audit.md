@@ -1150,3 +1150,27 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - `MAICUT_241s_clean_720p_20261208.mp4`
 - `MAICUT_241s_styled_540p_20261208.mp4`
 - `MAICUT_mid_39s_HUD_720p_20261208.mp4`
+
+
+## 68. 字幕单行化（2026-12-06）
+
+规则：
+
+- 去掉 `，。！？；：、` 等标点
+- 按标点/语义连接词切成每行 ≤12 字
+- cue 时间轴按字符比例分配，不改变 caption 总时长
+- 渲染端 `whiteSpace: nowrap`，保证不折行
+- 第 2 行起不重复英文/逐字高亮
+
+入口：
+
+- `POST /api/doc/:id/normalize-captions`
+- 编辑器时间轴「字幕单行化」
+
+实测 doc_32 副本：
+
+- 20 句 → 39 行
+- “我们要在大连西郊的一片沙” / “漠绿洲里造一个创业孵化器”
+- 无逗号句号，出帧单行
+
+截图：`docs/screenshots/caption-single-line.png`

@@ -62,6 +62,7 @@ import { brollCandidates, ensureCandidateStill, ensureCandidateThumb, thumbFile 
 import { planTalkingShots } from '../plan/talking-rules.js';
 import { planAutoBroll } from '../broll/auto-plan.js';
 import { planAutoTransitions } from '../timeline/auto-transition.js';
+import { normalizeCaptionDoc } from '../captions/split.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1256,6 +1257,17 @@ export function createApiServer(deps: ApiDeps = {}) {
         if (!planned.proposals.length) return json(res, 200, { proposals: [], version: e.version });
         const next = replaceDoc(e.id, planned.doc);
         return json(res, 200, { proposals: planned.proposals, version: next.version });
+      }
+
+      const mNormCap = path.match(/^\/api\/doc\/([^/]+)\/normalize-captions$/);
+      if (mNormCap && req.method === 'POST') {
+        const body = await readBody(req);
+        const e = getDoc(mNormCap[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const maxChars = Math.max(6, Math.min(20, Number(body.maxChars ?? 12)));
+        const r = normalizeCaptionDoc(e.doc, maxChars);
+        const next = replaceDoc(e.id, r.doc);
+        return json(res, 200, { version: next.version, changed: r.changed, cues: r.cues, maxChars });
       }
 
       const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);

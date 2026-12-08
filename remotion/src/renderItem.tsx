@@ -172,6 +172,7 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
         style={{
           ...animStyle,
           maxWidth: '84%',
+          whiteSpace: 'nowrap',
           fontFamily: FONT_FAMILIES[String(st.font ?? 'CnBlack')] ?? 'sans-serif',
           fontWeight: 700,
           fontSize: (en ? 0.055 : Number(st.sizePct ?? 0.06)) * S,

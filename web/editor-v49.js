@@ -208,6 +208,16 @@
   document.querySelector('#vMotionCurrent')?.addEventListener('click', () => applyMotion(false));
   document.querySelector('#vMotionAll')?.addEventListener('click', () => applyMotion(true));
 
+  document.querySelector('#capNormBtn')?.addEventListener('click', async () => {
+    const btn = document.querySelector('#capNormBtn'); if (btn) { btn.disabled = true; btn.textContent = '切字幕中…'; }
+    try {
+      const r = await fetch(`/api/doc/${state.id}/normalize-captions`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ maxChars: 12 }) });
+      const b = await r.json(); if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+      await loadDoc(state.id); toast(`字幕已单行化：${b.changed} 句 / ${b.cues} 行`);
+    } catch (e) { toast(`字幕单行化失败：${e.message}`); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '字幕单行化'; } }
+  });
+
   document.querySelector('#autoTransitionBtn')?.addEventListener('click', async () => {
     const btn = document.querySelector('#autoTransitionBtn'); if (btn) { btn.disabled = true; btn.textContent = '转场中…'; }
     try {
