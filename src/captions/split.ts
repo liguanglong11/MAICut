@@ -14,22 +14,28 @@ export function splitCaptionText(raw: string, maxChars = 12): string[] {
     .map(cleanCaptionText)
     .filter(Boolean);
   const pieces: string[] = [];
+  const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
+  const wordsOf = (s: string): string[] => {
+    const raw = [...segmenter.segment(s)].filter((x) => x.isWordLike).map((x) => x.segment);
+    const out: string[] = [];
+    const suffix = /(器|园|者|区|群|中心|平台|空间|基地|体系|系统|行业|市场|流量|配套|模式|项目|团队)$/;
+    for (const w of raw) {
+      const prev = out[out.length - 1];
+      if (prev && [...prev].length >= 2 && suffix.test(w) && !/(的|了|着|过|和|与|及|在|是)$/.test(prev)) out[out.length - 1] = prev + w;
+      else out.push(w);
+    }
+    return out;
+  };
   for (const clause of clauses.length ? clauses : [text]) {
     if ([...clause].length <= maxChars) pieces.push(clause);
-    else {
-      for (const part of clause.split(CONNECTORS).map(cleanCaptionText).filter(Boolean)) pieces.push(part);
-    }
+    else pieces.push(...wordsOf(clause));
   }
   const out: string[] = [];
   let cur = '';
   const flush = () => { if (cur) { out.push(cur); cur = ''; } };
   for (const piece of pieces) {
-    if ([...piece].length > maxChars) {
-      flush();
-      const chars = [...piece];
-      for (let i = 0; i < chars.length; i += maxChars) out.push(chars.slice(i, i + maxChars).join(''));
-      continue;
-    }
+    // 单个词长于上限时整词保留，绝不把词拆成两行
+    if ([...piece].length > maxChars) { flush(); out.push(piece); continue; }
     if ([...cur].length + [...piece].length <= maxChars) cur += piece;
     else { flush(); cur = piece; }
   }

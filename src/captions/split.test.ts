@@ -27,4 +27,12 @@ describe('字幕单行化', () => {
     expect(cues.at(-1).to).toBeCloseTo(3, 2);
     expect(cues.every((c: any) => !/[，。]/.test(c.text))).toBe(true);
   });
+
+  it('不把“沙漠”这类词拆成两行', () => {
+    const lines = splitCaptionText('我们在大连西郊的一片沙漠绿洲里造一个创业孵化器', 12);
+    expect(lines.some((x) => x.endsWith('沙'))).toBe(false);
+    expect(lines.some((x, i) => x.endsWith('沙') && lines[i + 1]?.startsWith('漠'))).toBe(false);
+    expect(lines.join('')).toContain('沙漠');
+    expect(lines.join('')).toContain('创业孵化器');
+  });
 });
