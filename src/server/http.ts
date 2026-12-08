@@ -69,6 +69,7 @@ import { planAutoTransitions } from '../timeline/auto-transition.js';
 import { normalizeCaptionDoc } from '../captions/split.js';
 import { parseSilenceLog, summarizeSilence } from '../audio/silence.js';
 import { removeSilence } from '../timeline/silence-edit.js';
+import { cutSourceSilence, rebuildAfterSourceCut } from '../audio/precut.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1304,6 +1305,29 @@ export function createApiServer(deps: ApiDeps = {}) {
             return json(res, 200, { version: next.version, ranges, removedSec: r.removedSec, changed: r.changed.length });
           }
           return json(res, 500, { code: 'REMOVE_SILENCE_FAILED', error: String(err?.message ?? err).slice(0, 300) });
+        }
+      }
+
+      const mPrecut = path.match(/^\/api\/doc\/([^/]+)\/precut-silence$/);
+      if (mPrecut && req.method === 'POST') {
+        const e = getDoc(mPrecut[1]);
+        if (!e) return json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+        const shot = (e.doc.items as any[]).find((i) => i.type === 'composite' && i.kind === 'talking');
+        const src = shot?.params?.sourceAssetId ? (e.doc.assets as any)?.[shot.params.sourceAssetId]?.url : shot?.params?.src;
+        const file = src ? join(ROOT, 'data', String(src)) : '';
+        if (!file || !existsSync(file)) return json(res, 404, { code: 'SOURCE_NOT_FOUND', error: '找不到口播源文件' });
+        try {
+          const db = Number((await readBody(req)).thresholdDb ?? -25);
+          const proc = spawnSync(FFMPEG, ['-hide_banner', '-i', file, '-af', `silencedetect=noise=${db}dB:d=0.2`, '-f', 'null', '-'], { encoding: 'utf8', timeout: 240_000 });
+          const ranges = parseSilenceLog(`${proc.stderr ?? ''}\n${proc.stdout ?? ''}`);
+          if (!ranges.length) return json(res, 200, { ranges: [], message: '没有检测到静音' });
+          const totalSec = (e.doc.items as any[]).reduce((a, it) => Math.max(a, (it.from + it.durationInFrames) / e.doc.project.fps), 0);
+          const cut = cutSourceSilence(file, ranges, totalSec);
+          const rebuilt = rebuildAfterSourceCut(e.doc, ranges, cut.src, cut.assetId, cut.durationSec);
+          const next = createDoc(rebuilt);
+          return json(res, 200, { docId: next.id, version: next.version, src: cut.src, durationSec: cut.durationSec, ranges: ranges.length });
+        } catch (err: any) {
+          return json(res, 500, { code: 'PRECUT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
       }
 
