@@ -1321,3 +1321,26 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - NAS：`MAICUT_224s_precut_HUD_720p30_20261209.mp4`
 
 结论：30fps 是可行的长片渲染降载路径；下一步在预切文档上套排镜（会加入卡片）再渲染。
+
+
+## 78. 预切 + 排镜 + 30fps HUD 成功（2026-12-06）
+
+流程：
+
+1. raw v1 预切去气口（49 段，224.23s）
+2. `plan-shots`：107 talking + 6 卡片
+3. 30fps 重定时：6727 帧
+4. 720P HUD 整片
+
+成片：
+
+- 224.3s / 720×1280 / 30fps / 157MB
+- HUD、卡片、字幕正常
+- `build/precut-plan-30.mp4`
+- 证据：`docs/screenshots/precut-plan-30.png`
+- 卡片帧：`docs/screenshots/precut-plan-card.png`
+- NAS：`MAICUT_224s_precut_plan_HUD_720p30_20261209.mp4`
+
+已知问题：
+
+- s3 stat 的「35岁 / 40岁」大字换行成「35岁 / 40 / 岁」，需要按值长度自动降字号或拆两行。
