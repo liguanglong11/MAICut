@@ -331,7 +331,9 @@
     const st = cap?.cues?.[0]?.style ?? {};
     const font = document.querySelector('#vFont'); if (font) font.value = st.font ?? 'CnBlack';
     const size = Number(st.sizePct ?? 0.095);
-    document.querySelectorAll('.v-size').forEach((b) => b.classList.toggle('on', Math.abs(Number(b.dataset.size) - size) < 0.006));
+    const sp = document.querySelector('#vSizePct'); if (sp) sp.value = String(size);
+    const wt = document.querySelector('#vWeight'); if (wt) wt.value = String(st.fontWeight ?? 700);
+    const co = document.querySelector('#vColor'); if (co) co.value = st.color ?? '#FFFFFF';
   }
   async function applyCueStyle(patch) {
     const s = state.selected; if (!s) return toast('先选一个镜头');
@@ -668,6 +670,9 @@
   $('#vCardMotion')?.addEventListener('change', (e) => applyCardMotion(e.target.value));
   $('#vCardLayout')?.addEventListener('change', (e) => applyCardLayout(e.target.value));
   $('#vFont')?.addEventListener('change', (e) => applyCueStyle({ font: e.target.value }));
+  $('#vSizePct')?.addEventListener('change', (e) => applyCueStyle({ sizePct: Number(e.target.value) }));
+  $('#vWeight')?.addEventListener('change', (e) => applyCueStyle({ fontWeight: Number(e.target.value) }));
+  $('#vColor')?.addEventListener('change', (e) => applyCueStyle({ color: e.target.value }));
   $$('.v-size').forEach((b) => b.addEventListener('click', () => { $$('.v-size').forEach((x) => x.classList.remove('on')); b.classList.add('on'); applyCueStyle({ sizePct: Number(b.dataset.size) }); }));
 
   let previewMode = false;

@@ -312,6 +312,7 @@ const Cue = z
     style: z
       .object({
         font: z.string().optional(),
+        fontWeight: z.number().int().min(100).max(900).optional(),
         sizePct: z.number().min(0.01).max(0.3).optional(),
         color: z.string().optional(),
         align: z.enum(['left', 'center', 'right']).optional(),

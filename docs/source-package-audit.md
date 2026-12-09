@@ -1389,3 +1389,14 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - bigword 卡使用「得意黑 · Oblique」正常
 - 字幕使用「思源宋体 · Bold」大字号正常
 - 证据：`docs/screenshots/card-font.png`、`docs/screenshots/font-library.png`
+
+
+## 81. 字幕字号/字重/颜色（2026-12-06）
+
+- 字号：任意 `0.03–0.2`（相对短边），不再只有三档
+- 字重：400 / 500 / 700 / 900
+- 颜色：任意 picker
+- schema 的 cue.style 新增 `fontWeight`
+- Caption 渲染读取 `st.fontWeight`
+
+真实帧：`docs/screenshots/subtitle-style.png`（思源宋体 Bold、900、金黄色）。
