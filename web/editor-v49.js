@@ -276,8 +276,14 @@
     const font = document.querySelector('#vCardFont')?.value;
     if (!font) return;
     const idx = state.doc.items.findIndex((i) => i.id === s.id);
-    await vPatch([{ op: 'set', path: `/items/${idx}/params`, value: { ...(s.params ?? {}), font } }]);
-    document.querySelector('#vCardFontStatus').textContent = `已应用：${font}`;
+    const fontScale = Number(document.querySelector('#vCardScale')?.value || 1);
+    const fontWeight = Number(document.querySelector('#vCardWeight')?.value || 0);
+    const color = document.querySelector('#vCardColor')?.value || '';
+    const params = { ...(s.params ?? {}), font, fontScale };
+    if (fontWeight) params.fontWeight = fontWeight; else delete params.fontWeight;
+    if (color) params.color = color;
+    await vPatch([{ op: 'set', path: `/items/${idx}/params`, value: params }]);
+    document.querySelector('#vCardFontStatus').textContent = `已应用：${font} / ×${fontScale}`;
   });
 
   function maskCss(mask) {

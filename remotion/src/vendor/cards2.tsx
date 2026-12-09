@@ -244,8 +244,8 @@ const T: React.FC<TProps> = ({t, fs, color, y, x = 0, center, W, H, weight = 700
   const st: React.CSSProperties = {
     position: 'absolute', left: useCenter ? 0 : pos.x, top: pos.y,
     width: useCenter ? W : undefined, textAlign: useCenter ? 'center' : undefined,
-    fontSize: fs, fontWeight: weight,
-    color, letterSpacing: ls, lineHeight: lineH, whiteSpace: 'nowrap', opacity: op,
+    fontSize: `calc(${fs}px * var(--card-font-scale, 1))` as any, fontWeight: `var(--card-font-weight, ${weight})` as any,
+    color: `var(--card-ink, ${color})` as any, letterSpacing: ls, lineHeight: lineH, whiteSpace: 'nowrap', opacity: op,
     fontFamily: SANS, ...(anim || {}),
   };
   if (stroke) {
@@ -268,13 +268,13 @@ const Roll: React.FC<{t: string; fs: number; color: string; y: number; W: number
   return (
     <div style={{position: 'absolute', left: moved ? pos.x : 0, top: pos.y,
       width: moved ? undefined : W, textAlign: moved ? undefined : 'center',
-      height: fs * 1.14, overflow: 'hidden', whiteSpace: 'nowrap', fontFamily: SANS}}>
+      height: fs * 1.14, overflow: 'hidden', whiteSpace: 'nowrap', fontFamily: SANS, ['--card-font-scale' as any]: 'var(--card-font-scale, 1)'}}>
       {chars.map((ch, i) => {
         const d = i * step;
         const p = interpolate(f, [d, d + Math.round(fps * 0.32)], [0, 1], CLP);
         const e = Easing.out(Easing.back(1.9))(p);
-        const cst: any = {display: 'inline-block', fontSize: fs, fontWeight: weight,
-          color, lineHeight: 1.14, transform: `translateY(${((1 - e) * -100).toFixed(2)}%)`,
+        const cst: any = {display: 'inline-block', fontSize: `calc(${fs}px * var(--card-font-scale, 1))`, fontWeight: `var(--card-font-weight, ${weight})`,
+          color: `var(--card-ink, ${color})`, lineHeight: 1.14, transform: `translateY(${((1 - e) * -100).toFixed(2)}%)`,
           opacity: p > 0 ? 1 : 0};
         if (stroke) { cst.WebkitTextStroke = `${stroke}px #101010`; cst.paintOrder = 'stroke fill'; }
         return <span key={i} style={cst}>{ch === ' ' ? '\u00A0' : ch}</span>;
@@ -1225,7 +1225,7 @@ export const Card2: React.FC<{shot: any; fps: number; accent: string; subCfg?: a
   const _dv = DRAWER_VEIL[layout] ?? 0.44;
   const imgOp = Math.max(0, Math.min(1, 1 - (1 - imgVeil) / (1 - _dv)));
   const drawerNode = <Drawer c={c} P={P} W={W} H={H} f={f} fps={fps} dur={dur} mo={mo} subBand={band} />;
-  return <AbsoluteFill style={{...cardAnim, ['--card-font' as any]: fontFamily(String(c.font ?? 'CnBlack'))}}>
+  return <AbsoluteFill style={{...cardAnim, ['--card-font' as any]: fontFamily(String(c.font ?? 'CnBlack')), ['--card-font-scale' as any]: String(Number(c.fontScale ?? 1)), ...(c.fontWeight ? {['--card-font-weight' as any]: String(c.fontWeight)} : {}), ...(c.color ? {['--card-ink' as any]: String(c.color)} : {})}}>
     {wantImg ? <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile(shot.img)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%',
         objectFit: 'cover', opacity: Number(shot.imgOpacity) || 1}} />

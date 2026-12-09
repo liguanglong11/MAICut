@@ -1400,3 +1400,19 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - Caption 渲染读取 `st.fontWeight`
 
 真实帧：`docs/screenshots/subtitle-style.png`（思源宋体 Bold、900、金黄色）。
+
+
+## 82. 每卡字号/字重/颜色（2026-12-06）
+
+- Card2 根节点 CSS 变量：
+  - `--card-font`
+  - `--card-font-scale`
+  - `--card-font-weight`
+  - `--card-ink`
+- `T` / `Roll` 统一消费这些变量
+- `params.fontScale/fontWeight/color` 透传
+- 编辑器「花字字体」增加字号倍数、字重、颜色
+- 未设置时保留模板原字重/颜色
+
+实测：bigword 卡「得意黑 · Oblique」、×1.2、900、金黄色正常。
+证据：`docs/screenshots/card-typography.png`
