@@ -270,6 +270,16 @@
     finally { if (btn) { btn.disabled = false; btn.textContent = '自动音频编排'; } }
   });
 
+  document.querySelector('#vCardFontApply')?.addEventListener('click', async () => {
+    const s = state.selected;
+    if (!s || s.type !== 'composite' || s.kind === 'talking') return toast('先选一张卡片镜');
+    const font = document.querySelector('#vCardFont')?.value;
+    if (!font) return;
+    const idx = state.doc.items.findIndex((i) => i.id === s.id);
+    await vPatch([{ op: 'set', path: `/items/${idx}/params`, value: { ...(s.params ?? {}), font } }]);
+    document.querySelector('#vCardFontStatus').textContent = `已应用：${font}`;
+  });
+
   function maskCss(mask) {
     if (!mask) return null;
     const { shape = 'rect', x = 0, y = 0, w = 1, h = 1, featherPct = 0, invert = false } = mask;

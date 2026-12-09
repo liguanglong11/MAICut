@@ -937,7 +937,7 @@ function normalizeCard(card: any): any {
 
 const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any; hasBg?: boolean }> = ({ item, accent, subCfg, hud, hasBg }) => {
   const { fps } = useVideoConfig();
-  const card = normalizeCard(cardForItem(item));
+  const card = normalizeCard({ ...(cardForItem(item) ?? {}), ...(item?.params?.font ? { font: item.params.font } : {}) });
   if (!card) return null;
   const darkFull = ['big_dark', 'list_line', 'quote_dark', 'gauge', 'collage'].includes(String(card.layout));
   let withBg = (darkFull && !item?.img && !hasBg && card.bgFill === undefined)
@@ -952,7 +952,7 @@ const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any;
 
 const TalkingWithCard: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any }> = ({ item, accent, subCfg, hud }) => {
   const { fps } = useVideoConfig();
-  const card = normalizeCard(item.card);
+  const card = normalizeCard({ ...(item.card ?? {}), ...(item?.params?.font ? { font: item.params.font } : {}) });
   return (
     <AbsoluteFill>
       <Talking params={item.params ?? {}} />

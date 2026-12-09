@@ -1371,3 +1371,21 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 字体文件不进 Git；用 `scripts/install-fonts.sh` 从 NAS 安装。
 
 证据：`docs/screenshots/font-library.png`（思源宋体大字号验证）。
+
+
+## 80. 38 字体与每卡字体（2026-12-06）
+
+- 字体库源：38 个 OTF/TTF
+- 运行时目录：`remotion/public/assets/fonts`（679MB，不入 Git）
+- `scripts/install-fonts.sh` 全量安装
+- 生成 `fontCatalog.generated.ts`：38 族 + 中文标签 + alias
+- 字幕字体下拉：38 项
+- `useFontsReady` 加载全部（失败重试一次）
+- Card2 根节点设置 `--card-font`，每张卡 `params.font` 独立
+- 编辑器新增「花字字体」下拉 + 应用到当前卡
+
+实测：
+
+- bigword 卡使用「得意黑 · Oblique」正常
+- 字幕使用「思源宋体 · Bold」大字号正常
+- 证据：`docs/screenshots/card-font.png`、`docs/screenshots/font-library.png`

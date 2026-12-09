@@ -64,7 +64,7 @@ function contrastFix(layout: string, P: {accent: string; ink: string; sub: strin
   if (PAPER_BG.has(layout) && luma(out.accent) > 0.55) out.accent = '#B03A1A';
   return out;
 }
-const SANS = fontFamily('CnBlack');
+const SANS = 'var(--card-font)';
 const EASE_OUT = Easing.out(Easing.cubic);
 
 /* ───────────────────────── 配色 ───────────────────────── */
@@ -1225,7 +1225,7 @@ export const Card2: React.FC<{shot: any; fps: number; accent: string; subCfg?: a
   const _dv = DRAWER_VEIL[layout] ?? 0.44;
   const imgOp = Math.max(0, Math.min(1, 1 - (1 - imgVeil) / (1 - _dv)));
   const drawerNode = <Drawer c={c} P={P} W={W} H={H} f={f} fps={fps} dur={dur} mo={mo} subBand={band} />;
-  return <AbsoluteFill style={cardAnim}>
+  return <AbsoluteFill style={{...cardAnim, ['--card-font' as any]: fontFamily(String(c.font ?? 'CnBlack'))}}>
     {wantImg ? <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile(shot.img)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%',
         objectFit: 'cover', opacity: Number(shot.imgOpacity) || 1}} />

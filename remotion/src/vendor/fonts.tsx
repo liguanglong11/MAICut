@@ -21,49 +21,19 @@
    ───────────────────────────────────────────────────────────────────────── */
 import React from 'react';
 import {continueRender, delayRender, staticFile} from 'remotion';
+import {FONT_DEFS, FONT_LABELS, FONT_ALIASES, type FontDef} from './fontCatalog.generated';
 
-export type FontDef = {family: string; path: string; weight: string; fallback: string; cn?: boolean};
-
-/* 19 族（10 中文 + 9 英文），全部通过完整性 + cmap 检查 */
-export const FONT_DEFS: FontDef[] = [
-  /* 中文 · 思源黑体 */
-  {family: 'ShsReg', path: 'assets/fonts/ShsReg.otf', weight: '400', fallback: 'sans-serif', cn: true},
-  {family: 'ShsBold', path: 'assets/fonts/ShsBold.otf', weight: '700', fallback: 'sans-serif', cn: true},
-  {family: 'ShsHeavy', path: 'assets/fonts/ShsHeavy.otf', weight: '900', fallback: 'sans-serif', cn: true},
-  /* 中文 · 思源宋体 */
-  {family: 'ShsSerifReg', path: 'assets/fonts/ShsSerifReg.otf', weight: '400', fallback: 'serif', cn: true},
-  {family: 'ShsSerifBold', path: 'assets/fonts/ShsSerifBold.otf', weight: '700', fallback: 'serif', cn: true},
-  /* 中文 · 阿里巴巴普惠体 */
-  {family: 'AliReg', path: 'assets/fonts/AliReg.ttf', weight: '400', fallback: 'sans-serif', cn: true},
-  {family: 'AliBold', path: 'assets/fonts/AliBold.ttf', weight: '700', fallback: 'sans-serif', cn: true},
-  {family: 'AliBlack', path: 'assets/fonts/AliBlack.ttf', weight: '900', fallback: 'sans-serif', cn: true},
-  /* 中文 · MiSans */
-  {family: 'MiReg', path: 'assets/fonts/MiReg.ttf', weight: '400', fallback: 'sans-serif', cn: true},
-  {family: 'MiBold', path: 'assets/fonts/MiBold.ttf', weight: '700', fallback: 'sans-serif', cn: true},
-  /* 中文 · 霞鹜文楷 / 得意黑 */
-  {family: 'Lxgw', path: 'assets/fonts/Lxgw.ttf', weight: '400', fallback: 'serif', cn: true},
-  {family: 'Smiley', path: 'assets/fonts/Smiley.ttf', weight: '400', fallback: 'sans-serif', cn: true},
-];
-
-/* 语义名 → 族名。配方/look 里写 'title'/'hand' 这种语义名，比写具体族名稳
-   （换字体只改这张表，不用改全部配方）。 */
+/* 字体清单由 scripts/generate-font-catalog.py 生成：38 个真实字体文件。 */
+export { FONT_DEFS, FONT_LABELS };
 export const FONT_ALIAS: Record<string, string> = {
-  title: 'ShsHeavy', 'title-cn': 'ShsHeavy', body: 'ShsReg', 'body-cn': 'ShsReg',
-  light: 'ShsReg', thin: 'ShsReg', medium: 'ShsReg', bold: 'ShsBold',
-  'serif-cn': 'ShsSerifBold', hand: 'Lxgw', 'hand-cn': 'Lxgw', cute: 'Smiley', heavy: 'AliBlack',
-  impact: 'ShsHeavy', 'impact-en': 'ShsHeavy', black: 'ShsHeavy', compressed: 'ShsHeavy',
-  bebas: 'ShsHeavy', oswald: 'ShsHeavy', roboto: 'ShsHeavy', manrope: 'ShsHeavy', archivo: 'ShsHeavy',
-  /* UI 字体名 */
-  SourceHanSans: 'ShsBold', SourceHanSerif: 'ShsSerifBold', Alibaba: 'AliBold', MiSans: 'MiBold',
-  Lxgw: 'Lxgw', Smiley: 'Smiley', Inter: 'ShsBold', system: 'sans',
-  /* 源码真实族名 */
-  'Source Han Sans SC': 'ShsBold', 'Source Han Serif SC': 'ShsSerifBold',
-  'Alibaba PuHuiTi 3': 'AliBold', MiSans: 'MiBold', 'LXGW WenKai': 'Lxgw',
+  ...FONT_ALIASES,
+  /* UI 语义名 → 实际字体族 */
+  SourceHanSans: 'F01', SourceHanSerif: 'F08', Alibaba: 'F23', MiSans: 'F25', Lxgw: 'F37', Smiley: 'F38', Inter: 'F01', system: 'sans',
   /* 旧语义名 */
-  CnThin: 'ShsReg', CnLight: 'ShsReg', CnReg: 'ShsReg', CnMed: 'ShsReg', CnBold: 'ShsBold',
-  CnBlack: 'ShsHeavy', CnSerifBlack: 'ShsSerifBold', CnKuaiLe: 'Smiley', CnQingKe: 'AliBlack', CnHand: 'Lxgw',
-  EnCompressed: 'ShsHeavy', EnArchivo: 'ShsHeavy', EnBebas: 'ShsHeavy', EnBlack: 'ShsHeavy',
-  EnExtraBold: 'ShsBold', EnBold: 'ShsBold', EnManrope: 'ShsBold', EnOswald: 'ShsBold', EnRoboto: 'ShsBold',
+  CnThin: 'F07', CnLight: 'F07', CnReg: 'F07', CnMed: 'F07', CnBold: 'F01',
+  CnBlack: 'F03', CnSerifBlack: 'F08', CnKuaiLe: 'F38', CnQingKe: 'F16', CnHand: 'F37',
+  EnCompressed: 'F03', EnArchivo: 'F03', EnBebas: 'F03', EnBlack: 'F03',
+  EnExtraBold: 'F01', EnBold: 'F01', EnManrope: 'F01', EnOswald: 'F01', EnRoboto: 'F01',
 };
 
 const BY_FAMILY: Record<string, FontDef> = {};
