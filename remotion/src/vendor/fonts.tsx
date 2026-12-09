@@ -161,7 +161,7 @@ function _finish(errors: string[], ok: string[]) {
   _subs.forEach((f) => f(_snap));
 }
 
-function _kickoff() {
+function _kickoff(selected: FontDef[]) {
   if (_started) return;
   _started = true;
   const ok: string[] = [];
@@ -181,7 +181,7 @@ function _kickoff() {
       return Promise.resolve();
     }
   };
-  Promise.all(FONT_DEFS.map((fd) => loadOne(fd))).then(() => _finish(errors, ok)).catch(() => _finish(errors.concat(['promise-reject']), ok));
+  Promise.all(selected.map((fd) => loadOne(fd))).then(() => _finish(errors, ok)).catch(() => _finish(errors.concat(['promise-reject']), ok));
   /* 超时兜底：字体文件大（Noto 每档 ~16MB，19 族合计 ~200MB 读盘），给 60s。 */
   setTimeout(() => { if (!_snap.loaded) _finish(errors.concat(['timeout(60s)']), ok); }, 60000);
 }
@@ -189,14 +189,18 @@ function _kickoff() {
 /** 等所有字体加载完再渲，并把加载结果以 state 形式返回（探针据此判定）。
  *  失败**记账**（state.errors + window.__fontErrors + console.error），不静默
  *  ——字体静默 fallback 就是「配了字体出来是默认字体」。 */
-export function useFontsReady(): FontSnap {
+export function useFontsReady(names?: string[]): FontSnap {
   /* delayRender 在 body 同步建，保证在任何渲染工作之前就挂上闸 */
   if (_handle === null && !_snap.loaded) _handle = delayRender('Loading fonts (v313)');
   const [snap, setSnap] = React.useState<FontSnap>(_snap);
+  const wanted = names?.length
+    ? FONT_DEFS.filter((d) => names.some((n) => fontDefOf(n)?.family === d.family))
+    : FONT_DEFS;
+  const selected = wanted.length ? wanted : FONT_DEFS.filter((d) => d.family === 'F03');
   React.useEffect(() => {
     if (_snap.loaded) { setSnap(_snap); return; }
     _subs.add(setSnap);
-    _kickoff();
+    _kickoff(selected);
     return () => { _subs.delete(setSnap); };
   }, []);
   /* 放行时机：React 已把 loaded=true **提交到 DOM 之后**（useEffect 在 commit 后跑），

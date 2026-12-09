@@ -14,13 +14,18 @@ import { useFontsReady } from './vendor/fonts';
 export type FilmProps = { doc?: any };
 
 export const Film: React.FC<FilmProps> = ({ doc }) => {
-  const fontsSnap = useFontsReady();
   const { fps, durationInFrames } = useVideoConfig();
   const items: any[] = doc?.items ?? [];
   const accent = doc?.project?.accent;
   const bgs = items.filter((i) => (i.type === 'video' || i.type === 'image') && i.src);
   const video = items.filter((i) => i.type === 'composite');
   const captions = items.filter((i) => i.type === 'caption');
+  const usedFonts = [...new Set([
+    'CnBlack',
+    ...items.filter((i) => i.type === 'composite').flatMap((i) => [i.params?.font, i.card?.font]),
+    ...captions.flatMap((i) => (i.cues ?? []).map((c: any) => c.style?.font)),
+  ].filter(Boolean))];
+  const fontsSnap = useFontsReady(usedFonts);
   const S = Math.min(doc?.project?.width ?? 1080, doc?.project?.height ?? 1920);
   const subCfgFor = (shot: any) => {
     const cap = captions.find((c: any) => c.from === shot.from);

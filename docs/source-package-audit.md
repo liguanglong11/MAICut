@@ -1416,3 +1416,18 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 
 实测：bigword 卡「得意黑 · Oblique」、×1.2、900、金黄色正常。
 证据：`docs/screenshots/card-typography.png`
+
+
+## 83. 字体按需加载（2026-12-06）
+
+问题：38 个字体全量加载约 679MB，首次渲染慢。
+
+修：
+
+- `useFontsReady(names)` 只加载文档实际使用的字体
+- Film 从字幕 cue.style.font、卡片 params.font、card.font 收集
+- 默认始终加载 CnBlack（F03）
+- 无字体名时仍可全量
+- 实测思源宋体单字体渲染通过
+
+这样 38 字体仍可选，但普通片只读 1–3 个字体。
