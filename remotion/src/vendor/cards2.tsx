@@ -64,7 +64,7 @@ function contrastFix(layout: string, P: {accent: string; ink: string; sub: strin
   if (PAPER_BG.has(layout) && luma(out.accent) > 0.55) out.accent = '#B03A1A';
   return out;
 }
-const SANS = fontFamily('sans');
+const SANS = fontFamily('CnBlack');
 const EASE_OUT = Easing.out(Easing.cubic);
 
 /* ───────────────────────── 配色 ───────────────────────── */

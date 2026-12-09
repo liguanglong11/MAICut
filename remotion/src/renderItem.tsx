@@ -1,6 +1,7 @@
 import React from 'react';
 import { cardFontSize } from '../../src/render/layout';
 import { Card2 } from './vendor/cards2';
+import { fontFamilyOf } from './vendor/fonts';
 import { AbsoluteFill, Img, Loop, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 /**
@@ -173,7 +174,7 @@ export const Caption: React.FC<{ cues: any[]; accent?: string; bilingual?: boole
           ...animStyle,
           maxWidth: '84%',
           whiteSpace: 'nowrap',
-          fontFamily: FONT_FAMILIES[String(st.font ?? 'CnBlack')] ?? 'sans-serif',
+          fontFamily: fontFamilyOf(String(st.font ?? 'CnBlack')),
           fontWeight: 700,
           fontSize: (en ? 0.055 : Number(st.sizePct ?? 0.06)) * S,
           lineHeight: 1.25,

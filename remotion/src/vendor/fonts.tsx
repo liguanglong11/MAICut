@@ -26,70 +26,44 @@ export type FontDef = {family: string; path: string; weight: string; fallback: s
 
 /* 19 族（10 中文 + 9 英文），全部通过完整性 + cmap 检查 */
 export const FONT_DEFS: FontDef[] = [
-  /* 中文 · Noto Sans CJK SC 六个字重（44810 glyph，常用字 140/140 覆盖） */
-  {family: 'CnThin', path: 'assets/fonts/NotoSansSC-Thin.otf', weight: '100', fallback: 'sans-serif', cn: true},
-  {family: 'CnLight', path: 'assets/fonts/NotoSansSC-Light.otf', weight: '300', fallback: 'sans-serif', cn: true},
-  {family: 'CnReg', path: 'assets/fonts/NotoSansSC-Regular.otf', weight: '400', fallback: 'sans-serif', cn: true},
-  {family: 'CnMed', path: 'assets/fonts/NotoSansSC-Medium.otf', weight: '500', fallback: 'sans-serif', cn: true},
-  {family: 'CnBold', path: 'assets/fonts/NotoSansSC-Bold.otf', weight: '700', fallback: 'sans-serif', cn: true},
-  {family: 'CnBlack', path: 'assets/fonts/NotoSansSC-Black.otf', weight: '900', fallback: 'sans-serif', cn: true},
-  /* 中文 · 衬线 */
-  {family: 'CnSerifBlack', path: 'assets/fonts/NotoSerifSC-Black.otf', weight: '900', fallback: 'serif', cn: true},
-  /* 中文 · 站酷两款（圆润 / 厚重），手写体 ZhiMangXing */
-  {family: 'CnKuaiLe', path: 'assets/fonts/ZCOOL-KuaiLe.ttf', weight: '400', fallback: 'sans-serif', cn: true},
-  {family: 'CnQingKe', path: 'assets/fonts/ZCOOL-QingKeHuangYou.ttf', weight: '400', fallback: 'sans-serif', cn: true},
-  {family: 'CnHand', path: 'assets/fonts/ZhiMangXing-Regular.ttf', weight: '400', fallback: 'cursive', cn: true},
-  /* 英文 · 压缩体（大标题冲击力） */
-  {family: 'EnCompressed', path: 'assets/fonts/Anton-Regular.ttf', weight: '400', fallback: 'Impact', cn: false},
-  {family: 'EnArchivo', path: 'assets/fonts/ArchivoBlack-Regular.ttf', weight: '400', fallback: 'Impact', cn: false},
-  {family: 'EnBebas', path: 'assets/fonts/BebasNeue-Regular.ttf', weight: '400', fallback: 'Impact', cn: false},
-  /* 英文 · Montserrat 三档（Black/ExtraBold 是子集版，family 名带 "Thin" 是官方命名，
-     自定义 FontFace 名不受影响；见下 note） */
-  {family: 'EnBlack', path: 'assets/fonts/Montserrat-Black.ttf', weight: '900', fallback: 'Arial Black', cn: false},
-  {family: 'EnExtraBold', path: 'assets/fonts/Montserrat-ExtraBold.ttf', weight: '800', fallback: 'Arial Black', cn: false},
-  {family: 'EnBold', path: 'assets/fonts/Montserrat-Bold.ttf', weight: '700', fallback: 'Arial', cn: false},
-  {family: 'EnManrope', path: 'assets/fonts/Manrope-Bold.ttf', weight: '700', fallback: 'Arial', cn: false},
-  {family: 'EnOswald', path: 'assets/fonts/Oswald-Bold.ttf', weight: '700', fallback: 'Arial Narrow', cn: false},
-  {family: 'EnRoboto', path: 'assets/fonts/Roboto-Black.ttf', weight: '900', fallback: 'Arial', cn: false},
+  /* 中文 · 思源黑体 */
+  {family: 'ShsReg', path: 'assets/fonts/ShsReg.otf', weight: '400', fallback: 'sans-serif', cn: true},
+  {family: 'ShsBold', path: 'assets/fonts/ShsBold.otf', weight: '700', fallback: 'sans-serif', cn: true},
+  {family: 'ShsHeavy', path: 'assets/fonts/ShsHeavy.otf', weight: '900', fallback: 'sans-serif', cn: true},
+  /* 中文 · 思源宋体 */
+  {family: 'ShsSerifReg', path: 'assets/fonts/ShsSerifReg.otf', weight: '400', fallback: 'serif', cn: true},
+  {family: 'ShsSerifBold', path: 'assets/fonts/ShsSerifBold.otf', weight: '700', fallback: 'serif', cn: true},
+  /* 中文 · 阿里巴巴普惠体 */
+  {family: 'AliReg', path: 'assets/fonts/AliReg.ttf', weight: '400', fallback: 'sans-serif', cn: true},
+  {family: 'AliBold', path: 'assets/fonts/AliBold.ttf', weight: '700', fallback: 'sans-serif', cn: true},
+  {family: 'AliBlack', path: 'assets/fonts/AliBlack.ttf', weight: '900', fallback: 'sans-serif', cn: true},
+  /* 中文 · MiSans */
+  {family: 'MiReg', path: 'assets/fonts/MiReg.ttf', weight: '400', fallback: 'sans-serif', cn: true},
+  {family: 'MiBold', path: 'assets/fonts/MiBold.ttf', weight: '700', fallback: 'sans-serif', cn: true},
+  /* 中文 · 霞鹜文楷 / 得意黑 */
+  {family: 'Lxgw', path: 'assets/fonts/Lxgw.ttf', weight: '400', fallback: 'serif', cn: true},
+  {family: 'Smiley', path: 'assets/fonts/Smiley.ttf', weight: '400', fallback: 'sans-serif', cn: true},
 ];
 
 /* 语义名 → 族名。配方/look 里写 'title'/'hand' 这种语义名，比写具体族名稳
    （换字体只改这张表，不用改全部配方）。 */
 export const FONT_ALIAS: Record<string, string> = {
-  title: 'CnBlack',
-  'title-cn': 'CnBlack',
-  body: 'CnReg',
-  'body-cn': 'CnReg',
-  light: 'CnLight',
-  thin: 'CnThin',
-  medium: 'CnMed',
-  bold: 'CnBold',
-  'serif-cn': 'CnSerifBlack',
-  hand: 'CnHand',
-  'hand-cn': 'CnHand',
-  cute: 'CnKuaiLe',
-  heavy: 'CnQingKe',
-  impact: 'EnCompressed',
-  'impact-en': 'EnCompressed',
-  black: 'EnBlack',
-  compressed: 'EnCompressed',
-  bebas: 'EnBebas',
-  oswald: 'EnOswald',
-  roboto: 'EnRoboto',
-  manrope: 'EnManrope',
-  archivo: 'EnArchivo',
-  /* 文件内真实 family 名（配方里有人直接写这些；浏览器只认我们注册的 CnXxx/EnXxx
-     自定义名，所以必须显式转一道，否则等于没配） */
-  Anton: 'EnCompressed',
-  'Archivo Black': 'EnArchivo',
-  'Bebas Neue': 'EnBebas',
-  Oswald: 'EnOswald',
-  Roboto: 'EnRoboto',
-  Manrope: 'EnManrope',
-  Montserrat: 'EnBold',
-  'ZCOOL KuaiLe': 'CnKuaiLe',
-  'ZCOOL QingKe HuangYou': 'CnQingKe',
-  'Zhi Mang Xing': 'CnHand',
+  title: 'ShsHeavy', 'title-cn': 'ShsHeavy', body: 'ShsReg', 'body-cn': 'ShsReg',
+  light: 'ShsReg', thin: 'ShsReg', medium: 'ShsReg', bold: 'ShsBold',
+  'serif-cn': 'ShsSerifBold', hand: 'Lxgw', 'hand-cn': 'Lxgw', cute: 'Smiley', heavy: 'AliBlack',
+  impact: 'ShsHeavy', 'impact-en': 'ShsHeavy', black: 'ShsHeavy', compressed: 'ShsHeavy',
+  bebas: 'ShsHeavy', oswald: 'ShsHeavy', roboto: 'ShsHeavy', manrope: 'ShsHeavy', archivo: 'ShsHeavy',
+  /* UI 字体名 */
+  SourceHanSans: 'ShsBold', SourceHanSerif: 'ShsSerifBold', Alibaba: 'AliBold', MiSans: 'MiBold',
+  Lxgw: 'Lxgw', Smiley: 'Smiley', Inter: 'ShsBold', system: 'sans',
+  /* 源码真实族名 */
+  'Source Han Sans SC': 'ShsBold', 'Source Han Serif SC': 'ShsSerifBold',
+  'Alibaba PuHuiTi 3': 'AliBold', MiSans: 'MiBold', 'LXGW WenKai': 'Lxgw',
+  /* 旧语义名 */
+  CnThin: 'ShsReg', CnLight: 'ShsReg', CnReg: 'ShsReg', CnMed: 'ShsReg', CnBold: 'ShsBold',
+  CnBlack: 'ShsHeavy', CnSerifBlack: 'ShsSerifBold', CnKuaiLe: 'Smiley', CnQingKe: 'AliBlack', CnHand: 'Lxgw',
+  EnCompressed: 'ShsHeavy', EnArchivo: 'ShsHeavy', EnBebas: 'ShsHeavy', EnBlack: 'ShsHeavy',
+  EnExtraBold: 'ShsBold', EnBold: 'ShsBold', EnManrope: 'ShsBold', EnOswald: 'ShsBold', EnRoboto: 'ShsBold',
 };
 
 const BY_FAMILY: Record<string, FontDef> = {};
@@ -222,18 +196,22 @@ function _kickoff() {
   _started = true;
   const ok: string[] = [];
   const errors: string[] = [];
-  Promise.all(FONT_DEFS.map((fd) => {
+  const loadOne = (fd: FontDef, attempt = 0): Promise<void> => {
     try {
       const url = staticFile(fd.path);
       const ff = new (window as any).FontFace(fd.family, `url(${url})`, {weight: fd.weight});
       return ff.load()
         .then((f: any) => { (document as any).fonts.add(f); ok.push(fd.family); })
-        .catch((e: any) => { errors.push(fd.family + '(' + String((e && e.message) || e).slice(0, 40) + ')'); });
+        .catch((e: any) => {
+          if (attempt < 1) return new Promise<void>((resolve) => setTimeout(() => resolve(loadOne(fd, attempt + 1)), 250));
+          errors.push(fd.family + '(' + String((e && e.message) || e).slice(0, 40) + ')');
+        });
     } catch (e: any) {
       errors.push(fd.family + '(throw)');
       return Promise.resolve();
     }
-  })).then(() => _finish(errors, ok)).catch(() => _finish(errors.concat(['promise-reject']), ok));
+  };
+  Promise.all(FONT_DEFS.map((fd) => loadOne(fd))).then(() => _finish(errors, ok)).catch(() => _finish(errors.concat(['promise-reject']), ok));
   /* 超时兜底：字体文件大（Noto 每档 ~16MB，19 族合计 ~200MB 读盘），给 60s。 */
   setTimeout(() => { if (!_snap.loaded) _finish(errors.concat(['timeout(60s)']), ok); }, 60000);
 }

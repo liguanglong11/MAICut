@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="${FONT_LIBRARY:-/host/longvideo/work/ref/official-fonts-20261109}"
+DST="$ROOT/remotion/public/assets/fonts"
+mkdir -p "$DST"
+cp -f "$SRC/source-han-sans-sc/SourceHanSansSC-Regular.otf" "$DST/ShsReg.otf"
+cp -f "$SRC/source-han-sans-sc/SourceHanSansSC-Bold.otf" "$DST/ShsBold.otf"
+cp -f "$SRC/source-han-sans-sc/SourceHanSansSC-Heavy.otf" "$DST/ShsHeavy.otf"
+cp -f "$SRC/source-han-serif-sc/SourceHanSerifSC-Regular.otf" "$DST/ShsSerifReg.otf"
+cp -f "$SRC/source-han-serif-sc/SourceHanSerifSC-Bold.otf" "$DST/ShsSerifBold.otf"
+cp -f "$SRC/alibaba-puhuiti-3/AlibabaPuHuiTi-3-55-Regular.ttf" "$DST/AliReg.ttf"
+cp -f "$SRC/alibaba-puhuiti-3/AlibabaPuHuiTi-3-85-Bold.ttf" "$DST/AliBold.ttf"
+cp -f "$SRC/alibaba-puhuiti-3/AlibabaPuHuiTi-3-115-Black.ttf" "$DST/AliBlack.ttf"
+cp -f "$SRC/misans/MiSans-Regular.ttf" "$DST/MiReg.ttf"
+cp -f "$SRC/misans/MiSans-Bold.ttf" "$DST/MiBold.ttf"
+cp -f "$SRC/lxgw-wenkai/LXGWWenKai-Regular.ttf" "$DST/Lxgw.ttf"
+cp -f "$SRC/smiley-sans/SmileySans-Oblique.ttf" "$DST/Smiley.ttf"
+chmod 644 "$DST"/*.otf "$DST"/*.ttf
+echo "fonts installed -> $DST"

@@ -1344,3 +1344,30 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 已知问题：
 
 - s3 stat 的「35岁 / 40岁」大字换行成「35岁 / 40 / 岁」，需要按值长度自动降字号或拆两行。
+
+
+## 79. 字体库接入（2026-12-06）
+
+源码包字体库：`/host/longvideo/work/ref/official-fonts-20261109`，38 个文件 / 522MB。
+
+当前接入 12 个：
+
+- 思源黑体 Regular/Bold/Heavy
+- 思源宋体 Regular/Bold
+- 阿里巴巴普惠体 Regular/Bold/Black
+- MiSans Regular/Bold
+- 霞鹜文楷 Regular
+- 得意黑 Oblique
+
+实现：
+
+- `remotion/src/vendor/fonts.tsx` 的 `FONT_DEFS` 改为真实文件
+- `useFontsReady()` 接进 `Film`，加载完才渲染
+- 字体加载失败自动重试一次
+- 字幕 `Caption` 改用 `fontFamilyOf`
+- Card2 默认字体从 `sans` 改 `CnBlack`
+- 编辑器字幕字体下拉扩到 9 项
+
+字体文件不进 Git；用 `scripts/install-fonts.sh` 从 NAS 安装。
+
+证据：`docs/screenshots/font-library.png`（思源宋体大字号验证）。

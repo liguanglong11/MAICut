@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurr
 import { Caption, renderItem } from './renderItem';
 import { resolveLook, filterCss, maskStyle } from './look';
 import { Hud } from './Hud';
+import { useFontsReady } from './vendor/fonts';
 
 /**
  * Film：按 document 渲染整片（P1-4）。
@@ -13,6 +14,7 @@ import { Hud } from './Hud';
 export type FilmProps = { doc?: any };
 
 export const Film: React.FC<FilmProps> = ({ doc }) => {
+  const fontsSnap = useFontsReady();
   const { fps, durationInFrames } = useVideoConfig();
   const items: any[] = doc?.items ?? [];
   const accent = doc?.project?.accent;
@@ -60,6 +62,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
         </Sequence>
       ))}
       <Hud hud={doc?.project?.hud} totalSec={durationInFrames / fps} accent={accent} />
+      {doc?.project?.fontDebug ? <AbsoluteFill style={{ zIndex: 9999, background: 'rgba(0,0,0,.85)', color: '#fff', padding: 40, fontFamily: 'monospace', fontSize: 22, whiteSpace: 'pre-wrap' }}>{JSON.stringify({ loaded: fontsSnap.loaded, ok: fontsSnap.ok, errors: fontsSnap.errors }, null, 2)}</AbsoluteFill> : null}
     </AbsoluteFill>
   );
 };
