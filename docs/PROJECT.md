@@ -340,6 +340,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **每卡位置/对齐**：Card2根节点translate；offsetX/Y/align；花字UI完整 | 花字编排完整 |
 | 2026-12-06 | **字体按需加载**：useFontsReady(names)；只读文档用到的字体；38库仍可选 | 渲染加速 |
 | 2026-12-06 | **每卡字号/字重/颜色**：Card2 CSS变量；params透传；花字UI完整 | 花字排版完整 |
 | 2026-12-06 | **字幕字号/字重/颜色**：任意字号、400-900、picker；schema/Caption同步 | 字幕排版完整 |

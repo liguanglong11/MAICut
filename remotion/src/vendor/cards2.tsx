@@ -1225,7 +1225,10 @@ export const Card2: React.FC<{shot: any; fps: number; accent: string; subCfg?: a
   const _dv = DRAWER_VEIL[layout] ?? 0.44;
   const imgOp = Math.max(0, Math.min(1, 1 - (1 - imgVeil) / (1 - _dv)));
   const drawerNode = <Drawer c={c} P={P} W={W} H={H} f={f} fps={fps} dur={dur} mo={mo} subBand={band} />;
-  return <AbsoluteFill style={{...cardAnim, ['--card-font' as any]: fontFamily(String(c.font ?? 'CnBlack')), ['--card-font-scale' as any]: String(Number(c.fontScale ?? 1)), ...(c.fontWeight ? {['--card-font-weight' as any]: String(c.fontWeight)} : {}), ...(c.color ? {['--card-ink' as any]: String(c.color)} : {})}}>
+  const alignShift = c.align === 'left' ? -0.08 * W : c.align === 'right' ? 0.08 * W : 0;
+  const posTransform = `translate(${((Number(c.offsetX ?? 0) * W) + alignShift).toFixed(1)}px, ${(Number(c.offsetY ?? 0) * H).toFixed(1)}px)`;
+  const baseAnim = cardAnim?.transform ? `${cardAnim.transform} ` : '';
+  return <AbsoluteFill style={{...cardAnim, transform: `${baseAnim}${posTransform}`, ['--card-font' as any]: fontFamily(String(c.font ?? 'CnBlack')), ['--card-font-scale' as any]: String(Number(c.fontScale ?? 1)), ...(c.fontWeight ? {['--card-font-weight' as any]: String(c.fontWeight)} : {}), ...(c.color ? {['--card-ink' as any]: String(c.color)} : {})}}>
     {wantImg ? <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile(shot.img)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%',
         objectFit: 'cover', opacity: Number(shot.imgOpacity) || 1}} />

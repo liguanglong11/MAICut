@@ -279,9 +279,13 @@
     const fontScale = Number(document.querySelector('#vCardScale')?.value || 1);
     const fontWeight = Number(document.querySelector('#vCardWeight')?.value || 0);
     const color = document.querySelector('#vCardColor')?.value || '';
-    const params = { ...(s.params ?? {}), font, fontScale };
+    const offsetX = Number(document.querySelector('#vCardX')?.value ?? 0);
+    const offsetY = Number(document.querySelector('#vCardY')?.value ?? 0);
+    const align = document.querySelector('#vCardAlign')?.value || '';
+    const params = { ...(s.params ?? {}), font, fontScale, offsetX, offsetY };
     if (fontWeight) params.fontWeight = fontWeight; else delete params.fontWeight;
     if (color) params.color = color;
+    if (align) params.align = align; else delete params.align;
     await vPatch([{ op: 'set', path: `/items/${idx}/params`, value: params }]);
     document.querySelector('#vCardFontStatus').textContent = `已应用：${font} / ×${fontScale}`;
   });

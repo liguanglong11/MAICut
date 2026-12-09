@@ -1431,3 +1431,15 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 实测思源宋体单字体渲染通过
 
 这样 38 字体仍可选，但普通片只读 1–3 个字体。
+
+
+## 84. 每卡位置/对齐（2026-12-06）
+
+- Card2 根节点整体 `translate`
+- `params.offsetX/offsetY`：归一化屏宽/屏高，范围 -0.25–0.25
+- `params.align`：left/center/right，左右各 8% 屏宽近似锚点
+- 不修改 38 个版式内部坐标
+- 编辑器「花字字体」增加 X/Y/对齐
+
+实测 bigword 卡：offsetX .1 / offsetY -.05 / align left 正常。
+证据：`docs/screenshots/card-position.png`
