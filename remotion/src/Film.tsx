@@ -61,6 +61,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
             />
           </Sequence>
         ))}
+      {doc?.project?.dedup?.enabled !== false && doc?.project?.dedup ? <DedupLayer cfg={doc.project.dedup} /> : null}
       {captions.map((it) => (
         <Sequence key={it.id} from={it.from} durationInFrames={it.durationInFrames}>
           <Caption cues={it.cues ?? []} accent={accent} bilingual={it.bilingual !== false} style={it.style} karaoke={it.karaoke === true} inAnim={it.inAnim} outAnim={it.outAnim} />
@@ -68,6 +69,23 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
       ))}
       <Hud hud={doc?.project?.hud} totalSec={durationInFrames / fps} accent={accent} />
       {doc?.project?.fontDebug ? <AbsoluteFill style={{ zIndex: 9999, background: 'rgba(0,0,0,.85)', color: '#fff', padding: 40, fontFamily: 'monospace', fontSize: 22, whiteSpace: 'pre-wrap' }}>{JSON.stringify({ loaded: fontsSnap.loaded, ok: fontsSnap.ok, errors: fontsSnap.errors }, null, 2)}</AbsoluteFill> : null}
+    </AbsoluteFill>
+  );
+};
+
+/** 批量去重层：seed 固定的透明光斑 + 暗角；不碰字幕/卡片。 */
+const DedupLayer: React.FC<{ cfg: any }> = ({ cfg }) => {
+  const seed = Number(cfg?.seed ?? 42) >>> 0;
+  const rand = (k: number) => { const x = Math.sin((seed + k * 1013) * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  const strength = Math.max(0, Math.min(0.2, Number(cfg?.strength ?? 0.05)));
+  const x = 10 + rand(1) * 80, y = 10 + rand(2) * 80;
+  const x2 = 10 + rand(3) * 80, y2 = 10 + rand(4) * 80;
+  const hue = rand(5) > 0.5 ? '#FFD27A' : '#7CFFE0';
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none', opacity: strength, mixBlendMode: 'screen' }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 45% at ${x}% ${y}%, ${hue} 0%, rgba(0,0,0,0) 65%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 45% 35% at ${x2}% ${y2}%, #7C9CFF 0%, rgba(0,0,0,0) 70%)`, opacity: 0.55 }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 100%)` }} />
     </AbsoluteFill>
   );
 };

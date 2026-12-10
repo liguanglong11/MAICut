@@ -1618,3 +1618,18 @@ API：
   - 独立批量任务页
   - 状态 / 进度 / 下载 / 取消
 - 静态路由加入 `/batch-jobs.html`
+
+
+## 97. 素材槽位 + 去重层（2026-12-06）
+
+- `src/batch/slots.ts`
+  - lookSlot / fontSlot / dedupSlot / materialSlot
+  - materialSlot 把素材写成 broll item ops
+- `project.dedup` schema：
+  - enabled / seed / strength / mode
+- Film 新增 `DedupLayer`
+  - seed 固定透明光斑 + 暗角
+  - 不碰字幕/卡片
+- 批量页默认槽位加入去重 A/B
+
+真实帧：`docs/screenshots/dedup-layer.png`

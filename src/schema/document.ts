@@ -127,6 +127,8 @@ export const Hud = z.object({
   avatar: z.string().optional(),
 });
 
+const Dedup = z.object({ enabled: z.boolean().default(true), seed: z.number().int().default(42), strength: z.number().min(0).max(0.2).default(0.05), mode: z.enum(['light', 'grain', 'mix']).default('light') });
+
 export const Project = z
   .object({
     aspect: Aspect,
@@ -142,6 +144,8 @@ export const Project = z
     avatar: AvatarConfig.optional(),
     /** 项目级 HUD（可选；默认不启用） */
     hud: Hud.optional(),
+    /** 批量去重层（确定性，不影响字幕/卡片） */
+    dedup: Dedup.optional(),
   })
   .superRefine((p, ctx) => {
     const portrait = p.aspect === '9:16' || p.aspect === '4:5';

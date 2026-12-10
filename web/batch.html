@@ -20,7 +20,8 @@
 const $ = (s) => document.querySelector(s);
 const DEMO = {slots:[
  {id:'look',label:'Look',variants:[{id:'cinematic',label:'电影感',ops:[{op:'set',path:'/project/look',value:{lut:'cinematic',exposure:-0.08,contrast:1.1,saturation:0.88}}]},{id:'clean',label:'清透',ops:[{op:'set',path:'/project/look',value:{lut:'clean',exposure:0.05,contrast:1.03,saturation:1.03}}]}]},
- {id:'font',label:'字体',variants:[{id:'serif',label:'思源宋体',ops:[{op:'set',path:'/items/0/params/font',value:'思源宋体 · Bold'}]},{id:'smiley',label:'得意黑',ops:[{op:'set',path:'/items/0/params/font',value:'得意黑 · Oblique'}]},{id:'misans',label:'MiSans',ops:[{op:'set',path:'/items/0/params/font',value:'MiSans · Bold'}]}]}
+ {id:'font',label:'字体',variants:[{id:'serif',label:'思源宋体',ops:[{op:'set',path:'/items/0/params/font',value:'思源宋体 · Bold'}]},{id:'smiley',label:'得意黑',ops:[{op:'set',path:'/items/0/params/font',value:'得意黑 · Oblique'}]},{id:'misans',label:'MiSans',ops:[{op:'set',path:'/items/0/params/font',value:'MiSans · Bold'}]}]},
+ {id:'dedup',label:'去重',variants:[{id:'d1',label:'光斑A',ops:[{op:'set',path:'/project/dedup',value:{enabled:true,seed:11,strength:0.05,mode:'light'}}]},{id:'d2',label:'光斑B',ops:[{op:'set',path:'/project/dedup',value:{enabled:true,seed:29,strength:0.06,mode:'light'}}]}]}
 ]};
 $('#bSlots').value = JSON.stringify(DEMO, null, 2);
 let lastCreated = [];
