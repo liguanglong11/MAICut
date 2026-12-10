@@ -1569,3 +1569,20 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 
 Look 烘焙短测已通过；完整片需在机器空闲时再跑。  
 当前可交付仍是纯字体版 `precut-typography-540.mp4`。
+
+
+## 94. 批量矩阵引擎 v0（2026-12-06）
+
+方案 B 第一版：
+
+- `src/batch/matrix.ts`
+  - 槽位/变体/JSON ops
+  - 全组合 → seed 确定性洗牌 → 取 count
+  - 无重复组合
+  - ops set/remove 应用
+- API：
+  - `POST /api/batch/matrix/plan`
+  - `POST /api/batch/matrix/create`
+- 测试：doc_32 + look 2 × font 3 → 6 组合，seed 7 取 4 条；4 个独立文档创建成功
+
+下一步：批量页、预览、渲染队列、manifest、素材槽位/去重。

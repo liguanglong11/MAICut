@@ -70,6 +70,7 @@ import { normalizeCaptionDoc } from '../captions/split.js';
 import { parseSilenceLog, summarizeSilence } from '../audio/silence.js';
 import { removeSilence } from '../timeline/silence-edit.js';
 import { cutSourceSilence, rebuildAfterSourceCut } from '../audio/precut.js';
+import { planMatrix, materializeMatrix } from '../batch/matrix.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1350,6 +1351,30 @@ export function createApiServer(deps: ApiDeps = {}) {
           if (ranges.length) return json(res, 200, { file: src, ranges, summary: summarizeSilence(ranges) });
           return json(res, 500, { code: 'SILENCE_DETECT_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         }
+      }
+
+      const mBatchPlan = path.match(/^\/api\/batch\/matrix\/plan$/);
+      if (mBatchPlan && req.method === 'POST') {
+        const body = await readBody(req);
+        const base = body.baseDocId ? getDoc(String(body.baseDocId))?.doc : body.baseDoc;
+        if (!base) return json(res, 404, { code: 'BASE_DOC_NOT_FOUND', error: '找不到基准文档' });
+        const planned = planMatrix({ slots: body.slots ?? [], count: Number(body.count ?? 10), seed: Number(body.seed ?? 42) });
+        return json(res, 200, { total: planned.total, variants: planned.variants, dryRun: true });
+      }
+
+      const mBatchCreate = path.match(/^\/api\/batch\/matrix\/create$/);
+      if (mBatchCreate && req.method === 'POST') {
+        const body = await readBody(req);
+        const base = body.baseDocId ? getDoc(String(body.baseDocId))?.doc : body.baseDoc;
+        if (!base) return json(res, 404, { code: 'BASE_DOC_NOT_FOUND', error: '找不到基准文档' });
+        const planned = planMatrix({ slots: body.slots ?? [], count: Number(body.count ?? 10), seed: Number(body.seed ?? 42) });
+        const mats = materializeMatrix(base, planned.variants);
+        const created = mats.map((m, i) => {
+          const e = createDoc(m.doc);
+          if (body.namePrefix) renameDoc(e.id, `${String(body.namePrefix)} ${i + 1}`);
+          return { docId: e.id, version: e.version, key: m.key, choices: m.choices };
+        });
+        return json(res, 200, { total: planned.total, created });
       }
 
       const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);
