@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stripFillers } from './fillers.js';
+import { stripFillerChars, stripFillers } from './fillers.js';
 import type { Word } from '../ingest/types.js';
 
 /** 造词：每字 0.2s，标点/停顿可调 */
@@ -59,5 +59,14 @@ describe('去气口（字幕层）', () => {
     const ws = mk([['啊'], ['呀'], ['学'], ['习']]);
     const r = stripFillers(ws);
     expect(text(r.words)).toBe('学习');
+  });
+
+  it('字符级清口癖：嗯呃啊都去掉', () => {
+    expect(stripFillerChars('嗯嗯呃我们啊要去').text).toBe('我们要去');
+  });
+
+  it('不误删“额度”里的额', () => {
+    expect(stripFillerChars('额度是500万').text).toBe('额度是500万');
+    expect(stripFillerChars('呃，额度是500万').text).toBe('额度是500万');
   });
 });

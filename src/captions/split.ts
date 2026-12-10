@@ -1,3 +1,4 @@
+import { stripFillerChars } from '../text/fillers.js';
 /** 字幕单行化：去标点，按语义/长度切 cue；不改 caption 时间轴。 */
 const PUNCT = /[，。！？；：、,.!?;:]/g;
 const CONNECTORS = /(?=(?:但是|所以|然后|因为|如果|而且|不过|其实|就是|我们|你们|可以|需要|这个|那个|还有|首先|其次|最后))/g;
@@ -56,7 +57,9 @@ export function normalizeCaptionDoc(doc: any, maxChars = 12): { doc: any; change
     if (it.type !== 'caption' || !Array.isArray(it.cues)) continue;
     const next: any[] = [];
     for (const c of it.cues) {
-      const chunks = splitCaptionText(c.text, maxChars);
+      const cleaned = stripFillerChars(String(c.text ?? '')).text;
+      if (!cleaned) continue;
+      const chunks = splitCaptionText(cleaned, maxChars);
       if (!chunks.length) continue;
       const total = Math.max(0.01, Number(c.to) - Number(c.from));
       const textAll = chunks.join('');
