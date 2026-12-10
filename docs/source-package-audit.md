@@ -1487,3 +1487,19 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 证据：`docs/screenshots/segmented-render.png`
 
 此后长片验收优先用此脚本，按 540P/30fps。
+
+
+## 88. 完整字体版分段渲染成功（2026-12-06）
+
+- 224.5s / 540×960 / 30fps / 107MB
+- 8 段，每段 900 帧
+- 预切去气口
+- 全片字幕思源黑体 Regular
+- 卡片 MiSans Bold
+- HUD / 卡片 / 字幕正常
+- loudnorm -11.77 → -14.08 LUFS
+- 成片：`build/precut-typography-540.mp4`
+- 证据：`docs/screenshots/typography-540.png`
+- NAS：`MAICUT_224s_typography_540p30_20261210.mp4`
+
+这也是第一次完整长片通过“分段渲染 + 拼接”交付。
