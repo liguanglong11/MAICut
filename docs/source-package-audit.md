@@ -1558,3 +1558,14 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 证据：`docs/screenshots/look-baked.png`
 
 修复：/tmp 到项目目录不能 rename，改为 copy。
+
+
+## 93. Look 烘焙完整片中止（2026-12-06）
+
+- 224s / 540P / 30fps / 8 段 / `--bake-look`
+- 50 分钟只完成 4 段，第 4 段单独卡 20 分钟
+- 系统同时有其他 Chromium/GPU 占用
+- 已停止，无最终输出
+
+Look 烘焙短测已通过；完整片需在机器空闲时再跑。  
+当前可交付仍是纯字体版 `precut-typography-540.mp4`。
