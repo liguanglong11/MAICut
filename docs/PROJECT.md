@@ -342,6 +342,7 @@
 |---|---|---|
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
+| 2026-12-06 | **分段渲染+拼接**：frameRange分段/ffmpeg concat/全片loudnorm；HUD全局帧；10s测试通过 | 长片可渲染 |
 | 2026-12-06 | **字体完整片验收超时**：224s/30fps字体片1h44无输出；字体单帧OK | 长片只走540/分段 |
 | 2026-12-06 | **每卡位置/对齐**：Card2根节点translate；offsetX/Y/align；花字UI完整 | 花字编排完整 |
 | 2026-12-06 | **字体按需加载**：useFontsReady(names)；只读文档用到的字体；38库仍可选 | 渲染加速 |
