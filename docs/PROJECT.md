@@ -344,6 +344,7 @@
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
 | 2026-12-06 | **540P风格版中止**：cinematic+运动+转场，27min仅1/8段；纯字体版仍可交付 | 效果叠加过慢 |
 | 2026-12-06 | **Look烘焙完整片中止**：50min 4/8段，环境Chromium占用；短测已过 | 待空闲重跑 |
+| 2026-12-06 | **批量预览/任务页**：still首帧+任务轮询+/batch-jobs.html | 批量可验收 |
 | 2026-12-06 | **批量页v1**：/batch.html；plan/创建/540P入队/manifest；首页入口 | 批量可操作 |
 | 2026-12-06 | **批量矩阵v0**：槽位/变体/seed采样/ops；plan+create API；4组合真实创建 | 批量基础 |
 | 2026-12-06 | **Look烘焙**：CSS数值→ffmpeg eq/colorbalance；--bake-look；10s验证 | Look不再拖慢逐帧 |

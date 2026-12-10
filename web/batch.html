@@ -11,10 +11,10 @@
       <label class="srow"><span>Seed</span><input id="bSeed" class="inp" type="number" value="42" style="width:90px"></label>
       <label class="srow"><span>名称前缀</span><input id="bPrefix" class="inp" value="矩阵" style="width:110px"></label>
       <textarea id="bSlots" class="inp" style="width:100%;height:220px;font-size:12px;font-family:monospace"></textarea>
-      <div class="look-actions"><button id="bPlan" class="btn pri sm" type="button">Plan 预览</button><button id="bCreate" class="btn gh sm" type="button">创建并渲染</button><button id="bManifest" class="btn gh sm" type="button">下载 manifest</button><span id="bStatus" class="hint"></span></div>
+      <div class="look-actions"><button id="bPlan" class="btn pri sm" type="button">Plan 预览</button><button id="bCreate" class="btn gh sm" type="button">创建并渲染</button><button id="bPreview" class="btn gh sm" type="button">出真实预览</button><button id="bManifest" class="btn gh sm" type="button">下载 manifest</button><span id="bStatus" class="hint"></span></div>
     </div>
   </div>
-  <div class="card hcard"><div class="chd"><h2><span class="cn">变体</span></h2><span class="mut" id="bSum"></span></div><div id="bList" class="recent-list"></div></div>
+  <div class="card hcard"><div class="chd"><h2><span class="cn">变体</span></h2><span class="mut" id="bSum"></span></div><div id="bList" class="recent-list"></div></div><div class="card hcard"><div class="chd"><h2><span class="cn">批量任务</span></h2><span class="mut" id="bJobSum"></span><a class="vqa" href="/batch-jobs.html">独立页</a></div><table class="tbl"><thead><tr><th>文档</th><th>任务</th><th>状态</th><th>操作</th></tr></thead><tbody id="bJobs"></tbody></table></div>
 </div></div></div>
 <script>
 const $ = (s) => document.querySelector(s);
@@ -24,6 +24,21 @@ const DEMO = {slots:[
 ]};
 $('#bSlots').value = JSON.stringify(DEMO, null, 2);
 let lastCreated = [];
+let lastJobs = {};
+function previewUrl(docId) { return `/api/doc/${docId}/thumb`; }
+function updateJobs(jobs) {
+  const tb = $('#bJobs'); if (!tb) return; tb.innerHTML='';
+  const map = new Map((jobs||[]).map(j=>[j.id,j]));
+  let done=0, failed=0;
+  for (const x of lastCreated) {
+    const j = map.get(x.jobId) || {}; if (j.status==='done') done++; if (j.status==='failed'||j.status==='canceled') failed++;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${x.docId}</td><td>${x.jobId||'-'}</td><td>${j.status||x.status||'-'}</td><td>${j.status==='done'?`<a class="link" href="/api/jobs/${x.jobId}/file" target="_blank">下载</a>`:'-'}</td>`;
+    tb.appendChild(tr);
+  }
+  $('#bJobSum').textContent=`${lastCreated.length} 条 / 完成 ${done} / 失败 ${failed}`;
+}
+async function pollJobs(){ try { const b=await api('GET','/api/jobs'); updateJobs(b.jobs); } catch(e){} }
 async function api(method, url, body) {
   const r = await fetch(url, {method, headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body) : undefined});
   const b = await r.json().catch(() => ({}));
@@ -37,10 +52,11 @@ async function loadDocs() {
 function spec() { return JSON.parse($('#bSlots').value); }
 function row(v) {
   const el = document.createElement('div'); el.className='broll-cand';
+  const img = document.createElement('img'); img.className='bc-vid'; img.alt='预览'; img.style.objectFit='cover';
   const main=document.createElement('div'); main.className='bc-main';
   const b=document.createElement('b'); b.textContent=v.key;
   const sm=document.createElement('small'); sm.textContent=(v.choices||[]).map(c=>`${c.slotId}=${c.label||c.variantId}`).join(' / ');
-  main.append(b,sm); el.append(main); return el;
+  main.append(b,sm); el.append(img,main); return el;
 }
 $('#bPlan').onclick = async () => {
   try {
@@ -55,13 +71,24 @@ $('#bCreate').onclick = async () => {
     const s=spec();
     const b=await api('POST','/api/batch/matrix/create',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,namePrefix:$('#bPrefix').value});
     lastCreated=b.created.map(x=>({...x,jobId:null,status:'queued'}));
+    localStorage.setItem('maicut.batch', JSON.stringify(lastCreated));
     $('#bList').innerHTML=''; lastCreated.forEach((x,i)=>{ const el=row({key:x.key,choices:x.choices}); const tag=document.createElement('small'); tag.textContent=`doc=${x.docId}`; el.querySelector('.bc-main').appendChild(tag); $('#bList').appendChild(el); });
     for (const x of lastCreated) {
       try { const j=await api('POST','/api/render',{docId:x.docId,quality:'540p'}); x.jobId=j.jobId; x.status=j.status; } catch(e) { x.status='render failed: '+e.message; }
     }
-    $('#bStatus').textContent=`已创建 ${lastCreated.length} 条并逐条入队（540P）`;
+    localStorage.setItem('maicut.batch', JSON.stringify(lastCreated));
+    $('#bStatus').textContent=`已创建 ${lastCreated.length} 条并逐条入队（540P）`; updateJobs([]); pollJobs();
   } catch(e) { $('#bStatus').textContent='创建失败：'+e.message; }
 };
-$('#bManifest').onclick = () => { const blob=new Blob([JSON.stringify({created:lastCreated},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='maicut-batch-manifest.json'; a.click(); };
+$('#bPreview').onclick = async () => {
+  const imgs=[...document.querySelectorAll('#bList img')];
+  for (let i=0;i<lastCreated.length;i++) {
+    try { const r=await fetch(`/api/doc/${lastCreated[i].docId}/still`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({frame:0,scale:.25})}); if(r.ok){ const blob=await r.blob(); if(imgs[i]) imgs[i].src=URL.createObjectURL(blob); } } catch(e){}
+  }
+  $('#bStatus').textContent='真实预览完成（首帧）';
+};
+$('#bManifest').onclick = () => {
+  localStorage.setItem('maicut.batch', JSON.stringify(lastCreated)); const blob=new Blob([JSON.stringify({created:lastCreated},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='maicut-batch-manifest.json'; a.click(); };
 loadDocs().catch(e=>$('#bStatus').textContent='文档加载失败：'+e.message);
+setInterval(pollJobs, 4000);
 </script></body></html>

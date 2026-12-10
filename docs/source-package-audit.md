@@ -1606,3 +1606,15 @@ API：
 - `POST /api/render` 新增 `quality='540p'` → scale 0.5
 
 首页已加入「批量矩阵」入口。
+
+
+## 96. 批量预览与任务页（2026-12-06）
+
+- `/batch.html`
+  - 变体首帧真实预览：`POST /api/doc/:id/still`
+  - 批量任务状态轮询 `/api/jobs`
+  - manifest 写入 localStorage
+- `/batch-jobs.html`
+  - 独立批量任务页
+  - 状态 / 进度 / 下载 / 取消
+- 静态路由加入 `/batch-jobs.html`
