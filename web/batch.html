@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAICut · 批量矩阵</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
+<body class="v49-page"><div class="page">
+<h1><svg class="ic lg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="cn">批量矩阵</span><span class="eng">/ Batch Matrix</span></h1>
+<p class="sub">素材槽位 + 组合矩阵：同一基准文档，按变量批量生成独立草稿并出片。</p>
+<div class="home"><div class="col bare">
+  <div class="card hcard"><div class="chd"><h2><span class="cn">矩阵配置</span></h2><span class="mut">540P / 30fps 入队</span></div>
+    <div class="look-grid">
+      <label class="srow"><span>基准文档</span><select id="bDoc" class="inp" style="min-width:220px"></select></label>
+      <label class="srow"><span>数量</span><input id="bCount" class="inp" type="number" min="1" max="50" value="4" style="width:70px"></label>
+      <label class="srow"><span>Seed</span><input id="bSeed" class="inp" type="number" value="42" style="width:90px"></label>
+      <label class="srow"><span>名称前缀</span><input id="bPrefix" class="inp" value="矩阵" style="width:110px"></label>
+      <textarea id="bSlots" class="inp" style="width:100%;height:220px;font-size:12px;font-family:monospace"></textarea>
+      <div class="look-actions"><button id="bPlan" class="btn pri sm" type="button">Plan 预览</button><button id="bCreate" class="btn gh sm" type="button">创建并渲染</button><button id="bManifest" class="btn gh sm" type="button">下载 manifest</button><span id="bStatus" class="hint"></span></div>
+    </div>
+  </div>
+  <div class="card hcard"><div class="chd"><h2><span class="cn">变体</span></h2><span class="mut" id="bSum"></span></div><div id="bList" class="recent-list"></div></div>
+</div></div></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const DEMO = {slots:[
+ {id:'look',label:'Look',variants:[{id:'cinematic',label:'电影感',ops:[{op:'set',path:'/project/look',value:{lut:'cinematic',exposure:-0.08,contrast:1.1,saturation:0.88}}]},{id:'clean',label:'清透',ops:[{op:'set',path:'/project/look',value:{lut:'clean',exposure:0.05,contrast:1.03,saturation:1.03}}]}]},
+ {id:'font',label:'字体',variants:[{id:'serif',label:'思源宋体',ops:[{op:'set',path:'/items/0/params/font',value:'思源宋体 · Bold'}]},{id:'smiley',label:'得意黑',ops:[{op:'set',path:'/items/0/params/font',value:'得意黑 · Oblique'}]},{id:'misans',label:'MiSans',ops:[{op:'set',path:'/items/0/params/font',value:'MiSans · Bold'}]}]}
+]};
+$('#bSlots').value = JSON.stringify(DEMO, null, 2);
+let lastCreated = [];
+async function api(method, url, body) {
+  const r = await fetch(url, {method, headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body) : undefined});
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
+  return b;
+}
+async function loadDocs() {
+  const b = await api('GET','/api/docs'); const sel = $('#bDoc'); sel.innerHTML = '';
+  for (const d of b.docs ?? b) { const o = document.createElement('option'); o.value=d.id; o.textContent=`${d.name || d.id} · ${d.id} · ${d.durationSec ?? ''}s`; sel.appendChild(o); }
+}
+function spec() { return JSON.parse($('#bSlots').value); }
+function row(v) {
+  const el = document.createElement('div'); el.className='broll-cand';
+  const main=document.createElement('div'); main.className='bc-main';
+  const b=document.createElement('b'); b.textContent=v.key;
+  const sm=document.createElement('small'); sm.textContent=(v.choices||[]).map(c=>`${c.slotId}=${c.label||c.variantId}`).join(' / ');
+  main.append(b,sm); el.append(main); return el;
+}
+$('#bPlan').onclick = async () => {
+  try {
+    const s=spec(); const b=await api('POST','/api/batch/matrix/plan',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value});
+    $('#bSum').textContent=`${b.variants.length} / 全组合 ${b.total}`; $('#bList').innerHTML='';
+    b.variants.forEach(v=>$('#bList').appendChild(row(v)));
+    $('#bStatus').textContent='Plan 完成';
+  } catch(e) { $('#bStatus').textContent='Plan 失败：'+e.message; }
+};
+$('#bCreate').onclick = async () => {
+  try {
+    const s=spec();
+    const b=await api('POST','/api/batch/matrix/create',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,namePrefix:$('#bPrefix').value});
+    lastCreated=b.created.map(x=>({...x,jobId:null,status:'queued'}));
+    $('#bList').innerHTML=''; lastCreated.forEach((x,i)=>{ const el=row({key:x.key,choices:x.choices}); const tag=document.createElement('small'); tag.textContent=`doc=${x.docId}`; el.querySelector('.bc-main').appendChild(tag); $('#bList').appendChild(el); });
+    for (const x of lastCreated) {
+      try { const j=await api('POST','/api/render',{docId:x.docId,quality:'540p'}); x.jobId=j.jobId; x.status=j.status; } catch(e) { x.status='render failed: '+e.message; }
+    }
+    $('#bStatus').textContent=`已创建 ${lastCreated.length} 条并逐条入队（540P）`;
+  } catch(e) { $('#bStatus').textContent='创建失败：'+e.message; }
+};
+$('#bManifest').onclick = () => { const blob=new Blob([JSON.stringify({created:lastCreated},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='maicut-batch-manifest.json'; a.click(); };
+loadDocs().catch(e=>$('#bStatus').textContent='文档加载失败：'+e.message);
+</script></body></html>

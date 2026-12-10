@@ -1586,3 +1586,23 @@ Look 烘焙短测已通过；完整片需在机器空闲时再跑。
 - 测试：doc_32 + look 2 × font 3 → 6 组合，seed 7 取 4 条；4 个独立文档创建成功
 
 下一步：批量页、预览、渲染队列、manifest、素材槽位/去重。
+
+
+## 95. 批量页 v1（2026-12-06）
+
+新增 `/batch.html`：
+
+- 选择基准文档
+- 填槽位 JSON
+- Plan 预览组合
+- 创建独立变体文档
+- 逐条以 540P 入渲染队列
+- 下载 manifest
+
+API：
+
+- `POST /api/batch/matrix/plan`
+- `POST /api/batch/matrix/create`
+- `POST /api/render` 新增 `quality='540p'` → scale 0.5
+
+首页已加入「批量矩阵」入口。
