@@ -21,11 +21,12 @@ const TYPES: Record<string, string> = {
   '.json': 'application/json; charset=utf-8',
 };
 
-export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/MAIBuild-vena.html', '/MAIBuild-yanping.html', '/MAIBuild-martins.html', '/maibuild-index.html', '/maibuild-manifest.json', '/spec.json', '/yp-spec.json', '/砚坪乐_渲染器规格.json'];
+export const WEB_FILES = ['/editor.html', '/editor-v49.html', '/editor-v49.css', '/editor-v49.js', '/v49-pages.css', '/app.css', '/app.js', '/works.html', '/jobs.html', '/materials.html', '/new.html', '/home.html', '/settings.html', '/lipsync.html', '/mix.html', '/library.html', '/render.html', '/done.html', '/ui.js', '/MAIBuild.html', '/MAIBuild-vena.html', '/MAIBuild-yanping.html', '/MAIBuild-martins.html', '/maibuild-index.html', '/maibuild-manifest.json', '/spec.json', '/yp-spec.json', '/park-data.json', '/砚坪乐_渲染器规格.json'];
 
 /** 命中并已响应则返回 true */
 export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
-  if (req.method !== 'GET') return false;
+  const isHead = req.method === 'HEAD'
+  if (req.method !== 'GET' && !isHead) return false;
   const p0 = pathname === '/' ? (new URL(req.url ?? '/', 'http://x').searchParams.has('doc') ? '/editor-v49.html' : '/home.html') : pathname
   let p = p0
   try { p = decodeURIComponent(p0) } catch (e) { /* 保留原样 */ }
@@ -57,7 +58,7 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
     return true;
   }
 
-  if (!WEB_FILES.includes(p)) return false;
+  if (!WEB_FILES.includes(p) && !p.startsWith('/hd/')) return false;
 
   const file = normalize(join(WEB, p));
   if (!file.startsWith(WEB) || !existsSync(file) || !statSync(file).isFile()) {
@@ -78,10 +79,17 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   }
   // gzip：单文件渲染器 6~10MB，公网裸传要 40~70s。发布时预压缩成同名 .gz（不解压不重建），
   // 客户端支持就直发压缩流。.json 例外——要带 Content-Disposition 下载，gzip 会干扰部分客户端。
+  // brotli 优先：同样的 HTML，br 比 gzip 再小 15~20%（公版 2.9MB → 约 2.4MB，
+  // 220KB/s 下首次打开少约 2 秒）。发布时同时生成 .br 与 .gz，两者都缺就回退原文。
+  const br = file + '.br'
   const gz = file + '.gz'
-  const acceptsGzip = String(req.headers['accept-encoding'] ?? '').includes('gzip')
-  const useGz = acceptsGzip && extname(file) !== '.json' && existsSync(gz) && statSync(gz).isFile()
-  const served = useGz ? gz : file
+  const ae = String(req.headers['accept-encoding'] ?? '')
+  const has = (f: string) => existsSync(f) && statSync(f).isFile()
+  // .json 默认不压缩（下载场景 Content-Disposition 会被干扰）；park-data.json 是 fetch 的演示数据，必须压
+  const notJson = extname(file) !== '.json' || p === '/park-data.json'
+  const useBr = notJson && ae.includes('br') && has(br)
+  const useGz = !useBr && notJson && ae.includes('gzip') && has(gz)
+  const served = useBr ? br : useGz ? gz : file
   const st = statSync(served)
   // ETag：内容变了（重建/重新部署）就自动变号；配合 304 让重复访问只走几十字节。
   // Cache-Control 仍保持 no-cache —— 永远拿最新，代价只是一次廉价的重验证。
@@ -92,10 +100,12 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
     return true
   }
   hdrs['ETag'] = etag
-  if (useGz) hdrs['Content-Encoding'] = 'gzip'
+  if (useBr) hdrs['Content-Encoding'] = 'br'
+  else if (useGz) hdrs['Content-Encoding'] = 'gzip'
   hdrs['Content-Length'] = String(st.size)
   hdrs['Vary'] = 'Accept-Encoding'
   res.writeHead(200, hdrs)
+  if (isHead) { res.end(); return true }
   createReadStream(served).pipe(res)
   return true;
 }
