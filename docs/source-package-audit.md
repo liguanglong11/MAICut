@@ -1466,3 +1466,24 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 - 720P/1080P 需用户明确要求
 
 已写入 `AGENTS.md` §2 与 `docs/PROJECT.md` §6。
+
+
+## 87. 分段渲染 + 拼接（2026-12-06）
+
+新增：`remotion/scripts/render-segmented.ts`
+
+- 按 frameRange 分段渲染，每段独立 mp4
+- ffmpeg concat 拼接
+- 最后全片 loudnorm
+- HUD/字幕使用全局帧号
+- 默认 `--segment-frames 900`，可指定
+- `--no-loudnorm` 可跳过
+
+实测：前 10s / 2 段 / 540P：
+
+- 10.07s / 540×960
+- HUD 在第二段仍显示全局 00:00:05:00
+- `build/seg-test.mp4`
+- 证据：`docs/screenshots/segmented-render.png`
+
+此后长片验收优先用此脚本，按 540P/30fps。
