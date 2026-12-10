@@ -6,11 +6,12 @@
 import { ensureBundle } from './bundle-cache.js';
 import { stripCaptions } from '../../src/text/captions.js';
 import { renderMedia, selectComposition } from '@remotion/renderer';
-import { existsSync, mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync, renameSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loudnorm } from '../../src/media/loudnorm.js';
+import { bakeLook } from '../../src/media/look-bake.js';
 import { syncAssetsToPublic } from '../../src/assets/store.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -24,6 +25,9 @@ async function main() {
   const docPath = arg('doc'); const out = arg('out');
   if (!docPath || !out) throw new Error('用法：--doc <json> --out <mp4>');
   const docRaw = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+  const bake = process.argv.includes('--bake-look');
+  const look = bake ? docRaw?.project?.look : null;
+  if (bake && docRaw?.project?.look) delete docRaw.project.look;
   const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : docRaw;
   const scaleArg = Number(arg('scale') ?? process.env.RENDER_SCALE ?? 1);
   const scale = Math.min(1, Math.max(0.25, Number.isFinite(scaleArg) ? scaleArg : 1));
@@ -52,6 +56,10 @@ async function main() {
     const list = join(dir, 'concat.txt');
     writeFileSync(list, files.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join('\n') + '\n');
     execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', outAbs], { timeout: 300_000 });
+    if (bake && look) {
+      const baked = join(dir, 'baked.mp4');
+      if (bakeLook(outAbs, baked, look)) { copyFileSync(baked, outAbs); console.log('look baked'); }
+    }
     if (!process.argv.includes('--no-loudnorm')) {
       const nr = loudnorm(outAbs);
       if (nr.applied) { renameSync(outAbs.replace(/\.mp4$/, '.norm.mp4'), outAbs); console.log(`loudnorm: ${nr.inputLUFS} → ${nr.outputLUFS} LUFS`); }

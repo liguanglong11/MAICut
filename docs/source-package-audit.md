@@ -1540,3 +1540,21 @@ chart 未在真实片命中：口播里没有“增长/下降/占比/比例/趋�
 
 结论：**逐帧 CSS Look 滤镜是主要瓶颈**，不是运动/转场。  
 后续 Look 必须改成渲染后 ffmpeg 烘焙，不再走 Film 的 CSS filter。
+
+
+## 92. ffmpeg Look 烘焙（2026-12-06）
+
+新增 `src/media/look-bake.ts`：
+
+- CSS Look 数值 → ffmpeg `eq` + `colorbalance`
+- `--bake-look` 分段渲染时先移除 `project.look`
+- 整片拼接后一次性烘焙
+- 不再逐帧做 CSS filter
+
+实测 10s / 2 段 / 540P：
+
+- 10.07s / 4.2MB
+- 烘焙成功，loudnorm -14.04
+- 证据：`docs/screenshots/look-baked.png`
+
+修复：/tmp 到项目目录不能 rename，改为 copy。
