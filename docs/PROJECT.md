@@ -344,6 +344,7 @@
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
 | 2026-12-06 | **540P风格版中止**：cinematic+运动+转场，27min仅1/8段；纯字体版仍可交付 | 效果叠加过慢 |
 | 2026-12-06 | **Look烘焙完整片中止**：50min 4/8段，环境Chromium占用；短测已过 | 待空闲重跑 |
+| 2026-12-06 | **批量后台watcher**：5s轮询/终态自动归档；不依赖页面 | 批量自动收尾 |
 | 2026-12-06 | **批量产物汇总/归档**：summary/terminal/manifest→NAS；任务页服务端状态 | 批量收尾 |
 | 2026-12-06 | **账号/门店素材隔离**：groups/allowedAssetIds；group过滤/记录；批量页配置 | 矩阵隔离 |
 | 2026-12-06 | **批量持久化/重试**：batch JSON；服务端统一入队；retry/manifest API | 批量可恢复 |

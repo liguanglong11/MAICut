@@ -73,6 +73,7 @@ import { cutSourceSilence, rebuildAfterSourceCut } from '../audio/precut.js';
 import { planMatrix, materializeMatrix } from '../batch/matrix.js';
 import { getBatch, listBatches, newBatchId, saveBatch, type BatchManifest } from '../batch/store.js';
 import { archiveBatchManifest, batchIsTerminal, batchSummary } from '../batch/archive.js';
+import { startBatchWatcher, syncBatch } from '../batch/watcher.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1412,12 +1413,8 @@ export function createApiServer(deps: ApiDeps = {}) {
       const mBatch = path.match(/^\/api\/batch\/([^/]+)$/);
       if (mBatch && req.method === 'GET') {
         const b = getBatch(mBatch[1]); if (!b) return json(res, 404, { code: 'BATCH_NOT_FOUND', error: '批量任务不存在' });
-        for (const it of b.items) { const j = it.jobId ? getJob(it.jobId) : undefined; if (j) { it.status = j.status; it.output = (j as any).published ?? null; if (j.error) it.error = j.error; } }
-        const summary = batchSummary(b);
-        if (batchIsTerminal(b) && !b.archivedAt) {
-          try { b.archiveFile = archiveBatchManifest(b); b.archivedAt = new Date().toISOString(); } catch { /* 归档失败不影响状态 */ }
-        }
-        saveBatch(b); return json(res, 200, { batch: b, summary });
+        const synced = syncBatch(b);
+        return json(res, 200, { batch: synced.batch, summary: synced.summary });
       }
       const mBatchRetry = path.match(/^\/api\/batch\/([^/]+)\/retry$/);
       if (mBatchRetry && req.method === 'POST') {
@@ -1564,6 +1561,7 @@ if (process.argv[1]?.endsWith('http.ts')) {
   const i = process.argv.indexOf('--port');
   const port = i >= 0 ? Number(process.argv[i + 1]) : 8902;
   void initEnhanceJobs();
+  startBatchWatcher();
   const server = createApiServer();
   server.listen(port, '127.0.0.1', () => {
     console.log(`api listening on http://127.0.0.1:${port}`);

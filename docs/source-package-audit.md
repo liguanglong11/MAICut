@@ -1693,3 +1693,14 @@ API：
 - `/batch-jobs.html` 读服务端 batch，显示完成/失败/缺产物，manifest 下载
 
 注意：归档触发依赖状态轮询；批量页/任务页打开时会触发。
+
+
+## 102. 批量后台 watcher（2026-12-06）
+
+- `src/batch/watcher.ts`
+  - 每 5s 刷新 batch items
+  - 终态自动 `archiveBatchManifest`
+  - 不依赖页面打开
+- GET `/api/batch/:id` 复用 `syncBatch`
+- 实测：render:false 创建 batch，手动标 done，watcher 自动归档到 NAS
+- 批量 manifest 归档路径已清理测试文件
