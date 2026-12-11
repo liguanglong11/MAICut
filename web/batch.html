@@ -13,6 +13,7 @@
       <div class="chd" style="margin-top:4px"><h2 style="font-size:12px">素材槽位</h2><span class="hint">从 B-roll 池生成槽位</span></div>
       <div class="look-actions" style="flex-wrap:wrap;gap:6px"><select id="bTarget" class="inp" style="min-width:220px"></select><button id="bPoolLoad" class="btn gh sm" type="button">加载素材池</button><button id="bPoolMake" class="btn pri sm" type="button">生成槽位</button><span id="bPoolStatus" class="hint"></span></div>
       <div id="bPool" class="broll-cands" style="max-height:200px;overflow:auto"></div>
+      <label class="srow"><span>账号分组</span><textarea id="bGroups" class="inp" style="width:100%;height:56px;font-size:11px;font-family:monospace">[]</textarea></label>
       <textarea id="bSlots" class="inp" style="width:100%;height:220px;font-size:12px;font-family:monospace"></textarea>
       <div class="look-actions"><button id="bPlan" class="btn pri sm" type="button">Plan 预览</button><button id="bCreate" class="btn gh sm" type="button">创建并渲染</button><button id="bPreview" class="btn gh sm" type="button">出真实预览</button><button id="bManifest" class="btn gh sm" type="button">下载 manifest</button><span id="bStatus" class="hint"></span></div>
     </div>
@@ -86,7 +87,7 @@ function row(v) {
 }
 $('#bPlan').onclick = async () => {
   try {
-    const s=spec(); const b=await api('POST','/api/batch/matrix/plan',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value});
+    const s=spec(); const b=await api('POST','/api/batch/matrix/plan',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,groups:JSON.parse($('#bGroups').value||'[]')});
     $('#bSum').textContent=`${b.variants.length} / 全组合 ${b.total}`; $('#bList').innerHTML='';
     b.variants.forEach(v=>$('#bList').appendChild(row(v)));
     $('#bStatus').textContent='Plan 完成';

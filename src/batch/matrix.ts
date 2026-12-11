@@ -1,10 +1,11 @@
 /** 素材槽位 + 组合矩阵：确定性采样 + JSON ops 应用。 */
 export type BatchOp = { op: 'set' | 'remove'; path: string; value?: unknown };
-export type BatchVariant = { id: string; label?: string; ops?: BatchOp[] };
+export type BatchVariant = { id: string; label?: string; ops?: BatchOp[]; assetId?: string };
 export type BatchSlot = { id: string; label?: string; variants: BatchVariant[] };
-export type BatchSpec = { count?: number; seed?: number; slots: BatchSlot[] };
-export type MatrixChoice = { slotId: string; variantId: string; label?: string };
-export type MatrixVariant = { key: string; choices: MatrixChoice[]; ops: BatchOp[] };
+export type BatchGroup = { id: string; label?: string; allowedAssetIds?: string[] };
+export type BatchSpec = { count?: number; seed?: number; slots: BatchSlot[]; groups?: BatchGroup[] };
+export type MatrixChoice = { slotId: string; variantId: string; label?: string; assetId?: string };
+export type MatrixVariant = { key: string; choices: MatrixChoice[]; ops: BatchOp[]; group?: { id: string; label?: string } };
 
 function rng(seed: number) {
   let s = seed >>> 0;
@@ -19,24 +20,34 @@ export function matrixSize(slots: BatchSlot[]): number {
 export function planMatrix(spec: BatchSpec): { variants: MatrixVariant[]; total: number } {
   const slots = spec.slots.filter((s) => s.variants.length);
   if (!slots.length) return { variants: [], total: 0 };
-  let combos: MatrixChoice[][] = [[]];
-  for (const slot of slots) {
-    const next: MatrixChoice[][] = [];
-    for (const c of combos) for (const v of slot.variants) next.push([...c, { slotId: slot.id, variantId: v.id, label: v.label }]);
-    combos = next;
-    if (combos.length > 20000) break;
-  }
-  const random = rng(spec.seed ?? 42);
-  for (let i = combos.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [combos[i], combos[j]] = [combos[j], combos[i]]; }
-  const count = Math.max(1, Math.min(Number(spec.count ?? combos.length), combos.length));
-  const selected = combos.slice(0, count);
+  const groups = (spec.groups ?? []).filter((g) => g.id);
   const byId = new Map(slots.map((s) => [s.id, s]));
-  const variants = selected.map((choices) => {
-    const key = choices.map((c) => `${c.slotId}:${c.variantId}`).join('|');
+  const build = (group?: BatchGroup) => {
+    let combos: MatrixChoice[][] = [[]];
+    for (const slot of slots) {
+      const allowed = slot.variants.filter((v) => !group?.allowedAssetIds?.length || !v.assetId || group.allowedAssetIds.includes(v.assetId));
+      if (!allowed.length) return [];
+      const next: MatrixChoice[][] = [];
+      for (const c of combos) for (const v of allowed) next.push([...c, { slotId: slot.id, variantId: v.id, label: v.label, assetId: v.assetId }]);
+      combos = next;
+      if (combos.length > 20000) break;
+    }
+    return combos;
+  };
+  const pools = groups.length ? groups.map((g) => ({ group: g, combos: build(g) })) : [{ group: undefined, combos: build() }];
+  const total = pools.reduce((a, p) => a + p.combos.length, 0);
+  if (!total) return { variants: [], total: 0 };
+  const all: Array<{ choices: MatrixChoice[]; group?: BatchGroup }> = [];
+  for (const p of pools) for (const choices of p.combos) all.push({ choices, group: p.group });
+  const random = rng(spec.seed ?? 42);
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const count = Math.max(1, Math.min(Number(spec.count ?? all.length), all.length));
+  const variants = all.slice(0, count).map(({ choices, group }) => {
+    const key = `${group ? group.id + ':' : ''}${choices.map((c) => `${c.slotId}:${c.variantId}`).join('|')}`;
     const ops = choices.flatMap((c) => byId.get(c.slotId)?.variants.find((v) => v.id === c.variantId)?.ops ?? []);
-    return { key, choices, ops };
+    return { key, choices, ops, ...(group ? { group: { id: group.id, label: group.label } } : {}) };
   });
-  return { variants, total: combos.length };
+  return { variants, total };
 }
 
 function getPath(root: any, path: string): any {

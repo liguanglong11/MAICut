@@ -23,4 +23,16 @@ describe('素材槽位组合矩阵', () => {
     expect(d.items[0].params.font).toBe('A');
     expect(d.project.look).toBeUndefined();
   });
+
+  it('group 只能选自己允许的素材', () => {
+    const slots = [{ id: 'broll', variants: [
+      { id: 'a', assetId: 'a', ops: [{ op: 'set' as const, path: '/items/0/params/src', value: 'a' }] },
+      { id: 'b', assetId: 'b', ops: [{ op: 'set' as const, path: '/items/0/params/src', value: 'b' }] },
+    ] }];
+    const r = planMatrix({ slots, count: 2, seed: 1, groups: [{ id: 'A', allowedAssetIds: ['a'] }, { id: 'B', allowedAssetIds: ['b'] }] });
+    expect(r.variants).toHaveLength(2);
+    for (const v of r.variants) {
+      expect(v.choices[0].assetId).toBe(v.group?.id === 'A' ? 'a' : 'b');
+    }
+  });
 });

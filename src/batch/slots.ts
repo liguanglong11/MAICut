@@ -14,7 +14,7 @@ export function materialSlot(id: string, label: string, targetPath: string, asse
   return {
     id, label,
     variants: assets.map((a) => ({
-      id: a.id, label: a.label,
+      id: a.id, label: a.label, assetId: a.id,
       ops: [
         { op: 'set', path: targetPath, value: { kind: 'broll', params: { src: a.url, fit: 'cover', dim: 0.3, startFromSec: 0, loop: false } } },
       ],

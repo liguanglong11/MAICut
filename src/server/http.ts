@@ -1375,7 +1375,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const body = await readBody(req);
         const base = body.baseDocId ? getDoc(String(body.baseDocId))?.doc : body.baseDoc;
         if (!base) return json(res, 404, { code: 'BASE_DOC_NOT_FOUND', error: '找不到基准文档' });
-        const planned = planMatrix({ slots: body.slots ?? [], count: Number(body.count ?? 10), seed: Number(body.seed ?? 42) });
+        const planned = planMatrix({ slots: body.slots ?? [], count: Number(body.count ?? 10), seed: Number(body.seed ?? 42), groups: body.groups ?? [] });
         return json(res, 200, { total: planned.total, variants: planned.variants, dryRun: true });
       }
 
@@ -1384,7 +1384,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const body = await readBody(req);
         const base = body.baseDocId ? getDoc(String(body.baseDocId))?.doc : body.baseDoc;
         if (!base) return json(res, 404, { code: 'BASE_DOC_NOT_FOUND', error: '找不到基准文档' });
-        const planned = planMatrix({ slots: body.slots ?? [], count: Number(body.count ?? 10), seed: Number(body.seed ?? 42) });
+        const planned = planMatrix({ slots: body.slots ?? [], count: Number(body.count ?? 10), seed: Number(body.seed ?? 42), groups: body.groups ?? [] });
         const mats = materializeMatrix(base, planned.variants);
         const created = mats.map((m, i) => {
           const e = createDoc(m.doc);
@@ -1393,6 +1393,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         });
         const batchId = newBatchId();
         const manifest: BatchManifest = { id: batchId, createdAt: new Date().toISOString(), baseDocId: body.baseDocId ? String(body.baseDocId) : undefined, total: planned.total, slots: body.slots ?? [], seed: Number(body.seed ?? 42), items: created.map((x) => ({ docId: x.docId, key: x.key, choices: x.choices, status: 'created' })) };
+        (manifest as any).groups = body.groups ?? [];
         if (body.render !== false) {
           for (const it of manifest.items) {
             const e = getDoc(it.docId);

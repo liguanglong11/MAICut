@@ -1664,3 +1664,17 @@ API：
 - `/batch-jobs.html` 增加重试按钮
 
 实测 render:false 创建 batch、get/list 正常；测试文档与 batch 文件已清理。
+
+
+## 100. 账号/门店素材隔离（2026-12-06）
+
+- BatchSpec 新增 `groups`：
+  - `id/label/allowedAssetIds`
+- MatrixVariant 记录 `group`
+- 组合 key 前置 group id
+- 每个 group 只允许自己的 `allowedAssetIds`
+- `materialSlot` variant 带 `assetId`，可直接被 group 过滤
+- batch manifest 记录 groups
+- 批量页新增「账号分组」JSON
+
+这样同一批模板不会把同一组 B-roll 分给不同账号/门店。
