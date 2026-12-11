@@ -344,6 +344,7 @@
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
 | 2026-12-06 | **540P风格版中止**：cinematic+运动+转场，27min仅1/8段；纯字体版仍可交付 | 效果叠加过慢 |
 | 2026-12-06 | **Look烘焙完整片中止**：50min 4/8段，环境Chromium占用；短测已过 | 待空闲重跑 |
+| 2026-12-06 | **批量持久化/重试**：batch JSON；服务端统一入队；retry/manifest API | 批量可恢复 |
 | 2026-12-06 | **批量素材池点选**：material-pool API；目标镜+B-roll多选→槽位 | 素材矩阵可操作 |
 | 2026-12-06 | **素材槽位+去重**：slots helper/project.dedup/DedupLayer；批量页A/B去重 | 矩阵差异度 |
 | 2026-12-06 | **批量预览/任务页**：still首帧+任务轮询+/batch-jobs.html | 批量可验收 |

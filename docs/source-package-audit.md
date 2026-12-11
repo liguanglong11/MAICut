@@ -1648,3 +1648,19 @@ API：
 
 批量矩阵现在可以：
 - Look / 字体 / 去重 / B-roll 素材 四类槽位组合
+
+
+## 99. 批量持久化与重试（2026-12-06）
+
+- `src/batch/store.ts`
+  - data/batches/<id>.json
+  - 保存 items/choices/jobId/status/output
+- `POST /api/batch/matrix/create` 支持 `render:true,quality:'540p'`
+  - 服务端统一入队，不再由页面逐条调 `/api/render`
+- `GET /api/batches`
+- `GET /api/batch/:id`
+- `POST /api/batch/:id/retry` 失败/未完成重试
+- `GET /api/batch/:id/manifest`
+- `/batch-jobs.html` 增加重试按钮
+
+实测 render:false 创建 batch、get/list 正常；测试文档与 batch 文件已清理。

@@ -95,15 +95,13 @@ $('#bPlan').onclick = async () => {
 $('#bCreate').onclick = async () => {
   try {
     const s=spec();
-    const b=await api('POST','/api/batch/matrix/create',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,namePrefix:$('#bPrefix').value});
-    lastCreated=b.created.map(x=>({...x,jobId:null,status:'queued'}));
+    const b=await api('POST','/api/batch/matrix/create',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,namePrefix:$('#bPrefix').value,render:true,quality:'540p'});
+    const byDoc = new Map((b.manifest?.items ?? []).map(x => [x.docId, x]));
+    lastCreated=b.created.map(x=>({...x,jobId:byDoc.get(x.docId)?.jobId ?? null,status:byDoc.get(x.docId)?.status ?? 'created'}));
+    if (b.batchId) localStorage.setItem('maicut.batchId', b.batchId);
     localStorage.setItem('maicut.batch', JSON.stringify(lastCreated));
     $('#bList').innerHTML=''; lastCreated.forEach((x,i)=>{ const el=row({key:x.key,choices:x.choices}); const tag=document.createElement('small'); tag.textContent=`doc=${x.docId}`; el.querySelector('.bc-main').appendChild(tag); $('#bList').appendChild(el); });
-    for (const x of lastCreated) {
-      try { const j=await api('POST','/api/render',{docId:x.docId,quality:'540p'}); x.jobId=j.jobId; x.status=j.status; } catch(e) { x.status='render failed: '+e.message; }
-    }
-    localStorage.setItem('maicut.batch', JSON.stringify(lastCreated));
-    $('#bStatus').textContent=`已创建 ${lastCreated.length} 条并逐条入队（540P）`; updateJobs([]); pollJobs();
+    $('#bStatus').textContent=`批量 ${b.batchId}：${lastCreated.length} 条已创建并统一入队（540P）`; updateJobs([]); pollJobs();
   } catch(e) { $('#bStatus').textContent='创建失败：'+e.message; }
 };
 $('#bPreview').onclick = async () => {

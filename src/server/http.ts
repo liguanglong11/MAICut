@@ -71,6 +71,7 @@ import { parseSilenceLog, summarizeSilence } from '../audio/silence.js';
 import { removeSilence } from '../timeline/silence-edit.js';
 import { cutSourceSilence, rebuildAfterSourceCut } from '../audio/precut.js';
 import { planMatrix, materializeMatrix } from '../batch/matrix.js';
+import { getBatch, listBatches, newBatchId, saveBatch, type BatchManifest } from '../batch/store.js';
 import { loadCatalog } from '../assets/catalog.js';
 
 import type { RenderJob } from './render.js';
@@ -1390,8 +1391,41 @@ export function createApiServer(deps: ApiDeps = {}) {
           if (body.namePrefix) renameDoc(e.id, `${String(body.namePrefix)} ${i + 1}`);
           return { docId: e.id, version: e.version, key: m.key, choices: m.choices };
         });
-        return json(res, 200, { total: planned.total, created });
+        const batchId = newBatchId();
+        const manifest: BatchManifest = { id: batchId, createdAt: new Date().toISOString(), baseDocId: body.baseDocId ? String(body.baseDocId) : undefined, total: planned.total, slots: body.slots ?? [], seed: Number(body.seed ?? 42), items: created.map((x) => ({ docId: x.docId, key: x.key, choices: x.choices, status: 'created' })) };
+        if (body.render !== false) {
+          for (const it of manifest.items) {
+            const e = getDoc(it.docId);
+            if (!e) continue;
+            const job = enqueueRender(e.id, e.version, e.doc, { scale: body.quality === '540p' ? 0.5 : body.quality === '720p' ? 2 / 3 : 1 });
+            it.jobId = job.id; it.status = job.status;
+          }
+        }
+        saveBatch(manifest);
+        return json(res, 200, { batchId, total: planned.total, created, manifest });
       }
+
+      if (path === '/api/batches' && req.method === 'GET') return json(res, 200, { batches: listBatches() });
+
+      const mBatch = path.match(/^\/api\/batch\/([^/]+)$/);
+      if (mBatch && req.method === 'GET') {
+        const b = getBatch(mBatch[1]); if (!b) return json(res, 404, { code: 'BATCH_NOT_FOUND', error: '批量任务不存在' });
+        for (const it of b.items) { const j = it.jobId ? getJob(it.jobId) : undefined; if (j) { it.status = j.status; it.output = (j as any).published ?? null; if (j.error) it.error = j.error; } }
+        saveBatch(b); return json(res, 200, { batch: b });
+      }
+      const mBatchRetry = path.match(/^\/api\/batch\/([^/]+)\/retry$/);
+      if (mBatchRetry && req.method === 'POST') {
+        const b = getBatch(mBatchRetry[1]); if (!b) return json(res, 404, { code: 'BATCH_NOT_FOUND', error: '批量任务不存在' });
+        let n = 0;
+        for (const it of b.items) {
+          if (it.status === 'done' || it.status === 'rendering' || it.status === 'queued') continue;
+          const e = getDoc(it.docId); if (!e) continue;
+          const job = enqueueRender(e.id, e.version, e.doc, { scale: 0.5 }); it.jobId = job.id; it.status = job.status; it.error = undefined; n++;
+        }
+        saveBatch(b); return json(res, 200, { retried: n, batch: b });
+      }
+      const mBatchManifest = path.match(/^\/api\/batch\/([^/]+)\/manifest$/);
+      if (mBatchManifest && req.method === 'GET') { const b = getBatch(mBatchManifest[1]); if (!b) return json(res, 404, { code: 'BATCH_NOT_FOUND', error: '批量任务不存在' }); return json(res, 200, b); }
 
       const mDataShot = path.match(/^\/api\/doc\/([^/]+)\/data-shot$/);
       if (mDataShot && req.method === 'POST') {
