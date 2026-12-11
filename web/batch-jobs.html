@@ -2,12 +2,18 @@
 <link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/editor-v49.css"><link rel="stylesheet" href="/v49-pages.css"></head>
 <body class="v49-page"><div class="top2"><div class="top2in"><div class="crumb"><a href="/">首页</a><i>/</i><b>批量任务</b></div><div class="tr"><a class="tbtn" href="/batch.html">← 返回批量矩阵</a></div></div></div><div class="page">
 <h1><span class="cn">批量任务</span><span class="eng">/ Batch Jobs</span></h1><p class="sub">批量矩阵创建的变体与渲染状态。</p>
-<div class="card jobcard"><div class="chd"><h2>任务</h2><span class="mut" id="sum"></span><button id="retry" class="tbtn" type="button">重试失败</button></div><table class="tbl"><thead><tr><th>文档</th><th>任务</th><th>状态</th><th>进度</th><th>成片</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card jobcard"><div class="chd"><h2>任务</h2><span class="mut" id="sum"></span><a id="manifestLink" class="vqa" href="#" style="display:none">下载 manifest</a><button id="retry" class="tbtn" type="button">重试失败</button></div><table class="tbl"><thead><tr><th>文档</th><th>任务</th><th>状态</th><th>进度</th><th>成片</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div><script>
 const $=s=>document.querySelector(s);
 let items=[];try{items=JSON.parse(localStorage.getItem('maicut.batch')||'[]')}catch{}
 const batchId=localStorage.getItem('maicut.batchId')||'';
-async function load(){const r=await fetch('/api/jobs');const b=await r.json();const jobs=new Map((b.jobs||[]).map(j=>[j.id,j]));const tb=$('#rows');tb.innerHTML='';let done=0,fail=0;for(const x of items){const j=jobs.get(x.jobId)||{};if(j.status==='done')done++;if(j.status==='failed'||j.status==='canceled')fail++;const tr=document.createElement('tr');tr.innerHTML=`<td>${x.docId}</td><td>${x.jobId||'-'}</td><td>${j.status||x.status||'-'}</td><td>${j.progress?Math.round(j.progress*100)+'%':'-'}</td><td>${j.status==='done'?`<a class="link" href="/api/jobs/${x.jobId}/file" target="_blank">下载</a>`:'-'}</td><td>${(j.status==='queued'||j.status==='rendering')?`<button class="tbtn" data-cancel="${x.jobId}">取消</button>`:'-'}</td>`;tb.appendChild(tr);} $('#sum').textContent=`${items.length} 条 / 完成 ${done} / 失败 ${fail}`;}
+async function load(){
+  const tb=$('#rows');tb.innerHTML='';let done=0,fail=0;let summary=null;
+  if(batchId){const r=await fetch(`/api/batch/${batchId}`);if(r.ok){const b=await r.json();items=b.batch.items||[];summary=b.summary;if(b.batch.archiveFile){const a=$('#manifestLink');a.style.display='inline';a.href=`/api/batch/${batchId}/manifest`;}}}
+  else {const r=await fetch('/api/jobs');const b=await r.json();const jobs=new Map((b.jobs||[]).map(j=>[j.id,j]));for(const x of items){const j=jobs.get(x.jobId);if(j){x.status=j.status;x.progress=j.progress;}}}
+  for(const x of items){if(x.status==='done')done++;if(x.status==='failed'||x.status==='canceled')fail++;const tr=document.createElement('tr');tr.innerHTML=`<td>${x.docId}</td><td>${x.jobId||'-'}</td><td>${x.status||'-'}</td><td>${x.progress?Math.round(x.progress*100)+'%':'-'}</td><td>${x.status==='done'&&x.jobId?`<a class="link" href="/api/jobs/${x.jobId}/file" target="_blank">下载</a>`:'-'}</td><td>${(x.status==='queued'||x.status==='rendering')?`<button class="tbtn" data-cancel="${x.jobId}">取消</button>`:'-'}</td>`;tb.appendChild(tr);}
+  $('#sum').textContent=summary?`${summary.total} 条 / 完成 ${summary.done} / 失败 ${summary.failed} / 缺产物 ${summary.missingOutput}`:`${items.length} 条 / 完成 ${done} / 失败 ${fail}`;
+}
 $('#rows').onclick=async e=>{const b=e.target.closest('[data-cancel]');if(!b)return;if(!confirm('取消这个任务？'))return;await fetch('/api/jobs/'+b.dataset.cancel,{method:'DELETE'});load();};
 $('#retry').onclick=async()=>{if(!batchId)return alert('没有 batch id');const r=await fetch(`/api/batch/${batchId}/retry`,{method:'POST'});const b=await r.json();alert(`重试 ${b.retried} 条`);load();};
 load();setInterval(load,4000);

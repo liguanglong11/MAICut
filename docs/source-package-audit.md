@@ -1678,3 +1678,18 @@ API：
 - 批量页新增「账号分组」JSON
 
 这样同一批模板不会把同一组 B-roll 分给不同账号/门店。
+
+
+## 101. 批量产物汇总/归档（2026-12-06）
+
+- `src/batch/archive.ts`
+  - `batchSummary`
+  - `batchIsTerminal`
+  - `archiveBatchManifest`
+- `GET /api/batch/:id` 返回 summary
+- 全部 done/failed/canceled 后自动写：
+  - `/host/剪辑素材/生成视频素材/<batchId>.json`
+- `archivedAt/archiveFile` 记入 manifest
+- `/batch-jobs.html` 读服务端 batch，显示完成/失败/缺产物，manifest 下载
+
+注意：归档触发依赖状态轮询；批量页/任务页打开时会触发。
