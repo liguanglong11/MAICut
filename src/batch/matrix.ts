@@ -78,6 +78,6 @@ export function applyOps(doc: any, ops: BatchOp[]): any {
   return d;
 }
 
-export function materializeMatrix(baseDoc: any, variants: MatrixVariant[]): Array<{ key: string; doc: any; choices: MatrixChoice[] }> {
-  return variants.map((v) => ({ key: v.key, doc: applyOps(baseDoc, v.ops), choices: v.choices }));
+export function materializeMatrix(baseDoc: any, variants: MatrixVariant[]): Array<{ key: string; doc: any; choices: MatrixChoice[]; group?: any }> {
+  return variants.map((v) => ({ key: v.key, doc: applyOps(baseDoc, v.ops), choices: v.choices, ...(v.group ? { group: v.group } : {}) }));
 }

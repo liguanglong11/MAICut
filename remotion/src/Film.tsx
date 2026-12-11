@@ -77,7 +77,7 @@ export const Film: React.FC<FilmProps> = ({ doc }) => {
 const DedupLayer: React.FC<{ cfg: any }> = ({ cfg }) => {
   const seed = Number(cfg?.seed ?? 42) >>> 0;
   const rand = (k: number) => { const x = Math.sin((seed + k * 1013) * 12.9898) * 43758.5453; return x - Math.floor(x); };
-  const strength = Math.max(0, Math.min(0.2, Number(cfg?.strength ?? 0.05)));
+  const strength = Math.max(0, Math.min(0.2, Math.min(0.12, Number(cfg?.strength ?? 0.05))));
   const x = 10 + rand(1) * 80, y = 10 + rand(2) * 80;
   const x2 = 10 + rand(3) * 80, y2 = 10 + rand(4) * 80;
   const hue = rand(5) > 0.5 ? '#FFD27A' : '#7CFFE0';

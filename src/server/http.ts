@@ -1391,10 +1391,10 @@ export function createApiServer(deps: ApiDeps = {}) {
         const created = mats.map((m, i) => {
           const e = createDoc(m.doc);
           if (body.namePrefix) renameDoc(e.id, `${String(body.namePrefix)} ${i + 1}`);
-          return { docId: e.id, version: e.version, key: m.key, choices: m.choices };
+          return { docId: e.id, version: e.version, key: m.key, choices: m.choices, ...(m.group ? { group: m.group } : {}) };
         });
         const batchId = newBatchId();
-        const manifest: BatchManifest = { id: batchId, createdAt: new Date().toISOString(), baseDocId: body.baseDocId ? String(body.baseDocId) : undefined, total: planned.total, slots: body.slots ?? [], seed: Number(body.seed ?? 42), priority: Number(body.priority ?? 0), items: created.map((x) => ({ docId: x.docId, key: x.key, choices: x.choices, status: 'created' })) };
+        const manifest: BatchManifest = { id: batchId, createdAt: new Date().toISOString(), baseDocId: body.baseDocId ? String(body.baseDocId) : undefined, total: planned.total, slots: body.slots ?? [], seed: Number(body.seed ?? 42), priority: Number(body.priority ?? 0), items: created.map((x) => ({ docId: x.docId, key: x.key, choices: x.choices, ...((x as any).group ? { group: (x as any).group } : {}), status: 'created' })) };
         (manifest as any).groups = body.groups ?? [];
         if (body.render !== false) {
           for (const it of manifest.items) {

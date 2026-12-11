@@ -13,8 +13,13 @@ export function archiveBatchManifest(m: BatchManifest): string {
 }
 
 export function batchSummary(m: BatchManifest) {
-  const counts = { total: m.items.length, done: 0, failed: 0, rendering: 0, queued: 0, pending: 0, missingOutput: 0 };
+  const counts: any = { total: m.items.length, done: 0, failed: 0, rendering: 0, queued: 0, pending: 0, missingOutput: 0, groups: {} as Record<string, any> };
   for (const it of m.items) {
+    const gid = (it as any).group?.id ?? 'default';
+    counts.groups[gid] ??= { total: 0, done: 0, failed: 0 };
+    counts.groups[gid].total++;
+    if (it.status === 'done') { counts.groups[gid].done++; }
+    if (it.status === 'failed' || it.status === 'canceled') { counts.groups[gid].failed++; }
     if (it.status === 'done') { counts.done++; if (!it.output) counts.missingOutput++; }
     else if (it.status === 'failed' || it.status === 'canceled') counts.failed++;
     else if (it.status === 'rendering') counts.rendering++;

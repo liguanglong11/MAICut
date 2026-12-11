@@ -1716,3 +1716,13 @@ API：
 - 批量页新增优先级输入
 
 注意：全局仍串行；优先级只影响排队，不抢占正在渲染的任务。
+
+
+## 104. 去重质量约束 / 分组统计（2026-12-06）
+
+- `dedupSlot`：
+  - strength 夹到 0.02–0.12
+  - seed 自动避重
+- Film DedupLayer 同样夹到 ≤0.12
+- BatchItem 保存 group
+- `batchSummary.groups`：按 group 统计 total/done/failed
