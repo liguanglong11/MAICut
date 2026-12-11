@@ -1633,3 +1633,18 @@ API：
 - 批量页默认槽位加入去重 A/B
 
 真实帧：`docs/screenshots/dedup-layer.png`
+
+
+## 98. 批量素材池点选（2026-12-06）
+
+- `/api/batch/material-pool` 返回 `data/assets/broll` 视频
+- `/batch.html` 新增：
+  - 目标镜头下拉
+  - 加载素材池
+  - 多选 B-roll
+  - 自动生成 `broll` 槽位 variants
+- 每个素材变体直接写完整 item ops
+- 素材标签优先从 catalog topics 回填；未命中时回落 hash 文件名
+
+批量矩阵现在可以：
+- Look / 字体 / 去重 / B-roll 素材 四类槽位组合

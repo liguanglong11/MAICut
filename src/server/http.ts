@@ -1353,6 +1353,22 @@ export function createApiServer(deps: ApiDeps = {}) {
         }
       }
 
+      if (path === '/api/batch/material-pool' && req.method === 'GET') {
+        const dir = join(dataRoot(), 'assets', 'broll');
+        if (!existsSync(dir)) return json(res, 200, { assets: [] });
+        const cat = await loadCatalog();
+        const byBase = new Map<string, any>();
+        for (const it of cat.items) if (it.localPath) byBase.set(it.localPath.split('/').pop()!, it);
+        const assets = readdirSync(dir)
+          .filter((f) => /\.(mp4|mov|webm|m4v)$/i.test(f))
+          .slice(0, 120)
+          .map((f) => {
+            const hit = byBase.get(f);
+            return { id: `assets/broll/${f}`, label: (hit?.topics ?? []).slice(0, 3).join(' / ') || f.replace(/\.[^.]+$/, ''), url: `assets/broll/${f}` };
+          });
+        return json(res, 200, { assets });
+      }
+
       const mBatchPlan = path.match(/^\/api\/batch\/matrix\/plan$/);
       if (mBatchPlan && req.method === 'POST') {
         const body = await readBody(req);

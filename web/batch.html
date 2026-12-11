@@ -10,6 +10,9 @@
       <label class="srow"><span>数量</span><input id="bCount" class="inp" type="number" min="1" max="50" value="4" style="width:70px"></label>
       <label class="srow"><span>Seed</span><input id="bSeed" class="inp" type="number" value="42" style="width:90px"></label>
       <label class="srow"><span>名称前缀</span><input id="bPrefix" class="inp" value="矩阵" style="width:110px"></label>
+      <div class="chd" style="margin-top:4px"><h2 style="font-size:12px">素材槽位</h2><span class="hint">从 B-roll 池生成槽位</span></div>
+      <div class="look-actions" style="flex-wrap:wrap;gap:6px"><select id="bTarget" class="inp" style="min-width:220px"></select><button id="bPoolLoad" class="btn gh sm" type="button">加载素材池</button><button id="bPoolMake" class="btn pri sm" type="button">生成槽位</button><span id="bPoolStatus" class="hint"></span></div>
+      <div id="bPool" class="broll-cands" style="max-height:200px;overflow:auto"></div>
       <textarea id="bSlots" class="inp" style="width:100%;height:220px;font-size:12px;font-family:monospace"></textarea>
       <div class="look-actions"><button id="bPlan" class="btn pri sm" type="button">Plan 预览</button><button id="bCreate" class="btn gh sm" type="button">创建并渲染</button><button id="bPreview" class="btn gh sm" type="button">出真实预览</button><button id="bManifest" class="btn gh sm" type="button">下载 manifest</button><span id="bStatus" class="hint"></span></div>
     </div>
@@ -46,6 +49,28 @@ async function api(method, url, body) {
   if (!r.ok) throw new Error(b.error || `HTTP ${r.status}`);
   return b;
 }
+let baseDoc = null; let pool = [];
+async function loadTargets() {
+  const id = $('#bDoc').value; if (!id) return;
+  try { const d = await api('GET', `/api/doc/${id}`); baseDoc = d.doc; const sel = $('#bTarget'); sel.innerHTML='';
+    baseDoc.items.forEach((it, idx) => { if (it.type !== 'composite') return; const o=document.createElement('option'); o.value=String(idx); o.textContent=`${it.id} · ${it.kind} · ${String(it.params?.title ?? it.params?.lines?.[0]?.text ?? '')}`.slice(0,48); sel.appendChild(o); });
+  } catch(e) {}
+}
+async function loadPool() {
+  try { const b=await api('GET','/api/batch/material-pool'); pool=b.assets||[]; const box=$('#bPool'); box.innerHTML='';
+    pool.forEach(a => { const l=document.createElement('label'); l.className='broll-cand'; const cb=document.createElement('input'); cb.type='checkbox'; cb.value=a.id; const v=document.createElement('video'); v.className='bc-vid'; v.src='/'+a.url; v.muted=true; v.preload='metadata'; const sm=document.createElement('small'); sm.textContent=a.label; l.append(cb,v,sm); box.appendChild(l); });
+    $('#bPoolStatus').textContent=`${pool.length} 个素材`;
+  } catch(e) { $('#bPoolStatus').textContent='加载失败：'+e.message; }
+}
+function makeMaterialSlot() {
+  if (!baseDoc) return $('#bPoolStatus').textContent='先选基准文档';
+  const idx = Number($('#bTarget').value); const item = baseDoc.items[idx]; if (!item) return $('#bPoolStatus').textContent='先选目标镜';
+  const picked = [...document.querySelectorAll('#bPool input:checked')].slice(0,12).map(x => pool.find(a=>a.id===x.value)).filter(Boolean);
+  if (picked.length < 2) return $('#bPoolStatus').textContent='至少选 2 个素材';
+  const variants = picked.map(a => ({ id:'m_'+a.id.replace(/[^a-zA-Z0-9]/g,'_'), label:a.label, ops:[{op:'set', path:`/items/${idx}`, value:{...item, kind:'broll', params:{src:a.url,fit:'cover',dim:0.3,startFromSec:0,loop:false}}}] }));
+  const spec = JSON.parse($('#bSlots').value); spec.slots = (spec.slots||[]).filter(x=>x.id!=='broll'); spec.slots.push({id:'broll',label:'B-roll',variants}); $('#bSlots').value=JSON.stringify(spec,null,2); $('#bPoolStatus').textContent=`已生成 ${variants.length} 个 B-roll 变体`;
+}
+$('#bDoc').onchange = loadTargets; $('#bPoolLoad').onclick=loadPool; $('#bPoolMake').onclick=makeMaterialSlot;
 async function loadDocs() {
   const b = await api('GET','/api/docs'); const sel = $('#bDoc'); sel.innerHTML = '';
   for (const d of b.docs ?? b) { const o = document.createElement('option'); o.value=d.id; o.textContent=`${d.name || d.id} · ${d.id} · ${d.durationSec ?? ''}s`; sel.appendChild(o); }
@@ -90,6 +115,6 @@ $('#bPreview').onclick = async () => {
 };
 $('#bManifest').onclick = () => {
   localStorage.setItem('maicut.batch', JSON.stringify(lastCreated)); const blob=new Blob([JSON.stringify({created:lastCreated},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='maicut-batch-manifest.json'; a.click(); };
-loadDocs().catch(e=>$('#bStatus').textContent='文档加载失败：'+e.message);
+loadDocs().then(loadTargets).catch(e=>$('#bStatus').textContent='文档加载失败：'+e.message);
 setInterval(pollJobs, 4000);
 </script></body></html>
