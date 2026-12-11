@@ -32,10 +32,11 @@ export type RenderJob = {
   createdAt: string;
   startedAt?: string;
   doneAt?: string;
+  priority?: number;
 };
 
 const jobs = new Map<string, RenderJob>();
-type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number; film?: boolean; filmDoc?: any };
+type QueueItem = { id: string; docPath: string; voDir?: string; withoutCaptions?: boolean; scale?: number; film?: boolean; filmDoc?: any; priority?: number; order?: number };
 const queue: QueueItem[] = [];
 let running = false;
 let currentJobId: string | null = null;
@@ -55,7 +56,7 @@ export function jobFile(id: string): string | null {
   return j?.output?.file && existsSync(j.output.file) ? j.output.file : null;
 }
 
-export function enqueueRender(docId: string, version: number, doc: unknown, opts: { voDir?: string; withoutCaptions?: boolean; scale?: number } = {}): RenderJob {
+export function enqueueRender(docId: string, version: number, doc: unknown, opts: { voDir?: string; withoutCaptions?: boolean; scale?: number; priority?: number } = {}): RenderJob {
   mkdirSync(JOBS, { recursive: true });
   const disabled = process.env.RENDER_DISABLED === '1';
   const id = `job_${++seq}`;
@@ -65,6 +66,7 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
     version,
     status: 'queued',
     progress: 0,
+    priority: opts.priority ?? 0,
     stages: [
       { key: 'clips', state: 'pending' },
       { key: 'assemble', state: 'pending' },
@@ -85,7 +87,8 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
   writeFileSync(docPath, JSON.stringify(doc, null, 2));
   /** HUD 只在 Film 合成层存在；ShotClip 不含 HUD。启用 HUD 的项目必须整片渲染。 */
   const film = !!(doc as any)?.project?.hud?.on;
-  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film, filmDoc: doc });
+  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film, filmDoc: doc, priority: opts.priority ?? 0, order: seq });
+  queue.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0) || (a.order ?? 0) - (b.order ?? 0));
   void pump();
   return job;
 }

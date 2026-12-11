@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { dataRoot } from '../assets/store.js';
 
 export type BatchItem = { docId: string; key: string; choices: any[]; jobId?: string; status?: string; output?: string | null; error?: string };
-export type BatchManifest = { id: string; createdAt: string; baseDocId?: string; total: number; items: BatchItem[]; slots?: any[]; seed?: number; groups?: any[]; archivedAt?: string; archiveFile?: string };
+export type BatchManifest = { id: string; createdAt: string; baseDocId?: string; total: number; items: BatchItem[]; slots?: any[]; seed?: number; groups?: any[]; priority?: number; archivedAt?: string; archiveFile?: string };
 
 function dir(): string { const d = join(dataRoot(), 'batches'); mkdirSync(d, { recursive: true }); return d; }
 export function newBatchId(): string { return `batch_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }

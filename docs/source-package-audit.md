@@ -1704,3 +1704,15 @@ API：
 - GET `/api/batch/:id` 复用 `syncBatch`
 - 实测：render:false 创建 batch，手动标 done，watcher 自动归档到 NAS
 - 批量 manifest 归档路径已清理测试文件
+
+
+## 103. 批量队列优先级（2026-12-06）
+
+- RenderJob/QueueItem 新增 priority
+- `enqueueRender(..., {priority})`
+- 队列按 priority 降序、同优先级 FIFO
+- batch create / batch retry 使用 batch.priority
+- `/api/render` 支持 priority
+- 批量页新增优先级输入
+
+注意：全局仍串行；优先级只影响排队，不抢占正在渲染的任务。

@@ -1394,13 +1394,13 @@ export function createApiServer(deps: ApiDeps = {}) {
           return { docId: e.id, version: e.version, key: m.key, choices: m.choices };
         });
         const batchId = newBatchId();
-        const manifest: BatchManifest = { id: batchId, createdAt: new Date().toISOString(), baseDocId: body.baseDocId ? String(body.baseDocId) : undefined, total: planned.total, slots: body.slots ?? [], seed: Number(body.seed ?? 42), items: created.map((x) => ({ docId: x.docId, key: x.key, choices: x.choices, status: 'created' })) };
+        const manifest: BatchManifest = { id: batchId, createdAt: new Date().toISOString(), baseDocId: body.baseDocId ? String(body.baseDocId) : undefined, total: planned.total, slots: body.slots ?? [], seed: Number(body.seed ?? 42), priority: Number(body.priority ?? 0), items: created.map((x) => ({ docId: x.docId, key: x.key, choices: x.choices, status: 'created' })) };
         (manifest as any).groups = body.groups ?? [];
         if (body.render !== false) {
           for (const it of manifest.items) {
             const e = getDoc(it.docId);
             if (!e) continue;
-            const job = enqueueRender(e.id, e.version, e.doc, { scale: body.quality === '540p' ? 0.5 : body.quality === '720p' ? 2 / 3 : 1 });
+            const job = enqueueRender(e.id, e.version, e.doc, { scale: body.quality === '540p' ? 0.5 : body.quality === '720p' ? 2 / 3 : 1, priority: Number(body.priority ?? 0) });
             it.jobId = job.id; it.status = job.status;
           }
         }
@@ -1423,7 +1423,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         for (const it of b.items) {
           if (it.status === 'done' || it.status === 'rendering' || it.status === 'queued') continue;
           const e = getDoc(it.docId); if (!e) continue;
-          const job = enqueueRender(e.id, e.version, e.doc, { scale: 0.5 }); it.jobId = job.id; it.status = job.status; it.error = undefined; n++;
+          const job = enqueueRender(e.id, e.version, e.doc, { scale: 0.5, priority: Number(b.priority ?? 0) }); it.jobId = job.id; it.status = job.status; it.error = undefined; n++;
         }
         saveBatch(b); return json(res, 200, { retried: n, batch: b });
       }
@@ -1515,6 +1515,7 @@ export function createApiServer(deps: ApiDeps = {}) {
           withoutCaptions: body.withoutCaptions === true,
           ...(body.quality === '720p' ? { scale: 2 / 3 } : {}),
           ...(body.quality === '540p' ? { scale: 0.5 } : {}),
+          ...(Number.isFinite(Number(body.priority)) ? { priority: Number(body.priority) } : {}),
         });
         return json(res, 202, { jobId: job.id, status: job.status, compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
       }

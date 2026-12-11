@@ -8,7 +8,7 @@
     <div class="look-grid">
       <label class="srow"><span>基准文档</span><select id="bDoc" class="inp" style="min-width:220px"></select></label>
       <label class="srow"><span>数量</span><input id="bCount" class="inp" type="number" min="1" max="50" value="4" style="width:70px"></label>
-      <label class="srow"><span>Seed</span><input id="bSeed" class="inp" type="number" value="42" style="width:90px"></label>
+      <label class="srow"><span>Seed</span><input id="bSeed" class="inp" type="number" value="42" style="width:90px"></label><label class="srow"><span>优先级</span><input id="bPriority" class="inp" type="number" value="0" style="width:70px"></label>
       <label class="srow"><span>名称前缀</span><input id="bPrefix" class="inp" value="矩阵" style="width:110px"></label>
       <div class="chd" style="margin-top:4px"><h2 style="font-size:12px">素材槽位</h2><span class="hint">从 B-roll 池生成槽位</span></div>
       <div class="look-actions" style="flex-wrap:wrap;gap:6px"><select id="bTarget" class="inp" style="min-width:220px"></select><button id="bPoolLoad" class="btn gh sm" type="button">加载素材池</button><button id="bPoolMake" class="btn pri sm" type="button">生成槽位</button><span id="bPoolStatus" class="hint"></span></div>
@@ -87,7 +87,7 @@ function row(v) {
 }
 $('#bPlan').onclick = async () => {
   try {
-    const s=spec(); const b=await api('POST','/api/batch/matrix/plan',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,groups:JSON.parse($('#bGroups').value||'[]')});
+    const s=spec(); const b=await api('POST','/api/batch/matrix/plan',{baseDocId:$('#bDoc').value,slots:s.slots,count:+$('#bCount').value,seed:+$('#bSeed').value,groups:JSON.parse($('#bGroups').value||'[]'),priority:+($('#bPriority')?.value||0)});
     $('#bSum').textContent=`${b.variants.length} / 全组合 ${b.total}`; $('#bList').innerHTML='';
     b.variants.forEach(v=>$('#bList').appendChild(row(v)));
     $('#bStatus').textContent='Plan 完成';
