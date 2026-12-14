@@ -116,6 +116,25 @@ WantedBy=multi-user.target
 5. **出片归档**：默认 `~/Movies/MAICUT导出`；要落 NAS 就 `MAICUT_OUTPUT_DIR=/host/…` 或挂载 `/host`。
 6. **验收**：`npm run doctor`（⚠ 项看清原因）→ `npm run smoke`（540P 秒/帧）→ 编辑器点一帧真实预览（走 8910）。
 
+### 7.1 从 NAS 回迁数据（2026-12-14 实操）
+
+同一局域网时 ssh 配置里已有 `nas-dsh`（192.168.50.179 / MartinNas，免密）：
+
+```bash
+rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/data/ ./data/
+rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/remotion/public/assets/fonts/ ./remotion/public/assets/fonts/
+rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/build/{music,broll-embedding,catalog}.json ./build/
+rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/vendor/wsdeps/ ./vendor/wsdeps/
+chmod -R u+rwX data remotion/public/assets/fonts   # 见下
+```
+
+- **坑 1：权限**。NAS 上有 4 个 `data/assets/*` 文件是 `----------`（000），rsync 的 ACL 不保留，Mac 侧 `EACCES`。`chmod -R u+rwX data` 解决。
+- **坑 2：`vendor/wsdeps`**。gitignore 里没有它（`vendor/` 被整个忽略），漏拷的话 `new-project` 的词级对齐会 `Cannot find module 'ws'` 并静默回退整句时间、实时 ASR 也用不了。**必须拷**（208K；`vendor/face` 706M 是视觉说话人，默认关闭，可不拷）。
+- **坑 2.5：rsync 带上来的可执行位**。NAS 的 `remotion/public/assets/*` 是 755，rsync 后 git 会显示 66 个「修改」（其实只有 mode 100644→100755，内容 sha 一样）。`git diff --name-only -- remotion/public/assets | xargs chmod 644` 即可消掉。
+- **坑 3：字体 679M 别入库**：已加入 `.gitignore`（`remotion/public/assets/fonts/` 以及 sync 出来的 broll/video/upload/avatar/enhanced/still）。
+- **key**：`.env.local` 的 `API_KEY` 可直接取 DSH 的 `~/.dsh/.credentials.yaml` → `refs.ALIYUN_BAILIAN_API_KEY`（实测 `qwen3.7-flash`/`qwen3-tts-flash`/`paraformer-realtime-v2` 都能用；`qwen-turbo`/`qwen-plus` 该 key 有额度限制）。`.env.local` 被 `.gitignore` 的 `.env.*` 忽略。
+- **离线缓存**：`build/music.json`（242 首配乐清单）、`build/broll-embedding.json`（语义 B-roll 向量）、`build/catalog.json`（素材台账）拷过来后不再依赖 `127.0.0.1:8899`。
+
 ## 8. 换机检查清单
 
 1. `npm run doctor` 无 ✗（⚠ 要看清是字体/key/浏览器中的哪一项）

@@ -1,6 +1,6 @@
 # MAICUT · 开发总纲（唯一入口）
 
-> **最后更新：2026-12-14**　｜　**当前阶段：已迁 Mac M1 并跑通渲染链路**（P1/P2/P3/P4/P6/P7 完成 · P5 性能改锚 M1 · 数据回迁待办）　｜　维护人：lead
+> **最后更新：2026-12-14**　｜　**当前阶段：Mac M1 完整可用（数据+字体+key 到位，doctor 全绿）**（P1/P2/P3/P4/P6/P7 完成 · P5 改锚 M1）　｜　维护人：lead
 >
 > 新会话 / 新 Agent / 隔天回来：**只读这一个文件就能继续开发。**
 > 读完直接看【6. 下一步】开始干活，干完回来更新本文件。
@@ -336,19 +336,18 @@
 
 > 执行计划见 **[开发计划.md](开发计划.md)**（唯一权威路线）；竞品对标见 **[对标-剪映-chatcut.md](对标-剪映-chatcut.md)**。本节只保留状态摘要。
 
-**当前状态（2026-12-14，Mac M1）**：代码已从 NAS 搬 Mac 并跑通——`447 测试全绿`、根目录 + `remotion/` 双向 tsc 通过、真实渲染/单帧预览/API 出片/doctor 全部实测。P1 口播线、P2 增量渲染 + 剪映原始段 + FCP7、P3 编辑台、P4 编辑体验、P6 对话式编辑、P7 质感层、P8 ingest 增强、P10 数字人（选择性模板）均已在册；P5 性能表补 Mac 实测。
+**当前状态（2026-12-14，Mac M1）**：**Mac 已完整可用**——`451 测试全绿`、根目录 + `remotion/` 双向 tsc 通过；**NAS 数据已回迁**（40 文档、1.3G `data/assets`、50 个字体 679M、`build/{music,broll-embedding,catalog}.json`、`vendor/wsdeps`）；**DSH 的阿里云百炼 key 写入 `.env.local`**（`~/.dsh/.credentials.yaml` 的 `ALIYUN_BAILIAN_API_KEY`，`qwen3.7-flash` 对话 / `qwen3-tts-flash` TTS / `paraformer-realtime-v2` 对齐全部实测可用）；`npm run doctor` **7 项全 ✓ 无 ⚠**。真实文档 `doc_19` 540P 出片 QC pass（loudnorm -20.27→-16.84 LUFS）；`POST /api/new-project` 4.2s 建出 2 句带词级时间的文档。
 
 **下一阶段（按优先级）**：
-1. **数据回迁（Mac 侧缺口，需要用户动手）**：`data/`（文档/资产）、`remotion/public/assets/fonts`（38 个字体，缺了回退系统字体）、B-roll 素材服务（8899）与 `/host/longvideo` 索引都还在 NAS。现在 Mac 上能渲卡片、能编辑，但**字体选择/花字、B-roll 匹配、配乐库不可用**。医生已改为 ⚠ 提醒（`npm run doctor` 的 `fonts` 项）。
-2. **P10 全片 3 分钟**：VideoRetalk 10.5×实时串行 3min≈31min → 换 HeyGen/Sync；需厂商 key/额度。
-3. **P3 评测与质量**：B-roll 人工标注 + 视频评测基线（等样片/标注）。
-4. **P8 画质/音质增强**：仅剩超分（需 GPU）。
-5. **P5 长片性能**：M1 8GB 是现在的新瓶颈；1080P 长片建议 16GB+ 或继续走 540P/分段。
-
+1. **P10 全片 3 分钟**：VideoRetalk 10.5×实时串行 3min≈31min → 换 HeyGen/Sync（需厂商 key/额度）
+2. **P3 评测与质量**：B-roll 人工标注 + 视频评测基线（等样片/标注）
+3. **P8 画质/音质增强**：仅剩超分（需 GPU）
+4. **P5 长片性能**：M1 8GB 是现在的新瓶颈；1080P 长片建议 16GB+ 或继续走 540P/分段
+5. **可选**：`vendor/face`（706M，视觉说话人）没拷——默认关闭的功能，需要时再从 NAS `rsync`
 
 **渲染验收约定（2026-12-06 起）**：默认 **540P / 30fps**；720P 长片不再作为默认验收路径。需要 720P/1080P 时必须由用户明确要求。
 
-**被外部卡住**：Mac 侧 `data/`+字体库+素材服务回迁（用户拷贝）、评测基准集（等样片）、B-roll 人工标注、厂商 key/额度（P10）。
+**被外部卡住**：评测基准集（等样片）、B-roll 人工标注、厂商 key/额度（P10）。
 
 ---
 
@@ -356,6 +355,9 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-14 | **NAS 数据回迁（Mac）**：LAN SSH `nas-dsh`(192.168.50.179) → rsync `data/`(1.3G/40 文档)、`remotion/public/assets/fonts`(50 字体/679M)、`build/{music,broll-embedding,catalog}.json`、`vendor/wsdeps`(208K，ASR/对齐依赖)；修 4 个权限 `000` 的 `data/assets` 文件（`chmod -R u+rwX data`）；`.gitignore` 收编字体/同步素材目录 | Mac 全功能可用：B-roll/配乐/花字/ASR |
+| 2026-12-14 | **key 接 DSH**：`.env.local` 的 `API_KEY` 取 `~/.dsh/.credentials.yaml` 的 `ALIYUN_BAILIAN_API_KEY`；实测 `qwen3.7-flash` 200、`qwen3-tts-flash` 200、对齐（paraformer-realtime-v2）成功 | TTS/ASR/LLM 可用 |
+| 2026-12-14 | **Mac 真片验收**：`doc_19` 540P/30fps 出片 QC pass、loudnorm -20.27→-16.84 LUFS；`POST /api/new-project` 4.2s（2 句，带词级时间）；真实帧走 worker 12.7s 首帧 / 2.3s 热 | 迁机闭环 |
 | 2026-12-14 | **真实帧预取（P5-1）**：`still.ts` 出完一帧后后台预取后 2 帧（`STILL_PREFETCH_N`/`STILL_PREFETCH=0`）；前台请求优先，预取让路；每文档缓存上限 600 按 mtime 淘汰；出帧超时（30s）杀进程组并回退，health 不通的 worker 直接重拉；API SIGINT/SIGTERM 优雅退出时杀掉 worker 不留孤儿 | 步进播放头命中 0.01–0.07s（原 ~2s）；worker 僵死不干等 90s |
 | 2026-12-14 | **迁 Mac：渲染链路跨平台**：`src/render/browser.ts` 统一解析 Chrome（env→Remotion 自管→老目录→系统 Chrome），替换 8 个脚本写死的 linux64 路径；`still-server`/`render-still`/`render-pilot` 不再传不存在的路径（编辑器真实帧修复） | Mac 可渲可预览 |
 | 2026-12-14 | **迁 Mac：出片归档目录**：`defaultOutputDir()` 按平台/挂载选目录（NAS→`/host/…`，macOS→`~/Movies/MAICUT导出`，其他→`build/export`），不可写只丢归档不算失败 | 出片不再 EACCES |

@@ -26,4 +26,12 @@ data/
 remotion/public/assets/vo/
 remotion/public/assets/sfx/
 remotion/public/assets/bgm/
+# 从 data/assets 同步过来的（含字体库 679M）：数据，不入库
+remotion/public/assets/fonts/
+remotion/public/assets/broll/
+remotion/public/assets/video/
+remotion/public/assets/upload/
+remotion/public/assets/avatar/
+remotion/public/assets/enhanced/
+remotion/public/assets/still/
 bin/
