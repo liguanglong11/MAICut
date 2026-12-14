@@ -60,9 +60,30 @@ async function readCapped(r: Response, maxBytes: number): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
+/**
+ * SSRF 闸（2026-12-14 安全审计第 4 轮）：importSpeaker 的 URL 是用户给的，
+ * 服务器会去 fetch —— 别让它去读云元数据（169.254.169.254 / metadata.google.internal 等）。
+ * 设了 MAICUT_FETCH_ALLOW_HOSTS（逗号分隔）就只允许这些 host —— 对外暴露时建议设。
+ * 默认不清 localhost（默认素材服务就在 127.0.0.1:8899）。
+ */
+const BLOCKED_METADATA_HOSTS = new Set(['169.254.169.254', '169.254.170.2', 'metadata.google.internal', 'metadata', 'instance-data', '100.100.100.200', 'fd00:ec2::254']);
+export function assertSafeFetchUrl(raw: string, env: NodeJS.ProcessEnv = process.env): void {
+  const u = new URL(raw);
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('只允许 http(s) 链接');
+  const host = u.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  if (BLOCKED_METADATA_HOSTS.has(host) || /^169\.254\./.test(host) || /^fe80:/i.test(host)) {
+    throw new Error(`拒绝访问内网元数据地址：${host}`);
+  }
+  const allow = String(env.MAICUT_FETCH_ALLOW_HOSTS ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  if (allow.length && !allow.includes(host) && !allow.includes(u.host.toLowerCase())) {
+    throw new Error(`不在 MAICUT_FETCH_ALLOW_HOSTS 白名单：${host}`);
+  }
+}
+
 export async function importSpeaker(url: string): Promise<SpeakerAsset> {
   if (!/^https?:\/\/|^data:/.test(url) && !/^[\w.-]+\.(mp4|mov|m4v)$/i.test(url)) throw new Error('链接只能是 http(s):// 或 data:');
   const u = /^https?:|^data:/.test(url) ? url : `http://127.0.0.1:8899/assets/${url.replace(/\.mp4$/i, '')}.mp4`;
+  if (/^https?:/i.test(u)) assertSafeFetchUrl(u);
   const r = await fetch(u);
   if (!r.ok) throw new Error(`下载失败：${r.status} ${u}`);
   const buf = await readCapped(r, maxDownloadBytes());

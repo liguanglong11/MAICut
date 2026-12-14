@@ -7,6 +7,8 @@ import { availableParallelism, cpus, freemem, platform, arch, totalmem } from 'n
 import { join, resolve } from 'node:path';
 import { dataRoot } from '../assets/store.js';
 import { resolveChrome } from '../render/browser.js';
+import { materialsRoot } from '../assets/catalog.js';
+import { musicDir } from '../audio/bgm.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 
@@ -37,6 +39,26 @@ function fontCount(): number {
 
 type Check = { name: string; ok: boolean; detail: string; warn?: boolean };
 
+/** 本地素材库：B-roll 批次（manifest 条目数）+ 配乐（mp3 数）。Mac 迁机后 8899 不在时的数据源。 */
+function materialsInfo() {
+  const root = materialsRoot();
+  let broll = 0;
+  let batches = 0;
+  for (const b of ['broll_cloud_batch01', 'broll_cloud_batch02', 'broll_cloud_batch03', 'broll_cloud_batch04', 'mx_cloud_batch05']) {
+    try {
+      const j = JSON.parse(readFileSync(join(root, b, 'manifest.json'), 'utf8'));
+      broll += Array.isArray(j.items) ? j.items.length : 0;
+      batches += 1;
+    } catch { /* 批次不存在 */ }
+  }
+  const md = musicDir();
+  let music = 0;
+  if (md) {
+    try { music = readdirSync(md).filter((f) => /\.mp3$/i.test(f)).length; } catch { music = 0; }
+  }
+  return { root, batches, broll, music };
+}
+
 export type SystemInfo = ReturnType<typeof systemInfo>;
 
 export function systemInfo() {
@@ -53,6 +75,7 @@ export function systemInfo() {
   const nodeMajor = Number(process.versions.node.split('.')[0]);
   const chrome = resolveChrome({ root: ROOT });
   const fonts = fontCount();
+  const materials = materialsInfo();
   const checks: Check[] = [
     { name: 'node', ok: nodeMajor >= 20, detail: process.version },
     { name: 'ffmpeg', ok: existsSync(join(ROOT, 'bin/ffmpeg')), detail: 'bin/ffmpeg' },
@@ -70,6 +93,12 @@ export function systemInfo() {
       ok: true,
       warn: fonts === 0,
       detail: fonts ? `${fonts} 个字体文件` : '0 个（回退系统字体；拷 remotion/public/assets/fonts 或跑 scripts/install-fonts.sh）',
+    },
+    {
+      name: 'materials',
+      ok: true,
+      warn: materials.broll === 0 || materials.music === 0,
+      detail: `${materials.broll} 条 B-roll（${materials.batches} 批次）/ ${materials.music} 首配乐 @ ${materials.root}`,
     },
     { name: 'data-dir', ok: existsSync(dataRoot()), detail: dataRoot() },
     // 没 key 不判死：纯渲染/编辑照常，只有 TTS/ASR/i2v/口型在调用时才报错
@@ -89,6 +118,7 @@ export function systemInfo() {
     disk,
     chrome: { path: chrome.path, source: chrome.source },
     fonts,
+    materials,
     checks,
     render: {
       concurrency: process.env.RENDER_CONCURRENCY ?? 'auto',

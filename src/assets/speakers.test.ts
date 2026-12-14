@@ -26,3 +26,25 @@ describe('口播素材', () => {
     expect(() => removeSpeaker('../x.mp4')).toThrow(/不合法/);
   });
 });
+
+describe('importSpeaker 的 SSRF 闸', () => {
+  it('云元数据地址被拒', async () => {
+    const { assertSafeFetchUrl } = await import('./speakers.js');
+    expect(() => assertSafeFetchUrl('http://169.254.169.254/latest/meta-data')).toThrow(/内网元数据/);
+    expect(() => assertSafeFetchUrl('http://metadata.google.internal/computeMetadata/v1/')).toThrow(/内网元数据/);
+    expect(() => assertSafeFetchUrl('http://[fe80::1]/x')).toThrow(/内网元数据/);
+    expect(() => assertSafeFetchUrl('file:///etc/passwd')).toThrow(/http/);
+  });
+  it('MAICUT_FETCH_ALLOW_HOSTS 设定后只放行名单内', async () => {
+    const { assertSafeFetchUrl } = await import('./speakers.js');
+    const env = { MAICUT_FETCH_ALLOW_HOSTS: '192.168.50.179,cdn.example.com' } as any;
+    expect(() => assertSafeFetchUrl('http://192.168.50.179:8899/a.mp4', env)).not.toThrow();
+    expect(() => assertSafeFetchUrl('https://cdn.example.com/a.mp4', env)).not.toThrow();
+    expect(() => assertSafeFetchUrl('https://evil.example/a.mp4', env)).toThrow(/白名单/);
+  });
+  it('不设白名单时普通地址放行（含 127.0.0.1 素材服务）', async () => {
+    const { assertSafeFetchUrl } = await import('./speakers.js');
+    expect(() => assertSafeFetchUrl('http://127.0.0.1:8899/assets/x.mp4', {} as any)).not.toThrow();
+    expect(() => assertSafeFetchUrl('https://example.com/a.mp4', {} as any)).not.toThrow();
+  });
+});

@@ -20,6 +20,7 @@ import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { serveWeb } from './static.js';
 import { guardRequest, tokenConfigured, tokenCookie, tokenFromRequest, tokenMatches } from './guard.js';
+import { hitRateLimit, paidBucket, rateLimitRpm } from './rate-limit.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
@@ -222,6 +223,22 @@ export function createApiServer(deps: ApiDeps = {}) {
           res.writeHead(302, { Location: `${clean.pathname}${clean.search}` });
           return res.end();
         }
+      }
+    }
+
+    // 付费 AI 接口限速（仅 POST/PATCH 的付费路径；普通读写/渲染不受影响）。
+    // 默认 60 次/分钟共享桶；MAICUT_RATE_LIMIT_RPM=0 关闭。
+    {
+      const bucket = paidBucket(req.method ?? 'GET', path);
+      if (bucket) {
+        const rl = hitRateLimit(bucket);
+        const limit = rateLimitRpm();
+        if (Number.isFinite(limit) && limit > 0) res.setHeader('X-RateLimit-Limit', String(limit));
+        if (!rl.allowed) {
+          res.setHeader('Retry-After', String(rl.retryAfterSec));
+          return json(res, 429, { code: 'RATE_LIMITED', error: `AI 接口限速：${rl.retryAfterSec}s 后再试（MAICUT_RATE_LIMIT_RPM，当前 ${limit}/分钟）`, retryAfterSec: rl.retryAfterSec });
+        }
+        if (Number.isFinite(rl.remaining)) res.setHeader('X-RateLimit-Remaining', String(rl.remaining));
       }
     }
 
