@@ -29,6 +29,9 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 | `MAICUT_OUTPUT_DIR` | 有 `/host` → `/host/剪辑素材/生成视频素材`；macOS → `~/Movies/MAICUT导出`；其他 → `build/export` | 出片归档目录（不可写只丢归档，不影响出片） |
 | `MAICUT_CHROME` / `CHROME_PATH` | 空 | 指定 Chrome/Headless Shell；空=自动找（Remotion 自管 → 老目录 → 系统 Chrome → 自动下载） |
 | `MAICUT_NAS_BROLL_ROOT` | `/host/longvideo` | B-roll 素材本地路径前缀 |
+| `STILL_PREFETCH` / `STILL_PREFETCH_N` | 开 / 2 | 真实帧预取：每次出帧后后台预热后 N 帧（上限 8）；`0` 关闭 |
+| `STILL_MAX_FILES` | 600 | 每个文档最多留多少张缓存帧（按 mtime 淘汰旧版本/旧帧） |
+| `STILL_WORKER_TIMEOUT_MS` | 30000 | 出帧 worker 单次响应超时；超时杀进程组并回退一次性渲染 |
 | `MAICUT_MAX_UPLOAD_MB` | 512 | 视频导入上限 |
 | `MAICUT_MAX_ASSET_MB` | 512 | 素材库上传上限 |
 | `RENDER_CONCURRENCY` | `auto` | `auto` 取 `min(4, 可用核)`；可设 1/2/4 |

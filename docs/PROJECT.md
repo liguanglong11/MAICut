@@ -261,6 +261,7 @@
 | 4 镜卡片 540P（300 帧） | 43.8–66.6s（0.15–0.22 s/帧） | — |
 | 常驻出帧 still-server（540P 首帧） | 4.5s | — |
 
+- **真实帧预取（2026-12-14）**：`src/server/still.ts` 每次出完一帧，后台把后面 2 帧渲进同一份缓存（`STILL_PREFETCH_N`，默认 2 / 上限 8 / `STILL_PREFETCH=0` 关）。M1 实测：冷帧 2.8s（worker 已起）→ **预取命中 0.01–0.07s**；前台请求优先——有排队时预取立刻让路（正在渲的那一帧不可取消，最坏多等 1 帧）。每文档缓存上限 `STILL_MAX_FILES`（默认 600，按 mtime 淘汰旧版本/旧帧）。**worker 僵死处理**：出帧超时（`STILL_WORKER_TIMEOUT_MS`，默认 30s）→ 杀掉整个进程组（tsx + node 子进程）并回退一次性渲染；health 不通的旧 worker 不再干等 90s 启动超时，直接重拉（实测 kill worker 后下一帧 8.8s 恢复）。
 - **并发**：视频镜头 `concurrency=4` 有 ~20% 收益（解码线程分散到多核）；纯卡片无收益（单镜帧数少，浏览器启动占大头）。默认 `auto=min(4, 可用核)` 保留。
 - **瓶颈换人了**：NAS 是 1.5 核 + 软件 GL；Mac 是 **8GB 内存**（复测时 free 仅 0.1GB，多浏览器并发有明显内存压力）。1080P 长片建议 16GB+。
 - 原有档位保留：`quality:'720p'/'540p'`（540P 是当前验收默认）、`RENDER_FRAME_SEQ=1` 帧序列快路径、`RENDER_VIDEO_THREADS`。
@@ -355,6 +356,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-14 | **真实帧预取（P5-1）**：`still.ts` 出完一帧后后台预取后 2 帧（`STILL_PREFETCH_N`/`STILL_PREFETCH=0`）；前台请求优先，预取让路；每文档缓存上限 600 按 mtime 淘汰；出帧超时（30s）杀进程组并回退，health 不通的 worker 直接重拉 | 步进播放头命中 0.01–0.07s（原 ~2s）；worker 僵死不干等 90s |
 | 2026-12-14 | **迁 Mac：渲染链路跨平台**：`src/render/browser.ts` 统一解析 Chrome（env→Remotion 自管→老目录→系统 Chrome），替换 8 个脚本写死的 linux64 路径；`still-server`/`render-still`/`render-pilot` 不再传不存在的路径（编辑器真实帧修复） | Mac 可渲可预览 |
 | 2026-12-14 | **迁 Mac：出片归档目录**：`defaultOutputDir()` 按平台/挂载选目录（NAS→`/host/…`，macOS→`~/Movies/MAICUT导出`，其他→`build/export`），不可写只丢归档不算失败 | 出片不再 EACCES |
 | 2026-12-14 | **doctor 跨平台**：浏览器/字体检查；缺 key 降为 ⚠；`/api/system` 带 `chrome`/`fonts`；设置页显示「提醒」 | 换机自检不再误报 |
