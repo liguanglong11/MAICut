@@ -15,10 +15,11 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createReadStream, createWriteStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
-import { createDoc, deleteDoc, getDoc, listDocs, listVersions, patchDoc, renameDoc, fingerprintsOf, type Entry } from './store.js';
+import { createDoc, deleteDoc, getDoc, listDocs, listTrash, listVersions, patchDoc, purgeTrash, renameDoc, restoreTrash, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { serveWeb } from './static.js';
+import { guardRequest } from './guard.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
@@ -82,19 +83,36 @@ let jobSeq = 0;
 
 function json(res: ServerResponse, code: number, body: unknown) {
   const s = JSON.stringify(body);
+  // 同源页面不需要 CORS 头；跨源请求已在入口被 guardRequest 拦掉。
+  // （原先 ACAO:* + 放行所有方法 = 任何网页都能驱动本地 API）
   res.writeHead(code, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(s),
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
   });
   res.end(s);
 }
 
+/** JSON 请求体上限（默认 64MB，够大文档的 ops；`MAICUT_MAX_JSON_MB` 可调） */
+function maxJsonBytes(): number {
+  const mb = Number(process.env.MAICUT_MAX_JSON_MB ?? 64);
+  return Math.max(1, Number.isFinite(mb) ? mb : 64) * 1024 * 1024;
+}
+
 async function readBody(req: IncomingMessage): Promise<any> {
+  const limit = maxJsonBytes();
+  const declared = Number(req.headers['content-length'] ?? 0);
+  if (declared > limit) {
+    throw Object.assign(new Error(`请求体超过 ${Math.round(limit / 1024 / 1024)}MB`), { code: 'PAYLOAD_TOO_LARGE', http: 413 });
+  }
   const chunks: Buffer[] = [];
-  for await (const c of req) chunks.push(c as Buffer);
+  let total = 0;
+  for await (const c of req) {
+    total += (c as Buffer).length;
+    if (total > limit) {
+      throw Object.assign(new Error(`请求体超过 ${Math.round(limit / 1024 / 1024)}MB`), { code: 'PAYLOAD_TOO_LARGE', http: 413 });
+    }
+    chunks.push(c as Buffer);
+  }
   const raw = Buffer.concat(chunks).toString('utf8');
   if (!raw) return {};
   try {
@@ -178,6 +196,10 @@ export type ApiDeps = {
 
 export function createApiServer(deps: ApiDeps = {}) {
   return createHttpServer(async (req, res) => {
+    // 来源闸门：Host 白名单（防 DNS rebinding）+ Origin 同源校验（防 drive-by localhost）。
+    // 放在最前面——静态页、/api、/health 一视同仁。
+    const denied = guardRequest(req.headers);
+    if (denied) return json(res, denied.status, { code: denied.code, error: denied.error });
     if (req.method === 'OPTIONS') return json(res, 204, {});
     const url = new URL(req.url ?? '/', 'http://localhost');
     const path = url.pathname;
@@ -189,7 +211,7 @@ export function createApiServer(deps: ApiDeps = {}) {
       // 砚坪乐模型规格回写：浏览器改完摆件 → 存回服务器，作为下一版调整的输入
       if (path === '/api/yp-spec' && req.method === 'GET') {
         const rec = readUserSpec();
-        if (!rec) { res.writeHead(204, { 'Access-Control-Allow-Origin': '*' }); return res.end(); } // 204：没有，且不在控制台留 404 红字
+        if (!rec) { res.writeHead(204); return res.end(); } // 204：没有，且不在控制台留 404 红字
         return json(res, 200, rec);
       }
       if (path === '/api/yp-spec' && req.method === 'POST') {
@@ -397,6 +419,22 @@ export function createApiServer(deps: ApiDeps = {}) {
       }
 
       if (path === '/api/docs' && req.method === 'GET') return json(res, 200, { docs: listDocs() });
+
+      /* ── 回收站（产品设计 2026-12-14：删项目可恢复） ───────────────── */
+      if (path === '/api/trash' && req.method === 'GET') return json(res, 200, { items: listTrash() });
+      {
+        const mTrashRestore = path.match(/^\/api\/trash\/([^/]+)\/restore$/);
+        if (mTrashRestore && req.method === 'POST') {
+          const r = restoreTrash(mTrashRestore[1]);
+          if (!r) return json(res, 404, { code: 'TRASH_NOT_FOUND', error: '回收站里没有这一条' });
+          return json(res, 200, { id: r.id, restored: true, renamed: r.renamed });
+        }
+        const mTrashOne = path.match(/^\/api\/trash\/([^/]+)$/);
+        if (mTrashOne && req.method === 'DELETE') {
+          const ok = purgeTrash(mTrashOne[1]);
+          return ok ? json(res, 200, { purged: mTrashOne[1] }) : json(res, 404, { code: 'TRASH_NOT_FOUND', error: '回收站里没有这一条' });
+        }
+      }
 
       // P10 选择性数字人口型模板
       const mAvatarPlan = path.match(/^\/api\/doc\/([^/]+)\/avatar\/plan$/);
@@ -775,7 +813,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const body = await readBody(req);
         try {
           const file = await renderDocStill(mStill[1], Number(body.frame ?? 0), { scale: Number(body.scale ?? 0.4) });
-          res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
+          res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' });
           return createReadStream(file).pipe(res);
         } catch (e: any) {
           return json(res, e?.http ?? 500, { code: e?.code ?? 'STILL_FAILED', error: String(e?.message ?? e).slice(0, 400) });
@@ -824,7 +862,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const srt = toSrt(e.doc, { lang: ['zh', 'en', 'both'].includes(lang) ? lang : 'zh' });
         res.writeHead(200, {
           'Content-Type': 'text/plain; charset=utf-8',
-          'Content-Disposition': `attachment; filename="${mSrt[1]}.srt"`,
+          'Content-Disposition': `attachment; filename="${mSrt[1].replace(/[^a-zA-Z0-9_.-]/g, '_')}.srt"`,
         });
         return res.end(srt);
       }
@@ -1129,7 +1167,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         } catch (err: any) {
           json(res, err?.http ?? 500, { code: err?.code ?? 'BROLL_PREVIEW_FAILED', error: String(err?.message ?? err).slice(0, 300) });
         } finally {
-          if (tempId) deleteDoc(tempId);
+          if (tempId) deleteDoc(tempId, { trash: false });
         }
         return;
       }
@@ -1474,7 +1512,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         const id = mDoc[1];
         if (req.method === 'DELETE') {
           const ok = deleteDoc(id);
-          return ok ? json(res, 200, { deleted: id }) : json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
+          return ok ? json(res, 200, { deleted: id, trash: true, restorable: true }) : json(res, 404, { code: 'DOC_NOT_FOUND', error: '文档不存在' });
         }
         if (req.method === 'GET') {
           const e = getDoc(id);
@@ -1544,7 +1582,6 @@ export function createApiServer(deps: ApiDeps = {}) {
           'Content-Type': 'video/mp4',
           'Content-Length': st.size,
           'Content-Disposition': `inline; filename="${mFile[1]}.mp4"`,
-          'Access-Control-Allow-Origin': '*',
         });
         return createReadStream(f).pipe(res);
       }

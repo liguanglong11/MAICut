@@ -13,10 +13,15 @@
     <span id="count" class="mut"></span>
     <span class="spacer"></span>
     <button id="batchBtn" class="btn gh sm">批量出片（0）</button><button id="batchDel" class="btn gh sm danger">批量删除</button><button id="batchCopy" class="btn gh sm">批量复制</button>
+    <button id="trashBtn" class="btn gh sm">回收站</button>
     <button id="newBtn" class="btn pri sm">新建项目</button>
   </div>
   <div class="card col pane" style="margin-top:4px">
     <div class="cbody"><div id="grid" class="wlist"></div><div id="batchResult"></div></div>
+  </div>
+  <div id="trashBox" class="card col pane" style="margin-top:12px" hidden>
+    <div class="chd"><h2>回收站</h2><span class="mut" id="trashCount"></span></div>
+    <div class="cbody"><div id="trashList"></div></div>
   </div>
   <p class="foot" id="batchState"></p>
 </div>
@@ -80,7 +85,7 @@ document.querySelector('#batchBtn').addEventListener('click', async () => {
 document.querySelector('#batchDel').addEventListener('click', async () => {
   const ids = [...selected];
   if (!ids.length) return;
-  if (!confirm(`删除选中的 ${ids.length} 个项目？不可恢复。`)) return;
+  if (!confirm(`删除选中的 ${ids.length} 个项目？可在「回收站」恢复。`)) return;
   for (const id of ids) await fetch(`/api/doc/${encodeURIComponent(id)}`, { method: 'DELETE' });
   selected.clear();
   document.querySelector('#batchBtn').textContent = '批量出片（0）';
@@ -106,6 +111,44 @@ document.querySelector('#batchCopy').addEventListener('click', async () => {
   render();
 });
 document.querySelector('#q').addEventListener('input', render);
+
+/* 回收站：恢复（原 id 被占时自动换新 id）/ 彻底删除 */
+async function loadTrash() {
+  const box = document.querySelector('#trashBox'); box.hidden = false;
+  const list = document.querySelector('#trashList');
+  const r = await MC.api('/api/trash');
+  const items = (r.body && r.body.items) || [];
+  document.querySelector('#trashCount').textContent = `${items.length} 条`;
+  list.innerHTML = '';
+  if (!items.length) { list.innerHTML = '<div class="empty">回收站是空的</div>'; return; }
+  for (const t of items) {
+    const row = document.createElement('div'); row.className = 'wrow';
+    const info = document.createElement('span'); info.className = 'win';
+    const title = document.createElement('span'); title.className = 'wt'; title.textContent = t.name || t.id;
+    const sub = document.createElement('span'); sub.className = 'wb';
+    sub.textContent = `${t.aspect} · ${t.shots} 镜 · ${t.durationSec}s · v${t.version} · 删于 ${MC.fmtDate(t.deletedAt)}`;
+    info.append(title, sub);
+    const go = document.createElement('span'); go.className = 'wgo';
+    const rst = document.createElement('button'); rst.className = 'btn gh sm'; rst.textContent = '恢复';
+    rst.addEventListener('click', async () => {
+      const rr = await fetch(`/api/trash/${encodeURIComponent(t.trashId)}/restore`, { method: 'POST' });
+      const jj = await rr.json().catch(() => ({}));
+      if (rr.ok && jj.renamed) alert(`原编号已被占用，已恢复为新项目 ${jj.id}`);
+      docs = (await MC.api('/api/docs')).body.docs ?? [];
+      render(); loadTrash();
+    });
+    const del = document.createElement('button'); del.className = 'btn gh sm danger'; del.textContent = '彻底删除';
+    del.addEventListener('click', async () => {
+      if (!confirm('彻底删除后无法恢复，确定？')) return;
+      await fetch(`/api/trash/${encodeURIComponent(t.trashId)}`, { method: 'DELETE' });
+      loadTrash();
+    });
+    go.append(rst, del);
+    row.append(info, go);
+    list.appendChild(row);
+  }
+}
+document.querySelector('#trashBtn').addEventListener('click', loadTrash);
 document.querySelector('#newBtn').addEventListener('click', () => { location.href = '/new.html'; });
 MC.api('/api/docs').then(({ body }) => { docs = body.docs ?? []; render(); });
 </script>

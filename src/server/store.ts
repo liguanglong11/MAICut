@@ -11,6 +11,7 @@
  *   - 内存 Map 仍是读路径缓存，写路径同步落盘
  */
 import {
+  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -325,10 +326,111 @@ export function renameDoc(id: string, name: string): Entry {
 }
 
 /** 删除文档（含历史与撤销栈） */
-export function deleteDoc(id: string): boolean {
+/* ── 回收站（2026-12-14 产品设计：防误删） ─────────────────────────────
+ * 删项目原来是直接 rm（不可恢复）；现在先整份搬进 data/trash/<trashId>/：
+ *   meta.json  条目摘要（原 id / 名字 / 删除时间 / 版本 / 镜头数 / 时长）
+ *   doc.json   删除时的完整 Entry
+ *   history/   全部版本快照（可恢复撤销链）
+ * 恢复时若原 id 已被新项目占用 → 分配新 id，原 id 写进 meta 的 restoredAs 提示。
+ * 临时文档（B-roll 预览用）走 `{ trash: false }`，不进回收站。
+ */
+export type TrashItem = {
+  trashId: string;
+  id: string;
+  name?: string;
+  deletedAt: string;
+  version: number;
+  shots: number;
+  durationSec: number;
+  aspect: string;
+};
+
+const trashDir = () => join(dataDir(), 'trash');
+
+function isSafeId(s: string): boolean {
+  return /^[A-Za-z0-9_.-]+$/.test(s) && s !== '.' && s !== '..';
+}
+
+function trashSummary(e: Entry): Omit<TrashItem, 'trashId' | 'deletedAt'> {
+  const items = e.doc.items as any[];
+  const shots = items.filter((i) => i.type === 'composite').length;
+  const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
+  return {
+    id: e.id,
+    name: e.name,
+    version: e.version,
+    shots,
+    durationSec: +(end / (e.doc.project.fps || 30)).toFixed(2),
+    aspect: e.doc.project.aspect,
+  };
+}
+
+export function listTrash(): TrashItem[] {
+  const dir = trashDir();
+  if (!existsSync(dir)) return [];
+  const out: TrashItem[] = [];
+  for (const name of readdirSync(dir)) {
+    try {
+      const meta = JSON.parse(readFileSync(join(dir, name, 'meta.json'), 'utf8')) as TrashItem;
+      if (meta?.trashId) out.push(meta);
+    } catch { /* 坏条目跳过 */ }
+  }
+  return out.sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt)));
+}
+
+/** 从回收站恢复；返回 { id }（id 可能与原 id 不同——被占用时分配新的） */
+export function restoreTrash(trashId: string): { id: string; renamed: boolean } | null {
+  ensureLoaded();
+  if (!isSafeId(trashId)) return null;
+  const dir = join(trashDir(), trashId);
+  try {
+    const entry = JSON.parse(readFileSync(join(dir, 'doc.json'), 'utf8')) as Entry;
+    const oldId = entry.id;
+    let newId = oldId;
+    if (docs.has(newId) || existsSync(join(docsDir(), `${newId}.json`))) {
+      newId = `doc_${++seq}`;
+      entry.id = newId;
+      if (entry.name && !/（已恢复）/.test(entry.name)) entry.name = `${entry.name}（已恢复）`;
+    }
+    docs.set(newId, entry);
+    persist(entry);
+    const h = join(dir, 'history');
+    if (existsSync(h)) {
+      try { cpSync(h, histDir(newId), { recursive: true }); } catch { /* 历史恢复失败不影响文档本身 */ }
+    }
+    rmSync(dir, { recursive: true, force: true });
+    return { id: newId, renamed: newId !== oldId };
+  } catch {
+    return null;
+  }
+}
+
+/** 彻底删除一条回收站记录（不可恢复） */
+export function purgeTrash(trashId: string): boolean {
+  if (!isSafeId(trashId)) return false;
+  const dir = join(trashDir(), trashId);
+  if (!existsSync(dir)) return false;
+  rmSync(dir, { recursive: true, force: true });
+  return true;
+}
+
+export function deleteDoc(id: string, opts: { trash?: boolean } = {}): boolean {
   ensureLoaded();
   const e = docs.get(id);
   if (!e) return false;
+  if (opts.trash !== false) {
+    try {
+      const trashId = `${id}-${Date.now()}`;
+      const dir = join(trashDir(), trashId);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'doc.json'), JSON.stringify(e, null, 2));
+      const meta: TrashItem = { trashId, deletedAt: new Date().toISOString(), ...trashSummary(e) };
+      writeFileSync(join(dir, 'meta.json'), JSON.stringify(meta, null, 2));
+      if (existsSync(histDir(id))) cpSync(histDir(id), join(dir, 'history'), { recursive: true });
+    } catch (err: any) {
+      console.warn(`[store] 回收站写入失败，仍按原流程删除：${err?.message ?? err}`);
+    }
+  }
   try {
     rmSync(join(docsDir(), `${id}.json`), { force: true });
   } catch {

@@ -349,12 +349,16 @@
 
 **被外部卡住**：评测基准集（等样片）、B-roll 人工标注、厂商 key/额度（P10）。
 
+**安全**：见 [安全与健壮性审计-20261214.md](安全与健壮性审计-20261214.md)（已修 5 项；**公网访问前必须加 token**，当前 guard 只挡浏览器跨源）。
+
 ---
 
 ## 7. 变更日志（新→旧）
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-14 | **安全审计 + 修复**（[安全与健壮性审计](安全与健壮性审计-20261214.md)）：① 静态托管目录穿越（`..%2f` + `startsWith` 前缀判断）→ `isInside`；② **drive-by localhost**：去掉 CORS `*`，新增 `guard.ts` Host 白名单 + Origin 同源校验（跨源 403）；③ JSON body 64MB 上限（`MAICUT_MAX_JSON_MB`）；④ `importSpeaker` 下载上限 + 协议校验；⑤ SRT 响应头文件名过滤。18 条新测试 | 本机 API 不再能被任意网页驱动 |
+| 2026-12-14 | **产品设计：回收站**：`DELETE /api/doc/:id` 改软删（`data/trash/<id>-<ts>/` 存 doc+history+meta），`GET /api/trash`、`POST /api/trash/:id/restore`（id 冲突自动改名）、`DELETE /api/trash/:id`；作品页「回收站」入口；B-roll 预览临时文档不受影响；6 条测试 | 误删可恢复 |
 | 2026-12-14 | **NAS 数据回迁（Mac）**：LAN SSH `nas-dsh`(192.168.50.179) → rsync `data/`(1.3G/40 文档)、`remotion/public/assets/fonts`(50 字体/679M)、`build/{music,broll-embedding,catalog}.json`、`vendor/wsdeps`(208K，ASR/对齐依赖)；修 4 个权限 `000` 的 `data/assets` 文件（`chmod -R u+rwX data`）；`.gitignore` 收编字体/同步素材目录 | Mac 全功能可用：B-roll/配乐/花字/ASR |
 | 2026-12-14 | **key 接 DSH**：`.env.local` 的 `API_KEY` 取 `~/.dsh/.credentials.yaml` 的 `ALIYUN_BAILIAN_API_KEY`；实测 `qwen3.7-flash` 200、`qwen3-tts-flash` 200、对齐（paraformer-realtime-v2）成功 | TTS/ASR/LLM 可用 |
 | 2026-12-14 | **Mac 真片验收**：`doc_19` 540P/30fps 出片 QC pass、loudnorm -20.27→-16.84 LUFS；`POST /api/new-project` 4.2s（2 句，带词级时间）；真实帧走 worker 12.7s 首帧 / 2.3s 热 | 迁机闭环 |

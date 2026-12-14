@@ -5,12 +5,24 @@
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { basename } from 'node:path';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, isAbsolute, join, normalize, relative, resolve } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const WEB = resolve(import.meta.dirname, '../../web');
 const STILLS = resolve(import.meta.dirname, '../../remotion/public/still');
 const assetsRoot = () => resolve(process.env.MAICUT_DATA ?? resolve(import.meta.dirname, '../..', 'data'), 'assets');
+
+/**
+ * 真正的目录包含判断。
+ * 旧写法 `file.startsWith(base)` 会被「同前缀兄弟目录」骗过：
+ * base=…/data/assets 时，…/data/assets_evil/x 也 startsWith(base)。
+ * 配合 `%2f` 编码的 `..`（WHATWG URL 不会把 `..%2f` 当 dot-segment 归一化），
+ * 请求 `/assets/..%2fassets_evil/secret.txt` 就能读到素材目录之外的文件。
+ */
+export function isInside(base: string, file: string): boolean {
+  const rel = relative(resolve(base), resolve(file));
+  return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
+}
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -35,12 +47,12 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   if (p.startsWith('/assets/')) {
     const base = assetsRoot();
     const f = normalize(join(base, p.slice('/assets/'.length)));
-    if (!f.startsWith(base) || !existsSync(f) || !statSync(f).isFile()) {
+    if (!isInside(base, f) || !existsSync(f) || !statSync(f).isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('not found');
       return true;
     }
-    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=31536000, immutable' });
     createReadStream(f).pipe(res);
     return true;
   }
@@ -48,12 +60,12 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   // 预览用的 B-roll 静帧
   if (p.startsWith('/still/')) {
     const f = normalize(join(STILLS, p.slice('/still/'.length)));
-    if (!f.startsWith(STILLS) || !existsSync(f) || !statSync(f).isFile()) {
+    if (!isInside(STILLS, f) || !existsSync(f) || !statSync(f).isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('not found');
       return true;
     }
-    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=300', 'Access-Control-Allow-Origin': '*' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=300' });
     createReadStream(f).pipe(res);
     return true;
   }
@@ -61,7 +73,7 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   if (!WEB_FILES.includes(p) && !p.startsWith('/hd/')) return false;
 
   const file = normalize(join(WEB, p));
-  if (!file.startsWith(WEB) || !existsSync(file) || !statSync(file).isFile()) {
+  if (!isInside(WEB, file) || !existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('not found');
     return true;
@@ -70,7 +82,6 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   const hdrs = {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': 'no-cache',
-    'Access-Control-Allow-Origin': '*',
   } as Record<string, string>
   // 规格 JSON：强制下载而不是在浏览器里预览
   if (extname(file) === '.json') {
@@ -95,7 +106,7 @@ export function serveWeb(req: IncomingMessage, res: ServerResponse, pathname: st
   // Cache-Control 仍保持 no-cache —— 永远拿最新，代价只是一次廉价的重验证。
   const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`
   if (String(req.headers['if-none-match'] ?? '') === etag) {
-    res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding', 'Access-Control-Allow-Origin': '*' })
+    res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' })
     res.end()
     return true
   }

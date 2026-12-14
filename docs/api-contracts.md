@@ -633,3 +633,28 @@ GET    /api/enhance/jobs
 - `baseHash` = 页面内嵌规格的 sha256 前 16 位（构建期注入 `data-hash`）。页面加载时只认 `baseHash` 与本构建一致的修改，
   避免重建后被旧修改悄悄覆盖。
 - 目录可用 `YP_SPEC_DIR` 覆盖；实现 `src/server/user-spec.ts`。
+
+
+### 请求来源闸门 + 限额（2026-12-14 安全审计）
+
+| 规则 | 行为 |
+|---|---|
+| `Host` 不在白名单 | 403 `HOST_NOT_ALLOWED`（默认只认 localhost / 127.0.0.1 / [::1]；`MAICUT_ALLOWED_HOSTS=a.com,b.com:8902` 加白，防 DNS rebinding） |
+| `Origin` 与 `Host` 不同源且不在白名单 | 403 `ORIGIN_NOT_ALLOWED`（浏览器带 Origin 的跨源请求一律拒） |
+| 无 `Origin` | 放行（curl / 脚本 / 同源导航） |
+| `Content-Type: application/json` 请求体 > `MAICUT_MAX_JSON_MB`（默认 64） | 413 `PAYLOAD_TOO_LARGE` |
+| 不再输出 `Access-Control-Allow-*` 通配头 | 同源页面本来就不需要 CORS |
+
+实现：`src/server/guard.ts`。**公网/隧道访问前请自行加 token**（见 `docs/安全与健壮性审计-20261214.md`）。
+
+### 回收站 `/api/trash`（2026-12-14）
+
+`DELETE /api/doc/:id` 现在是**软删除**（整份搬进 `data/trash/<id>-<ts>/`，含 `doc.json` + `history/` + `meta.json`），返回 `{deleted, trash:true, restorable:true}`。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| `GET` | `/api/trash` | `{items:[{trashId,id,name,deletedAt,version,shots,durationSec,aspect}]}`，按删除时间倒序 |
+| `POST` | `/api/trash/:trashId/restore` | → `{id, restored:true, renamed}`；原 id 被占时自动分配新 id、名字加「（已恢复）」；历史版本一并恢复 |
+| `DELETE` | `/api/trash/:trashId` | 彻底删除（不可恢复） |
+
+临时文档（B-roll 预览）走 `deleteDoc(id,{trash:false})` 不进回收站。作品页工具栏有「回收站」入口（恢复 / 彻底删除）。
