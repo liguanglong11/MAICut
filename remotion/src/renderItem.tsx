@@ -937,7 +937,7 @@ function normalizeCard(card: any): any {
 
 const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any; hasBg?: boolean }> = ({ item, accent, subCfg, hud, hasBg }) => {
   const { fps } = useVideoConfig();
-  const card = normalizeCard({ ...(cardForItem(item) ?? {}), ...(item?.params?.font ? { font: item.params.font } : {}) });
+  const card = normalizeCard({ ...(cardForItem(item) ?? {}), ...(item?.params?.font ? { font: item.params.font } : {}), ...(item?.params?.fontScale ? { fontScale: item.params.fontScale } : {}), ...(item?.params?.fontWeight ? { fontWeight: item.params.fontWeight } : {}), ...(item?.params?.color ? { color: item.params.color } : {}), ...(item?.params?.offsetX ? { offsetX: item.params.offsetX } : {}), ...(item?.params?.offsetY ? { offsetY: item.params.offsetY } : {}), ...(item?.params?.align ? { align: item.params.align } : {}) });
   if (!card) return null;
   const darkFull = ['big_dark', 'list_line', 'quote_dark', 'gauge', 'collage'].includes(String(card.layout));
   let withBg = (darkFull && !item?.img && !hasBg && card.bgFill === undefined)
@@ -952,7 +952,7 @@ const Card2Shot: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any;
 
 const TalkingWithCard: React.FC<{ item: any; accent?: string; subCfg?: any; hud?: any }> = ({ item, accent, subCfg, hud }) => {
   const { fps } = useVideoConfig();
-  const card = normalizeCard({ ...(item.card ?? {}), ...(item?.params?.font ? { font: item.params.font } : {}) });
+  const card = normalizeCard({ ...(item.card ?? {}), ...(item?.params?.font ? { font: item.params.font } : {}), ...(item?.params?.fontScale ? { fontScale: item.params.fontScale } : {}), ...(item?.params?.fontWeight ? { fontWeight: item.params.fontWeight } : {}), ...(item?.params?.color ? { color: item.params.color } : {}), ...(item?.params?.offsetX ? { offsetX: item.params.offsetX } : {}), ...(item?.params?.offsetY ? { offsetY: item.params.offsetY } : {}), ...(item?.params?.align ? { align: item.params.align } : {}) });
   return (
     <AbsoluteFill>
       <Talking params={item.params ?? {}} />

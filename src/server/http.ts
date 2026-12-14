@@ -201,7 +201,7 @@ export function createApiServer(deps: ApiDeps = {}) {
         // 同步到项目 JSON 并重新发布砚坪乐页面（后台跑，不阻塞响应；脚本不存在就只存不发布）
         let sync = false;
         try {
-          const script = '/root/3D建模/交接包/tools/sync_user_spec.sh';
+          const script = process.env.MAICUT_SYNC_USER_SPEC ?? '/root/3D建模/交接包/tools/sync_user_spec.sh';
           if (existsSync(script)) {
             const { spawn } = await import('node:child_process');
             spawn('bash', [script], { detached: true, stdio: 'ignore' }).unref();

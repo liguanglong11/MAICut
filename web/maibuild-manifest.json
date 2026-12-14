@@ -1,0 +1,37 @@
+{
+  "生成时间": "2026-12-09T03:29:13.024Z",
+  "产物": [
+    {
+      "kind": "public",
+      "file": "MAIBuild.html",
+      "name": "MAIBuild 公版渲染器",
+      "size": 6808264,
+      "md5": "6ca1e3899ba1977e2055e9f6ec252281",
+      "specHash": ""
+    },
+    {
+      "kind": "project",
+      "file": "项目产物/MAIBuild-vena.html",
+      "name": "维纳乐园",
+      "size": 10503431,
+      "md5": "890e198b52566064b5f99a8342043641",
+      "specHash": "69c7f89b4510ed39"
+    },
+    {
+      "kind": "project",
+      "file": "项目产物/MAIBuild-yanping.html",
+      "name": "砚坪乐 YEPLO 室外",
+      "size": 7476252,
+      "md5": "04d05f780dd0e026c77f3fc512080b91",
+      "specHash": "477bef1e0161aff4"
+    },
+    {
+      "kind": "project",
+      "file": "项目产物/MAIBuild-martins.html",
+      "name": "Martins Island",
+      "size": 7136723,
+      "md5": "92bc2424846bc5ff9580eb49ee589315",
+      "specHash": "b25e8e861aab5569"
+    }
+  ]
+}
