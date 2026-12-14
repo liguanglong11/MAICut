@@ -357,6 +357,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-14 | **本地素材库回迁（materials/）**：NAS 的 4 个 B-roll 批次（743M/149 条）+ 242 首配乐（422M）→ `materials/`（.gitignore）；`loadCatalog` 8899 不通时读本地 manifest、`ensureBgmFile` 读本地音乐、`MAICUT_NAS_BROLL_ROOT` 默认回退 `materials/`；NAS 侧 batch02-04 权限 000 已 chmod。实测 `/api/broll` 149 条、broll candidates cos 0.59 出候选、`auto-audio` 成功（Origami）；`POST /api/doc` 无效文档 500→400 INVALID_DOCUMENT；空 body 冒烟 116 请求无 5xx | Mac 上 B-roll/配乐可用 |
 | 2026-12-14 | **安全审计第 2 轮**：`MAICUT_TOKEN` 访问令牌（header/Bearer/cookie/?token= 换 HttpOnly cookie + 302 抹 query，`/health` 豁免，timingSafeEqual）；回收站 TTL `MAICUT_TRASH_KEEP_DAYS` + 进 `npm run backup`；`new-project` 文案上限 `MAICUT_MAX_SCRIPT_CHARS`（20000，413 SCRIPT_TOO_LONG，调 TTS 前拦）；编辑器预览错误 innerHTML→textContent。482 测试 | 可以安全开公网了（token+ALLOWED_HOSTS 一起设） |
 | 2026-12-14 | **安全审计 + 修复**（[安全与健壮性审计](安全与健壮性审计-20261214.md)）：① 静态托管目录穿越（`..%2f` + `startsWith` 前缀判断）→ `isInside`；② **drive-by localhost**：去掉 CORS `*`，新增 `guard.ts` Host 白名单 + Origin 同源校验（跨源 403）；③ JSON body 64MB 上限（`MAICUT_MAX_JSON_MB`）；④ `importSpeaker` 下载上限 + 协议校验；⑤ SRT 响应头文件名过滤。18 条新测试 | 本机 API 不再能被任意网页驱动 |
 | 2026-12-14 | **产品设计：回收站**：`DELETE /api/doc/:id` 改软删（`data/trash/<id>-<ts>/` 存 doc+history+meta），`GET /api/trash`、`POST /api/trash/:id/restore`（id 冲突自动改名）、`DELETE /api/trash/:id`；作品页「回收站」入口；B-roll 预览临时文档不受影响；6 条测试 | 误删可恢复 |

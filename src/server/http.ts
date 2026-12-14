@@ -625,9 +625,14 @@ export function createApiServer(deps: ApiDeps = {}) {
 
       if (path === '/api/doc' && req.method === 'POST') {
         const body = await readBody(req);
-        const e = createDoc(body.doc ?? body);
-        const g = checkDocument(e.doc);
-        return json(res, 201, { ...shape(e), compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
+        try {
+          const e = createDoc(body.doc ?? body);
+          const g = checkDocument(e.doc);
+          return json(res, 201, { ...shape(e), compliance: { blocked: g.blocked, blockCount: g.blockCount, warnCount: g.warnCount } });
+        } catch (err: any) {
+          // 文档校验失败是调用方的问题 → 400（原来 ZodError 冒到外层变 500 INTERNAL）
+          return json(res, 400, { code: 'INVALID_DOCUMENT', error: String(err?.message ?? err).slice(0, 500) });
+        }
       }
 
       const mVersions = path.match(/^\/api\/doc\/([^/]+)\/versions$/);

@@ -28,7 +28,8 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 | `MAICUT_DATA` | `<repo>/data` | 文档、历史、资产目录 |
 | `MAICUT_OUTPUT_DIR` | 有 `/host` → `/host/剪辑素材/生成视频素材`；macOS → `~/Movies/MAICUT导出`；其他 → `build/export` | 出片归档目录（不可写只丢归档，不影响出片） |
 | `MAICUT_CHROME` / `CHROME_PATH` | 空 | 指定 Chrome/Headless Shell；空=自动找（Remotion 自管 → 老目录 → 系统 Chrome → 自动下载） |
-| `MAICUT_NAS_BROLL_ROOT` | `/host/longvideo` | B-roll 素材本地路径前缀 |
+| `MAICUT_NAS_BROLL_ROOT` | `/host/longvideo`（不存在时 `materials/`） | B-roll 素材本地路径前缀（含 4 个 `broll_cloud_batch0x/` 目录） |
+| `MAICUT_MUSIC_DIR` | `materials/music`（存在时） | 本地配乐库；素材服务 8899 不在时按文件名回退读本地 |
 | `STILL_PREFETCH` / `STILL_PREFETCH_N` | 开 / 2 | 真实帧预取：每次出帧后后台预热后 N 帧（上限 8）；`0` 关闭 |
 | `STILL_MAX_FILES` | 600 | 每个文档最多留多少张缓存帧（按 mtime 淘汰旧版本/旧帧） |
 | `STILL_WORKER_TIMEOUT_MS` | 30000 | 出帧 worker 单次响应超时；超时杀进程组并回退一次性渲染 |
@@ -143,7 +144,10 @@ rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/data/ ./data/
 rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/remotion/public/assets/fonts/ ./remotion/public/assets/fonts/
 rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/build/{music,broll-embedding,catalog}.json ./build/
 rsync -a nas-dsh:/vol1/1000/dsh/apps/maicut/vendor/wsdeps/ ./vendor/wsdeps/
-chmod -R u+rwX data remotion/public/assets/fonts   # 见下
+# 2026-12-14 第 3 批：B-roll 素材库 + 配乐库（8899 服务不在时的本地回退）
+rsync -a nas-dsh:/vol1/1000/longvideo/broll_cloud_batch0{1,2,3,4}/ ./materials/
+rsync -a nas-dsh:/vol1/1000/longvideo/work/ref/coverr-music-20261109/ ./materials/music/
+chmod -R u+rwX data remotion/public/assets/fonts materials   # 见下
 ```
 
 - **坑 1：权限**。NAS 上有 4 个 `data/assets/*` 文件是 `----------`（000），rsync 的 ACL 不保留，Mac 侧 `EACCES`。`chmod -R u+rwX data` 解决。
@@ -152,6 +156,8 @@ chmod -R u+rwX data remotion/public/assets/fonts   # 见下
 - **坑 3：字体 679M 别入库**：已加入 `.gitignore`（`remotion/public/assets/fonts/` 以及 sync 出来的 broll/video/upload/avatar/enhanced/still）。
 - **key**：`.env.local` 的 `API_KEY` 可直接取 DSH 的 `~/.dsh/.credentials.yaml` → `refs.ALIYUN_BAILIAN_API_KEY`（实测 `qwen3.7-flash`/`qwen3-tts-flash`/`paraformer-realtime-v2` 都能用；`qwen-turbo`/`qwen-plus` 该 key 有额度限制）。`.env.local` 被 `.gitignore` 的 `.env.*` 忽略。
 - **离线缓存**：`build/music.json`（242 首配乐清单）、`build/broll-embedding.json`（语义 B-roll 向量）、`build/catalog.json`（素材台账）拷过来后不再依赖 `127.0.0.1:8899`。
+- **坑 4：B-roll 批次/配乐目录权限**。NAS 上 `broll_cloud_batch02/03/04` 曾整目录 `---------`（000，属主是 MartinNas）→ rsync 报 Permission denied / 协议错。`ssh nas-dsh 'chmod -R u+rwX /vol1/1000/longvideo/broll_cloud_batch0{2,3,4}'` 后再 rsync；本地失败残留的 000 目录同样 `chmod -R u+rwX materials`。
+- **materials/ 不入库**（`.gitignore`，1.1G：4 个 B-roll 批次 743M + 242 首配乐 422M）。`loadCatalog()` 的清单在 HTTP 8899 拿不到时读 `materials/<batch>/manifest.json`（`materialsRoot()`：`MAICUT_NAS_BROLL_ROOT` → `/host/longvideo` → `materials/`），`ensureBgmFile()` 先按文件名读 `materials/music/`；这样 Mac 上 B-roll 候选/自动配乐/语义匹配无需再起 8899。
 
 ## 8. 换机检查清单
 

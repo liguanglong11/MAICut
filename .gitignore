@@ -35,3 +35,6 @@ remotion/public/assets/avatar/
 remotion/public/assets/enhanced/
 remotion/public/assets/still/
 bin/
+
+# 本地素材库（B-roll 批次 + 配乐；NAS 回迁，1.1G 不入库）
+materials/

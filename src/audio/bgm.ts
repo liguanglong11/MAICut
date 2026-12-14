@@ -44,11 +44,31 @@ export async function getMusicCatalog(): Promise<BgmTrack[]> {
   return tracks;
 }
 
-/** 下载并写入内容寻址库，返回可用的 src 与真实时长 */
+/** 本地配乐库：MAICUT_MUSIC_DIR → 仓库内 materials/music（Mac 迁机后 8899 不在时的回退） */
+export function musicDir(): string | null {
+  const d = process.env.MAICUT_MUSIC_DIR ?? join(ROOT, 'materials/music');
+  return existsSync(d) ? d : null;
+}
+
+/** 下载（或读本地库）并写入内容寻址库，返回可用的 src 与真实时长 */
 export async function ensureBgmFile(track: BgmTrack): Promise<{ src: string; durationSec: number }> {
-  const r = await fetch(track.url);
-  if (!r.ok) throw new Error(`下载音乐失败：${r.status}`);
-  const buf = Buffer.from(await r.arrayBuffer());
+  let buf: Buffer | null = null;
+  const dir = musicDir();
+  const fileName = decodeURIComponent(String(track.url).split('/').pop() || '');
+  if (dir && fileName) {
+    const local = join(dir, fileName);
+    if (existsSync(local)) buf = readFileSync(local);
+  }
+  if (!buf) {
+    try {
+      const r = await fetch(track.url);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      buf = Buffer.from(await r.arrayBuffer());
+    } catch (e: any) {
+      throw new Error(`配乐文件取不到：${track.url}（本地库 ${dir ?? '无'} 没有 ${fileName || '?'}；素材服务 8899 也可能没开）`.slice(0, 200));
+    }
+    if (!buf.length) throw new Error(`配乐文件为空：${track.url}`);
+  }
   const put = putAsset(buf, 'bgm', 'mp3');
   let dur = track.durationSec;
   try {
