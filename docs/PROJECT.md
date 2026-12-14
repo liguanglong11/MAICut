@@ -356,7 +356,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
-| 2026-12-14 | **真实帧预取（P5-1）**：`still.ts` 出完一帧后后台预取后 2 帧（`STILL_PREFETCH_N`/`STILL_PREFETCH=0`）；前台请求优先，预取让路；每文档缓存上限 600 按 mtime 淘汰；出帧超时（30s）杀进程组并回退，health 不通的 worker 直接重拉 | 步进播放头命中 0.01–0.07s（原 ~2s）；worker 僵死不干等 90s |
+| 2026-12-14 | **真实帧预取（P5-1）**：`still.ts` 出完一帧后后台预取后 2 帧（`STILL_PREFETCH_N`/`STILL_PREFETCH=0`）；前台请求优先，预取让路；每文档缓存上限 600 按 mtime 淘汰；出帧超时（30s）杀进程组并回退，health 不通的 worker 直接重拉；API SIGINT/SIGTERM 优雅退出时杀掉 worker 不留孤儿 | 步进播放头命中 0.01–0.07s（原 ~2s）；worker 僵死不干等 90s |
 | 2026-12-14 | **迁 Mac：渲染链路跨平台**：`src/render/browser.ts` 统一解析 Chrome（env→Remotion 自管→老目录→系统 Chrome），替换 8 个脚本写死的 linux64 路径；`still-server`/`render-still`/`render-pilot` 不再传不存在的路径（编辑器真实帧修复） | Mac 可渲可预览 |
 | 2026-12-14 | **迁 Mac：出片归档目录**：`defaultOutputDir()` 按平台/挂载选目录（NAS→`/host/…`，macOS→`~/Movies/MAICUT导出`，其他→`build/export`），不可写只丢归档不算失败 | 出片不再 EACCES |
 | 2026-12-14 | **doctor 跨平台**：浏览器/字体检查；缺 key 降为 ⚠；`/api/system` 带 `chrome`/`fonts`；设置页显示「提醒」 | 换机自检不再误报 |

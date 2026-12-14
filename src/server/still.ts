@@ -257,3 +257,9 @@ export function __stillPrefetchState() {
 export function __stopPrefetch() {
   prefetchTarget = null;
 }
+
+/** API 退出时调用：杀掉常驻出帧 worker（整组），并停掉预取。 */
+export function shutdownStillWorker(): void {
+  prefetchTarget = null;
+  killWorker();
+}

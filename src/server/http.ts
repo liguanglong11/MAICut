@@ -35,7 +35,7 @@ import { TRANSITION_TYPES, setTransition } from '../timeline/transition.js';
 import { applyJCut, applyLCut } from '../timeline/audio-cuts.js';
 import { moveItem } from '../timeline/move.js';
 import { deleteAudio, duplicateAudio, splitAudioAt } from '../timeline/audio-edit.js';
-import { renderDocStill } from './still.js';
+import { renderDocStill, shutdownStillWorker } from './still.js';
 import { computeWaveform } from '../render/waveform.js';
 import { toSrt } from '../text/captions.js';
 import { findCueAt, setBilingualBatch, setCueBilingual } from '../text/bilingual.js';
@@ -1567,4 +1567,12 @@ if (process.argv[1]?.endsWith('http.ts')) {
   server.listen(port, '127.0.0.1', () => {
     console.log(`api listening on http://127.0.0.1:${port}`);
   });
+  // 优雅退出：顺手把 8910 上的出帧 worker 整组杀掉，别留孤儿占端口
+  for (const sig of ['SIGINT', 'SIGTERM'] as const) {
+    process.on(sig, () => {
+      try { shutdownStillWorker(); } catch { /* ignore */ }
+      server.close();
+      process.exit(0);
+    });
+  }
 }
