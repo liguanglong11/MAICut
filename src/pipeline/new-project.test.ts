@@ -24,6 +24,22 @@ const stubTts = async (_text: string, out: string) => {
 };
 
 describe('新建项目', () => {
+  it('文案过长 → 413 SCRIPT_TOO_LONG（不打 TTS）', async () => {
+    const prev = process.env.MAICUT_MAX_SCRIPT_CHARS;
+    process.env.MAICUT_MAX_SCRIPT_CHARS = '10';
+    let called = 0;
+    try {
+      await createProject({ aspect: '9:16', script: '这是一段超过十个字的文案内容。' }, { tts: async (...a: any[]) => { called++; return stubTts(a[0], a[1]); } });
+      throw new Error('应该抛错');
+    } catch (e: any) {
+      expect(e.code).toBe('SCRIPT_TOO_LONG');
+      expect(e.http).toBe(413);
+    } finally {
+      if (prev === undefined) delete process.env.MAICUT_MAX_SCRIPT_CHARS; else process.env.MAICUT_MAX_SCRIPT_CHARS = prev;
+    }
+    expect(called).toBe(0);
+  });
+
   it('文案 → 配音 → 排镜 → 文档', async () => {
     const { entry } = await createProject({ aspect: '9:16', script: '大家好。今天讲三点。第一先看成本。' }, { tts: stubTts });
     const d = entry.doc as any;

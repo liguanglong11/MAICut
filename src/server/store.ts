@@ -405,6 +405,21 @@ export function restoreTrash(trashId: string): { id: string; renamed: boolean } 
   }
 }
 
+/**
+ * 回收站过期清理：删除超过 N 天的条目（默认 30，`MAICUT_TRASH_KEEP_DAYS`；<=0 永不清理）。
+ * 服务启动时跑一次 + 每小时一次（见 http.ts）。
+ */
+export function purgeExpiredTrash(maxAgeDays = Number(process.env.MAICUT_TRASH_KEEP_DAYS ?? 30)): number {
+  if (!(Number.isFinite(maxAgeDays) && maxAgeDays > 0)) return 0;
+  const cutoff = Date.now() - maxAgeDays * 24 * 3600 * 1000;
+  let n = 0;
+  for (const t of listTrash()) {
+    const at = new Date(t.deletedAt).getTime();
+    if (Number.isFinite(at) && at < cutoff && purgeTrash(t.trashId)) n++;
+  }
+  return n;
+}
+
 /** 彻底删除一条回收站记录（不可恢复） */
 export function purgeTrash(trashId: string): boolean {
   if (!isSafeId(trashId)) return false;

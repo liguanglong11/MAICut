@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { __resetStore, createDoc, deleteDoc, getDoc, listTrash, listVersions, purgeTrash, restoreTrash } from './store.js';
+import { __resetStore, createDoc, deleteDoc, getDoc, listTrash, listVersions, purgeExpiredTrash, purgeTrash, restoreTrash } from './store.js';
 import { createApiServer } from './http.js';
 
 const dataDir = mkdtempSync(join(tmpdir(), 'maicut-trash-'));
@@ -75,6 +75,19 @@ describe('回收站（store）', () => {
     const before = listTrash().length;
     deleteDoc(e.id, { trash: false });
     expect(listTrash().length).toBe(before);
+  });
+
+  it('过期条目按 TTL 自动清理（MAICUT_TRASH_KEEP_DAYS，默认 30 天）', () => {
+    __resetStore();
+    const e = createDoc(doc());
+    deleteDoc(e.id);
+    const item = listTrash().find((t) => t.id === e.id)!;
+    const metaFile = join(dataDir, 'trash', item.trashId, 'meta.json');
+    const meta = JSON.parse(readFileSync(metaFile, 'utf8'));
+    meta.deletedAt = new Date(Date.now() - 40 * 86400_000).toISOString();
+    writeFileSync(metaFile, JSON.stringify(meta));
+    expect(purgeExpiredTrash(30)).toBeGreaterThanOrEqual(1);
+    expect(listTrash().some((t) => t.trashId === item.trashId)).toBe(false);
   });
 
   it('purgeTrash 彻底删除；不存在的 id 返回 false', () => {

@@ -15,11 +15,11 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createReadStream, createWriteStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
-import { createDoc, deleteDoc, getDoc, listDocs, listTrash, listVersions, patchDoc, purgeTrash, renameDoc, restoreTrash, fingerprintsOf, type Entry } from './store.js';
+import { createDoc, deleteDoc, getDoc, listDocs, listTrash, listVersions, patchDoc, purgeExpiredTrash, purgeTrash, renameDoc, restoreTrash, fingerprintsOf, type Entry } from './store.js';
 import { checkDocument } from '../compliance/gate.js';
 import { validateDocument } from '../schema/document.js';
 import { serveWeb } from './static.js';
-import { guardRequest } from './guard.js';
+import { guardRequest, tokenConfigured, tokenCookie, tokenFromRequest, tokenMatches } from './guard.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
@@ -200,9 +200,30 @@ export function createApiServer(deps: ApiDeps = {}) {
     // 放在最前面——静态页、/api、/health 一视同仁。
     const denied = guardRequest(req.headers);
     if (denied) return json(res, denied.status, { code: denied.code, error: denied.error });
-    if (req.method === 'OPTIONS') return json(res, 204, {});
     const url = new URL(req.url ?? '/', 'http://localhost');
     const path = url.pathname;
+    if (req.method === 'OPTIONS') return json(res, 204, {});
+
+    // 可选访问令牌：只有设了 MAICUT_TOKEN 才开（默认本机自用不变）。/health 豁免（监控用）。
+    if (tokenConfigured() && path !== '/health') {
+      const got = tokenFromRequest(req.headers, url);
+      if (!got || !tokenMatches(got.token)) {
+        return json(res, 401, {
+          code: 'UNAUTHORIZED',
+          error: '需要访问令牌：x-maicut-token 请求头 / Authorization: Bearer / Cookie maicut_token / ?token=',
+        });
+      }
+      if (got.from === 'query') {
+        // 浏览器带 ?token= 打开 → 种 cookie（HttpOnly）→ 302 去掉 query，别把 token 留在历史/Referer
+        res.setHeader('Set-Cookie', tokenCookie(got.token, String(req.headers['x-forwarded-proto'] ?? '') === 'https'));
+        if (req.method === 'GET' && !path.startsWith('/api/')) {
+          const clean = new URL(url);
+          clean.searchParams.delete('token');
+          res.writeHead(302, { Location: `${clean.pathname}${clean.search}` });
+          return res.end();
+        }
+      }
+    }
 
     try {
       // 我们的编辑器页面（同源托管，避免 CORS）
@@ -1604,6 +1625,9 @@ if (process.argv[1]?.endsWith('http.ts')) {
   server.listen(port, '127.0.0.1', () => {
     console.log(`api listening on http://127.0.0.1:${port}`);
   });
+  // 回收站 TTL：启动清一次，之后每小时一次。过期天数 MAICUT_TRASH_KEEP_DAYS（默认 30；<=0 不清）
+  try { const n = purgeExpiredTrash(); if (n) console.log(`[trash] 清理过期条目 ${n} 条`); } catch { /* ignore */ }
+  setInterval(() => { try { purgeExpiredTrash(); } catch { /* ignore */ } }, 3600_000).unref();
   // 优雅退出：顺手把 8910 上的出帧 worker 整组杀掉，别留孤儿占端口
   for (const sig of ['SIGINT', 'SIGTERM'] as const) {
     process.on(sig, () => {

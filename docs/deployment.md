@@ -32,6 +32,11 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 | `STILL_PREFETCH` / `STILL_PREFETCH_N` | 开 / 2 | 真实帧预取：每次出帧后后台预热后 N 帧（上限 8）；`0` 关闭 |
 | `STILL_MAX_FILES` | 600 | 每个文档最多留多少张缓存帧（按 mtime 淘汰旧版本/旧帧） |
 | `STILL_WORKER_TIMEOUT_MS` | 30000 | 出帧 worker 单次响应超时；超时杀进程组并回退一次性渲染 |
+| `MAICUT_TOKEN` | 空（关） | 设了就要访问令牌：`x-maicut-token` 头 / `Authorization: Bearer` / Cookie `maicut_token` / `?token=`（浏览器打开一次自动种 cookie）；`/health` 豁免 |
+| `MAICUT_ALLOWED_HOSTS` | 空 | Host 白名单（逗号分隔）——默认只认 localhost/127.0.0.1/[::1]，远程/隧道访问必须加 |
+| `MAICUT_MAX_JSON_MB` | 64 | JSON 请求体上限 |
+| `MAICUT_TRASH_KEEP_DAYS` | 30 | 回收站保留天数（启动 + 每小时清理；<=0 不清） |
+| `MAICUT_MAX_SCRIPT_CHARS` | 20000 | `new-project` 文案字数上限（每句都真调 TTS，防打爆额度）；<=0 不限 |
 | `MAICUT_MAX_UPLOAD_MB` | 512 | 视频导入上限 |
 | `MAICUT_MAX_ASSET_MB` | 512 | 素材库上传上限 |
 | `RENDER_CONCURRENCY` | `auto` | `auto` 取 `min(4, 可用核)`；可设 1/2/4 |
@@ -55,6 +60,19 @@ REDIS_TEST_URL=redis://127.0.0.1:6379/15 npm run test:redis
 | `LIPSYNC_PROVIDER` | 有 key 时 videoretalk | `fallback` 可强制静态回退 |
 | `WAN_I2V_MODEL` | `wan2.6-i2v-flash` | 图片动态底片模型 |
 | `LIPSYNC_TIMEOUT_MS` | 10min/长任务预估 | 口型任务超时 |
+
+### 3.1 对外暴露的正确姿势（2026-12-14 安全审计）
+
+默认只监听 `127.0.0.1`，且有来源闸门（Host 白名单 + Origin 同源，见 `docs/安全与健壮性审计-20261214.md`）。
+要经 Tailscale Funnel / 反代远程访问，**两件一起设**：
+
+```bash
+export MAICUT_ALLOWED_HOSTS=fnos-nas-1-2.tail2b10a6.ts.net     # 不然 Host 被 403
+export MAICUT_TOKEN=$(openssl rand -hex 16)                    # 不然任何人拿到地址就能用
+```
+
+首次打开 `https://<host>/?token=<tok>` → 服务端种 HttpOnly cookie 并 302 去掉 query；之后同源 fetch 自动带 cookie。
+脚本调用：`curl -H "x-maicut-token: $MAICUT_TOKEN" …` 或 `?token=`。
 
 ## 4. 渲染档位
 

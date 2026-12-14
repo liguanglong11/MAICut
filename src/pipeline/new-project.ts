@@ -93,6 +93,12 @@ export type AlignFn = (file: string) => Promise<Array<{ w: string; from: number;
 export async function createProject(input: NewProjectInput, deps: { tts?: TtsFn; matchBroll?: BrollMatchFn; align?: AlignFn; motion?: (imageFile: string) => Promise<MotionResult> } = {}): Promise<{ entry: Entry; sentences: string[]; warnings: string[] }> {
   const script = String(input.script ?? '').trim();
   if (!script) throw new Error('文案不能为空');
+  // 文案长度上限：每句都要真调 TTS（按字符计费+串行），别让一个超大 script 打爆额度/内存。
+  // 默认 20000 字（约 50 分钟口播），MAICUT_MAX_SCRIPT_CHARS 可调；<=0 不限。
+  const maxChars = Number(process.env.MAICUT_MAX_SCRIPT_CHARS ?? 20000);
+  if (Number.isFinite(maxChars) && maxChars > 0 && script.length > maxChars) {
+    throw Object.assign(new Error(`文案过长（${script.length} 字），上限 ${maxChars} 字`), { http: 413, code: 'SCRIPT_TOO_LONG' });
+  }
   const texts = splitScript(script);
   if (!texts.length) throw new Error('没有可用的句子');
 

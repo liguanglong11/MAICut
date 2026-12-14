@@ -16,6 +16,7 @@
  *     没有 Origin 的请求（curl / node fetch / 同源导航）放行。
  */
 import type { IncomingHttpHeaders } from 'node:http';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
@@ -74,4 +75,53 @@ export function guardRequest(headers: IncomingHttpHeaders, env: NodeJS.ProcessEn
     return { status: 403, code: 'ORIGIN_NOT_ALLOWED', error: `跨源请求被拒绝：${origin}` };
   }
   return null;
+}
+
+
+/* ── 可选访问令牌（MAICUT_TOKEN） ───────────────────────────────────────
+ * 设了 MAICUT_TOKEN 才生效（不设 = 本机自用，行为不变）。
+ * 三种带法：请求头 `x-maicut-token: <token>`、`Authorization: Bearer <token>`、
+ * Cookie `maicut_token=<token>`（浏览器：打开 `/…?token=<token>` 一次，服务端种 cookie
+ * 并 302 把 token 从地址栏抹掉，之后同源 fetch 自带 cookie）。
+ * 校验用 sha256 + timingSafeEqual，避免按字节比较的时序侧信道。
+ */
+export const TOKEN_COOKIE = 'maicut_token';
+
+export function tokenConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
+  return String(env.MAICUT_TOKEN ?? '').trim().length > 0;
+}
+
+export function tokenMatches(given: string, env: NodeJS.ProcessEnv = process.env): boolean {
+  const expect = String(env.MAICUT_TOKEN ?? '').trim();
+  if (!expect) return true;
+  const a = createHash('sha256').update(String(given ?? '')).digest();
+  const b = createHash('sha256').update(expect).digest();
+  return timingSafeEqual(a, b);
+}
+
+export type TokenCarrier = 'header' | 'bearer' | 'cookie' | 'query';
+
+export function tokenFromRequest(headers: IncomingHttpHeaders, url: URL): { token: string; from: TokenCarrier } | null {
+  const h = headers['x-maicut-token'];
+  if (typeof h === 'string' && h.trim()) return { token: h.trim(), from: 'header' };
+  const auth = headers.authorization;
+  if (typeof auth === 'string' && /^Bearer\s+/i.test(auth)) return { token: auth.replace(/^Bearer\s+/i, '').trim(), from: 'bearer' };
+  const cookie = headers.cookie;
+  if (typeof cookie === 'string') {
+    for (const part of cookie.split(';')) {
+      const i = part.indexOf('=');
+      if (i < 0) continue;
+      if (part.slice(0, i).trim() === TOKEN_COOKIE) {
+        try { return { token: decodeURIComponent(part.slice(i + 1).trim()), from: 'cookie' }; } catch { return { token: part.slice(i + 1).trim(), from: 'cookie' }; }
+      }
+    }
+  }
+  const q = url.searchParams.get('token');
+  if (q) return { token: q, from: 'query' };
+  return null;
+}
+
+/** 种 cookie 用；https 反向代理（x-forwarded-proto=https）时加 Secure。 */
+export function tokenCookie(token: string, secure: boolean, maxAgeDays = 30): string {
+  return `${TOKEN_COOKIE}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeDays * 24 * 3600}${secure ? '; Secure' : ''}`;
 }

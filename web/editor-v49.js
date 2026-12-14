@@ -454,7 +454,7 @@
       const blob = await r.blob(); const url = URL.createObjectURL(blob);
       body.innerHTML = `<img src="${url}" alt="">`; apply.disabled = false; st.textContent = mode === 'pip' ? '确认后转为画中画' : mode === 'still' ? '确认后转为静图推拉' : '确认后写入';
     } catch (e) {
-      body.innerHTML = `<div class="hint" style="padding:20px">预览失败：${e.message}</div>`; st.textContent = '';
+      const errBox = document.createElement('div'); errBox.className = 'hint'; errBox.style.padding = '20px'; errBox.textContent = `预览失败：${e.message}`; body.replaceChildren(errBox); st.textContent = '';
     }
   }
   document.querySelector('#brollModalClose')?.addEventListener('click', () => { document.querySelector('#brollModal').hidden = true; pendingBroll = null; pendingBrollMode = ''; });
