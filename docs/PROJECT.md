@@ -358,6 +358,7 @@
 | 2026-12-14 | **迁 Mac：渲染链路跨平台**：`src/render/browser.ts` 统一解析 Chrome（env→Remotion 自管→老目录→系统 Chrome），替换 8 个脚本写死的 linux64 路径；`still-server`/`render-still`/`render-pilot` 不再传不存在的路径（编辑器真实帧修复） | Mac 可渲可预览 |
 | 2026-12-14 | **迁 Mac：出片归档目录**：`defaultOutputDir()` 按平台/挂载选目录（NAS→`/host/…`，macOS→`~/Movies/MAICUT导出`，其他→`build/export`），不可写只丢归档不算失败 | 出片不再 EACCES |
 | 2026-12-14 | **doctor 跨平台**：浏览器/字体检查；缺 key 降为 ⚠；`/api/system` 带 `chrome`/`fonts`；设置页显示「提醒」 | 换机自检不再误报 |
+| 2026-12-14 | **渲染证据（Mac）**：[540P 成片帧](screenshots/mac-m1-card-540p-20261214.png)、[编辑器 0.4x 预览帧](screenshots/mac-m1-preview-api-20261214.png) | 换机验收留证 |
 | 2026-12-14 | **P5 Mac M1 性能复测**：3s 卡片 1080P 15.4s（NAS 27.5s）、3s 视频口播 1080P 38.2s（NAS 257s）；`scripts/smoke-render.ts` 固定 540P 体检；`npm run typecheck` 覆盖 `remotion/` | 性能基线换锚 |
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
