@@ -1,6 +1,7 @@
 import { ensureBundle } from './bundle-cache.js';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { join, resolve } from 'node:path';
+import { chromeArg } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const argv = process.argv.slice(2);
@@ -15,6 +16,6 @@ const composition = await selectComposition({ serveUrl, id, inputProps: {} });
 await renderStill({
   composition, serveUrl, frame: 30, output: resolve(out), inputProps: {},
   chromiumOptions: { gl: 'swangle' },
-  browserExecutable: join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell'),
+  ...chromeArg(ROOT),
 } as any);
 console.log('pilot ->', out);

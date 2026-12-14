@@ -4,11 +4,11 @@
 
 ## 1. 依赖
 
-- Node.js **20+**（当前验证 22.23.5）
+- Node.js **20+**（Linux 验证 22.23.5；Mac 验证 20.19.5 + pnpm 12.29）
 - pnpm（`pnpm install`）
-- `bin/ffmpeg` + `bin/ffprobe`（仓库自带；其他机器可放同路径）
-- Remotion 浏览器：`remotion/.browser/.../chrome-headless-shell`（首次渲染由 Remotion 下载/复用）
-- 阿里云百炼 API Key（`DASHSCOPE_API_KEY` 或 `.env.local` 的 `API_KEY=`）
+- `bin/ffmpeg` + `bin/ffprobe`（仓库自带；其他机器可放同路径，或做成指向本机 ffmpeg 的软链——Mac 上就是这么做的）
+- Remotion 浏览器：**不用手动装**。找不到就交给 Remotion 自动下载到 `node_modules/.remotion/chrome-headless-shell/<平台-架构>/`（约 171MB）。想用指定浏览器时设 `MAICUT_CHROME` / `CHROME_PATH`
+- 阿里云百炼 API Key（`DASHSCOPE_API_KEY` 或 `.env.local` 的 `API_KEY=`）——没有也能渲染/编辑，只有 TTS/ASR/i2v/口型不可用
 
 ## 2. 安装与启动
 
@@ -26,6 +26,9 @@ npm run serve:api       # 8902；编辑器 http://127.0.0.1:8902/
 |---|---|---|
 | `DASHSCOPE_API_KEY` / `.env.local: API_KEY` | — | ASR/TTS/LLM/VideoRetalk/万相 |
 | `MAICUT_DATA` | `<repo>/data` | 文档、历史、资产目录 |
+| `MAICUT_OUTPUT_DIR` | 有 `/host` → `/host/剪辑素材/生成视频素材`；macOS → `~/Movies/MAICUT导出`；其他 → `build/export` | 出片归档目录（不可写只丢归档，不影响出片） |
+| `MAICUT_CHROME` / `CHROME_PATH` | 空 | 指定 Chrome/Headless Shell；空=自动找（Remotion 自管 → 老目录 → 系统 Chrome → 自动下载） |
+| `MAICUT_NAS_BROLL_ROOT` | `/host/longvideo` | B-roll 素材本地路径前缀 |
 | `MAICUT_MAX_UPLOAD_MB` | 512 | 视频导入上限 |
 | `MAICUT_MAX_ASSET_MB` | 512 | 素材库上传上限 |
 | `RENDER_CONCURRENCY` | `auto` | `auto` 取 `min(4, 可用核)`；可设 1/2/4 |
@@ -54,9 +57,10 @@ REDIS_TEST_URL=redis://127.0.0.1:6379/15 npm run test:redis
 
 `POST /api/render { quality: '720p' | '1080p' }`；UI「出片」旁可选。
 
-- 数字人 i2v 源为 720P：推荐 **720p**（当前 1.5 核容器 3s 视频镜 179s vs 1080P 257s）。
-- 当前开发容器：cgroup 1.5 核，Remotion 最大并发 1。
-- 8 核机器：`RENDER_CONCURRENCY=auto` 会自动到 4；建议先用 720P 跑基准，再试 1080P。
+- 数字人 i2v 源为 720P：推荐 **720p**。
+- **Mac M1（8 核 / 8GB）实测**：3s 卡片 1080P 15.4s；3s 视频口播 1080P 并发 1→47.3s、并发 4→38.2s；540P 约 24s。视频镜头并发 4 有 ~20% 收益，纯卡片没有。
+- `RENDER_CONCURRENCY=auto` → `min(4, 可用核)`；8 核机器自动 4，1.5 核容器自动 1。
+- 换机后先跑 `npm run smoke`（固定 4 镜 / 540P，输出「秒/帧」），数字可直接和前一台比。
 - 冷渲染慢是 CPU/软件 GL 限制；改一镜后走缓存，无改动重渲接近拼装耗时。
 
 ## 5. 备份与恢复
@@ -97,10 +101,23 @@ WantedBy=multi-user.target
 
 对外暴露时加反向代理与 token/鉴权；当前默认仅监听 `127.0.0.1`。
 
-## 7. 换机检查清单
+## 7. macOS（2026-12-14 迁机记录）
 
-1. `npm run doctor` 全绿
+1. **ffmpeg**：`bin/ffmpeg`、`bin/ffprobe` 改成指向 `~/.local/bin/ffmpeg` 的软链即可（Linux 二进制已从 git 移除，别再 `git checkout -- .` 把它们还原回来）。
+2. **Chrome**：不用装。首次渲染 Remotion 自动下载到 `node_modules/.remotion/chrome-headless-shell/mac-arm64/…`；
+   想指定就 `export MAICUT_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`。
+3. **启动**：`npm run serve:api`（8902）与出帧 worker（8910）都跑在 127.0.0.1；没有 systemd，需要常驻就用 `launchd` 或 `nohup`。
+4. **数据**：`data/` 和 `remotion/public/assets/fonts/` 是 NAS 侧数据，不带在 git 里。没拷过来的话：
+   - 能渲卡片、能编辑，但**花字/字幕的字体选择会回退系统字体**（doctor 报 `⚠ fonts`）；
+   - **B-roll 匹配、配乐库**要连素材服务（`127.0.0.1:8899`）或用 `MAICUT_NAS_BROLL_ROOT` 指本地目录。
+5. **出片归档**：默认 `~/Movies/MAICUT导出`；要落 NAS 就 `MAICUT_OUTPUT_DIR=/host/…` 或挂载 `/host`。
+6. **验收**：`npm run doctor`（⚠ 项看清原因）→ `npm run smoke`（540P 秒/帧）→ 编辑器点一帧真实预览（走 8910）。
+
+## 8. 换机检查清单
+
+1. `npm run doctor` 无 ✗（⚠ 要看清是字体/key/浏览器中的哪一项）
 2. `npm run serve:api` → `/health`、`/api/system`
-3. 新建 3s 卡片 → 出片，确认 Chrome/ffmpeg
-4. 新建图片数字人 → i2v → 口型（需 Wan/VideoRetalk 额度）
-5. `npm run backup` 可生成/解压
+3. `npm run smoke` → 出片且秒/帧合理；编辑器真实帧能出（API 8902 / 出帧 worker 8910）
+4. 新建 3s 卡片 → 出片，确认 Chrome/ffmpeg/归档目录
+5. 新建图片数字人 → i2v → 口型（需 Wan/VideoRetalk 额度）
+6. `npm run backup` 可生成/解压

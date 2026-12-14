@@ -1,6 +1,6 @@
 # MAICUT · 开发总纲（唯一入口）
 
-> **最后更新：2026-12-04**　｜　**当前阶段：P1/P2/P4/P6/P7 完成 · P10 本地链路通**（口播/导出/编辑/对话/质感/数字人回流）　｜　维护人：lead
+> **最后更新：2026-12-14**　｜　**当前阶段：已迁 Mac M1 并跑通渲染链路**（P1/P2/P3/P4/P6/P7 完成 · P5 性能改锚 M1 · 数据回迁待办）　｜　维护人：lead
 >
 > 新会话 / 新 Agent / 隔天回来：**只读这一个文件就能继续开发。**
 > 读完直接看【6. 下一步】开始干活，干完回来更新本文件。
@@ -238,9 +238,9 @@
 
 语音 / 文案 / 素材视频 / 数字人：每条 = adapter + 入口页，不动编辑器。
 
-### P5 · 渲染性能与部署（2026-12-04）　状态：◐ 缓做，待目标设备
+### P5 · 渲染性能与部署　状态：◐ 已迁 Mac M1 复测
 
-容器 cgroup 仅 **1.5 核**，Remotion 判定最大并发 1。实测 1080×1920 单镜：
+**NAS 容器（cgroup 1.5 核，2026-12-04 基线）**，1080×1920 单镜：
 
 | 场景 | 耗时 |
 |---|---|
@@ -250,12 +250,26 @@
 | 1s 视频口播 1080P | 60–72s（解码线程 1） |
 | 帧序列快路径 3s | 189s（-26%，JPEG，可选） |
 
-- 并行/多线程无收益：cgroup 限 1.5 核，`concurrency>1` 直接报错；`offthreadVideoThreads=1` 最优。
-- 新增：**720P 出片档**（`quality:'720p'`，UI「出片」旁选择），裁剪/缩放后 720×1280；数字人 720P 源推荐。
-- 新增：`RENDER_FRAME_SEQ=1` 可选帧序列快路径（默认关，避免 JPEG 画质损失）。
-- 结论：13.7s 1080P 冷渲染约 14 分钟的主因是 **1.5 核 + 软件 GL 视频解码**；初始全片仍应走增量缓存，长片建议 8 核/GPU。
-- 部署：`npm run doctor` 自检（node/ffmpeg/chrome/data/key/磁盘）、`/api/system`、`npm run backup`（含 manifest）；换机指南见 [deployment.md](deployment.md)。
-- 并发：`RENDER_CONCURRENCY=auto` → `min(4, 可用核)`；当前容器自动 1，8 核自动 4。
+**Mac M1（8 核 / 8GB / macOS 27，2026-12-14 复测，`scripts/smoke-render.ts` + 同口径单镜）**：
+
+| 场景 | 耗时 | 对比 NAS |
+|---|---|---|
+| 3s 纯卡片 1080P | 15.4s | 1.8× 快 |
+| 3s 视频口播 1080P 并发 1 | 47.3s | 5.4× 快 |
+| 3s 视频口播 1080P 并发 4 | **38.2s** | 6.7× 快 |
+| 3s 视频口播 540P 并发 1 / 4 | 25.1s / 23.5s | — |
+| 4 镜卡片 540P（300 帧） | 43.8–66.6s（0.15–0.22 s/帧） | — |
+| 常驻出帧 still-server（540P 首帧） | 4.5s | — |
+
+- **并发**：视频镜头 `concurrency=4` 有 ~20% 收益（解码线程分散到多核）；纯卡片无收益（单镜帧数少，浏览器启动占大头）。默认 `auto=min(4, 可用核)` 保留。
+- **瓶颈换人了**：NAS 是 1.5 核 + 软件 GL；Mac 是 **8GB 内存**（复测时 free 仅 0.1GB，多浏览器并发有明显内存压力）。1080P 长片建议 16GB+。
+- 原有档位保留：`quality:'720p'/'540p'`（540P 是当前验收默认）、`RENDER_FRAME_SEQ=1` 帧序列快路径、`RENDER_VIDEO_THREADS`。
+- **macOS 适配（2026-12-14）**：
+  - Chrome 路径不再写死 `remotion/.browser/chrome-headless-shell-linux64`（Mac 上必崩，`still-server`/`render-still`/`render-pilot` 直接抛路径不存在 → 编辑器真实帧全黑）。统一 `src/render/browser.ts`：`MAICUT_CHROME`/`CHROME_PATH` → Remotion 自管下载（`node_modules/.remotion/chrome-headless-shell/<平台-架构>/`）→ 老目录 → 系统 Chrome；找不到返回 null 交给 Remotion 自动下载。
+  - 出片归档目录不再是 `/host/剪辑素材/生成视频素材`：`MAICUT_OUTPUT_DIR` → 有 `/host` 用 NAS → macOS 落 `~/Movies/MAICUT导出` → 其他 `build/export`；目录不可写只丢归档，不算出片失败。
+  - `npm run doctor` 跨平台：浏览器检查走同一套解析（未下载只 ⚠ 提醒，不算失败），新增 `fonts` 检查；缺 `DASHSCOPE_API_KEY` 降为 ⚠（纯渲染/编辑不受影响）。
+  - `npm run typecheck` 现在连 `remotion/` 一起查（Mac 上那两个渲染脚本的错就属于「根目录 tsc 看不到」的那类）。
+- 部署：`npm run doctor` 自检（node/ffmpeg/chrome/fonts/data/key/磁盘）、`/api/system`、`npm run backup`（含 manifest）；换机指南见 [deployment.md](deployment.md)。
 
 ### P5 · 质量闭环（持续）　状态：☐
 
@@ -321,18 +335,19 @@
 
 > 执行计划见 **[开发计划.md](开发计划.md)**（唯一权威路线）；竞品对标见 **[对标-剪映-chatcut.md](对标-剪映-chatcut.md)**。本节只保留状态摘要。
 
-**当前状态（2026-12-04）**：P1 口播线通；P2 增量渲染 + 剪映原始段 + FCP7 XML；P4 编辑体验；P3 编辑台可用；P6 对话式编辑；P7 质感层（Look/Mask、导出烘焙、QC）；**P8 ingest 增强**（音频降噪/响度、vidstab 防抖、provenance）；**P10 数字人**（VideoRetalk 真实通；选择性口型模板：片头/片尾逐镜生成+缓存；全片 3min 约 31min）；字幕、工程管理、批量出片、任务取消均已落地；**391 测试全绿 + Redis 集成 2 条（需 REDIS_TEST_URL）**。
+**当前状态（2026-12-14，Mac M1）**：代码已从 NAS 搬 Mac 并跑通——`447 测试全绿`、根目录 + `remotion/` 双向 tsc 通过、真实渲染/单帧预览/API 出片/doctor 全部实测。P1 口播线、P2 增量渲染 + 剪映原始段 + FCP7、P3 编辑台、P4 编辑体验、P6 对话式编辑、P7 质感层、P8 ingest 增强、P10 数字人（选择性模板）均已在册；P5 性能表补 Mac 实测。
 
 **下一阶段（按优先级）**：
-1. **P10 全片 3 分钟**：VideoRetalk 10.5×实时串行，3min≈31min → 换 HeyGen/Sync；选择性模板已覆盖短口播刚需
-2. **P3 评测与质量**：B-roll 标注校准 + 视频评测基线
-3. **P8 画质/音质增强**：ingest 预处理（本地 ffmpeg 优先）
-4. **P5 性能与部署**：暂缓，待目标设备上复测
+1. **数据回迁（Mac 侧缺口，需要用户动手）**：`data/`（文档/资产）、`remotion/public/assets/fonts`（38 个字体，缺了回退系统字体）、B-roll 素材服务（8899）与 `/host/longvideo` 索引都还在 NAS。现在 Mac 上能渲卡片、能编辑，但**字体选择/花字、B-roll 匹配、配乐库不可用**。医生已改为 ⚠ 提醒（`npm run doctor` 的 `fonts` 项）。
+2. **P10 全片 3 分钟**：VideoRetalk 10.5×实时串行 3min≈31min → 换 HeyGen/Sync；需厂商 key/额度。
+3. **P3 评测与质量**：B-roll 人工标注 + 视频评测基线（等样片/标注）。
+4. **P8 画质/音质增强**：仅剩超分（需 GPU）。
+5. **P5 长片性能**：M1 8GB 是现在的新瓶颈；1080P 长片建议 16GB+ 或继续走 540P/分段。
 
 
 **渲染验收约定（2026-12-06 起）**：默认 **540P / 30fps**；720P 长片不再作为默认验收路径。需要 720P/1080P 时必须由用户明确要求。
 
-**被外部卡住**：评测基准集（等样片）、B-roll 人工标注、真实口播素材、8 核渲染机。
+**被外部卡住**：Mac 侧 `data/`+字体库+素材服务回迁（用户拷贝）、评测基准集（等样片）、B-roll 人工标注、厂商 key/额度（P10）。
 
 ---
 
@@ -340,6 +355,10 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-14 | **迁 Mac：渲染链路跨平台**：`src/render/browser.ts` 统一解析 Chrome（env→Remotion 自管→老目录→系统 Chrome），替换 8 个脚本写死的 linux64 路径；`still-server`/`render-still`/`render-pilot` 不再传不存在的路径（编辑器真实帧修复） | Mac 可渲可预览 |
+| 2026-12-14 | **迁 Mac：出片归档目录**：`defaultOutputDir()` 按平台/挂载选目录（NAS→`/host/…`，macOS→`~/Movies/MAICUT导出`，其他→`build/export`），不可写只丢归档不算失败 | 出片不再 EACCES |
+| 2026-12-14 | **doctor 跨平台**：浏览器/字体检查；缺 key 降为 ⚠；`/api/system` 带 `chrome`/`fonts`；设置页显示「提醒」 | 换机自检不再误报 |
+| 2026-12-14 | **P5 Mac M1 性能复测**：3s 卡片 1080P 15.4s（NAS 27.5s）、3s 视频口播 1080P 38.2s（NAS 257s）；`scripts/smoke-render.ts` 固定 540P 体检；`npm run typecheck` 覆盖 `remotion/` | 性能基线换锚 |
 | 2026-12-06 | **字幕字体/字号接线**：渲染器按 `Cue.style.font` 映射字体族；编辑器字体选择与小/中/大 chips 写入当前句 style | 字体/字号从展示变真实 |
 | 2026-12-06 | **恢复原生 Reveal/Timeline 等**：Card2 只留 bigword/title/slide；reveal/timeline 不再退化成 list_line | 镜型语义修正 |
 | 2026-12-06 | **540P风格版中止**：cinematic+运动+转场，27min仅1/8段；纯字体版仍可交付 | 效果叠加过慢 |

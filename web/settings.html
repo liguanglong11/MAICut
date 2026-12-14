@@ -56,7 +56,11 @@ $('#reset').onclick = () => { localStorage.removeItem('maicut.prefs'); localStor
 applyPrefs(loadPrefs());
 fetch('/api/system').then((r) => r.json()).then((s) => {
   $('#sysAt').textContent = '刚刚';
-  const checks = (s.checks || []).map((c) => `<div class="sys-row"><span>${c.name}</span><b class="${c.ok ? 'ok' : 'bad'}">${c.ok ? '正常' : '异常'} · ${c.detail || ''}</b></div>`).join('');
+  const checks = (s.checks || []).map((c) => {
+    const state = !c.ok ? 'bad' : (c.warn ? 'warn' : 'ok');
+    const label = !c.ok ? '异常' : (c.warn ? '提醒' : '正常');
+    return `<div class="sys-row"><span>${c.name}</span><b class="${state}">${label} · ${c.detail || ''}</b></div>`;
+  }).join('');
   $('#sys').innerHTML = `<div class="sys-row"><span>Node</span><b>${s.node}</b></div><div class="sys-row"><span>CPU</span><b>${s.cpu?.cores ?? '-'} 核</b></div><div class="sys-row"><span>内存</span><b>${s.memory?.freeGB ?? '-'} / ${s.memory?.totalGB ?? '-'} GB</b></div><div class="sys-row"><span>磁盘</span><b>${s.disk?.freeGB ?? '-'} GB 可用</b></div>${checks}`;
   $('#dataDir').textContent = s.dataDir || '—';
   $('#renderInfo').textContent = `${s.render?.concurrency || '-'} · ${s.render?.x264Preset || '-'}`;

@@ -13,11 +13,12 @@ import { execFileSync } from 'node:child_process';
 import { loudnorm } from '../../src/media/loudnorm.js';
 import { bakeLook } from '../../src/media/look-bake.js';
 import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
 const BUNDLE = join(ROOT, 'remotion/.bundle');
-const CHROME = join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell');
+const CHROME = resolveChrome({ root: ROOT }).path;
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
 function arg(n: string, d?: string) { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : d; }
 
@@ -38,7 +39,7 @@ async function main() {
   if (copied) console.log(`assets: ${copied} 个文件同步到 public`);
   const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
   const inputProps = { doc };
-  const browserExecutable = existsSync(CHROME) ? CHROME : null;
+  const browserExecutable = CHROME;
   const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, ...(browserExecutable ? { browserExecutable } : {}) });
   const total = composition.durationInFrames;
   console.log(`composition: ${composition.width}x${composition.height} @${composition.fps}fps ${total} 帧；segment=${segFrames}`);

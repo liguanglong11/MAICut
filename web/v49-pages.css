@@ -137,6 +137,7 @@ body.v49-page .page>.sub{margin:0 0 16px;color:var(--tx3);font-size:12.5px}
 .v49-page .sys-row:last-child{border-bottom:0}
 .v49-page .sys-row b{color:var(--tx2);font-weight:400;text-align:right;word-break:break-all}
 .v49-page .sys-row b.ok{color:var(--grn)}
+.v49-page .sys-row b.warn{color:#E0A33E}
 .v49-page .sys-row b.bad{color:var(--risk)}
 /* Look / 蒙版 */
 .v49-page .look-grid{display:flex;flex-direction:column;gap:0;margin-bottom:2px}

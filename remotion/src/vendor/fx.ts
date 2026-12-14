@@ -109,7 +109,7 @@ export function buildTimeline(cfg: any) {
      注意 ovs 归零后 frames 不用再补出场段（下面 frames 的 +ovs[i+1] 自然是 0），
      总时长 = 各镜时长之和，音画同步不受影响。 */
   const cutOnly = !!(cfg.structure && cfg.structure.transitionPolicy === 'cut-only');
-  const base = shots.map((s: any) => Math.max(1, Math.round(durOf(s) * fps)));
+  const base: number[] = shots.map((s: any) => Math.max(1, Math.round(durOf(s) * fps)));
   const types: string[] = [];
   const ovs: number[] = [];
   for (let i = 0; i < shots.length; i++) {
@@ -476,4 +476,3 @@ export const fxRotateIn = (frame: number, fps: number, opts?: any): CSSPropertie
     transform: 'rotate(' + deg(r) + ') scale(' + s.toFixed(4) + ')',
   } as CSSProperties;
 };
-

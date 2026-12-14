@@ -12,11 +12,11 @@ import { existsSync, readFileSync, rmSync, mkdirSync, cpSync, renameSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { loudnorm } from '../../src/media/loudnorm.js';
 import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { chromeSummary, resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
 const BUNDLE = join(ROOT, 'remotion/.bundle');
-const CHROME = join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell');
 
 function arg(name: string, def?: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -50,7 +50,8 @@ const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : doc
   const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
 
   const inputProps = { doc };
-  const browserExecutable = existsSync(CHROME) ? CHROME : null;
+  const browserExecutable = resolveChrome({ root: ROOT }).path;
+  console.log(`chrome: ${chromeSummary(ROOT)}`);
   const composition = await selectComposition({
     serveUrl,
     id: 'Film',

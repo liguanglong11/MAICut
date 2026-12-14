@@ -3,6 +3,7 @@ import { renderStill, selectComposition } from '@remotion/renderer';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { chromeArg } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const argv = process.argv.slice(2);
@@ -27,6 +28,6 @@ const composition = await selectComposition({ serveUrl, id: 'Film', inputProps: 
 await renderStill({
   composition, serveUrl, frame, output: resolve(out), inputProps: { doc }, scale,
   chromiumOptions: { gl: 'swangle' },
-  browserExecutable: join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell'),
+  ...chromeArg(ROOT),
 } as any);
 console.log('still ->', out);

@@ -2,10 +2,11 @@
  * 部署自检：机器能力 / 依赖 / 数据目录 / 密钥状态（不返回值）。
  * 用于本地 doctor 与 /api/system；未来换设备先看这里。
  */
-import { existsSync, readFileSync, statfsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statfsSync } from 'node:fs';
 import { availableParallelism, cpus, freemem, platform, arch, totalmem } from 'node:os';
 import { join, resolve } from 'node:path';
 import { dataRoot } from '../assets/store.js';
+import { resolveChrome } from '../render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 
@@ -24,6 +25,18 @@ function keyConfigured(): boolean {
   try { return /^API_KEY=.+/m.test(readFileSync(join(ROOT, '.env.local'), 'utf8')); } catch { return false; }
 }
 
+/** 字体库：remotion/public/assets/fonts 下真实字体文件数（NAS 上 38 个；新机默认 0，回退系统字体）。 */
+function fontCount(): number {
+  const dir = join(ROOT, 'remotion/public/assets/fonts');
+  try {
+    return readdirSync(dir).filter((f) => /\.(otf|ttf|ttc)$/i.test(f)).length;
+  } catch {
+    return 0;
+  }
+}
+
+type Check = { name: string; ok: boolean; detail: string; warn?: boolean };
+
 export type SystemInfo = ReturnType<typeof systemInfo>;
 
 export function systemInfo() {
@@ -38,13 +51,34 @@ export function systemInfo() {
     disk = { freeGB: +(s.bavail * s.bsize / 1e9).toFixed(1), totalGB: +(s.blocks * s.bsize / 1e9).toFixed(1) };
   } catch { /* 非 POSIX/无权限 */ }
   const nodeMajor = Number(process.versions.node.split('.')[0]);
-  const checks = [
+  const chrome = resolveChrome({ root: ROOT });
+  const fonts = fontCount();
+  const checks: Check[] = [
     { name: 'node', ok: nodeMajor >= 20, detail: process.version },
     { name: 'ffmpeg', ok: existsSync(join(ROOT, 'bin/ffmpeg')), detail: 'bin/ffmpeg' },
     { name: 'ffprobe', ok: existsSync(join(ROOT, 'bin/ffprobe')), detail: 'bin/ffprobe' },
-    { name: 'remotion-browser', ok: existsSync(join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell')), detail: 'remotion/.browser' },
+    // 没下浏览器不算错：首次渲染 Remotion 会自己下载（约 171MB），只是要等
+    {
+      name: 'remotion-browser',
+      ok: true,
+      warn: chrome.path == null,
+      detail: chrome.path ? `${chrome.source} · ${chrome.path}` : chrome.detail,
+    },
+    // 字体缺失只会回退系统字体（不致命），但花字/字幕的字体选择会失效
+    {
+      name: 'fonts',
+      ok: true,
+      warn: fonts === 0,
+      detail: fonts ? `${fonts} 个字体文件` : '0 个（回退系统字体；拷 remotion/public/assets/fonts 或跑 scripts/install-fonts.sh）',
+    },
     { name: 'data-dir', ok: existsSync(dataRoot()), detail: dataRoot() },
-    { name: 'dashscope-key', ok: keyConfigured(), detail: keyConfigured() ? 'configured' : 'missing（TTS/ASR/i2v/口型不可用）' },
+    // 没 key 不判死：纯渲染/编辑照常，只有 TTS/ASR/i2v/口型在调用时才报错
+    {
+      name: 'dashscope-key',
+      ok: true,
+      warn: !keyConfigured(),
+      detail: keyConfigured() ? 'configured' : 'missing（TTS/ASR/i2v/口型不可用；纯渲染/编辑不受影响）',
+    },
     { name: 'disk', ok: disk.freeGB == null || disk.freeGB >= 2, detail: disk.freeGB == null ? 'unknown' : `${disk.freeGB}GB free` },
   ];
   return {
@@ -53,6 +87,8 @@ export function systemInfo() {
     cpu: { cores, available, cgroupQuotaCores: cpu.quotaCores, cgroupRaw: cpu.raw },
     memory: { totalGB: +(memTotal / 1e9).toFixed(1), freeGB: +(memFree / 1e9).toFixed(1) },
     disk,
+    chrome: { path: chrome.path, source: chrome.source },
+    fonts,
     checks,
     render: {
       concurrency: process.env.RENDER_CONCURRENCY ?? 'auto',

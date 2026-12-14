@@ -5,8 +5,11 @@
   "version": "0.0.1",
   "description": "AI 编排 + 确定性渲染 + 时间轴编辑的视频生产工具",
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p remotion/tsconfig.json",
+    "typecheck:app": "tsc --noEmit",
+    "typecheck:remotion": "tsc --noEmit -p remotion/tsconfig.json",
     "test": "vitest run",
+    "smoke": "tsx scripts/smoke-render.ts",
     "frames:record": "tsx scripts/frame-regression.ts --record",
     "frames:check": "tsx scripts/frame-regression.ts --check",
     "frames:selftest": "tsx scripts/frame-regression.ts --selftest",

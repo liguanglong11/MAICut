@@ -14,6 +14,7 @@ import { openBrowser, renderMedia, selectComposition } from '@remotion/renderer'
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -21,7 +22,8 @@ const BUNDLE_DIR = join(ROOT, 'remotion/.bundle');
 const OUT = join(ROOT, 'frames/slice');
 const FFMPEG = join(ROOT, 'bin/ffmpeg');
 const FPS = 30;
-const CHROME = join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell');
+const CHROME = resolveChrome({ root: ROOT }).path;
+const chromeOpt = CHROME ? { browserExecutable: CHROME } : {};
 
 type ClipSpec = { title: string; sub?: string; durationInFrames: number };
 
@@ -78,12 +80,12 @@ async function getBundle(): Promise<string> {
 async function renderClip(serveUrl: string, browser: any, clip: ClipSpec, out: string, index = 0): Promise<number> {
   const t0 = Date.now();
   const inputProps = { item: toItem(clip, index) };
-  const composition = await selectComposition({ serveUrl, id: 'ClipItem', inputProps, browserExecutable: CHROME });
+  const composition = await selectComposition({ serveUrl, id: 'ClipItem', inputProps, ...chromeOpt });
   await renderMedia({
     composition, serveUrl, codec: 'h264',
     pixelFormat: 'yuv420p', colorSpace: 'bt709',
     outputLocation: out, inputProps,
-    browserExecutable: CHROME, chromiumOptions: { gl: 'swangle' }, muted: true, puppeteerInstance: browser,
+    ...chromeOpt, chromiumOptions: { gl: 'swangle' }, muted: true, puppeteerInstance: browser,
   });
   return Date.now() - t0;
 }
@@ -91,12 +93,12 @@ async function renderClip(serveUrl: string, browser: any, clip: ClipSpec, out: s
 async function renderFilm(serveUrl: string, browser: any, list: ClipSpec[], out: string): Promise<number> {
   const t0 = Date.now();
   const inputProps = { doc: toDoc(list) };
-  const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, browserExecutable: CHROME });
+  const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, ...chromeOpt });
   await renderMedia({
     composition, serveUrl, codec: 'h264',
     pixelFormat: 'yuv420p', colorSpace: 'bt709',
     outputLocation: out, inputProps,
-    browserExecutable: CHROME, chromiumOptions: { gl: 'swangle' }, muted: true, puppeteerInstance: browser,
+    ...chromeOpt, chromiumOptions: { gl: 'swangle' }, muted: true, puppeteerInstance: browser,
   });
   return Date.now() - t0;
 }
@@ -131,7 +133,7 @@ async function main() {
   // 复用同一个浏览器：每次 renderMedia 新起 Chrome 要付 ~4-5s 固定开销（6 镜实测 7.1s/镜）
   const reuse = process.argv.includes('--reuse');
   const browser = reuse
-    ? await openBrowser('chrome', { browserExecutable: CHROME, chromiumOptions: { gl: 'swangle' } } as any)
+    ? await openBrowser('chrome', { ...chromeOpt, chromiumOptions: { gl: 'swangle' } } as any)
     : undefined;
   const base = clips();
 

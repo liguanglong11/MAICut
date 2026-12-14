@@ -28,11 +28,11 @@ import { relayoutByTransitions } from '../../src/timeline/overlap.js';
 import { assembleWithTransitions } from '../../src/render/assemble.js';
 import { audioFilter, planAudioMix } from '../../src/render/audio-mix.js';
 import { stripCaptions } from '../../src/text/captions.js';
+import { chromeSummary, resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
 const BUNDLE = join(ROOT, 'remotion/.bundle');
-const CHROME = join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell');
 const FFMPEG = join(ROOT, 'bin/ffmpeg');
 
 function arg(name: string, def?: string): string | undefined {
@@ -93,7 +93,7 @@ async function main() {
   const frameWidth = Number(process.env.RENDER_FRAME_WIDTH ?? 0) || Math.round(width * scale);
   const frameHeight = Number(process.env.RENDER_FRAME_HEIGHT ?? 0) || Math.round(height * scale);
   const offthreadVideoThreads = Number(process.env.RENDER_VIDEO_THREADS ?? 1) || undefined;
-  console.log(`render config: concurrency=${concurrency ?? 'auto'} threads=${offthreadVideoThreads ?? 1} preset=${x264Preset} scale=${scale} frameSeq=${process.env.RENDER_FRAME_SEQ === '1'}`);
+  console.log(`render config: concurrency=${concurrency ?? 'auto'} threads=${offthreadVideoThreads ?? 1} preset=${x264Preset} scale=${scale} frameSeq=${process.env.RENDER_FRAME_SEQ === '1'} chrome=${chromeSummary(ROOT)}`);
   const offthreadVideoCacheSizeInBytes = Number(process.env.RENDER_VIDEO_CACHE_MB ?? 0) ? Number(process.env.RENDER_VIDEO_CACHE_MB) * 1024 * 1024 : undefined;
 
   if (missing.length) {
@@ -111,7 +111,7 @@ async function main() {
       if (fs) { frameFor.set(p.shot.id, fs); console.log(`  frames ${p.shot.id} ${fs.count} 张 ${(fs.extractedMs / 1000).toFixed(1)}s`); }
     }
     const { serveUrl } = await ensureBundle({ entryPoint: ENTRY, outDir: BUNDLE, publicDir });
-    const browserExecutable = existsSync(CHROME) ? CHROME : null;
+    const browserExecutable = resolveChrome({ root: ROOT }).path;
     const reuseBrowser = process.argv.includes('--reuse');
     const browser = reuseBrowser
       ? await openBrowser('chrome', { ...(browserExecutable ? { browserExecutable } : {}), chromiumOptions: { gl: 'swangle' } } as any)

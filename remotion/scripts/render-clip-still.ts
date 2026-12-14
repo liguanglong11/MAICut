@@ -15,6 +15,7 @@ import { existsSync } from 'node:fs';
 import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { existsSync as exists } from 'node:fs';
+import { resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ENTRY = join(ROOT, 'remotion/src/index.ts');
@@ -44,9 +45,8 @@ async function main() {
   const frame = Number(arg('frame', '30'));
   const chrome =
     arg('chrome') ??
-    process.env.CHROME_PATH ??
-    join(ROOT, 'remotion/.browser/chrome-headless-shell-linux64/chrome-headless-shell');
-  const browserExecutable = exists(chrome) ? chrome : null;
+    resolveChrome({ root: ROOT }).path;
+  const browserExecutable = chrome && exists(chrome) ? chrome : null;
   const text = arg('text', '这是第一张基线帧')!;
 
   const composition = await selectComposition({
