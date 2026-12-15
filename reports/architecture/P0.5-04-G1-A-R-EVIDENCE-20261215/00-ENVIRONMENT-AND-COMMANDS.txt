@@ -1,0 +1,16 @@
+== environment ==
+2026-12-15 22:08:09 CST
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Darwin 27.0.0 arm64
+v20.19.5
+be24efa5261b88ae700072608dd5da3eddfc460a
+
+== tools ==
+Python 3.9.6
+tsx v4.23.15
+curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0
+
+== working tree ==
+?? reports/
