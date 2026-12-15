@@ -1,0 +1,9 @@
+file,url,http_status,accessed_date,bytes,sha256,matches_batchA_snapshot
+remotion-sources/license-overview.md,https://www.remotion.dev/docs/license.md,200,2026-12-15,1502,71c1883058fc3d1ac6c989045897b093cd0fd06765452554853df4c4d8452a2e,true
+remotion-sources/license-faq.md,https://www.remotion.dev/docs/license/faq.md,200,2026-12-15,20618,635109c3a5c73da7925f70c1d3e96cc04f6112269785a4f844cb527c4afad2d8,true
+remotion-sources/license-pricing.md,https://www.remotion.dev/docs/license/pricing.md,200,2026-12-15,2031,c77f42a1e08e207aa6794f14412db8c8e4c42e130eb95f8f27688c14611cb35f,true
+remotion-sources/license-5-0-changes.md,https://www.remotion.dev/docs/license/5-0-changes.md,200,2026-12-15,3437,450aed86806a502d210e27a75ba6592e2283731b614737092a6817a7e3a815cd,true
+remotion-sources/terms.md,https://www.remotion.dev/docs/terms.md,200,2026-12-15,53437,f147fafe50d56e7becbdd8ab4cbc47e4114017e4ea3effbbd96c974ee670b52e,true
+remotion-sources/terms-4-0.md,https://www.remotion.dev/docs/terms-4-0.md,200,2026-12-15,14833,04bd715b9f2760d20c3e6c2ec006910803dd6f2ca6df28d64d29a92bc2ba4918,true
+remotion-sources/license-v4.0.539.md,https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.539/LICENSE.md,200,2026-12-15,2823,bd65083b940f61904f6ef298aade918a7cad72a3e35bc406e36fab365844b673,true
+remotion-sources/license-main.md,https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md,200,2026-12-15,2849,53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09,true
