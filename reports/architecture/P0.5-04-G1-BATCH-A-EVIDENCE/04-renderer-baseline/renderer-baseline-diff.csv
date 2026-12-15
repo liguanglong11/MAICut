@@ -1,0 +1,14 @@
+asset,baseline,observed,result,evidence_location
+SHOT_KINDS,20 (P0.5-01 §7.1 line168),20,MATCH,src/schema/document.ts SHOT_KINDS
+SHOT_KINDS comment,P0.5-01 notes historical 18-vs-20 conflict,comment says 18; actual array length 20,DIFF_DOC_COMMENT_ONLY,src/schema/document.ts line24-31; not fixed
+Role,6 (P0.5-01 §7.1; roles reference),6,MATCH,src/plan/roles.ts
+renderItem kind cases,20 (P0.5-01 §2 ref),20,MATCH,remotion/src/renderItem.tsx
+Root compositions,6 (P0.5-01 §2 ref),6,MATCH,remotion/src/Root.tsx
+Card2 LAYOUTS2,12 (P0.5-01 §2),12,MATCH,remotion/src/vendor/cards2.tsx
+Card2 MOTIONS2,5 (P0.5-01 §2),5,MATCH,remotion/src/vendor/cards2.tsx
+Card2 PALETTES2,7 (source comment; not a baseline number checked here),7,INFO,remotion/src/vendor/cards2.tsx
+TemplateDef templates,8 (P0.5-01 §1.4/§2),8,MATCH,src/templates/library.ts
+Transition enum,P0.5-01 line168 says 26 enum incl none; same report line23 says 25 转场,25 including none; 24 renderer cases,DIFF_BASELINE_SELF_CONFLICT,src/schema/document.ts; remotion/src/transitions.tsx; not fixed
+KIND_PARAMS,19/20 (missing title),19/20 (missing title),MATCH,src/schema/document.ts
+Second renderer/cloud dependency,none authorized; D-04 freeze,none found in manifests/src for motion-canvas/revideo/shotstack/@remotion/lambda,MATCH,package.json; remotion/package.json; src; report query
+SHOT_KINDS/Role runtime test,no new render,not run (out of Batch A scope),NOT RUN — static only,"This is a baseline inventory, not a render validation"

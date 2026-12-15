@@ -1,0 +1,99 @@
+{
+  "manifest_version": "1.0",
+  "generated_on": "2026-12-15",
+  "timezone": "Asia/Shanghai",
+  "validation_id": "G1-VAL-02",
+  "decision_ids": [
+    "D-02",
+    "D-03"
+  ],
+  "subject": "FFmpeg / ffprobe local binaries used by MAICUT",
+  "binaries": {
+    "ffmpeg": {
+      "path": "bin/ffmpeg",
+      "resolved_path": "/Users/wang/.local/bin/ffmpeg",
+      "sha256": "9008e1776e4d377d59c039acae4d6bcf74d9992cfe1296caa5e4706557218ae8",
+      "bytes": 67463136,
+      "mtime_local": "2026-12-12T23:18:28+08:00",
+      "mode": "0o755"
+    },
+    "ffprobe": {
+      "path": "bin/ffprobe",
+      "resolved_path": "/Users/wang/.local/bin/ffprobe",
+      "sha256": "e955edd25b4fb57973e53044faf51eaebe5b53130e59d1547f313882600c262c",
+      "bytes": 67255008,
+      "mtime_local": "2026-12-12T23:18:28+08:00",
+      "mode": "0o755"
+    }
+  },
+  "version_line": "ffmpeg version 9.1.git-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+  "built_with": "built with Apple clang version 14.0.0 (clang-1400.0.29.102)",
+  "configuration_flags": [
+    "--prefix=/Volumes/ffmpeg_arm64/out",
+    "--pkg-config-flags=--static",
+    "--extra-version='https://www.martin-riedl.de'",
+    "--enable-gray",
+    "--enable-libxml2",
+    "--enable-version3",
+    "--enable-gpl",
+    "--enable-openssl",
+    "--enable-libfreetype",
+    "--enable-fontconfig",
+    "--enable-libharfbuzz",
+    "--enable-libbluray",
+    "--enable-libsnappy",
+    "--enable-libsrt",
+    "--enable-libvidstab",
+    "--enable-libvmaf",
+    "--enable-libass",
+    "--enable-libklvanc",
+    "--enable-libzimg",
+    "--enable-libzvbi",
+    "--enable-libaom",
+    "--enable-libdav1d",
+    "--enable-libopenh264",
+    "--enable-libopenjpeg",
+    "--enable-librav1e",
+    "--enable-libsvtav1",
+    "--enable-libvpx",
+    "--enable-libvvenc",
+    "--enable-libwebp",
+    "--enable-libx264",
+    "--enable-libx265",
+    "--enable-libmp3lame",
+    "--enable-libopus",
+    "--enable-libvorbis",
+    "--enable-libtheora"
+  ],
+  "required_flags_confirmed": [
+    "--enable-version3",
+    "--enable-gpl",
+    "--enable-libvmaf"
+  ],
+  "ffprobe_version_line": "ffprobe version 9.1.git-https://www.martin-riedl.de Copyright (c) 2007-2026 the FFmpeg developers",
+  "source_identification": {
+    "extra_version_in_binary": "https://www.martin-riedl.de",
+    "build_prefix": "/Volumes/ffmpeg_arm64/out",
+    "build_provider": "martin-riedl (from --extra-version; recorded as the binary self-reports)",
+    "source_commit_or_tarball": "NOT PROVIDED / not independently verified in this batch",
+    "reproducible_build_evidence": "NOT PROVIDED; no prior build manifest found in the repo; original unresolved risk remains",
+    "signed_by_vendor": "not checked / no signature evidence in this batch"
+  },
+  "license": {
+    "upstream": "FFmpeg is LGPL-2.1-or-later by default; if GPL parts are enabled, GPL applies to all of FFmpeg (ffmpeg.org/legal.html)",
+    "version3_flag": "Official FFmpeg legal text: --enable-version3 activates the GPLv3 (or LGPLv3) option; with GPL parts, read COPYING.GPLv3",
+    "this_build": "GPL build (--enable-gpl + --enable-version3); NOT LGPL-only; includes --enable-libvmaf, --enable-libx264, --enable-libx265 and other flags",
+    "official_source_snapshot": "02-ffmpeg/ffmpeg-legal.html",
+    "legal_conclusion": "Not a legal opinion; no new legal advice is made in this validation."
+  },
+  "approved_use_boundary_from_HDR": "D-02 (HDR ec3bad…): first phase uses the GPL build only for internal production, no external distribution and no customer binaries; future external distribution re-evaluated.",
+  "scope_check_result": "VAL-01 public-URL finding (05-public-scope) conflicts with the \"internal only / no hosting\" fact assertion; VAL-02 cannot be marked PASS until Human resolves it. Build facts themselves are confirmed.",
+  "existing_evidence_found_before_this_manifest": [
+    "P0.5-04 original MD §D-02 evidence; P0.5-03 inventory; repeatable bin/ffmpeg -version output; none constituted a detailed build manifest with binary SHA-256"
+  ],
+  "gap_summary": [
+    "no source tarball/commit/signature to verify",
+    "third-party build is identified only by --extra-version",
+    "reproducibility remains unverified as originally risked"
+  ]
+}

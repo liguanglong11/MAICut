@@ -1,0 +1,9 @@
+HTTP/2 200 
+access-control-allow-origin: *
+cache-control: no-cache
+content-type: text/html; charset=utf-8
+date: Tue, 15 Dec 2026 11:05:04 GMT
+etag: W/"17a9-1a25fa95c1c"
+vary: Accept-Encoding
+content-length: 6057
+
