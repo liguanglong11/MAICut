@@ -1,0 +1,537 @@
+--- a/reports/architecture/P0.5-04-G1-TECHNICAL-VALIDATION-PLAN.md
++++ b/reports/architecture/P0.5-04-G1-TECHNICAL-VALIDATION-PLAN.md
+@@ -3,16 +3,22 @@
+ | 项 | 值 |
+ |---|---|
+ | 文档 | `reports/architecture/P0.5-04-G1-TECHNICAL-VALIDATION-PLAN.md` |
+-| 文档状态 | **PLAN ONLY — NOT AUTHORIZED TO EXECUTE**（只制定验证计划；任何 VAL 尚未执行） |
++| 文档状态 | **PLAN ONLY — NOT AUTHORIZED TO EXECUTE**（R0 修订版；只有原 Batch A 的历史执行记录；**VAL-05–VAL-21 尚未执行**） |
+ | 日期 / 时区 | 2026-12-15（Asia/Shanghai） |
+-| 依据基线 | 正式 G1 HDR：`reports/architecture/P0.5-04-G1-HUMAN-DECISION-RECORD.md`，SHA-256 `ec3bad210946a542f5ec762ed66ea71e423766dd3fccf3ff560a2404b30f3190`（读取时验证一致） |
+-| 决策登记表 | `reports/architecture/P0.5-04-decision-register.csv`，SHA-256 `995c20fcf3a68c732732df475f454bed8223f9067eb06212c63dd8b0f369b08d` |
++| 依据基线（现行） | 正式 G1 HDR：`reports/architecture/P0.5-04-G1-HUMAN-DECISION-RECORD.md`，SHA-256 `0309e8dbf9011b2d08e2a787c87468dcc6a937d5cde00b0d5c84eb3a585fcfb4`（含 §9 R1，读取时验证一致） |
++| 决策登记表（现行） | `reports/architecture/P0.5-04-decision-register.csv`，SHA-256 `18afd103fb1e70225860e1413fcda7770de6579c930995ca122ddfe2e4ffacef`（47 行，含 R1 记录） |
++| 原 E6 基线（仅历史） | 原 HDR `ec3bad…f3190`、原登记表 `995c…b08d` 是本计划最初形成的基线，只作历史审计；现行 scope 以 HDR §9 为准 |
+ | 原研究材料 | P0.5-04 原 MD（`f71d…3ebfe7`）、原 G1 Human 审阅包（`5e6839…1adb`）——只作为证据来源，不被本计划修改 |
+-| 工作区基线 | HEAD `be24efa5261b88ae700072608dd5da3eddfc460a`；`git status --short`：`?? reports/`；本轮只新增本计划文件 |
+-| 前置审阅 | G1 HDR 文档独立审阅 **PASS**（F-01/F-02/F-03 已关闭）；正式状态：G1 20/20 已批准并归档；G1 技术验证尚未开始；P0.5-04 仍在决策与规划阶段；P0.5-05 未启动 |
+-| 权限边界 | 本文件本身不授权执行任何 VAL。每批执行前需 Human 对批次、范围、数据、环境、预算另行明确授权；真实 Provider 调用、真实人声音色样本另有单独授权闸 |
++| R0 修订记录 | 2026-12-15 — 已依据 Human 接受的 `P0.5-04-G1-R0-REVISION-PREPARATION-REPORT.md`（SHA-256 `2e59345434c7c7cf882511ba6d30beaa691dd15977a33ff4cb670cd013ff4024`）实施本计划修订；H-01 一次性授权；未执行任何 VAL |
++| 工作区基线 | HEAD `be24efa5261b88ae700072608dd5da3eddfc460a`；`git status --short`：`?? reports/`；R0 修订只修改本计划文件，并另生成独立 diff / 修订执行报告 |
++| 前置审阅 | G1 HDR 文档独立审阅 **PASS**；现行 HDR 含原 D-01…D-20（20/20）与 4 项 R1 归档记录（§9）；`P0.5-04-G1-VALIDATION-PLAN-RECONCILIATION-REPORT.md`（`96c4a3…8194`）完成；R0 准备报告已被 Human 接受；G1 技术验证尚未开始；P0.5-05 未启动 |
++| 权限边界 | 本文件本身不授权执行任何 VAL（包括本 R0 修订）；每批执行前需 Human 按 H-06 对批次、范围、数据、环境、预算另行明确授权；真实 Provider、真实素材、云部署、采购/费用及 Tailscale/Funnel/Serve/NAS 操作另有授权闸 |
+ 
+-> **核心边界**：**已批准 ≠ 已验证**；**验证失败 ≠ 改架构的授权**。本计划只把已批准 D-01…D-20 的原始验证要求转为可执行的检查，不修改任何已批准决策，不实施任何功能，不启动 P0.5-05。
++> **H-01 授权记录（R0，2026-12-15）：** Human 已一次性接受 R0 报告及 22 项修改清单，并授权正式修改本 Validation Plan。**本次授权直接覆盖本计划文档的修改、检查和交付，不再设置重复的二次文档修改授权。** 该计划接受/修订不等于 VAL 执行授权（仍须 H-06 逐批授权），也不等于任何工程实施授权。
++>
++> **当前 G1 范围（R0）：** 当前 G1 仅覆盖 **D-01-R1 Stage1 内部本地版**并新增 **D-44** 产品独立性边界验证；**Stage2 内部云端版 / Stage3 外部 SaaS 属于未来独立 Gate**，不属于当前 G1 必须完成的验证，不得宣称已通过或已授权。当前 HDR 的 R1 修订为 D-01-R1、D-02-R1、D-04-R1、D-44；原 D-01/D-02/D-04 的历史文本保留。
++>
++> **核心边界**：**已批准 ≠ 已验证**；**验证失败 ≠ 改架构的授权**。本计划以 HDR §9 的现行范围与原 D-01…D-20 的 validation requirements 为准（原要求保留、不删除）；**接受架构方向不等于 Remotion/FFmpeg 许可已获法律确认；允许架构研究不等于允许 PoC**。不修改任何已批准决策，不实施任何功能，不启动 P0.5-05。
+ 
+ ---
+ 
+@@ -20,7 +26,7 @@
+ 
+ ### 0.1 任务 ID 与状态
+ 
+-- Validation ID 固定为 **G1-VAL-01 … G1-VAL-20**，当前 **全部 NOT RUN**。
++- Validation ID 为 **G1-VAL-01 … G1-VAL-21**（G1-VAL-21 为 R0 新增，对应 D-44）。当前状态：**VAL-01 FAIL、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS**（Batch A 历史结果，保留）；**VAL-05–VAL-21 NOT RUN**。R0 修订本身不改变这些状态。
+ - 执行后的单任务状态只使用：`NOT RUN`、`RUNNING`、`PASS`、`FAIL`、`BLOCKED`、`WAIVED_BY_HUMAN`。
+ - 每一任务必须写回：实际命令/版本、日期、执行人、环境哈希、输入 fixture 哈希、输出 evidence 路径、截图/日志、通过或失败理由。
+ - **本文件描述的计划行为都属于以后获得授权的执行；本轮没有执行任何验证。**
+@@ -34,19 +40,26 @@
+ 5. **真实 Provider 只限 VAL-12、VAL-16（以及必要时 VAL-17 的获授权音色样本）**；必须另有 Human 授权、预算与撤权方式。其他任务一律用 fake Provider/stubs，不能借测试消耗共享 API Key。
+ 6. **不新造平台**：只用现有项目工具/测试框架（见 §6），不引入新架构、不装新服务，除非 Human 另行批准。
+ 7. 估算值只是规划级（非承诺），不含等待 Human 法务/内容评审的时间。
++8. **当前 G1 范围仅覆盖 D-01-R1 Stage1 内部本地版与 D-44**。Stage2 内部云端版 / Stage3 外部 SaaS 为未来独立 gate，不属于当前 G1 必须完成的验证，不能写成已通过/已授权。三阶段都可进入架构规划，不代表许可已确认或实施已授权。
++9. **阶段不得混用**：Stage2 内部云端版仅限自有/受控云服务器、仅供自己的团队、不开放外部客户注册；Stage3 外部 SaaS 是外部客户可注册/登录/使用。不得把 Stage1 的许可判断套用到 Stage2，也不得把 Stage2 套用到 Stage3；实际使用前须独立核验。
++10. **D-04-R1 仅允许架构研究与规划**：不批准 PoC、模拟 Worker、测试 Harness、云 Worker/Provider/云部署、真实数据/费用/采购；这些均须事先取得单独、明确的授权。
++11. **VAL-21 边界**：只做静态依赖检查与普通本地回环访问。**不要求退出或关闭当前 Tailscale；不修改 Funnel、Serve、NAS 或网络配置；不得为测试擅自改变当前 Tailscale 状态。** 如需独立环境证明，只能使用不影响现有网络状态的隔离测试环境。
++12. **逐批执行授权（H-06）**：H-01 只授权本计划文档修订；每个批次的执行、范围、数据、环境、预算仍须 Human 明确授权。不得调用真实 Provider、上传真实素材、云部署、采购/费用或操作网络。
+ 
+ ### 0.3 比较基线
+ 
+-- 当前可读代码 HEAD `be24efa5261b88ae700072608dd5da3eddfc460a`。
+-- HDR E1 原报告和 E3 审阅包是历史来源；人工决策以正式 HDR 为准。
+-- 本文的“原验证要求”均可在 HDR §3 的 20 张卡 `原验证标准（E2 validation_requirement，未删除）` 中逐字回查。
++- 当前可读代码 HEAD `be24efa5261b88ae700072608dd5da3eddfc460a`；R0 仅修订本计划，未改代码。
++- 现行正式决策：HDR `0309e8db…5fcfb4`（含 §9 R1）、decision-register `18afd103…4ffacef`（47 行）。原 E6 HDR `ec3bad…f3190` / 原登记表 `995c…b08d` 与 E1/E3 只是历史来源；current scope 以 HDR §9 为准。
++- 本文的“原验证要求”均可在 HDR §3 的 20 张卡与 §9 的 R1 修订中回查；原 `validation_requirement` 未删除；原 D-01/D-02/D-04 的历史文本保留，现行范围见 §9。
+ 
+ ---
+ 
+ ## 1. 计划目的与授权边界
+ 
+-**目的**：把正式 G1 HDR 中 D-01…D-20 的批准方向与未关闭验证要求，转成：
++**R0 修订后的适用范围（2026-12-15）**：Human 已一次接受 R0 报告及 22 项清单，本计划据此修订。现行有效决策是 HDR §9 的 D-01-R1、D-02-R1、D-04-R1、D-44 及未被修订的原 D-03、D-05–D-20。**G1 当前验收只覆盖 D-01-R1 Stage1 内部本地版和 D-44 产品边界；Stage2 内部云端版与 Stage3 外部 SaaS 是未来独立 gate**，不得作为当前首期必做工作，也不得写成已通过/已授权。三阶段都可进入架构规划，但不代表许可已确认或实施已授权。原 D-01/D-02/D-04 的 E6 文本保留为历史；原风险、原验证要求不删除。
+ 
++**目的**：把正式 G1 HDR 中 D-01…D-20 的批准方向、§9 的 R1 修订/新增 D-44 的未关闭验证要求，转成：
++
+ 1. 可执行的验证批次与依赖顺序；
+ 2. 每项验证的验证类型、工具、数据、通过/失败标准和授权点；
+ 3. 失败时“暴露设计缺陷 → 报告 → 由 Human 决定”的流程；
+@@ -54,22 +67,22 @@
+ 
+ **包含**：事实核验、许可/法律边界核对、文档/合同评审、隔离 PoC、自动化测试、benchmark、Human 验收和持续监控定义。
+ 
+-**不包含**：不执行任何测试、PoC、故障注入或真实 Provider 调用；不改业务代码、Schema、配置、数据库或迁移文件；不开始 P0.5-05；不因验证改变 D-01…D-20 的批准方向；不新建额外架构/工具/平台。
++**不包含**：不执行任何测试、PoC、故障注入或真实 Provider 调用；不改业务代码、Schema、配置、数据库或迁移文件；不开始 P0.5-05；不因验证改变 D-01…D-20、D-01-R1、D-02-R1、D-04-R1、D-44 的批准方向；不新建额外架构/工具/平台。**Stage2/3 的实际使用、云部署、采购、费用与未来 SaaS 验证不在当前 G1 范围。** H-01 只是计划修订授权，不是 VAL 执行授权（仍须 H-06 逐批授权）。
+ 
+ **需要记住的分类**：不是每项 D 都该写代码测试。D-01–D-04 主要是事实/许可/文档核验；D-05–D-10 的部分内容需要隔离 PoC 和故障注入；D-12、D-16 的真实 Provider 测试要另批；D-09、D-12、D-13、D-15、D-17 等含 Human 验收点。具体见 §2–§5。
+ 
+ ---
+ 
+-## 2. D-01 至 D-20 验证分类总表
++## 2. D-01 至 D-20 与 D-44 验证分类总表（R0）
+ 
+-图例（主要类型）：`FACT` 事实核验 · `LIC` 许可/法律边界 · `DOC` 文档/合同评审 · `POC` 隔离 PoC · `TEST` 自动化测试 · `BENCH` benchmark · `HUMAN` 人工验收 · `MON` 持续监控。
++图例（主要类型）：`FACT` 事实核验 · `LIC` 许可/法律边界 · `DOC` 文档/合同评审 · `POC` 隔离 PoC · `TEST` 自动化测试 · `BENCH` benchmark · `HUMAN` 人工验收 · `MON` 持续监控 · `STATIC` 静态依赖检查 · `LOCAL` 本地回环访问。
+ 
+ | D | Validation | 主要验证类型 | 现有测试/资产可直接证明？ | 需新增 PoC/代码？ | Human 验收 | 额外授权 | 批次 |
+ |---|---|---|---|---|---|---|---|
+-| D-01 | G1-VAL-01 | FACT + LIC + DOC | 官方条款 + Human 事实记录（E6） | 否 | 是 | 否（公开来源） | A |
+-| D-02 | G1-VAL-02 | LIC + DOC | `bin/ffmpeg -version` + build manifest（待归档） | 否 | 是 | 否（内部） | A |
++| D-01 / D-01-R1 | G1-VAL-01 | FACT + LIC + DOC | 官方条款 + Human 事实记录（E6） | 否 | 是 | 否（公开来源） | A |
++| D-02 / D-02-R1 | G1-VAL-02 | LIC + DOC | `bin/ffmpeg -version` + build manifest（待归档） | 否 | 是 | 否（内部） | A |
+ | D-03 | G1-VAL-03 | LIC + DOC | P0.5-03 inventory + `package.json` / `pnpm-lock.yaml` | 否 | 是 | 否（外部法务另批） | A |
+-| D-04 | G1-VAL-04 | DOC/基线 | P0.5-01 资产清单 + 现有 schema/director 测试 | 否 | 是（基线评审） | 否 | A |
++| D-04 / D-04-R1 | G1-VAL-04 | DOC/基线 | P0.5-01 资产清单 + 现有 schema/director 测试 | 否 | 是（基线评审） | 否 | A |
+ | D-05 | G1-VAL-05 | DOC/设计 + POC | 现有 store/http/watcher；无 Task 领域模型 | 是（设计稿/原型另批） | 是（设计评审） | 是（原型） | B |
+ | D-06 | G1-VAL-06 | DOC/SCHEMA + TEST | 现有 Zod/Vitest/schema 测试样式 | 是 | 是（schema review） | 是（原型） | B |
+ | D-07 | G1-VAL-07 | POC + TEST | 无 outbox/requestId 代码 | 是 | 否（结果评审） | 是（原型） | C |
+@@ -86,7 +99,11 @@
+ | D-18 | G1-VAL-18 | TEST/容量 | `src/server/http.test.ts`、上传端点/大小限制 | 部分 | 否 | 否（批次授权） | F |
+ | D-19 | G1-VAL-19 | TEST/INGEST | `assets/store.test.ts`、`ingest` 测试、ffprobe | 部分 | 否（结果评审） | 否（样本另批） | F |
+ | D-20 | G1-VAL-20 | TEST + DOC | 无系统化成本/调用日志；可查现有少量 `costUsd` | 是 | 否（结果评审） | 是（原型） | E |
++| D-44 | G1-VAL-21 | STATIC + LOCAL + DOC（R0 新增） | 现有 src/依赖清单/本地 8902 回环；只读静态 | 否 | 否（结果评审） | 否；**不得操作 Tailscale/Funnel/Serve/NAS** | A-R |
+ 
++
++**R0 覆盖说明**：原 D-01…D-20 的 20 个 validation 保留，D-01-R1/D-02-R1/D-04-R1 是这三个原验证的修订（不产生新 VAL ID）；新增 D-44→G1-VAL-21。当前共 **21 个 D / 21 个 VAL**；D-03、D-05–D-20 的目标/方法/通过标准未改。所有未执行项仍 NOT RUN，`VAL-01/02/03/04` 的 Batch A 历史结果见 §0.1。
++
+ **按类型的直接回答**：
+ 
+ - **事实核验/许可**：D-01（人数/外部参与/使用边界）、D-02（FFmpeg GPL 构建与内部边界）、D-03（依赖许可基线）；D-04 是文档/基线核验。它们首先做案头证据，不需要代码测试。
+@@ -111,7 +128,7 @@
+ **箭头 = 后者开始前，前者必须已有可用的结果（或 Human 接受的 waiver）**；不是“D 编号顺序”。同一层可并行的会注明。
+ 
+ ```text
+-                        已批准 HDR（ec3bad…，已验证 SHA）
++                   current HDR 0309…（§9 R1，已验证 SHA）
+                                   │
+            G1-VAL-01 ─────────────┼─────────────> G1-VAL-04
+                │                   │
+@@ -132,6 +149,18 @@
+    G1-VAL-18（独立）
+ ```
+ 
++**R0 计划接受/执行入口（R0 新增）**：
++
++```text
++R0（Human 已接受 R0 报告/22 项清单；本计划生效；不是 VAL）
++  ├──> G1-VAL-21（D-44；无其他 VAL 前置；需要批次授权）
++  └──> A-R：G1-VAL-01、G1-VAL-02（REVISE）；G1-VAL-04（scope 文字，不重跑）
++              └── A-R 完成 / Human waiver + H-06 批次授权 → B（05、06、14）
++B 后 → C 与 D 可并行 → E / F（按下方原依赖；VAL-21 可独立并行）
++```
++
++**H-06 授权闸（R0）**：R0/H-01 只接受计划；每一批次的实际执行、范围、数据、环境、预算仍需 Human 另行明确授权。无 H-06 授权时，以下依赖关系不构成启动许可。**原 Batch A 的 VAL-01 FAIL、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS 保持；VAL-03 不属于 A-R 的重新执行集合，仍按 H-04 修复流程并依赖 01+02 后重判。**
++
+ **依赖理由（按组）**：
+ 
+ - **许可/事实先决**：D-04 使用 Remotion 的许可前提，D-03 的基线由 D-01、D-02 的许可事实作输入；未核实前不能把许可假设写成“已通过”。
+@@ -143,80 +172,104 @@
+ - **D-06 + D-14 → D-20**：调用日志必须归 TaskAttempt，并且经过 Provider 接口；缺任一前置就不能证实“每次”归因。
+ - **G1-VAL-18** 只验证现有上传链，不依赖前面各验证；**G1-VAL-19** 依赖 G1-VAL-11 的原始素材/内容边界（D-11 → D-19）。
+ 
+-**并行/阻断**：Batch A 可先做；Batch B 完成后，**C（D-05–10）与 D（D-11–13）相对独立、可并行**（但都消耗同一测试环境/评审人的窗口）；E 的 VAL-15/16 依赖 VAL-14，VAL-17 依赖 VAL-11，VAL-20 依赖 VAL-06 + VAL-14；F 的 VAL-18 可随时排，VAL-19 等 VAL-11。任何前置 FAIL/BLOCKED 时，后继必须 `BLOCKED`，不得跳过。
++**并行/阻断（R0）**：R0 后先做 A-R（VAL-01/02 重评、VAL-04 scope 文字、VAL-21 可并行）；A-R 完成或 Human 明确 waiver 且获得 H-06 后，Batch B 可开始。Batch B 完成后，**C（VAL-07–10）与 D（VAL-11–13）相对独立、可并行**（但都消耗同一测试环境/评审人的窗口）；E 的 VAL-15/16/20 依赖 VAL-14，VAL-17 依赖 VAL-11，VAL-20 另需 VAL-06；F 的 VAL-18 可在 R0 后独立排、VAL-19 等 VAL-11；VAL-21 无前置 VAL。任何前置 FAIL/BLOCKED 时，后继必须 `BLOCKED`，不得跳过。原附录 A 的依赖不变。
+ 
+ ---
+ 
+-## 4. 分批验证路线图
++## 4. 分批验证路线图（R0 修订）
+ 
+ `人日` 只是规划量级，不是承诺；真实时间取决于 Human 授权/法务/内容评审及是否需新建 test-only prototype。
+ 
+-| 批次 | Validation IDs | 进入条件 | 预计工作量 | 主要阻塞项（当前已知） |
+-|---|---:|---|---:|---|
+-| **A — 事实、许可、基线（案头）** | VAL-01、VAL-02、VAL-03、VAL-04 | HDR 已审阅；可读官方条款/本地版本信息 | 0.5–1 人日 | 外部公开条款可能变化；缺少已归档的 build manifest/许可 ledger；许可问题非法律意见，需 Human/法务签认 |
+-| **B — 领域合同与接口** | VAL-05、VAL-06、VAL-14 | A 的许可事实无阻断（建议）；需要 Human 批准 test-only 设计/原型范围 | 1–2 人日 | `src/` 没有 Task/Attempt/Accepted、没有 Provider interface；需先评审 schema/contract，不能把设计草案当实现 |
+-| **C — 状态可靠性故障注入** | VAL-07、VAL-08、VAL-09、VAL-10 | VAL-06（后置 08 需 07；10 需 08+09） | 2–4 人日 | 无 outbox/lease/fencing/Accepted 实现；需要隔离 prototype 与故障注入 harness；不得用生产 Redis/数据 |
+-| **D — 内容、时长、映射** | VAL-11、VAL-12、VAL-13 | 11 先；12/13 后于 11；真实 TTS 需额外授权 | 2–4 人日 | Content* schema 未冻结；`期待`/7 位定义/24s 模板仍待内容确认；69 镜 xlsx 在 Coze 目录；真实 TTS/ASR 需配额 |
+-| **E — Provider/质量/授权/成本** | VAL-15、VAL-16、VAL-17、VAL-20 | 15/16/20 需 VAL-14；17 需 VAL-11；20 需 VAL-06+14 | 1.5–3 人日 | 真实 Provider 与账单需授权；真人音色需 consent 与样本授权；无成本/调用日志实现；D-15 审美边界需 Human 打分 |
+-| **F — 上传与原始素材** | VAL-18、VAL-19 | 18 独立；19 需 VAL-11；样本数据需批准 | 1–2 人日 | 大文件上传测试需隔离，HEIC/EXIF 样本与存储；原片不可访问场景需构造；不能动现有 `data/` |
++**原 Batch A 历史记录（不改）：** 已在 2026-12-15 执行并报告：**VAL-01 FAIL、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS**。本 R0 修订只调整范围/标准与后续计划，不修改这些历史结论，也不会把任何一项自动改判。**R0 不是 VAL。**
+ 
+-**总量级**：约 **8–16 人日**（不含等待 Human/法务与外部 Provider 配额；不是工期承诺）。建议节奏：
++| 批次 | Validation IDs | 目标 | 进入条件 | 预计工作量 | 交付物 / 验收（摘要） |
++|---|---|---|---:|---|---:|
++| **R0 — 计划接受**（不是 VAL） | — | Human 一次性接受 R0 报告/22 项清单并授权本计划修订（H-01）；确认 Stage1-only 范围与 H-06 逐批授权边界 | Human 已接受（2026-12-15）；无执行 | 本次文档修订（含 diff/报告/一致性检查） | 本计划修订、diff、修订执行报告与哈希；无 VAL 结果 |
++| **A-R — 范围重评/许可边界** | VAL-01、VAL-02（REVISE）；VAL-04（仅 scope 文字，不重跑）；VAL-21（ADDITIONAL，可并行） | 以 D-01-R1/D-02-R1/D-04-R1 及 D-44 重评原 A 范围内受影响项；保留原证据；建立新的授权后记录 | R0；H-02/H-03（VAL-01/02 结果前，法务）；H-06 逐批授权；VAL-04 依原附录 A 依赖 01；VAL-21 不依赖其他 VAL | 0.5–1.5 人日 + 法务等待 | 每个 VAL 新记录：状态/证据复用/新证据/日期/哈希/验收；不得覆盖原 Batch A；法律未定 = BLOCKED/NEEDS LEGAL |
++| **B — 领域合同/接口** | VAL-05、VAL-06、VAL-14 | 原设计/合同验证；本地、无真实 Provider | H-01；A-R 完成或 Human 明确 waiver；H-06 批次授权；test-only 范围另批 | 1–2 人日 | 原 VAL-05/06/14 通过标准；由 Human 设计/合同评审（B1） |
++| **C — 状态可靠性故障注入** | VAL-07、VAL-08、VAL-09、VAL-10 | Outbox/幂等/lease/fence/验收/局部恢复 | 来源 VAL-06；06→07，06+07→08，06→09，06+08+09→10；H-06；隔离 test harness 另授权 | 2–4 人日 | 原 C 四卡断言；隔离 prototype/故障注入证据 |
++| **D — 内容、时长、映射** | VAL-11、VAL-12、VAL-13 | Content*→Document、时长/ASR 对齐、69 镜映射 | VAL-11 先；12/13 后于 11；H-06；真实 TTS/ASR 另授权；C 可并行 | 2–4 人日 | 原 VAL-11/12/13 通过标准；VAL-12 的真实 Provider 仅另批授权 |
++| **E — Provider/质量/授权/成本** | VAL-15、VAL-16、VAL-17、VAL-20 | AI 输出/审美边界、TTS/ASR benchmark、音色授权、调用日志/成本 | VAL-15/16/20 需 VAL-14；VAL-17 需 VAL-11；VAL-20 另需 VAL-06；H-06；真实 Provider/真人样本另授权 | 1.5–3 人日 | 原 E 四卡标准；真实 Provider 使用须另有授权/预算/数据范围 |
++| **F — 上传与原始素材** | VAL-18、VAL-19 | 现有上传容量边界；原片/Hash/EXIF/Proxy/HEIC | VAL-18 独立；VAL-19 需 VAL-11；H-06；数据/样本授权 | 1–2 人日 | 原 VAL-18/19 通过标准；不得使用真实客户素材 |
++| **G1-VAL-21 — D-44** | VAL-21（ADDITIONAL） | Tailscale 产品独立性与本地访问边界；静态/本地回环/文档 | R0 后；纳入本计划；H-06；**不得操作 Tailscale**；无需真实 Provider/素材 | 0.25–0.5 人日 | §5 G1-VAL-21 通过标准；未执行=NOT RUN；不测云部署 |
+ 
+-1. **Batch A**（先）→ 许可/事实确认；若 A 失败，停止后续需其假设的验证，向 Human 报告。
+-2. **Batch B** → 领域合同 + Provider 接口设计评审；产出被 Human 接受后才可进入 C/D。
+-3. **Batch C 与 D 可并行**（只要前置齐备且测试环境隔离；D 的 VAL-12 还要单独拿到真实 TTS 授权）。
+-4. **Batch E** 视前置完成；**Batch F** 的 VAL-18 可提前并行、VAL-19 等 11。
+-5. 全部结果整理为 G1 Validation Report → **Human 验收/阶段退出判定**（§11）。不是自动进入 P0.5-05。
++**VAL-03（UNCHANGED）**：原目标/方法/通过标准原文保留；原 **FAIL** 未变。它不在 A-R 的重新执行集合中：仍需 H-04 的 D-03 许可复核流程修复（`docs/licenses`、PR checklist、license check script），并在 VAL-01+VAL-02 结果后按原标准重判；不得以 D-04-R1 的云研究/方向掩盖。
+ 
++**总量级**：原基准 8–16 人日仍只是规划量级；加上 R0/A-R/VAL-21 的协调与重评，建议按约 **9–18 人日** 理解（不含等待 Human/法务与外部 Provider 配额；不是工期承诺）。
++
++**建议顺序**：**R0 → A-R → B → C 与 D → E / F**；G1-VAL-21 在 R0 后可与 A-R 并行；VAL-18 可在 R0 后提前；所有实际执行须 H-06 授权。全部结果整理为 G1 Validation Report → Human 验收/阶段退出判定（§11）；**G1 完成不自动进入 P0.5-05**。原 Batch B 的技术组合仍合理，但未授权，不能启动。
++
+ ---
+ 
+-## 5. 详细执行卡（20 张，按 §4 批次排序）
++## 5. 详细执行卡（21 张；R0 修订）
+ 
+-> G1-VAL-NN 与 D-NN 同编号；卡按 §4 的 Batch A→F 排列，因此顺序不是纯 D 数字序。每张卡均引用原 HDR 的 `unresolved_risk` 与 `validation_requirement` 原文；所有 VAL 当前为 NOT RUN。
++> **R0 revision：** 原 20 张卡保留其原映射/顺序；本修订仅重写 G1-VAL-01、G1-VAL-02、G1-VAL-04 的范围/目标/通过标准，并在末尾新增 **G1-VAL-21**（D-44）。G1-VAL-03 与 G1-VAL-05–G1-VAL-20 的目标、方法、通过标准原文保留（仅适用范围/依赖按 R0 说明）。原 `validation_requirement` 与 `unresolved_risk` 原文不删除。**状态见 §0.1：VAL-01 FAIL、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS 为 Batch A 历史结果；VAL-05–VAL-21 NOT RUN。**
+ 
+-### G1-VAL-01 — D-01 — Remotion 许可事实复核（Batch A）
++### G1-VAL-01 — D-01-R1 — Remotion 三阶段许可边界复核（A-R / REVISE）
+ 
+ - **Validation ID**：G1-VAL-01
+-- **对应 D**：D-01 — Remotion 许可适用性（1–3 人团队）
+-- **验证类型**：FACT + LICENSE + DOC
+-- **验证目的**：确认 Remotion Free License 的适用事实仍成立：法人主体总人数=1，且没有 external agency / studio / 独立承包商参与同一个 Remotion 项目；Free License 的适用边界是内部使用、不分发、不托管。
+-- **前置条件**：正式 HDR D-01（E6 已确认）；执行当日可访问的官方 Remotion License FAQ / pricing / terms；Human 的组织总人数与外部参与方声明；当前内部使用/部署范围说明。
+-- **具体验证方法**：1) 建 dated fact sheet：法人主体、总人数、是否有 external agency / studio / 独立承包商参与（只记总数与有/无，不收集个人名单）；2) 读官方 license/pricing/FAQ/TeamSize/Partnerships 原文，记录 URL、访问日期并保存页面快照及 SHA-256；3) 对照当前使用范围：是否仅内部使用、是否对外分发、是否对外托管；4) 若任一项变化，按当日官方规则重算并上报，不沿用旧结论。
+-- **现有工具/框架**：浏览器/官方公开网页、文本记录、`shasum -a 256` 快照；无需代码测试或 Provider 调用。
+-- **测试数据与环境**：Human 的组织事实声明、官方公开页面快照；不收集个人名单/客户数据、不读取凭据、不使用生产数据。
+-- **通过标准（可客观判定）**：有日期的证据记录显示：法人 total headcount=1；同一 Remotion 项目没有任何 external agency / studio / 独立承包商；当前用途只在自有团队内部，无对外分发、无托管；URL、access date、snapshot SHA-256 与声明齐全；D-01 原验证要求全部可回查。
+-- **失败判定**：任一事实缺失/矛盾；人数变化或新增外部参与方；出现对外分发/托管/客户使用；官方条款已变使原 Free 前提不成立。
+-- **失败后建议**：不得宣布 Free 继续适用；暂停相关使用，把差异与证据交 Human（必要时 Remotion 书面确认/法务）；D-01 是否重开由 Human 决定，禁止自动更改。
++- **对应 D**：D-01-R1 — Remotion License Boundary（原 D-01 的修订；原 D-01 历史/事实/证据保留）
++- **验证类型**：FACT + LICENSE + DOC + STAGE-GATE
++- **Batch A 历史结果（保留）**：FAIL（E6 口径下的历史结果；R0 不重判）
++- **验证目的**：在 D-01-R1 下核对 Remotion 许可事实与适用范围。**当前 G1 的验收对象是 Stage1 内部本地版**（自有团队使用、保留原内部使用/不分发/不托管约束）；**Stage2 内部云端版**（自有或受控云服务器、仅供自己的团队、不开放外部客户注册）与 **Stage3 外部 SaaS**（外部客户可注册、登录和使用）是未来独立 gate。三阶段都可进入架构规划，但不代表许可已确认或实施已授权。
++- **前置条件**：现行 HDR §9.2；本 R0 修订计划生效；可访问的官方 Remotion LICENSE/FAQ/pricing/terms（记录 URL/日期/快照）；Human 的当前组织 total headcount 与外部参与方事实；当前内部本地使用/部署范围；H-02 的适用条款确认（在 VAL-01 结果前）；H-06 批次授权。
++- **具体验证方法**：
++  1. 建 dated fact sheet：法人主体、total headcount=1、是否有 external agency / studio / 独立承包商参与同一项目；只记总数与有/无，不收集个人名单。
++  2. 读官方 license/pricing/FAQ/TeamSize/Partnerships 原文，记录 URL、访问日期、snapshot SHA-256；比较安装版本 **4.0.539** 与当前 FAQ、v5.0 upcoming terms（升级 5.0 才适用）；无法确定的适用性交 Human/法务，不自行裁定。
++  3. **Stage1**：当前范围=内部本地使用、无对外分发、无对外托管；8902 Funnel 关闭记录只作当前事实证据，不能独自证明许可成立。
++  4. **Stage2** / **Stage3** 仅在实际 pursued 时分别建立独立 gate 记录：Stage2 自有/受控云服务器、仅供自己的团队、不开放外部客户注册；Stage3 外部客户可注册/登录/使用。**不得将 Stage1 结论套用到 Stage2/3**。
++  5. 每阶段分别记录 `PASS / FAIL / BLOCKED / NOT REACHED / NOT RUN` 与依据；Stage2/3 未执行写 NOT REACHED/NOT RUN，不得写 PASS/FAIL。
++- **现有工具/框架**：浏览器/官方公开网页、文本证据、`shasum -a 256`；无需代码测试或 Provider 调用。
++- **测试数据与环境**：Human 的事实声明、官方页面快照；不收集个人名单/客户数据/凭据；不读取生产数据。
++- **通过标准（可客观判定）**：
++  - 有日期的证据记录（URL、access date、snapshot SHA-256）和安装版本证据；4.0.539 与当前 FAQ/v5 upcoming 的适用性有记录/结论；有法律确认或明确 `BLOCKED`。
++  - Stage1 显示 total headcount=1、无 external agency/studio/独立承包商、只在 own team 内使用、无对外分发、无对外托管；原 D-01 validation_requirement 可回查。
++  - Stage2/3 如记录，必须有彼此独立的资格/许可摘要与 `NEEDS LEGAL / NEEDS HUMAN DECISION`；不得用其他阶段结果替代。
++  - 各 stage 结果字段/日期/证据齐全；H-02 相关结论被记录；本卡不自行作法律判断。
++  - **R0 限定**：当前 G1 只接受 Stage1 结果及 Stage2/3 future gate 记录；Stage2/3 未完成不自动让 Stage1 PASS；Stage1 的许可结论也不使 Stage2/3 通过。
++- **失败判定**：任一 Stage1 fact 缺失/矛盾；人数变化或新增外部参与；出现对外分发/客户使用；官方条款使原前提不成立；stage2/3 无证据写成 pass；v4/v5 适用未确认即 pass。
++- **失败后建议**：不得宣布 Free 继续适用；暂停相关使用；把差异与证据交 Human/法务；是否重开 D-01 由 Human，不自动更改。
+ - **是否需要 Human 验收**：**是** — Human 确认事实与许可边界（非法律意见）。
+-- **是否需要额外授权**：否（仅公开网页读取）。向 Remotion 发书面询问/请外部法律意见另需授权与预算。
+-- **可能暴露的架构设计缺陷**：可能暴露的缺陷：原「总人数=1 且无外部参与 → Free」假设不成立（许可/合规风险），不是技术功能缺陷。
+-- **数据影响 / 隔离要求**：不触碰业务数据；只记总人数/有无人 etc；不输出个人明细。
++- **是否需要额外授权**：否（公开网页读取）；向 Remotion 书面询问/外部法律意见另需授权与预算。
++- **可能暴露的架构设计缺陷**：原“总人数=1 且无外部参与 → Free”假设可能不成立（许可/合规风险），不是技术功能缺陷。
++- **数据影响 / 隔离要求**：不触碰业务数据；只记总数/有无人等；不输出个人明细。
+ - **是否需模拟 Provider/外部服务**：不需要；不调用 Provider。
+ - **原风险（HDR 原文，保留）**：若事实不满足而继续使用：侵权/许可不合规风险；Company License 费用可能被忽略。
+ - **原验证要求（HDR 原文，保留）**：Human 提供法人主体总人数与参与方清单；核对 Terms 的 TeamSize / Partnerships 定义；必要时向 Remotion 书面确认；保留截图/邮件。
+-- **持续监控**：持续监控：人数或协作关系一变即重验。
++- **持续监控**：人数或协作关系一旦变化即重验；任何阶段的实际使用前重新核验适用条款。
+ 
+-### G1-VAL-02 — D-02 — FFmpeg GPL 构建与首期内部使用核验（Batch A）
++### G1-VAL-02 — D-02-R1 — FFmpeg GPL 边界与当前 Stage1 内部使用核验（A-R / REVISE）
+ 
+ - **Validation ID**：G1-VAL-02
+-- **对应 D**：D-02 — FFmpeg 当前 GPL 构建用于首期内部
+-- **验证类型**：LICENSE + DOC
+-- **验证目的**：确认当前 FFmpeg 9.1.git GPL 构建的实际 configure/flags/版本与可追溯 manifest，并确认首期使用范围只内部、不分发。
+-- **前置条件**：正式 HDR D-02；可只读访问 `bin/ffmpeg` 与 `bin/ffprobe`；执行当日 FFmpeg legal 页面；内部部署范围说明。
+-- **具体验证方法**：1) 跑 `bin/ffmpeg -version` 和 `bin/ffprobe -version`，记录输出；2) 读 configure 的 `--enable-gpl --enable-version3 --enable-libvmaf` 等 flags，记录二进制 SHA-256；3) 汇集版本/source/build 出处、构建配置、许可备注，形成/更新「FFmpeg build manifest」；4) 复核是否有对外分发、客户拿软件、对外托管路径；5) 对照原 HDR D-02 的边界，不重编译。
+-- **现有工具/框架**：`bin/ffmpeg`、`bin/ffprobe`、`shasum -a 256`、`scripts/doctor.ts`（只作环境信息）、本地配置文件读取；不安装/不编译。
+-- **测试数据与环境**：本地 FFmpeg 二进制与 configure 输出、构建来源文档、官方 FFmpeg legal 页面；不读生产素材、不读凭据。
+-- **通过标准（可客观判定）**：可复现记录的二进制版本为 FFmpeg 9.1.git（或核实后的当前内部版本），configure 含 GPL/v3/libvmaf 事实；二进制 SHA-256、来源/manifest 记录齐全；当前用途为仅内部、无对外分发；manifest 可由他人按记录复核。
+-- **失败判定**：flags/版本/来源对不上；binary 已变且无说明；缺少 build manifest；发现任何对外分发/托管/客户可拿到二进制；只有口头说法无证据。
+-- **失败后建议**：停止相关使用/分发；补原始构建证据或升级法务；是否需要重新决策由 Human 决定；未来对外按 D-31/D-32 另评，不自动做。
+-- **是否需要 Human 验收**：**是** — 确认内部使用边界与许可记录。
++- **对应 D**：D-02-R1 — FFmpeg GPL Boundary（补充/修订 D-02；原 D-02 历史/风险/验证保留）
++- **验证类型**：LICENSE + DOC + STAGE-GATE
++- **Batch A 历史结果（保留）**：BLOCKED（E6 口径下的历史结果；R0 不重判）
++- **验证目的**：核对当前 FFmpeg 9.1.git 构建的版本/flags/SHA/manifest，并确认 **当前 Stage1 内部本地使用**符合内部/不分发约束；**内部云端、第三方云渲染、外部 SaaS、二进制或镜像交付**作为未来独立法务 gate，不在当前 PASS 中默认外推。
++- **前置条件**：现行 HDR §9.3；本 R0 修订计划生效；可只读访问 `bin/ffmpeg`/`bin/ffprobe`；FFmpeg legal 页面；当前内部部署范围；H-03 法务（VAL-02 结果前）；H-06 批次授权。
++- **具体验证方法**：
++  1. 运行只读 `bin/ffmpeg -version`、`bin/ffprobe -version`；记录版本、configure 中 `--enable-gpl --enable-version3 --enable-libvmaf` 等 flags、二进制 SHA-256。
++  2. 汇集/复核 build manifest（版本、来源、构建配置、许可备注）；核对能否由他人按记录复核；不重编译。
++  3. 复核当前 Stage1 是否有对外分发、客户拿软件、对外托管路径；`8902 Funnel` 关闭仅作当前事实，不能代替许可确认。
++  4. 把内部云端、第三方云渲染、外部 SaaS、二进制或镜像交付分列为四个**未来独立**审查 gate；说明各场景的运营主体、交付物、GPL/通知/源码义务疑点；**本卡不裁法律结论**。
++  5. 记录 provenance 未证（第三方 build；无 source tarball/commit/signature/可复现证明）为未关闭风险，是否接受由 Human 决定。
++- **现有工具/框架**：`bin/ffmpeg`、`bin/ffprobe`、`shasum -a 256`、只读文本；不安装、不编译。
++- **测试数据与环境**：本地 FFmpeg 二进制、configure 输出、构建来源文档、官方 FFmpeg legal 页面；不读生产素材/凭据。
++- **通过标准（可客观判定）**：
++  - 可复现记录显示 FFmpeg 9.1.git（或核实后的当前内部版本），configure 含 GPL/v3/libvmaf 等事实；二进制 SHA-256、来源/manifest 记录齐全、可复核。
++  - 当前 Stage1 用途仅内部、无对外分发、客户拿软件或对外托管；原 D-02 validation_requirement 可回查。
++  - provenance 缺口明确记录为未关闭；Human 的接受/进一步证据要求已记录，未假装已关闭。
++  - 四类未来场景保持 `NEEDS LEGAL / NEEDS HUMAN DECISION` 的独立 gate，不得写成当前 PASS。
++  - `D-01-R1`/`D-02-R1` 的许可结论和 Stage2/3 资格不得被本卡自动推定。
++- **失败判定**：flags/版本/来源对不上；binary 已变且无说明；缺 manifest/无法复核；发现对外分发/托管/客户可拿到软件；只在口头说法；把未来场景当已通过。
++- **失败后建议**：停止相关使用/分发，补原始构建证据或法务；是否重开 D-02 由 Human；未来对外分发按原 D-02 约束另评，不自动做。
++- **是否需要 Human 验收**：**是** — 确认当前内部使用边界与许可记录。
+ - **是否需要额外授权**：本地读取不需要；对外分发法律评估、重新构建另需授权。
+-- **可能暴露的架构设计缺陷**：可能暴露：GPL 合规或构建可复现性问题。
++- **可能暴露的架构设计缺陷**：GPL 合规或构建可复现性问题。
+ - **数据影响 / 隔离要求**：只读本地二进制/文档；不改文件，不运行渲染。
+-- **是否需模拟 Provider/外部服务**：不需要 Provider/外部服务。
++- **是否需模拟 Provider/外部服务**：不需要。
+ - **原风险（HDR 原文，保留）**：未来对外分发/提供二进制/客户拿到软件时，需 GPL 合规（源码、声明、构建信息）；当前 9.1.git 来自第三方 build，源码可复现性未证。
+ - **原验证要求（HDR 原文，保留）**：确认首期只内部使用且不分发；保存 configure/build manifest；分发前法务评审。
+-- **持续监控**：版本/构建/使用范围变化时重验。
++- **持续监控**：版本/构建/使用范围变化或条款更新时重验。
+ 
+ ### G1-VAL-03 — D-03 — 首期依赖许可准入基线核验（Batch A）
+ 
+@@ -240,19 +293,20 @@
+ - **原验证要求（HDR 原文，保留）**：把每个候选的 license/证据写进 docs/licenses（拟）；PR checklist；升级时重读。
+ - **持续监控**：新增/升级依赖时重读。
+ 
+-### G1-VAL-04 — D-04 — 渲染底座冻结与资产基线核验（Batch A）
++### G1-VAL-04 — D-04-R1 — 渲染底座与资产基线核验（A-R / REVISE 范围文字）
+ 
+ - **Validation ID**：G1-VAL-04
+-- **对应 D**：D-04 — 首期渲染底座冻结（不换引擎）
++- **对应 D**：D-04-R1 — Cloud Rendering & Deployment（保留原 D-04 核心渲染体系与本地默认；仅修订云范围）
+ - **验证类型**：DOC/BASELINE
+-- **验证目的**：确认当前代码/Document schema/渲染资产仍对应已批准的 Remotion + FFmpeg + Card2 + 字幕/转场首期底座；没有引入第二引擎或云渲染。
+-- **前置条件**：正式 HDR D-04；P0.5-01 的 legacy 资产映射；`package.json`、`remotion/package.json`、`src/schema/document.ts`、`src/plan`、`src/templates`、相关现有 tests。
+-- **具体验证方法**：1) 对照 P0.5-01 的 baseline（20 SHOT_KINDS、Card2 版式、字幕/转场等）与当前源码/依赖；2) 检索是否存在 Motion Canvas/Revideo/Shotstack 或新增视频引擎/云渲染依赖；3) 确认 `SHOT_KINDS` 实际数组长度=20、`Role`=6、模板库等；4) 记录实际差异与文件引用（不跑新测试；可参考现有 schema/director tests 的覆盖范围）。
+-- **现有工具/框架**：只读 grep / 读源文件；现有 `src/schema/document.test.ts`、`src/plan/director.test.ts`、`src/templates/library.test.ts` 仅作回归/可用性参照。
++- **Batch A 历史结果（保留）**：PASS（静态基线；R0 不重跑、不改判）
++- **验证目的**：确认当前代码/Document schema/渲染资产仍对应已批准的 **Remotion + FFmpeg + Card2 + 字幕/转场**核心底座与本地渲染默认；**D-04-R1 只允许架构研究/规划**；不得有未经授权的第二引擎或云渲染 implementation/Worker/Provider 依赖。
++- **前置条件**：现行 HDR §9.4；R0 修订计划；P0.5-01 资产映射、`package.json`、`remotion/package.json`、`src/schema/document.ts`、`src/plan`、`src/templates`、现有 tests；原附录 A 的 VAL-01 依赖（不重跑静态结果）。
++- **具体验证方法**：对照 P0.5-01 baseline 与当前源码/依赖；检索 Motion Canvas/Revideo/Shotstack 等第二引擎/云渲染实现依赖；确认 `SHOT_KINDS` 实际=20、`Role`=6、模板库等；区分 research 文档与可运行依赖；记录差异；不跑新测试、不新写 prototype。
++- **现有工具/框架**：只读 grep/读源文件；现有 `src/schema/document.test.ts`、`src/plan/director.test.ts`、`src/templates/library.test.ts` 仅作参照。
+ - **测试数据与环境**：源码、依赖清单、P0.5-01 资产基线；无生产数据、无外部服务。
+-- **通过标准（可客观判定）**：所有已批准底座组件及资产映射存在并有一致文件依据；无未经授权的第二渲染引擎/云渲染依赖；实际 SHOT_KINDS=20；差异（如注释写 18）记录登记但不改变决策。
+-- **失败判定**：基线组件缺失或无法映射；发现引入第二引擎或云渲染；实际 kind 数与批准基线不符且未获 Human 说明。
+-- **失败后建议**：向 Human 报告差异，不擅自修复/换引擎；D-04 如需变化须重新决策。
++- **通过标准（可客观判定）**：原底座组件与资产映射存在且有一致文件依据；**无未经授权的第二渲染引擎 / 无云渲染 implementation、Worker 或 Provider 依赖**；SHOT_KINDS=20 等原断言保持；D-04-R1 research/documentation（非可运行实现）不算违规，但不得有生产执行路径；差异（如注释写18）记录但不改决策。
++- **失败判定**：基线组件缺失/无法映射；发现引入第二引擎、未经授权云渲染实现/Worker/Provider dependency；kind 数与批准基线不符且无 Human 说明。
++- **失败后建议**：向 Human 报告差异，不擅自修复/换引擎；D-04 如需变化须 Human 重新决策。
+ - **是否需要 Human 验收**：**是** — 基线评审签收。
+ - **是否需要额外授权**：否（只读）。
+ - **可能暴露的架构设计缺陷**：主要风险是文档/基线漂移，不是运行缺陷。
+@@ -260,7 +314,7 @@
+ - **是否需模拟 Provider/外部服务**：不需要。
+ - **原风险（HDR 原文，保留）**：现有渲染/QC 缺自动测试；Remotion license 未确认；FFmpeg GPL 见 D-01/D-02。
+ - **原验证要求（HDR 原文，保留）**：在 P0.5 内不做引擎切换；以 P0.5-01 的现有资产清单为验收基线。
+-- **持续监控**：新增渲染依赖/engine change 时重审。
++- **持续监控**：新增渲染依赖/engine change 时重审；D-04-R1 研究不得升级为实施。
+ 
+ ### G1-VAL-05 — D-05 — 业务状态与任务执行框架分离（设计 + 队列可丢验证）（Batch B）
+ 
+@@ -597,6 +651,37 @@
+ - **是否需模拟 Provider/外部服务**：否。
+ - **原风险（HDR 原文，保留）**：大文件存储量（已有 assets 1.2GB）；HEIC/Live Photo 处理未验；旧 Asset 字段留空。
+ - **原验证要求（HDR 原文，保留）**：ingest 用例：原文件 hash 不变、metadata 可查、proxy 单独存；HEIC 测试。
++
++
++### G1-VAL-21 — D-44 — Tailscale 产品独立性及本地访问边界（A-R / ADDITIONAL）
++
++- **Validation ID**：G1-VAL-21
++- **对应 D**：D-44 — Tailscale Product Dependency Boundary（候选标识 TAILSCALE-BOUNDARY-R1）
++- **验证类型**：STATIC + LOCAL + DOC
++- **验证目的**：验证 MAICUT 当前产品不依赖 Tailscale 才能运行/访问，并核对 D-44 的本地/访问边界。**仅当前 Stage1 本地范围，不验证未获批准的云部署/SaaS/Provider。**
++- **前置条件**：现行 HDR §9.5；本 R0 修订计划生效；H-06 批次授权；仅静态依赖检查和普通本地回环访问；**不得操作 Tailscale**。
++- **具体验证方法**：
++  1. **静态依赖检查**：`src/`、`remotion/`、`package.json` 与依赖清单中无 Tailscale 运行时依赖/import（仅注释/历史文档可有提及）；记录检索命令/日期/结果。
++  2. **普通本地回环访问**：对当前本机 `127.0.0.1:8902` 的 `/health`、`/api/docs` 等做普通本地回环访问并记录日期/版本/结果。**不要求退出或关闭当前 Tailscale；不修改 Funnel、Serve、NAS 或网络配置；不得为测试擅自改变当前 Tailscale 状态。**
++  3. **访问边界文档评审**：产品不要求安装/登录/加入 Tailnet 或使用 Funnel；云端访问设计只用标准 HTTPS/DNS、产品自身身份认证及受控出站；本地以本地服务/受控网络能力为主。
++  4. **如需独立环境证明**：只能使用不影响现有网络状态的隔离测试环境（如独立容器/沙箱，不挂载当前网络配置）；不得调整当前 Tailscale/Funnel/Serve/NAS 设置。
++- **现有工具/框架**：只读 grep/读源文件/依赖清单、普通本地 HTTP 访问、文本比较；不用 Provider，无需新依赖。
++- **测试数据与环境**：仓库源码/依赖清单、本机回环响应；不读生产数据/客户素材；不使用 Tailscale 状态变更、不运行云实例。
++- **通过标准（可客观判定）**：
++  - 静态依赖扫描的运行时依赖/import 命中=0（注释/历史文档不算）；记录命令、日期、结果。
++  - 普通本地回环访问可用（`/health` 等有可复核结果）；无产品要求以 Tailscale/Tailnet/Funnel 为运行或访问前提。
++  - 访问边界文档符合 D-44：本地服务/受控网络；云端标准 HTTPS/DNS+产品自身身份认证；不要求 Tailnet 入站 Funnel；不使用 `/dsh` 或其他服务作为通过证据。
++  - 未执行任何 Tailscale/Funnel/Serve/NAS/网络配置操作；未要求退出或关闭当前 Tailscale；无独立环境时不以猜测证明。
++  - 不声称验证了 D-44 之外的云部署、产品鉴权实现或 SaaS。
++- **失败判定**：发现 Tailscale 运行时依赖/import；普通本地回环访问要求 Tailscale；访问边界文档存在“必须安装 Tailnet/Funnel”要求；为测试变更 Tailscale/网络；以未经授权的云部署或 `/dsh` 当通过。
++- **失败后建议**：按失败断言报告 Human；不自行改代码或操作网络；必要时另授权整改与重验。
++- **是否需要 Human 验收**：**是** — 结果评审与 D-44 边界签收。
++- **是否需要额外授权**：**是（H-06 批次授权）**；**不得为测试退出/关闭 Tailscale、修改 Funnel/Serve/NAS 或网络配置**。
++- **可能暴露的架构设计缺陷**：产品仍隐式依赖 Tailscale、访问模型与 D-44 不一致、云端鉴权/入口边界未定义。
++- **数据影响 / 隔离要求**：只读静态/本地回环；不改数据；若用独立环境，只能不影响现有网络状态的隔离环境。
++- **是否需模拟 Provider/外部服务**：不需要；不得调用 Provider。
++- **原风险 / 原验证要求**：D-44 为 R0 新增决策，无原 HDR `validation_requirement` 原文；本卡为 R0 正式补充，不得虚构“原要求”。
++- **持续监控**：代码/依赖/访问方式/云设计变更时重验；不自动授权云部署。
+ 
+ ---
+ 
+@@ -604,12 +689,13 @@
+ 
+ ### 6.1 共用环境（执行任何 VAL 前先记录）
+ 
+-- 仓库/基线：`/Users/wang/projects/maicut`，建议执行时再次确认 HDR SHA=`ec3bad210946a542f5ec762ed66ea71e423766dd3fccf3ff560a2404b30f3190`、HEAD/工作区未漂移；若漂移，先做影响评审再决定是否沿用计划。
++- 仓库/基线：`/Users/wang/projects/maicut`。执行时再次确认当前 HDR SHA=`0309e8dbf9011b2d08e2a787c87468dcc6a937d5cde00b0d5c84eb3a585fcfb4`、decision-register SHA=`18afd103fb1e70225860e1413fcda7770de6579c930995ca122ddfe2e4ffacef`、本 R0 修订计划 SHA（见 `P0.5-04-G1-R0-VALIDATION-PLAN-REVISION-EXECUTION-REPORT.md`）及 HEAD/工作区未漂移；若漂移，先做影响评审再决定是否沿用计划。原 E6 HDR `ec3bad…f3190` / 原登记表 `995c…b08d` 仅为历史。
+ - Node：**20.19.5**，实际路径 `~/.local/node/bin/node`；当前 shell PATH 不含 Node，执行命令时必须 `PATH="$HOME/.local/node/bin:$PATH"` 或使用该绝对路径。
+ - 可用本地工具：`node_modules/.bin/vitest`（Vitest）、`node_modules/.bin/tsx`、`node_modules/.bin/tsc`、`zod`、`fast-check`、`ioredis-mock`、`bin/ffmpeg`（9.1.git）、`bin/ffprobe`、`scripts/smoke-render.ts`、`scripts/frame-regression.ts`、`scripts/eval-video.ts`、`scripts/doctor.ts`、`scripts/plan-from-vo.ts`、`scripts/align-words.ts`、`scripts/tts-ab.ts`、`scripts/tts-sentences.ts`。
+ - 自有测试：`src/**/*.test.ts` 共 **83 个文件**（只做 `find` 盘点，**未运行**）；`vitest.config.ts` include `src/**/*.test.ts`、`scripts/**/*.test.ts`，排除 `下载源包`等 legacy。现有测试只作回归/参考，**不等于 G1 的验证已通过**。
+ - **隔离**：所有 store/queue/数据库测试用 `MAICUT_DATA=$(mktemp -d)`（或等价 temp）和内存 stub；不连接生产服务、不用现有 `data/`、`data/docs`、用户素材。
+ - **外部调用**：除 VAL-12/VAL-16（及 VAL-17 真实音色样本）经另批授权外，其他 VAL 必须用 fake Provider/stub；不引入新 AI SDK/gateway/DB；不安装新依赖，除非 Human 对该 VAL 单独批准。
++- **VAL-21 专用**：只做静态依赖检查及普通本地回环访问；**不要求退出或关闭当前 Tailscale，不修改 Funnel、Serve、NAS 或网络配置，不得为测试擅自改变当前 Tailscale 状态**。如需独立环境证明，只能使用不影响现有网络状态的隔离测试环境；不要求 Provider、不读真实素材、不访问云。
+ - **证据**：每个 VAL 记录日期、执行人、命令、环境/Node/工具版本、输入 SHA-256、输出路径；截图/页面快照使用 SHA-256；不记录 Token、API Key、Cookie 或完整凭据。
+ 
+ ### 6.2 数据 fixture 目录（不复制进 commit；只引用/派生到 temp）
+@@ -627,6 +713,7 @@
+ | T-09 | 上传大文件 | 随机/合成文件：10 / 200 / 512MiB（或 Human 提供的首期典型大小）；SHA-256 预先记录 | VAL-18 |
+ | T-10 | 成本/凭据 sentinel | fake provider 用量、mock 账单、dummy secret（不是 Key） | VAL-20 |
+ | T-11 | 音色授权样本 | 合成 consent/voice/audit 记录；真实声音样本需另授权和 explicit consent | VAL-17 |
++| T-12 | Tailscale 独立性静态/本地访问证据（拟） | 仓库依赖清单/源码的只读检索结果；普通 127.0.0.1:8902 回环响应；如需，不影响现有网络的隔离环境记录 | VAL-21 |
+ 
+ **数据安全**：`T-06` 的 `pages/workbench.html` 内嵌共享 API Key（P0.5-02 R-1）；验证不得读取/输出/复制该 Key，优先只读取必要的 xlsx 数据。T-07/T-08 避免个人身份信息、敏感音视频；若必须，先脱敏并获同意。**本任务不读取任何凭据。**
+ 
+@@ -640,8 +727,16 @@
+ shasum -a 256 <file>
+ ```
+ 
+-执行前须确认 `HDR SHA` 与 `HEAD`；执行后输出证据到指定、隔离的 evidence 路径（不进生产数据目录）。
++执行前须确认 current HDR SHA、decision-register SHA 与 `HEAD`（见 §6.1）；执行后输出证据到指定、隔离的 evidence 路径（不进生产数据目录）。
+ 
++### 6.4 VAL-21 专用环境边界（R0）
++
++- **不要求退出或关闭当前 Tailscale；不修改 Funnel、Serve、NAS 或网络配置；不得为测试擅自改变当前 Tailscale 状态。**
++- 只做**静态依赖检查**（源码、依赖清单）及**普通本地回环访问**（`127.0.0.1:8902` 的 `/health`、`/api/docs` 等）；记录命令/日期/输出。
++- 如需独立环境证明，**只能使用不影响现有网络状态的隔离测试环境**（如独立容器/沙箱，且不挂载当前网络配置）；不得调整当前 Tailscale/Funnel/Serve/NAS 设置。
++- 不调用 Provider、不读真实素材、不访问云、不创建 PoC/Worker/Harness。
++
++
+ ---
+ 
+ ## 7. 客观通过/失败标准总则
+@@ -651,6 +746,7 @@
+ 3. 失败必须明确指出是哪一条断言、输入/输出、期望/实际；报告前不得删改原 fail。不得以修改阈值、换采样或只报一部分结果来“洗绿”。
+ 4. 对统计/采样：先固定 seed/样本清单；同一输入重复 2 次必须结果一致（除非验证目标就是非确定性并事先说明）。用 `fast-check` 的用例需保存 seed 与反例。
+ 5. 仅原验证要求“是”的检查可以关闭；原 `validation_requirement` 不得被删或减项。**本计划不以“已批准”当“已通过”。**
++6. **R0 stage 规则**：各 stage 的验证结果分别记录；Stage1 的结果/PASS 不得转用 Stage2/3；Stage2/3 未执行或未达只写 NOT RUN/NOT REACHED/BLOCKED，不得写成 PASS。当前 G1 只验收 Stage1 本地范围 + D-44。
+ 
+ ---
+ 
+@@ -660,12 +756,12 @@
+ 
+ | 验收点 | 触发批次 | 需要确认的内容 |
+ |---|---|---|
+-| A1 | A 后 | 许可/事实/基线证据（VAL-01–04）可接受；若事实变化，是否重开 D-01/02/03/04 |
++| A-R1 | A-R 后 | 按 R0 重评的 VAL-01/02/04 结果（含 Stage1 范围）、VAL-21/D-44 静态/本地证据及 H-02/H-03 法务确认记录可接受；若事实变化，是否重开 D-01/02/03/04/D-44 |
+ | B1 | B 后 | D-05 设计/状态机、D-06 三对象字段、D-14 接口合同可接受（设计评审） |
+ | D1 | D 中 | D-11 Content*/converter 合同与命名；D-13 7×role×kind 矩阵与「期待」异常；D-12 24s 模板与超/欠预算处置 |
+ | E1 | E 中 | D-15 审美样例/可接受边界、D-16 质量阈值、D-17 音色授权规则 |
+ | F1 | F 后 | D-19 HEIC/原片渲染结果确认（如需要） |
+-| G1 | 全部后 | 验证总报告与是否满足 G1 验证阶段退出标准（§11） |
++| G1 | 当前 Stage1 scope 全部后 | 验证总报告与是否满足 G1 验证阶段退出标准（§11）；只覆盖 Stage1+D-44，不把 Stage2/3 写成已通过 |
+ 
+ ### 8.2 额外授权（不能视为已给）
+ 
+@@ -675,6 +771,9 @@
+ - **VAL-13/T-06**：读取/派生 Coze 工作簿（外部只读）需授权；禁止读取 workbench.html 的嵌入 key。
+ - **VAL-18/19**：大文件/HEIC 样本及隔离运行环境需批准；不得使用真实客户素材。
+ - **VAL-05–15/20**：任何 test-only schema/prototype/测试 harness 需专门授权，且只能隔离、不得改生产代码/数据。若必须修改其他文件才能解决，先停止并报告，不扩大授权。
++- **R0 H-01 授权范围**：Human 已一次性接受 R0 报告/22 清单并授权本计划文档修改、检查、交付；**该授权不授权任何 VAL 执行，不再有二次文档修改授权**。执行仍需 H-06 逐批授权。
++- **D-04-R1 研究≠实施**：允许架构研究/规划，但 PoC、模拟 Worker、测试 Harness、真实 Provider、真实素材上传、云部署、采购、合同、费用均须单独明确授权。
++- **VAL-21 专用**：**不要求退出或关闭当前 Tailscale；不修改 Funnel、Serve、NAS 或网络配置；不得为测试擅自改变当前 Tailscale 状态。** 仅静态依赖检查和普通本地回环；如需独立环境，仅用不影响现有网络状态的隔离测试环境。
+ 
+ ---
+ 
+@@ -691,13 +790,17 @@
+ | 许可/法律判断 | 只记录官方页面的日期/来源与证据；法律结论另由 Human/法务确认；“不是法律意见”不省略。 |
+ | 数据量/内存 | 用临时目录、要记录磁盘/内存；18/16 等若触碰 8GB 或超时，按失败候选并停止，不偷换环境。 |
+ | 数据集/注释敏感性 | Git 不入库 private/凭据；只引用路径与 SHA；保留哈希与授权。 |
++| 旧计划/旧哈希误用（E6 口径） | 以本 R0 版 current HDR/CSV 与 §0.1 为准；旧 `ec3/995` 仅历史；不得用旧 VAL-01/02/04 标准直接判 PASS。 |
++| Stage1/Stage2/Stage3 混淆 | 每个 stage 单独记录；Stage1 结果不得转用；Stage2/3 未执行写 NOT RUN/NOT REACHED；所有实际阶段使用前另做许可 gate。 |
++| “允许研究”滑向 PoC/云实施 | 仅架构研究/规划；PoC、Worker、Harness、真实 Provider、真实素材、云部署、采购/费用必须另行明确授权。 |
++| D-03 许可流程仍缺 | 不用 D-04-R1 研究掩盖；VAL-03 保持 FAIL，H-04 修复流程后单独重判。 |
+ 
+ ### 9.2 失败处理流程（任何 VAL 均适用）
+ 
+ 1. **停止**该 VAL 及所有依赖它的后继；保留原输入、原期望、实际输出、日志、环境/版本哈希、失败断言位置；不删证据。
+ 2. 归因类型：`A 事实/许可不符`、`B 文档/合同不一致`、`C 实现/测试bug`、`D 架构假设不足`、`E 数据/外部限制`。
+ 3. 报告 Human：Val ID、对应 D、失败标准、证据路径、可能影响的决策/批次、建议等待或重试的最小条件。
+-4. **不得**通过修改 D-01…D-20、更换架构、改通过阈值或添加未获授权实现来“消除失败”。如果原决策需要变更，须 Human 重新决策。
++4. **不得**通过修改 D-01…D-20、D-01-R1、D-02-R1、D-04-R1、D-44、更换架构、改通过阈值或添加未获授权实现来“消除失败”。如果原决策需要变更，须 Human 重新决策。
+ 5. 仅在 Human 明确批准修复/重试（含范围）后，才重跑相关 VAL；重跑要保留旧 FAIL 记录并说明版本差异。
+ 
+ ---
+@@ -706,7 +809,8 @@
+ 
+ ### 10.1 需在相关 VAL 启动前确认（不自动当作决策变更）
+ 
+-- **D-01**：人数/协作变化时重新核验的触发条件由 Human 负责；本案认定基于 E6 的确认，不等于永久结论。
++- **R0 pending（不得视为已确认）**：H-02 Remotion 适用条款/资格/SaaS 边界与 H-03 FFmpeg GPL 场景/来源风险仍需 Human/法务确认；H-04 的 D-03 许可流程修复（docs/licenses、PR checklist、check script）仍需 Human 授权并实施；H-06 的逐批执行授权仍需每批明确。
++- **D-01 / D-01-R1**：人数/协作变化时重新核验的触发条件由 Human 负责；本案认定基于 E6 的确认，不等于永久结论。Stage2 内部云端、Stage3 外部 SaaS 的许可/资格与商业边界须分别核验，不在当前 G1 scope。
+ - **D-12**：`targetDurationSec` 归属、容差、超限处理；「素材时长预留余量」的数值/规则；24 秒模板的具体验收值仍需内容侧确认。
+ - **D-13**：7 位定义以 Coze 原文为准；「期待」是笔误还是新位仍未定；7×role×kind 矩阵和 69 镜逐例验证仍待做。
+ - **D-09**：「谁有资格验收」、验收流程/角色需 Human 定；当前未有定义。
+@@ -719,27 +823,31 @@
+ ### 10.2 当前代码/资料缺口（只记录，不裁决、不自行修改）
+ 
+ - `src/` 没有 ProductionTask/TaskAttempt/AcceptedTaskResult、lease/fencing/outbox/requestId、Content* 或统一 Provider interface 的实现；这些是后续 test-only prototype 的范围，不是本计划自己做的事。
+-- `docs/licenses` 尚未形成（D-03 要求的 ledger 是未来验证产物）；FFmpeg build manifest 尚待归档。
++- `docs/licenses`、PR checklist、license check script 仍不存在（VAL-03 FAIL 原因；H-04 修复后重判）。FFmpeg build manifest 已在 Batch A 证据中归档（`P0.5-04-G1-BATCH-A-EVIDENCE/02-ffmpeg/FFmpeg-BUILD-MANIFEST.json`）；provenance/可复现性仍缺、未关闭。
+ - `src/schema/document.ts:24` 注释「18 种镜型」与 `SHOT_KINDS` 实际数组 20 不一致；实际数组/`P0.5-01` 为 20，验证以实际数组为准，注释只能在获准后修。
+ - D-12 的 `fitTotal` 是 Coze 端逻辑，当前 `src/` 无 fitTotal；验证需从获准的 Coze 数据/契约派生，不复制旧代码。
+ - `workbench.html` 存在内嵌共享 key 的证据：本轮与后续验证都不应读取/输出该 key，不能作为测试数据复制。
++- D-44：VAL-21 尚未执行（NOT RUN）；本计划已把 Tailscale 独立性/本地访问边界列为 G1-VAL-21。产品自身身份认证/权限模型仍未定义，属未来产品设计；VAL-21 不验证该实现，也不得操作 Tailscale/Funnel/Serve/NAS。
+ 
+ ### 10.3 计划外（明确不做）
+ 
+ - G2/G3 决策（例如 D-21 队列选型、D-25 本地 TTS/ASR benchmark、D-26 自动 QC 阈值）不在本 G1 VAL 范围；本地替换不因 D-16/12 的样本顺便执行。
+ - 不修改任何生产代码、Schema、配置、数据库、迁移；不创建新架构/工具/平台；不开始 P0.5-05；不 commit/push。
+ - 不把「通过验证」自动变成功能实施或产品发布授权；需要有单独计划与 Human 批准。
++- Stage2 内部云端版与 Stage3 外部 SaaS 属未来独立 gate；当前不启动云部署/云渲染/SaaS 实施、采购或费用。
+ 
+ ---
+ 
+ ## 11. G1 验证完成后的阶段退出标准
+ 
++**R0 范围说明：G1 当前验收仅覆盖 Stage1 内部本地版与 D-44 产品边界；Stage2 内部云端与 Stage3 外部 SaaS 是未来独立 gate，不属于当前 G1 必做项，也不能写成已通过/已授权。**
++
+ 必须同时满足以下条件，才能建议把「G1 技术验证」标为完成（最终仍需 Human 签字）：
+ 
+-1. **覆盖**：G1-VAL-01…20 每项有执行记录和明确结果（NOT RUN 不得算完成）；D-01…D-20 每项有对应 VAL 结果（§2 的 20/20）。
++1. **覆盖**：G1-VAL-01…21 每项有执行记录和明确结果（NOT RUN 不得算完成；原 Batch A 历史结果保留并按 R0 重评）；D-01–D-20 与 D-44 都有对应 VAL 结果（§2 的 **21/21**；D-01-R1/D-02-R1/D-04-R1 映射至原 VAL-01/02/04，D-44→VAL-21）。
+ 2. **通过或 Human 接受的例外**：每个 VAL 的通过标准全部满足，或对每一个失败逐条有 Human 的 `WAIVED_BY_HUMAN`/重开决定；不允许未处理的 FAIL/BLOCKED。没有用模糊词替代可测断言。
+ 3. **证据完整**：日期、环境/版本、输入 SHA-256、输出/日志、命令、评审人/批准人齐全；结果可复算；原 FAIL 记录保留。
+-4. **风险**：原 20 项 unresolved_risk 和 validation requirements 没有删除或写成已关闭；剩余风险由 Human 接受；任何 D-01…D-20 的变更都已经由 Human 重新决策（不是测试自动改）。
++4. **风险**：原 20 项 unresolved_risk 和 validation requirements 没有删除或写成已关闭；D-44/R1 的未决（H-02/H-03/H-04 等）已明确记录；剩余风险由 Human 接受；任何 D-01…D-20、D-01-R1、D-02-R1、D-04-R1、D-44 的变更都已经由 Human 重新决策（不是测试自动改）。
+ 5. **Human 验收**：§8.1 的各验收点签字；特别 D-12/13/15/16/17 的人类判断有记录；真实 Provider 使用符合授权与费用限制。
+ 6. **边界**：G1 验证报告列明已做/未做/计划外；G2/G3 未越界；P0.5-05 尚未启动；没有由验证自动产生实施授权。
+ 7. **下一步**：G1 验证结果交 Human 审阅后，另开「P0.5-05 准入」审批；**本计划的完成/通过绝不是 P0.5-05 的启动授权**。
+@@ -750,10 +858,10 @@
+ 
+ | D | VAL | 前置 VAL | 批次 |
+ |---|---|---|---|
+-| D-01 | G1-VAL-01 | — | A |
+-| D-02 | G1-VAL-02 | — | A |
+-| D-03 | G1-VAL-03 | 01、02 | A |
+-| D-04 | G1-VAL-04 | 01 | A |
++| D-01-R1（修订 D-01） | G1-VAL-01 | — | A-R |
++| D-02-R1（修订 D-02） | G1-VAL-02 | — | A-R |
++| D-03 | G1-VAL-03 | 01、02 | A-R 后（H-04 修复重判） |
++| D-04-R1（修订 D-04） | G1-VAL-04 | 01 | A-R |
+ | D-05 | G1-VAL-05 | — | B |
+ | D-06 | G1-VAL-06 | 05 | B |
+ | D-07 | G1-VAL-07 | 06 | C |
+@@ -770,9 +878,10 @@
+ | D-18 | G1-VAL-18 | — | F |
+ | D-19 | G1-VAL-19 | 11 | F |
+ | D-20 | G1-VAL-20 | 06、14 | E |
++| D-44 | G1-VAL-21 | — | A-R |
+ 
+-**覆盖结论：20 个 D → 20 个 Validation ID，D-01…D-20 无遗漏；每个 VAL 有验证类型、目的、前置、方法、工具、数据/环境、客观通过/失败标准、失败建议、Human 验收与额外授权、风险与隔离、原风险/原验证原文。**
++**覆盖结论：21 个 D（D-01–D-20 的原定义保留；D-01/02/04 以 R1 修订为准；另加 D-44）→ 21 个 Validation ID（D-01-R1/D-02-R1/D-04-R1 映射原 VAL-01/02/04；D-44→G1-VAL-21），无遗漏。上述原依赖（包括 D-03 的 01+02、D-04 的 01）保留；R0 仅新增 D-44 无前置 VAL，并加入 R0/H-06 授权节点。**
+ 
+ ---
+ 
+-*本计划仅为后续逐批授权执行的技术验证路线图。所有 VAL 当前 NOT RUN；本轮未执行测试、PoC、故障注入或真实 Provider 调用。未修改任何 G1 决策；不启动 P0.5-05，不构成工程实施授权。*
++*本计划（R0 修订版）仅用于后续逐批授权执行的技术验证路线图。当前 VAL-01 FAIL、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS 为 Batch A 历史结果（保留）；VAL-05–VAL-21 为 NOT RUN。本次 R0 修订未执行测试、PoC、故障注入或真实 Provider 调用，未修改任何 G1 决策（R0 只依授权修改本计划），不启动 P0.5-05，不构成工程实施授权。*
