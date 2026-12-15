@@ -1,0 +1,14 @@
+# VAL-21 Tailscale static scan (2026-12-15)
+# cwd: /Users/wang/projects/maicut
+# command: grep -RIn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=reports --exclude-dir=data --exclude-dir=build --exclude-dir=.bundle -iE tailscale|tailnet src remotion/src remotion/scripts package.json remotion/package.json pnpm-lock.yaml remotion/package-lock.json
+
+src/server/guard.ts:13: *     远程/隧道（Tailscale Funnel 等）访问时，用 `MAICUT_ALLOWED_HOSTS`
+
+[exit 0]
+
+# supplementary checks (no tailscale runtime dependency):
+# root/remotion package/lock: 0 matches for tailscale|tailnet
+# src/server/guard.test.ts:11 uses fnos-nas-1-2.tail2b10a6.ts.net as a hostname parser fixture - test data only
+# docs references (not runtime): docs/PROJECT.md:595,618,620; docs/deployment.md:70; docs/安全与健壮性审计-20261214.md:22
+# src/server/http.ts:1647 listens on 127.0.0.1
+# no tailscale CLI command was executed.
