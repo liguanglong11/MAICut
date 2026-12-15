@@ -1,0 +1,5 @@
+file,url,http_status,accessed_date,bytes,sha256,matches_batchA_snapshot
+ffmpeg-sources/ffmpeg-legal.html,https://ffmpeg.org/legal.html,200,2026-12-15,10746,0c0f84b347baa5edb55ad594cb9b8dc3a6ae47b652131ff4533a16b3773e89df,true
+ffmpeg-sources/gpl-3.0.txt,https://www.gnu.org/licenses/gpl-3.0.txt,200,2026-12-15,35149,3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986,
+ffmpeg-sources/vmaf-LICENSE,https://raw.githubusercontent.com/Netflix/vmaf/master/LICENSE,200,2026-12-15,2833,a6fdb51d02b9dfe198e55534bb8047fe6d756eda117f4ff83de98f92c1952710,
+ffmpeg-sources/ffmpeg-doxygen-license.html,https://ffmpeg.org/doxygen/trunk/md_LICENSE.html,200,2026-12-15,12314,34cd1572500b2c1b4a23f368e714f88bfb37fb227c73803099ed12996a5fbab4,
