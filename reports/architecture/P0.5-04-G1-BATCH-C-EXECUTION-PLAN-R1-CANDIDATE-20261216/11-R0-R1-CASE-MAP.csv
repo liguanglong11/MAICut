@@ -1,0 +1,110 @@
+r0_case_id,r1_case_id,change_type,source_review_item,requirement_anchor,r0_06_line,r1_06_line,r1_class,r1_scenario,change_summary
+V07-01,V07-01,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),30,34,T/S,Normal: begin PENDING attempt + persist outbox row in same reference-store transaction,unchanged R0 case text and intent
+V07-02,V07-02,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),31,35,P,"Crash after business commit, before enqueue; reload temp store",unchanged R0 case text and intent
+V07-03,V07-03,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),32,36,P,Queue cleared/lost after relay before worker,unchanged R0 case text and intent
+V07-04,V07-04,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),33,37,S,Sequential duplicate delivery same `taskId:attemptNo` before claim,unchanged R0 case text and intent
+V07-05,V07-05,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),34,38,S,Duplicate delivery when attempt SUCCEEDED and Task AWAITING_ACCEPTANCE,unchanged R0 case text and intent
+V07-06,V07-06,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),35,39,S,Duplicate delivery after ACCEPTED,unchanged R0 case text and intent
+V07-07,V07-07,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),36,40,P,Worker received provider success but crashes before store write-back; reload,unchanged R0 case text and intent
+V07-08,V07-08,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),37,41,P,"Crash after attempt success write-back, before queue ACK; reload",unchanged R0 case text and intent
+V07-09,V07-09,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),38,42,C,Provider timeout/maybe_sent with lookup supported,unchanged R0 case text and intent
+V07-10,V07-10,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),39,43,C,Provider timeout with no lookup/idempotency support,unchanged R0 case text and intent
+V07-11,V07-11,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),40,44,C,Timeout lookup returns not-found/ambiguous,unchanged R0 case text and intent
+V07-12,V07-12,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),41,45,S/T,Same idempotency key with conflicting payload/context,unchanged R0 case text and intent
+V07-13,V07-13,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),42,46,C/S,Attempt/outbox/provider-call evidence fields,unchanged R0 case text and intent
+V07-14,V07-14,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),43,47,C,Distinct logical calls; retry/lookup retains requestId,unchanged R0 case text and intent
+V07-15,V07-15,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),44,48,S,Repeat recovery/re-delivery after crash for same key,unchanged R0 case text and intent
+V07-16,V07-16,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),45,49,T,Fault injection at pre-commit and after-first-write of business+outbox transaction,unchanged R0 case text and intent
+V07-17,V07-17,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),46,50,P,Repeated outbox relay sweeps and restarts,unchanged R0 case text and intent
+V07-18,V07-18,RETAINED_VERBATIM,,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),47,51,S,Final cardinality all VAL-07 paths + D-09 boundary,unchanged R0 case text and intent
+,V07-19,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,57,C,Provider capabilities independently declared: lookupSupported and requestIdempotent boolean profiles (2×2),R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-20,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,58,C,"Timeout: lookup=true, requestIdempotent=true",R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-21,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,59,C,"Timeout: lookup=true, requestIdempotent=false",R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-22,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,60,C,"Timeout: lookup=false, requestIdempotent=true",R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-23,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,61,C,"Timeout: lookup=false, requestIdempotent=false",R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-24,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,62,S,Lookup returns found-success,R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-25,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,63,S,Lookup returns found-failure,R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-26,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,64,S,Lookup returns in-progress,R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-27,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,65,C,Lookup returns not-found,R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-28,ADDED,R1-01,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,66,C,Lookup ambiguous/error,R1-01 new R1 case; see 06 R1 and 02-05 detail
+,V07-29,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,67,S/C,Repeated lookup uses original requestId,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-30,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,68,C/S,AttemptCallEvidence required fields,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-31,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,69,S,One Attempt with multiple logical Provider calls,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-32,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,70,C,requestId uniqueness and new logical call,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-33,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,71,C/S,Lookup must reference original requestId evidence,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-34,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,72,C/S,Timeout must not silently generate new requestId,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-35,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,73,C/S,Evidence query/completeness,R1-02 new R1 case; see 06 R1 and 02-05 detail
+,V07-36,ADDED,R1-02,CANDIDATE-02 VAL-07 acceptance criteria (unchanged),,74,S/T,Evidence append-only/source integrity,R1-02 new R1 case; see 06 R1 and 02-05 detail
+V08-01,V08-01,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),55,82,S/F,Initial lease grant on a claimed attempt,unchanged R0 case text and intent
+V08-02,V08-02,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),56,83,F,Grant lease → expire → transfer to B,unchanged R0 case text and intent
+V08-03,V08-03,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),57,84,F,"Valid, unexpired current lease holder writes result",unchanged R0 case text and intent
+V08-04,V08-04,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),58,85,F,A lease expires; A then attempts write,unchanged R0 case text and intent
+V08-05,V08-05,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),59,86,F,After expiry B takes over; B writes result,unchanged R0 case text and intent
+V08-06,V08-06,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),60,87,F/C,"Missing, equal, lower or invalid fencingToken write",unchanged R0 case text and intent
+V08-07,V08-07,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),61,88,F/C,Wrong lease owner or wrong attempt write,unchanged R0 case text and intent
+V08-08,V08-08,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),62,89,R/F,Two workers simultaneously claim same attempt (controlled barrier),unchanged R0 case text and intent
+V08-09,V08-09,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),63,90,R/F,Two workers attempt competing result write for same attempt,unchanged R0 case text and intent
+V08-10,V08-10,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),64,91,P/F,Worker crash after claim → fake-clock lease expiry → B takeover → A resumes and writes,unchanged R0 case text and intent
+V08-11,V08-11,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),65,92,F,Boundary: before expiry valid; at `now == expiresAt` invalid,unchanged R0 case text and intent
+V08-12,V08-12,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),66,93,T/F,Lease acquire/renew compare-and-set atomicity with pre-commit/after-first-write faults,unchanged R0 case text and intent
+V08-13,V08-13,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),67,94,P/F,Token persistence across reload/restart,unchanged R0 case text and intent
+V08-14,V08-14,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),68,95,C,Retry classification transient vs permanent,unchanged R0 case text and intent
+V08-15,V08-15,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),69,96,S,Retry cap + backoff using fake clock,unchanged R0 case text and intent
+V08-16,V08-16,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),70,97,S,Retry exhaustion → dead-letter,unchanged R0 case text and intent
+V08-17,V08-17,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),71,98,S/F,Manual retry from dead-letter,unchanged R0 case text and intent
+V08-18,V08-18,RETAINED_VERBATIM,,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),72,99,S/F,Final: stale/invalid writes + queue done + D-09 gate,unchanged R0 case text and intent
+,V08-19,ADDED,R1-06,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),,105,F/C,Cross-Attempt baseline (H-C02 pending): new Attempt after retry gets higher token,R1-06 new R1 case; see 06 R1 and 02-05 detail
+,V08-20,ADDED,R1-06,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),,106,F/P,Old Attempt's Worker holds old token; new Attempt obtains higher token; old Worker resumes write, new R1 case; see 06 R1 and 02-05 detail
+,V08-21,ADDED,R1-06,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),,107,F/S,Old token used against new Attempt or another Attempt, new R1 case; see 06 R1 and 02-05 detail
+,V08-22,ADDED,R1-06,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),,108,P/F,Token monotonic counter across retry and reload, new R1 case; see 06 R1 and 02-05 detail
+,V08-23,ADDED,R1-06,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),,109,F/S,Token domain isolation / scope, new R1 case; see 06 R1 and 02-05 detail
+,V08-24,ADDED,R1-06,CANDIDATE-02 VAL-08 acceptance criteria (unchanged),,110,C,Fencing-domain declaration is mandatory, new R1 case; see 06 R1 and 02-05 detail
+V09-01,V09-01,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),82,120,S,"QC PASS, no human acceptance",unchanged R0 case text and intent
+V09-02,V09-02,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),83,121,S,"QC FAIL, no acceptance (and attempted accept)",unchanged R0 case text and intent
+V09-03,V09-03,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),84,122,S,Queue done/worker success alone,unchanged R0 case text and intent
+V09-04,V09-04,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),85,123,S/H,Authorized named Human explicit acceptance after QC PASS/current SUCCEEDED/AWAITING,unchanged R0 case text and intent
+V09-05,V09-05,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),86,124,C/S,Untrusted/unlisted Human (including presumed owner/admin/operator) tries accept,unchanged R0 case text and intent
+V09-06,V09-06,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),87,125,C/S,Missing/ambiguous actor or missing reason,unchanged R0 case text and intent
+V09-07,V09-07,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),88,126,S,Authorized Human explicitly rejects SUCCEEDED candidate,unchanged R0 case text and intent
+V09-08,V09-08,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),89,127,S,"After rejection, try accepting old candidate",unchanged R0 case text and intent
+V09-09,V09-09,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),90,128,S,Duplicate acceptance of same decision,unchanged R0 case text and intent
+V09-10,V09-10,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),91,129,R/S,Controlled simultaneous acceptance attempts,unchanged R0 case text and intent
+V09-11,V09-11,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),92,130,S/C,"Accept wrong task/attempt, non-current, non-SUCCEEDED, or wrong status",unchanged R0 case text and intent
+V09-12,V09-12,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),93,131,C/S,Accepted hash != outputRef sha256; missing/invalid output/hash/qc,unchanged R0 case text and intent
+V09-13,V09-13,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),94,132,S/H,Audit completeness: who/when/why/links,unchanged R0 case text and intent
+V09-14,V09-14,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),95,133,T,Atomic accepted-record + Task ACCEPTED commit with precommit/after-first-write faults,unchanged R0 case text and intent
+V09-15,V09-15,RETAINED_ADJUSTED,R1-05,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),96,134,S/T,Accepted record-level immutability (H-B02 boundary),narrowed to record-level immutability only; removed business revocation/replacement/re-accept wording; H-B02 remains OPEN
+V09-16,V09-16,RETAINED_VERBATIM,,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),97,135,S,No invalid path yields accepted; valid path ≤1; unauthorized attempts audited,unchanged R0 case text and intent
+,V09-17,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,141,S/H,Authorized ACCEPT creates one AcceptanceDecision linked 1:1 to AcceptedTaskResult,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-18,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,142,S/H,Authorized REJECT uses AcceptanceDecision referencing existing CandidateRejection,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-19,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,143,C/S,"CandidateRejection.reason is optional in accepted schema, not required guarantee",R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-20,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,144,S/T,AcceptanceDecision uniqueness/idempotency/conflict,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-21,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,145,S,AcceptanceDecision append-only,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-22,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,146,C/S,QC reference/hash missing or mismatched,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-23,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,147,S,ACCEPT/REJECT reference exclusivity and no dual truth,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-24,ADDED,R1-03,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,148,C/S,Missing/inconsistent audit links (task/attempt/capability/output) rejected,R1-03 new R1 case; see 06 R1 and 02-05 detail
+,V09-25,ADDED,R1-04,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,149,C/S,ACCEPT allowlist does not grant REJECT (and reverse),R1-04 new R1 case; see 06 R1 and 02-05 detail
+,V09-26,ADDED,R1-04,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,150,C/S,REJECT allowlist only → attempt ACCEPT by that actor,R1-04 new R1 case; see 06 R1 and 02-05 detail
+,V09-27,ADDED,R1-04,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,151,S,Same named-Human group allowed only if Human explicitly says so,R1-04 new R1 case; see 06 R1 and 02-05 detail
+,V09-28,ADDED,R1-04,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,152,S,Grant/revocation record,R1-04 new R1 case; see 06 R1 and 02-05 detail
+,V09-29,ADDED,R1-04,CANDIDATE-02 VAL-09 acceptance criteria (unchanged),,153,C/S,No implicit owner/admin/operator/developer/agent/shared-token permission,R1-04 new R1 case; see 06 R1 and 02-05 detail
+V10-01,V10-01,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),105,163,S,N=3 baseline all success,vocabulary aligned to Batch container/Item model; original baseline intent retained
+V10-02,V10-02,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),106,164,S/R,B render fails → only B retry command,vocabulary aligned to Batch container/Item model; only B ItemAttempt retried
+V10-03,V10-03,RETAINED_VERBATIM,,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),107,165,S,After B failure compute summary,unchanged R0 case text and intent
+V10-04,V10-04,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),108,166,S/T,A/C accepted item results after B failure/retry,vocabulary aligned to Batch container/Item model; A/C accepted hashes unchanged
+V10-05,V10-05,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),109,167,S,Explicit retry of failed B,vocabulary aligned to Batch container/Item model; new B ItemAttempt only
+V10-06,V10-06,RETAINED_VERBATIM,,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),110,168,S,B retry succeeds,unchanged R0 case text and intent
+V10-07,V10-07,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),111,169,S/T,Duplicate recovery/retry command repeated,vocabulary aligned to Batch container/Item model; duplicate recovery idempotent
+V10-08,V10-08,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),112,170,P,Kill/restart after partial state; reload temp store,vocabulary aligned to Batch container/Item model; restart preserves item results
+V10-09,V10-09,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),113,171,S,Declared dependency: Item C depends on B output,vocabulary aligned to Batch container/Item model; declared dependency flagged
+V10-10,V10-10,RETAINED_VERBATIM,,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),114,172,S,Missing/undeclared dependency relation,unchanged R0 case text and intent
+V10-11,V10-11,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),115,173,S,Retry exhaustion for B → dead-letter per Item,vocabulary aligned to Batch container/Item model; Item-level dead-letter/manual entry
+V10-12,V10-12,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),116,174,S,Recovery summary after repeated retries/recovery,vocabulary aligned to Batch container/Item model; deterministic summary counts
+V10-13,V10-13,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),117,175,S,"""recover all"" tries accepted A/C",vocabulary aligned to Batch container/Item model; accepted Items not retried
+V10-14,V10-14,RETAINED_ADJUSTED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),118,176,S/P,Final after restart/repeated recovery,vocabulary aligned to Batch container/Item model; final accounting per Items
+,V10-15,ADDED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),,177,C/S,Batch container/Item test model declaration,R1-07 new R1 case; see 06 R1 and 02-05 detail
+,V10-16,ADDED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),,178,S,Independent Item ownership/state/attempt/output/recovery,R1-07 new R1 case; see 06 R1 and 02-05 detail
+,V10-17,ADDED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),,179,S,BatchSummary derived from Item states,R1-07 new R1 case; see 06 R1 and 02-05 detail
+,V10-18,ADDED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),,180,S/P,ItemRecoveryRecord append-only and linked,R1-07 new R1 case; see 06 R1 and 02-05 detail
+,V10-19,ADDED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),,181,S,Item-level dependency declarations in Batch container,R1-07 new R1 case; see 06 R1 and 02-05 detail
+,V10-20,ADDED,R1-07,CANDIDATE-02 VAL-10 acceptance criteria (unchanged),,182,C,No implicit ProductionTask equivalence,R1-07 new R1 case; see 06 R1 and 02-05 detail
