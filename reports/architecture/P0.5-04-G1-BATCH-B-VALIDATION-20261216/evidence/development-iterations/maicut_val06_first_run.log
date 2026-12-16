@@ -1,0 +1,65 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ❯ research/g1-batch-b/tests/val06.test.ts (19 tests | 3 failed) 40ms
+   × VAL-06 — D-06: three-object schema and state-machine tests > V06-07 — accepted references different-task / FAILED / PENDING / missing attempt rejected 6ms
+     → expected 'NOT_FOUND' to be 'INVALID_STATE' // Object.is equality
+   × VAL-06 — D-06: three-object schema and state-machine tests > V06-11 — illegal Attempt transitions / terminal immutability / arbitrary patch rejected 6ms
+     → expected 'NOT_FOUND' to be 'IMMUTABLE_FIELD' // Object.is equality
+   × VAL-06 — D-06: three-object schema and state-machine tests > V06-15 — immutable task/attempt/accepted fields rejected; allowed priority patch bumps revision 2ms
+     → expected StoreError IDEMPOTENCY_CONFLICT but operation did not throw
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-07 — accepted references different-task / FAILED / PENDING / missing attempt rejected
+AssertionError: expected 'NOT_FOUND' to be 'INVALID_STATE' // Object.is equality
+
+Expected: "INVALID_STATE"
+Received: "NOT_FOUND"
+
+ ❯ Module.expectStoreError research/g1-batch-b/tests/helpers.ts:169:36
+    167|   } catch (e) {
+    168|     expect(e).toBeInstanceOf(StoreError);
+    169|     expect((e as StoreError).code).toBe(code);
+       |                                    ^
+    170|     return e as StoreError;
+    171|   }
+ ❯ research/g1-batch-b/tests/val06.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-11 — illegal Attempt transitions / terminal immutability / arbitrary patch rejected
+AssertionError: expected 'NOT_FOUND' to be 'IMMUTABLE_FIELD' // Object.is equality
+
+Expected: "IMMUTABLE_FIELD"
+Received: "NOT_FOUND"
+
+ ❯ Module.expectStoreError research/g1-batch-b/tests/helpers.ts:169:36
+    167|   } catch (e) {
+    168|     expect(e).toBeInstanceOf(StoreError);
+    169|     expect((e as StoreError).code).toBe(code);
+       |                                    ^
+    170|     return e as StoreError;
+    171|   }
+ ❯ research/g1-batch-b/tests/val06.test.ts:247:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-15 — immutable task/attempt/accepted fields rejected; allowed priority patch bumps revision
+Error: expected StoreError IDEMPOTENCY_CONFLICT but operation did not throw
+ ❯ Module.expectStoreError research/g1-batch-b/tests/helpers.ts:172:9
+    170|     return e as StoreError;
+    171|   }
+    172|   throw new Error(`expected StoreError ${code} but operation did not t…
+       |         ^
+    173| }
+    174| 
+ ❯ research/g1-batch-b/tests/val06.test.ts:341:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+   Start at  15:03:49
+   Duration  591ms (transform 107ms, setup 0ms, collect 112ms, tests 40ms, environment 0ms, prepare 100ms)
+
