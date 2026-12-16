@@ -1,0 +1,463 @@
+{
+  "source": "evidence/vitest-full-results.json",
+  "success": true,
+  "numTotalTests": 71,
+  "numPassedTests": 71,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "groups": {
+    "VAL-05 DOC": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "VAL-05 POC/RJ": {
+      "total": 31,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "VAL-06": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "VAL-14": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "cases": [
+    {
+      "caseId": "V05-DOC-01",
+      "title": "V05-DOC-01 — ownership matrix gives every concept one authoritative owner",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05-doc.test.ts"
+    },
+    {
+      "caseId": "V05-DOC-02",
+      "title": "V05-DOC-02 — Task/Attempt state machines + sequence name guards and no queue state",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05-doc.test.ts"
+    },
+    {
+      "caseId": "V05-DOC-03",
+      "title": "V05-DOC-03 — queue-loss/crash explanation rejects blanket re-enqueue and names D-07 gap",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05-doc.test.ts"
+    },
+    {
+      "caseId": "V05-DOC-04",
+      "title": "V05-DOC-04 — field-write/actor matrix and forbidden writers are explicit",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05-doc.test.ts"
+    },
+    {
+      "caseId": "V05-DOC-05",
+      "title": "V05-DOC-05 — proposals map to D-05; H-B01/H-B02/H-B04 boundaries and waiver recorded",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05-doc.test.ts"
+    },
+    {
+      "caseId": "V05-POC-01",
+      "title": "V05-POC-01 — queue clear matrix: only OPEN+PENDING gets a dispatch hint",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-02",
+      "title": "V05-POC-02 — queue done is not accepted; no acceptance is synthesized",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-03",
+      "title": "V05-POC-03 — sequential duplicate delivery/request does not duplicate Task/Attempt",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-04",
+      "title": "V05-POC-04 — orphan queue hint creates no business fact",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-05",
+      "title": "V05-POC-05 — no earlier queue entry needed: reconcile rebuilds an eligible hint",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-06",
+      "title": "V05-POC-06 — restart: reload serialized business store; queue/cache are not truth",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-07",
+      "title": "V05-POC-07 — successful attempt is not accepted by QC/human action itself",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-08",
+      "title": "V05-POC-08 — terminal attempt and attemptNo cannot be mutated/reused",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-09",
+      "title": "V05-POC-09 — prototype uses temp MAICUT_DATA and no network flag",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-10",
+      "title": "V05-POC-10 — R1 positive: repeated Reconcile returns same hint, creates nothing",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-11",
+      "title": "V05-POC-11 — R1 negative: no blanket requeue for ineligible states (including inconsistency)",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-POC-12",
+      "title": "V05-POC-12 — explicit retry after FAILED; no retry without decision; UNKNOWN manual only",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-01",
+      "title": "V05-RJ-01 — reject: old SUCCEEDED attempt unchanged, explicit record, Task OPEN",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-02",
+      "title": "V05-RJ-02 — rejection alone never re-enters acceptance/dispatch",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-03",
+      "title": "V05-RJ-03 — explicit retry creates exactly one new PENDING attempt",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-04",
+      "title": "V05-RJ-04 — only the new PENDING attempt gets a hint",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-05",
+      "title": "V05-RJ-05 — repeated reject returns original record without duplicate",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-06",
+      "title": "V05-RJ-06 — repeated retry returns original attempt, no duplicate",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-07",
+      "title": "V05-RJ-07 — retry transaction failure leaves a consistent OPEN+rejected candidate",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-08",
+      "title": "V05-RJ-08 — new attempt SUCCEEDED gives independent acceptance path",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-09",
+      "title": "V05-RJ-09 — old SUCCEEDED vs newer attempt: only newest is current",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-10",
+      "title": "V05-RJ-10 — new attempt FAILED → retry policy required, old attempt not reused",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-11",
+      "title": "V05-RJ-11 — invalid reject/retry operations reject without side effects",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-12",
+      "title": "V05-RJ-12 — multiple rejection/retry cycles monotonic, old records persist",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-13",
+      "title": "V05-RJ-13 — reject replay after OPEN/revision change returns original CandidateRejection",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-14",
+      "title": "V05-RJ-14 — retry replay after old attempt no longer current returns original TaskAttempt",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-15",
+      "title": "V05-RJ-15 — repeat reject replays never duplicate CandidateRejection or mutate state",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-16",
+      "title": "V05-RJ-16 — repeat retry replays never duplicate TaskAttempt",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-17",
+      "title": "V05-RJ-17 — same key with conflicting request fields gives IDEMPOTENCY_CONFLICT, no overwrite",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-18",
+      "title": "V05-RJ-18 — normal first operation still enforces expectedRevision and business guards",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V05-RJ-19",
+      "title": "V05-RJ-19 — write-time key recheck returns existing result instead of duplicating",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val05.test.ts"
+    },
+    {
+      "caseId": "V06-01",
+      "title": "V06-01 — valid minimal ProductionTask/TaskAttempt/AcceptedTaskResult",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-02",
+      "title": "V06-02 — each required field removal is rejected with field-specific error",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-03",
+      "title": "V06-03 — wrong types/enums, negative priority, invalid timestamp/SHA/size, version mismatch rejected",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-04",
+      "title": "V06-04 — global taskId unique; same-task attemptNo unique; cross-task same attemptNo allowed",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-05",
+      "title": "V06-05 — missing task/attempt references cannot be stored",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-06",
+      "title": "V06-06 — AcceptedTaskResult missing evidence or qc != PASS rejected",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-07",
+      "title": "V06-07 — accepted references different-task / FAILED / PENDING / missing attempt rejected",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-08",
+      "title": "V06-08 — accepted hash must equal outputRef.sha256 and be valid sha256",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-09",
+      "title": "V06-09 — duplicate accepted for task/attempt stays ≤1; append retry is idempotent",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-10",
+      "title": "V06-10 — illegal Task transitions rejected; only four-state legal table; EXPIRED not a status",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-11",
+      "title": "V06-11 — illegal Attempt transitions / terminal immutability / arbitrary patch rejected",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-12",
+      "title": "V06-12 — retry after FAILED creates monotonic new attempt and old attempt stays intact",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-13",
+      "title": "V06-13 — cancellation guards; deadline is attribute not EXPIRED; no auto state change",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-14",
+      "title": "V06-14 — UNKNOWN cannot be accepted / no auto-resolution; explicit resolution paths only",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-15",
+      "title": "V06-15 — immutable task/attempt/accepted fields rejected; allowed priority patch bumps revision",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-16",
+      "title": "V06-16 — attempt requires taskId; multi attempts list; accepted attribution and HDR field coverage",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-17",
+      "title": "V06-17 — AWAITING→ACCEPTED only with accepted record; atomic pair; no revocation by immutability",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-18",
+      "title": "V06-18 — cross-record uniqueness/references enforced by repo, not only Zod",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V06-19",
+      "title": "V06-19 — case-count/ID self-check: all 19 V06 case IDs present",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val06.test.ts"
+    },
+    {
+      "caseId": "V14-01",
+      "title": "V14-01 — contract covers exactly the five capabilities with unified outcome contract",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-02",
+      "title": "V14-02 — fake success for each capability returns normalized value, usage and requestId echo",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-03",
+      "title": "V14-03 — distinct requestIds and same requestId preserved on lookup; providerRef stays opaque/separate",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-04",
+      "title": "V14-04 — timeout/maybe-sent is not success; no automatic second provider attempt",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-05",
+      "title": "V14-05 — structured error categories, no raw vendor error, retry remains a decision",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-06",
+      "title": "V14-06 — explicit retry/lookup keeps same requestId; no lookup is explicit manual/unknown, no blind retry",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-07",
+      "title": "V14-07 — pending→success and pending→failed/timeout via lookup; requestId retained; lookup absence explicit",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-08",
+      "title": "V14-08 — cancellation returns CANCELED when provable; ambiguous remains UNKNOWN not success",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-09",
+      "title": "V14-09 — malformed/unsupported requests rejected before invoking provider; no side effect",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-10",
+      "title": "V14-10 — missing usage stays absent/unknown, not fabricated",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-11",
+      "title": "V14-11 — fake audit log has zero real network, capability/requestId/request hash, no secrets",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-12",
+      "title": "V14-12 — static inventory matches H-B03 scope; 0 migrated; exception scope/owner/expiry recorded",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-13",
+      "title": "V14-13 — Node remains 20.19.5; no AI SDK/LiteLLM/gateway dependency in manifests/lock",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-14",
+      "title": "V14-14 — candidate domain/provider contract has no vendor HTTP/fetch/credential boundary leak",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-15",
+      "title": "V14-15 — explicit providerId selection; unsupported/unconfigured returns structured failure, no fallback",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    },
+    {
+      "caseId": "V14-16",
+      "title": "V14-16 — case-count/coverage self-check: all 16 V14 IDs are present and none skipped",
+      "status": "passed",
+      "file": "research/g1-batch-b/tests/val14.test.ts"
+    }
+  ]
+}
