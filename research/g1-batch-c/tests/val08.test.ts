@@ -16,6 +16,14 @@ function setup(rt: Runtime = freshRuntime()) {
 function mustLease(r: LeaseClaimResult) { if (!r.ok) throw new Error('lease claim failed: ' + r.reason); return r.lease; }
 function mustReject(r: LeaseRejectReason | null) { expect(r).not.toBeNull(); return r!; }
 
+
+function addTaskAttempt(rt: Runtime, taskId: string) {
+  rt.store.createTask({ taskId, goal: 'remediation fixture ' + taskId, inputRefs: [{ kind: 'document_version', id: 'doc-' + taskId, version: 1, sha256: 'b'.repeat(64) }], createdBy: { kind: 'human', id: 'batch-c-test-human-1' }, priority: 1, createdAt: '2026-12-16T00:00:00.000Z', updatedAt: '2026-12-16T00:00:00.000Z' });
+  const b = beginAttempt(rt, {}, taskId);
+  toRunning(rt, b.attemptId);
+  return b;
+}
+
 describe('VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted)', () => {
   it('V08-01 — initial lease grant has owner, expiry, positive token; one attempt', () => {
     const { rt, a, fence } = setup();
@@ -273,5 +281,94 @@ describe('VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted)', () => 
     const declared: string = LeaseFence.TOKEN_DOMAIN;
     expect(declared).not.toBe('');
     expect(() => { if (!declared) throw new Error('MISSING_TOKEN_DOMAIN'); }).not.toThrow();
+  });
+
+
+  it('V08-25 — old Attempt Token1 rejected after same-resource Attempt Token2 while A lease is UNEXPIRED', () => {
+    const { rt, a, clock } = setup();
+    const b = addTaskAttempt(rt, 'task-remediation-b');
+    const fence = new LeaseFence(clock.now);
+    fence.register('protected-resource-r', a.attemptId);
+    fence.register('protected-resource-r', b.attemptId);
+    const lA = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
+    const lB = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
+    expect(lA.fencingToken).toBe(1);
+    expect(lB.fencingToken).toBe(2);
+    expect(fence.maxToken('protected-resource-r')).toBe(2);
+    // A's lease is still valid by its own expiry field: rejection cannot be an expiry artefact.
+    expect(clock.now()).toBe(0);
+    expect(fence.expiryBoundaryValid(a.attemptId)).toBe(true);
+    expect(fence.get(a.attemptId)!.owner).toBe('worker-a');
+    expect(fence.get(a.attemptId)!.expiresAtMs).toBe(100);
+    const before = snapshotString(rt);
+    expect(fence.validateWrite(a.attemptId, 'worker-a', lA.fencingToken)).toBe('STALE_RESOURCE_TOKEN');
+    expect(snapshotString(rt)).toBe(before);
+    expect(acceptanceCount(rt)).toBe(0);
+    expect(rt.store.getAttempt(a.attemptId)!.status).toBe('RUNNING');
+    expect(fence.authorizeWrite(a.attemptId, 'worker-a', lA.fencingToken)).toEqual({ admitted: false, reason: 'STALE_RESOURCE_TOKEN' });
+    expect(fence.validateWrite(b.attemptId, 'worker-b', lB.fencingToken)).toBeNull();
+    expect(fence.authorizeWrite(b.attemptId, 'worker-b', lB.fencingToken).admitted).toBe(true);
+  });
+
+  it('V08-26 — token sequence is per Protected Write Resource, shared across Tasks/Attempts (not per Task/Attempt)', () => {
+    const { rt, a, clock } = setup();
+    const b = addTaskAttempt(rt, 'task-remediation-b');
+    const c = addTaskAttempt(rt, 'task-remediation-c');
+    const fence = new LeaseFence(clock.now);
+    fence.register('shared-resource', a.attemptId);
+    fence.register('shared-resource', b.attemptId);
+    fence.register('other-resource', c.attemptId);
+    const la = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
+    const lb = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
+    const lc = mustLease(fence.claim(c.attemptId, 'worker-c', 100));
+    expect([la.fencingToken, lb.fencingToken]).toEqual([1, 2]);
+    expect(lc.fencingToken).toBe(1); // other resource starts its own sequence at 1, not 3
+    expect(fence.maxToken('shared-resource')).toBe(2);
+    expect(fence.maxToken('other-resource')).toBe(1);
+    expect(fence.validateWrite(b.attemptId, 'worker-b', 2)).toBeNull();
+    expect(fence.validateWrite(a.attemptId, 'worker-a', 1)).toBe('STALE_RESOURCE_TOKEN');
+  });
+
+  it('V08-27 — resource domains are isolated: token from another resource cannot authorize this one', () => {
+    const { rt, a, clock } = setup();
+    const b = addTaskAttempt(rt, 'task-remediation-b');
+    const c = addTaskAttempt(rt, 'task-remediation-c');
+    const fence = new LeaseFence(clock.now);
+    fence.register('resource-one', a.attemptId);
+    fence.register('resource-one', b.attemptId);
+    fence.register('resource-two', c.attemptId);
+    const l1 = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
+    const l2 = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
+    const lc = mustLease(fence.claim(c.attemptId, 'worker-c', 100));
+    expect(l1.fencingToken).toBe(1); expect(l2.fencingToken).toBe(2); expect(lc.fencingToken).toBe(1);
+    // token 2 from resource-one is not accepted on resource-two (its only issued token is 1)
+    expect(fence.validateWrite(c.attemptId, 'worker-c', l2.fencingToken)).toBe('WRONG_TOKEN');
+    // token 1 from resource-two cannot authorize an attempt on resource-one (stale there)
+    expect(fence.validateWrite(a.attemptId, 'worker-a', lc.fencingToken)).toBe('STALE_RESOURCE_TOKEN');
+    expect(fence.maxToken('resource-one')).toBe(2);
+    expect(fence.maxToken('resource-two')).toBe(1);
+  });
+
+  it('V08-28 — authoritative write boundary admits current token only; old token no state/result/accepted change', () => {
+    const { rt, a, clock } = setup();
+    const b = addTaskAttempt(rt, 'task-remediation-b');
+    const fence = new LeaseFence(clock.now);
+    fence.register('resource-authority', a.attemptId);
+    fence.register('resource-authority', b.attemptId);
+    const la = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
+    const lb = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
+    const before = snapshotString(rt);
+    const oldGate = fence.authorizeWrite(a.attemptId, 'worker-a', la.fencingToken);
+    expect(oldGate).toEqual({ admitted: false, reason: 'STALE_RESOURCE_TOKEN' });
+    // Worker-local lease facts still look valid; only the authoritative boundary sees resource max=2.
+    expect(fence.expiryBoundaryValid(a.attemptId)).toBe(true);
+    expect(fence.get(a.attemptId)!.fencingToken).toBe(1);
+    expect(snapshotString(rt)).toBe(before);
+    expect(acceptanceCount(rt)).toBe(0);
+    expect(fence.authorizeWrite(b.attemptId, 'worker-b', lb.fencingToken).admitted).toBe(true);
+    toSucceeded(rt, b.attemptId);
+    expect(rt.store.getAttempt(b.attemptId)!.status).toBe('SUCCEEDED');
+    expect(acceptanceCount(rt)).toBe(0); // technical success still does not equal D-09 acceptance
+    expect(fence.validateWrite(a.attemptId, 'worker-a', la.fencingToken)).toBe('STALE_RESOURCE_TOKEN');
   });
 });
