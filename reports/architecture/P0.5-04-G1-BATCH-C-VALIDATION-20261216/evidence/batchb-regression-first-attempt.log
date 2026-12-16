@@ -1,0 +1,36 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts (5 tests) 4ms
+ ✓ research/g1-batch-b/tests/val06.test.ts (19 tests) 33ms
+ ✓ research/g1-batch-b/tests/val14.test.ts (16 tests) 54ms
+ ❯ research/g1-batch-b/tests/val05.test.ts (31 tests | 1 failed) 151ms
+   × VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-09 — prototype uses temp MAICUT_DATA and no network flag 14ms
+     → expected undefined to be '1' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-09 — prototype uses temp MAICUT_DATA and no network flag
+AssertionError: expected undefined to be '1' // Object.is equality
+
+- Expected: 
+"1"
+
++ Received: 
+undefined
+
+ ❯ research/g1-batch-b/tests/val05.test.ts:173:49
+    171|     expect(path.resolve(real)).not.toBe(path.resolve('/Users/wang/proj…
+    172|     expect(process.env.NODE_ENV).toBe('test');
+    173|     expect(process.env.BATCHB_NETWORK_DISABLED).toBe('1');
+       |                                                 ^
+    174|     expect(process.env.PORT).toBeUndefined();
+    175|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 70 passed (71)
+   Start at  19:41:31
+   Duration  647ms (transform 275ms, setup 0ms, collect 556ms, tests 241ms, environment 1ms, prepare 377ms)
+
