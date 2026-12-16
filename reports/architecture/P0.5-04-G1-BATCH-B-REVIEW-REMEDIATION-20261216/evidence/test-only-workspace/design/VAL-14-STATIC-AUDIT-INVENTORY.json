@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "node": "v20.19.5",
+  "direct_modules": [
+    "src/chat/llm.ts", "src/compliance/adjudicate.ts", "src/text/translate.ts", "src/tts/qwen.ts",
+    "src/asr/realtime.ts", "src/assets/embed.ts", "src/ai/image-to-video.ts", "src/ai/videoretalk.ts",
+    "scripts/model-bakeoff.ts", "scripts/tts-ab.ts"
+  ],
+  "specialized_paths": ["src/ai/lipsync.ts"],
+  "not_a_call_site": ["src/server/system.ts"],
+  "counts": {"src_direct_modules": 8, "script_direct_modules": 2, "direct_modules": 10, "specialized_paths": 1, "migrated": 0},
+  "exception": {"owner": "DeepSeek Harness", "expires_at": "2027-01-15T23:59:00+08:00", "auto_renewal": false},
+  "direct_calls_allowed_by_exception": true,
+  "migration_complete": false
+}
