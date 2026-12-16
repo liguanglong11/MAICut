@@ -1,0 +1,23 @@
+{
+  "as_of": "2026-12-16T19:42:42",
+  "cwd": "/Users/wang/projects/maicut",
+  "node": "v20.19.5",
+  "vitest": "2.1.9",
+  "typescript": "5.9.3",
+  "zod": "3.25.76",
+  "git_HEAD": "be24efa5261b88ae700072608dd5da3eddfc460a",
+  "git_origin_main": "fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5",
+  "r4_ref": "86544b10bdc4f903caf79526fc547f42317e7f84",
+  "worktree_tracked_dirty": "",
+  "git_status_short": "?? reports/\n?? research/",
+  "MAICUT_DATA_final": "/tmp/maicut-batchc-data-final-Eq3Nxk",
+  "test_selection": {
+    "executed": "32 VAL-07 H-C01-independent cases",
+    "blocked": 116,
+    "fail": 0,
+    "not_run": 0,
+    "total": 148
+  },
+  "vitest_json_sha256": "bb3b85432f7b1a9a98b91eac526a7424463f3885f62fd0d6cd0cbccbeedd8974",
+  "r4_contract_manifest_local_match": true
+}
