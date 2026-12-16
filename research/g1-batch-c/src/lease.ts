@@ -2,7 +2,7 @@
 export type Lease = { owner: string; expiresAtMs: number; fencingToken: number };
 export type LeaseSnapshot = { leases: [] | [string, Lease][]; maxByResource: [] | [string, number][]; resourceByAttempt: [] | [string, string][]; startMs: number };
 export type LeaseClaimResult = { ok: true; lease: Lease } | { ok: false; reason: 'LIVE_LEASE' | 'UNKNOWN_ATTEMPT' };
-export type LeaseRejectReason = 'NO_LEASE' | 'WRONG_OWNER' | 'WRONG_TOKEN' | 'EXPIRED' | 'NOT_REGISTERED';
+export type LeaseRejectReason = 'NO_LEASE' | 'WRONG_OWNER' | 'WRONG_TOKEN' | 'STALE_RESOURCE_TOKEN' | 'EXPIRED' | 'NOT_REGISTERED';
 
 export class LeaseFence {
   static readonly TOKEN_DOMAIN = 'protected-write-resource';
@@ -37,8 +37,19 @@ export class LeaseFence {
     if (!l) return 'NO_LEASE';
     if (l.owner !== owner) return 'WRONG_OWNER';
     if (l.fencingToken !== fencingToken) return 'WRONG_TOKEN';
+    // H-C02 remediation: the simulated authoritative boundary must also compare against the
+    // protected write resource's current max token. A valid-looking (unexpired) old lease is
+    // not enough once a later token has been issued for the same resource.
+    const resource = this.resourceByAttempt.get(attemptId)!;
+    if (fencingToken < (this.maxByResource.get(resource) ?? 0)) return 'STALE_RESOURCE_TOKEN';
     if (!(this.now() < l.expiresAtMs)) return 'EXPIRED';
     return null;
+  }
+
+  /** Simulated authoritative write gate: callers may mutate business state only with admitted=true. */
+  authorizeWrite(attemptId: string, owner: string, fencingToken: number): { admitted: boolean; reason?: LeaseRejectReason } {
+    const reason = this.validateWrite(attemptId, owner, fencingToken);
+    return reason === null ? { admitted: true } : { admitted: false, reason };
   }
 
   expiryBoundaryValid(attemptId: string): boolean {
