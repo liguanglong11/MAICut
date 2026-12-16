@@ -1,0 +1,72 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ❯ research/g1-batch-b/tests/val05.test.ts (31 tests | 2 failed) 80ms
+   × VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-11 — invalid reject/retry operations reject without side effects 15ms
+     → expected 'INVALID_STATE' to be 'NOT_FOUND' // Object.is equality
+   × VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-14 — retry replay after old attempt no longer current returns original TaskAttempt 7ms
+     → expected { schemaVersion: 1, …(9) } to deeply equal { schemaVersion: 1, …(7) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-11 — invalid reject/retry operations reject without side effects
+AssertionError: expected 'INVALID_STATE' to be 'NOT_FOUND' // Object.is equality
+
+Expected: "NOT_FOUND"
+Received: "INVALID_STATE"
+
+ ❯ Module.expectStoreError research/g1-batch-b/tests/helpers.ts:169:36
+    167|   } catch (e) {
+    168|     expect(e).toBeInstanceOf(StoreError);
+    169|     expect((e as StoreError).code).toBe(code);
+       |                                    ^
+    170|     return e as StoreError;
+    171|   }
+ ❯ research/g1-batch-b/tests/val05.test.ts:409:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-14 — retry replay after old attempt no longer current returns original TaskAttempt
+AssertionError: expected { schemaVersion: 1, …(9) } to deeply equal { schemaVersion: 1, …(7) }
+
+- Expected
++ Received
+
+  Object {
+    "attemptId": "attempt_3_bn4edn",
+    "attemptNo": 2,
+    "createdAt": "2026-12-16T00:00:01.000Z",
+    "createdBy": Object {
+      "id": "human-reviewer-1",
+      "kind": "human",
+    },
++   "outputRef": Object {
++     "artifactId": "artifact-b",
++     "bytes": 1234,
++     "mime": "video/mp4",
++     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++     "uri": "artifact://g1-batch-b/artifact-b",
++   },
+    "retryOfAttemptId": "attempt_1_qu1s5u",
+    "schemaVersion": 1,
+-   "status": "PENDING",
++   "status": "SUCCEEDED",
+    "taskId": "rj14",
++   "workerId": "worker-1",
+  }
+
+ ❯ research/g1-batch-b/tests/val05.test.ts:472:28
+    470|     const replay = store.retryRejectedCandidate({ taskId: 'rj14', retr…
+    471|     expect(replay.created).toBe(false);
+    472|     expect(replay.attempt).toEqual(a2);
+       |                            ^
+    473|     expect(store.snapshot()).toEqual(beforeReplay);
+    474|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 29 passed (31)
+   Start at  15:02:56
+   Duration  691ms (transform 120ms, setup 0ms, collect 138ms, tests 80ms, environment 0ms, prepare 128ms)
+
