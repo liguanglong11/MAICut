@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-16T20:05:58",
+  "cwd": "/Users/wang/projects/maicut",
+  "node": "v20.19.5",
+  "vitest": "2.1.9",
+  "typescript": "5.9.3",
+  "branch": "review-p0.5-04-g1-batch-c-decision-and-resumed-validation-20261216",
+  "base_previous_execution_head": "a8333ebec86b3e7dc56a11fe23923def5fdc3bac",
+  "main": "fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5",
+  "r4_plan_commit": "86544b10bdc4f903caf79526fc547f42317e7f84",
+  "MAICUT_DATA_final": "/tmp/maicut-batchc-resumed-data-final-wm8270",
+  "MAICUT_DATA_batchb": "/tmp/maicut-batchb-resumed-regression-xvJddT",
+  "candidate_assertions": {
+    "files": 5,
+    "total": 148,
+    "passed": 148,
+    "failed": 0,
+    "skipped": 0
+  },
+  "gate_status": {
+    "total": 148,
+    "PASS": 67,
+    "FAIL": 0,
+    "BLOCKED": 81,
+    "NOT_RUN": 0
+  },
+  "decision": "H-C01/H-C02/H-B04 accepted; H-B02 partial (record immutability only); VAL09 gate still open; VAL10 blocked"
+}
