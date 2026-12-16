@@ -1,0 +1,51 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts (11 tests) 47ms
+ ✓ research/g1-batch-c/tests/val08.test.ts (24 tests) 77ms
+ ✓ research/g1-batch-c/tests/val07.test.ts (32 tests) 125ms
+ ❯ research/g1-batch-c/tests/val09.test.ts (53 tests | 2 failed) 343ms
+   × VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-08 — after rejection, accepting old candidate is conflict; no accepted, only explicit retry can follow 26ms
+     → expected 'ACCESS_DENIED' to be 'IDEMPOTENCY_CONFLICT' // Object.is equality
+   × VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-25 — ACCEPT allowlist does not grant REJECT 2ms
+     → expected 'AUTH_REJECTED' to be 'AUTHORIZATION_DENIED' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-08 — after rejection, accepting old candidate is conflict; no accepted, only explicit retry can follow
+AssertionError: expected 'ACCESS_DENIED' to be 'IDEMPOTENCY_CONFLICT' // Object.is equality
+
+Expected: "IDEMPOTENCY_CONFLICT"
+Received: "ACCESS_DENIED"
+
+ ❯ research/g1-batch-c/tests/val09.test.ts:113:24
+    111|     expect(c.svc.decide(authAs(REJECT_HUMAN), rejectReq(c)).kind).toBe…
+    112|     const after = c.svc.decide(authAs(ACCEPT_HUMAN), c.req);
+    113|     expect(after.kind).toBe('IDEMPOTENCY_CONFLICT');
+       |                        ^
+    114|     expect(acceptanceCount(c.rt)).toBe(0);
+    115|     expect(c.rt.store.listAttempts('task-1')).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-25 — ACCEPT allowlist does not grant REJECT
+AssertionError: expected 'AUTH_REJECTED' to be 'AUTHORIZATION_DENIED' // Object.is equality
+
+Expected: "AUTHORIZATION_DENIED"
+Received: "AUTH_REJECTED"
+
+ ❯ research/g1-batch-c/tests/val09.test.ts:284:67
+    282|   it('V09-25 — ACCEPT allowlist does not grant REJECT', () => {
+    283|     const c = setup({ accept: true, reject: false });
+    284|     expect(c.svc.decide(authAs(ACCEPT_HUMAN), rejectReq(c)).kind).toBe…
+       |                                                                   ^
+    285|     expect(acceptanceCount(c.rt)).toBe(0);
+    286|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 118 passed (120)
+   Start at  20:00:54
+   Duration  1.19s (transform 775ms, setup 0ms, collect 1.34s, tests 591ms, environment 2ms, prepare 504ms)
+
