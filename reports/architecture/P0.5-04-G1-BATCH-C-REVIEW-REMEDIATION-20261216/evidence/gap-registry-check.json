@@ -1,0 +1,24 @@
+{
+  "open_gap_ids": [
+    "GAP-07-02",
+    "GAP-09-01",
+    "GAP-09-02",
+    "GAP-09-03",
+    "GAP-09-04",
+    "GAP-09-05",
+    "GAP-10-01"
+  ],
+  "all_status_open": true,
+  "gap_09_01_present": true,
+  "gap_09_01_mentions_reason_loss": true,
+  "gap_09_01_mentions_required_reason": true,
+  "gap_09_01_mentions_review_required": true,
+  "readme_active_registry": "src/gaps-decision-resumed.ts",
+  "readme_mentions_active": true,
+  "imports": {
+    "tests/val07.test.ts": "../src/gaps",
+    "tests/val09.test.ts": "../src/gaps-decision-resumed",
+    "tests/val10.test.ts": "../src/gaps-decision-resumed"
+  },
+  "gap_07_01": "not in R4 OPEN table; no status change"
+}
