@@ -1,0 +1,174 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ❯ research/g1-batch-b/tests/val14.test.ts (16 tests | 9 failed) 56ms
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-02 — fake success for each capability returns normalized value, usage and requestId echo 21ms
+     → text: expected 'failed' to be 'succeeded' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-03 — distinct requestIds and same requestId preserved on lookup; providerRef stays opaque/separate 2ms
+     → expected 'failed' to be 'pending' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-04 — timeout/maybe-sent is not success; no automatic second provider attempt 2ms
+     → expected 'INTERNAL' to be 'TIMEOUT' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-05 — structured error categories, no raw vendor error, retry remains a decision 2ms
+     → expected 'INTERNAL' to be 'INVALID_REQUEST' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-06 — explicit retry/lookup keeps same requestId; no lookup is explicit manual/unknown, no blind retry 2ms
+     → expected 'unknown' to be 'not_sent' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-07 — pending→success and pending→failed/timeout via lookup; requestId retained; lookup absence explicit 2ms
+     → expected 'failed' to be 'pending' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-08 — cancellation returns CANCELED when provable; ambiguous remains UNKNOWN not success 1ms
+     → expected 'INTERNAL' to be 'CANCELED' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-10 — missing usage stays absent/unknown, not fabricated 0ms
+     → expected 'failed' to be 'succeeded' // Object.is equality
+   × VAL-14 — D-14 provider contract and fake-provider tests > V14-11 — fake audit log has zero real network, capability/requestId/request hash, no secrets 1ms
+     → expected 'failed' to be 'succeeded' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-02 — fake success for each capability returns normalized value, usage and requestId echo
+AssertionError: text: expected 'failed' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "failed"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:52:31
+     50|       const rid = `v14-02-${cap}`;
+     51|       const out = await invokeProvider(fake, cap, SAMPLES[cap].request…
+     52|       expect(out.status, cap).toBe('succeeded');
+       |                               ^
+     53|       if (out.status !== 'succeeded') throw new Error(`expected succes…
+     54|       expect(out.requestId).toBe(rid);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-03 — distinct requestIds and same requestId preserved on lookup; providerRef stays opaque/separate
+AssertionError: expected 'failed' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "failed"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:74:22
+     72|     fake.pushOutcome('text', { status: 'pending', providerRef: ref });
+     73|     const p = await invokeProvider(fake, 'text', SAMPLES.text.request,…
+     74|     expect(p.status).toBe('pending');
+       |                      ^
+     75|     if (p.status !== 'pending') throw new Error('expected pending');
+     76|     expect(p.requestId).toBe('req-3');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-04 — timeout/maybe-sent is not success; no automatic second provider attempt
+AssertionError: expected 'INTERNAL' to be 'TIMEOUT' // Object.is equality
+
+Expected: "TIMEOUT"
+Received: "INTERNAL"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:93:28
+     91|     expect(out.status).toBe('failed');
+     92|     if (out.status !== 'failed') throw new Error('expected timeout fai…
+     93|     expect(out.error.code).toBe('TIMEOUT');
+       |                            ^
+     94|     expect(out.error.delivery).toBe('maybe_sent');
+     95|     expect(fake.log).toHaveLength(1); // no hidden auto retry
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-05 — structured error categories, no raw vendor error, retry remains a decision
+AssertionError: expected 'INTERNAL' to be 'INVALID_REQUEST' // Object.is equality
+
+Expected: "INVALID_REQUEST"
+Received: "INTERNAL"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:107:30
+    105|       expect(out.status, code).toBe('failed');
+    106|       if (out.status !== 'failed') throw new Error('expected failure');
+    107|       expect(out.error.code).toBe(code);
+       |                              ^
+    108|       expect(typeof out.error.message).toBe('string');
+    109|       expect(typeof out.error.retryable).toBe('boolean');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-06 — explicit retry/lookup keeps same requestId; no lookup is explicit manual/unknown, no blind retry
+AssertionError: expected 'unknown' to be 'not_sent' // Object.is equality
+
+Expected: "not_sent"
+Received: "unknown"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:123:34
+    121|     expect(first.status).toBe('failed');
+    122|     if (first.status !== 'failed') throw new Error('expected safe fail…
+    123|     expect(first.error.delivery).toBe('not_sent');
+       |                                  ^
+    124|     fake.pushOutcome('text', { status: 'succeeded', value: { text: 're…
+    125|     const retried = await invokeProvider(fake, 'text', SAMPLES.text.re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-07 — pending→success and pending→failed/timeout via lookup; requestId retained; lookup absence explicit
+AssertionError: expected 'failed' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "failed"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:143:23
+    141|     fake.pushOutcome('text', { status: 'pending', providerRef: 'opaque…
+    142|     const p1 = await invokeProvider(fake, 'text', SAMPLES.text.request…
+    143|     expect(p1.status).toBe('pending');
+       |                       ^
+    144|     fake.pushLookupOutcome('req-07-success', { status: 'succeeded', va…
+    145|     const l1 = await fake.lookup!({ requestId: 'req-07-success', provi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-08 — cancellation returns CANCELED when provable; ambiguous remains UNKNOWN not success
+AssertionError: expected 'INTERNAL' to be 'CANCELED' // Object.is equality
+
+Expected: "CANCELED"
+Received: "INTERNAL"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:173:28
+    171|     expect(out.status).toBe('failed');
+    172|     if (out.status !== 'failed') throw new Error('expected cancel fail…
+    173|     expect(out.error.code).toBe('CANCELED');
+       |                            ^
+    174|     expect(out.error.delivery).toBe('not_sent');
+    175| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-10 — missing usage stays absent/unknown, not fabricated
+AssertionError: expected 'failed' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "failed"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:209:24
+    207|     fake.pushOutcome('text', { status: 'succeeded', value: { text: 'no…
+    208|     const out = await invokeProvider(fake, 'text', SAMPLES.text.reques…
+    209|     expect(out.status).toBe('succeeded');
+       |                        ^
+    210|     expect(out.usage).toBeUndefined();
+    211|     expect(Object.prototype.hasOwnProperty.call(out, 'usage')).toBe(fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-11 — fake audit log has zero real network, capability/requestId/request hash, no secrets
+AssertionError: expected 'failed' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "failed"
+
+ ❯ research/g1-batch-b/tests/val14.test.ts:220:26
+    218|       fake.pushOutcome('text', { status: 'succeeded', value: { text: '…
+    219|       const out = await invokeProvider(fake, 'text', SAMPLES.text.requ…
+    220|       expect(out.status).toBe('succeeded');
+       |                          ^
+    221|       expect(fetchSpy).not.toHaveBeenCalled();
+    222|       expect(fake.log).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 7 passed (16)
+   Start at  15:05:29
+   Duration  1.35s (transform 265ms, setup 0ms, collect 290ms, tests 56ms, environment 0ms, prepare 229ms)
+
