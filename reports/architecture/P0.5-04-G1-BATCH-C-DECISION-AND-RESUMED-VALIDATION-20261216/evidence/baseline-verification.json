@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-16T20:06:00+08:00",
+  "main": "fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5",
+  "r4_plan_commit": "86544b10bdc4f903caf79526fc547f42317e7f84",
+  "previous_execution_branch_head": "a8333ebec86b3e7dc56a11fe23923def5fdc3bac",
+  "old_execution_head": "a8333ebec86b3e7dc56a11fe23923def5fdc3bac",
+  "old_branch": "review-p0.5-04-g1-batch-c-execution-20261216",
+  "r0_head": "1de0b01824f6adc03aa6f772da3a9202cf825349",
+  "r1_head": "391003fcdbcc1b5cd3cb092dd8f96d2beba6c719",
+  "r2_head": "aa93d5c4e01d2180772b5f9ce5a52d3828022ffa",
+  "r3_head": "a6f01fd68ebec3ba0437635d313a80f6dae3e2a1",
+  "r4_head": "86544b10bdc4f903caf79526fc547f42317e7f84",
+  "baseline_verified_before_new_work": true,
+  "tracked_dirty_before_new_work": 0,
+  "r4_manifest_12_hashes_match_previous_report": true
+}
