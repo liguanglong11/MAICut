@@ -9,13 +9,22 @@
  * 队列串行：同一时刻只跑一个渲染（两个进程抢 .bundle 会互相破坏，已踩过）。
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { constants as fsConstants, copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { dataRoot } from '../assets/store.js';
 import { publishRender } from './output.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const JOBS = join(ROOT, 'build/jobs');
 const TSX = join(ROOT, 'node_modules/.bin/tsx');
+
+/** Default stays build/jobs; tests / isolated runs may point this at a temp directory. */
+function jobsDir(): string {
+  return resolve(process.env.MAICUT_JOBS_DIR ?? join(ROOT, 'build/jobs'));
+}
+function jobStateFile(): string {
+  return join(dataRoot(), 'render-jobs.json');
+}
 
 export type RenderStage = { key: string; state: 'pending' | 'running' | 'done' | 'failed'; detail?: string };
 export type RenderJob = {
@@ -33,6 +42,9 @@ export type RenderJob = {
   startedAt?: string;
   doneAt?: string;
   priority?: number;
+  /** Set when a persisted queued/rendering task was found after restart. */
+  recoveryNeeded?: boolean;
+  renderOptions?: { voDir?: string; withoutCaptions?: boolean; scale?: number };
 };
 
 const jobs = new Map<string, RenderJob>();
@@ -42,24 +54,173 @@ let running = false;
 let currentJobId: string | null = null;
 let runningChild: import('node:child_process').ChildProcess | null = null;
 let seq = 0;
+let loadedStateFile: string | null = null;
+let stateLoadError: string | null = null;
+
+type PersistedJobs = { version: 1; nextSeq: number; jobs: RenderJob[] };
+
+export class JobStateError extends Error {
+  readonly code = 'JOB_STATE_UNAVAILABLE';
+  readonly http = 503;
+
+  constructor(message: string) {
+    super(message);
+    this.name = 'JobStateError';
+  }
+}
+
+function jobSeqOf(id: string): number {
+  const m = /^job_(\d+)$/.exec(id);
+  return m ? Number(m[1]) : 0;
+}
+
+function maxFiledJobSeq(): number {
+  try {
+    return readdirSync(jobsDir()).reduce((max, name) => {
+      const m = /^job_(\d+)\.(?:json|mp4)$/.exec(name);
+      return m ? Math.max(max, Number(m[1])) : max;
+    }, 0);
+  } catch {
+    return 0;
+  }
+}
+
+function parsePersistedJobs(raw: string): PersistedJobs {
+  const parsed: any = JSON.parse(raw);
+  if (!parsed || parsed.version !== 1 || !Number.isInteger(parsed.nextSeq) || parsed.nextSeq < 1 || !Array.isArray(parsed.jobs)) {
+    throw new Error('render-jobs.json 结构无效');
+  }
+  const statuses = ['queued', 'rendering', 'done', 'failed', 'canceled'];
+  for (const job of parsed.jobs) {
+    if (!job || typeof job.id !== 'string' || !/^job_\d+$/.test(job.id)
+      || typeof job.status !== 'string' || !statuses.includes(job.status) || !Array.isArray(job.stages)) {
+      throw new Error('render-jobs.json 包含无效的 job 记录');
+    }
+  }
+  return parsed as PersistedJobs;
+}
+
+/**
+ * Load once per process (or after a test changes MAICUT_DATA).
+ * A queued/rendering job left by a crashed process is never treated as successful:
+ * it is marked failed with recoveryNeeded so a human can inspect/resubmit it.
+ */
+function ensureLoaded(): void {
+  const file = jobStateFile();
+  if (loadedStateFile === file) {
+    if (stateLoadError) throw new JobStateError(stateLoadError);
+    return;
+  }
+  loadedStateFile = file;
+  stateLoadError = null;
+  jobs.clear();
+  seq = 0;
+  let changed = false;
+  try {
+    const saved = parsePersistedJobs(readFileSync(file, 'utf8'));
+    for (const job of saved.jobs) {
+      jobs.set(job.id, job);
+      seq = Math.max(seq, jobSeqOf(job.id));
+    }
+    seq = Math.max(seq, Math.max(0, Number(saved.nextSeq ?? 1) - 1));
+  } catch (e: any) {
+    if (e?.code === 'ENOENT') {
+      // First start: only an explicit ENOENT means the state file does not exist yet.
+    } else {
+      jobs.clear();
+      seq = 0;
+      stateLoadError = `任务状态恢复失败：无法读取或验证 ${file}（${String(e?.message ?? e)}）。原文件未改动，请人工检查后重试`;
+      throw new JobStateError(stateLoadError);
+    }
+  }
+  seq = Math.max(seq, maxFiledJobSeq());
+  for (const job of jobs.values()) {
+    if (job.status !== 'queued' && job.status !== 'rendering') continue;
+    job.status = 'failed';
+    job.recoveryNeeded = true;
+    job.error = '服务重启时任务未完成，需要人工检查或重新提交';
+    job.doneAt = new Date().toISOString();
+    for (const stage of job.stages ?? []) {
+      if (stage.state === 'pending' || stage.state === 'running') stage.state = 'failed';
+    }
+    changed = true;
+  }
+  if (changed) saveJobs();
+}
+
+function saveJobs(): void {
+  if (stateLoadError) throw new JobStateError(stateLoadError);
+  const file = jobStateFile();
+  mkdirSync(dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.${randomUUID()}.tmp`;
+  try {
+    writeFileSync(tmp, JSON.stringify({ version: 1, nextSeq: seq + 1, jobs: [...jobs.values()] } satisfies PersistedJobs, null, 2));
+    renameSync(tmp, file);
+  } catch (e) {
+    try { rmSync(tmp, { force: true }); } catch { /* ignore */ }
+    throw e;
+  }
+}
+
+function nextJobId(): string {
+  let n = seq + 1;
+  while (existsSync(join(jobsDir(), `job_${n}.json`)) || existsSync(join(jobsDir(), `job_${n}.mp4`))) n++;
+  seq = n;
+  return `job_${n}`;
+}
+
+type CommitFs = {
+  linkSync: typeof linkSync;
+  copyFileSync: typeof copyFileSync;
+  rmSync: typeof rmSync;
+  existsSync: typeof existsSync;
+};
+
+/** Atomically expose a completed render under its final name without ever overwriting a file. */
+export function commitRenderedOutput(tempOutFile: string, outFile: string, fsOps: Partial<CommitFs> = {}): void {
+  const ops = { linkSync, copyFileSync, rmSync, existsSync, ...fsOps };
+  try {
+    ops.linkSync(tempOutFile, outFile);
+  } catch (e: any) {
+    if (e?.code === 'EEXIST') throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
+    if (e?.code !== 'EXDEV' && e?.code !== 'EPERM' && e?.code !== 'ENOTSUP') throw e;
+    const existedBefore = ops.existsSync(outFile);
+    try {
+      ops.copyFileSync(tempOutFile, outFile, fsConstants.COPYFILE_EXCL);
+    } catch (copyError: any) {
+      // COPYFILE_EXCL refuses a pre-existing destination. Only remove a partial file if
+      // this call saw no destination before starting, so existing outputs are never touched.
+      if (copyError?.code === 'EEXIST') throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
+      if (!existedBefore && ops.existsSync(outFile)) {
+        try { ops.rmSync(outFile, { force: true }); } catch { /* ignore */ }
+      }
+      throw copyError;
+    }
+  }
+  ops.rmSync(tempOutFile, { force: true });
+}
 
 export function getJob(id: string): RenderJob | undefined {
+  ensureLoaded();
   return jobs.get(id);
 }
 
 export function listJobs(): RenderJob[] {
+  ensureLoaded();
   return [...jobs.values()];
 }
 
 export function jobFile(id: string): string | null {
+  ensureLoaded();
   const j = jobs.get(id);
   return j?.output?.file && existsSync(j.output.file) ? j.output.file : null;
 }
 
 export function enqueueRender(docId: string, version: number, doc: unknown, opts: { voDir?: string; withoutCaptions?: boolean; scale?: number; priority?: number } = {}): RenderJob {
-  mkdirSync(JOBS, { recursive: true });
+  ensureLoaded();
+  mkdirSync(jobsDir(), { recursive: true });
   const disabled = process.env.RENDER_DISABLED === '1';
-  const id = `job_${++seq}`;
+  const id = nextJobId();
   const job: RenderJob = {
     id,
     docId,
@@ -75,25 +236,36 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
     ],
     output: null,
     createdAt: new Date().toISOString(),
+    renderOptions: { ...(opts.voDir !== undefined ? { voDir: opts.voDir } : {}), ...(opts.withoutCaptions !== undefined ? { withoutCaptions: opts.withoutCaptions } : {}), ...(opts.scale !== undefined ? { scale: opts.scale } : {}) },
   };
   jobs.set(id, job);
+  saveJobs();
 
   if (disabled) {
     job.stages[0].state = 'pending';
     job.stages[0].detail = 'RENDER_DISABLED=1（测试模式，不真渲）';
+    saveJobs();
     return job;
   }
-  const docPath = join(JOBS, `${id}.json`);
-  writeFileSync(docPath, JSON.stringify(doc, null, 2));
+  const docPath = join(jobsDir(), `${id}.json`);
+  try {
+    writeFileSync(docPath, JSON.stringify(doc, null, 2), { flag: 'wx' });
+  } catch (e) {
+    jobs.delete(id);
+    saveJobs();
+    throw e;
+  }
   /** HUD 只在 Film 合成层存在；ShotClip 不含 HUD。启用 HUD 的项目必须整片渲染。 */
   const film = !!(doc as any)?.project?.hud?.on;
   queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film, filmDoc: doc, priority: opts.priority ?? 0, order: seq });
   queue.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0) || (a.order ?? 0) - (b.order ?? 0));
+  saveJobs();
   void pump();
   return job;
 }
 
 export function cancelJob(id: string): boolean {
+  ensureLoaded();
   const job = jobs.get(id);
   if (!job) return false;
   if (job.status === 'queued') {
@@ -103,6 +275,7 @@ export function cancelJob(id: string): boolean {
     job.canceled = true;
     job.error = '已取消（排队中）';
     job.doneAt = new Date().toISOString();
+    saveJobs();
     return true;
   }
   if (job.status === 'rendering' && currentJobId === id && runningChild) {
@@ -116,6 +289,7 @@ export function cancelJob(id: string): boolean {
     } catch {
       try { runningChild.kill('SIGKILL'); } catch { /* ignore */ }
     }
+    saveJobs();
     return true;
   }
   return false;
@@ -125,6 +299,7 @@ async function pump() {
   if (running) return;
   const item = queue.shift();
   if (!item) return;
+  ensureLoaded();
   running = true;
   currentJobId = item.id;
   const { id, docPath, voDir, withoutCaptions, scale, film, filmDoc } = item;
@@ -133,21 +308,25 @@ async function pump() {
   job.startedAt = new Date().toISOString();
   job.stages[0].state = 'running';
   job.stages[0].detail = film ? '整片渲染（HUD）' : '计算指纹 / 查缓存';
+  saveJobs();
 
-  const outFile = join(JOBS, `${id}.mp4`);
+  const outFile = join(jobsDir(), `${id}.mp4`);
+  const tempOutFile = join(jobsDir(), `${id}.tmp-${randomUUID()}.mp4`);
   const args = film
-    ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', outFile]
-    : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', outFile, '--cache', join(ROOT, 'build/cache')];
+    ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', tempOutFile]
+    : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', tempOutFile, '--cache', join(ROOT, 'build/cache')];
   if (voDir) args.push('--vo', voDir);
   if (withoutCaptions) args.push('--no-captions');
   if (scale && scale !== 1) args.push('--scale', String(scale));
 
   try {
+    if (existsSync(outFile)) throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
     await runChild(args, (line) => {
       const m = line.match(/render\s+(s\d+)\s+([\d.]+)s/);
       if (m) {
         job.stages[0].detail = `渲染 ${m[1]}`;
         job.progress = Math.min(0.85, job.progress + 0.2);
+        saveJobs();
         return;
       }
       if (/拼装/.test(line)) {
@@ -175,9 +354,13 @@ async function pump() {
         if (qc) qc.state = 'done';
         job.progress = 0.99;
       }
+      saveJobs();
     });
 
-    if (!existsSync(outFile)) throw new Error('渲染结束但未产出文件');
+    if (!existsSync(tempOutFile)) throw new Error('渲染结束但未产出临时文件');
+    if (statSync(tempOutFile).size === 0) throw new Error('渲染临时输出为空');
+    // Commit only the completed temp file. Never overwrite a pre-existing final output.
+    commitRenderedOutput(tempOutFile, outFile);
     job.stages[0].state = 'done';
     job.stages[1].state = 'done';
     if (job.stages[2].state !== 'failed') job.stages[2].state = 'done';
@@ -187,15 +370,19 @@ async function pump() {
     job.output = { file: outFile };
     try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
     job.doneAt = new Date().toISOString();
+    saveJobs();
   } catch (e: any) {
+    try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ }
     if (!job.canceled) {
       job.status = 'failed';
+      job.output = null;
       job.error = String(e?.message ?? e).slice(0, 500);
     }
     job.stages.forEach((s) => {
       if (s.state === 'running' || s.state === 'pending') s.state = 'failed';
     });
     job.doneAt = new Date().toISOString();
+    saveJobs();
   } finally {
     running = false;
     currentJobId = null;

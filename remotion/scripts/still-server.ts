@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
 import { ensureBundle } from './bundle-cache.js';
-import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
 import { resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -17,11 +17,13 @@ const PORT = Number(process.env.STILL_PORT ?? 8910);
 const browserExecutable = resolveChrome({ root: ROOT }).path;
 const chromeOpt = browserExecutable ? { browserExecutable } : {};
 
-syncAssetsToPublic(join(ROOT, 'remotion/public'));
+const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
+process.once('exit', cleanupPublicDir);
+syncAssetsToPublic(publicDir);
 const { serveUrl, reused } = await ensureBundle({
   entryPoint: join(ROOT, 'remotion/src/index.ts'),
   outDir: join(ROOT, 'remotion/.bundle'),
-  publicDir: join(ROOT, 'remotion/public'),
+  publicDir,
 });
 const browser = await openBrowser('chrome', { ...chromeOpt, chromiumOptions: { gl: 'swangle' } } as any);
 console.log(`still-server ready on ${PORT}${reused ? ' (bundle reused)' : ''} chrome=${browserExecutable ?? 'auto'}`);

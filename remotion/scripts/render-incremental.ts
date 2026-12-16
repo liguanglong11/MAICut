@@ -21,7 +21,7 @@ import { availableParallelism } from 'node:os';
 import { shotFingerprint } from '../../src/render/fingerprint.js';
 import { validateDocument } from '../../src/schema/document.js';
 import { loudnorm } from '../../src/media/loudnorm.js';
-import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
 import { qcAssembly } from '../../src/render/qc.js';
 import { cleanupFrames, prepareTalkingFrames } from '../../src/render/frame-seq.js';
 import { relayoutByTransitions } from '../../src/timeline/overlap.js';
@@ -64,7 +64,8 @@ async function main() {
 
   // 音频文件进 public
   const voDir = arg('vo');
-  const publicDir = join(ROOT, 'remotion/public');
+  const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
+  process.once('exit', cleanupPublicDir);
   if (voDir) {
     mkdirSync(join(publicDir, 'vo'), { recursive: true });
     cpSync(resolve(voDir), join(publicDir, 'vo'), {

@@ -1,8 +1,8 @@
 import { describe, expect, it, beforeEach, afterAll } from 'vitest';
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { putStill, putStillFromFile, syncAssetsToPublic } from './store.js';
+import { putStill, putStillFromFile, stageRenderPublicDir, syncAssetsToPublic } from './store.js';
 
 const dirs: string[] = [];
 let pub: string;
@@ -38,5 +38,22 @@ describe('内容寻址资产', () => {
     const n = syncAssetsToPublic(pub);
     expect(n).toBe(1);
     expect(existsSync(join(pub, src))).toBe(true);
+  });
+
+
+  it('staged public 不修改源 public（渲染不写 Git 跟踪素材）', () => {
+    const { src } = putStill(Buffer.from('data-version'));
+    const original = join(pub, src);
+    mkdirSync(join(pub, 'assets/still'), { recursive: true });
+    writeFileSync(original, 'TRACKED-ORIGINAL');
+    const stage = stageRenderPublicDir(pub);
+    try {
+      expect(syncAssetsToPublic(stage.dir)).toBe(1);
+      expect(readFileSync(original, 'utf8')).toBe('TRACKED-ORIGINAL');
+      expect(readFileSync(join(stage.dir, src), 'utf8')).toBe('data-version');
+    } finally {
+      stage.cleanup();
+    }
+    expect(existsSync(stage.dir)).toBe(false);
   });
 });

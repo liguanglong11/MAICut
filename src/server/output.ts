@@ -1,5 +1,5 @@
 /** 生成视频归档：服务渲染完成后复制到用户指定的输出目录（NAS / 本机 均可）。 */
-import { chmodSync, copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { chmodSync, constants as fsConstants, copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -23,9 +23,9 @@ function safe(s: string): string {
   return String(s || 'video').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60);
 }
 
-export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string; suffix?: string } = {}): string | null {
+export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string; suffix?: string; dir?: string } = {}): string | null {
   if (!existsSync(srcFile)) return null;
-  const dir = DEFAULT_OUTPUT_DIR;
+  const dir = opts.dir ?? DEFAULT_OUTPUT_DIR;
   try {
     mkdirSync(dir, { recursive: true });
   } catch {
@@ -36,8 +36,17 @@ export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const job = opts.jobId ? `_${safe(opts.jobId)}` : '';
   const suffix = opts.suffix ? `_${safe(opts.suffix)}` : '';
-  const dest = join(dir, `${safe(title)}${job}${suffix}_${date}.mp4`);
-  copyFileSync(srcFile, dest);
-  try { chmodSync(dest, 0o644); } catch { /* NAS 可能不支持 chmod */ }
-  return dest;
+  const stem = `${safe(title)}${job}${suffix}_${date}`;
+  for (let n = 1; n < 10000; n++) {
+    const dest = join(dir, n === 1 ? `${stem}.mp4` : `${stem}-${n}.mp4`);
+    try {
+      copyFileSync(srcFile, dest, fsConstants.COPYFILE_EXCL);
+      try { chmodSync(dest, 0o644); } catch { /* NAS 可能不支持 chmod */ }
+      return dest;
+    } catch (e: any) {
+      if (e?.code === 'EEXIST') continue;
+      throw e;
+    }
+  }
+  throw new Error('归档文件名冲突过多，拒绝覆盖');
 }

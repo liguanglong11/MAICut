@@ -12,7 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loudnorm } from '../../src/media/loudnorm.js';
 import { bakeLook } from '../../src/media/look-bake.js';
-import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
 import { resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -33,7 +33,8 @@ async function main() {
   const scaleArg = Number(arg('scale') ?? process.env.RENDER_SCALE ?? 1);
   const scale = Math.min(1, Math.max(0.25, Number.isFinite(scaleArg) ? scaleArg : 1));
   const segFrames = Math.max(1, Number(arg('segment-frames') ?? 900));
-  const publicDir = join(ROOT, 'remotion/public');
+  const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
+  process.once('exit', cleanupPublicDir);
   rmSync(BUNDLE, { recursive: true, force: true });
   const copied = syncAssetsToPublic(publicDir);
   if (copied) console.log(`assets: ${copied} 个文件同步到 public`);

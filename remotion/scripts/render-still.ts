@@ -2,7 +2,7 @@ import { ensureBundle } from './bundle-cache.js';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
 import { chromeArg } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -17,11 +17,13 @@ const out = arg('out', argv[2] ?? join(ROOT, 'frames/still.png'))!;
 const scale = Number(arg('scale', '1'));
 const doc = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
 
-syncAssetsToPublic(join(ROOT, 'remotion/public'));
+const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
+process.once('exit', cleanupPublicDir);
+syncAssetsToPublic(publicDir);
 const { serveUrl, reused } = await ensureBundle({
   entryPoint: join(ROOT, 'remotion/src/index.ts'),
   outDir: join(ROOT, 'remotion/.bundle'),
-  publicDir: join(ROOT, 'remotion/public'),
+  publicDir,
 });
 if (reused) console.log('bundle reused');
 const composition = await selectComposition({ serveUrl, id: 'Film', inputProps: { doc } });

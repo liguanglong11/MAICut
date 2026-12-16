@@ -8,7 +8,8 @@
  *      同名=同内容，永不失效；渲染前把整个 data/assets 拷到 remotion/public/assets。
  */
 import { createHash } from 'node:crypto';
-import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, constants as fsConstants, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 export function dataRoot(): string {
@@ -87,4 +88,27 @@ export function syncAssetsToPublic(publicDir: string) {
   };
   walk(from, '');
   return n;
+}
+
+/**
+ * 为一次渲染准备可写的 public 快照，绝不写 remotion/public 的跟踪源素材。
+ * 先复制 public 模板（APFS 等支持时用写时复制），再向该目录同步 data/assets。
+ * cleanup() 只删除本函数创建的临时目录。
+ */
+export function stageRenderPublicDir(sourcePublicDir: string): { dir: string; cleanup: () => void } {
+  const dir = mkdtempSync(join(tmpdir(), 'maicut-render-public-'));
+  const copyTree = (srcDir: string, dstDir: string) => {
+    for (const entry of readdirSync(srcDir)) {
+      const src = join(srcDir, entry);
+      const dst = join(dstDir, entry);
+      if (statSync(src).isDirectory()) {
+        mkdirSync(dst, { recursive: true });
+        copyTree(src, dst);
+      } else {
+        copyFileSync(src, dst, fsConstants.COPYFILE_FICLONE);
+      }
+    }
+  };
+  copyTree(sourcePublicDir, dir);
+  return { dir, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }

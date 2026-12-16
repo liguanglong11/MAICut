@@ -1,0 +1,684 @@
+diff --git a/remotion/scripts/render-document.ts b/remotion/scripts/render-document.ts
+index ebdb871..723a40a 100644
+--- a/remotion/scripts/render-document.ts
++++ b/remotion/scripts/render-document.ts
+@@ -14 +14 @@ import { loudnorm } from '../../src/media/loudnorm.js';
+-import { syncAssetsToPublic } from '../../src/assets/store.js';
++import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
+@@ -37 +37,2 @@ const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : doc
+-  const publicDir = join(ROOT, 'remotion/public');
++  const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
++  process.once('exit', cleanupPublicDir);
+diff --git a/remotion/scripts/render-incremental.ts b/remotion/scripts/render-incremental.ts
+index 35ed5f3..797c7fc 100644
+--- a/remotion/scripts/render-incremental.ts
++++ b/remotion/scripts/render-incremental.ts
+@@ -24 +24 @@ import { loudnorm } from '../../src/media/loudnorm.js';
+-import { syncAssetsToPublic } from '../../src/assets/store.js';
++import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
+@@ -67 +67,2 @@ async function main() {
+-  const publicDir = join(ROOT, 'remotion/public');
++  const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
++  process.once('exit', cleanupPublicDir);
+diff --git a/remotion/scripts/render-segmented.ts b/remotion/scripts/render-segmented.ts
+index 4ed0ac3..7143600 100755
+--- a/remotion/scripts/render-segmented.ts
++++ b/remotion/scripts/render-segmented.ts
+@@ -15 +15 @@ import { bakeLook } from '../../src/media/look-bake.js';
+-import { syncAssetsToPublic } from '../../src/assets/store.js';
++import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
+@@ -36 +36,2 @@ async function main() {
+-  const publicDir = join(ROOT, 'remotion/public');
++  const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
++  process.once('exit', cleanupPublicDir);
+diff --git a/remotion/scripts/render-still.ts b/remotion/scripts/render-still.ts
+index ccf450e..8e2b676 100644
+--- a/remotion/scripts/render-still.ts
++++ b/remotion/scripts/render-still.ts
+@@ -5 +5 @@ import { join, resolve } from 'node:path';
+-import { syncAssetsToPublic } from '../../src/assets/store.js';
++import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
+@@ -20 +20,3 @@ const doc = JSON.parse(readFileSync(resolve(docPath), 'utf8'));
+-syncAssetsToPublic(join(ROOT, 'remotion/public'));
++const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
++process.once('exit', cleanupPublicDir);
++syncAssetsToPublic(publicDir);
+@@ -24 +26 @@ const { serveUrl, reused } = await ensureBundle({
+-  publicDir: join(ROOT, 'remotion/public'),
++  publicDir,
+diff --git a/remotion/scripts/still-server.ts b/remotion/scripts/still-server.ts
+index 659f7f4..2b20402 100644
+--- a/remotion/scripts/still-server.ts
++++ b/remotion/scripts/still-server.ts
+@@ -12 +12 @@ import { ensureBundle } from './bundle-cache.js';
+-import { syncAssetsToPublic } from '../../src/assets/store.js';
++import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
+@@ -20 +20,3 @@ const chromeOpt = browserExecutable ? { browserExecutable } : {};
+-syncAssetsToPublic(join(ROOT, 'remotion/public'));
++const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
++process.once('exit', cleanupPublicDir);
++syncAssetsToPublic(publicDir);
+@@ -24 +26 @@ const { serveUrl, reused } = await ensureBundle({
+-  publicDir: join(ROOT, 'remotion/public'),
++  publicDir,
+diff --git a/src/assets/store.test.ts b/src/assets/store.test.ts
+index 68da79c..d0d7371 100644
+--- a/src/assets/store.test.ts
++++ b/src/assets/store.test.ts
+@@ -2 +2 @@ import { describe, expect, it, beforeEach, afterAll } from 'vitest';
+-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
++import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+@@ -5 +5 @@ import { join } from 'node:path';
+-import { putStill, putStillFromFile, syncAssetsToPublic } from './store.js';
++import { putStill, putStillFromFile, stageRenderPublicDir, syncAssetsToPublic } from './store.js';
+@@ -41,0 +42,17 @@ describe('内容寻址资产', () => {
++
++
++  it('staged public 不修改源 public（渲染不写 Git 跟踪素材）', () => {
++    const { src } = putStill(Buffer.from('data-version'));
++    const original = join(pub, src);
++    mkdirSync(join(pub, 'assets/still'), { recursive: true });
++    writeFileSync(original, 'TRACKED-ORIGINAL');
++    const stage = stageRenderPublicDir(pub);
++    try {
++      expect(syncAssetsToPublic(stage.dir)).toBe(1);
++      expect(readFileSync(original, 'utf8')).toBe('TRACKED-ORIGINAL');
++      expect(readFileSync(join(stage.dir, src), 'utf8')).toBe('data-version');
++    } finally {
++      stage.cleanup();
++    }
++    expect(existsSync(stage.dir)).toBe(false);
++  });
+diff --git a/src/assets/store.ts b/src/assets/store.ts
+index 19fa985..566e015 100644
+--- a/src/assets/store.ts
++++ b/src/assets/store.ts
+@@ -11 +11,2 @@ import { createHash } from 'node:crypto';
+-import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
++import { closeSync, constants as fsConstants, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
+@@ -90,0 +92,23 @@ export function syncAssetsToPublic(publicDir: string) {
++
++/**
++ * 为一次渲染准备可写的 public 快照，绝不写 remotion/public 的跟踪源素材。
++ * 先复制 public 模板（APFS 等支持时用写时复制），再向该目录同步 data/assets。
++ * cleanup() 只删除本函数创建的临时目录。
++ */
++export function stageRenderPublicDir(sourcePublicDir: string): { dir: string; cleanup: () => void } {
++  const dir = mkdtempSync(join(tmpdir(), 'maicut-render-public-'));
++  const copyTree = (srcDir: string, dstDir: string) => {
++    for (const entry of readdirSync(srcDir)) {
++      const src = join(srcDir, entry);
++      const dst = join(dstDir, entry);
++      if (statSync(src).isDirectory()) {
++        mkdirSync(dst, { recursive: true });
++        copyTree(src, dst);
++      } else {
++        copyFileSync(src, dst, fsConstants.COPYFILE_FICLONE);
++      }
++    }
++  };
++  copyTree(sourcePublicDir, dir);
++  return { dir, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
++}
+diff --git a/src/server/output.test.ts b/src/server/output.test.ts
+index 66dc574..04a72b0 100644
+--- a/src/server/output.test.ts
++++ b/src/server/output.test.ts
+@@ -0,0 +1,3 @@
++import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
+@@ -2 +5 @@ import { describe, expect, it } from 'vitest';
+-import { defaultOutputDir } from './output.js';
++import { defaultOutputDir, publishRender } from './output.js';
+@@ -16,0 +20,20 @@ describe('出片归档目录', () => {
++
++
++  it('publishRender 遇到同名文件自动换名，绝不覆盖', () => {
++    const dir = mkdtempSync(join(tmpdir(), 'maicut-output-test-'));
++    try {
++      const src = join(dir, 'src.mp4');
++      writeFileSync(src, 'SRC-BYTES');
++      const opts = { doc: { project: { title: 'T' } }, jobId: 'job_1', dir };
++      const p1 = publishRender(src, opts);
++      expect(p1).toBeTruthy();
++      expect(readFileSync(p1!, 'utf8')).toBe('SRC-BYTES');
++      const p2 = publishRender(src, opts);
++      expect(p2).toBeTruthy();
++      expect(p2).not.toBe(p1);
++      expect(readFileSync(p1!, 'utf8')).toBe('SRC-BYTES');
++      expect(readFileSync(p2!, 'utf8')).toBe('SRC-BYTES');
++    } finally {
++      rmSync(dir, { recursive: true, force: true });
++    }
++  });
+diff --git a/src/server/output.ts b/src/server/output.ts
+index 289b796..976e3d5 100644
+--- a/src/server/output.ts
++++ b/src/server/output.ts
+@@ -2 +2 @@
+-import { chmodSync, copyFileSync, existsSync, mkdirSync } from 'node:fs';
++import { chmodSync, constants as fsConstants, copyFileSync, existsSync, mkdirSync } from 'node:fs';
+@@ -26 +26 @@ function safe(s: string): string {
+-export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string; suffix?: string } = {}): string | null {
++export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string; suffix?: string; dir?: string } = {}): string | null {
+@@ -28 +28 @@ export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string
+-  const dir = DEFAULT_OUTPUT_DIR;
++  const dir = opts.dir ?? DEFAULT_OUTPUT_DIR;
+@@ -39,4 +39,13 @@ export function publishRender(srcFile: string, opts: { doc?: any; jobId?: string
+-  const dest = join(dir, `${safe(title)}${job}${suffix}_${date}.mp4`);
+-  copyFileSync(srcFile, dest);
+-  try { chmodSync(dest, 0o644); } catch { /* NAS 可能不支持 chmod */ }
+-  return dest;
++  const stem = `${safe(title)}${job}${suffix}_${date}`;
++  for (let n = 1; n < 10000; n++) {
++    const dest = join(dir, n === 1 ? `${stem}.mp4` : `${stem}-${n}.mp4`);
++    try {
++      copyFileSync(srcFile, dest, fsConstants.COPYFILE_EXCL);
++      try { chmodSync(dest, 0o644); } catch { /* NAS 可能不支持 chmod */ }
++      return dest;
++    } catch (e: any) {
++      if (e?.code === 'EEXIST') continue;
++      throw e;
++    }
++  }
++  throw new Error('归档文件名冲突过多，拒绝覆盖');
+diff --git a/src/server/render.test.ts b/src/server/render.test.ts
+new file mode 100644
+index 0000000..1cdb951
+--- /dev/null
++++ b/src/server/render.test.ts
+@@ -0,0 +1,249 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import type * as RenderModule from './render.js';
++
++const ORIGINAL_ENV = {
++  MAICUT_DATA: process.env.MAICUT_DATA,
++  MAICUT_JOBS_DIR: process.env.MAICUT_JOBS_DIR,
++  RENDER_DISABLED: process.env.RENDER_DISABLED,
++};
++let tempRoots: string[] = [];
++
++function setupEnv() {
++  const root = mkdtempSync(join(tmpdir(), 'maicut-render-test-'));
++  tempRoots.push(root);
++  const data = join(root, 'data');
++  const jobs = join(root, 'jobs');
++  mkdirSync(data, { recursive: true });
++  mkdirSync(jobs, { recursive: true });
++  process.env.MAICUT_DATA = data;
++  process.env.MAICUT_JOBS_DIR = jobs;
++  process.env.RENDER_DISABLED = '1';
++  return { root, data, jobs, stateFile: join(data, 'render-jobs.json') };
++}
++
++async function loadRender(): Promise<typeof RenderModule> {
++  return await import('./render.js') as typeof RenderModule;
++}
++
++beforeEach(() => {
++  vi.resetModules();
++  tempRoots = [];
++});
++
++afterEach(() => {
++  for (const d of tempRoots) rmSync(d, { recursive: true, force: true });
++  for (const [k, v] of Object.entries(ORIGINAL_ENV)) {
++    if (v === undefined) delete process.env[k]; else process.env[k] = v;
++  }
++  vi.resetModules();
++});
++
++describe('render job persistence', () => {
++  it('1. multiple created jobs have unique IDs and distinct planned output paths', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const jobs = await Promise.all([1, 2, 3].map((i) => Promise.resolve().then(() => r.enqueueRender(`doc_${i}`, 1, {}))));
++    expect(new Set(jobs.map((j) => j.id)).size).toBe(3);
++    expect(new Set(jobs.map((j) => join(e.jobs, `${j.id}.mp4`))).size).toBe(3);
++    const saved = JSON.parse(readFileSync(e.stateFile, 'utf8'));
++    expect(saved.jobs).toHaveLength(3);
++    expect(saved.nextSeq).toBe(4);
++  });
++
++  it('2. after restart new job continues above historical IDs and history is readable', async () => {
++    const e = setupEnv();
++    const r1 = await loadRender();
++    const before = r1.enqueueRender('doc_a', 1, {});
++    expect(before.id).toBe('job_1');
++
++    vi.resetModules();
++    const r2 = await loadRender();
++    const history = r2.listJobs();
++    expect(history.map((j) => j.id)).toContain('job_1');
++    expect(r2.getJob('job_1')?.docId).toBe('doc_a');
++    const after = r2.enqueueRender('doc_b', 1, {});
++    expect(after.id).not.toBe(before.id);
++    expect(after.id).toBe('job_2');
++  });
++
++  it('3. unfinished jobs become recovery-needed failures after restart; never success', async () => {
++    const e = setupEnv();
++    const r1 = await loadRender();
++    r1.enqueueRender('doc_a', 1, {});
++    // make the persisted job look like it was mid-render when the process died
++    const saved = JSON.parse(readFileSync(e.stateFile, 'utf8'));
++    saved.jobs[0].status = 'rendering';
++    saved.jobs[0].stages[0].state = 'running';
++    saved.jobs[0].startedAt = new Date().toISOString();
++    writeFileSync(e.stateFile, JSON.stringify(saved));
++    vi.resetModules();
++    const r2 = await loadRender();
++    const j = r2.getJob('job_1')!;
++    expect(j.status).toBe('failed');
++    expect(j.recoveryNeeded).toBe(true);
++    expect(j.error).toContain('人工检查');
++    expect(j.output).toBeNull();
++    expect(j.stages[0].state).toBe('failed');
++  });
++
++  it('4. completed stays completed, failed stays failed after restart', async () => {
++    const e = setupEnv();
++    const r1 = await loadRender();
++    const a = r1.enqueueRender('doc_done', 1, {});
++    const b = r1.enqueueRender('doc_failed', 1, {});
++    const saved = JSON.parse(readFileSync(e.stateFile, 'utf8'));
++    const jd = saved.jobs.find((x: any) => x.id === a.id);
++    jd.status = 'done'; jd.progress = 1; jd.output = { file: join(e.jobs, `${jd.id}.mp4`) }; jd.doneAt = new Date().toISOString();
++    const jf = saved.jobs.find((x: any) => x.id === b.id);
++    jf.status = 'failed'; jf.error = 'KNOWN FAILURE'; jf.doneAt = new Date().toISOString();
++    writeFileSync(e.stateFile, JSON.stringify(saved));
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob(a.id)?.status).toBe('done');
++    expect(r2.getJob(a.id)?.recoveryNeeded).toBeUndefined();
++    expect(r2.getJob(b.id)?.status).toBe('failed');
++    expect(r2.getJob(b.id)?.error).toBe('KNOWN FAILURE');
++    expect(r2.getJob(b.id)?.recoveryNeeded).toBeUndefined();
++  });
++
++  it('5. a pre-existing job output is never overwritten; allocation skips the collision', async () => {
++    const e = setupEnv();
++    const sentinel = join(e.jobs, 'job_1.mp4');
++    writeFileSync(sentinel, 'PRE-EXISTING-OUTPUT');
++    const r = await loadRender();
++    const j = r.enqueueRender('doc_new', 1, {});
++    expect(j.id).not.toBe('job_1');
++    expect(readFileSync(sentinel, 'utf8')).toBe('PRE-EXISTING-OUTPUT');
++  });
++
++  it('6. commitRenderedOutput refuses to overwrite; successful commit removes temp', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const temp = join(e.jobs, 'candidate.tmp.mp4');
++    const final = join(e.jobs, 'job_9.mp4');
++    writeFileSync(temp, 'NEW-BYTES');
++    writeFileSync(final, 'OLD-BYTES');
++    expect(() => r.commitRenderedOutput(temp, final)).toThrow(/拒绝覆盖/);
++    expect(readFileSync(final, 'utf8')).toBe('OLD-BYTES');
++    expect(existsSync(temp)).toBe(true);
++    rmSync(final);
++    r.commitRenderedOutput(temp, final);
++    expect(readFileSync(final, 'utf8')).toBe('NEW-BYTES');
++    expect(existsSync(temp)).toBe(false);
++  });
++
++  it('7. corrupt state JSON is reported, blocks writes, and is never overwritten', async () => {
++    const e = setupEnv();
++    const corrupt = '{"version":1,"nextSeq":1,"jobs":[';
++    writeFileSync(e.stateFile, corrupt);
++    const r = await loadRender();
++
++    let error: any;
++    try { r.listJobs(); } catch (err) { error = err; }
++    expect(error?.code).toBe('JOB_STATE_UNAVAILABLE');
++    expect(error?.http).toBe(503);
++    expect(String(error?.message)).toContain('状态恢复失败');
++    expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
++    expect(readFileSync(e.stateFile, 'utf8')).toBe(corrupt);
++    expect(existsSync(join(e.jobs, 'job_1.json'))).toBe(false);
++  });
++
++  it('8. unreadable state file (EISDIR) is reported and left untouched', async () => {
++    const e = setupEnv();
++    mkdirSync(e.stateFile);
++    writeFileSync(join(e.stateFile, 'marker'), 'KEEP');
++    const r = await loadRender();
++
++    expect(() => r.listJobs()).toThrow(/状态恢复失败/);
++    expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
++    expect(existsSync(e.stateFile)).toBe(true);
++    expect(readFileSync(join(e.stateFile, 'marker'), 'utf8')).toBe('KEEP');
++    expect(existsSync(join(e.jobs, 'job_1.json'))).toBe(false);
++  });
++
++  it('9. structurally invalid state is reported and not replaced', async () => {
++    const e = setupEnv();
++    const invalid = JSON.stringify({ version: 1, nextSeq: 1, jobs: [{ id: 'bad' }] });
++    writeFileSync(e.stateFile, invalid);
++    const r = await loadRender();
++
++    expect(() => r.listJobs()).toThrow(/状态恢复失败/);
++    expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
++    expect(readFileSync(e.stateFile, 'utf8')).toBe(invalid);
++  });
++
++  it('10. COPYFILE_EXCL fallback failure removes only the partial file it created', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const temp = join(e.jobs, 'fallback.tmp.mp4');
++    const final = join(e.jobs, 'fallback.mp4');
++    writeFileSync(temp, 'NEW-BYTES');
++    const exdev = Object.assign(new Error('EXDEV'), { code: 'EXDEV' });
++    const enospc = Object.assign(new Error('ENOSPC'), { code: 'ENOSPC' });
++
++    const err = (() => {
++      try {
++        r.commitRenderedOutput(temp, final, {
++          linkSync: (() => { throw exdev; }) as any,
++          copyFileSync: ((_src: string, dst: string) => {
++            writeFileSync(dst, 'PARTIAL');
++            throw enospc;
++          }) as any,
++        });
++      } catch (caught) { return caught; }
++    })();
++
++    expect((err as any)?.code).toBe('ENOSPC');
++    expect(existsSync(final)).toBe(false);
++    expect(readFileSync(temp, 'utf8')).toBe('NEW-BYTES');
++  });
++
++  it('11. COPYFILE_EXCL fallback refuses a pre-existing destination and leaves it intact', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const temp = join(e.jobs, 'fallback.tmp.mp4');
++    const final = join(e.jobs, 'fallback.mp4');
++    writeFileSync(temp, 'NEW-BYTES');
++    writeFileSync(final, 'OLD-BYTES');
++    const exdev = Object.assign(new Error('EXDEV'), { code: 'EXDEV' });
++
++    expect(() => r.commitRenderedOutput(temp, final, {
++      linkSync: (() => { throw exdev; }) as any,
++    })).toThrow(/拒绝覆盖/);
++    expect(readFileSync(final, 'utf8')).toBe('OLD-BYTES');
++  });
++
++  it('12. successful COPYFILE_EXCL fallback still commits and removes temp', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const temp = join(e.jobs, 'fallback.tmp.mp4');
++    const final = join(e.jobs, 'fallback.mp4');
++    writeFileSync(temp, 'NEW-BYTES');
++    const exdev = Object.assign(new Error('EXDEV'), { code: 'EXDEV' });
++
++    r.commitRenderedOutput(temp, final, { linkSync: (() => { throw exdev; }) as any });
++    expect(readFileSync(final, 'utf8')).toBe('NEW-BYTES');
++    expect(existsSync(temp)).toBe(false);
++  });
++
++  it('13. EACCES behind existsSync=false still fails closed and leaves the state file intact', async () => {
++    const e = setupEnv();
++    const state = JSON.stringify({ version: 1, nextSeq: 1, jobs: [] });
++    writeFileSync(e.stateFile, state);
++    chmodSync(e.data, 0o000);
++    try {
++      // existsSync would silently report false here; direct readFileSync reports EACCES.
++      expect(existsSync(e.stateFile)).toBe(false);
++      const r = await loadRender();
++      expect(() => r.listJobs()).toThrow(/状态恢复失败/);
++      expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
++    } finally {
++      chmodSync(e.data, 0o700);
++    }
++    expect(readFileSync(e.stateFile, 'utf8')).toBe(state);
++    expect(existsSync(join(e.jobs, 'job_1.json'))).toBe(false);
++  });
++});
+diff --git a/src/server/render.ts b/src/server/render.ts
+index 0b93bf3..a1849a7 100644
+--- a/src/server/render.ts
++++ b/src/server/render.ts
+@@ -12,2 +12,4 @@ import { spawn } from 'node:child_process';
+-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+-import { join, resolve } from 'node:path';
++import { randomUUID } from 'node:crypto';
++import { constants as fsConstants, copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { dataRoot } from '../assets/store.js';
+@@ -17 +18,0 @@ const ROOT = resolve(import.meta.dirname, '../..');
+-const JOBS = join(ROOT, 'build/jobs');
+@@ -19,0 +21,8 @@ const TSX = join(ROOT, 'node_modules/.bin/tsx');
++/** Default stays build/jobs; tests / isolated runs may point this at a temp directory. */
++function jobsDir(): string {
++  return resolve(process.env.MAICUT_JOBS_DIR ?? join(ROOT, 'build/jobs'));
++}
++function jobStateFile(): string {
++  return join(dataRoot(), 'render-jobs.json');
++}
++
+@@ -35,0 +45,3 @@ export type RenderJob = {
++  /** Set when a persisted queued/rendering task was found after restart. */
++  recoveryNeeded?: boolean;
++  renderOptions?: { voDir?: string; withoutCaptions?: boolean; scale?: number };
+@@ -44,0 +57,145 @@ let seq = 0;
++let loadedStateFile: string | null = null;
++let stateLoadError: string | null = null;
++
++type PersistedJobs = { version: 1; nextSeq: number; jobs: RenderJob[] };
++
++export class JobStateError extends Error {
++  readonly code = 'JOB_STATE_UNAVAILABLE';
++  readonly http = 503;
++
++  constructor(message: string) {
++    super(message);
++    this.name = 'JobStateError';
++  }
++}
++
++function jobSeqOf(id: string): number {
++  const m = /^job_(\d+)$/.exec(id);
++  return m ? Number(m[1]) : 0;
++}
++
++function maxFiledJobSeq(): number {
++  try {
++    return readdirSync(jobsDir()).reduce((max, name) => {
++      const m = /^job_(\d+)\.(?:json|mp4)$/.exec(name);
++      return m ? Math.max(max, Number(m[1])) : max;
++    }, 0);
++  } catch {
++    return 0;
++  }
++}
++
++function parsePersistedJobs(raw: string): PersistedJobs {
++  const parsed: any = JSON.parse(raw);
++  if (!parsed || parsed.version !== 1 || !Number.isInteger(parsed.nextSeq) || parsed.nextSeq < 1 || !Array.isArray(parsed.jobs)) {
++    throw new Error('render-jobs.json 结构无效');
++  }
++  const statuses = ['queued', 'rendering', 'done', 'failed', 'canceled'];
++  for (const job of parsed.jobs) {
++    if (!job || typeof job.id !== 'string' || !/^job_\d+$/.test(job.id)
++      || typeof job.status !== 'string' || !statuses.includes(job.status) || !Array.isArray(job.stages)) {
++      throw new Error('render-jobs.json 包含无效的 job 记录');
++    }
++  }
++  return parsed as PersistedJobs;
++}
++
++/**
++ * Load once per process (or after a test changes MAICUT_DATA).
++ * A queued/rendering job left by a crashed process is never treated as successful:
++ * it is marked failed with recoveryNeeded so a human can inspect/resubmit it.
++ */
++function ensureLoaded(): void {
++  const file = jobStateFile();
++  if (loadedStateFile === file) {
++    if (stateLoadError) throw new JobStateError(stateLoadError);
++    return;
++  }
++  loadedStateFile = file;
++  stateLoadError = null;
++  jobs.clear();
++  seq = 0;
++  let changed = false;
++  try {
++    const saved = parsePersistedJobs(readFileSync(file, 'utf8'));
++    for (const job of saved.jobs) {
++      jobs.set(job.id, job);
++      seq = Math.max(seq, jobSeqOf(job.id));
++    }
++    seq = Math.max(seq, Math.max(0, Number(saved.nextSeq ?? 1) - 1));
++  } catch (e: any) {
++    if (e?.code === 'ENOENT') {
++      // First start: only an explicit ENOENT means the state file does not exist yet.
++    } else {
++      jobs.clear();
++      seq = 0;
++      stateLoadError = `任务状态恢复失败：无法读取或验证 ${file}（${String(e?.message ?? e)}）。原文件未改动，请人工检查后重试`;
++      throw new JobStateError(stateLoadError);
++    }
++  }
++  seq = Math.max(seq, maxFiledJobSeq());
++  for (const job of jobs.values()) {
++    if (job.status !== 'queued' && job.status !== 'rendering') continue;
++    job.status = 'failed';
++    job.recoveryNeeded = true;
++    job.error = '服务重启时任务未完成，需要人工检查或重新提交';
++    job.doneAt = new Date().toISOString();
++    for (const stage of job.stages ?? []) {
++      if (stage.state === 'pending' || stage.state === 'running') stage.state = 'failed';
++    }
++    changed = true;
++  }
++  if (changed) saveJobs();
++}
++
++function saveJobs(): void {
++  if (stateLoadError) throw new JobStateError(stateLoadError);
++  const file = jobStateFile();
++  mkdirSync(dirname(file), { recursive: true });
++  const tmp = `${file}.${process.pid}.${randomUUID()}.tmp`;
++  try {
++    writeFileSync(tmp, JSON.stringify({ version: 1, nextSeq: seq + 1, jobs: [...jobs.values()] } satisfies PersistedJobs, null, 2));
++    renameSync(tmp, file);
++  } catch (e) {
++    try { rmSync(tmp, { force: true }); } catch { /* ignore */ }
++    throw e;
++  }
++}
++
++function nextJobId(): string {
++  let n = seq + 1;
++  while (existsSync(join(jobsDir(), `job_${n}.json`)) || existsSync(join(jobsDir(), `job_${n}.mp4`))) n++;
++  seq = n;
++  return `job_${n}`;
++}
++
++type CommitFs = {
++  linkSync: typeof linkSync;
++  copyFileSync: typeof copyFileSync;
++  rmSync: typeof rmSync;
++  existsSync: typeof existsSync;
++};
++
++/** Atomically expose a completed render under its final name without ever overwriting a file. */
++export function commitRenderedOutput(tempOutFile: string, outFile: string, fsOps: Partial<CommitFs> = {}): void {
++  const ops = { linkSync, copyFileSync, rmSync, existsSync, ...fsOps };
++  try {
++    ops.linkSync(tempOutFile, outFile);
++  } catch (e: any) {
++    if (e?.code === 'EEXIST') throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
++    if (e?.code !== 'EXDEV' && e?.code !== 'EPERM' && e?.code !== 'ENOTSUP') throw e;
++    const existedBefore = ops.existsSync(outFile);
++    try {
++      ops.copyFileSync(tempOutFile, outFile, fsConstants.COPYFILE_EXCL);
++    } catch (copyError: any) {
++      // COPYFILE_EXCL refuses a pre-existing destination. Only remove a partial file if
++      // this call saw no destination before starting, so existing outputs are never touched.
++      if (copyError?.code === 'EEXIST') throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
++      if (!existedBefore && ops.existsSync(outFile)) {
++        try { ops.rmSync(outFile, { force: true }); } catch { /* ignore */ }
++      }
++      throw copyError;
++    }
++  }
++  ops.rmSync(tempOutFile, { force: true });
++}
+@@ -46,0 +204 @@ export function getJob(id: string): RenderJob | undefined {
++  ensureLoaded();
+@@ -50,0 +209 @@ export function listJobs(): RenderJob[] {
++  ensureLoaded();
+@@ -54,0 +214 @@ export function jobFile(id: string): string | null {
++  ensureLoaded();
+@@ -60 +220,2 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
+-  mkdirSync(JOBS, { recursive: true });
++  ensureLoaded();
++  mkdirSync(jobsDir(), { recursive: true });
+@@ -62 +223 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
+-  const id = `job_${++seq}`;
++  const id = nextJobId();
+@@ -77,0 +239 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
++    renderOptions: { ...(opts.voDir !== undefined ? { voDir: opts.voDir } : {}), ...(opts.withoutCaptions !== undefined ? { withoutCaptions: opts.withoutCaptions } : {}), ...(opts.scale !== undefined ? { scale: opts.scale } : {}) },
+@@ -79,0 +242 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
++  saveJobs();
+@@ -83,0 +247 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
++    saveJobs();
+@@ -86,2 +250,8 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
+-  const docPath = join(JOBS, `${id}.json`);
+-  writeFileSync(docPath, JSON.stringify(doc, null, 2));
++  const docPath = join(jobsDir(), `${id}.json`);
++  try {
++    writeFileSync(docPath, JSON.stringify(doc, null, 2), { flag: 'wx' });
++  } catch (e) {
++    jobs.delete(id);
++    saveJobs();
++    throw e;
++  }
+@@ -91,0 +262 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
++  saveJobs();
+@@ -96,0 +268 @@ export function cancelJob(id: string): boolean {
++  ensureLoaded();
+@@ -105,0 +278 @@ export function cancelJob(id: string): boolean {
++    saveJobs();
+@@ -118,0 +292 @@ export function cancelJob(id: string): boolean {
++    saveJobs();
+@@ -127,0 +302 @@ async function pump() {
++  ensureLoaded();
+@@ -135,0 +311 @@ async function pump() {
++  saveJobs();
+@@ -137 +313,2 @@ async function pump() {
+-  const outFile = join(JOBS, `${id}.mp4`);
++  const outFile = join(jobsDir(), `${id}.mp4`);
++  const tempOutFile = join(jobsDir(), `${id}.tmp-${randomUUID()}.mp4`);
+@@ -139,2 +316,2 @@ async function pump() {
+-    ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', outFile]
+-    : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', outFile, '--cache', join(ROOT, 'build/cache')];
++    ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', tempOutFile]
++    : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', tempOutFile, '--cache', join(ROOT, 'build/cache')];
+@@ -145,0 +323 @@ async function pump() {
++    if (existsSync(outFile)) throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
+@@ -150,0 +329 @@ async function pump() {
++        saveJobs();
+@@ -177,0 +357 @@ async function pump() {
++      saveJobs();
+@@ -180 +360,4 @@ async function pump() {
+-    if (!existsSync(outFile)) throw new Error('渲染结束但未产出文件');
++    if (!existsSync(tempOutFile)) throw new Error('渲染结束但未产出临时文件');
++    if (statSync(tempOutFile).size === 0) throw new Error('渲染临时输出为空');
++    // Commit only the completed temp file. Never overwrite a pre-existing final output.
++    commitRenderedOutput(tempOutFile, outFile);
+@@ -189,0 +373 @@ async function pump() {
++    saveJobs();
+@@ -190,0 +375 @@ async function pump() {
++    try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ }
+@@ -192,0 +378 @@ async function pump() {
++      job.output = null;
+@@ -198,0 +385 @@ async function pump() {
++    saveJobs();

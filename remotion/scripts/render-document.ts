@@ -11,7 +11,7 @@ import { renderMedia, selectComposition } from '@remotion/renderer';
 import { existsSync, readFileSync, rmSync, mkdirSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { loudnorm } from '../../src/media/loudnorm.js';
-import { syncAssetsToPublic } from '../../src/assets/store.js';
+import { stageRenderPublicDir, syncAssetsToPublic } from '../../src/assets/store.js';
 import { chromeSummary, resolveChrome } from '../../src/render/browser.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -34,7 +34,8 @@ const doc = process.argv.includes('--no-captions') ? stripCaptions(docRaw) : doc
 
   // 配音文件：--vo <dir> 里的 wav 拷进 remotion/public/vo/（staticFile 只认 public 目录）
   const voDir = arg('vo');
-  const publicDir = join(ROOT, 'remotion/public');
+  const { dir: publicDir, cleanup: cleanupPublicDir } = stageRenderPublicDir(join(ROOT, 'remotion/public'));
+  process.once('exit', cleanupPublicDir);
   if (voDir) {
     mkdirSync(join(publicDir, 'vo'), { recursive: true });
     cpSync(resolve(voDir), join(publicDir, 'vo'), {
