@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-16T21:06:00+08:00",
+  "baseline_head": "f4cd6fe7844215d9dbbf42974ac5ac7614f11faa",
+  "branch": "review-p0.5-04-g1-batch-c-review-remediation-20261216",
+  "r4_baseline_cases": 148,
+  "gate_status": {
+    "PASS": 67,
+    "FAIL": 0,
+    "BLOCKED": 81,
+    "NOT_RUN": 0
+  },
+  "by_val": {
+    "VAL-07": {
+      "total": 43,
+      "gate_status": {
+        "PASS": 43,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "candidate_assertion_result": {
+        "PASS": 43,
+        "FAIL": 0
+      }
+    },
+    "VAL-08": {
+      "total": 24,
+      "gate_status": {
+        "PASS": 24,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "candidate_assertion_result": {
+        "PASS": 24,
+        "FAIL": 0
+      }
+    },
+    "VAL-09": {
+      "total": 53,
+      "gate_status": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 53,
+        "NOT_RUN": 0
+      },
+      "candidate_assertion_result": {
+        "PASS": 53,
+        "FAIL": 0
+      }
+    },
+    "VAL-10": {
+      "total": 28,
+      "gate_status": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 28,
+        "NOT_RUN": 0
+      },
+      "candidate_assertion_result": {
+        "PASS": 28,
+        "FAIL": 0
+      }
+    }
+  },
+  "candidate_assertions": {
+    "total": 152,
+    "passed": 152,
+    "failed": 0,
+    "test_files": 5,
+    "baseline_148_passed": 148,
+    "supplementary_4_passed": 4
+  },
+  "supplementary_cases": [
+    "V08-25",
+    "V08-26",
+    "V08-27",
+    "V08-28"
+  ],
+  "supplementary_gate_counted": false,
+  "val08_gate_status": "PASS",
+  "val08_gate_basis": "all 24 R4 VAL-08 cases still PASS after revalidation; remediation adds V08-25..28 supplementary evidence; prerequisites VAL-07 PASS and H-C02 accepted remain; no unmet R4 condition identified after fix",
+  "val07_gate_status": "PASS (retained 43)",
+  "val09_gate_status": "BLOCKED (53)",
+  "val10_gate_status": "BLOCKED (28)",
+  "batch_c_complete": false,
+  "note": "candidate_assertion_result is not the formal gate status; 81 R4 cases remain BLOCKED. No GAP closed."
+}
