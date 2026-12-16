@@ -55,8 +55,19 @@ let currentJobId: string | null = null;
 let runningChild: import('node:child_process').ChildProcess | null = null;
 let seq = 0;
 let loadedStateFile: string | null = null;
+let stateLoadError: string | null = null;
 
 type PersistedJobs = { version: 1; nextSeq: number; jobs: RenderJob[] };
+
+export class JobStateError extends Error {
+  readonly code = 'JOB_STATE_UNAVAILABLE';
+  readonly http = 503;
+
+  constructor(message: string) {
+    super(message);
+    this.name = 'JobStateError';
+  }
+}
 
 function jobSeqOf(id: string): number {
   const m = /^job_(\d+)$/.exec(id);
@@ -74,6 +85,21 @@ function maxFiledJobSeq(): number {
   }
 }
 
+function parsePersistedJobs(raw: string): PersistedJobs {
+  const parsed: any = JSON.parse(raw);
+  if (!parsed || parsed.version !== 1 || !Number.isInteger(parsed.nextSeq) || parsed.nextSeq < 1 || !Array.isArray(parsed.jobs)) {
+    throw new Error('render-jobs.json 结构无效');
+  }
+  const statuses = ['queued', 'rendering', 'done', 'failed', 'canceled'];
+  for (const job of parsed.jobs) {
+    if (!job || typeof job.id !== 'string' || !/^job_\d+$/.test(job.id)
+      || typeof job.status !== 'string' || !statuses.includes(job.status) || !Array.isArray(job.stages)) {
+      throw new Error('render-jobs.json 包含无效的 job 记录');
+    }
+  }
+  return parsed as PersistedJobs;
+}
+
 /**
  * Load once per process (or after a test changes MAICUT_DATA).
  * A queued/rendering job left by a crashed process is never treated as successful:
@@ -81,25 +107,28 @@ function maxFiledJobSeq(): number {
  */
 function ensureLoaded(): void {
   const file = jobStateFile();
-  if (loadedStateFile === file) return;
+  if (loadedStateFile === file) {
+    if (stateLoadError) throw new JobStateError(stateLoadError);
+    return;
+  }
   loadedStateFile = file;
+  stateLoadError = null;
   jobs.clear();
   seq = 0;
   let changed = false;
   if (existsSync(file)) {
     try {
-      const saved = JSON.parse(readFileSync(file, 'utf8')) as Partial<PersistedJobs>;
-      if (Array.isArray(saved.jobs)) {
-        for (const job of saved.jobs) {
-          if (!job || typeof job.id !== 'string') continue;
-          jobs.set(job.id, job);
-          seq = Math.max(seq, jobSeqOf(job.id));
-        }
+      const saved = parsePersistedJobs(readFileSync(file, 'utf8'));
+      for (const job of saved.jobs) {
+        jobs.set(job.id, job);
+        seq = Math.max(seq, jobSeqOf(job.id));
       }
       seq = Math.max(seq, Math.max(0, Number(saved.nextSeq ?? 1) - 1));
-    } catch {
-      // Corrupt/unreadable state must not make an unfinished job look successful.
-      // Keep the in-memory state empty and continue with an ID above existing files.
+    } catch (e: any) {
+      jobs.clear();
+      seq = 0;
+      stateLoadError = `任务状态恢复失败：无法读取或验证 ${file}（${String(e?.message ?? e)}）。原文件未改动，请人工检查后重试`;
+      throw new JobStateError(stateLoadError);
     }
   }
   seq = Math.max(seq, maxFiledJobSeq());
@@ -118,6 +147,7 @@ function ensureLoaded(): void {
 }
 
 function saveJobs(): void {
+  if (stateLoadError) throw new JobStateError(stateLoadError);
   const file = jobStateFile();
   mkdirSync(dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.${randomUUID()}.tmp`;
@@ -137,16 +167,35 @@ function nextJobId(): string {
   return `job_${n}`;
 }
 
+type CommitFs = {
+  linkSync: typeof linkSync;
+  copyFileSync: typeof copyFileSync;
+  rmSync: typeof rmSync;
+  existsSync: typeof existsSync;
+};
+
 /** Atomically expose a completed render under its final name without ever overwriting a file. */
-export function commitRenderedOutput(tempOutFile: string, outFile: string): void {
+export function commitRenderedOutput(tempOutFile: string, outFile: string, fsOps: Partial<CommitFs> = {}): void {
+  const ops = { linkSync, copyFileSync, rmSync, existsSync, ...fsOps };
   try {
-    linkSync(tempOutFile, outFile);
+    ops.linkSync(tempOutFile, outFile);
   } catch (e: any) {
     if (e?.code === 'EEXIST') throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
     if (e?.code !== 'EXDEV' && e?.code !== 'EPERM' && e?.code !== 'ENOTSUP') throw e;
-    copyFileSync(tempOutFile, outFile, fsConstants.COPYFILE_EXCL);
+    const existedBefore = ops.existsSync(outFile);
+    try {
+      ops.copyFileSync(tempOutFile, outFile, fsConstants.COPYFILE_EXCL);
+    } catch (copyError: any) {
+      // COPYFILE_EXCL refuses a pre-existing destination. Only remove a partial file if
+      // this call saw no destination before starting, so existing outputs are never touched.
+      if (copyError?.code === 'EEXIST') throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
+      if (!existedBefore && ops.existsSync(outFile)) {
+        try { ops.rmSync(outFile, { force: true }); } catch { /* ignore */ }
+      }
+      throw copyError;
+    }
   }
-  rmSync(tempOutFile, { force: true });
+  ops.rmSync(tempOutFile, { force: true });
 }
 
 export function getJob(id: string): RenderJob | undefined {

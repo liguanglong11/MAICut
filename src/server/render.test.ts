@@ -134,4 +134,98 @@ describe('render job persistence', () => {
     expect(readFileSync(final, 'utf8')).toBe('NEW-BYTES');
     expect(existsSync(temp)).toBe(false);
   });
+
+  it('7. corrupt state JSON is reported, blocks writes, and is never overwritten', async () => {
+    const e = setupEnv();
+    const corrupt = '{"version":1,"nextSeq":1,"jobs":[';
+    writeFileSync(e.stateFile, corrupt);
+    const r = await loadRender();
+
+    let error: any;
+    try { r.listJobs(); } catch (err) { error = err; }
+    expect(error?.code).toBe('JOB_STATE_UNAVAILABLE');
+    expect(error?.http).toBe(503);
+    expect(String(error?.message)).toContain('状态恢复失败');
+    expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
+    expect(readFileSync(e.stateFile, 'utf8')).toBe(corrupt);
+    expect(existsSync(join(e.jobs, 'job_1.json'))).toBe(false);
+  });
+
+  it('8. unreadable state file (EISDIR) is reported and left untouched', async () => {
+    const e = setupEnv();
+    mkdirSync(e.stateFile);
+    writeFileSync(join(e.stateFile, 'marker'), 'KEEP');
+    const r = await loadRender();
+
+    expect(() => r.listJobs()).toThrow(/状态恢复失败/);
+    expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
+    expect(existsSync(e.stateFile)).toBe(true);
+    expect(readFileSync(join(e.stateFile, 'marker'), 'utf8')).toBe('KEEP');
+    expect(existsSync(join(e.jobs, 'job_1.json'))).toBe(false);
+  });
+
+  it('9. structurally invalid state is reported and not replaced', async () => {
+    const e = setupEnv();
+    const invalid = JSON.stringify({ version: 1, nextSeq: 1, jobs: [{ id: 'bad' }] });
+    writeFileSync(e.stateFile, invalid);
+    const r = await loadRender();
+
+    expect(() => r.listJobs()).toThrow(/状态恢复失败/);
+    expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
+    expect(readFileSync(e.stateFile, 'utf8')).toBe(invalid);
+  });
+
+  it('10. COPYFILE_EXCL fallback failure removes only the partial file it created', async () => {
+    const e = setupEnv();
+    const r = await loadRender();
+    const temp = join(e.jobs, 'fallback.tmp.mp4');
+    const final = join(e.jobs, 'fallback.mp4');
+    writeFileSync(temp, 'NEW-BYTES');
+    const exdev = Object.assign(new Error('EXDEV'), { code: 'EXDEV' });
+    const enospc = Object.assign(new Error('ENOSPC'), { code: 'ENOSPC' });
+
+    const err = (() => {
+      try {
+        r.commitRenderedOutput(temp, final, {
+          linkSync: (() => { throw exdev; }) as any,
+          copyFileSync: ((_src: string, dst: string) => {
+            writeFileSync(dst, 'PARTIAL');
+            throw enospc;
+          }) as any,
+        });
+      } catch (caught) { return caught; }
+    })();
+
+    expect((err as any)?.code).toBe('ENOSPC');
+    expect(existsSync(final)).toBe(false);
+    expect(readFileSync(temp, 'utf8')).toBe('NEW-BYTES');
+  });
+
+  it('11. COPYFILE_EXCL fallback refuses a pre-existing destination and leaves it intact', async () => {
+    const e = setupEnv();
+    const r = await loadRender();
+    const temp = join(e.jobs, 'fallback.tmp.mp4');
+    const final = join(e.jobs, 'fallback.mp4');
+    writeFileSync(temp, 'NEW-BYTES');
+    writeFileSync(final, 'OLD-BYTES');
+    const exdev = Object.assign(new Error('EXDEV'), { code: 'EXDEV' });
+
+    expect(() => r.commitRenderedOutput(temp, final, {
+      linkSync: (() => { throw exdev; }) as any,
+    })).toThrow(/拒绝覆盖/);
+    expect(readFileSync(final, 'utf8')).toBe('OLD-BYTES');
+  });
+
+  it('12. successful COPYFILE_EXCL fallback still commits and removes temp', async () => {
+    const e = setupEnv();
+    const r = await loadRender();
+    const temp = join(e.jobs, 'fallback.tmp.mp4');
+    const final = join(e.jobs, 'fallback.mp4');
+    writeFileSync(temp, 'NEW-BYTES');
+    const exdev = Object.assign(new Error('EXDEV'), { code: 'EXDEV' });
+
+    r.commitRenderedOutput(temp, final, { linkSync: (() => { throw exdev; }) as any });
+    expect(readFileSync(final, 'utf8')).toBe('NEW-BYTES');
+    expect(existsSync(temp)).toBe(false);
+  });
 });
