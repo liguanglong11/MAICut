@@ -1,0 +1,22 @@
+CWD: /Users/wang/projects/maicut (2026-12-16, Asia/Shanghai)
+Branch: review-p0.5-04-g1-batch-c-review-remediation-20261216
+Baseline HEAD: f4cd6fe7844215d9dbbf42974ac5ac7614f11faa
+Main: fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5 (unchanged)
+
+Full candidate suite (VAL-07..10 baseline + V08-25..28 remediation):
+  DATA=$(mktemp -d /tmp/maicut-remediation-data-XXXXXX)
+  NODE_ENV=test MAICUT_DATA="$DATA" ./node_modules/.bin/vitest run \
+    --config research/g1-batch-c/vitest.config.ts --reporter=verbose --reporter=json \
+    --outputFile=/tmp/maicut_remediation_results.json
+  exit 0; 5 files; 152 tests passed, 0 failed
+
+TypeScript:
+  ./node_modules/.bin/tsc --noEmit -p research/g1-batch-c/tsconfig.json
+  exit 0; no diagnostics
+
+Batch B accepted regression:
+  NODE_ENV=test BATCHB_NETWORK_DISABLED=1 MAICUT_DATA=$(mktemp -d /tmp/maicut-batchb-remediation-XXXXXX) \
+    ./node_modules/.bin/vitest run --config research/g1-batch-b/vitest.config.ts --reporter=dot
+  exit 0; 4 files; 71/71 passed
+
+No network/real Provider/key/business data/production code/schema/config/dependency/environment change.
