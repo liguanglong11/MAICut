@@ -1,0 +1,10 @@
+{
+  "captured": "2026-12-16T21:05:00+08:00",
+  "branch": "review-p0.5-04-g1-batch-c-review-remediation-20261216",
+  "baseline_head": "f4cd6fe7844215d9dbbf42974ac5ac7614f11faa",
+  "baseline_branch": "review-p0.5-04-g1-batch-c-decision-and-resumed-validation-20261216",
+  "main": "fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5",
+  "r4_plan": "86544b10bdc4f903caf79526fc547f42317e7f84",
+  "baseline_unchanged_expected": true,
+  "note": "branch created via GitHub API at baseline_head; main unchanged before edits"
+}
