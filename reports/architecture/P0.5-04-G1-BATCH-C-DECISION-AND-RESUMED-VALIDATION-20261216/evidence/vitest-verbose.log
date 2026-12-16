@@ -1,0 +1,158 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-11 — timeout lookup not-found/ambiguous remains UNKNOWN/manual; not success or retryable
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-19 — four capability quadrants are independently declared and separately testable
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-20 — lookup=true, requestIdempotent=true: UNKNOWN until original-id lookup, no auto retry
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-21 — lookup=true, requestIdempotent=false: lookup allowed original; no auto retry; unresolved manual
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-22 — lookup=false, requestIdempotent=true: no lookup, UNKNOWN/manual; idempotency not retry permission
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-23 — lookup=false, requestIdempotent=false: no lookup/no retry/UNKNOWN manual
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-24 — found-success reconciles SUCCEEDED, no second invocation/no retry/accepted 0
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-25 — found-failure is definite FAILED; no auto retry; no accepted
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-26 — in-progress remains UNKNOWN/hold; may query again same requestId; no retry/accepted
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-27 — not-found uses fail-closed UNKNOWN/manual; no success/failure inference/no auto retry
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-28 — ambiguous/lookup error is UNKNOWN/manual, no retry/no accepted; ambiguity recorded
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-01 — initial lease grant has owner, expiry, positive token; one attempt
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-02 — lease expire → B takeover: strictly higher token, old owner no longer current
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-03 — valid unexpired current lease holder writes result once; no duplicate accepted
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-04 — lease expires; A write rejected with zero state change/acceptance
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-05 — after expiry B takes over with higher token and writes; A is invalid
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-06 — missing/equal/lower/invalid fencing tokens are rejected
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-07 — wrong lease owner or wrong attempt write rejected without state change
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-08 — two workers simultaneously claim same attempt: exactly one valid owner
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-09 — two workers competing write: one valid writer, other rejected, ≤1 accepted only after D-09
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-10 — worker crash after lease → expiry → B takeover → old A resumes: stale write rejected
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-11 — expiry boundary: now<expiresAt valid; now==expiresAt invalid
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-12 — compare-and-set claim atomicity with pre-commit/after-first-write faults; later acquire succeeds
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-13 — token persists across reload; never resets to old lower value
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-14 — retry classification: transient retryable; auth/invalid/permanent not retried
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-15 — retry cap + backoff via fake clock; stop at cap, no immediate storm
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-16 — retry exhaustion → dead-letter keeps error/reason/attempt/manual entry; no lost task
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-17 — manual retry from dead-letter: new attemptNo, valid new lease/token, old failed immutable
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-18 — final: invalid writes cannot accept; accepted only via D-09, ≤1 and record unchanged
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-19 — cross-Attempt baseline: new Attempt receives higher token for same protected resource
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-20 — old Attempt Worker old token after new Attempt higher token is rejected; result not overwritten
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-21 — old token used against new Attempt or another Attempt rejected; no token borrowing
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-22 — token monotonic counter survives retry/reload; old token rejected
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-23 — token domain is per protected write resource; another task token gives no authority
+ ✓ research/g1-batch-c/tests/val08.test.ts > VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted) > V08-24 — fencing-domain declaration is mandatory and recorded from accepted H-C02
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-01 — normal begin PENDING attempt + outbox row in one transaction
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-02 — crash after business commit before enqueue; reload recovers exactly one enqueue
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-03 — queue loss after relay before worker: outbox re-emits for same attempt
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-04 — sequential duplicate delivery before claim: one claim, one side effect
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-05 — duplicate delivery after SUCCEEDED/AWAITING: no re-execution, accepted stays 0
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-06 — duplicate delivery after ACCEPTED preserves accepted record byte-identically
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-07 — provider success before store writeback + reload: no invented success, original requestId lookup
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-08 — crash after success writeback before queue ACK: reload has SUCCEEDED but accepted 0; redelivery no reexec
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-09 — timeout with lookup supported: query original requestId, apply result, no second invocation
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-10 — timeout with no lookup/idempotency: UNKNOWN/manual, no auto retry, accepted 0
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-12 — same idempotency key with conflicting context: conflict, no overwrite/side effect
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-13 — attempt key and per-call requestId verifiable via test-only AttemptCallEvidence; no TaskAttempt.requestId
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-14 — distinct logical calls have distinct requestIds; same-call lookup retains original
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-15 — repeated re-delivery after a crash: at most one side effect and one attempt
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-16 — pre-commit and after-first-write faults roll back both outbox and business state; later retry succeeds
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-17 — repeated relay sweeps/restarts do not create duplicate outbox rows or attempts; queue duplication is idempotent
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-18 — final cardinality: accepted <=1, only D-09 gate/successful state path, queue done never accepted
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-29 — repeated lookup uses original logicalCallId and requestId
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-30 — AttemptCallEvidence required fields; missing fields rejected; no production field added
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-31 — one Attempt with multiple logical Provider calls shares only attemptIdempotencyKey
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-32 — requestId uniqueness; new logical call gets new requestId; lookup/retry retains original
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-33 — lookup must reference original requestId/logicalCallId evidence; mismatch rejected
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-34 — timeout must not silently generate a new requestId for the same logical call
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-35 — evidence queries are complete/ordered; byRequestId maps to one logical call; missing evidence fails
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-36 — evidence append-only; update/delete rejected; later lookup appends linked evidence with source/time
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-37 — six-layer identity map is explicit and no layer conflated
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-38 — distinct logical calls do not share a Provider call-level idempotency key; no such field invented
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-39 — new Attempt boundary after retry: new attempt key, no reuse of old logical call/request IDs
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-40 — new logical Provider call within same Attempt: new callId/requestId, old call unchanged
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-41 — same-call lookup/reconciliation/replay retains original ids and does not add a new attempt
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-42 — V07-13 relation: no TaskAttempt requestId; evidence fully links per-attempt key/requestId
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-43 — GAP-07-02 stays OPEN; provider-call-level key is not invented or shared
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-01 — QC PASS alone without human acceptance leaves accepted 0
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-02 — QC FAIL cannot accept; accepted 0
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-03 — queue done/worker success alone never accepted
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-04 — authorized explicit named acceptance yields exactly one full AcceptedTaskResult
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-05 — untrusted/unlisted Human incl presumed owner/admin/operator denied; accepted 0
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-06 — missing/ambiguous actor or missing reason is rejected; no accepted
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-07 — authorized Human rejection creates CandidateRejection and no accepted
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-08 — after rejection, accepting old candidate is conflict; no accepted, only explicit retry can follow
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-09 — duplicate acceptance is idempotent: one accepted, original returned
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-10 — controlled simultaneous acceptance: one accepted maximum, no overwrite
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-11 — accepting wrong task/attempt, non-current, non-SUCCEEDED or wrong status rejected
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-12 — Accepted hash != outputRef sha256; missing/invalid output/hash/qc rejected
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-13 — audit completeness: who/when/why/links all present after accept
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-14 — atomic accepted record + Task ACCEPTED with pre-commit/after-first-write faults; later accept once
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-15 — AcceptedTaskResult is immutable in place (H-B02 boundary); no business revocation test
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-16 — invalid paths do not create accepted; valid path yields at most one
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-17 — authorized ACCEPT creates one AcceptanceDecision linked 1:1 to AcceptedTaskResult
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-18 — authorized REJECT uses AcceptanceDecision referencing one existing CandidateRejection
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-19 — CandidateRejection.reason is optional schema but AcceptanceDecision.reason is required
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-20 — AcceptanceDecision uniqueness/idempotency/conflict
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-21 — AcceptanceDecision append-only/immutable
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-22 — QC ref/hash missing or mismatched -> rejected, accepted 0
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-23 — ACCEPT/REJECT reference exclusivity and no dual truth
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-24 — missing/inconsistent audit links (task/attempt/actor) rejected
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-25 — ACCEPT allowlist does not grant REJECT
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-26 — REJECT allowlist only → ACCEPT attempt denied
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-27 — ACCEPT/REJECT are separate allowlists, same actor only if explicitly granted both
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-28 — grant/revocation records: explicit by Human, revocation effective for later, earlier records unchanged
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-29 — no implicit owner/admin/operator/developer/agent/shared-token permission
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-30 — authenticated original principal same decisionKey same fingerprint replay
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-31 — authenticated original owner same key different fingerprint → IDEMPOTENCY_CONFLICT
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-32 — replay after Task/Attempt state, revision or QC change returns original without mutable guards
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-33 — ACCEPT vs REJECT share one decisionKey namespace: opposite outcome conflicts
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-34 — requestFingerprint covers exactly the declared fields and canonicalizes stably
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-35 — controlled simultaneous same-key idempotent requests: one accepted, one replay
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-36 — missing/ambiguous key/fingerprint cannot claim idempotency PASS; GAP-09-02 remains OPEN
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-37 — unauthenticated caller with existing decisionKey + exact fingerprint rejected without content/ref
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-38 — authenticated principal != decidedBy (forged) rejected before lookup
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-39 — original authenticated principal exact request replay succeeds
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-40 — after Task/revision/QC change original principal still gets original; no guard rerun
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-41 — authentication precedes lookup: unauth failure has no lookup trace
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-42 — original decidedAt fixed and complete request replay succeeds
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-43 — regenerated decidedAt with same intent gives different fingerprint → conflict, no write
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-44 — recordedAt is server-record time, not in requestFingerprint
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-45 — other authenticated principal B with own decidedBy on A-owned decisionKey → generic denial, no leak
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-46 — generic cross-identity denial content has no decision/result/rejection references
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-47 — original owner A exact fingerprint replay after ownership passes
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-48 — original owner A different fingerprint → IDEMPOTENCY_CONFLICT
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-49 — unauthenticated caller remains rejected before any decision read
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-50 — no existing decision: normal first-decision flow still works
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-51 — five-class trace: Auth, ownership, idempotency, authorization, mutable guards separated in order
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-52 — existence side-channel: other-owned gives generic deny while absent record path may proceed → GAP-09-05 OPEN, not eliminated
+ ✓ research/g1-batch-c/tests/val09.test.ts > VAL-09 acceptance: authentication, ownership, idempotency, authorization, guards (53 cases) > V09-53 — ownership gate before conflict and distinct from authorization; no fingerprint/authz reached for other owner
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-01 — N=3 baseline all success: 3 valid accepted links, summary accepted3 failed0
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-02 — B render fails → only B retry; A/C accepted links unchanged; summary accepted2 failed1
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-03 — BatchSummary after B failure: deterministic derivation accepted2 failed1 partial_success
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-04 — A/C accepted links/results/hashes and task links unchanged after B failure/retry
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-05 — explicit retry of failed B: only B gets new attempt = new attemptNo; old attempt immutable
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-06 — B retry success does not auto-accept; valid D-09 accept then makes accepted3
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-07 — duplicate recovery/retry command repeated: idempotent, no second attempt/accepted
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-08 — stop/restart after partial state reloads A/C accepted, B failed, no re-render
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-09 — declared dependency C dependsOn B: C affected/blocked; no accepted link for C; A unaffected
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-10 — missing/undeclared dependency relation fails safe blocked/ambiguous
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-11 — retry exhaustion for B → Item dead-letter; manual recovery entry; no lost item/reason
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-12 — recovery summary deterministic after repeated retries: zero duplicate/missing
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-13 — recover all does not retry accepted A/C; only failed B is touched
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-14 — final after restart/repeated recovery: all 3 accounted exactly once, valid links, hashes stable
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-15 — Batch container/Item model declaration and 1:1 mapping, no production schema claim
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-16 — each Item state/attempt/output/recovery belongs to its itemId/taskId; independent
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-17 — BatchSummary is a pure deterministic derivation, not a stored second truth
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-18 — ItemRecoveryRecord append-only/linked; only B recovery after fail/retry; survives reload
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-19 — dependency declarations: C dependsOn B affects C; undeclared is fail-safe blocked
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-20 — mapping is candidate test-only; missing/rejected mapping → GAP-10-01 OPEN and VAL-10 conclusion BLOCKED
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-21 — SUCCEEDED Item without valid accepted link is UNACCEPTED; summary counts 0 accepted
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-22 — invalid/dangling/wrong-task acceptedItemResultId excluded and reported invalid
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-23 — acceptedItemResultId is only a pointer; absent means unaccepted, not failed
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-24 — deterministic recompute: duplicate and missing item/link are validation errors
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-25 — mapping cardinality: Item↔Task 1:1, attempt1:1, accepted 0..1, no collisions/orphans
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-26 — recovery through mapping: only B task attempt, A/C unchanged, summary counts via mapping
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-27 — test-only mapping scope, accepted fields unchanged, not an architecture decision
+ ✓ research/g1-batch-c/tests/val10.test.ts > VAL-10 Batch container / Item acceptance / BatchSummary (28 cases) > V10-28 — missing/unverified mapping/link leaves GAP-10-01 OPEN and conclusion BLOCKED; no PASS on fallback
+
+ Test Files  5 passed (5)
+      Tests  148 passed (148)
+   Start at  20:05:31
+   Duration  784ms (transform 584ms, setup 0ms, collect 1.04s, tests 367ms, environment 1ms, prepare 469ms)
+
+JSON report written to /tmp/maicut_batchc_resumed_results.json
