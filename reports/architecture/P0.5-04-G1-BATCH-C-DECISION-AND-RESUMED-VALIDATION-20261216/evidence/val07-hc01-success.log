@@ -1,0 +1,52 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-11 — timeout lookup not-found/ambiguous remains UNKNOWN/manual; not success or retryable
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-19 — four capability quadrants are independently declared and separately testable
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-20 — lookup=true, requestIdempotent=true: UNKNOWN until original-id lookup, no auto retry
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-21 — lookup=true, requestIdempotent=false: lookup allowed original; no auto retry; unresolved manual
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-22 — lookup=false, requestIdempotent=true: no lookup, UNKNOWN/manual; idempotency not retry permission
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-23 — lookup=false, requestIdempotent=false: no lookup/no retry/UNKNOWN manual
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-24 — found-success reconciles SUCCEEDED, no second invocation/no retry/accepted 0
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-25 — found-failure is definite FAILED; no auto retry; no accepted
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-26 — in-progress remains UNKNOWN/hold; may query again same requestId; no retry/accepted
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-27 — not-found uses fail-closed UNKNOWN/manual; no success/failure inference/no auto retry
+ ✓ research/g1-batch-c/tests/val07-hc01.test.ts > VAL-07 H-C01 accepted-decision cases > V07-28 — ambiguous/lookup error is UNKNOWN/manual, no retry/no accepted; ambiguity recorded
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-01 — normal begin PENDING attempt + outbox row in one transaction
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-02 — crash after business commit before enqueue; reload recovers exactly one enqueue
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-03 — queue loss after relay before worker: outbox re-emits for same attempt
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-04 — sequential duplicate delivery before claim: one claim, one side effect
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-05 — duplicate delivery after SUCCEEDED/AWAITING: no re-execution, accepted stays 0
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-06 — duplicate delivery after ACCEPTED preserves accepted record byte-identically
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-07 — provider success before store writeback + reload: no invented success, original requestId lookup
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-08 — crash after success writeback before queue ACK: reload has SUCCEEDED but accepted 0; redelivery no reexec
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-09 — timeout with lookup supported: query original requestId, apply result, no second invocation
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-10 — timeout with no lookup/idempotency: UNKNOWN/manual, no auto retry, accepted 0
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-12 — same idempotency key with conflicting context: conflict, no overwrite/side effect
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-13 — attempt key and per-call requestId verifiable via test-only AttemptCallEvidence; no TaskAttempt.requestId
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-14 — distinct logical calls have distinct requestIds; same-call lookup retains original
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-15 — repeated re-delivery after a crash: at most one side effect and one attempt
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-16 — pre-commit and after-first-write faults roll back both outbox and business state; later retry succeeds
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-17 — repeated relay sweeps/restarts do not create duplicate outbox rows or attempts; queue duplication is idempotent
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-18 — final cardinality: accepted <=1, only D-09 gate/successful state path, queue done never accepted
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-29 — repeated lookup uses original logicalCallId and requestId
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-30 — AttemptCallEvidence required fields; missing fields rejected; no production field added
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-31 — one Attempt with multiple logical Provider calls shares only attemptIdempotencyKey
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-32 — requestId uniqueness; new logical call gets new requestId; lookup/retry retains original
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-33 — lookup must reference original requestId/logicalCallId evidence; mismatch rejected
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-34 — timeout must not silently generate a new requestId for the same logical call
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-35 — evidence queries are complete/ordered; byRequestId maps to one logical call; missing evidence fails
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-36 — evidence append-only; update/delete rejected; later lookup appends linked evidence with source/time
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-37 — six-layer identity map is explicit and no layer conflated
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-38 — distinct logical calls do not share a Provider call-level idempotency key; no such field invented
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-39 — new Attempt boundary after retry: new attempt key, no reuse of old logical call/request IDs
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-40 — new logical Provider call within same Attempt: new callId/requestId, old call unchanged
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-41 — same-call lookup/reconciliation/replay retains original ids and does not add a new attempt
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-42 — V07-13 relation: no TaskAttempt requestId; evidence fully links per-attempt key/requestId
+ ✓ research/g1-batch-c/tests/val07.test.ts > VAL-07 executable subset (H-C01-independent cases) > V07-43 — GAP-07-02 stays OPEN; provider-call-level key is not invented or shared
+
+ Test Files  2 passed (2)
+      Tests  43 passed (43)
+   Start at  19:57:27
+   Duration  512ms (transform 168ms, setup 0ms, collect 246ms, tests 58ms, environment 0ms, prepare 199ms)
+
