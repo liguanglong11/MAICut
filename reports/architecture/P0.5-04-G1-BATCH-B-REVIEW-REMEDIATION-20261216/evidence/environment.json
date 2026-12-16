@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-16T17:06:20.411996+08:00",
+  "cwd": "/Users/wang/projects/maicut",
+  "git_head": "be24efa5261b88ae700072608dd5da3eddfc460a",
+  "origin_main_before_remediation": "9d3846c54816eb0fe7459dc6ad04a0d1a9ef0026",
+  "previous_batch_b_archive_main": "9d3846c54816eb0fe7459dc6ad04a0d1a9ef0026",
+  "git_status_short": [
+    "?? reports/",
+    "?? research/"
+  ],
+  "node": "v20.19.5",
+  "platform": "darwin",
+  "arch": "arm64",
+  "os_release": "Darwin 27.0.0",
+  "macos": "27.0.1",
+  "npm": "10.8.2",
+  "vitest": "2.1.9",
+  "typescript": "5.9.3",
+  "zod": "3.25.76",
+  "tsx": "4.23.15",
+  "ioredis_mock": "9.0.0",
+  "test_total": 71,
+  "numPassedTests": 71,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "success": true,
+  "test_run_start_utc": "2026-12-16T09:05:47.970000+00:00",
+  "test_run_exit": 0,
+  "typecheck_exit": 0,
+  "typecheck_command": "./node_modules/.bin/tsc --noEmit -p research/g1-batch-b/tsconfig.json",
+  "command": "NODE_ENV=test BATCHB_NETWORK_DISABLED=1 MAICUT_DATA=<temp> ./node_modules/.bin/vitest run --config research/g1-batch-b/vitest.config.ts --reporter=verbose --reporter=json --outputFile=/tmp/maicut_remediation_full_results.json",
+  "data_dir": "/tmp/maicut-batchb-remediation-data-govnpQ",
+  "env_used": {
+    "NODE_ENV": "test",
+    "BATCHB_NETWORK_DISABLED": "1",
+    "MAICUT_DATA": "/tmp/maicut-batchb-remediation-data-govnpQ"
+  },
+  "production_files_changed_by_remediation": false,
+  "provider_real_calls_made": 0
+}
