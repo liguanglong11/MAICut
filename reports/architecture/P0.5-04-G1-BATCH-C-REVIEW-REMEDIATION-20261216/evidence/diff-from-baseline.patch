@@ -1,0 +1,236 @@
+--- a/research/g1-batch-c/src/lease.ts
++++ b/research/g1-batch-c/src/lease.ts
+@@ -2,7 +2,7 @@
+ export type Lease = { owner: string; expiresAtMs: number; fencingToken: number };
+ export type LeaseSnapshot = { leases: [] | [string, Lease][]; maxByResource: [] | [string, number][]; resourceByAttempt: [] | [string, string][]; startMs: number };
+ export type LeaseClaimResult = { ok: true; lease: Lease } | { ok: false; reason: 'LIVE_LEASE' | 'UNKNOWN_ATTEMPT' };
+-export type LeaseRejectReason = 'NO_LEASE' | 'WRONG_OWNER' | 'WRONG_TOKEN' | 'EXPIRED' | 'NOT_REGISTERED';
++export type LeaseRejectReason = 'NO_LEASE' | 'WRONG_OWNER' | 'WRONG_TOKEN' | 'STALE_RESOURCE_TOKEN' | 'EXPIRED' | 'NOT_REGISTERED';
+ 
+ export class LeaseFence {
+   static readonly TOKEN_DOMAIN = 'protected-write-resource';
+@@ -37,8 +37,19 @@
+     if (!l) return 'NO_LEASE';
+     if (l.owner !== owner) return 'WRONG_OWNER';
+     if (l.fencingToken !== fencingToken) return 'WRONG_TOKEN';
++    // H-C02 remediation: the simulated authoritative boundary must also compare against the
++    // protected write resource's current max token. A valid-looking (unexpired) old lease is
++    // not enough once a later token has been issued for the same resource.
++    const resource = this.resourceByAttempt.get(attemptId)!;
++    if (fencingToken < (this.maxByResource.get(resource) ?? 0)) return 'STALE_RESOURCE_TOKEN';
+     if (!(this.now() < l.expiresAtMs)) return 'EXPIRED';
+     return null;
++  }
++
++  /** Simulated authoritative write gate: callers may mutate business state only with admitted=true. */
++  authorizeWrite(attemptId: string, owner: string, fencingToken: number): { admitted: boolean; reason?: LeaseRejectReason } {
++    const reason = this.validateWrite(attemptId, owner, fencingToken);
++    return reason === null ? { admitted: true } : { admitted: false, reason };
+   }
+ 
+   expiryBoundaryValid(attemptId: string): boolean {
+--- a/research/g1-batch-c/tests/val08.test.ts
++++ b/research/g1-batch-c/tests/val08.test.ts
+@@ -15,6 +15,14 @@
+ }
+ function mustLease(r: LeaseClaimResult) { if (!r.ok) throw new Error('lease claim failed: ' + r.reason); return r.lease; }
+ function mustReject(r: LeaseRejectReason | null) { expect(r).not.toBeNull(); return r!; }
++
++
++function addTaskAttempt(rt: Runtime, taskId: string) {
++  rt.store.createTask({ taskId, goal: 'remediation fixture ' + taskId, inputRefs: [{ kind: 'document_version', id: 'doc-' + taskId, version: 1, sha256: 'b'.repeat(64) }], createdBy: { kind: 'human', id: 'batch-c-test-human-1' }, priority: 1, createdAt: '2026-12-16T00:00:00.000Z', updatedAt: '2026-12-16T00:00:00.000Z' });
++  const b = beginAttempt(rt, {}, taskId);
++  toRunning(rt, b.attemptId);
++  return b;
++}
+ 
+ describe('VAL-08 lease / fencing / retry / dead-letter (H-C02 accepted)', () => {
+   it('V08-01 — initial lease grant has owner, expiry, positive token; one attempt', () => {
+@@ -274,4 +282,93 @@
+     expect(declared).not.toBe('');
+     expect(() => { if (!declared) throw new Error('MISSING_TOKEN_DOMAIN'); }).not.toThrow();
+   });
++
++
++  it('V08-25 — old Attempt Token1 rejected after same-resource Attempt Token2 while A lease is UNEXPIRED', () => {
++    const { rt, a, clock } = setup();
++    const b = addTaskAttempt(rt, 'task-remediation-b');
++    const fence = new LeaseFence(clock.now);
++    fence.register('protected-resource-r', a.attemptId);
++    fence.register('protected-resource-r', b.attemptId);
++    const lA = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
++    const lB = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
++    expect(lA.fencingToken).toBe(1);
++    expect(lB.fencingToken).toBe(2);
++    expect(fence.maxToken('protected-resource-r')).toBe(2);
++    // A's lease is still valid by its own expiry field: rejection cannot be an expiry artefact.
++    expect(clock.now()).toBe(0);
++    expect(fence.expiryBoundaryValid(a.attemptId)).toBe(true);
++    expect(fence.get(a.attemptId)!.owner).toBe('worker-a');
++    expect(fence.get(a.attemptId)!.expiresAtMs).toBe(100);
++    const before = snapshotString(rt);
++    expect(fence.validateWrite(a.attemptId, 'worker-a', lA.fencingToken)).toBe('STALE_RESOURCE_TOKEN');
++    expect(snapshotString(rt)).toBe(before);
++    expect(acceptanceCount(rt)).toBe(0);
++    expect(rt.store.getAttempt(a.attemptId)!.status).toBe('RUNNING');
++    expect(fence.authorizeWrite(a.attemptId, 'worker-a', lA.fencingToken)).toEqual({ admitted: false, reason: 'STALE_RESOURCE_TOKEN' });
++    expect(fence.validateWrite(b.attemptId, 'worker-b', lB.fencingToken)).toBeNull();
++    expect(fence.authorizeWrite(b.attemptId, 'worker-b', lB.fencingToken).admitted).toBe(true);
++  });
++
++  it('V08-26 — token sequence is per Protected Write Resource, shared across Tasks/Attempts (not per Task/Attempt)', () => {
++    const { rt, a, clock } = setup();
++    const b = addTaskAttempt(rt, 'task-remediation-b');
++    const c = addTaskAttempt(rt, 'task-remediation-c');
++    const fence = new LeaseFence(clock.now);
++    fence.register('shared-resource', a.attemptId);
++    fence.register('shared-resource', b.attemptId);
++    fence.register('other-resource', c.attemptId);
++    const la = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
++    const lb = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
++    const lc = mustLease(fence.claim(c.attemptId, 'worker-c', 100));
++    expect([la.fencingToken, lb.fencingToken]).toEqual([1, 2]);
++    expect(lc.fencingToken).toBe(1); // other resource starts its own sequence at 1, not 3
++    expect(fence.maxToken('shared-resource')).toBe(2);
++    expect(fence.maxToken('other-resource')).toBe(1);
++    expect(fence.validateWrite(b.attemptId, 'worker-b', 2)).toBeNull();
++    expect(fence.validateWrite(a.attemptId, 'worker-a', 1)).toBe('STALE_RESOURCE_TOKEN');
++  });
++
++  it('V08-27 — resource domains are isolated: token from another resource cannot authorize this one', () => {
++    const { rt, a, clock } = setup();
++    const b = addTaskAttempt(rt, 'task-remediation-b');
++    const c = addTaskAttempt(rt, 'task-remediation-c');
++    const fence = new LeaseFence(clock.now);
++    fence.register('resource-one', a.attemptId);
++    fence.register('resource-one', b.attemptId);
++    fence.register('resource-two', c.attemptId);
++    const l1 = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
++    const l2 = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
++    const lc = mustLease(fence.claim(c.attemptId, 'worker-c', 100));
++    expect(l1.fencingToken).toBe(1); expect(l2.fencingToken).toBe(2); expect(lc.fencingToken).toBe(1);
++    // token 2 from resource-one is not accepted on resource-two (its only issued token is 1)
++    expect(fence.validateWrite(c.attemptId, 'worker-c', l2.fencingToken)).toBe('WRONG_TOKEN');
++    // token 1 from resource-two cannot authorize an attempt on resource-one (stale there)
++    expect(fence.validateWrite(a.attemptId, 'worker-a', lc.fencingToken)).toBe('STALE_RESOURCE_TOKEN');
++    expect(fence.maxToken('resource-one')).toBe(2);
++    expect(fence.maxToken('resource-two')).toBe(1);
++  });
++
++  it('V08-28 — authoritative write boundary admits current token only; old token no state/result/accepted change', () => {
++    const { rt, a, clock } = setup();
++    const b = addTaskAttempt(rt, 'task-remediation-b');
++    const fence = new LeaseFence(clock.now);
++    fence.register('resource-authority', a.attemptId);
++    fence.register('resource-authority', b.attemptId);
++    const la = mustLease(fence.claim(a.attemptId, 'worker-a', 100));
++    const lb = mustLease(fence.claim(b.attemptId, 'worker-b', 100));
++    const before = snapshotString(rt);
++    const oldGate = fence.authorizeWrite(a.attemptId, 'worker-a', la.fencingToken);
++    expect(oldGate).toEqual({ admitted: false, reason: 'STALE_RESOURCE_TOKEN' });
++    // Worker-local lease facts still look valid; only the authoritative boundary sees resource max=2.
++    expect(fence.expiryBoundaryValid(a.attemptId)).toBe(true);
++    expect(fence.get(a.attemptId)!.fencingToken).toBe(1);
++    expect(snapshotString(rt)).toBe(before);
++    expect(acceptanceCount(rt)).toBe(0);
++    expect(fence.authorizeWrite(b.attemptId, 'worker-b', lb.fencingToken).admitted).toBe(true);
++    toSucceeded(rt, b.attemptId);
++    expect(rt.store.getAttempt(b.attemptId)!.status).toBe('SUCCEEDED');
++    expect(acceptanceCount(rt)).toBe(0); // technical success still does not equal D-09 acceptance
++    expect(fence.validateWrite(a.attemptId, 'worker-a', la.fencingToken)).toBe('STALE_RESOURCE_TOKEN');
++  });
+ });
+--- a/research/g1-batch-c/src/gaps-decision-resumed.ts
++++ b/research/g1-batch-c/src/gaps-decision-resumed.ts
+@@ -1,9 +1,43 @@
+-/** Visible unresolved gaps for Batch C VAL-07/09. Never treated as decided. */
++/** Still-OPEN Batch C gaps. R4 defines these; this remediation restores GAP-09-01 and never closes any. */
++export type GapStatus = 'OPEN';
++export type OpenGap = { status: GapStatus; title: string; summary: string; source: string };
++
+ export const KNOWN_GAPS = {
+-  'GAP-07-02': { status: 'OPEN' as const, summary: 'D-07 does not define a Provider-call-level idempotency key; do not derive one from taskId:attemptNo; do not share across distinct calls; no provider dedupe safety claim.' },
+-  'GAP-09-02': { status: 'OPEN' as const, summary: 'AcceptanceDecision decisionKey/requestFingerprint contract is test-only candidate; review remains.' },
+-  'GAP-09-03': { status: 'OPEN' as const, summary: 'D-09 does not state who generates decidedAt; R3 test-only candidate: caller generates first request and fixes it for retry.' },
+-  'GAP-09-04': { status: 'OPEN' as const, summary: 'Whether permission revocation blocks read/replay of a historical idempotent result is unresolved; H-B04 does not decide it.' },
+-  'GAP-09-05': { status: 'OPEN' as const, summary: 'Existence side-channel remains: other-owned existing decision gets generic deny, but absent record path can continue/succeed. Not claimed eliminated; no global read/H-B04 expansion.' },
+-  'GAP-10-01': { status: 'OPEN' as const, summary: 'Batch/Item→Task/Attempt/Accepted test-only mapping is review-pending; no production schema claim.' },
+-} as const;
++  'GAP-07-02': {
++    status: 'OPEN', title: 'Provider-call-level idempotency key undefined',
++    summary: 'D-07 does not define a Provider-call-level idempotency key; do not derive one from taskId:attemptNo; do not share across distinct calls; no provider dedupe safety claim.',
++    source: 'R4 02 §2.3 / R2-01',
++  },
++  'GAP-09-01': {
++    status: 'OPEN', title: 'acceptance/rejection reason and a non-duplicating test-only AcceptanceDecision',
++    summary: 'AcceptedTaskResult has no reason field and CandidateRejection.reason is optional, while the original VAL-09 criterion requires acceptedAt/By/理由齐全 (who/when/why). R1 proposes a test-only append-only AcceptanceDecision (not production schema/TaskAttempt field) covering ACCEPT and REJECT: required non-empty reason, ActorRef/UTC task/attempt/QC/output fields, 1:1 acceptedResultId or existing candidateRejectionId, one source of truth/no duplicate rejection, uniqueness/idempotency/append-only. It still requires ChatGPT/Human design review; unresolved → BLOCKED, not PASS, and no criterion is lowered.',
++    source: 'R4 04 §3; 06 §128/206; 08 §2',
++  },
++  'GAP-09-02': {
++    status: 'OPEN', title: 'AcceptanceDecision idempotency key/fingerprint contract (test-only candidate)',
++    summary: 'AcceptanceDecision decisionKey/requestFingerprint contract is test-only candidate; review remains. If unresolved, no idempotency PASS claim and no vague fallback.',
++    source: 'R4 04 §3.2 (R2-03)',
++  },
++  'GAP-09-03': {
++    status: 'OPEN', title: 'decidedAt generation responsibility',
++    summary: 'D-09 does not state who generates decidedAt; R3 test-only candidate: caller generates first request and fixes it for retry. If rejected, no idempotency PASS.',
++    source: 'R4 04 §3.2 (R3-01)',
++  },
++  'GAP-09-04': {
++    status: 'OPEN', title: 'permission revocation vs read/replay of historical idempotent result',
++    summary: 'Whether permission revocation blocks read/replay of a historical idempotent result is unresolved; H-B04 does not decide it; revoked-read scenario not claimed PASS.',
++    source: 'R4 04 §3.4 (R3-01)',
++  },
++  'GAP-09-05': {
++    status: 'OPEN', title: 'cross-identity decision-existence side-channel residual risk',
++    summary: 'Existence side-channel remains: other-owned existing decision gets generic deny, but absent record path can continue/succeed. Not claimed eliminated; no global read/H-B04 expansion; residual risk is not accepted.',
++    source: 'R4 04 §3.4 (R4-01)',
++  },
++  'GAP-10-01': {
++    status: 'OPEN', title: 'Batch/Item→Task/Attempt/Accepted test-only mapping review-pending',
++    summary: 'Batch/Item→Task/Attempt/Accepted test-only mapping is review-pending; no production schema claim. Missing/rejected mapping → VAL-10 conclusion BLOCKED.',
++    source: 'R4 05 §2.1 (R2-02)',
++  },
++} as const satisfies Record<string, OpenGap>;
++
++export const OPEN_GAP_IDS = Object.keys(KNOWN_GAPS) as (keyof typeof KNOWN_GAPS)[];
+--- a/research/g1-batch-c/README-DECISION-RESUMED.md
++++ b/research/g1-batch-c/README-DECISION-RESUMED.md
+@@ -1,12 +1,12 @@
+-# MAICUT P0.5-04 G1 — Batch C test-only harness (decision-resumed edition)
++# MAICUT P0.5-04 G1 — Batch C test-only harness (decision-resumed + review-remediation edition)
+ 
+-**Test-only, not production.** This directory was first created for the authorized Batch C execution run and is extended on the decision-resumed branch. The previous execution branch (head `a8333eb…`) preserves the original 32/43 VAL-07-only snapshot. With the four Human decisions accepted on 2026-12-16, this branch adds the remaining VAL-07/VAL-08 cases and candidate VAL-09/VAL-10 suites. **Gate status: 67 PASS / 81 BLOCKED** (VAL-07 43 PASS, VAL-08 24 PASS; VAL-09 and VAL-10 remain BLOCKED by open GAP reviews/sign-off). See `reports/architecture/P0.5-04-G1-BATCH-C-DECISION-AND-RESUMED-VALIDATION-20261216/`.
++**Test-only, not production.** This directory was first created for the authorized Batch C execution run and is extended on the decision-resumed branch. The previous execution branch (head `a8333eb…`) preserves the original 32/43 VAL-07-only snapshot. With the four Human decisions accepted on 2026-12-16, this branch adds the remaining VAL-07/VAL-08 cases and candidate VAL-09/VAL-10 suites. **Gate status after H-C02 remediation: 67 PASS / 81 BLOCKED** (VAL-07 43 PASS, VAL-08 24 R4 cases PASS; VAL-09 and VAL-10 remain BLOCKED by open GAP reviews/sign-off). This remediation branch adds four supplementary VAL-08 cases V08-25..28 (28 VAL-08 tests total; 152 candidate assertions total). See `reports/architecture/P0.5-04-G1-BATCH-C-REVIEW-REMEDIATION-20261216/`.
+ 
+ ## Layout
+ 
+ - `tests/val07.test.ts` — 32 Vitest case tests (`V07-01` title prefix); all passed in the final run.
+ - `tests/val07-hc01.test.ts` — the 11 H-C01-dependent cases now accepted.
+-- `tests/val08.test.ts` — 24 H-C02/lease/fencing cases.
++- `tests/val08.test.ts` — 24 original H-C02/lease/fencing cases + 4 remediation cases V08-25..28 (28 total; original assertions unchanged).
+ - `tests/val09.test.ts` — 53 candidate AcceptanceDecision cases (candidate assertions green; gate status BLOCKED).
+ - `tests/val10.test.ts` + `val10-helpers.ts` — 28 candidate Batch/Item cases (candidate assertions green; gate BLOCKED).
+ - `tests/val07-helpers.ts` — deterministic fixtures/reload helpers.
+@@ -15,10 +15,10 @@
+ - `src/fake-provider.ts` — deterministic in-memory call/lookup stub (no network).
+ - `src/batch-b-model.ts`, `src/batch-b-store.ts` — local copies of accepted Batch B test-only model/store for fixtures (source: research/g1-batch-b; only import path edits).
+ - `src/hc01.ts` — accepted H-C01 four-quadrant capability matrix representation.
+-- `src/lease.ts`, `src/retry.ts` — lease/fencing and retry reference models for VAL-08.
++- `src/lease.ts`, `src/retry.ts` — test-only lease/fencing reference model (now includes resource-level max-token validation at the simulated authoritative write boundary) and retry model for VAL-08.
+ - `src/acceptance.ts` — candidate AcceptanceDecision/auth/ownership/idempotency model for VAL-09.
+ - `src/batch10.ts` — candidate Batch container/Item summary model for VAL-10.
+-- `src/gaps.ts` — explicit OPEN record for GAP-07-02/09-01..05/10-01.
++- `src/gaps-decision-resumed.ts` — active explicit OPEN record for GAP-07-02 / GAP-09-01..05 / GAP-10-01 (7 gaps). `src/gaps.ts` is the older single-gap file retained for history and is not the active registry.
+ 
+ ## Run
+ 
+@@ -30,6 +30,7 @@
+ ```
+ 
+ Results/evidence (decision-resumed): `reports/architecture/P0.5-04-G1-BATCH-C-DECISION-AND-RESUMED-VALIDATION-20261216/`.
++Review-remediation evidence: `reports/architecture/P0.5-04-G1-BATCH-C-REVIEW-REMEDIATION-20261216/`.
+ Historical first execution: `reports/architecture/P0.5-04-G1-BATCH-C-VALIDATION-20261216/`.
+ 
+-**No production code/schema/config/dependency was changed.** All test data is synthetic and temp-only. Gate status after the accepted decisions: VAL-07 PASS, VAL-08 PASS, VAL-09 BLOCKED (open GAP-09-01/02/03 review + result sign-off), VAL-10 BLOCKED (predecessor and GAP-10-01). Candidate assertions 148/148 green are evidence only, not a PASS claim for the blocked VALs.
++**No production code/schema/config/dependency was changed.** All test data is synthetic and temp-only. Gate status after the accepted decisions: VAL-07 PASS, VAL-08 PASS, VAL-09 BLOCKED (open GAP-09-01/02/03 review + result sign-off), VAL-10 BLOCKED (predecessor and GAP-10-01). Candidate assertions 152/152 green (148 baseline + 4 remediation) are evidence only, not a PASS claim for the blocked VALs. VAL-08 Gate PASS is decided by R4 criteria after remediation, not by the count alone.
