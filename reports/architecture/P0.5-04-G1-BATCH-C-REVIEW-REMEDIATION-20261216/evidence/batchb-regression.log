@@ -1,0 +1,13 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts (5 tests) 6ms
+ ✓ research/g1-batch-b/tests/val14.test.ts (16 tests) 29ms
+ ✓ research/g1-batch-b/tests/val06.test.ts (19 tests) 45ms
+ ✓ research/g1-batch-b/tests/val05.test.ts (31 tests) 104ms
+
+ Test Files  4 passed (4)
+      Tests  71 passed (71)
+   Start at  21:05:50
+   Duration  533ms (transform 257ms, setup 0ms, collect 469ms, tests 184ms, environment 1ms, prepare 309ms)
+
