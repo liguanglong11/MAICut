@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type * as RenderModule from './render.js';
@@ -227,5 +227,23 @@ describe('render job persistence', () => {
     r.commitRenderedOutput(temp, final, { linkSync: (() => { throw exdev; }) as any });
     expect(readFileSync(final, 'utf8')).toBe('NEW-BYTES');
     expect(existsSync(temp)).toBe(false);
+  });
+
+  it('13. EACCES behind existsSync=false still fails closed and leaves the state file intact', async () => {
+    const e = setupEnv();
+    const state = JSON.stringify({ version: 1, nextSeq: 1, jobs: [] });
+    writeFileSync(e.stateFile, state);
+    chmodSync(e.data, 0o000);
+    try {
+      // existsSync would silently report false here; direct readFileSync reports EACCES.
+      expect(existsSync(e.stateFile)).toBe(false);
+      const r = await loadRender();
+      expect(() => r.listJobs()).toThrow(/状态恢复失败/);
+      expect(() => r.enqueueRender('doc_new', 1, {})).toThrow(/状态恢复失败/);
+    } finally {
+      chmodSync(e.data, 0o700);
+    }
+    expect(readFileSync(e.stateFile, 'utf8')).toBe(state);
+    expect(existsSync(join(e.jobs, 'job_1.json'))).toBe(false);
   });
 });

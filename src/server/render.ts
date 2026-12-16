@@ -116,15 +116,17 @@ function ensureLoaded(): void {
   jobs.clear();
   seq = 0;
   let changed = false;
-  if (existsSync(file)) {
-    try {
-      const saved = parsePersistedJobs(readFileSync(file, 'utf8'));
-      for (const job of saved.jobs) {
-        jobs.set(job.id, job);
-        seq = Math.max(seq, jobSeqOf(job.id));
-      }
-      seq = Math.max(seq, Math.max(0, Number(saved.nextSeq ?? 1) - 1));
-    } catch (e: any) {
+  try {
+    const saved = parsePersistedJobs(readFileSync(file, 'utf8'));
+    for (const job of saved.jobs) {
+      jobs.set(job.id, job);
+      seq = Math.max(seq, jobSeqOf(job.id));
+    }
+    seq = Math.max(seq, Math.max(0, Number(saved.nextSeq ?? 1) - 1));
+  } catch (e: any) {
+    if (e?.code === 'ENOENT') {
+      // First start: only an explicit ENOENT means the state file does not exist yet.
+    } else {
       jobs.clear();
       seq = 0;
       stateLoadError = `任务状态恢复失败：无法读取或验证 ${file}（${String(e?.message ?? e)}）。原文件未改动，请人工检查后重试`;
