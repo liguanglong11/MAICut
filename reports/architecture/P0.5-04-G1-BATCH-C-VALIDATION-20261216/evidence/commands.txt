@@ -1,0 +1,29 @@
+CWD: /Users/wang/projects/maicut (2026-12-16, Asia/Shanghai)
+Node: v20.19.5
+Preparation state: `git status --short` -> `?? reports/` and `?? research/` only; no tracked changes.
+Main verified: fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5; R4 ref 86544b10bdc4f903caf79526fc547f42317e7f84; R4 manifest 12/12 local hash matches.
+No source contract or production files modified.
+
+Batch C VAL-07 executable-subset test (final):
+  DATA=$(mktemp -d /tmp/maicut-batchc-data-final-XXXXXX)
+  NODE_ENV=test MAICUT_DATA="$DATA" ./node_modules/.bin/vitest run \
+    --config research/g1-batch-c/vitest.config.ts --reporter=verbose \
+    --reporter=json --outputFile=/tmp/maicut_batchc_val07_results.json
+Exit: 0; 1 test file; 32 tests passed, 0 failed, 0 skipped.
+Evidence: evidence/vitest-results.json; evidence/vitest-verbose.log
+
+Typecheck:
+  ./node_modules/.bin/tsc --noEmit -p research/g1-batch-c/tsconfig.json
+Exit: 0; no diagnostics.
+Evidence: evidence/typecheck.txt
+
+Batch B regression (before any use of its accepted results remains untouched):
+  (first command omitted BATCHB_NETWORK_DISABLED and used a temp name without the exact required prefix)
+  NODE_ENV=test MAICUT_DATA=$(mktemp -d /tmp/maicut-batchb-regression-...) ./node_modules/.bin/vitest run --config research/g1-batch-b/vitest.config.ts --reporter=dot
+  -> 1 failed / 70 passed (V05-POC-09 expected env var = 1, received undefined). This is a harness command omission, not a code regression.
+  NODE_ENV=test BATCHB_NETWORK_DISABLED=1 MAICUT_DATA=$(mktemp -d /tmp/maicut-batchb-regression-...) ./node_modules/.bin/vitest run --config research/g1-batch-b/vitest.config.ts --reporter=dot
+  -> exit 0; 4 files / 71 tests passed.
+Evidence: evidence/batchb-regression-first-attempt.log; evidence/batchb-regression-rerun.log
+
+Result statuses: 148 total = 32 PASS + 116 BLOCKED + 0 FAIL + 0 NOT RUN.
+No VAL-08/09/10 tests were started (predecessor/H-B04 gates unmet). No network, real Provider, credentials, production data, or production code/schema were used.
