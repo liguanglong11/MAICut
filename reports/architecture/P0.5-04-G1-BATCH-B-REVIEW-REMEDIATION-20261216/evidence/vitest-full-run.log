@@ -1,0 +1,81 @@
+
+ RUN  v2.1.9 /Users/wang/projects/maicut
+
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts > VAL-05 — design cases V05-DOC-01..05 > V05-DOC-01 — ownership matrix gives every concept one authoritative owner
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts > VAL-05 — design cases V05-DOC-01..05 > V05-DOC-02 — Task/Attempt state machines + sequence name guards and no queue state
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts > VAL-05 — design cases V05-DOC-01..05 > V05-DOC-03 — queue-loss/crash explanation rejects blanket re-enqueue and names D-07 gap
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts > VAL-05 — design cases V05-DOC-01..05 > V05-DOC-04 — field-write/actor matrix and forbidden writers are explicit
+ ✓ research/g1-batch-b/tests/val05-doc.test.ts > VAL-05 — design cases V05-DOC-01..05 > V05-DOC-05 — proposals map to D-05; H-B01/H-B02/H-B04 boundaries and waiver recorded
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-01 — valid minimal ProductionTask/TaskAttempt/AcceptedTaskResult
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-02 — each required field removal is rejected with field-specific error
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-03 — wrong types/enums, negative priority, invalid timestamp/SHA/size, version mismatch rejected
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-04 — global taskId unique; same-task attemptNo unique; cross-task same attemptNo allowed
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-05 — missing task/attempt references cannot be stored
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-06 — AcceptedTaskResult missing evidence or qc != PASS rejected
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-07 — accepted references different-task / FAILED / PENDING / missing attempt rejected
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-08 — accepted hash must equal outputRef.sha256 and be valid sha256
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-09 — duplicate accepted for task/attempt stays ≤1; append retry is idempotent
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-10 — illegal Task transitions rejected; only four-state legal table; EXPIRED not a status
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-11 — illegal Attempt transitions / terminal immutability / arbitrary patch rejected
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-12 — retry after FAILED creates monotonic new attempt and old attempt stays intact
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-13 — cancellation guards; deadline is attribute not EXPIRED; no auto state change
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-14 — UNKNOWN cannot be accepted / no auto-resolution; explicit resolution paths only
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-15 — immutable task/attempt/accepted fields rejected; allowed priority patch bumps revision
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-16 — attempt requires taskId; multi attempts list; accepted attribution and HDR field coverage
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-17 — AWAITING→ACCEPTED only with accepted record; atomic pair; no revocation by immutability
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-18 — cross-record uniqueness/references enforced by repo, not only Zod
+ ✓ research/g1-batch-b/tests/val06.test.ts > VAL-06 — D-06: three-object schema and state-machine tests > V06-19 — case-count/ID self-check: all 19 V06 case IDs present
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-01 — contract covers exactly the five capabilities with unified outcome contract
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-02 — fake success for each capability returns normalized value, usage and requestId echo
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-03 — distinct requestIds and same requestId preserved on lookup; providerRef stays opaque/separate
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-04 — timeout/maybe-sent is not success; no automatic second provider attempt
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-05 — structured error categories, no raw vendor error, retry remains a decision
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-06 — explicit retry/lookup keeps same requestId; no lookup is explicit manual/unknown, no blind retry
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-07 — pending→success and pending→failed/timeout via lookup; requestId retained; lookup absence explicit
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-08 — cancellation returns CANCELED when provable; ambiguous remains UNKNOWN not success
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-09 — malformed/unsupported requests rejected before invoking provider; no side effect
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-10 — missing usage stays absent/unknown, not fabricated
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-11 — fake audit log has zero real network, capability/requestId/request hash, no secrets
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-12 — static inventory matches H-B03 scope; 0 migrated; exception scope/owner/expiry recorded
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-13 — Node remains 20.19.5; no AI SDK/LiteLLM/gateway dependency in manifests/lock
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-14 — candidate domain/provider contract has no vendor HTTP/fetch/credential boundary leak
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-15 — explicit providerId selection; unsupported/unconfigured returns structured failure, no fallback
+ ✓ research/g1-batch-b/tests/val14.test.ts > VAL-14 — D-14 provider contract and fake-provider tests > V14-16 — case-count/coverage self-check: all 16 V14 IDs are present and none skipped
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-01 — queue clear matrix: only OPEN+PENDING gets a dispatch hint
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-02 — queue done is not accepted; no acceptance is synthesized
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-03 — sequential duplicate delivery/request does not duplicate Task/Attempt
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-04 — orphan queue hint creates no business fact
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-05 — no earlier queue entry needed: reconcile rebuilds an eligible hint
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-06 — restart: reload serialized business store; queue/cache are not truth
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-07 — successful attempt is not accepted by QC/human action itself
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-08 — terminal attempt and attemptNo cannot be mutated/reused
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-09 — prototype uses temp MAICUT_DATA and no network flag
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-10 — R1 positive: repeated Reconcile returns same hint, creates nothing
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-11 — R1 negative: no blanket requeue for ineligible states (including inconsistency)
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — POC cases (isolated in-memory; no production data) > V05-POC-12 — explicit retry after FAILED; no retry without decision; UNKNOWN manual only
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-01 — reject: old SUCCEEDED attempt unchanged, explicit record, Task OPEN
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-02 — rejection alone never re-enters acceptance/dispatch
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-03 — explicit retry creates exactly one new PENDING attempt
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-04 — only the new PENDING attempt gets a hint
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-05 — repeated reject returns original record without duplicate
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-06 — repeated retry returns original attempt, no duplicate
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-07 — retry atomicity: preparation and commit faults leave no partial state; later retry succeeds
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-08 — new attempt SUCCEEDED gives independent acceptance path
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-09 — old SUCCEEDED vs newer attempt: only newest is current
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-10 — new attempt FAILED → retry policy required, old attempt not reused
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-11 — invalid reject/retry operations reject without side effects
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R2 rejection/retry cases V05-RJ-01..12 > V05-RJ-12 — multiple rejection/retry cycles monotonic, old records persist
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-13 — reject replay after OPEN/revision change returns original CandidateRejection
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-14 — retry replay after old attempt no longer current returns original TaskAttempt
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-15 — repeat reject replays never duplicate CandidateRejection or mutate state
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-16 — repeat retry replays never duplicate TaskAttempt
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-17 — same key with conflicting request fields gives IDEMPOTENCY_CONFLICT, no overwrite
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-18 — normal first operation still enforces expectedRevision and business guards
+ ✓ research/g1-batch-b/tests/val05.test.ts > VAL-05 — R3 idempotent-replay cases V05-RJ-13..19 > V05-RJ-19 — write-time key recheck returns existing result instead of duplicating
+
+ Test Files  4 passed (4)
+      Tests  71 passed (71)
+   Start at  17:05:47
+   Duration  1.33s (transform 322ms, setup 0ms, collect 586ms, tests 180ms, environment 2ms, prepare 461ms)
+
+JSON report written to /tmp/maicut_remediation_full_results.json
