@@ -1,0 +1,276 @@
+--- a/research/g1-batch-b/src/store.ts
++++ b/research/g1-batch-b/src/store.ts
+@@ -123,6 +123,14 @@
+   'outputRef',
+ ]);
+ 
++export type CommitOperation = 'retryRejectedCandidate' | 'appendAcceptedResult';
++export type PreparedCommit = {
++  operation: CommitOperation;
++  task: ProductionTask;
++  attempt?: TaskAttempt;
++  accepted?: AcceptedTaskResult;
++};
++
+ const clone = <T>(v: T): T => structuredClone(v);
+ 
+ export class InMemoryBusinessStore {
+@@ -130,7 +138,13 @@
+   private attempts = new Map<string, TaskAttempt>();
+   private accepted = new Map<string, AcceptedTaskResult>();
+   private seq = 0;
+-  public hooks: { afterInitialChecks?: (operation: 'rejectCurrentCandidate' | 'retryRejectedCandidate') => void } = {};
++  public hooks: {
++    afterInitialChecks?: (operation: 'rejectCurrentCandidate' | 'retryRejectedCandidate') => void;
++    /** Called only after ALL prepared records have been constructed and schema-validated; before any write. */
++    beforeCommit?: (prepared: PreparedCommit) => void;
++    /** Fault-injection point after the first write of the explicit two-object commit; a throw restores both maps. */
++    afterFirstCommitWrite?: (prepared: PreparedCommit) => void;
++  } = {};
+   private nowFn: () => string;
+ 
+   constructor(initial?: StoreState, nowFn: () => string = () => new Date().toISOString()) {
+@@ -200,6 +214,28 @@
+     return next;
+   }
+ 
++  /**
++   * Explicit two-object commit used by retry and acceptance.
++   * Both resulting objects are fully built/schema-validated by the caller before this is called.
++   * The two map writes contain no business validation. Snapshot/restore gives all-or-nothing behavior
++   * for a commit-stage exception (including the test-only afterFirstCommitWrite fault hook).
++   */
++  private commitPreparedPair(operation: CommitOperation, prepared: PreparedCommit, firstWrite: () => void, secondWrite: () => void): void {
++    const tasksBefore = new Map(this.tasks);
++    const attemptsBefore = new Map(this.attempts);
++    const acceptedBefore = new Map(this.accepted);
++    try {
++      firstWrite();
++      this.hooks.afterFirstCommitWrite?.(prepared);
++      secondWrite();
++    } catch (e) {
++      this.tasks = tasksBefore;
++      this.attempts = attemptsBefore;
++      this.accepted = acceptedBefore;
++      throw e;
++    }
++  }
++
+   private hasRejection(task: ProductionTask, attemptId: string): boolean {
+     return task.candidateRejections.some((r) => r.attemptId === attemptId);
+   }
+@@ -442,7 +478,8 @@
+     const currentAfterHook = this.currentAttempt(taskAfterHook.taskId);
+     if (!currentAfterHook || currentAfterHook.attemptId !== source.attemptId) throw new StoreError('INVALID_STATE', 'current attempt changed before write');
+ 
+-    const newAttempt = {
++    // BUILD + VALIDATE BOTH RESULT OBJECTS BEFORE ANY WRITE. No validation/parse occurs after commit starts.
++    const parsed = TaskAttemptSchema.parse({
+       schemaVersion: 1 as const,
+       attemptId: this.nextId('attempt'),
+       taskId: input.taskId,
+@@ -451,16 +488,26 @@
+       retryOfAttemptId: source.attemptId,
+       createdAt: this.now(),
+       status: 'PENDING' as const,
+-    };
+-    const parsed = TaskAttemptSchema.parse(newAttempt);
+-    this.attempts.set(parsed.attemptId, parsed);
+-    this.bumpTask(taskAfterHook, {});
++    });
++    const updatedTask = ProductionTaskSchema.parse({
++      ...taskAfterHook,
++      revision: taskAfterHook.revision + 1,
++      updatedAt: this.now(),
++    });
++    const prepared: PreparedCommit = { operation: 'retryRejectedCandidate', task: updatedTask, attempt: parsed };
++    this.hooks.beforeCommit?.(prepared);
++    this.commitPreparedPair(
++      'retryRejectedCandidate', prepared,
++      () => this.attempts.set(parsed.attemptId, parsed),
++      () => this.tasks.set(updatedTask.taskId, updatedTask),
++    );
+     return { attempt: clone(parsed), created: true };
+   }
+ 
+   /**
+    * Candidate D-09-gate append: only same-task current SUCCEEDED attempt, qc PASS (schema), hash match (schema).
+-   * Accepted insert + Task ACCEPTED + acceptedResultId are one synchronous in-memory unit.
++   * AcceptedTaskResult and updated Task are both built/schema-validated BEFORE the commit hook/write.
++   * The explicit commit helper applies accepted record + Task ACCEPTED as an all-or-nothing pair.
+    */
+   appendAcceptedResult(input: AcceptedTaskResult): { result: AcceptedTaskResult; created: boolean } {
+     let result: AcceptedTaskResult;
+@@ -487,8 +534,21 @@
+     if (!current || current.attemptId !== attempt.attemptId) throw new StoreError('INVALID_STATE', 'accepted attempt is not current');
+     if (this.hasRejection(task, attempt.attemptId)) throw new StoreError('INVALID_STATE', 'cannot accept a rejected candidate');
+ 
+-    this.accepted.set(result.resultId, clone(result));
+-    this.bumpTask(task, { status: 'ACCEPTED', acceptedResultId: result.resultId });
++    // BUILD + VALIDATE THE UPDATED TASK BEFORE ANY WRITE. Accepted input was schema-validated above.
++    const updatedTask = ProductionTaskSchema.parse({
++      ...task,
++      status: 'ACCEPTED',
++      acceptedResultId: result.resultId,
++      revision: task.revision + 1,
++      updatedAt: this.now(),
++    });
++    const prepared: PreparedCommit = { operation: 'appendAcceptedResult', task: updatedTask, accepted: result };
++    this.hooks.beforeCommit?.(prepared);
++    this.commitPreparedPair(
++      'appendAcceptedResult', prepared,
++      () => this.accepted.set(result.resultId, clone(result)),
++      () => this.tasks.set(updatedTask.taskId, updatedTask),
++    );
+     return { result: clone(result), created: true };
+   }
+ 
+--- a/research/g1-batch-b/tests/val05.test.ts
++++ b/research/g1-batch-b/tests/val05.test.ts
+@@ -18,7 +18,8 @@
+   HASH_A,
+   T1,
+ } from './helpers';
+-import { InMemoryBusinessStore, type DeliveryHint, type ReconcileDecision } from '../src/store';
++import { InMemoryBusinessStore, type DeliveryHint, type PreparedCommit, type ReconcileDecision } from '../src/store';
++import { ProductionTaskSchema, TaskAttemptSchema } from '../src/model';
+ 
+ function kinds(store: InMemoryBusinessStore, taskIds: string[]) {
+   return taskIds.map((id) => store.reconcile(id));
+@@ -328,22 +329,70 @@
+     expect(store.listAttempts('rj6')).toHaveLength(2);
+   });
+ 
+-  it('V05-RJ-07 — retry transaction failure leaves a consistent OPEN+rejected candidate', () => {
++  it('V05-RJ-07 — retry atomicity: preparation and commit faults leave no partial state; later retry succeeds', () => {
+     const store = freshStore();
+     const { task, attempt } = makeAwaiting(store, 'rj7');
+     store.rejectCurrentCandidate({ taskId: 'rj7', attemptId: attempt.attemptId, actor: HUMAN, expectedRevision: task.revision });
+     const t = store.getTask('rj7')!;
+-    store.hooks.afterInitialChecks = () => { throw new Error('INJECTED_BEFORE_COMMIT'); };
+-    expect(() => store.retryRejectedCandidate({ taskId: 'rj7', retryOfAttemptId: attempt.attemptId, actor: HUMAN, expectedRevision: t.revision })).toThrow('INJECTED_BEFORE_COMMIT');
++    const beforeFaults = store.snapshot();
++
++    // Earlier guard-stage fault is retained (it is not the atomicity proof by itself).
++    store.hooks.afterInitialChecks = () => { throw new Error('INJECTED_EARLY'); };
++    expect(() => store.retryRejectedCandidate({ taskId: 'rj7', retryOfAttemptId: attempt.attemptId, actor: HUMAN, expectedRevision: t.revision })).toThrow('INJECTED_EARLY');
+     store.hooks.afterInitialChecks = undefined;
++    expect(store.snapshot()).toEqual(beforeFaults);
++
++    // All construction/validation finished BEFORE this hook: both resulting objects are fully valid here.
++    let prepared: PreparedCommit | undefined;
++    let snapshotInsideHook: ReturnType<InMemoryBusinessStore['snapshot']> | undefined;
++    store.hooks.beforeCommit = (p) => { prepared = p; snapshotInsideHook = store.snapshot(); throw new Error('INJECTED_BEFORE_COMMIT'); };
++    expect(() => store.retryRejectedCandidate({ taskId: 'rj7', retryOfAttemptId: attempt.attemptId, actor: HUMAN, expectedRevision: t.revision })).toThrow('INJECTED_BEFORE_COMMIT');
++    store.hooks.beforeCommit = undefined;
++    expect(prepared!.operation).toBe('retryRejectedCandidate');
++    expect(prepared!.attempt!.attemptNo).toBe(2);
++    expect(prepared!.attempt!.status).toBe('PENDING');
++    expect(prepared!.attempt!.retryOfAttemptId).toBe(attempt.attemptId);
++    expect(prepared!.task.status).toBe('OPEN');
++    expect(prepared!.task.revision).toBe(t.revision + 1);
++    expect(prepared!.task.candidateRejections).toHaveLength(1);
++    expect(TaskAttemptSchema.safeParse(prepared!.attempt).success).toBe(true);
++    expect(ProductionTaskSchema.safeParse(prepared!.task).success).toBe(true);
++    expect(snapshotInsideHook).toEqual(beforeFaults); // no first write happened before the preparation-complete hook
++    expect(store.snapshot()).toEqual(beforeFaults);
+     expect(store.listAttempts('rj7')).toHaveLength(1);
+     expect(store.getTask('rj7')!.status).toBe('OPEN');
+     expect(store.getTask('rj7')!.candidateRejections).toHaveLength(1);
+     expect(store.getTask('rj7')!.revision).toBe(t.revision);
+     expect(store.reconcile('rj7').kind).toBe('REJECTED_AWAITING_RETRY_DECISION');
+     expect(store.getAcceptedByTask('rj7')).toBeUndefined();
++
++    // A failure after the first of the two commit writes must roll BOTH maps back (not just a pre-write throw).
++    let duringPrepared: PreparedCommit | undefined;
++    let firstWriteAttempts = -1;
++    let firstWriteRevision = -1;
++    store.hooks.afterFirstCommitWrite = (p) => {
++      duringPrepared = p;
++      firstWriteAttempts = store.listAttempts('rj7').length; // first write is visible here
++      firstWriteRevision = store.getTask('rj7')!.revision;
++      throw new Error('INJECTED_DURING_COMMIT');
++    };
++    expect(() => store.retryRejectedCandidate({ taskId: 'rj7', retryOfAttemptId: attempt.attemptId, actor: HUMAN, expectedRevision: t.revision })).toThrow('INJECTED_DURING_COMMIT');
++    store.hooks.afterFirstCommitWrite = undefined;
++    expect(duringPrepared!.operation).toBe('retryRejectedCandidate');
++    expect(firstWriteAttempts).toBe(2); // attempt write happened, then the injected fault fired
++    expect(firstWriteRevision).toBe(t.revision); // Task write had not happened yet
++    expect(store.snapshot()).toEqual(beforeFaults); // but both maps are rolled back after the fault
++    expect(store.listAttempts('rj7')).toHaveLength(1);
++    expect(store.getTask('rj7')!.revision).toBe(t.revision);
++    expect(store.getTask('rj7')!.candidateRejections).toHaveLength(1);
++    expect(store.reconcile('rj7').kind).toBe('REJECTED_AWAITING_RETRY_DECISION');
++
+     const later = store.retryRejectedCandidate({ taskId: 'rj7', retryOfAttemptId: attempt.attemptId, actor: HUMAN, expectedRevision: t.revision });
+     expect(later.created).toBe(true);
++    expect(later.attempt.attemptNo).toBe(2);
++    expect(store.listAttempts('rj7')).toHaveLength(2);
++    expect(store.getTask('rj7')!.revision).toBe(t.revision + 1);
++    expect(store.getAcceptedByTask('rj7')).toBeUndefined();
+   });
+ 
+   it('V05-RJ-08 — new attempt SUCCEEDED gives independent acceptance path', () => {
+--- a/research/g1-batch-b/tests/val06.test.ts
++++ b/research/g1-batch-b/tests/val06.test.ts
+@@ -14,7 +14,7 @@
+   isAttemptTransitionAllowed,
+   isTaskTransitionAllowed,
+ } from '../src/model';
+-import { InMemoryBusinessStore, type ReconcileDecision } from '../src/store';
++import { InMemoryBusinessStore, type PreparedCommit, type ReconcileDecision } from '../src/store';
+ import {
+   validTask,
+   validAttempt,
+@@ -375,6 +375,51 @@
+     );
+     expect(s.snapshot()).toEqual(before);
+     expect(s.getTask('v0617')!.status).toBe('AWAITING_ACCEPTANCE');
++    const acceptInput = validAccepted(task, attempt);
++
++    // Fault after both AcceptedTaskResult and updated Task are constructed/schema-validated, before any write.
++    let prepared: PreparedCommit | undefined;
++    let inside: ReturnType<InMemoryBusinessStore['snapshot']> | undefined;
++    s.hooks.beforeCommit = (p) => { prepared = p; inside = s.snapshot(); throw new Error('INJECTED_ACCEPT_PREPARE'); };
++    expect(() => s.appendAcceptedResult(acceptInput)).toThrow('INJECTED_ACCEPT_PREPARE');
++    s.hooks.beforeCommit = undefined;
++    expect(prepared!.operation).toBe('appendAcceptedResult');
++    expect(prepared!.accepted).toEqual(acceptInput);
++    expect(prepared!.task.status).toBe('ACCEPTED');
++    expect(prepared!.task.acceptedResultId).toBe(acceptInput.resultId);
++    expect(prepared!.task.revision).toBe(task.revision + 1);
++    expect(AcceptedTaskResultSchema.safeParse(prepared!.accepted).success).toBe(true);
++    expect(ProductionTaskSchema.safeParse(prepared!.task).success).toBe(true);
++    expect(inside).toEqual(before);
++    expect(s.snapshot()).toEqual(before);
++    expect(s.getAcceptedByTask('v0617')).toBeUndefined();
++    expect(s.getTask('v0617')!.status).toBe('AWAITING_ACCEPTANCE');
++    expect(s.getTask('v0617')!.revision).toBe(task.revision);
++
++    // Fault after first of the two commit writes: both maps must roll back.
++    let duringPrepared: PreparedCommit | undefined;
++    let firstWriteAcceptedId: string | undefined;
++    let firstWriteTaskStatus: string | undefined;
++    let firstWriteRevision = -1;
++    s.hooks.afterFirstCommitWrite = (p) => {
++      duringPrepared = p;
++      firstWriteAcceptedId = s.getAcceptedByTask('v0617')?.resultId; // first write is visible here
++      firstWriteTaskStatus = s.getTask('v0617')!.status;
++      firstWriteRevision = s.getTask('v0617')!.revision;
++      throw new Error('INJECTED_ACCEPT_COMMIT');
++    };
++    expect(() => s.appendAcceptedResult(acceptInput)).toThrow('INJECTED_ACCEPT_COMMIT');
++    s.hooks.afterFirstCommitWrite = undefined;
++    expect(duringPrepared!.operation).toBe('appendAcceptedResult');
++    expect(firstWriteAcceptedId).toBe(acceptInput.resultId); // accepted write happened
++    expect(firstWriteTaskStatus).toBe('AWAITING_ACCEPTANCE'); // Task write had not happened yet
++    expect(firstWriteRevision).toBe(task.revision);
++    expect(s.snapshot()).toEqual(before); // all-or-nothing rollback after the fault
++    expect(s.getAcceptedByTask('v0617')).toBeUndefined();
++    expect(s.getTask('v0617')!.status).toBe('AWAITING_ACCEPTANCE');
++    expect(s.getTask('v0617')!.revision).toBe(task.revision);
++
++    // The same legal acceptance still succeeds after the aborted attempts.
+     const result = acceptCurrent(s, 'v0617').result;
+     expect(s.getTask('v0617')!.status).toBe('ACCEPTED');
+     expect(s.getTask('v0617')!.acceptedResultId).toBe(result.resultId);
