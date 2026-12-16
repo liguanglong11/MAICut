@@ -1,0 +1,22 @@
+{
+  "captured_at": "2026-12-16T19:41:29+08:00",
+  "cwd": "/Users/wang/projects/maicut",
+  "main": "fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5",
+  "r4_head": "86544b10bdc4f903caf79526fc547f42317e7f84",
+  "r4_manifest_sha256": "918bcd4762f90b66fdad6b118fdd8723f74454b4f6da7277c262bdb0355607ec",
+  "r4_manifest_12_local_hash_matches": true,
+  "preexisting_worktree": {
+    "branch": "master",
+    "head": "be24efa5261b88ae700072608dd5da3eddfc460a",
+    "tracked_dirty": false,
+    "untracked_before": [
+      "reports/",
+      "research/"
+    ]
+  },
+  "r0_head": "1de0b01824f6adc03aa6f772da3a9202cf825349",
+  "r1_head": "391003fcdbcc1b5cd3cb092dd8f96d2beba6c719",
+  "r2_head": "aa93d5c4e01d2180772b5f9ce5a52d3828022ffa",
+  "r3_head": "a6f01fd68ebec3ba0437635d313a80f6dae3e2a1",
+  "no_tracked_edits": true
+}
