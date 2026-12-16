@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-16T21:06:41",
+  "branch": "review-p0.5-04-g1-batch-c-review-remediation-20261216",
+  "baseline_head": "f4cd6fe7844215d9dbbf42974ac5ac7614f11faa",
+  "main": "fc2f7c1f0514a36df7db0c9c96b8cbaeebe8def5",
+  "candidate_assertions": {
+    "total": 152,
+    "passed": 152,
+    "failed": 0,
+    "files": 5,
+    "baseline_148_plus_supplementary_4": true
+  },
+  "gate_status": {
+    "total_r4": 148,
+    "PASS": 67,
+    "FAIL": 0,
+    "BLOCKED": 81,
+    "NOT_RUN": 0,
+    "VAL-07": "PASS",
+    "VAL-08": "PASS",
+    "VAL-09": "BLOCKED",
+    "VAL-10": "BLOCKED"
+  },
+  "new_tests": [
+    "V08-25",
+    "V08-26",
+    "V08-27",
+    "V08-28"
+  ]
+}
