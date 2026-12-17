@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "as_of": "2026-12-17T20:14:00+08:00",
+  "updated_at": "2026-12-17T12:14:00.358Z",
+  "project_id": "maicut",
+  "current_phase": "G1",
+  "current_milestone": "G1-M2",
+  "task_status": {
+    "G1-T1": "completed",
+    "G1-T2": "in_progress",
+    "G1-T3": "not_started",
+    "BATCH-T1": "not_started"
+  },
+  "task_evidence": {
+    "G1-T1": [
+      "commit db5612c471315613a5d74a585605f70d90f8c7f6",
+      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-FULL-BASELINE-20261217/00-REPORT.md",
+      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-FOUNDATION-20261216/00-REPORT.md"
+    ],
+    "G1-T2": [
+      "commit cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
+      "src/server/render.ts",
+      "src/server/render.test.ts"
+    ]
+  },
+  "technical_state": "2026-12-17 核实：HEAD cc4c94fbd723c61445b49fbf9783c5ca48ac7157，branch review-p0.5-04-g1-production-safety-p1-fix-20261217；parent db5612c471315613a5d74a585605f70d90f8c7f6，tree 657ca983a5353ffd9cc8142cdf693d8fde65d8d6。tracked diff empty；67 个既有 untracked 文件（reports/、research/），未清理。G1-T1 为完整 master 基线上的前置生产安全修复（db5612 相对 parent be24efa5）；Harness 已实施 + Harness 自测通过。G1-T2（P1-1）：Harness 已实施 + Harness 自测通过（提交证据报告记载 typecheck exit0、522 passed / 2 skipped，另有隔离真实渲染/重启复验）；GPT 独立审查未完成、Human 最终接受未记录、正式启用未批准。历史 Workbench memory/handoff/findings 未找到，本状态按 Human 授权重建，不能证明此前 Workbench review 或 acceptance。",
+  "plan_changes": [
+    "2026-12-17 初始重建：历史 state 缺失；按 Human MAICut-20261217-02 授权，从可验证 GitHub/Git 证据和 Human 决策重建 plan/current。"
+  ],
+  "risks": [
+    {
+      "id": "R-20261217-01",
+      "severity": "P1",
+      "status": "open",
+      "summary": "P1-1 (cc4c94f) 尚未完成 ChatGPT 独立审查与 Human 最终接受；Harness 已实施/自测通过不能升级为接受。"
+    },
+    {
+      "id": "R-20261217-02",
+      "severity": "P1",
+      "status": "open",
+      "summary": "历史 Workbench 记忆、handoff、findings 均未恢复；不能验证更早的 review/acceptance；仅能声明本文件是授权重建，不伪造这些历史。"
+    },
+    {
+      "id": "R-20261217-03",
+      "severity": "P2",
+      "status": "open",
+      "summary": "origin/main 与当前源码历史无 merge-base，Workbench handoff 自动 base 为 null；本轮须用显式 base=cc4c94f 并披露该偏离。"
+    },
+    {
+      "id": "R-20261217-04",
+      "severity": "P2",
+      "status": "open",
+      "summary": "工作区有 67 个既有 untracked 文件；本轮未 reset/clean/修改。后续任务须持续保护。"
+    }
+  ],
+  "blockers": [
+    "P1-1（G1-T2）等待 ChatGPT 独立审查并等待 Human 最终接受；在此之前不得继续研发或启动下一任务。"
+  ],
+  "open_decision_ids": [],
+  "next_action": "将 P1-1 固定 commit cc4c94fbd723c61445b49fbf9783c5ca48ac7157 及交付证据提交给 ChatGPT 独立审查；等待审查结果和 Human 最终接受，之后才可继续 G1。",
+  "last_change": {
+    "at": "2026-12-17T12:14:00.358Z",
+    "by": "agent",
+    "source": "2026-12-17 MAICut-20261217-02 授权：依据可验证 GitHub/Git 历史与 Human 决策恢复正式项目记忆；读取 cc4c94f 与 db5612c 提交证据，未将 Harness 自测升格为 GPT 审查/Human 接受",
+    "evidence_refs": [
+      "git:cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "git:db5612c471315613a5d74a585605f70d90f8c7f6",
+      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-FULL-BASELINE-20261217/00-REPORT.md"
+    ]
+  },
+  "next_node": "G1-M2"
+}

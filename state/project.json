@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "updated_at": "2026-12-17T12:13:45.406Z",
+  "created_at": "2026-12-17T12:13:45.406Z",
+  "id": "maicut",
+  "name": "MAICut",
+  "repo": "liguanglong11/MAICut",
+  "default_branch": "main",
+  "description": "MAICut — 实际批量视频生产项目。Project Workbench 正式记忆于 2026-12-17 在 Human 授权（MAICut-20261217-02）下，根据可验证 GitHub 历史/交付证据与 Human 决策重建；原 state/project.json 与历史 Handoff 均未找到，历史 Workbench 审查或接受不可恢复。重建时间不等于项目创建时间。"
+}

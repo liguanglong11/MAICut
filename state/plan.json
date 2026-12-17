@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "updated_at": "2026-12-17T12:13:53.987Z",
+  "objective": "完成 MAICut 的 G1 Production Safety（当前为 P1-1 Render Job 持久化失败安全边界），通过 ChatGPT 独立审查与 Human 最终接受后，以 Project Workbench 为唯一交接机制继续研发，最终服务于实际批量视频生产。",
+  "phases": [
+    {
+      "id": "G1",
+      "title": "G1 — Production Safety（当前阶段）"
+    },
+    {
+      "id": "BATCH-PROD",
+      "title": "实际批量视频生产（后续，未授权启动）"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "G1-M1",
+      "title": "G1 完整源码基线与既有生产安全修复（be24 → db5612）",
+      "phase": "G1",
+      "status": "planned"
+    },
+    {
+      "id": "G1-M2",
+      "title": "P1-1 持久化失败安全边界：ChatGPT 独立审查与 Human 最终接受",
+      "phase": "G1",
+      "status": "planned"
+    },
+    {
+      "id": "G1-M3",
+      "title": "P1-1 通过后的下一授权 G1 工作（尚未授权）",
+      "phase": "G1",
+      "status": "deferred"
+    },
+    {
+      "id": "BATCH-M1",
+      "title": "实际批量视频生产验证与交付",
+      "phase": "BATCH-PROD",
+      "status": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "G1-T1",
+      "title": "G1 完整源码基线与生产安全修复（Harness 已实施并自测）",
+      "milestone": "G1-M1",
+      "status": "planned",
+      "acceptance": "完整 master 基线 db5612… 的 11 个源码/测试修复与相关证据均已提交；详见 evidence"
+    },
+    {
+      "id": "G1-T2",
+      "title": "P1-1 Render Job 持久化失败安全边界（Harness 已实施并自测，待 ChatGPT 独立审查与 Human 最终接受）",
+      "milestone": "G1-M2",
+      "status": "planned",
+      "acceptance": "P1-1 代码/测试/证据经 ChatGPT 独立审查；Human 最终接受由 Human 自行记录"
+    },
+    {
+      "id": "G1-T3",
+      "title": "P1-1 通过后的下一授权 G1 工作",
+      "milestone": "G1-M3",
+      "status": "deferred",
+      "depends_on": [
+        "G1-T2"
+      ]
+    },
+    {
+      "id": "BATCH-T1",
+      "title": "实际批量视频生产推进与验证",
+      "milestone": "BATCH-M1",
+      "status": "deferred",
+      "depends_on": [
+        "G1-T3"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "旧交付体系正式废止：Pake CLI、PicGo、自建旧连接机制不得重新启用，不再为旧交付方案安排研究、开发或修复。",
+    "不得擅自修改 main、merge、创建 PR 或 tag。",
+    "恢复完成并通过校验前不得恢复正常研发；P1-1 未完成 ChatGPT 独立审查与 Human 最终接受前，不得启动后续任务。",
+    "不以架构文档和测试数量代替实际批量视频生产的产品进度。"
+  ],
+  "last_change": {
+    "at": "2026-12-17T12:13:53.987Z",
+    "by": "agent",
+    "source": "Human 授权决策 MAICut-20261217-02 与 GitHub/Git 可验证历史，重建 MAICut 初始 plan (2026-12-17)",
+    "evidence_refs": [
+      "Human 2026-12-17 MAICut-20261217-02 authorization",
+      "git:db5612c471315613a5d74a585605f70d90f8c7f6",
+      "git:cc4c94fbd723c61445b49fbf9783c5ca48ac7157"
+    ]
+  }
+}
