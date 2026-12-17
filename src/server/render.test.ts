@@ -472,4 +472,136 @@ describe('render job persistence', () => {
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(runnerCalls).toBe(1);
   });
+
+  it('24. runChild callback exception kills the detached child and its descendant process group', async () => {
+    const e = setupEnv();
+    const r = await loadRender();
+    const pidFile = join(e.root, 'tree-pids.json');
+    const script = join(e.root, 'tree.mjs');
+    writeFileSync(script, [
+      "import { spawn } from 'node:child_process';",
+      "import { writeFileSync } from 'node:fs';",
+      "const descendant = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });",
+      "writeFileSync(process.env.MAICUT_TEST_PIDFILE, JSON.stringify({ parent: process.pid, descendant: descendant.pid }));",
+      "console.log('TRIGGER');",
+      "setInterval(() => {}, 1000);",
+    ].join('\n') + '\n');
+    process.env.MAICUT_TEST_PIDFILE = pidFile;
+    let pids: { parent: number; descendant: number } | undefined;
+    try {
+      await expect(r.runChild([script], (line) => {
+        if (line.includes('TRIGGER')) throw new Error('persist callback boom');
+      })).rejects.toThrow('persist callback boom');
+      const saved = JSON.parse(readFileSync(pidFile, 'utf8')) as { parent: number; descendant: number };
+      pids = saved;
+      const alive = (pid: number) => {
+        try { process.kill(pid, 0); return true; } catch (err: any) { return err.code !== 'ESRCH'; }
+      };
+      for (let i = 0; i < 200 && (alive(saved.parent) || alive(saved.descendant)); i++) {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      expect(alive(saved.parent)).toBe(false);
+      expect(alive(saved.descendant)).toBe(false);
+    } finally {
+      if (pids) {
+        for (const pid of [pids.parent, pids.descendant]) {
+          try { process.kill(pid, 'SIGKILL'); } catch { /* ignore */ }
+        }
+      }
+      delete process.env.MAICUT_TEST_PIDFILE;
+    }
+  });
+
+  it('25. final completion save failure removes the unregistered final and skips archive; restart recovers failed', async () => {
+    const e = setupEnv();
+    delete process.env.RENDER_DISABLED;
+    const r = await loadRender();
+    let writeCalls = 0;
+    r.__setStateWriteFsForTests({
+      writeFileSync: ((file: any, data: any) => {
+        writeCalls += 1;
+        if (writeCalls === 3) throw Object.assign(new Error('EIO: final completion save failed'), { code: 'EIO' });
+        return writeFileSync(file, data);
+      }) as any,
+    });
+    r.__setRunChildForTests((async (args: string[]) => {
+      writeFileSync(args[args.indexOf('--out') + 1], 'FINAL-MP4');
+    }) as any);
+    r.enqueueRender('doc_final', 1, {});
+    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    expect(writeCalls).toBe(3);
+    expect(r.__getRenderRuntimeForTests().running).toBe(false);
+    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
+    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(false);
+    expect(existsSync(e.out)).toBe(false);
+    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].status).toBe('rendering');
+    vi.resetModules();
+    const r2 = await loadRender();
+    expect(r2.getJob('job_1')?.status).toBe('failed');
+    expect(r2.getJob('job_1')?.recoveryNeeded).toBe(true);
+    expect(r2.getJob('job_1')?.output).toBeNull();
+  });
+
+  it('26. optional archive failure after persisted completion leaves job done with published null', async () => {
+    const e = setupEnv();
+    const archiveBlocker = join(e.root, 'archive-blocker');
+    writeFileSync(archiveBlocker, 'not a directory');
+    process.env.MAICUT_OUTPUT_DIR = archiveBlocker;
+    delete process.env.RENDER_DISABLED;
+    const r = await loadRender();
+    r.__setRunChildForTests((async (args: string[]) => {
+      writeFileSync(args[args.indexOf('--out') + 1], 'ARCHIVE-FAIL-MP4');
+    }) as any);
+    const job = r.enqueueRender('doc_archive_fail', 1, {});
+    for (let i = 0; i < 100 && r.getJob(job.id)?.status !== 'done'; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    const done = r.getJob(job.id)!;
+    expect(done.status).toBe('done');
+    expect(done.published).toBeNull();
+    expect(done.output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
+    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
+    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].published).toBeNull();
+    vi.resetModules();
+    const r2 = await loadRender();
+    expect(r2.getJob('job_1')?.status).toBe('done');
+    expect(r2.getJob('job_1')?.published).toBeNull();
+    expect(r2.getJob('job_1')?.recoveryNeeded).toBeUndefined();
+  });
+
+  it('27. post-archive publication save failure keeps the already-persisted done output', async () => {
+    const e = setupEnv();
+    delete process.env.RENDER_DISABLED;
+    const r = await loadRender();
+    let writeCalls = 0;
+    r.__setStateWriteFsForTests({
+      writeFileSync: ((file: any, data: any) => {
+        writeCalls += 1;
+        if (writeCalls === 4) throw Object.assign(new Error('EIO: publication save failed'), { code: 'EIO' });
+        return writeFileSync(file, data);
+      }) as any,
+    });
+    r.__setRunChildForTests((async (args: string[]) => {
+      writeFileSync(args[args.indexOf('--out') + 1], 'PUBLICATION-SAVE-MP4');
+    }) as any);
+    r.enqueueRender('doc_publication', 1, {});
+    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    expect(writeCalls).toBe(4);
+    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
+    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
+    expect(readdirSync(e.out)).toHaveLength(1);
+    const disk = JSON.parse(readFileSync(e.stateFile, 'utf8'));
+    expect(disk.jobs[0].status).toBe('done');
+    expect(disk.jobs[0].output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
+    expect(disk.jobs[0].published).toBeUndefined();
+    vi.resetModules();
+    const r2 = await loadRender();
+    expect(r2.getJob('job_1')?.status).toBe('done');
+    expect(r2.getJob('job_1')?.output?.file).toBe(join(e.jobs, 'job_1.mp4'));
+    expect(r2.getJob('job_1')?.published).toBeUndefined();
+  });
 });

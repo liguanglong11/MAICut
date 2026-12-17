@@ -304,17 +304,21 @@ export function cancelJob(id: string): boolean {
     job.status = 'canceled';
     job.canceled = true;
     job.error = '已取消（渲染中）';
-    // 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
-    try {
-      if (runningChild.pid) process.kill(-runningChild.pid, 'SIGKILL');
-      else runningChild.kill('SIGKILL');
-    } catch {
-      try { runningChild.kill('SIGKILL'); } catch { /* ignore */ }
-    }
+    killRenderProcessGroup(runningChild);
     saveJobs();
     return true;
   }
   return false;
+}
+
+// 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
+function killRenderProcessGroup(child: import('node:child_process').ChildProcess): void {
+  try {
+    if (child.pid) process.kill(-child.pid, 'SIGKILL');
+    else child.kill('SIGKILL');
+  } catch {
+    try { child.kill('SIGKILL'); } catch { /* ignore */ }
+  }
 }
 
 async function pump() {
@@ -327,6 +331,8 @@ async function pump() {
   const job = jobs.get(id);
   let outFile = '';
   let tempOutFile = '';
+  let finalCommitted = false;
+  let completionPersisted = false;
   try {
     if (!job) throw new Error(`队列任务不存在: ${id}`);
     ensureLoaded();
@@ -387,6 +393,7 @@ async function pump() {
     if (statSync(tempOutFile).size === 0) throw new Error('渲染临时输出为空');
     // Commit only the completed temp file. Never overwrite a pre-existing final output.
     commitRenderedOutput(tempOutFile, outFile);
+    finalCommitted = true;
     job.stages[0].state = 'done';
     job.stages[1].state = 'done';
     if (job.stages[2].state !== 'failed') job.stages[2].state = 'done';
@@ -394,10 +401,17 @@ async function pump() {
     job.status = 'done';
     job.progress = 1;
     job.output = { file: outFile };
-    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
     job.doneAt = new Date().toISOString();
+    // 完成态必须先持久化；归档是可选的后续副作用，不能先于权威 job 状态发生。
+    saveJobs();
+    completionPersisted = true;
+    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
     saveJobs();
   } catch (e: any) {
+    if (finalCommitted && !completionPersisted) {
+      // 完成态没有落盘；删除本次刚提交、尚未被权威状态登记的 final，避免孤儿产物。
+      try { rmSync(outFile, { force: true }); } catch { /* ignore */ }
+    }
     if (stateLoadError) {
       // State is no longer trustworthy. Never persist guessed success/failure or run more jobs.
       if (tempOutFile) { try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ } }
@@ -441,7 +455,7 @@ export function runChild(args: string[], onLine: (line: string) => void): Promis
     };
     const fail = (e: any) => {
       if (settled) return;
-      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+      killRenderProcessGroup(child);
       settle(rejectP, e);
     };
     const timer = setTimeout(() => fail(new Error('渲染超时（30 分钟）')), 30 * 60 * 1000);

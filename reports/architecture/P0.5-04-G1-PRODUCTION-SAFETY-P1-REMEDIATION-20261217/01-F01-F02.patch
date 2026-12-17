@@ -1,0 +1,221 @@
+diff --git a/src/server/render.test.ts b/src/server/render.test.ts
+index 2292de4..c9a875e 100644
+--- a/src/server/render.test.ts
++++ b/src/server/render.test.ts
+@@ -472,4 +472,136 @@ describe('render job persistence', () => {
+     await new Promise((resolve) => setTimeout(resolve, 20));
+     expect(runnerCalls).toBe(1);
+   });
++
++  it('24. runChild callback exception kills the detached child and its descendant process group', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const pidFile = join(e.root, 'tree-pids.json');
++    const script = join(e.root, 'tree.mjs');
++    writeFileSync(script, [
++      "import { spawn } from 'node:child_process';",
++      "import { writeFileSync } from 'node:fs';",
++      "const descendant = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });",
++      "writeFileSync(process.env.MAICUT_TEST_PIDFILE, JSON.stringify({ parent: process.pid, descendant: descendant.pid }));",
++      "console.log('TRIGGER');",
++      "setInterval(() => {}, 1000);",
++    ].join('\n') + '\n');
++    process.env.MAICUT_TEST_PIDFILE = pidFile;
++    let pids: { parent: number; descendant: number } | undefined;
++    try {
++      await expect(r.runChild([script], (line) => {
++        if (line.includes('TRIGGER')) throw new Error('persist callback boom');
++      })).rejects.toThrow('persist callback boom');
++      const saved = JSON.parse(readFileSync(pidFile, 'utf8')) as { parent: number; descendant: number };
++      pids = saved;
++      const alive = (pid: number) => {
++        try { process.kill(pid, 0); return true; } catch (err: any) { return err.code !== 'ESRCH'; }
++      };
++      for (let i = 0; i < 200 && (alive(saved.parent) || alive(saved.descendant)); i++) {
++        await new Promise((resolve) => setTimeout(resolve, 25));
++      }
++      expect(alive(saved.parent)).toBe(false);
++      expect(alive(saved.descendant)).toBe(false);
++    } finally {
++      if (pids) {
++        for (const pid of [pids.parent, pids.descendant]) {
++          try { process.kill(pid, 'SIGKILL'); } catch { /* ignore */ }
++        }
++      }
++      delete process.env.MAICUT_TEST_PIDFILE;
++    }
++  });
++
++  it('25. final completion save failure removes the unregistered final and skips archive; restart recovers failed', async () => {
++    const e = setupEnv();
++    delete process.env.RENDER_DISABLED;
++    const r = await loadRender();
++    let writeCalls = 0;
++    r.__setStateWriteFsForTests({
++      writeFileSync: ((file: any, data: any) => {
++        writeCalls += 1;
++        if (writeCalls === 3) throw Object.assign(new Error('EIO: final completion save failed'), { code: 'EIO' });
++        return writeFileSync(file, data);
++      }) as any,
++    });
++    r.__setRunChildForTests((async (args: string[]) => {
++      writeFileSync(args[args.indexOf('--out') + 1], 'FINAL-MP4');
++    }) as any);
++    r.enqueueRender('doc_final', 1, {});
++    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++    }
++    expect(writeCalls).toBe(3);
++    expect(r.__getRenderRuntimeForTests().running).toBe(false);
++    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(false);
++    expect(existsSync(e.out)).toBe(false);
++    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].status).toBe('rendering');
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob('job_1')?.status).toBe('failed');
++    expect(r2.getJob('job_1')?.recoveryNeeded).toBe(true);
++    expect(r2.getJob('job_1')?.output).toBeNull();
++  });
++
++  it('26. optional archive failure after persisted completion leaves job done with published null', async () => {
++    const e = setupEnv();
++    const archiveBlocker = join(e.root, 'archive-blocker');
++    writeFileSync(archiveBlocker, 'not a directory');
++    process.env.MAICUT_OUTPUT_DIR = archiveBlocker;
++    delete process.env.RENDER_DISABLED;
++    const r = await loadRender();
++    r.__setRunChildForTests((async (args: string[]) => {
++      writeFileSync(args[args.indexOf('--out') + 1], 'ARCHIVE-FAIL-MP4');
++    }) as any);
++    const job = r.enqueueRender('doc_archive_fail', 1, {});
++    for (let i = 0; i < 100 && r.getJob(job.id)?.status !== 'done'; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++    }
++    const done = r.getJob(job.id)!;
++    expect(done.status).toBe('done');
++    expect(done.published).toBeNull();
++    expect(done.output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
++    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].published).toBeNull();
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob('job_1')?.status).toBe('done');
++    expect(r2.getJob('job_1')?.published).toBeNull();
++    expect(r2.getJob('job_1')?.recoveryNeeded).toBeUndefined();
++  });
++
++  it('27. post-archive publication save failure keeps the already-persisted done output', async () => {
++    const e = setupEnv();
++    delete process.env.RENDER_DISABLED;
++    const r = await loadRender();
++    let writeCalls = 0;
++    r.__setStateWriteFsForTests({
++      writeFileSync: ((file: any, data: any) => {
++        writeCalls += 1;
++        if (writeCalls === 4) throw Object.assign(new Error('EIO: publication save failed'), { code: 'EIO' });
++        return writeFileSync(file, data);
++      }) as any,
++    });
++    r.__setRunChildForTests((async (args: string[]) => {
++      writeFileSync(args[args.indexOf('--out') + 1], 'PUBLICATION-SAVE-MP4');
++    }) as any);
++    r.enqueueRender('doc_publication', 1, {});
++    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++    }
++    expect(writeCalls).toBe(4);
++    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
++    expect(readdirSync(e.out)).toHaveLength(1);
++    const disk = JSON.parse(readFileSync(e.stateFile, 'utf8'));
++    expect(disk.jobs[0].status).toBe('done');
++    expect(disk.jobs[0].output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
++    expect(disk.jobs[0].published).toBeUndefined();
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob('job_1')?.status).toBe('done');
++    expect(r2.getJob('job_1')?.output?.file).toBe(join(e.jobs, 'job_1.mp4'));
++    expect(r2.getJob('job_1')?.published).toBeUndefined();
++  });
+ });
+diff --git a/src/server/render.ts b/src/server/render.ts
+index 3281557..f39259d 100644
+--- a/src/server/render.ts
++++ b/src/server/render.ts
+@@ -304,19 +304,23 @@ export function cancelJob(id: string): boolean {
+     job.status = 'canceled';
+     job.canceled = true;
+     job.error = '已取消（渲染中）';
+-    // 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
+-    try {
+-      if (runningChild.pid) process.kill(-runningChild.pid, 'SIGKILL');
+-      else runningChild.kill('SIGKILL');
+-    } catch {
+-      try { runningChild.kill('SIGKILL'); } catch { /* ignore */ }
+-    }
++    killRenderProcessGroup(runningChild);
+     saveJobs();
+     return true;
+   }
+   return false;
+ }
+ 
++// 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
++function killRenderProcessGroup(child: import('node:child_process').ChildProcess): void {
++  try {
++    if (child.pid) process.kill(-child.pid, 'SIGKILL');
++    else child.kill('SIGKILL');
++  } catch {
++    try { child.kill('SIGKILL'); } catch { /* ignore */ }
++  }
++}
++
+ async function pump() {
+   if (running || stateLoadError) return;
+   const item = queue.shift();
+@@ -327,6 +331,8 @@ async function pump() {
+   const job = jobs.get(id);
+   let outFile = '';
+   let tempOutFile = '';
++  let finalCommitted = false;
++  let completionPersisted = false;
+   try {
+     if (!job) throw new Error(`队列任务不存在: ${id}`);
+     ensureLoaded();
+@@ -387,6 +393,7 @@ async function pump() {
+     if (statSync(tempOutFile).size === 0) throw new Error('渲染临时输出为空');
+     // Commit only the completed temp file. Never overwrite a pre-existing final output.
+     commitRenderedOutput(tempOutFile, outFile);
++    finalCommitted = true;
+     job.stages[0].state = 'done';
+     job.stages[1].state = 'done';
+     if (job.stages[2].state !== 'failed') job.stages[2].state = 'done';
+@@ -394,10 +401,17 @@ async function pump() {
+     job.status = 'done';
+     job.progress = 1;
+     job.output = { file: outFile };
+-    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
+     job.doneAt = new Date().toISOString();
++    // 完成态必须先持久化；归档是可选的后续副作用，不能先于权威 job 状态发生。
++    saveJobs();
++    completionPersisted = true;
++    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
+     saveJobs();
+   } catch (e: any) {
++    if (finalCommitted && !completionPersisted) {
++      // 完成态没有落盘；删除本次刚提交、尚未被权威状态登记的 final，避免孤儿产物。
++      try { rmSync(outFile, { force: true }); } catch { /* ignore */ }
++    }
+     if (stateLoadError) {
+       // State is no longer trustworthy. Never persist guessed success/failure or run more jobs.
+       if (tempOutFile) { try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ } }
+@@ -441,7 +455,7 @@ export function runChild(args: string[], onLine: (line: string) => void): Promis
+     };
+     const fail = (e: any) => {
+       if (settled) return;
+-      try { child.kill('SIGKILL'); } catch { /* ignore */ }
++      killRenderProcessGroup(child);
+       settle(rejectP, e);
+     };
+     const timer = setTimeout(() => fail(new Error('渲染超时（30 分钟）')), 30 * 60 * 1000);
