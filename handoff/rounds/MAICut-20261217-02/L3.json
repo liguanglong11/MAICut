@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261217-02",
+  "project_id": "maicut",
+  "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+  "base_commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+  "generated_at": "2026-12-17T12:15:12.392Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff cc4c94fbd723c61445b49fbf9783c5ca48ac7157..caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+      "file": "handoff/rounds/MAICut-20261217-02/evidence/diff.patch",
+      "bytes": 11841,
+      "lines": 215,
+      "sha256": "57b782bcc7a40bcc1ab90efbc2fb1faad34f4573ef640c1887bd29c5abfe78bd"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261217-02/evidence/git-log.txt",
+      "bytes": 86,
+      "lines": 1,
+      "sha256": "3626661ba41726960dcc0317f2db9f9ef74322bbe9bd6501f9bffbf2b754c3a7"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+      "bytes": 4055,
+      "lines": 76,
+      "sha256": "f6db603e40c209f18c2467a8312e62bbb357b028b189aed0a17922baf6f11b81"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "state/decisions.jsonl",
+      "path": "state/decisions.jsonl",
+      "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+      "bytes": 3072,
+      "lines": 9,
+      "sha256": "c7872aba78390cb752a7bbc9f253a96b5e824e1ccb52ad0c57840c4a8725699c"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "state/findings.jsonl",
+      "path": "state/findings.jsonl",
+      "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "state/plan.json",
+      "path": "state/plan.json",
+      "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+      "bytes": 3215,
+      "lines": 92,
+      "sha256": "3468ff7e9867882e449b7b61356c650f814644a5196d5dcbb59ed435a60c3763"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "state/project.json",
+      "path": "state/project.json",
+      "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+      "bytes": 599,
+      "lines": 11,
+      "sha256": "fa7bbd516f273b11230f4a0a53c2a8657144aaa2cd165651e544dfb69b6cc215"
+    },
+    {
+      "id": "EV-008",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261217-02/evidence/checks.txt",
+      "bytes": 588,
+      "lines": 1,
+      "sha256": "d56d5d98ae76459ab173ad770a5258b6fdcfeb4ad9355d9633ae3d1224738e0c"
+    }
+  ]
+}

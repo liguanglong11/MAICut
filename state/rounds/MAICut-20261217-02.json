@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261217-02",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-17T12:15:12.392Z",
+  "task": {
+    "task_id": "MAICut-20261217-02",
+    "title": "MAICut Project Workbench 正式项目记忆重建与状态校验（MAICut-20261217-02）；只恢复 state，不改产品代码。",
+    "text_path": "state/tasks/MAICut-20261217-02.md",
+    "text_sha256": "ecafc99b7b48622b7ce04889114db104d31044ca16443aa60cc12aa8c0d2cd55"
+  },
+  "commit": "caa46e4e2c4b4193a2c450141c8b5964f4b98969",
+  "base_commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+  "branch": "workbench-maicut-20261217-02-memory-restore",
+  "changed_files": [
+    {
+      "path": "state/current.json",
+      "status": "added",
+      "lines": 76,
+      "bytes": 4055,
+      "sha256": "f6db603e40c209f18c2467a8312e62bbb357b028b189aed0a17922baf6f11b81"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "added",
+      "lines": 9,
+      "bytes": 3072,
+      "sha256": "c7872aba78390cb752a7bbc9f253a96b5e824e1ccb52ad0c57840c4a8725699c"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "state/plan.json",
+      "status": "added",
+      "lines": 92,
+      "bytes": 3215,
+      "sha256": "3468ff7e9867882e449b7b61356c650f814644a5196d5dcbb59ed435a60c3763"
+    },
+    {
+      "path": "state/project.json",
+      "status": "added",
+      "lines": 11,
+      "bytes": 599,
+      "sha256": "fa7bbd516f273b11230f4a0a53c2a8657144aaa2cd165651e544dfb69b6cc215"
+    }
+  ],
+  "plan_changes": [
+    "从无历史 memory 的初始状态重建 G1 计划/现状；加入 Human 确认的 out_of_scope：旧交付体系废止、禁止擅改 main/PR/tag、验证前不得恢复研发、产品进度优先"
+  ],
+  "question": "请独立审查本轮 MAICut Project Workbench 正式项目记忆重建（不重新做 P1-1 代码审查本身）。请核对：1) state/project.json、plan.json、current.json、decisions.jsonl 是否来源于可验证 GitHub/Git 历史与 Human 已确认决策；2) 是否没有伪造历史 Handoff、Review、Human Acceptance 或 Findings；3) 是否严格区分 Harness 已实施 / Harness 自测通过 / GPT 独立审查 / Human 接受 / 正式启用；4) P1-1 当前状态是否被正确写为已实施+自测但待独立审查与 Human 接受；5) main merge-base 不存在时以显式 previous HEAD 为 base 的披露是否充分；6) 是否具备恢复正式研发条件。请给 PASS / PASS_WITH_FINDINGS / FAIL 及逐条 findings。",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261217-02/L1.md",
+    "L2": "handoff/rounds/MAICut-20261217-02/L2.md",
+    "L3": "handoff/rounds/MAICut-20261217-02/L3.json"
+  },
+  "report_sha256": {
+    "L1": "955c57eca0ea16f91e4ca8bbc2621f4a1b64ea67290f667448c461c2c4ed441a",
+    "L2": "2d9418063f286903d7b266cec6b39c16fe1eb33aa8ea9c7c8ccc3ff854b45640",
+    "L3": "19b3b5d0327c9241cc500bd02ad50b8cf61a257ef070a83cef3a9c259b7f81cd"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261217-02/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-17T12:15:16.891Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:2ba7d3dbe7e8dc01cae28e5548eff1ef25a3a36b",
+        "report_hash:331027f1f344260a992fc4d7deac7de1e731c7cd264eb3847c852d9d48a495f7"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "2ba7d3dbe7e8dc01cae28e5548eff1ef25a3a36b",
+    "published_at": "2026-12-17T12:15:16.891Z",
+    "verified": true,
+    "files_verified": 11,
+    "report_sha256": {
+      "L1": "955c57eca0ea16f91e4ca8bbc2621f4a1b64ea67290f667448c461c2c4ed441a",
+      "L2": "2d9418063f286903d7b266cec6b39c16fe1eb33aa8ea9c7c8ccc3ff854b45640",
+      "L3": "19b3b5d0327c9241cc500bd02ad50b8cf61a257ef070a83cef3a9c259b7f81cd"
+    },
+    "report_hash": "331027f1f344260a992fc4d7deac7de1e731c7cd264eb3847c852d9d48a495f7",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261217-02/handoff.md",
+    "branch_created": true
+  },
+  "reviews": [],
+  "human_acceptance": null
+}
