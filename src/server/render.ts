@@ -151,14 +151,15 @@ function ensureLoaded(): void {
 function saveJobs(): void {
   if (stateLoadError) throw new JobStateError(stateLoadError);
   const file = jobStateFile();
-  mkdirSync(dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.${randomUUID()}.tmp`;
   try {
-    writeFileSync(tmp, JSON.stringify({ version: 1, nextSeq: seq + 1, jobs: [...jobs.values()] } satisfies PersistedJobs, null, 2));
-    renameSync(tmp, file);
-  } catch (e) {
+    mkdirSync(dirname(file), { recursive: true });
+    stateWriteFs.writeFileSync(tmp, JSON.stringify({ version: 1, nextSeq: seq + 1, jobs: [...jobs.values()] } satisfies PersistedJobs, null, 2));
+    stateWriteFs.renameSync(tmp, file);
+  } catch (e: any) {
     try { rmSync(tmp, { force: true }); } catch { /* ignore */ }
-    throw e;
+    stateLoadError = `任务状态持久化失败：无法写入 ${file}（${String(e?.message ?? e)}）。已停止 Job 操作，请检查文件系统后重启`;
+    throw new JobStateError(stateLoadError);
   }
 }
 
@@ -175,6 +176,21 @@ type CommitFs = {
   rmSync: typeof rmSync;
   existsSync: typeof existsSync;
 };
+
+
+/** Test-only state write/rename fault injection; production uses node:fs. */
+type StateWriteFs = { writeFileSync: typeof writeFileSync; renameSync: typeof renameSync };
+let stateWriteFs: StateWriteFs = { writeFileSync, renameSync };
+/** Test-only state write/rename fault injection; call with {} to restore defaults. */
+export function __setStateWriteFsForTests(overrides: Partial<StateWriteFs> = {}): void {
+  stateWriteFs = { writeFileSync, renameSync, ...overrides };
+}
+/** Test-only runtime snapshot for asserting finally-reset behavior. */
+export function __getRenderRuntimeForTests() { return { running, queueLength: queue.length, stateLoadError }; }
+
+let runChildOverride: typeof runChild | null = null;
+/** Test-only runner injection for pump tests. */
+export function __setRunChildForTests(fn: typeof runChild | null = null): void { runChildOverride = fn; }
 
 /** Atomically expose a completed render under its final name without ever overwriting a file. */
 export function commitRenderedOutput(tempOutFile: string, outFile: string, fsOps: Partial<CommitFs> = {}): void {
@@ -220,6 +236,7 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
   ensureLoaded();
   mkdirSync(jobsDir(), { recursive: true });
   const disabled = process.env.RENDER_DISABLED === '1';
+  const previousSeq = seq;
   const id = nextJobId();
   const job: RenderJob = {
     id,
@@ -238,30 +255,35 @@ export function enqueueRender(docId: string, version: number, doc: unknown, opts
     createdAt: new Date().toISOString(),
     renderOptions: { ...(opts.voDir !== undefined ? { voDir: opts.voDir } : {}), ...(opts.withoutCaptions !== undefined ? { withoutCaptions: opts.withoutCaptions } : {}), ...(opts.scale !== undefined ? { scale: opts.scale } : {}) },
   };
-  jobs.set(id, job);
-  saveJobs();
-
-  if (disabled) {
-    job.stages[0].state = 'pending';
-    job.stages[0].detail = 'RENDER_DISABLED=1（测试模式，不真渲）';
-    saveJobs();
-    return job;
-  }
   const docPath = join(jobsDir(), `${id}.json`);
+  let docCreated = false;
   try {
-    writeFileSync(docPath, JSON.stringify(doc, null, 2), { flag: 'wx' });
+    if (!disabled) {
+      writeFileSync(docPath, JSON.stringify(doc, null, 2), { flag: 'wx' });
+      docCreated = true;
+    }
+    if (disabled) {
+      job.stages[0].state = 'pending';
+      job.stages[0].detail = 'RENDER_DISABLED=1（测试模式，不真渲）';
+    }
+    jobs.set(id, job);
+    if (!disabled) {
+      /** HUD 只在 Film 合成层存在；ShotClip 不含 HUD。启用 HUD 的项目必须整片渲染。 */
+      const film = !!(doc as any)?.project?.hud?.on;
+      queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film, filmDoc: doc, priority: opts.priority ?? 0, order: seq });
+      queue.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0) || (a.order ?? 0) - (b.order ?? 0));
+    }
+    saveJobs();
+    if (!disabled) void pump();
+    return job;
   } catch (e) {
     jobs.delete(id);
-    saveJobs();
+    seq = previousSeq;
+    const qi = queue.findIndex((x) => x.id === id);
+    if (qi >= 0) queue.splice(qi, 1);
+    if (docCreated) { try { rmSync(docPath, { force: true }); } catch { /* ignore */ } }
     throw e;
   }
-  /** HUD 只在 Film 合成层存在；ShotClip 不含 HUD。启用 HUD 的项目必须整片渲染。 */
-  const film = !!(doc as any)?.project?.hud?.on;
-  queue.push({ id, docPath, voDir: opts.voDir, withoutCaptions: !!(opts as any).withoutCaptions, scale: opts.scale, film, filmDoc: doc, priority: opts.priority ?? 0, order: seq });
-  queue.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0) || (a.order ?? 0) - (b.order ?? 0));
-  saveJobs();
-  void pump();
-  return job;
 }
 
 export function cancelJob(id: string): boolean {
@@ -296,32 +318,36 @@ export function cancelJob(id: string): boolean {
 }
 
 async function pump() {
-  if (running) return;
+  if (running || stateLoadError) return;
   const item = queue.shift();
   if (!item) return;
-  ensureLoaded();
   running = true;
   currentJobId = item.id;
   const { id, docPath, voDir, withoutCaptions, scale, film, filmDoc } = item;
-  const job = jobs.get(id)!;
-  job.status = 'rendering';
-  job.startedAt = new Date().toISOString();
-  job.stages[0].state = 'running';
-  job.stages[0].detail = film ? '整片渲染（HUD）' : '计算指纹 / 查缓存';
-  saveJobs();
-
-  const outFile = join(jobsDir(), `${id}.mp4`);
-  const tempOutFile = join(jobsDir(), `${id}.tmp-${randomUUID()}.mp4`);
-  const args = film
-    ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', tempOutFile]
-    : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', tempOutFile, '--cache', join(ROOT, 'build/cache')];
-  if (voDir) args.push('--vo', voDir);
-  if (withoutCaptions) args.push('--no-captions');
-  if (scale && scale !== 1) args.push('--scale', String(scale));
-
+  const job = jobs.get(id);
+  let outFile = '';
+  let tempOutFile = '';
   try {
+    if (!job) throw new Error(`队列任务不存在: ${id}`);
+    ensureLoaded();
+    job.status = 'rendering';
+    job.startedAt = new Date().toISOString();
+    job.stages[0].state = 'running';
+    job.stages[0].detail = film ? '整片渲染（HUD）' : '计算指纹 / 查缓存';
+    saveJobs();
+
+    outFile = join(jobsDir(), `${id}.mp4`);
+    tempOutFile = join(jobsDir(), `${id}.tmp-${randomUUID()}.mp4`);
+    const args = film
+      ? ['remotion/scripts/render-document.ts', '--doc', docPath, '--out', tempOutFile]
+      : ['remotion/scripts/render-incremental.ts', '--doc', docPath, '--out', tempOutFile, '--cache', join(ROOT, 'build/cache')];
+    if (voDir) args.push('--vo', voDir);
+    if (withoutCaptions) args.push('--no-captions');
+    if (scale && scale !== 1) args.push('--scale', String(scale));
+
     if (existsSync(outFile)) throw new Error(`输出文件已存在，拒绝覆盖: ${outFile}`);
-    await runChild(args, (line) => {
+    const runner = runChildOverride ?? runChild;
+    await runner(args, (line) => {
       const m = line.match(/render\s+(s\d+)\s+([\d.]+)s/);
       if (m) {
         job.stages[0].detail = `渲染 ${m[1]}`;
@@ -372,51 +398,69 @@ async function pump() {
     job.doneAt = new Date().toISOString();
     saveJobs();
   } catch (e: any) {
-    try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ }
-    if (!job.canceled) {
-      job.status = 'failed';
-      job.output = null;
-      job.error = String(e?.message ?? e).slice(0, 500);
+    if (stateLoadError) {
+      // State is no longer trustworthy. Never persist guessed success/failure or run more jobs.
+      if (tempOutFile) { try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ } }
+      console.error(`[render] job ${id} stopped because job state is unavailable: ${stateLoadError}`);
+    } else {
+      try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ }
+      if (job) {
+        if (!job.canceled) {
+          job.status = 'failed';
+          job.output = null;
+          job.error = String(e?.message ?? e).slice(0, 500);
+        }
+        job.stages.forEach((s) => {
+          if (s.state === 'running' || s.state === 'pending') s.state = 'failed';
+        });
+        job.doneAt = new Date().toISOString();
+        try { saveJobs(); } catch (saveError: any) {
+          console.error(`[render] job ${id} could not persist its failure state: ${String(saveError?.message ?? saveError)}`);
+        }
+      }
     }
-    job.stages.forEach((s) => {
-      if (s.state === 'running' || s.state === 'pending') s.state = 'failed';
-    });
-    job.doneAt = new Date().toISOString();
-    saveJobs();
   } finally {
     running = false;
     currentJobId = null;
     runningChild = null;
-    if (queue.length) void pump();
+    if (queue.length && !stateLoadError) void pump();
   }
 }
 
-function runChild(args: string[], onLine: (line: string) => void): Promise<void> {
+export function runChild(args: string[], onLine: (line: string) => void): Promise<void> {
   return new Promise((resolveP, rejectP) => {
     // detached：让子进程成为独立进程组，取消时可整组杀掉
     const child = spawn(TSX, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     runningChild = child;
-    const timer = setTimeout(() => {
-      child.kill('SIGKILL');
-      rejectP(new Error('渲染超时（30 分钟）'));
-    }, 30 * 60 * 1000);
+    let settled = false;
+    const settle = (fn: (value: any) => void, value: any) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fn(value);
+    };
+    const fail = (e: any) => {
+      if (settled) return;
+      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+      settle(rejectP, e);
+    };
+    const timer = setTimeout(() => fail(new Error('渲染超时（30 分钟）')), 30 * 60 * 1000);
 
     const handle = (buf: Buffer) => {
+      if (settled) return;
       for (const line of buf.toString('utf8').split('\n')) {
-        if (line.trim()) onLine(line);
+        if (!line.trim()) continue;
+        try { onLine(line); } catch (e) { fail(e); return; }
       }
     };
     child.stdout.on('data', handle);
     child.stderr.on('data', handle);
 
-    child.on('error', (e) => {
-      clearTimeout(timer);
-      rejectP(e);
-    });
+    child.on('error', (e) => fail(e));
     child.on('close', (code) => {
-      clearTimeout(timer);
-      if (code === 0) resolveP();
-      else rejectP(new Error(`渲染子进程退出码 ${code}`));
+      if (settled) return;
+      if (code === 0) settle(resolveP, undefined);
+      else settle(rejectP, new Error(`渲染子进程退出码 ${code}`));
     });
   });
 }
