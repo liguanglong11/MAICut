@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261217-03",
+  "project_id": "maicut",
+  "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+  "base_commit": "db5612c471315613a5d74a585605f70d90f8c7f6",
+  "generated_at": "2026-12-17T12:25:56.706Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff db5612c471315613a5d74a585605f70d90f8c7f6..cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "file": "handoff/rounds/MAICut-20261217-03/evidence/diff.patch",
+      "bytes": 50619,
+      "lines": 1020,
+      "sha256": "3b9d4514f32d064ca0b29c586ce7fef68affed99721e7bdd9784c90e7035e39a"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261217-03/evidence/git-log.txt",
+      "bytes": 92,
+      "lines": 1,
+      "sha256": "005decb985667dc1901112487c128df8a3cffeed6167ff7deff3288c43e5f1ec"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "bytes": 3449,
+      "lines": 51,
+      "sha256": "0ae4a4a88c7fc83e28b1392840643d4dcb1f3395223fc84de60d7a16425aba75"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
+      "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "bytes": 22149,
+      "lines": 441,
+      "sha256": "1a5e8280c07008e2a17a42806485f345a2d59f1b905def7615a5be09a64e4036"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "src/server/render.test.ts",
+      "path": "src/server/render.test.ts",
+      "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "bytes": 21369,
+      "lines": 475,
+      "sha256": "35360ea225f3afdf86b6c26d1e6958863378f0687f1941eea36a464ff1b735a9"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "src/server/render.ts",
+      "path": "src/server/render.ts",
+      "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "bytes": 17636,
+      "lines": 466,
+      "sha256": "d28834f10b0852ff75196f987665d9ef678d88f9e5d8774218f5dac9b47bb370"
+    },
+    {
+      "id": "EV-007",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261217-03/evidence/checks.txt",
+      "bytes": 194,
+      "lines": 1,
+      "sha256": "16a94ca99aa84d2ff98e3cbe19a9d419bd084ef4932b87af117cdc3bff971016"
+    }
+  ]
+}

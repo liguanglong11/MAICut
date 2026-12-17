@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261217-03",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-17T12:25:56.706Z",
+  "task": {
+    "task_id": "G1-T2",
+    "title": "G1-T2 P1-1 Render Job 持久化失败安全边界（fixed commit cc4c94f…）独立审查对象",
+    "text_path": "state/tasks/MAICut-20261217-03.md",
+    "text_sha256": "f283ceb82d4e362bf0bd6b285702bd21aca7bdd0bba8f7c8308802369ca3a434"
+  },
+  "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+  "base_commit": "db5612c471315613a5d74a585605f70d90f8c7f6",
+  "branch": "workbench-maicut-20261217-02-memory-restore",
+  "changed_files": [
+    {
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "status": "added",
+      "lines": 51,
+      "bytes": 3449,
+      "sha256": "0ae4a4a88c7fc83e28b1392840643d4dcb1f3395223fc84de60d7a16425aba75"
+    },
+    {
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
+      "status": "added",
+      "lines": 441,
+      "bytes": 22149,
+      "sha256": "1a5e8280c07008e2a17a42806485f345a2d59f1b905def7615a5be09a64e4036"
+    },
+    {
+      "path": "src/server/render.test.ts",
+      "status": "modified",
+      "lines": 475,
+      "bytes": 21369,
+      "sha256": "35360ea225f3afdf86b6c26d1e6958863378f0687f1941eea36a464ff1b735a9"
+    },
+    {
+      "path": "src/server/render.ts",
+      "status": "modified",
+      "lines": 466,
+      "bytes": 17636,
+      "sha256": "d28834f10b0852ff75196f987665d9ef678d88f9e5d8774218f5dac9b47bb370"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请对 G1-T2 P1-1 Render Job 持久化失败安全边界做独立审查（fixed commit cc4c94f…）。确认 saveJobs fail-closed、enqueue 回滚、pump try/finally、runChild 回调异常边界、HTTP 503、恢复写回 fail-closed 与相关测试。此 round 是 P1-1 的正式审查对象；不代表 Human acceptance",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261217-03/L1.md",
+    "L2": "handoff/rounds/MAICut-20261217-03/L2.md",
+    "L3": "handoff/rounds/MAICut-20261217-03/L3.json"
+  },
+  "report_sha256": {
+    "L1": "304df3969cf506fe8dc880eb5c6a61a12694b004a1c464400dc13188bc530d5c",
+    "L2": "c6d1d2c02089d7fc08ed1c05bf42059bd7187bb049475d938dde4eb1ab9cba49",
+    "L3": "a0cd6b0243d5d948bccba5d50dd8777d6fe36c00c36173211adb167f52964a6f"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261217-03/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-17T12:25:58.818Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:4b8b242dba77f7a1cb47d2f4e9c0577442724a22",
+        "report_hash:e89caf46ead995cbf01d59c27223b3fd3f26cfd4cadc275612675a1e8ed5b59d"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "4b8b242dba77f7a1cb47d2f4e9c0577442724a22",
+    "published_at": "2026-12-17T12:25:58.818Z",
+    "verified": true,
+    "files_verified": 21,
+    "report_sha256": {
+      "L1": "304df3969cf506fe8dc880eb5c6a61a12694b004a1c464400dc13188bc530d5c",
+      "L2": "c6d1d2c02089d7fc08ed1c05bf42059bd7187bb049475d938dde4eb1ab9cba49",
+      "L3": "a0cd6b0243d5d948bccba5d50dd8777d6fe36c00c36173211adb167f52964a6f"
+    },
+    "report_hash": "e89caf46ead995cbf01d59c27223b3fd3f26cfd4cadc275612675a1e8ed5b59d",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261217-03/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [
+    {
+      "id": "R-01",
+      "status": "pending_human_confirmation",
+      "received_at": "2026-12-17T12:26:29.216Z",
+      "source": "ChatGPT G1-T2 P1-1 independent static code review — Verdict FAIL (supplied by Human 2026-12-17)",
+      "reviewed_commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+      "verdict": "FAIL",
+      "text_sha256": "6011742f7857c974d97f7016dfef370ffe71b9e43fdc02dde424bacf8a578528",
+      "text_path": "state/reviews/MAICut-20261217-03/6011742f7857c974d97f7016dfef370ffe71b9e43fdc02dde424bacf8a578528.md",
+      "finding_ids": [
+        "F-0001",
+        "F-0002"
+      ]
+    }
+  ],
+  "human_acceptance": null
+}
