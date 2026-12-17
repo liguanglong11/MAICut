@@ -97,7 +97,22 @@
     "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261217-04/handoff.md",
     "branch_created": false
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "id": "R-01",
+      "status": "pending_human_confirmation",
+      "received_at": "2026-12-17T12:37:28.946Z",
+      "source": "ChatGPT G1-T2 P1-1 remediation independent re-review — Verdict PASS (supplied by Human 2026-12-17)",
+      "reviewed_commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+      "verdict": "FAIL",
+      "text_sha256": "d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd",
+      "text_path": "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
+      "finding_ids": [
+        "F-0003",
+        "F-0004"
+      ]
+    }
+  ],
   "human_acceptance": null,
   "context_revision": "1afeb5939e2dc8e3b2119f5e574a6a6814d87fda8ce768043e2225f8d3ac251f"
 }

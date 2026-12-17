@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 3,
-  "as_of": "2026-12-17T20:35:00+08:00",
-  "updated_at": "2026-12-17T12:33:48.047Z",
+  "revision": 4,
+  "as_of": "2026-12-17T20:40:00+08:00",
+  "updated_at": "2026-12-17T12:38:36.744Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -21,13 +21,14 @@
     "G1-T2": [
       "commit cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
       "commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c",
-      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "commit 84e15ad9caee2a10c700cfe19246afdae67af5c2",
+      "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
       "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md",
       "src/server/render.ts",
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "2026-12-17 更新：P1-1 固定 commit cc4c94f… 经 GPT 独立静态审查 FAIL（round MAICut-20261217-03 / R-01；F-0001 P1、F-0002 P2，原文已保留，Review 仍为 pending_human_confirmation）。remediation commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c（parent 6acfd6e…）已实施 F-01 整组进程终止与 F-02 完成态先持久化；F-0001/F-0002 状态=addressed。验证：targeted 27/27；full 526 passed / 2 skipped；typecheck exit0；隔离 540p 真实渲染+重启 E2E 通过。等待 ChatGPT 复审与 Human 最终接受；未 closed、未晋升 CHATGPT_REVIEWED/HUMAN_ACCEPTED、未正式启用。",
+  "technical_state": "2026-12-17 复审接收：MAICut-20261217-04 的 ChatGPT 复审原文为 PASS，F-01/F-02 均 RESOLVED，No new findings（原文 SHA d2f15999… 已作为 state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md 保存）。但 Workbench 的 parseReview 因原文含上一轮 'verdict FAIL' 字样和 F-01/F-02 标签，自动把 R-01 记为 verdict=FAIL 并创建 F-0003/F-0004；两者已 withdraw 为 parser artifact。未设置 CHATGPT_REVIEWED（Human 未 confirm-review），Human 最终接受未记录，未正式启用。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；按 Human MAICut-20261217-02 授权，从可验证 GitHub/Git 证据和 Human 决策重建 plan/current。"
   ],
@@ -36,7 +37,7 @@
       "id": "R-20261217-01",
       "severity": "P1",
       "status": "open",
-      "summary": "G1-T2 P1-1：GPT 独立审查对 cc4c94f 给 FAIL（R-01: F-0001 P1, F-0002 P2）；remediation 0dc2232 已实施并自测，等待 ChatGPT 复审和 Human 最终接受。"
+      "summary": "G1-T2 P1-1：首审 cc4c94f FAIL（round03 R-01: F-0001/P1, F-0002/P2）；remediation 84e15ad 的复审原文 PASS，两 finding RESOLVED。但 Workbench 自动解析误把 round04 R-01 记为 FAIL；Human confirm-review 与最终接受未完成。"
     },
     {
       "id": "R-20261217-02",
@@ -55,22 +56,27 @@
       "severity": "P2",
       "status": "open",
       "summary": "工作区有 67 个既有 untracked 文件；本轮未 reset/clean/修改。后续任务须持续保护。"
+    },
+    {
+      "id": "R-20261217-05",
+      "severity": "P1",
+      "status": "open",
+      "summary": "Workbench parseReview 误解析：原文 PASS 被存成 round04 R-01 verdict=FAIL，并生成伪 finding F-0003/F-0004（已 withdrawn）；插件无 review 更正/撤回 API。必须由 Human/维护者决定纠正路径。"
     }
   ],
   "blockers": [
-    "G1-T2 P1-1 remediation 0dc22322368337aa6b1bc6526ccd57e3d0364a2c 等待 ChatGPT 复审并等待 Human 最终接受；在此之前不得继续研发或启动下一任务。"
+    "请勿对 MAICut-20261217-04 R-01 执行 /workbench confirm-review：该记录被 parseReview 错标为 verdict=FAIL，且含两条已 withdrawn 的伪 finding。原始 PASS 复审已正确保存；需 Human 决定官方元数据纠正方式，之后才能确认并等待 Human final acceptance。"
   ],
   "open_decision_ids": [],
-  "next_action": "将 remediation commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c（round MAICut-20261217-04）及 F-01/F-02 修复证据提交给 ChatGPT 复审；等待复审结果及 Human 最终接受，之后才可继续 G1。",
+  "next_action": "向 Human 报告 Workbench parseReview 误解析；不要确认 R-01 错记录；由 Human 决定如何更正 round04 review 元数据（无官方 review 修改 API）。原复审结论为 PASS、原两 findings RESOLVED、无新 finding；Human 最终接受仍未给予。",
   "last_change": {
-    "at": "2026-12-17T12:33:48.047Z",
+    "at": "2026-12-17T12:38:36.744Z",
     "by": "agent",
-    "source": "ChatGPT 独立审查 round MAICut-20261217-03 R-01 FAIL（F-0001 P1 / F-0002 P2）后，Harness 在 0dc2232 实施 F-01/F-02 remediation；添加测试 24–27、隔离 E2E；finding 状态 addressed。等待独立复审/Human 接受，未 claims closure/acceptance。",
+    "source": "Human supplied ChatGPT G1-T2 P1-1 remediation re-review text (Verdict PASS) 2026-12-17; workbench_handoff_receive preserved original but parseReview misclassified FAIL and created parser-artifact findings F-0003/F-0004 (withdrawn). 不确认错误记录、不冒充 CHATGPT_REVIEWED/Human acceptance。",
     "evidence_refs": [
-      "commit:0dc22322368337aa6b1bc6526ccd57e3d0364a2c",
-      "state/rounds/MAICut-20261217-03.json",
-      "state/reviews/MAICut-20261217-03/6011742f7857c974d97f7016dfef370ffe71b9e43fdc02dde424bacf8a578528.md",
-      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"
+      "review:MAICut-20261217-04:R-01",
+      "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
+      "state/findings.jsonl"
     ]
   },
   "next_node": "G1-M2"
