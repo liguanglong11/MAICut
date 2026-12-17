@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T12:25:56.706Z",
+  "round": "MAICut-20261217-03",
+  "slug": "MAICut-20261217-03",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "branch": "workbench-maicut-20261217-02-memory-restore",
+  "commit": "cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+  "base": "db5612c471315613a5d74a585605f70d90f8c7f6",
+  "question": "请对 G1-T2 P1-1 Render Job 持久化失败安全边界做独立审查（fixed commit cc4c94f…）。确认 saveJobs fail-closed、enqueue 回滚、pump try/finally、runChild 回调异常边界、HTTP 503、恢复写回 fail-closed 与相关测试。此 round 是 P1-1 的正式审查对象；不代表 Human acceptance",
+  "files": [
+    {
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "status": "added",
+      "lines": 51,
+      "bytes": 3449,
+      "sha256": "0ae4a4a88c7fc83e28b1392840643d4dcb1f3395223fc84de60d7a16425aba75",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md"
+    },
+    {
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
+      "status": "added",
+      "lines": 441,
+      "bytes": 22149,
+      "sha256": "1a5e8280c07008e2a17a42806485f345a2d59f1b905def7615a5be09a64e4036",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch"
+    },
+    {
+      "path": "src/server/render.test.ts",
+      "status": "modified",
+      "lines": 475,
+      "bytes": 21369,
+      "sha256": "35360ea225f3afdf86b6c26d1e6958863378f0687f1941eea36a464ff1b735a9",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/src/server/render.test.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/src/server/render.test.ts"
+    },
+    {
+      "path": "src/server/render.ts",
+      "status": "modified",
+      "lines": 466,
+      "bytes": 17636,
+      "sha256": "d28834f10b0852ff75196f987665d9ef678d88f9e5d8774218f5dac9b47bb370",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/src/server/render.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/cc4c94fbd723c61445b49fbf9783c5ca48ac7157/src/server/render.ts"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false
+}
