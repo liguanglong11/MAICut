@@ -1,0 +1,2 @@
+84e15ad docs(workbench): record F-01/F-02 remediation and addressed findings (MAICut-20261217-04 delivery)
+0dc2232 fix(render): terminate detached group on callback failure; persist completion before archive

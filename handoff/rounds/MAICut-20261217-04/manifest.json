@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T12:34:14.388Z",
+  "round": "MAICut-20261217-04",
+  "slug": "MAICut-20261217-04",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "mode": "delivery",
+  "branch": "review-g1-t2-p1-remediation-20261217",
+  "commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "base": "6acfd6e0c9624437c178063b292e3404144d93cf",
+  "question": "请复审 MAICut G1-T2 P1-1 review remediation（回应 round MAICut-20261217-03 R-01 FAIL）。请只按原 F-01/P1 与 F-02/P2 检查：F-01 runChild.fail 是否使用与 cancelJob 相同的 detached 进程组 kill、保留 fallback、settled guard 仅一次 settle，test24 是否真实覆盖 child+descendant 终止；F-02 是否在 publishRender 前持久化 done/output、completion save 失败是否清理刚 commit 的 final 且不归档、archive failure / post-archive publication save failure 的语义与 test25–27 是否充分且无范围扩张。请核对 targeted 27/27、full 526 pass/2 skip、typecheck0 与隔离 E2E（这些为 Harness-reported）。请给 PASS / PASS_WITH_FINDINGS / FAIL 及逐条 findings。",
+  "declared_change_count": 6,
+  "cumulative_change_count": 6,
+  "files": [
+    {
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md",
+      "status": "added",
+      "lines": 53,
+      "bytes": 3282,
+      "sha256": "d1fd76242840c2cd0214b135f6c6ae420fd486389a5ca6d2fbdb3976263c7bca",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/84e15ad9caee2a10c700cfe19246afdae67af5c2/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/84e15ad9caee2a10c700cfe19246afdae67af5c2/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"
+    },
+    {
+      "path": "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch",
+      "status": "added",
+      "lines": 221,
+      "bytes": 10103,
+      "sha256": "ee73ec8ef786978abadab856649390fad159663ab6ce5bc6af7ac61cf64b6650",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/84e15ad9caee2a10c700cfe19246afdae67af5c2/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/84e15ad9caee2a10c700cfe19246afdae67af5c2/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch"
+    },
+    {
+      "path": "src/server/render.test.ts",
+      "status": "modified",
+      "lines": 607,
+      "bytes": 27589,
+      "sha256": "03179427950cff35c32daa9e5ce28788f62c0804b571faa2409911546380b8e4",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/84e15ad9caee2a10c700cfe19246afdae67af5c2/src/server/render.test.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/84e15ad9caee2a10c700cfe19246afdae67af5c2/src/server/render.test.ts"
+    },
+    {
+      "path": "src/server/render.ts",
+      "status": "modified",
+      "lines": 480,
+      "bytes": 18201,
+      "sha256": "87ee16e9fccab4b2b7d4f0badf132eea385a7984ee90dc653371b2f5cbed86a3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/84e15ad9caee2a10c700cfe19246afdae67af5c2/src/server/render.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/84e15ad9caee2a10c700cfe19246afdae67af5c2/src/server/render.ts"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 77,
+      "bytes": 4100,
+      "sha256": "a09d31444db2b122a08d8fcf570da6c57b831b407c4e13f995d2bc75b9f861d0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/84e15ad9caee2a10c700cfe19246afdae67af5c2/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/84e15ad9caee2a10c700cfe19246afdae67af5c2/state/current.json"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "modified",
+      "lines": 2,
+      "bytes": 2875,
+      "sha256": "9cffd5363c1031355394299405c74d1860c7e81b07d8376d662a075b0b015590",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/84e15ad9caee2a10c700cfe19246afdae67af5c2/state/findings.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/84e15ad9caee2a10c700cfe19246afdae67af5c2/state/findings.jsonl"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261217-04/L1.md",
+    "L2": "handoff/rounds/MAICut-20261217-04/L2.md",
+    "L3": "handoff/rounds/MAICut-20261217-04/L3.json"
+  },
+  "report_sha256": {
+    "L1": "c0df33b0c7040681a96b527afef0f5d546e3e346133b7d5056a174eba1459f48",
+    "L2": "be0349012212e3001088bf3c77bdce2d1835820b846e5a4a7c31a5c8d998a993",
+    "L3": "26b007babf8d9be418c8a9c12f9004d849d1ba05245ee753e4698ccd9209d597"
+  }
+}

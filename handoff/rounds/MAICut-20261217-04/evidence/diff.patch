@@ -1,0 +1,595 @@
+diff --git a/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md b/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md
+new file mode 100644
+index 0000000..1c151b4
+--- /dev/null
++++ b/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md
+@@ -0,0 +1,53 @@
++# MAICut — G1-T2 P1-1 Review Remediation (F-01 / F-02)
++
++- Review round: `MAICut-20261217-03`, review `R-01`, verdict FAIL.
++- Original review text (preserved, pending Human confirmation):
++  `state/reviews/MAICut-20261217-03/6011742f7857c974d97f7016dfef370ffe71b9e43fdc02dde424bacf8a578528.md`
++- Reviewed code commit: `cc4c94fbd723c61445b49fbf9783c5ca48ac7157` (parent `db5612c471315613a5d74a585605f70d90f8c7f6`).
++- Remediation parent commit: `6acfd6e0c9624437c178063b292e3404144d93cf`.
++- Scope: F-0001 (review F-01, P1) and F-0002 (review F-02, P2) only.
++- This is a Harness remediation awaiting ChatGPT re-review and Human acceptance; it is not Human acceptance or formal enablement.
++
++## F-0001 / F-01 (P1) — terminate the detached process group on runChild failure
++
++- Added shared `killRenderProcessGroup()` at `src/server/render.ts:315`: sends `SIGKILL`
++  to `-child.pid`, with safe fallback to `child.kill('SIGKILL')` if group signaling fails.
++- `cancelJob()` and `runChild.fail()` now use the same helper. The existing settled guard is
++  unchanged; error / close / timeout paths still settle once.
++- Regression test `src/server/render.test.ts:476` (test 24) runs a real TSX child which
++  spawns a long-lived descendant, throws from the stdout onLine callback, and waits until
++  both parent and descendant are gone (ESRCH).
++
++## F-0002 / F-02 (P2) — persist completion before optional archive
++
++- Completion state (done / output / stages / doneAt) is now persisted with `saveJobs()`
++  **before** calling `publishRender()` (`src/server/render.ts:396-409`).
++- The publication result is then assigned and `saveJobs()` persists it.
++- `completionPersisted` gates cleanup: if completion persistence fails, the just-committed
++  final file is removed (`src/server/render.ts:411`), no archive has been attempted, and
++  `stateLoadError` remains latched. Restart sees the prior rendering state and recovers as
++  failed with recoveryNeeded.
++- Archive is optional: archive failure after completed-state persistence leaves `done` with
++  `published: null`. If the post-archive publication save fails, completion already
++  persisted stays `done` with its output on disk; restart remains done.
++- Regression tests 25–27 (`src/server/render.test.ts:515,547,574`) cover: final completion
++  save failure; archive failure; post-archive publication save failure.
++
++## Verification
++
++- `./node_modules/.bin/vitest run src/server/render.test.ts`: **27 passed**.
++- `npm test`: **526 passed | 2 skipped** (83 passed | 1 skipped files).
++- `npm run typecheck`: exit 0 (root + remotion).
++- `git diff --check`: exit 0.
++- Fresh APFS-isolated E2E (new temp clone; new empty data/jobs/out): 540p real render
++  job_1 done, SHA-256 `f11c03f63906c9e72bcc8f9b4cf27606117784633e0bcd25e6c42e055b34b2fb`,
++  archived; stop/restart job_1 remained done; new job_2 done, same SHA; state nextSeq=3;
++  both archive files present. Original repo `remotion/public` and tracked code outside
++  this remediation were not modified.
++
++## Files
++
++- `src/server/render.ts` (F-01 helper; F-02 ordering)
++- `src/server/render.test.ts` (tests 24–27)
++- `reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md`
++- `reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch`
+diff --git a/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch b/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch
+new file mode 100644
+index 0000000..7f38c64
+--- /dev/null
++++ b/reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/01-F01-F02.patch
+@@ -0,0 +1,221 @@
++diff --git a/src/server/render.test.ts b/src/server/render.test.ts
++index 2292de4..c9a875e 100644
++--- a/src/server/render.test.ts
+++++ b/src/server/render.test.ts
++@@ -472,4 +472,136 @@ describe('render job persistence', () => {
++     await new Promise((resolve) => setTimeout(resolve, 20));
++     expect(runnerCalls).toBe(1);
++   });
+++
+++  it('24. runChild callback exception kills the detached child and its descendant process group', async () => {
+++    const e = setupEnv();
+++    const r = await loadRender();
+++    const pidFile = join(e.root, 'tree-pids.json');
+++    const script = join(e.root, 'tree.mjs');
+++    writeFileSync(script, [
+++      "import { spawn } from 'node:child_process';",
+++      "import { writeFileSync } from 'node:fs';",
+++      "const descendant = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });",
+++      "writeFileSync(process.env.MAICUT_TEST_PIDFILE, JSON.stringify({ parent: process.pid, descendant: descendant.pid }));",
+++      "console.log('TRIGGER');",
+++      "setInterval(() => {}, 1000);",
+++    ].join('\n') + '\n');
+++    process.env.MAICUT_TEST_PIDFILE = pidFile;
+++    let pids: { parent: number; descendant: number } | undefined;
+++    try {
+++      await expect(r.runChild([script], (line) => {
+++        if (line.includes('TRIGGER')) throw new Error('persist callback boom');
+++      })).rejects.toThrow('persist callback boom');
+++      const saved = JSON.parse(readFileSync(pidFile, 'utf8')) as { parent: number; descendant: number };
+++      pids = saved;
+++      const alive = (pid: number) => {
+++        try { process.kill(pid, 0); return true; } catch (err: any) { return err.code !== 'ESRCH'; }
+++      };
+++      for (let i = 0; i < 200 && (alive(saved.parent) || alive(saved.descendant)); i++) {
+++        await new Promise((resolve) => setTimeout(resolve, 25));
+++      }
+++      expect(alive(saved.parent)).toBe(false);
+++      expect(alive(saved.descendant)).toBe(false);
+++    } finally {
+++      if (pids) {
+++        for (const pid of [pids.parent, pids.descendant]) {
+++          try { process.kill(pid, 'SIGKILL'); } catch { /* ignore */ }
+++        }
+++      }
+++      delete process.env.MAICUT_TEST_PIDFILE;
+++    }
+++  });
+++
+++  it('25. final completion save failure removes the unregistered final and skips archive; restart recovers failed', async () => {
+++    const e = setupEnv();
+++    delete process.env.RENDER_DISABLED;
+++    const r = await loadRender();
+++    let writeCalls = 0;
+++    r.__setStateWriteFsForTests({
+++      writeFileSync: ((file: any, data: any) => {
+++        writeCalls += 1;
+++        if (writeCalls === 3) throw Object.assign(new Error('EIO: final completion save failed'), { code: 'EIO' });
+++        return writeFileSync(file, data);
+++      }) as any,
+++    });
+++    r.__setRunChildForTests((async (args: string[]) => {
+++      writeFileSync(args[args.indexOf('--out') + 1], 'FINAL-MP4');
+++    }) as any);
+++    r.enqueueRender('doc_final', 1, {});
+++    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
+++      await new Promise((resolve) => setTimeout(resolve, 5));
+++    }
+++    expect(writeCalls).toBe(3);
+++    expect(r.__getRenderRuntimeForTests().running).toBe(false);
+++    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
+++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(false);
+++    expect(existsSync(e.out)).toBe(false);
+++    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].status).toBe('rendering');
+++    vi.resetModules();
+++    const r2 = await loadRender();
+++    expect(r2.getJob('job_1')?.status).toBe('failed');
+++    expect(r2.getJob('job_1')?.recoveryNeeded).toBe(true);
+++    expect(r2.getJob('job_1')?.output).toBeNull();
+++  });
+++
+++  it('26. optional archive failure after persisted completion leaves job done with published null', async () => {
+++    const e = setupEnv();
+++    const archiveBlocker = join(e.root, 'archive-blocker');
+++    writeFileSync(archiveBlocker, 'not a directory');
+++    process.env.MAICUT_OUTPUT_DIR = archiveBlocker;
+++    delete process.env.RENDER_DISABLED;
+++    const r = await loadRender();
+++    r.__setRunChildForTests((async (args: string[]) => {
+++      writeFileSync(args[args.indexOf('--out') + 1], 'ARCHIVE-FAIL-MP4');
+++    }) as any);
+++    const job = r.enqueueRender('doc_archive_fail', 1, {});
+++    for (let i = 0; i < 100 && r.getJob(job.id)?.status !== 'done'; i++) {
+++      await new Promise((resolve) => setTimeout(resolve, 5));
+++    }
+++    const done = r.getJob(job.id)!;
+++    expect(done.status).toBe('done');
+++    expect(done.published).toBeNull();
+++    expect(done.output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
+++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
+++    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].published).toBeNull();
+++    vi.resetModules();
+++    const r2 = await loadRender();
+++    expect(r2.getJob('job_1')?.status).toBe('done');
+++    expect(r2.getJob('job_1')?.published).toBeNull();
+++    expect(r2.getJob('job_1')?.recoveryNeeded).toBeUndefined();
+++  });
+++
+++  it('27. post-archive publication save failure keeps the already-persisted done output', async () => {
+++    const e = setupEnv();
+++    delete process.env.RENDER_DISABLED;
+++    const r = await loadRender();
+++    let writeCalls = 0;
+++    r.__setStateWriteFsForTests({
+++      writeFileSync: ((file: any, data: any) => {
+++        writeCalls += 1;
+++        if (writeCalls === 4) throw Object.assign(new Error('EIO: publication save failed'), { code: 'EIO' });
+++        return writeFileSync(file, data);
+++      }) as any,
+++    });
+++    r.__setRunChildForTests((async (args: string[]) => {
+++      writeFileSync(args[args.indexOf('--out') + 1], 'PUBLICATION-SAVE-MP4');
+++    }) as any);
+++    r.enqueueRender('doc_publication', 1, {});
+++    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
+++      await new Promise((resolve) => setTimeout(resolve, 5));
+++    }
+++    expect(writeCalls).toBe(4);
+++    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
+++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
+++    expect(readdirSync(e.out)).toHaveLength(1);
+++    const disk = JSON.parse(readFileSync(e.stateFile, 'utf8'));
+++    expect(disk.jobs[0].status).toBe('done');
+++    expect(disk.jobs[0].output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
+++    expect(disk.jobs[0].published).toBeUndefined();
+++    vi.resetModules();
+++    const r2 = await loadRender();
+++    expect(r2.getJob('job_1')?.status).toBe('done');
+++    expect(r2.getJob('job_1')?.output?.file).toBe(join(e.jobs, 'job_1.mp4'));
+++    expect(r2.getJob('job_1')?.published).toBeUndefined();
+++  });
++ });
++diff --git a/src/server/render.ts b/src/server/render.ts
++index 3281557..f39259d 100644
++--- a/src/server/render.ts
+++++ b/src/server/render.ts
++@@ -304,19 +304,23 @@ export function cancelJob(id: string): boolean {
++     job.status = 'canceled';
++     job.canceled = true;
++     job.error = '已取消（渲染中）';
++-    // 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
++-    try {
++-      if (runningChild.pid) process.kill(-runningChild.pid, 'SIGKILL');
++-      else runningChild.kill('SIGKILL');
++-    } catch {
++-      try { runningChild.kill('SIGKILL'); } catch { /* ignore */ }
++-    }
+++    killRenderProcessGroup(runningChild);
++     saveJobs();
++     return true;
++   }
++   return false;
++ }
++ 
+++// 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
+++function killRenderProcessGroup(child: import('node:child_process').ChildProcess): void {
+++  try {
+++    if (child.pid) process.kill(-child.pid, 'SIGKILL');
+++    else child.kill('SIGKILL');
+++  } catch {
+++    try { child.kill('SIGKILL'); } catch { /* ignore */ }
+++  }
+++}
+++
++ async function pump() {
++   if (running || stateLoadError) return;
++   const item = queue.shift();
++@@ -327,6 +331,8 @@ async function pump() {
++   const job = jobs.get(id);
++   let outFile = '';
++   let tempOutFile = '';
+++  let finalCommitted = false;
+++  let completionPersisted = false;
++   try {
++     if (!job) throw new Error(`队列任务不存在: ${id}`);
++     ensureLoaded();
++@@ -387,6 +393,7 @@ async function pump() {
++     if (statSync(tempOutFile).size === 0) throw new Error('渲染临时输出为空');
++     // Commit only the completed temp file. Never overwrite a pre-existing final output.
++     commitRenderedOutput(tempOutFile, outFile);
+++    finalCommitted = true;
++     job.stages[0].state = 'done';
++     job.stages[1].state = 'done';
++     if (job.stages[2].state !== 'failed') job.stages[2].state = 'done';
++@@ -394,10 +401,17 @@ async function pump() {
++     job.status = 'done';
++     job.progress = 1;
++     job.output = { file: outFile };
++-    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
++     job.doneAt = new Date().toISOString();
+++    // 完成态必须先持久化；归档是可选的后续副作用，不能先于权威 job 状态发生。
+++    saveJobs();
+++    completionPersisted = true;
+++    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
++     saveJobs();
++   } catch (e: any) {
+++    if (finalCommitted && !completionPersisted) {
+++      // 完成态没有落盘；删除本次刚提交、尚未被权威状态登记的 final，避免孤儿产物。
+++      try { rmSync(outFile, { force: true }); } catch { /* ignore */ }
+++    }
++     if (stateLoadError) {
++       // State is no longer trustworthy. Never persist guessed success/failure or run more jobs.
++       if (tempOutFile) { try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ } }
++@@ -441,7 +455,7 @@ export function runChild(args: string[], onLine: (line: string) => void): Promis
++     };
++     const fail = (e: any) => {
++       if (settled) return;
++-      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+++      killRenderProcessGroup(child);
++       settle(rejectP, e);
++     };
++     const timer = setTimeout(() => fail(new Error('渲染超时（30 分钟）')), 30 * 60 * 1000);
+diff --git a/src/server/render.test.ts b/src/server/render.test.ts
+index 2292de4..c9a875e 100644
+--- a/src/server/render.test.ts
++++ b/src/server/render.test.ts
+@@ -472,4 +472,136 @@ describe('render job persistence', () => {
+     await new Promise((resolve) => setTimeout(resolve, 20));
+     expect(runnerCalls).toBe(1);
+   });
++
++  it('24. runChild callback exception kills the detached child and its descendant process group', async () => {
++    const e = setupEnv();
++    const r = await loadRender();
++    const pidFile = join(e.root, 'tree-pids.json');
++    const script = join(e.root, 'tree.mjs');
++    writeFileSync(script, [
++      "import { spawn } from 'node:child_process';",
++      "import { writeFileSync } from 'node:fs';",
++      "const descendant = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });",
++      "writeFileSync(process.env.MAICUT_TEST_PIDFILE, JSON.stringify({ parent: process.pid, descendant: descendant.pid }));",
++      "console.log('TRIGGER');",
++      "setInterval(() => {}, 1000);",
++    ].join('\n') + '\n');
++    process.env.MAICUT_TEST_PIDFILE = pidFile;
++    let pids: { parent: number; descendant: number } | undefined;
++    try {
++      await expect(r.runChild([script], (line) => {
++        if (line.includes('TRIGGER')) throw new Error('persist callback boom');
++      })).rejects.toThrow('persist callback boom');
++      const saved = JSON.parse(readFileSync(pidFile, 'utf8')) as { parent: number; descendant: number };
++      pids = saved;
++      const alive = (pid: number) => {
++        try { process.kill(pid, 0); return true; } catch (err: any) { return err.code !== 'ESRCH'; }
++      };
++      for (let i = 0; i < 200 && (alive(saved.parent) || alive(saved.descendant)); i++) {
++        await new Promise((resolve) => setTimeout(resolve, 25));
++      }
++      expect(alive(saved.parent)).toBe(false);
++      expect(alive(saved.descendant)).toBe(false);
++    } finally {
++      if (pids) {
++        for (const pid of [pids.parent, pids.descendant]) {
++          try { process.kill(pid, 'SIGKILL'); } catch { /* ignore */ }
++        }
++      }
++      delete process.env.MAICUT_TEST_PIDFILE;
++    }
++  });
++
++  it('25. final completion save failure removes the unregistered final and skips archive; restart recovers failed', async () => {
++    const e = setupEnv();
++    delete process.env.RENDER_DISABLED;
++    const r = await loadRender();
++    let writeCalls = 0;
++    r.__setStateWriteFsForTests({
++      writeFileSync: ((file: any, data: any) => {
++        writeCalls += 1;
++        if (writeCalls === 3) throw Object.assign(new Error('EIO: final completion save failed'), { code: 'EIO' });
++        return writeFileSync(file, data);
++      }) as any,
++    });
++    r.__setRunChildForTests((async (args: string[]) => {
++      writeFileSync(args[args.indexOf('--out') + 1], 'FINAL-MP4');
++    }) as any);
++    r.enqueueRender('doc_final', 1, {});
++    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++    }
++    expect(writeCalls).toBe(3);
++    expect(r.__getRenderRuntimeForTests().running).toBe(false);
++    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(false);
++    expect(existsSync(e.out)).toBe(false);
++    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].status).toBe('rendering');
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob('job_1')?.status).toBe('failed');
++    expect(r2.getJob('job_1')?.recoveryNeeded).toBe(true);
++    expect(r2.getJob('job_1')?.output).toBeNull();
++  });
++
++  it('26. optional archive failure after persisted completion leaves job done with published null', async () => {
++    const e = setupEnv();
++    const archiveBlocker = join(e.root, 'archive-blocker');
++    writeFileSync(archiveBlocker, 'not a directory');
++    process.env.MAICUT_OUTPUT_DIR = archiveBlocker;
++    delete process.env.RENDER_DISABLED;
++    const r = await loadRender();
++    r.__setRunChildForTests((async (args: string[]) => {
++      writeFileSync(args[args.indexOf('--out') + 1], 'ARCHIVE-FAIL-MP4');
++    }) as any);
++    const job = r.enqueueRender('doc_archive_fail', 1, {});
++    for (let i = 0; i < 100 && r.getJob(job.id)?.status !== 'done'; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++    }
++    const done = r.getJob(job.id)!;
++    expect(done.status).toBe('done');
++    expect(done.published).toBeNull();
++    expect(done.output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
++    expect(JSON.parse(readFileSync(e.stateFile, 'utf8')).jobs[0].published).toBeNull();
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob('job_1')?.status).toBe('done');
++    expect(r2.getJob('job_1')?.published).toBeNull();
++    expect(r2.getJob('job_1')?.recoveryNeeded).toBeUndefined();
++  });
++
++  it('27. post-archive publication save failure keeps the already-persisted done output', async () => {
++    const e = setupEnv();
++    delete process.env.RENDER_DISABLED;
++    const r = await loadRender();
++    let writeCalls = 0;
++    r.__setStateWriteFsForTests({
++      writeFileSync: ((file: any, data: any) => {
++        writeCalls += 1;
++        if (writeCalls === 4) throw Object.assign(new Error('EIO: publication save failed'), { code: 'EIO' });
++        return writeFileSync(file, data);
++      }) as any,
++    });
++    r.__setRunChildForTests((async (args: string[]) => {
++      writeFileSync(args[args.indexOf('--out') + 1], 'PUBLICATION-SAVE-MP4');
++    }) as any);
++    r.enqueueRender('doc_publication', 1, {});
++    for (let i = 0; i < 200 && r.__getRenderRuntimeForTests().stateLoadError === null; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 5));
++    }
++    expect(writeCalls).toBe(4);
++    expect(r.__getRenderRuntimeForTests().stateLoadError).toContain('持久化失败');
++    expect(existsSync(join(e.jobs, 'job_1.mp4'))).toBe(true);
++    expect(readdirSync(e.out)).toHaveLength(1);
++    const disk = JSON.parse(readFileSync(e.stateFile, 'utf8'));
++    expect(disk.jobs[0].status).toBe('done');
++    expect(disk.jobs[0].output).toEqual({ file: join(e.jobs, 'job_1.mp4') });
++    expect(disk.jobs[0].published).toBeUndefined();
++    vi.resetModules();
++    const r2 = await loadRender();
++    expect(r2.getJob('job_1')?.status).toBe('done');
++    expect(r2.getJob('job_1')?.output?.file).toBe(join(e.jobs, 'job_1.mp4'));
++    expect(r2.getJob('job_1')?.published).toBeUndefined();
++  });
+ });
+diff --git a/src/server/render.ts b/src/server/render.ts
+index 3281557..f39259d 100644
+--- a/src/server/render.ts
++++ b/src/server/render.ts
+@@ -304,19 +304,23 @@ export function cancelJob(id: string): boolean {
+     job.status = 'canceled';
+     job.canceled = true;
+     job.error = '已取消（渲染中）';
+-    // 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
+-    try {
+-      if (runningChild.pid) process.kill(-runningChild.pid, 'SIGKILL');
+-      else runningChild.kill('SIGKILL');
+-    } catch {
+-      try { runningChild.kill('SIGKILL'); } catch { /* ignore */ }
+-    }
++    killRenderProcessGroup(runningChild);
+     saveJobs();
+     return true;
+   }
+   return false;
+ }
+ 
++// 杀整个进程组：只杀 tsx 包装进程会留下 remotion/ffmpeg 孙进程，队列卡死
++function killRenderProcessGroup(child: import('node:child_process').ChildProcess): void {
++  try {
++    if (child.pid) process.kill(-child.pid, 'SIGKILL');
++    else child.kill('SIGKILL');
++  } catch {
++    try { child.kill('SIGKILL'); } catch { /* ignore */ }
++  }
++}
++
+ async function pump() {
+   if (running || stateLoadError) return;
+   const item = queue.shift();
+@@ -327,6 +331,8 @@ async function pump() {
+   const job = jobs.get(id);
+   let outFile = '';
+   let tempOutFile = '';
++  let finalCommitted = false;
++  let completionPersisted = false;
+   try {
+     if (!job) throw new Error(`队列任务不存在: ${id}`);
+     ensureLoaded();
+@@ -387,6 +393,7 @@ async function pump() {
+     if (statSync(tempOutFile).size === 0) throw new Error('渲染临时输出为空');
+     // Commit only the completed temp file. Never overwrite a pre-existing final output.
+     commitRenderedOutput(tempOutFile, outFile);
++    finalCommitted = true;
+     job.stages[0].state = 'done';
+     job.stages[1].state = 'done';
+     if (job.stages[2].state !== 'failed') job.stages[2].state = 'done';
+@@ -394,10 +401,17 @@ async function pump() {
+     job.status = 'done';
+     job.progress = 1;
+     job.output = { file: outFile };
+-    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
+     job.doneAt = new Date().toISOString();
++    // 完成态必须先持久化；归档是可选的后续副作用，不能先于权威 job 状态发生。
++    saveJobs();
++    completionPersisted = true;
++    try { job.published = publishRender(outFile, { doc: filmDoc, jobId: job.id }); } catch { job.published = null; }
+     saveJobs();
+   } catch (e: any) {
++    if (finalCommitted && !completionPersisted) {
++      // 完成态没有落盘；删除本次刚提交、尚未被权威状态登记的 final，避免孤儿产物。
++      try { rmSync(outFile, { force: true }); } catch { /* ignore */ }
++    }
+     if (stateLoadError) {
+       // State is no longer trustworthy. Never persist guessed success/failure or run more jobs.
+       if (tempOutFile) { try { rmSync(tempOutFile, { force: true }); } catch { /* ignore */ } }
+@@ -441,7 +455,7 @@ export function runChild(args: string[], onLine: (line: string) => void): Promis
+     };
+     const fail = (e: any) => {
+       if (settled) return;
+-      try { child.kill('SIGKILL'); } catch { /* ignore */ }
++      killRenderProcessGroup(child);
+       settle(rejectP, e);
+     };
+     const timer = setTimeout(() => fail(new Error('渲染超时（30 分钟）')), 30 * 60 * 1000);
+diff --git a/state/current.json b/state/current.json
+index a3c1687..92f23e6 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 2,
+-  "as_of": "2026-12-17T20:14:00+08:00",
+-  "updated_at": "2026-12-17T12:14:00.358Z",
++  "revision": 3,
++  "as_of": "2026-12-17T20:35:00+08:00",
++  "updated_at": "2026-12-17T12:33:48.047Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -20,13 +20,14 @@
+     ],
+     "G1-T2": [
+       "commit cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
++      "commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c",
+       "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+-      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/01-P1-FIX.patch",
++      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md",
+       "src/server/render.ts",
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "2026-12-17 核实：HEAD cc4c94fbd723c61445b49fbf9783c5ca48ac7157，branch review-p0.5-04-g1-production-safety-p1-fix-20261217；parent db5612c471315613a5d74a585605f70d90f8c7f6，tree 657ca983a5353ffd9cc8142cdf693d8fde65d8d6。tracked diff empty；67 个既有 untracked 文件（reports/、research/），未清理。G1-T1 为完整 master 基线上的前置生产安全修复（db5612 相对 parent be24efa5）；Harness 已实施 + Harness 自测通过。G1-T2（P1-1）：Harness 已实施 + Harness 自测通过（提交证据报告记载 typecheck exit0、522 passed / 2 skipped，另有隔离真实渲染/重启复验）；GPT 独立审查未完成、Human 最终接受未记录、正式启用未批准。历史 Workbench memory/handoff/findings 未找到，本状态按 Human 授权重建，不能证明此前 Workbench review 或 acceptance。",
++  "technical_state": "2026-12-17 更新：P1-1 固定 commit cc4c94f… 经 GPT 独立静态审查 FAIL（round MAICut-20261217-03 / R-01；F-0001 P1、F-0002 P2，原文已保留，Review 仍为 pending_human_confirmation）。remediation commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c（parent 6acfd6e…）已实施 F-01 整组进程终止与 F-02 完成态先持久化；F-0001/F-0002 状态=addressed。验证：targeted 27/27；full 526 passed / 2 skipped；typecheck exit0；隔离 540p 真实渲染+重启 E2E 通过。等待 ChatGPT 复审与 Human 最终接受；未 closed、未晋升 CHATGPT_REVIEWED/HUMAN_ACCEPTED、未正式启用。",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；按 Human MAICut-20261217-02 授权，从可验证 GitHub/Git 证据和 Human 决策重建 plan/current。"
+   ],
+@@ -35,7 +36,7 @@
+       "id": "R-20261217-01",
+       "severity": "P1",
+       "status": "open",
+-      "summary": "P1-1 (cc4c94f) 尚未完成 ChatGPT 独立审查与 Human 最终接受；Harness 已实施/自测通过不能升级为接受。"
++      "summary": "G1-T2 P1-1：GPT 独立审查对 cc4c94f 给 FAIL（R-01: F-0001 P1, F-0002 P2）；remediation 0dc2232 已实施并自测，等待 ChatGPT 复审和 Human 最终接受。"
+     },
+     {
+       "id": "R-20261217-02",
+@@ -47,7 +48,7 @@
+       "id": "R-20261217-03",
+       "severity": "P2",
+       "status": "open",
+-      "summary": "origin/main 与当前源码历史无 merge-base，Workbench handoff 自动 base 为 null；本轮须用显式 base=cc4c94f 并披露该偏离。"
++      "summary": "origin/main 与当前源码历史无 merge-base，Workbench handoff 自动 base 为 null；本轮须用显式 base=上一交付 commit 并披露该偏离。"
+     },
+     {
+       "id": "R-20261217-04",
+@@ -57,19 +58,19 @@
+     }
+   ],
+   "blockers": [
+-    "P1-1（G1-T2）等待 ChatGPT 独立审查并等待 Human 最终接受；在此之前不得继续研发或启动下一任务。"
++    "G1-T2 P1-1 remediation 0dc22322368337aa6b1bc6526ccd57e3d0364a2c 等待 ChatGPT 复审并等待 Human 最终接受；在此之前不得继续研发或启动下一任务。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "将 P1-1 固定 commit cc4c94fbd723c61445b49fbf9783c5ca48ac7157 及交付证据提交给 ChatGPT 独立审查；等待审查结果和 Human 最终接受，之后才可继续 G1。",
++  "next_action": "将 remediation commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c（round MAICut-20261217-04）及 F-01/F-02 修复证据提交给 ChatGPT 复审；等待复审结果及 Human 最终接受，之后才可继续 G1。",
+   "last_change": {
+-    "at": "2026-12-17T12:14:00.358Z",
++    "at": "2026-12-17T12:33:48.047Z",
+     "by": "agent",
+-    "source": "2026-12-17 MAICut-20261217-02 授权：依据可验证 GitHub/Git 历史与 Human 决策恢复正式项目记忆；读取 cc4c94f 与 db5612c 提交证据，未将 Harness 自测升格为 GPT 审查/Human 接受",
++    "source": "ChatGPT 独立审查 round MAICut-20261217-03 R-01 FAIL（F-0001 P1 / F-0002 P2）后，Harness 在 0dc2232 实施 F-01/F-02 remediation；添加测试 24–27、隔离 E2E；finding 状态 addressed。等待独立复审/Human 接受，未 claims closure/acceptance。",
+     "evidence_refs": [
+-      "git:cc4c94fbd723c61445b49fbf9783c5ca48ac7157",
+-      "git:db5612c471315613a5d74a585605f70d90f8c7f6",
+-      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-FIX-20261217/00-REPORT.md",
+-      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-FULL-BASELINE-20261217/00-REPORT.md"
++      "commit:0dc22322368337aa6b1bc6526ccd57e3d0364a2c",
++      "state/rounds/MAICut-20261217-03.json",
++      "state/reviews/MAICut-20261217-03/6011742f7857c974d97f7016dfef370ffe71b9e43fdc02dde424bacf8a578528.md",
++      "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"
+     ]
+   },
+   "next_node": "G1-M2"
+diff --git a/state/findings.jsonl b/state/findings.jsonl
+index d61bae7..7afd093 100644
+--- a/state/findings.jsonl
++++ b/state/findings.jsonl
+@@ -1,2 +1,2 @@
+-{"schema_version":1,"id":"F-0001","round":"MAICut-20261217-03","reviewed_commit":"cc4c94fbd723c61445b49fbf9783c5ca48ac7157","review_id":"R-01","source_id":"F-01","severity":"P1","summary":"F-01 — P1: runChild failure handling does not terminate the detached process group","status":"open","created_at":"2026-12-17T12:26:29.216Z","updated_at":"2026-12-17T12:26:29.216Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-17T12:26:29.216Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
+-{"schema_version":1,"id":"F-0002","round":"MAICut-20261217-03","reviewed_commit":"cc4c94fbd723c61445b49fbf9783c5ca48ac7157","review_id":"R-01","source_id":"F-02","severity":"P2","summary":"F-02 — P2: final state persistence failure can leave an unregistered output and published archive","status":"open","created_at":"2026-12-17T12:26:29.216Z","updated_at":"2026-12-17T12:26:29.216Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-17T12:26:29.216Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0001","round":"MAICut-20261217-03","reviewed_commit":"cc4c94fbd723c61445b49fbf9783c5ca48ac7157","review_id":"R-01","source_id":"F-01","severity":"P1","summary":"F-01 — P1: runChild failure handling does not terminate the detached process group","status":"addressed","created_at":"2026-12-17T12:26:29.216Z","updated_at":"2026-12-17T12:33:38.044Z","closure_evidence":["commit:0dc22322368337aa6b1bc6526ccd57e3d0364a2c","src/server/render.ts:315","src/server/render.test.ts:476","reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"],"history":[{"status":"open","at":"2026-12-17T12:26:29.216Z","by":"ChatGPT review","evidence_refs":["R-01"]},{"status":"addressed","at":"2026-12-17T12:33:38.044Z","by":"agent-or-human","note":"F-01 remediation: shared killRenderProcessGroup in runChild.fail/cancelJob; test 24 real descendant ESRCH; targeted 27/27, full 526/2, typecheck 0, isolated 540p render+restart passed. Awaiting ChatGPT re-review and Human acceptance; not closed.","evidence_refs":["commit:0dc22322368337aa6b1bc6526ccd57e3d0364a2c","src/server/render.ts:315","src/server/render.test.ts:476","reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"]}]}
++{"schema_version":1,"id":"F-0002","round":"MAICut-20261217-03","reviewed_commit":"cc4c94fbd723c61445b49fbf9783c5ca48ac7157","review_id":"R-01","source_id":"F-02","severity":"P2","summary":"F-02 — P2: final state persistence failure can leave an unregistered output and published archive","status":"addressed","created_at":"2026-12-17T12:26:29.216Z","updated_at":"2026-12-17T12:33:39.821Z","closure_evidence":["commit:0dc22322368337aa6b1bc6526ccd57e3d0364a2c","src/server/render.ts:396","src/server/render.test.ts:515","src/server/render.test.ts:547","src/server/render.test.ts:574","reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"],"history":[{"status":"open","at":"2026-12-17T12:26:29.216Z","by":"ChatGPT review","evidence_refs":["R-01"]},{"status":"addressed","at":"2026-12-17T12:33:39.821Z","by":"agent-or-human","note":"F-02 remediation: completion state/output is saved before optional publishRender; completionPersisted gate removes only the just-committed final when completion persistence fails and skips archive; archive failure leaves done/published null; post-archive publication-save failure keeps the already-persisted done output. Tests 25–27 plus targeted 27/27, full 526/2, typecheck 0, isolated 540p render+restart. Awaiting ChatGPT re-review and Human acceptance; not closed.","evidence_refs":["commit:0dc22322368337aa6b1bc6526ccd57e3d0364a2c","src/server/render.ts:396","src/server/render.test.ts:515","src/server/render.test.ts:547","src/server/render.test.ts:574","reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md"]}]}
