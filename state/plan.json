@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 2,
-  "updated_at": "2026-12-17T12:13:53.987Z",
-  "objective": "完成 MAICut 的 G1 Production Safety（当前为 P1-1 Render Job 持久化失败安全边界），通过 ChatGPT 独立审查与 Human 最终接受后，以 Project Workbench 为唯一交接机制继续研发，最终服务于实际批量视频生产。",
+  "revision": 4,
+  "updated_at": "2026-12-18T04:09:29.141Z",
+  "objective": "MAICut 是本地优先的 Mac / Windows 批量视频剪辑工具；当前阶段为 Stage 1 批量剪辑 MVP，首要目标是让真实批量视频生产可用。当前先在 G1 — Production Safety 完成 G1-T2 收尾（不提前开展 G1-T3/BATCH-T1）；不得以架构完美、文档完整或测试数量代替产品进度，不启用未经授权的功能，不提前引入云端/SaaS/多用户/复杂分布式架构。",
   "phases": [
     {
       "id": "G1",
@@ -77,16 +77,16 @@
     "旧交付体系正式废止：Pake CLI、PicGo、自建旧连接机制不得重新启用，不再为旧交付方案安排研究、开发或修复。",
     "不得擅自修改 main、merge、创建 PR 或 tag。",
     "恢复完成并通过校验前不得恢复正常研发；P1-1 未完成 ChatGPT 独立审查与 Human 最终接受前，不得启动后续任务。",
-    "不以架构文档和测试数量代替实际批量视频生产的产品进度。"
+    "不以架构文档和测试数量代替实际批量视频生产的产品进度。",
+    "未授权的未来云端服务、SaaS、多用户和复杂分布式架构不得提前引入；不启用未经授权功能。"
   ],
   "last_change": {
-    "at": "2026-12-17T12:13:53.987Z",
+    "at": "2026-12-18T04:09:29.141Z",
     "by": "agent",
-    "source": "Human 授权决策 MAICut-20261217-02 与 GitHub/Git 可验证历史，重建 MAICut 初始 plan (2026-12-17)",
+    "source": "Human 2026-12-18 MAICut Initial Alignment task: confirmed product goal and Stage 1 batch editing MVP scope; no additional authorized scope.",
     "evidence_refs": [
-      "Human 2026-12-17 MAICut-20261217-02 authorization",
-      "git:db5612c471315613a5d74a585605f70d90f8c7f6",
-      "git:cc4c94fbd723c61445b49fbf9783c5ca48ac7157"
+      "Human 2026-12-18 MAICut Initial Alignment task",
+      "docs/PROJECT.md"
     ]
   }
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 4,
-  "as_of": "2026-12-17T20:40:00+08:00",
-  "updated_at": "2026-12-17T12:38:36.744Z",
+  "revision": 5,
+  "as_of": "2026-12-18T12:20:00+08:00",
+  "updated_at": "2026-12-18T04:09:40.659Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -23,59 +23,71 @@
       "commit 0dc22322368337aa6b1bc6526ccd57e3d0364a2c",
       "commit 84e15ad9caee2a10c700cfe19246afdae67af5c2",
       "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
+      "state/rounds/MAICut-20261217-04.json",
       "reports/architecture/P0.5-04-G1-PRODUCTION-SAFETY-P1-REMEDIATION-20261217/00-REPORT.md",
       "src/server/render.ts",
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "2026-12-17 复审接收：MAICut-20261217-04 的 ChatGPT 复审原文为 PASS，F-01/F-02 均 RESOLVED，No new findings（原文 SHA d2f15999… 已作为 state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md 保存）。但 Workbench 的 parseReview 因原文含上一轮 'verdict FAIL' 字样和 F-01/F-02 标签，自动把 R-01 记为 verdict=FAIL 并创建 F-0003/F-0004；两者已 withdraw 为 parser artifact。未设置 CHATGPT_REVIEWED（Human 未 confirm-review），Human 最终接受未记录，未正式启用。",
+  "technical_state": "2026-12-18 初始对齐核验：正式代码基线仍为 84e15ad9caee2a10c700cfe19246afdae67af5c2（无业务代码变更；与 7afa… 的差异只在 state/handoff）。独立复审原文 PASS（SHA d2f15999…，F-01/F-02 RESOLVED，no new findings）；已按 Human 本轮授权修复派生记录：round04 R-01 verdict FAIL→PASS、finding_ids [F-0003,F-0004]→[]，repair_history 保留前值与原文 SHA/授权依据；review 仍 pending_human_confirmation，CHATGPT_REVIEWED/HUMAN_ACCEPTED 未设。本轮 fresh run：npm test 526 passed/2 skipped；npm run typecheck exit0；Batch C candidate assertions 152/152、research tsc exit0。历史 G1 VAL 证据：VAL-01 BLOCKED（A-R 重评；原 Batch A FAIL 保留）、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS（scope-only）、VAL-21 PASS；Batch C gate 67 PASS /0 FAIL /81 BLOCKED（VAL-07 43 PASS, VAL-08 24 PASS, VAL-09 53 BLOCKED, VAL-10 28 BLOCKED）；Batch C 未完成。G1-T3 只有占位（无 acceptance），未授权。剩余旧注释：assets/store.ts:8、render-document.ts:35 与临时 publicDir 实现不一致，非阻断。",
   "plan_changes": [
-    "2026-12-17 初始重建：历史 state 缺失；按 Human MAICut-20261217-02 授权，从可验证 GitHub/Git 证据和 Human 决策重建 plan/current。"
+    "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+    "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
   ],
   "risks": [
     {
-      "id": "R-20261217-01",
+      "id": "R-20261218-01",
       "severity": "P1",
       "status": "open",
-      "summary": "G1-T2 P1-1：首审 cc4c94f FAIL（round03 R-01: F-0001/P1, F-0002/P2）；remediation 84e15ad 的复审原文 PASS，两 finding RESOLVED。但 Workbench 自动解析误把 round04 R-01 记为 FAIL；Human confirm-review 与最终接受未完成。"
+      "summary": "G1-T2 的复审原文 PASS 且 Workbench 派生元数据已纠正；Human confirm-review 与 Human final acceptance 尚未完成，不得视为正式启用。"
     },
     {
-      "id": "R-20261217-02",
+      "id": "R-20261218-02",
       "severity": "P1",
       "status": "open",
-      "summary": "历史 Workbench 记忆、handoff、findings 均未恢复；不能验证更早的 review/acceptance；仅能声明本文件是授权重建，不伪造这些历史。"
+      "summary": "G1 验证未完成：VAL-01/02 BLOCKED、VAL-03 FAIL、VAL-09 53 BLOCKED、VAL-10 28 BLOCKED；Batch C gate 67 PASS / 0 FAIL / 81 BLOCKED，未 complete。"
     },
     {
-      "id": "R-20261217-03",
+      "id": "R-20261218-03",
       "severity": "P2",
       "status": "open",
-      "summary": "origin/main 与当前源码历史无 merge-base，Workbench handoff 自动 base 为 null；本轮须用显式 base=上一交付 commit 并披露该偏离。"
+      "summary": "origin/main (fc2…) 与源码历史无 merge-base；源码基线沿 master be24→db5612→cc4…→84e…，后续 handoff 用显式 previous commit 作为 base。"
     },
     {
-      "id": "R-20261217-04",
+      "id": "R-20261218-04",
       "severity": "P2",
       "status": "open",
-      "summary": "工作区有 67 个既有 untracked 文件；本轮未 reset/clean/修改。后续任务须持续保护。"
+      "summary": "工作区有 67 个既有 untracked 文件；未 reset/clean/修改。"
     },
     {
-      "id": "R-20261217-05",
-      "severity": "P1",
+      "id": "R-20261218-05",
+      "severity": "P3",
       "status": "open",
-      "summary": "Workbench parseReview 误解析：原文 PASS 被存成 round04 R-01 verdict=FAIL，并生成伪 finding F-0003/F-0004（已 withdrawn）；插件无 review 更正/撤回 API。必须由 Human/维护者决定纠正路径。"
+      "summary": "旧注释仍可能误导：src/assets/store.ts:8 仍称复制到 remotion/public/assets，remotion/scripts/render-document.ts:35 仍称 remotion/public/vo/；实际用 stageRenderPublicDir 临时目录（源码行为正确，非阻断）。"
+    },
+    {
+      "id": "R-20261218-06",
+      "severity": "P2",
+      "status": "open",
+      "summary": "历史 Workbench state/handoff (2026-12-17 之前) 不可恢复；只能依据已保存的索引与 GitHub 证据，不能证明更早 review/acceptance。"
     }
   ],
   "blockers": [
-    "请勿对 MAICut-20261217-04 R-01 执行 /workbench confirm-review：该记录被 parseReview 错标为 verdict=FAIL，且含两条已 withdrawn 的伪 finding。原始 PASS 复审已正确保存；需 Human 决定官方元数据纠正方式，之后才能确认并等待 Human final acceptance。"
+    "G1-T2 待 Human confirm-review 与 Human final acceptance；CHATGPT_REVIEWED / HUMAN_ACCEPTED 未设，不得正式启用或启动后续任务。",
+    "G1 验证未完成：VAL-01/02 BLOCKED、VAL-03 FAIL、VAL-09 53 BLOCKED、VAL-10 28 BLOCKED；Batch C 未 complete。",
+    "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "向 Human 报告 Workbench parseReview 误解析；不要确认 R-01 错记录；由 Human 决定如何更正 round04 review 元数据（无官方 review 修改 API）。原复审结论为 PASS、原两 findings RESOLVED、无新 finding；Human 最终接受仍未给予。",
+  "next_action": "将本轮对齐 Round 提交 ChatGPT 审查；然后由 Human 对纠正后的 MAICut-20261217-04 R-01 执行 confirm-review，并记录 Human final acceptance。通过后先由 ChatGPT 定义并授权一个真实的 Stage1 批量视频生产验证任务，不默认 G1-T3/BATCH-T1。",
   "last_change": {
-    "at": "2026-12-17T12:38:36.744Z",
+    "at": "2026-12-18T04:09:40.659Z",
     "by": "agent",
-    "source": "Human supplied ChatGPT G1-T2 P1-1 remediation re-review text (Verdict PASS) 2026-12-17; workbench_handoff_receive preserved original but parseReview misclassified FAIL and created parser-artifact findings F-0003/F-0004 (withdrawn). 不确认错误记录、不冒充 CHATGPT_REVIEWED/Human acceptance。",
+    "source": "MAICut Initial Alignment 2026-12-18 — revalidated Git/GitHub/Workbench evidence; authorized repair of round04 review derived metadata (original text and pending status preserved); fresh tests and VAL/Batch C source reconciliation.",
     "evidence_refs": [
-      "review:MAICut-20261217-04:R-01",
+      "state/rounds/MAICut-20261217-04.json",
       "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
+      "reports/architecture/P0.5-04-G1-BATCH-C-DECISION-AND-RESUMED-VALIDATION-20261216/00-EXECUTION-REPORT.md",
+      "reports/architecture/P0.5-04-G1-A-R-VALIDATION-REPORT-20261215.md",
       "state/findings.jsonl"
     ]
   },

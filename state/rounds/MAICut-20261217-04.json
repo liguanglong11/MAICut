@@ -104,12 +104,37 @@
       "received_at": "2026-12-17T12:37:28.946Z",
       "source": "ChatGPT G1-T2 P1-1 remediation independent re-review — Verdict PASS (supplied by Human 2026-12-17)",
       "reviewed_commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
-      "verdict": "FAIL",
+      "verdict": "PASS",
       "text_sha256": "d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd",
       "text_path": "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
-      "finding_ids": [
-        "F-0003",
-        "F-0004"
+      "finding_ids": [],
+      "repair_history": [
+        {
+          "at": "2026-12-18T12:10:00+08:00",
+          "by": "workbench-record-repair (Human-authorized MAICut initial alignment, 2026-12-18)",
+          "kind": "verdict-and-finding-link-correction",
+          "reason": "Correct Workbench parseReview misclassification for the unchanged round04 re-review text. New parser (workbench-repo-08) reads the explicit Verdict: PASS; original text contains no actual finding. Original Review text was preserved unchanged; this is a derived-record correction only, not Human confirmation/acceptance.",
+          "authorization": "Human MAICut initial alignment task 2026-12-18: “在已有授权范围内修复 Necessary Workbench 记录”; must preserve original record, basis and audit trail; do not alter acceptance status.",
+          "text_sha256": "d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd",
+          "text_path": "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
+          "previous_record_sha256": "1f9b2a15d1811d6b9b80c503450854ddbda898422456b2cf2f967b67e2f54840",
+          "previous_verdict": "FAIL",
+          "corrected_verdict": "PASS",
+          "previous_finding_ids": [
+            "F-0003",
+            "F-0004"
+          ],
+          "corrected_finding_ids": [],
+          "parsed_finding_ids": [],
+          "matched": [],
+          "added_finding_ids": [],
+          "evidence_refs": [
+            "commit:7afa39c996a03df503c65b460cfa4790840528d8",
+            "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
+            "workbench-repo-08/plugins/project-workbench/lib/handoff.js parseReview",
+            "state/findings.jsonl: F-0003,F-0004 withdrawn as parser artifacts"
+          ]
+        }
       ]
     }
   ],
