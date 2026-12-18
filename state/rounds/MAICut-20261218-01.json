@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261218-01",
+  "project_id": "maicut",
+  "mode": "assessment",
+  "created_at": "2026-12-18T04:11:07.479Z",
+  "task": {
+    "task_id": "MAICut-20261218-01",
+    "title": "MAICut 初始对齐（2026-12-18）：恢复并核对产品目标、代码基线、G1/VAL 历史状态、关键实现、Review 元数据与下一步；本轮只做 assessment，不改业务代码/不启动新任务。",
+    "text_path": "state/tasks/MAICut-20261218-01.md",
+    "text_sha256": "2d10698c4b4ca892c1d41db071d24cda71423172ad8f09d9d923595f314ea5eb"
+  },
+  "commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "base_commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "branch": "workbench-maicut-20261218-01-alignment",
+  "changed_files": [],
+  "plan_changes": [
+    "2026-12-18 initial alignment: product goal aligned to '本地优先 Mac/Windows 批量视频剪辑、Stage 1 批量剪辑 MVP' in plan objective (rev4); no new task or authorisation introduced; G1-T3 remains deferred placeholder."
+  ],
+  "question": "请审查本轮 MAICut Initial Alignment：1) 仓库绑定、基线（84e15ad 固定代码 commit）与 Git/GitHub 事实是否一致；2) dd55e31 是否正确定级为 sparse 部分树 review，而非完整仓库/重跑测试；3) VAL-01/02 BLOCKED、VAL-03 FAIL、VAL-04 scope-only PASS、VAL-21 PASS、Batch C 67 PASS/0 FAIL/81 BLOCKED 是否按最新证据表述，candidate 152/152 是否未被误当作 gate PASS；4) 10 项关键实现/测试/限制与旧注释是否如实；5) round04 R-01 FAIL→PASS 和 finding_ids→[] 的授权内记录修复（保留 repair_history 与原文 hash）是否可审计且未改变 pending/Human acceptance 状态；6) G1-T3 仍只有占位、无 acceptance/授权。请给 PASS / PASS_WITH_FINDINGS / FAIL 与逐条 findings。",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261218-01/L1.md",
+    "L2": "handoff/rounds/MAICut-20261218-01/L2.md",
+    "L3": "handoff/rounds/MAICut-20261218-01/L3.json"
+  },
+  "report_sha256": {
+    "L1": "8b7879552a598922a3ccf237ed57c4d1c666fa781d0596d76f5cc45fa5a42fa7",
+    "L2": "124ab7a9a518b5824c2c341b720d8dea3f5f4ef9e72a73ed4ab23a03995db489",
+    "L3": "ab99fde2ae1969ce772481286d7cc2834c6834a967e6b3ab99c154ad177f1182"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261218-01/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-18T04:11:15.298Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:f20876a8bb1f02561879bb68c1445c922fe69a21",
+        "report_hash:cf5b182f29f8ce91eb23322af646fa4cc52e85023f722076eacca9ff0ca9ecdb"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "f20876a8bb1f02561879bb68c1445c922fe69a21",
+    "published_at": "2026-12-18T04:11:15.298Z",
+    "verified": true,
+    "files_verified": 44,
+    "report_sha256": {
+      "L1": "8b7879552a598922a3ccf237ed57c4d1c666fa781d0596d76f5cc45fa5a42fa7",
+      "L2": "124ab7a9a518b5824c2c341b720d8dea3f5f4ef9e72a73ed4ab23a03995db489",
+      "L3": "ab99fde2ae1969ce772481286d7cc2834c6834a967e6b3ab99c154ad177f1182"
+    },
+    "report_hash": "cf5b182f29f8ce91eb23322af646fa4cc52e85023f722076eacca9ff0ca9ecdb",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261218-01/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "3b561da607c46b93369d5932b188f98bf7516e2c00565b1ac0b2a793db371084"
+}

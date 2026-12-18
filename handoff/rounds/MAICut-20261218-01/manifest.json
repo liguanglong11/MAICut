@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-18T04:11:07.479Z",
+  "round": "MAICut-20261218-01",
+  "slug": "MAICut-20261218-01",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "mode": "assessment",
+  "branch": "workbench-maicut-20261218-01-alignment",
+  "commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "base": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "question": "请审查本轮 MAICut Initial Alignment：1) 仓库绑定、基线（84e15ad 固定代码 commit）与 Git/GitHub 事实是否一致；2) dd55e31 是否正确定级为 sparse 部分树 review，而非完整仓库/重跑测试；3) VAL-01/02 BLOCKED、VAL-03 FAIL、VAL-04 scope-only PASS、VAL-21 PASS、Batch C 67 PASS/0 FAIL/81 BLOCKED 是否按最新证据表述，candidate 152/152 是否未被误当作 gate PASS；4) 10 项关键实现/测试/限制与旧注释是否如实；5) round04 R-01 FAIL→PASS 和 finding_ids→[] 的授权内记录修复（保留 repair_history 与原文 hash）是否可审计且未改变 pending/Human acceptance 状态；6) G1-T3 仍只有占位、无 acceptance/授权。请给 PASS / PASS_WITH_FINDINGS / FAIL 与逐条 findings。",
+  "declared_change_count": 0,
+  "cumulative_change_count": 0,
+  "files": [],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261218-01/L1.md",
+    "L2": "handoff/rounds/MAICut-20261218-01/L2.md",
+    "L3": "handoff/rounds/MAICut-20261218-01/L3.json"
+  },
+  "report_sha256": {
+    "L1": "8b7879552a598922a3ccf237ed57c4d1c666fa781d0596d76f5cc45fa5a42fa7",
+    "L2": "124ab7a9a518b5824c2c341b720d8dea3f5f4ef9e72a73ed4ab23a03995db489",
+    "L3": "ab99fde2ae1969ce772481286d7cc2834c6834a967e6b3ab99c154ad177f1182"
+  }
+}

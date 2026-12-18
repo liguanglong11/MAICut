@@ -1,0 +1,5 @@
+Commands run at code 84e15ad (worktree code unchanged; state commit e652b9a):
+`npm test` => 83 passed test files | 1 skipped; 526 passed | 2 skipped (528), exit 0. log sha256 da6112ac70117d2be8d22d367f44501717f9c265845a93578e98e5363b491522.
+`npm run typecheck` => tsc --noEmit && tsc --noEmit -p remotion/tsconfig.json, exit 0. log sha256 4d6480d3564b12aa17e489059f20cb6e4ba1028a5ce6773d2b61975cd9f76250.
+Batch C fresh temp: NODE_ENV=test MAICUT_DATA=$(mktemp -d /tmp/maicut-alignment-batchc-XXXXXX) ./node_modules/.bin/vitest run --config research/g1-batch-c/vitest.config.ts => 5 files, 152 passed/152, exit0; log sha256 9e7caf220db24c1e6c8f890bbaf45299faab57becda5919e5eae4aa8460ad93d. Batch C TypeScript tsc --noEmit -p research/g1-batch-c/tsconfig.json exit0 (empty log sha e3b0c442...).
+These fresh candidate assertions do not change formal gate 67 PASS/0 FAIL/81 BLOCKED. No external/network/paid calls; fresh temp data only. `git diff --check` exit0 after edits.

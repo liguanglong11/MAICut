@@ -1,0 +1,13 @@
+G1 validation facts per latest records (no PASS upgrades):
+- VAL-01: BLOCKED (A-R, 2026-12-15; original Batch A FAIL retained as history; H-02 not confirmed)
+- VAL-02: BLOCKED (A-R; original BLOCKED retained; H-03/provenance not closed)
+- VAL-03: FAIL (Batch A; license process docs absent; not retested in A-R)
+- VAL-04: PASS (scope-only in A-R; historical Batch A PASS retained)
+- VAL-21: PASS (A-R)
+
+Batch C, latest gate-valid record: 148 cases = 67 PASS / 0 FAIL / 81 BLOCKED / 0 NOT RUN; Batch C NOT complete.
+VAL-07 43 PASS (43/43); VAL-08 24 PASS (24/24); VAL-09 53 BLOCKED (V09-01..V09-53); VAL-10 28 BLOCKED (V10-01..V10-28).
+Blocked reasons: VAL-09 gate still needs GAP-09-01/GAP-09-02/GAP-09-03 design reviews and Human sign-off of role/process/results; GAP-09-04 undecided, GAP-09-05 residual not accepted. VAL-10 blocked by VAL-09 + GAP-10-01 open design review.
+Candidate assertions (not gate status): 148/148 baseline candidate; after review remediation 152/152 = 148 baseline + 4 supplementary VAL-08 cases (V08-25..28); fresh isolated rerun 2026-12-18 confirms 152/152; this never converts BLOCKED to PASS.
+Sources: reports/architecture/P0.5-04-G1-A-R-VALIDATION-REPORT-20261215.md; reports/.../P0.5-04-G1-BATCH-C-DECISION-AND-RESUMED-VALIDATION-20261216/00-EXECUTION-REPORT.md, 01-CASE-RESULTS.csv, 03-GATE-RESULT-AND-REMAINING-BLOCKED.md; reports/.../P0.5-04-G1-BATCH-C-REVIEW-REMEDIATION-20261216/00-REMEDIATION-REPORT.md.
+No later report found that superseded these states.
