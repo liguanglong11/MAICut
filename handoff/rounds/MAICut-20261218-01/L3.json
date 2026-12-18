@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261218-01",
+  "project_id": "maicut",
+  "commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "base_commit": "84e15ad9caee2a10c700cfe19246afdae67af5c2",
+  "generated_at": "2026-12-18T04:11:07.479Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261218-01/evidence/checks.txt",
+      "bytes": 917,
+      "lines": 1,
+      "sha256": "5d7083a35688021dd6724e10e83961d8066c04adc5caca66dc9067b60475bca6"
+    },
+    {
+      "id": "ALIGN-BASELINE",
+      "kind": "alignment-baseline",
+      "title": "Git/GitHub baseline reconciliation (2026-12-18)",
+      "file": "handoff/rounds/MAICut-20261218-01/evidence/ALIGN-BASELINE.txt",
+      "bytes": 2361,
+      "lines": 10,
+      "sha256": "5e4c9cdb9837b3c87e14b71c0387932c0c38d411edc7b9c237c12805c535db0d",
+      "note": ""
+    },
+    {
+      "id": "ALIGN-VAL",
+      "kind": "alignment-validation",
+      "title": "G1 VAL and Batch C reconciled status",
+      "file": "handoff/rounds/MAICut-20261218-01/evidence/ALIGN-VAL.txt",
+      "bytes": 1494,
+      "lines": 13,
+      "sha256": "74fe48091a2c1a5edbea2b52ce71d77047bad2621e9a42ac4ff922432546aef2",
+      "note": ""
+    },
+    {
+      "id": "ALIGN-IMPLEMENTATION",
+      "kind": "alignment-implementation",
+      "title": "Ten key implementation checks and residual limits",
+      "file": "handoff/rounds/MAICut-20261218-01/evidence/ALIGN-IMPLEMENTATION.txt",
+      "bytes": 2895,
+      "lines": 12,
+      "sha256": "f189c6e4ada2221f5d68de5f174ee6ec82564c039297b62d6e39be253b6ec027",
+      "note": ""
+    },
+    {
+      "id": "ALIGN-REPAIR",
+      "kind": "alignment-record-repair",
+      "title": "Audited round04 review metadata repair (derived only)",
+      "file": "handoff/rounds/MAICut-20261218-01/evidence/ALIGN-REPAIR.txt",
+      "bytes": 1309,
+      "lines": 8,
+      "sha256": "5a882fc4787a5cd7363484ec72681854c0d16e6837a38cd98e33581d7c9544bf",
+      "note": ""
+    },
+    {
+      "id": "ALIGN-TESTS",
+      "kind": "alignment-tests",
+      "title": "Fresh 2026-12-18 test commands and outputs",
+      "file": "handoff/rounds/MAICut-20261218-01/evidence/ALIGN-TESTS.txt",
+      "bytes": 970,
+      "lines": 5,
+      "sha256": "b3af413801242b6f170e090b7402974fc77913e795de4d49a7803f9b6818b3c3",
+      "note": ""
+    }
+  ]
+}
