@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 12,
-  "as_of": "2026-12-20T20:22:00+08:00",
-  "updated_at": "2026-12-20T12:21:35.658Z",
+  "revision": 13,
+  "as_of": "2026-12-20T20:26:30+08:00",
+  "updated_at": "2026-12-20T12:26:33.808Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-03：ChatGPT独立复审已收到并按协议收件为 MAICut-20261220-06 的 R-01（pending_human_confirmation，verdict PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE，findings F-0005…F-0009 open）。未设 CHATGPT_REVIEWED/HUMAN_ACCEPTED。复审确认：研究范围合规，无产品代码/main更改、无新视频、无伪造XHS证据；同赛道3支同作者SUP仅部分证据，无低表现对照/代表性/因果；D2v2部分元素（‘怎么约’、‘不会游泳能玩’）证据不足，必须对真实万宁条件与用户验证；评论为默认展示非系统样本；盲测阈值仅为定性；未独立重看本地视频。结论仍PARTIAL/INCONCLUSIVE。",
+  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 Human 执行 `/workbench confirm-review MAICut-20261220-06 R-01`（未确认前 CHATGPT_REVIEWED/HUMAN_ACCEPTED 均不得填写）；等待 Human 决定是否接受该评审与5条 findings。建议按评审暂停：不重复失败XHS访问，不在无真实万宁素材/授权/可读XHS样本前制作或发布；不启动产品开发。Human 提供新证据条件后再议。",
+  "next_action": "等待 Human 在 DSH Composer 执行三条 `/workbench confirm-review <round> R-01`（04/05/06）及随后三条 `/workbench accept <round> <commit> …`（确切命令见 experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md）；命令执行前 CHATGPT_REVIEWED/HUMAN_ACCEPTED 仍未设置。F-01…F-05 仍全部 open（不得关闭/降级）。无新证据前暂停，不制作/不发布/不启动产品开发。",
   "last_change": {
-    "at": "2026-12-20T12:21:35.658Z",
+    "at": "2026-12-20T12:26:33.808Z",
     "by": "agent",
-    "source": "ChatGPT Independent Review — EXPERIMENT-03, supplied by Human 2026-12-20 20:20+08:00. workbench_handoff_receive saved R-01 pending_human_confirmation with 5 findings.",
+    "source": "Human 2026-12-20 formal review recording message; review R-01 received for Round04/05/06; Human acceptance recorded as D-20261220-07, formal Workbench status waiting for Human commands per protocol.",
     "evidence_refs": [
+      "experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md",
       "state/reviews/MAICut-20261220-06/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md",
-      "state/rounds/MAICut-20261220-06.json"
+      "state/decisions.jsonl"
     ]
   },
   "next_node": "G1-M2"

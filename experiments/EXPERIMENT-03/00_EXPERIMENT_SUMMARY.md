@@ -78,6 +78,8 @@
 
 **Round05 补充（优先看）**：[10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md)、[11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)
 
+**ChatGPT 审查正式记录**：[12_CHATGPT_REVIEW_RECORD.md](12_CHATGPT_REVIEW_RECORD.md)（PASS_WITH_FINDINGS；结论仍 PARTIAL / INCONCLUSIVE）
+
 配套：`research/sample_registry.csv`、`research/douyin_16_recheck_20261220.csv`、`research/xhs_leads_not_samples.md`、`research/observation_notes/`、`research/raw/`（元数据/视频页文本）、`research/videos/`与`research/frames/`（本地媒体证据，版权原因不入git）。
 
 ## 6. 需要 Human 决定/提供的
