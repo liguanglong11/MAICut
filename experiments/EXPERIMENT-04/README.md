@@ -40,3 +40,5 @@
 - 所有品牌/人物/门店/产品/故事为虚构练习；未经授权不投放、不冒充真实。
 - 未验证的能力不能写成已验证；P0/P1/P2 各需 Human 另行授权。
 - 任何成功只能按 [08](08_WHAT_IT_CAN_AND_CANNOT_PROVE.md) 的范围表述，不能宣称平台传播、转化、通用自主或自我进化。
+
+> **2026-12-21 E4-A Visual Technology Lab（Harness-only H1）**：已按新任务做 40.47s 多技术路线实验片（3D baseline + 实际 Upsampler LTX2.5 直接AI），并记录 3D→AI重绘/视频的免费GPU额度失败、CUA审批超时(网页实际Playwright)、成本$0。**不是产品原生能力；3D→AI未验证；正式自审UNRESOLVED。** 见 [e4a_visual_lab/README.md](e4a_visual_lab/README.md)。

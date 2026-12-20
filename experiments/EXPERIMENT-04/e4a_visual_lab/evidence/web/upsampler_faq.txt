@@ -1,0 +1,27 @@
+How can I generate videos for free and without signing up?
+I've reached my limit of free generations. What can I do?
+How long are the generated videos?
+Are the videos watermarked?
+No, the videos are generated without any watermarks, allowing you to use them professionally or personally without obstruction.
+What format is the video?
+What resolution do the videos have?
+Resolution depends on the model. The free models generate landscape and portrait clips at 480p to 512p, and square clips at 640 to 768 pixels per side. In the paid version you pick the output size before you generate, up to 1080p, at up to 60 FPS.
+Are there more image-to-video options available for paid users?
+Can I use what I generate commercially?
+Do I have to credit Upsampler when I publish the result?
+Can I generate NSFW or explicit content?
+For AI Agents
+MCP Server
+API Docs
+Image Upscaling API
+Video Upscaling API
+llms.txt
+Legal
+Terms of Service
+Privacy Policy
+Refund Policy
+Contact Us
+Report Abuse
+Other
+Model Comparisons
+Free Tools

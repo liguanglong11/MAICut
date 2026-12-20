@@ -1,0 +1,20 @@
+[Parsed_ebur128_0 @ 0x154104560] t: 40.099979  TARGET:-23 LUFS    M: -33.0 S: -19.9     I: -20.1 LUFS       LRA:   5.1 LU  FTPK: -32.7 -33.4 dBFS  TPK:  -9.2  -9.9 dBFS
+[Parsed_ebur128_0 @ 0x154104560] t: 40.199979  TARGET:-23 LUFS    M: -36.7 S: -20.1     I: -20.1 LUFS       LRA:   5.1 LU  FTPK: -40.1 -38.8 dBFS  TPK:  -9.2  -9.9 dBFS
+[Parsed_ebur128_0 @ 0x154104560] t: 40.299979  TARGET:-23 LUFS    M: -41.1 S: -20.3     I: -20.1 LUFS       LRA:   5.1 LU  FTPK: -46.6 -47.4 dBFS  TPK:  -9.2  -9.9 dBFS
+[Parsed_ebur128_0 @ 0x154104560] t: 40.399979  TARGET:-23 LUFS    M: -46.3 S: -20.5     I: -20.1 LUFS       LRA:   5.1 LU  FTPK: -57.6 -58.1 dBFS  TPK:  -9.2  -9.9 dBFS
+[Parsed_ebur128_0 @ 0x154104560] Summary:
+
+  Integrated loudness:
+    I:         -20.1 LUFS
+    Threshold: -30.6 LUFS
+
+  Loudness range:
+    LRA:         5.1 LU
+    Threshold: -40.6 LUFS
+    LRA low:   -23.9 LUFS
+    LRA high:  -18.8 LUFS
+
+  True peak:
+    Peak:       -9.2 dBFS
+[out#0/null @ 0x153627ec0] video:503KiB audio:7588KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 1214 fps=0.0 q=-0.0 Lsize=N/A time=00:00:40.46 bitrate=N/A speed=64.9x elapsed=0:00:00.62

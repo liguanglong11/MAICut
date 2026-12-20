@@ -1,0 +1,30 @@
+{
+  "source_video": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/outputs/3d_base_unfold_960x540_24fps.mp4",
+  "style_image": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/inputs/luma_ref_h_open.jpg",
+  "prompt": "Make it a photorealistic commercial product photography style. Keep the exact same LUMA folding desk lamp: cream-white articulated arms and round base, sage-green dome shade, brass hinges, warm inner light, dark stone table. Real materials, soft studio lighting, subtle camera push-in. No morphing, no text, no logo, no people.",
+  "space": "multimodalart/ltx23-restyle-ic-lora",
+  "started_at": "2026-12-20T17:46:33.075Z",
+  "preview_videos": [
+    "https://multimodalart-ltx23-restyle-ic-lora.hf.space/gradio_api/file=/tmp/gradio/f54eabcc2ebd9128c1908b80bdf47f0261a47f28400fdf4eaa5b066312a805c0/3d_base_unfold_960x540_24fps.mp4"
+  ],
+  "clicked_at": "2026-12-20T17:46:43.728Z",
+  "gate": "ideo style transfer with Cseti/LTX2.3-22B_ReStyle_IC-LoRA on top of Lightricks/LTX-2.3 (distilled).\n\nUpload a source video (provides motion/content) and a style reference image (provides the look). The model re-renders the video in that style. Match prompts to the training caption template: Make it {style} style.\n\nSource video\n0:00 / 0:04\nStyle reference image\nStyle prompt\nAdvanced settings\n▼\nRestyle\nError\nStylized video\nError\nUsed seed\nExample style prompts\nmake it Disney 2D animation style. This style is characteriz...\nmake it childlike MS Paint digital art style. This style is ...\nMake it watercolor style.\nUse via API\n·\nBuilt with Gradio\n·\nSettings\nError\n×\nYou have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00.\nmultimodalart\n/\nltx23-restyle-ic-lora\n\n2",
+  "new_videos": [],
+  "final_text": "LTX-2.3 ReStyle IC-LoRA\n\nVideo-to-video style transfer with Cseti/LTX2.3-22B_ReStyle_IC-LoRA on top of Lightricks/LTX-2.3 (distilled).\n\nUpload a source video (provides motion/content) and a style reference image (provides the look). The model re-renders the video in that style. Match prompts to the training caption template: Make it {style} style.\n\nSource video\n0:00 / 0:04\nStyle reference image\nStyle prompt\nAdvanced settings\n▼\nRestyle\nError\nStylized video\nError\nUsed seed\nExample style prompts\nmake it Disney 2D animation style. This style is characteriz...\nmake it childlike MS Paint digital art style. This style is ...\nMake it watercolor style.\nUse via API\n·\nBuilt with Gradio\n·\nSettings\nError\n×\nYou have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00.\nmultimodalart\n/\nltx23-restyle-ic-lora\n\n2",
+  "responses": [
+    {
+      "s": 206,
+      "u": "https://multimodalart-ltx23-restyle-ic-lora.hf.space/gradio_api/file=/tmp/gradio/f54eabcc2ebd9128c1908b80bdf47f0261a47f28400fdf4eaa5b066312a805c0/3d_base_unfold_960x540_24fps.mp4",
+      "ct": "video/mp4"
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://multimodalart-ltx23-restyle-ic-lora.hf.space/gradio_api/file=/tmp/gradio/f54eabcc2ebd9128c1908b80bdf47f0261a47f28400fdf4eaa5b066312a805c0/3d_base_unfold_960x540_24fps.mp4",
+      "poster": "",
+      "ready": 4
+    }
+  ],
+  "links": [],
+  "elapsed_s": 20.708
+}

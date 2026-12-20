@@ -1,0 +1,34 @@
+{
+  "input": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/inputs/luma_ref_h_open.jpg",
+  "prompt": "Turn this 3D render into a photorealistic commercial product photograph. Keep the exact same LUMA folding desk lamp: identical sage-green dome shade, cream-white four-segment articulated arms and round base, brass hinges, inner warm glow. Same pose, same composition, same dark stone table and deep green-black wall. Make the materials physically real: matte sage enamel shade, cream powder-coated metal, real brass hinge details, realistic surface microtexture, natural soft reflections, physically correct contact shadows, subtle dust particles and very soft studio light falloff. Full-frame product photo, 85mm lens, premium editorial lighting. No text. No logo. No people.",
+  "model": "Qwen Image Edit",
+  "started_at": "2026-12-20T17:42:54.849Z",
+  "baseline_images": [
+    "https://images.upsampler.com/61_ajdm9b9fTIao2zy6x9HbxaJafAoGLYGd9NZvvoV0/size:256:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2ZyZWUtdG9vbHMvZXhhbXBsZXMvaW1hZ2UtZWRpdGluZy9lZGl0LXJhaW5jb2F0LWlucHV0LXYxLmpwZw",
+    "https://images.upsampler.com/lsBilVPx35AWHwRoI2bGsfDWbJ6OlMV8qFCZs_IoZlk/size:256:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2ZyZWUtdG9vbHMvZXhhbXBsZXMvaW1hZ2UtZWRpdGluZy9lZGl0LXJhaW5jb2F0LW91dHB1dC12Mi5qcGc",
+    "https://images.upsampler.com/C_Fx78H4QFWSe-mUVrpZ3hqoq_xCd0xOq8el_PlZzko/size:256:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2ZyZWUtdG9vbHMvZXhhbXBsZXMvaW1hZ2UtZWRpdGluZy9lZGl0LXNvZmEtaW5wdXQtdjEuanBn",
+    "https://images.upsampler.com/SNmYXQmVQfCc9dCRwOTjX1fOAbS5vkhPtB-fMDs8EJY/size:256:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2ZyZWUtdG9vbHMvZXhhbXBsZXMvaW1hZ2UtZWRpdGluZy9lZGl0LXNvZmEta2xlaW4tb3V0cHV0LXYxLmpwZw",
+    "https://images.upsampler.com/tmPqrknZnfbUN-E4qXcXYrwgYN4lPaC5IGaNdnFFXMw/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvY2FwYWJpbGl0eS1jYXJkcy9nZW5lcmF0ZS1jcmFuZXMuanBn",
+    "https://images.upsampler.com/c-DJKLth3hQdBLZAdfxEGcKxXuTG-8BnWO2PFDFi8DQ/size:384:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvY2FwYWJpbGl0eS1jYXJkcy91cHNjYWxlLXYzLmpwZw",
+    "https://images.upsampler.com/vd9_YVaSlz1E_qoxnbFluZxAFYTYDug7r_wBfyyHKxM/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvY2FwYWJpbGl0eS1jYXJkcy9lZGl0LXYyLmpwZw",
+    "https://images.upsampler.com/l-51UoX4iN8WDaqp7D2b8O2ziZ_xSXeaDTE5CdtgXNI/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvY2FwYWJpbGl0eS1jYXJkcy9lZGl0LXYyLWFmdGVyLmpwZw",
+    "https://images.upsampler.com/HaMdWBXS1LrkbjDsZm0Uic8L7DYxuB3L1zMOTLxBMo0/size:384:0/resizing_type:fit/quality:92/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvY2FwYWJpbGl0eS1jYXJkcy92aWRlby1wb3N0ZXItYXN0cm9uYXV0LXYyLmpwZw",
+    "https://images.upsampler.com/aDK6QMxhbsfywrKWM7wZyQy-dfiyZGCfl7NkfJPyPKg/size:750:0/resizing_type:fit/quality:92/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvY2FwYWJpbGl0eS1jYXJkcy92aWRlby11cHNjYWxlLXBvc3Rlci1zZWVkYW5jZS12Mi5qcGc",
+    "https://images.upsampler.com/0t96i4kKBe2sS_uzrqVvRM8MqK6fItnI_pbpiPEcnIM/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvcHJldmlld3MvZWRpdC1yZW1vdmUtYmVmb3JlLXYyLmpwZw",
+    "https://images.upsampler.com/48IT_kGS3brSX8Ep_5HZYXMUEzHZHiLfReflA8RtPQ8/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvcHJldmlld3MvZWRpdC1yZW1vdmUtYWZ0ZXItdjIuanBn",
+    "https://images.upsampler.com/DdAbkbuEYhveICXjPMC62nycMS48ghZiE6qCnPuiQxo/size:3840:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvZHJhZ29uX2xvdy5qcGc",
+    "https://images.upsampler.com/UV7ZpTEWTpXeVqpU3uqoyHmzejufkYbCZERvaifxApY/size:3840:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvZHJhZ29uX2hpZ2guanBn",
+    "https://images.upsampler.com/gw3WO7yoMJKtD0pDpiu4JY9egsdAxL5mkSqsIDxjwx0/size:3840:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvcHJldmlld3MvZ2VuLXNlcnVtLTRrLXYxLmpwZw",
+    "https://images.upsampler.com/gw3WO7yoMJKtD0pDpiu4JY9egsdAxL5mkSqsIDxjwx0/size:3840:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvcHJldmlld3MvZ2VuLXNlcnVtLTRrLXYxLmpwZw"
+  ],
+  "clicked_at": "2026-12-20T17:42:59.576Z",
+  "result_src": "https://images.upsampler.com/PkN0iykBMA1WHE4q4JaBegcjQplPj-sbZMfxjvbqwVc/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvZHJhZ29uX2xvdy5qcGc",
+  "downloaded": {
+    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/outputs/ai_image_edit_hero_qwen.png",
+    "bytes": 23716,
+    "src": "https://images.upsampler.com/PkN0iykBMA1WHE4q4JaBegcjQplPj-sbZMfxjvbqwVc/size:750:0/resizing_type:fit/format:webp/aHR0cHM6Ly9zdGF0aWMudXBzYW1wbGVyLmNvbS9fc3RhdGljL2xhbmRpbmcvZHJhZ29uX2xvdy5qcGc"
+  },
+  "done": true,
+  "text_tail": "ing light and texture, which covers most of what people want from free AI inpainting online. For a single unwanted object, the free object remover is quicker. To paint the exact area yourself, use the free AI inpainting tool, and to widen the frame, the free AI image extender.\n\nWhen to use the premium editor\n\nThis free tool is built for fast, prompt-driven edits with nothing to install and no account. When you need more control, the premium editor on Upsampler is the next step. It keeps your image at full resolution instead of resizing it to a preset, and it lets you mask the exact area you want changed so edits are precise and non-destructive, leaving the rest of the photo untouched. That combination of full-resolution output and masking is the right choice for client work, product photos, and any image where the surrounding detail has to stay exactly as it was.\n\nFrequently Asked Questions\nHow can I edit an image for free and without signing up?\nDoes it keep the rest of my photo intact?\nDoes it work on real photos or only AI images?\nI've reached my limit of free edits. What can I do?\nAre there content restrictions?\nAre the edited images watermarked?\nCan I use what I generate commercially?\nDo I have to credit Upsampler when I publish the result?\nCan I generate NSFW or explicit content?\nFor AI Agents\nMCP Server\nAPI Docs\nImage Upscaling API\nVideo Upscaling API\nllms.txt\nLegal\nTerms of Service\nPrivacy Policy\nRefund Policy\nContact Us\nReport Abuse\nOther\nModel Comparisons\nFree Tools",
+  "elapsed_s": 10.575
+}

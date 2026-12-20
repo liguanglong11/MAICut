@@ -1,0 +1,27 @@
+{
+  "input": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/inputs/luma_ref_h_open.jpg",
+  "prompt": "Make this 3D render a photorealistic commercial product photograph. Keep the identical LUMA folding desk lamp: sage-green dome shade, cream-white articulated arms and base, brass hinges, warm light. Same pose and composition, dark stone table, deep green-black wall. Real matte enamel, powder-coated metal, natural reflections, contact shadows, subtle dust. No text, no logo.",
+  "space": "Qwen/Qwen-Image-Edit-2511",
+  "started_at": "2026-12-20T17:51:25.743Z",
+  "clicked_at": "2026-12-20T17:51:34.261Z",
+  "gate": "Learn more about the Qwen-Image series. Try on Qwen Chat, or download model to run locally with ComfyUI or diffusers.\n\nError\nPrompt\nEdit!\nAdvanced Settings\n▼\nUse via API\n·\nBuilt with Gradio\n·\nSettings\nError\n×\nYou have exceeded your ZeroGPU quota (360s requested vs. -180s left). Try again in 0:00:00.\nQwen\n/\nQwen-Image-Edit-2511\n\n518",
+  "final_text": "Learn more about the Qwen-Image series. Try on Qwen Chat, or download model to run locally with ComfyUI or diffusers.\n\nError\nPrompt\nEdit!\nAdvanced Settings\n▼\nUse via API\n·\nBuilt with Gradio\n·\nSettings\nError\n×\nYou have exceeded your ZeroGPU quota (360s requested vs. -180s left). Try again in 0:00:00.\nQwen\n/\nQwen-Image-Edit-2511\n\n518",
+  "imgs": [
+    {
+      "src": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/qwen_image_edit_logo.png",
+      "nw": 1760,
+      "nh": 392
+    },
+    {
+      "src": "https://qwen-qwen-image-edit-2511.hf.space/gradio_api/file=/tmp/gradio/6d2947a026b8f41cc9f3c03db2a5fa4dd6659aa00ccbb015cdd1cd6d9eaea659/luma_ref_h_open.jpg",
+      "nw": 1920,
+      "nh": 1080
+    },
+    {
+      "src": "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='576'%20height='576'%20viewBox='0%200%20576%20576'%20fill='none'%3e%3cpath%20d='M287.5%20229L86%20344.5L287.5%20460L489%20344.5L287.5%20229Z'%20stroke='url(%23paint0_linear_102_7)'%20stroke-width='59'%20stroke-linejoin='round'/%3e%3cpath%20d='M287.5%20116L86%20231.5L287.5%20347L489%20231.5L287.5%20116Z'%20stroke='url(%23paint1_linear_102_7)'%20stroke-width='59'%20stroke-linejoin='round'/%3e%3cpath%20d='M86%20344L288%20229'%20stroke='url(%23paint2_linear_102_7)'%20stroke-width='59'%20stroke-linejoin='bevel'/%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_102_7'%20x1='60'%20y1='341'%20x2='429.5'%20y2='344'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F9D100'/%3e%3cstop%20offset='1'%20stop-color='%23F97700'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_102_7'%20x1='513.5'%20y1='231'%20x2='143.5'%20y2='231'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F9D100'/%3e%3cstop%20offset='1'%20stop-color='%23F97700'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_102_7'%20x1='60'%20y1='344'%20x2='428.987'%20y2='341.811'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F9D100'/%3e%3cstop%20offset='1'%20stop-color='%23F97700'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e",
+      "nw": 576,
+      "nh": 576
+    }
+  ],
+  "elapsed_s": 18.588
+}

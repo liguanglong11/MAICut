@@ -1,0 +1,34 @@
+LTX-2.3 ReStyle IC-LoRA
+
+Video-to-video style transfer with Cseti/LTX2.3-22B_ReStyle_IC-LoRA on top of Lightricks/LTX-2.3 (distilled).
+
+Upload a source video (provides motion/content) and a style reference image (provides the look). The model re-renders the video in that style. Match prompts to the training caption template: Make it {style} style.
+
+Source video
+Drop Video Here
+- or -
+Click to Upload
+Style reference image
+Drop Image Here
+- or -
+Click to Upload
+Style prompt
+Advanced settings
+▼
+Restyle
+Stylized video
+Used seed
+Example style prompts
+make it Disney 2D animation style. This style is characteriz...
+make it childlike MS Paint digital art style. This style is ...
+Make it watercolor style.
+Use via API
+·
+Built with Gradio
+·
+Settings
+multimodalart
+/
+ltx23-restyle-ic-lora
+
+2

@@ -1,0 +1,129 @@
+{
+  "input": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/inputs/luma_ref_h_folded.jpg",
+  "prompt": "Realistic product commercial shot. The folded LUMA desk lamp on the dark stone table slowly unfolds its four articulated cream-white arms. The sage-green dome shade rises and settles. At the end, a warm light turns on and softly glows across the table. Keep the exact same lamp shape, proportions, colors, base, background and framing. Slow locked-off camera with a subtle push-in. Photorealistic materials, natural reflections, soft shadows, subtle dust in the air. No people. No text. No logo.",
+  "model": "LTX 2.5",
+  "aspect": "Landscape (16:9)",
+  "duration": "2 seconds",
+  "started_at": "2026-12-20T17:40:15.058Z",
+  "video_responses": [
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/landing/previews/vid-motorbike-v1.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/free-tools/examples/video-generator/vgen-motorbike-output-v3.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/landing/bento/bee4k-after-v1.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/free-tools/examples/video-generator/vgen-sprint-output-v1.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/landing/bento/bee4k-before-v1.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/free-tools/examples/video-generator/vgen-motorbike-output-v3.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/free-tools/examples/video-generator/vgen-sprint-output-v1.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/free-tools/examples/video-generator/vgen-sprint-output-v1.mp4",
+      "content_type": "video/mp4"
+    },
+    {
+      "status": 206,
+      "url": "https://static.upsampler.com/_static/free-tools/examples/video-generator/vgen-motorbike-output-v3.mp4",
+      "content_type": "video/mp4"
+    }
+  ],
+  "prompt_filled": true,
+  "clicked_at": "2026-12-20T17:40:21.384Z",
+  "after_videos": [
+    {
+      "src": "https://static.upsampler.com/_static/landing/capability-cards/video-clip-astronaut-v4.mp4",
+      "poster": "",
+      "ready": 0
+    },
+    {
+      "src": "https://static.upsampler.com/_static/landing/capability-cards/video-clip-seedance-v4.mp4",
+      "poster": "",
+      "ready": 0
+    },
+    {
+      "src": "https://static.upsampler.com/_static/landing/previews/vid-motorbike-v1.mp4",
+      "poster": "",
+      "ready": 4
+    },
+    {
+      "src": "https://static.upsampler.com/_static/landing/bento/bee4k-before-v1.mp4",
+      "poster": "",
+      "ready": 4
+    },
+    {
+      "src": "https://static.upsampler.com/_static/landing/bento/bee4k-after-v1.mp4",
+      "poster": "",
+      "ready": 4
+    }
+  ],
+  "after_links": [
+    {
+      "t": "🤗\nConnect Hugging Face\nGPU priority · higher free limits",
+      "href": "https://upsampler.com/api/hf/connect?returnTo=%2Ffree-video-generator-no-signup",
+      "download": ""
+    },
+    {
+      "t": "AI Video Upscaler\n\nVIDEO · UNLIMITED IN BROWSER\n\nUpscale and enhance videos with fast GAN super-resolution. No sign-up, no watermark.\n\nTRY FOR FREE →",
+      "href": "https://upsampler.com/free-video-upscaler-no-signup",
+      "download": ""
+    },
+    {
+      "t": "3D Parallax Effect\n\nVIDEO · UNLIMITED IN BROWSER\n\nAnimate any photo into a looping 3D parallax video from an AI depth map.\n\nTRY FOR FREE →",
+      "href": "https://upsampler.com/free-3d-parallax-generator-no-signup",
+      "download": ""
+    },
+    {
+      "t": "Unblur Video\n\nVIDEO · UNLIMITED IN BROWSER\n\nSharpen soft, low-res, or compressed video clips frame by frame with AI.\n\nTRY FOR FREE →",
+      "href": "https://upsampler.com/free-unblur-video-no-signup",
+      "download": ""
+    },
+    {
+      "t": "AI Dance Video Generator\n\nVIDEO · FREE DAILY\n\nMake a person or character in a photo dance: hip hop, ballet, salsa, robot, or a viral dance.\n\nTRY FOR FREE →",
+      "href": "https://upsampler.com/free-ai-dance-video-generator-no-signup",
+      "download": ""
+    },
+    {
+      "t": "free AI video upscaler",
+      "href": "https://upsampler.com/free-video-upscaler-no-signup",
+      "download": ""
+    },
+    {
+      "t": "Video Upscaling API",
+      "href": "https://upsampler.com/video-upscaling-api",
+      "download": ""
+    }
+  ],
+  "final_text": "r to generate them separately.\n\nText to video versus image to video\n\nThere are two ways to start. Text to video begins from words alone, which is ideal when you want something brand new and have no source picture to work from. Image to video begins from a still you upload and brings that exact picture to life, which is the right choice when you already have art, a photo, or a logo you want to animate. If you have neither, you can make the still first with the free AI image generator and animate it here. If the picture you have is almost right, the free AI image editor can change its background or style before you animate it. The practical rule is simple: start from words to invent a fresh scene, and start from an image to add movement to a specific picture. Some models here handle only one mode, others handle both, so the input image field appears whenever the chosen model can use one.\n\nThe models: LTX 2.5, LTX 2.3, Wan 2.2 14B and Wan 2.2 5B\n\nFour open video models run here for free, and you pick one in the Model field. LTX 2.5 is the latest from Lightricks and generates synchronized audio with the clip, from a prompt or an image; it uses about twice as much of the daily free allowance per clip as LTX 2.3, the previous version, which also makes sound. Wan 2.2 14B is the full-size Wan model from Alibaba and gives the highest quality here, slower per clip, and it can also take a last frame to end on. Wan 2.2 5B is the fast option, with custom aspect ratios. So if you came looking for Wan 2.2 or LTX for free, this is the place: choose the model and start.\n\nWhat people make\n\nShort AI video is a fast way to fill a content calendar. Marketers build social clips and reels for stories and feeds where a few seconds of motion stops the scroll. Teams sketch out ad concepts and product teasers before committing to a full shoot. Artists and photographers animate still photos and illustrations to give a flat image depth and life. And a growing crowd simply turns AI art into motion, taking a generated image and letting it breathe, sway, or drift. Because every clip is free of watermarks, you can drop the results straight into a post, a pitch deck, or a longer edit without anything getting in the way. And when a clip deserves a bigger stage, the free AI video upscaler sharpens and enlarges it after the fact.\n\nFrequently Asked Questions\nHow can I generate videos for free and without signing up?\nI've reached my limit of free generations. What can I do?\nHow long are the generated videos?\nAre the videos watermarked?\nWhat format is the video?\nWhat resolution do the videos have?\nAre there more image-to-video options available for paid users?\nCan I use what I generate commercially?\nDo I have to credit Upsampler when I publish the result?\nCan I generate NSFW or explicit content?\nFor AI Agents\nMCP Server\nAPI Docs\nImage Upscaling API\nVideo Upscaling API\nllms.txt\nLegal\nTerms of Service\nPrivacy Policy\nRefund Policy\nContact Us\nReport Abuse\nOther\nModel Comparisons\nFree Tools",
+  "downloaded": {
+    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/outputs/direct_ai_ltx25_unfold_attempt1.mp4",
+    "status": 200,
+    "bytes": 683449,
+    "url": "https://static.upsampler.com/_static/landing/capability-cards/video-clip-astronaut-v4.mp4"
+  },
+  "elapsed_s": 21.451
+}

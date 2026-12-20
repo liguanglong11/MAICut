@@ -1,0 +1,49 @@
+{
+  "segments": [
+    [
+      "title",
+      3.2
+    ],
+    [
+      "input",
+      3.8
+    ],
+    [
+      "baseline",
+      3.0
+    ],
+    [
+      "3dclip",
+      4.041667
+    ],
+    [
+      "direct",
+      3.2
+    ],
+    [
+      "aiclip",
+      2.041667
+    ],
+    [
+      "compare",
+      3.8
+    ],
+    [
+      "walls",
+      5.0
+    ],
+    [
+      "other",
+      4.0
+    ],
+    [
+      "value",
+      4.4
+    ],
+    [
+      "end",
+      4.0
+    ]
+  ],
+  "actual_concat_duration": 40.466667
+}

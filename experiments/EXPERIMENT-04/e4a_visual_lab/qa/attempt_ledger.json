@@ -1,0 +1,168 @@
+{
+  "experiment": "EXPERIMENT-04 E4-A Visual Technology Lab",
+  "date": "2026-12-21",
+  "boundaries": {
+    "harness_only": true,
+    "not_product_native": true,
+    "published": false,
+    "main_modified": false,
+    "product_code_modified": false,
+    "paid_usd": 0
+  },
+  "cua": {
+    "capabilities_checked": true,
+    "safari_get_app": "APP_ACCESS_TIMED_OUT: approval request timed out without user response",
+    "cua_operations_completed": 0,
+    "fallback": "Playwright chrome-headless-shell; not CUA"
+  },
+  "sources": [
+    "evidence/web/*.log",
+    "evidence/web/*.json",
+    "evidence/outputs/*.json",
+    "evidence/web/*.jpg"
+  ],
+  "attempts": [
+    {
+      "id": "turn-direct-attempt1",
+      "route": "direct AI / Upsampler LTX 2.5",
+      "submitted": true,
+      "result": "aborted while WAITING FOR A FREE GPU 15% at 21.45s; script closed; wrong sample video downloaded then rejected",
+      "elapsed_s": 21.45,
+      "output": null,
+      "note": "false download was an Upsampler landing example, not output"
+    },
+    {
+      "id": "turn-direct-attempt2",
+      "route": "direct AI / Upsampler LTX 2.5",
+      "submitted": true,
+      "result": "success; RESULT READY screenshot at poll23=246.3s; CTA 'See result' missed so script waited to486.8s; result file recovered posthoc from captured gradio URL",
+      "elapsed_s_to_observed_ready": 246.3,
+      "elapsed_s": 486.8,
+      "output": "evidence/outputs/direct_ai_ltx25_unfold.mp4",
+      "note": "768x448 24fps 49f 2.041667s AAC 124463B"
+    },
+    {
+      "id": "image-editor-attempt1",
+      "route": "3D still -> AI image / Upsampler Image Editor (Qwen Edit)",
+      "submitted": true,
+      "result": "stopped early at10.575s due wrong example image detection; not a real result",
+      "elapsed_s": 10.575,
+      "output": null
+    },
+    {
+      "id": "image-editor-attempt2",
+      "route": "3D still -> AI image / Upsampler Image Editor (Qwen Edit)",
+      "submitted": true,
+      "result": "free runs used paywall after 305.5s; no output",
+      "elapsed_s": 305.54,
+      "output": null
+    },
+    {
+      "id": "hf-restyle-attempt1",
+      "route": "3D video -> AI video / HF ltx23-restyle-ic-lora",
+      "submitted": false,
+      "result": "image file input locator became stale after source video upload; script timed out before click",
+      "elapsed_s": 38.7,
+      "output": null
+    },
+    {
+      "id": "hf-restyle-attempt2",
+      "route": "3D video -> AI video / HF ltx23-restyle-ic-lora",
+      "submitted": true,
+      "result": "ZeroGPU quota error: 240s requested vs -120s left",
+      "elapsed_s": 20.708,
+      "output": null
+    },
+    {
+      "id": "qwen-image-edit",
+      "route": "3D still -> AI image / Qwen-Image-Edit-2511 HF Space",
+      "submitted": true,
+      "result": "ZeroGPU quota error: 360s requested vs -180s left",
+      "elapsed_s": 18.588,
+      "output": null
+    },
+    {
+      "id": "pollinations-edit",
+      "route": "3D still -> AI image / Pollinations API",
+      "submitted": true,
+      "result": "HTTP403 kontext requires a Pollinations API key",
+      "output": null
+    },
+    {
+      "id": "movoa-attempt1",
+      "route": "direct AI / Movoa MiniMax H3",
+      "submitted": false,
+      "result": "clicked non-submit text element; page returned to top; no generation",
+      "elapsed_s": 19.793,
+      "output": null
+    },
+    {
+      "id": "movoa-attempt2",
+      "route": "direct AI / Movoa MiniMax H3",
+      "submitted": true,
+      "result": "clicked Make it free; page then said Free clip used / Sign in to make this clip; script broke early on FAQ text and missed retrieval",
+      "elapsed_s": 16.734,
+      "output": null
+    },
+    {
+      "id": "upscaler-real-esrgan",
+      "route": "other / Upsampler AI Video Upscaler on-device Real-ESRGAN",
+      "submitted": true,
+      "result": "46% at screenshot; CPU no graphics card, about13min left; killed after experiment window; no output",
+      "output": null
+    },
+    {
+      "id": "parallax-attempt1",
+      "route": "other / Depth Anything V2 3D Parallax",
+      "submitted": true,
+      "result": "daily free runs modal; offered on-device fallback but not clicked; stopped",
+      "output": null
+    },
+    {
+      "id": "parallax-attempt2",
+      "route": "other / Depth Anything V2 3D Parallax",
+      "submitted": true,
+      "result": "script broke early after 17.7s; no output",
+      "elapsed_s": 17.724,
+      "output": null
+    },
+    {
+      "id": "3d-baseline",
+      "route": "control / 3D baseline",
+      "submitted": true,
+      "result": "success after 3 render attempts; wrong camera and NaN/blank earlier renders discarded",
+      "output": "evidence/outputs/3d_base_unfold_1920x1080_24fps.mp4",
+      "note": "97f 4.041667s 1920x1080 24fps; initial timed pass 23s"
+    }
+  ],
+  "counts": {
+    "model_submit_clicks": 11,
+    "successful_model_video_outputs": 1,
+    "successful_3d_control_clips": 1,
+    "wrong_download_files_discarded": 3,
+    "baseline_rejects_discarded": 2
+  },
+  "cost": {
+    "paid_usd": 0,
+    "purchases": 0,
+    "subscriptions": 0,
+    "free_quotas_used": "Upsampler 1 usable LTX2.5 result then today's free runs exhausted; Movoa 1 guest clip flagged used, result not recovered; HF ZeroGPU quota negative; no paid bypass"
+  },
+  "time": {
+    "first_retained_file": "01:36:42",
+    "last_retained_file": "02:01:12",
+    "approx_wall_min": 24.5,
+    "3d_baseline_measured_s": 23.0,
+    "direct_ai_observed_ready_s": 246.3,
+    "direct_ai_total_script_s": 486.8
+  },
+  "automation_errors": {
+    "false_downloads": [
+      "astronaut sample (Upsampler landing)",
+      "dragon sample webp (image editor landing example)",
+      "jack-o-lantern showcase video (Movoa)"
+    ],
+    "recovered": "direct AI output recovered from captured gradio URL; all false downloads/rejected attempts discarded from outputs",
+    "baseline": "wrong camera (old 3d timeline clip), NaN clamp (blank), viewport/blank; final successful at1920 with setSceneStatic and fixed clamp"
+  }
+}

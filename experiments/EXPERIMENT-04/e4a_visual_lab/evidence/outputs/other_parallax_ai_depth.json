@@ -1,0 +1,49 @@
+{
+  "input": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/inputs/luma_ref_h_open.jpg",
+  "model": "Depth Anything V2 Small on-device",
+  "started_at": "2026-12-20T17:52:44.975Z",
+  "buttons": [
+    "",
+    "Premium Tools",
+    "Depth Anything V2 Small",
+    "",
+    "Create 3D Parallax",
+    "BEFORE\nAFTER\nGarden depth loop\nTry it",
+    "BEFORE\nAFTER\nPark selfie in 3D\nTry it",
+    "Share",
+    "Feedback",
+    "gongbi cranes over gold silk\nIMAGE GENERATE\n49 models\nView Models",
+    "IMAGE UPSCALE\n6 models\nView Models",
+    "make the raincoat blue\nIMAGE EDIT\n40 models\nView Models",
+    "sprinting on the moon\nVIDEO GENERATE\n24 models\nView Models",
+    "VIDEO UPSCALE\n5 models\nView Models",
+    "Powered by 24 AI models\nMiniMax H3 Max Turbo\nMiniMax H3\nSeedance 2.5\nWan 3.0\nHappyWan\nGemini Omni 1.2 Flash\n+18 more",
+    "More info",
+    "More video generation examples",
+    "Powered by 5 AI models\nLTX 2.5\nSeedVR 2\nRelayVSR\nGAN\nRTX VSR",
+    "More info",
+    "",
+    "More video upscaling examples",
+    "Powered by 6 AI models\nP Image Upscale\nKrea 2\nSeed VR 2\nFlux\nStable Diffusion\nGAN",
+    "More info",
+    "",
+    "Zoom In",
+    "More image upscaling examples",
+    "Powered by 49 AI models\nMuse Image\nNano Banana 2\nNano Banana 2.1\nGPT Image 2\nGPT Image 2.5 Flare\nGPT Image 2.5 Sunburst\n+43 more",
+    "More info",
+    "More image generation examples",
+    "Powered by 40 AI models\nMuse Image\nNano Banana 2.1\nNano Banana 3\nSeedream 5 Pro\nGPT Image 2\nGPT Image 2.5 Flare\n+34 more"
+  ],
+  "inputs": [
+    {
+      "t": "file",
+      "value": "",
+      "min": "",
+      "max": "",
+      "accept": "image/png,.png,image/jpeg,.jpeg,.jpg,image/webp,.webp",
+      "ph": ""
+    }
+  ],
+  "final_text": " shimmer slightly at high motion amounts; lowering the motion usually resolves it. The preview and exports render at up to 1080p from your original photo. MP4 export uses your browser's hardware encoder (current Chrome and Edge; the GIF export works everywhere). Photos are processed transiently for the depth call and never stored in a gallery.\n\nFrequently Asked Questions\nHow do I make a 3D parallax effect from a photo for free?\nIs there an unlimited or private way to make 3D parallax photos?\nIs this the same as converting 2D to 3D?\nDo motion adjustments cost anything?\nWhich photos work best?\nWhy do some edges shimmer at high motion?\nWhat formats can I export?\nWhat does the free daily allowance cover?\nWhat happens to my photos?\nDoes it add a watermark to my result?\nCan I use what I generate commercially?\nDo I have to credit Upsampler when I publish the result?\nCan I generate NSFW or explicit content?\nFor AI Agents\nMCP Server\nAPI Docs\nImage Upscaling API\nVideo Upscaling API\nllms.txt\nLegal\nTerms of Service\nPrivacy Policy\nRefund Policy\nContact Us\nReport Abuse\nOther\nModel Comparisons\nFree Tools\n\nYou've used today's free runs. Continue in Upsampler to keep going.\n\nDEDICATED GPUS · NO QUEUE · NO DAILY LIMIT\nFinish this in the Premium Video Generator\n\nLonger, higher-quality AI video\n\nYour image\n\nYour image will be ready in the Premium Video Generator\n\nThe most advanced text-to-video and image-to-video models\nExtend existing clips into longer videos\nGenerate longer clips, up to 20 seconds\nContinue in the Premium Video Generator\n\nOne-time credits: $50 buys 1,250 credits (any amount from $10), or Pro at $15/mo for 1,000 credits. See pricing\n\nCreate a free account\nRun with Depth Anything V2 Small\nfree, on device\nOr come back tomorrow, the free allowance resets within 24 hours\nClose",
+  "elapsed_s": 17.724
+}

@@ -1,0 +1,210 @@
+{
+  "input": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/inputs/luma_ref_h_folded.jpg",
+  "prompt": "Realistic product commercial shot. The folded LUMA desk lamp on a dark stone table slowly unfolds its four articulated cream-white arms, the sage-green dome shade rises, and then a warm light turns on and glows across the table. Keep the exact same lamp shape, proportions, colors, base, background and framing. Slow subtle push-in camera, photorealistic materials, natural reflections, soft shadows, subtle dust. No people, no text, no logo.",
+  "model": "MiniMax H3",
+  "mode": "Photo to video",
+  "shape": "16:9",
+  "quality": "480p",
+  "length": "4s",
+  "started_at": "2026-12-20T17:50:36.364Z",
+  "baseline_videos": [
+    "https://cdn.movoa.ai/videos/movoa-showcase/jack-o-lantern-lights-up.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/monkey-takes-water-bottle.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/giant-crab-at-harbor.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/window-cuddles-with-dog.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/helicopter-extraction-on-bridge.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/witch-hats-and-reactions.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/robot-boxer-kicks-up-dust.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/woman-in-printing-workshop.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/jack-o-lantern-lights-up.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/monkey-takes-water-bottle.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/giant-crab-at-harbor.mp4",
+    "https://cdn.movoa.ai/videos/movoa-showcase/witch-hats-and-reactions.mp4",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "baseline_links": [
+    "https://movoa.ai/",
+    "https://movoa.ai/christmas",
+    "https://movoa.ai/",
+    "https://movoa.ai/ai-video-trends",
+    "https://movoa.ai/history",
+    "https://movoa.ai/pricing",
+    "https://movoa.ai/mcp",
+    "https://movoa.ai/free",
+    "https://movoa.ai/video",
+    "https://movoa.ai/video/personalized-santa-video",
+    "https://movoa.ai/video/happy-new-year-video-maker",
+    "https://movoa.ai/video/script-to-video-ai",
+    "https://movoa.ai/video/photo-to-video",
+    "https://movoa.ai/video/text-to-video",
+    "https://movoa.ai/video/ai-cartoon-video-generator",
+    "https://movoa.ai/video/ai-fruit-video-generator",
+    "https://movoa.ai/video/ai-animal-video-generator",
+    "https://movoa.ai/video/long-form-ai-video-generator",
+    "https://movoa.ai/video/minimax-h3",
+    "https://movoa.ai/",
+    "https://movoa.ai/",
+    "https://movoa.ai/christmas?promo=merrychristmas",
+    "https://movoa.ai/christmas?promo=merrychristmas",
+    "https://movoa.ai/video/ai-video-generator-free-no-sign-up#generator",
+    "https://movoa.ai/terms-of-service#acceptable-use",
+    "https://movoa.ai/video/photo-to-video",
+    "https://movoa.ai/video/text-to-video",
+    "https://movoa.ai/video/no-watermark",
+    "https://movoa.ai/video/ai-video-with-audio",
+    "https://movoa.ai/video/photo-dance-ai",
+    "https://movoa.ai/video/no-watermark",
+    "https://movoa.ai/video/anime-ai-video-generator",
+    "https://movoa.ai/video/grok-video-generator",
+    "https://movoa.ai/video/tesla-roadster-ai-video",
+    "https://movoa.ai/video/i-know-my-abcs-ai-baby",
+    "https://movoa.ai/christmas",
+    "https://movoa.ai/video",
+    "mailto:support@movoa.ai",
+    "https://movoa.ai/about",
+    "https://movoa.ai/video/photo-to-video",
+    "https://movoa.ai/video/image-to-video-ai-free-unlimited",
+    "https://movoa.ai/video/ai-video-generator-free-no-sign-up#generator",
+    "https://movoa.ai/",
+    "https://movoa.ai/video",
+    "https://movoa.ai/video/photo-to-video",
+    "https://movoa.ai/video/text-to-video",
+    "https://movoa.ai/pricing",
+    "https://movoa.ai/mcp",
+    "https://movoa.ai/video/image-to-video-ai-free-unlimited",
+    "https://movoa.ai/video/script-to-video-ai",
+    "https://movoa.ai/video/storyboard-to-video-ai",
+    "https://movoa.ai/video/ai-movie-generator",
+    "https://movoa.ai/video/ai-animal-video-generator",
+    "https://movoa.ai/video/anime-ai-video-generator",
+    "https://movoa.ai/free",
+    "https://movoa.ai/video/google-veo-3",
+    "https://movoa.ai/video/grok-video-generator",
+    "https://movoa.ai/video/seedance-2-5",
+    "https://movoa.ai/about",
+    "mailto:support@movoa.ai",
+    "https://movoa.ai/",
+    "https://movoa.ai/privacy-policy",
+    "https://movoa.ai/terms-of-service",
+    "https://movoa.ai/refund-policy",
+    "https://movoa.ai/acceptable-use",
+    "mailto:support@movoa.ai"
+  ],
+  "clicked_at": "2026-12-20T17:50:42.954Z",
+  "after_videos": [
+    {
+      "src": "https://cdn.movoa.ai/videos/movoa-showcase/jack-o-lantern-lights-up.mp4",
+      "poster": "https://cdn.movoa.ai/posters/movoa-showcase/jack-o-lantern-lights-up-poster.webp",
+      "ready": 4,
+      "duration": 15.168
+    },
+    {
+      "src": "https://cdn.movoa.ai/videos/movoa-showcase/monkey-takes-water-bottle.mp4",
+      "poster": "https://cdn.movoa.ai/posters/movoa-showcase/monkey-takes-water-bottle-poster.webp",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "https://cdn.movoa.ai/videos/movoa-showcase/giant-crab-at-harbor.mp4",
+      "poster": "https://cdn.movoa.ai/posters/movoa-showcase/giant-crab-at-harbor-poster.webp",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "https://cdn.movoa.ai/videos/movoa-showcase/witch-hats-and-reactions.mp4",
+      "poster": "https://cdn.movoa.ai/posters/movoa-showcase/witch-hats-and-reactions-poster.webp",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    },
+    {
+      "src": "",
+      "poster": "",
+      "ready": 0,
+      "duration": null
+    }
+  ],
+  "after_links": [
+    {
+      "t": "My clips",
+      "href": "https://movoa.ai/history"
+    },
+    {
+      "t": "Make my first clip",
+      "href": "https://movoa.ai/video/ai-video-generator-free-no-sign-up#generator"
+    },
+    {
+      "t": "Make my first clip free",
+      "href": "https://movoa.ai/video"
+    },
+    {
+      "t": "Make my first clip",
+      "href": "https://movoa.ai/video/ai-video-generator-free-no-sign-up#generator"
+    }
+  ],
+  "new_videos": [],
+  "final_text": "ach free clip after the first of the day waits its turn in the queue. Paid plans skip the queue and add 768p and longer clips.\n\nDo the free videos have sound?\n\nYes. MiniMax H3 renders audio with the picture on every clip, free or paid. Name the sound in the prompt and it lands on the frame it belongs to.\n\nIs there a watermark on the free clips?\n\nNo. The MP4 is saved exactly as rendered, with nothing stamped in a corner or added as an end card.\n\nCan I turn an image into a video without signing up?\n\nYes. Switch the generator to image to video, add a photo, and your first clip runs signed out the same way. Photo to video AI is set up for it, with photo templates ready, and unlimited image to video AI covers every photo after the first once you sign in.\n\nWhy do I have to wait?\n\nVideo renders on GPUs that cost money by the second. The free queue is what lets the free lane run with no daily cap; signing in puts your first clip of the day straight through, and a plan skips the queue.\n\nDo I need an app for an AI video generator free no sign up?\n\nNo. The generator runs in the browser on a phone or a laptop, and the clip downloads straight to your camera roll or downloads folder.\n\nCan I use free clips on YouTube or TikTok?\n\nFor your own posts, yes. Commercial use, such as ads, client work or monetized products built on the clip, comes with a paid plan.\n\nWhat can't the free AI video generator make?\n\nClips longer than 4 seconds, 768p video, and runs on Veo 3.1 Fast, Seedance 2.5 or Grok Imagine Video 1.5 are on paid plans. Adult content is refused on every plan.\n\nTry the AI video generator free no sign up: your first clip is ready to make\n\nOne sentence and one press of Generate, with no email box, pop-up or card field in the way. Your first video comes back with sound, and the account can wait until you want the next one.\n\nMake my first clip\nMovoa\n\nMovoa is an independent AI video generator. Paid plans make MiniMax H3 clips with no monthly cap, and Grok Imagine Video 1.5, Seedance and Veo 3.1 Fast run on the fast credits each plan includes.\n\nProduct\nVideo Generator\nPhoto to Video\nText to Video\nPricing\nMCP Server\nTools\nImage to Video AI Free Unlimited\nScript to Video AI\nStoryboard to Video AI\nAI Movie Generator\nAI Animal Video Generator\nAnime AI Video Generator\nFree Video Tools\nModels\nGoogle Veo 3\nGrok Imagine Video Generator\nSeedance 2.5\nCompany\nAbout\nsupport@movoa.ai\n© 2026 Movoa, All rights reserved\nPrivacy Policy\nTerms of Service\nRefund Policy\nAcceptable Use Policy",
+  "elapsed_s": 16.734
+}

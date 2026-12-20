@@ -1,0 +1,8 @@
+{
+  "input": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/evidence/outputs/3d_base_unfold_960x540_24fps.mp4",
+  "model": "Real-ESRGAN",
+  "started_at": "2026-12-20T17:52:40.040Z",
+  "clicked_at": "2026-12-20T17:52:46.731Z",
+  "error": "Error: page.waitForTimeout: Target page, context or browser has been closed",
+  "elapsed_s": 255.748
+}

@@ -1,0 +1,29 @@
+{
+  "experiment": "EXPERIMENT-04 E4-A Visual Technology Lab",
+  "deliverable": "deliverables/LUMA_E4A_VisualTechnologyLab_40s_1920x1080_30fps.mp4",
+  "duration_s": 40.466667,
+  "frames": 1214,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "size_bytes": 6515607,
+  "video": "h264 yuv420p tv bt709",
+  "audio": "aac 48k stereo 192k",
+  "lufs": -20.1,
+  "true_peak_dbfs": -9.2,
+  "lra": 5.1,
+  "decode_errors": 0,
+  "blackdetect_lines": 0,
+  "actual_route_outputs": {
+    "3d_baseline": "deliverables/clips/01_3D_baseline_unfold.mp4",
+    "direct_ai_ltx25": "deliverables/clips/02_direct_ai_LTX25_unfold.mp4",
+    "3d_to_ai_image": "none (quota)",
+    "3d_to_ai_video": "none (quota)",
+    "other": "none"
+  },
+  "cua": "not completed: Safari access approval timed out; web actions by Playwright Chrome",
+  "formal_self_review": "UNRESOLVED (no independent blind/human listening; required 3D->AI routes not actually generated)",
+  "provisional_round09_weighted": 2.65,
+  "paid_usd": 0,
+  "notes": "See 01..04 reports and qa/attempt_ledger.json; failures retained, no fabricated clips"
+}

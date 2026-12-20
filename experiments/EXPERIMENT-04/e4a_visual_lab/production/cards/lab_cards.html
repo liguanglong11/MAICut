@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#040908;color:#efe5d0;font-family:"Avenir Next","Helvetica Neue",sans-serif;}
+.card{display:none;position:relative;width:1920px;height:1080px;padding:64px 92px 58px;overflow:hidden;
+background:radial-gradient(1100px 650px at 72% 18%,rgba(62,86,63,.23),transparent 62%),
+radial-gradient(800px 500px at 20% 95%,rgba(127,91,45,.16),transparent 70%),
+linear-gradient(145deg,#06100c 0%,#040908 60%,#080d0a 100%);}
+.card.on{display:flex;flex-direction:column;}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:
+repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:#9bae9f;border-bottom:1px solid rgba(205,185,140,.25);padding-bottom:18px;z-index:2;}
+.top b{font-weight:500;letter-spacing:.2em;}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:2;}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#c5a36a;margin-bottom:16px;}
+h1{font-family:"Songti SC",serif;font-weight:400;font-size:130px;line-height:1.05;letter-spacing:.01em;margin:0 0 18px;color:#f2e8d5;}
+h2{font-family:"Songti SC",serif;font-weight:400;font-size:82px;line-height:1.15;margin:0 0 22px;color:#f2e8d5;}
+h3{font-family:"Songti SC",serif;font-weight:400;font-size:48px;line-height:1.3;margin:0 0 14px;}
+.sub{font-family:"Songti SC",serif;font-size:40px;line-height:1.5;color:#cfd2bf;max-width:1500px;}
+.sub em{font-style:normal;color:#d3b37a;}
+.small{font-size:24px;color:#aab6a9;line-height:1.55;}
+.mono{font-family:"SF Mono","Menlo",monospace;font-size:23px;letter-spacing:.01em;color:#aab7a8;line-height:1.6;}
+.gold{color:#d3b37a}.green{color:#b5c89f}.red{color:#e59a7d}
+.footer{display:flex;justify-content:space-between;font-size:19px;letter-spacing:.06em;color:#8e9f91;border-top:1px solid rgba(205,185,140,.18);padding-top:14px;z-index:2;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.num{font-size:20px;color:#c5a36a;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:0 0 12px 0;font-size:27px;line-height:1.5;color:#cdd5c6}
+.pill{display:inline-block;border:1px solid rgba(205,185,140,.35);padding:8px 18px;border-radius:99px;font-size:20px;color:#c5bca7;margin-right:12px}
+.rule{height:1px;background:rgba(205,185,140,.3);margin:22px 0}
+.imgfull{width:790px;height:444px;object-fit:cover;border:1px solid rgba(205,185,140,.25);}
+.cap{font-size:23px;color:#aab6a9;line-height:1.5;margin-top:14px;}
+.bigstat{font-size:76px;line-height:1;color:#d3b37a;font-family:"Avenir Next";font-weight:500}
+.quote{font-family:"Songti SC";font-size:32px;line-height:1.55;color:#c8c8b5;border-left:2px solid #c5a36a;padding-left:28px}
+.walls{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:18px}
+.wall{border:1px solid rgba(205,185,140,.22);padding:20px 24px;background:rgba(255,255,255,.018);height:128px}
+.wall .t{font-size:27px;color:#efe1c5}
+.wall .e{font-size:24px;line-height:1.45;color:#c5a48e;margin-top:7px}
+.screenshot{width:760px;max-height:485px;object-fit:contain;border:1px solid rgba(205,185,140,.25)}
+</style></head><body>
+
+<section class="card" id="title">
+ <div class="top"><b>EXPERIMENT-04 · E4-A · VISUAL TECHNOLOGY LAB</b><span>2026.12.21 · HARNESS-ONLY H1</span></div>
+ <div class="body">
+  <div class="kicker">ONE LUMA · FOUR VISUAL ROUTES</div>
+  <h1>真实感，<br>能从哪来？</h1>
+  <div class="sub">同一款虚构 LUMA 折叠台灯。同一张 3D 参考。<br>一条 3D baseline + 一条直接 AI：同一折叠动作的同题实验。</div>
+ </div>
+ <div class="footer"><span>不是完整商业广告 · LUMA IS A FICTIONAL PRODUCT</span><span>NOT MAICUT PRODUCT-NATIVE · NOT FOR PUBLICATION</span></div>
+</section>
+
+<section class="card" id="input">
+ <div class="top"><b>01 / SAME START</b><span>同一输入 · 同一产品</span></div>
+ <div class="body grid">
+  <img class="imgfull" src="../../evidence/inputs/luma_ref_h_folded.jpg">
+  <div>
+   <div class="kicker">THE COMMON VARIABLE</div>
+   <h2>一张折叠态<br>3D 参考图</h2>
+   <div class="mono">luma_ref_h_folded.jpg · 1920×1080 · E4-A LUMA model</div>
+   <div class="rule"></div>
+   <div class="mono"><span class="gold">A</span> 3D baseline · Three.js · 97f · 4.04s · 23s local<br><span class="gold">B</span> Direct AI · LTX 2.5 · 49f · 2.04s · 768×448<br><span class="gold">C/D</span> 3D→AI 重绘 · attempted · quota blocked</div>
+   <div class="rule"></div>
+   <div class="small">Prompt 相同目标：四段折叠臂展开 → 绿罩升起 → 暖光亮起；保持同一形状、配色、底座与构图。</div>
+  </div>
+ </div>
+ <div class="footer"><span>START FRAME: CLEAN 3D RENDER · NO TITLES / HUD</span><span>LUMA IS A FICTIONAL PRODUCT</span></div>
+</section>
+
+<section class="card" id="baseline">
+ <div class="top"><b>02 / CONTROL</b><span>A · 3D BASELINE · NO AI GENERATION</span></div>
+ <div class="body">
+  <div class="kicker">THREE.JS · 97 FRAMES · 4.04s · 24fps · LOCAL RENDER 23s</div>
+  <h1>3D baseline</h1>
+  <div class="sub">结构完整性：<em>四段折叠臂、黄铜铰链、鼠尾草绿罩、底座与暖光连续。</em><br>观感：干净、可控，但仍然是<em>明显的程序化 3D</em>。</div>
+ </div>
+ <div class="footer"><span>CONTROL FOR THE SAME FOLD → LIGHT ACTION</span><span>HARNESS-ONLY H1</span></div>
+</section>
+
+<section class="card" id="direct">
+ <div class="top"><b>03 / DIRECT AI</b><span>B · FOLDED REFERENCE → LTX 2.5 → VIDEO</span></div>
+ <div class="body">
+  <div class="kicker">UPSAMPLER.COM · ANONYMOUS FREE QUEUE · LANDSCAPE 16:9 · 2 SECONDS</div>
+  <h1>直接 AI，<br>用一张参考图。</h1>
+  <div class="grid" style="margin-top:16px">
+   <div><div class="bigstat">49 f</div><div class="small">768×448 · 24fps · 2.04s · AAC</div></div>
+   <div><div class="bigstat">≤ 4.1 min</div><div class="small">提交 → 观察到“RESULT READY” (≤246s)；之后我们漏点 See result，额外等到486s上限。</div></div>
+  </div>
+  <div class="rule"></div>
+  <div class="sub" style="font-size:33px">结果：它会展开+亮灯。但<em>四段折叠臂变成两根支杆</em>，铰链消失、罩形/底座漂移。<br>真实感的光与反射↑，产品一致性↓。</div>
+ </div>
+ <div class="footer"><span>MODEL OUTPUT IS ACTUAL: 2026-12-21 · LTX 2.5 via Upsampler</span><span>HARNESS-ONLY H1</span></div>
+</section>
+
+<section class="card" id="compare">
+ <div class="top"><b>04 / SAME START, DIFFERENT END</b><span>最后的形状，才是产品</span></div>
+ <div class="body">
+  <div class="kicker">两者都从同一张折叠态 3D 参考出发</div>
+  <h2>同一开始，不同的终点</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:54px">
+   <div><img class="imgfull" src="compare_3d_end.jpg"><div class="cap"><span class="green">3D baseline · 正确结构</span><br>4 段臂、铰链与灯罩形状保持；但质感是 CG。</div></div>
+   <div><img class="imgfull" src="compare_ai_end.jpg"><div class="cap"><span class="red">Direct AI · 更摄影的光，错的产品</span><br>两根支杆、无铰链、罩形漂移；不能当真实 LUMA。</div></div>
+  </div>
+  <div class="small" style="margin-top:18px">注意：3D clip 4.0s，AI clip 2.0s；这不是时间同步 A/B，只比同一起始静帧与同一动作目标。</div>
+ </div>
+ <div class="footer"><span>END FRAMES FROM ACTUAL OUTPUTS</span><span>NO FAKE “AI FIXED THE 3D” RESULT</span></div>
+</section>
+
+<section class="card" id="walls">
+ <div class="top"><b>05 / 3D → AI</b><span>WHAT WE TRIED · WHAT STOPPED US</span></div>
+ <div class="body">
+  <div class="kicker">尝试真的做了；结果没有就写没有</div>
+  <h2>3D → AI：额度墙</h2>
+  <div class="walls">
+   <div class="wall"><div class="t">3D video → LTX-2.3 ReStyle IC-LoRA · HF Space</div><div class="e red">ZeroGPU: 240s requested vs −120s left → no clip</div></div>
+   <div class="wall"><div class="t">3D still → Qwen-Image-Edit-2511 · HF</div><div class="e red">ZeroGPU: 360s requested vs −180s left → no image</div></div>
+   <div class="wall"><div class="t">3D still → Upsampler Image Editor · Qwen Edit</div><div class="e red">“today’s free runs used” → no image</div></div>
+   <div class="wall"><div class="t">Direct AI × Movoa · MiniMax H3</div><div class="e red">guest free clip used; sign-in shown; result missed by our automation</div></div>
+   <div class="wall"><div class="t">Pollinations image edit · API</div><div class="e red">403: kontext requires a Pollinations API key</div></div>
+   <div class="wall"><div class="t">Computer Use · Safari</div><div class="e red">access approval timed out; web operations were Playwright Chrome</div></div>
+  </div>
+ </div>
+ <div class="footer"><span>NO SUCCESSFUL 3D→AI REDRAW IN THIS RUN</span><span>FAILURES ARE PART OF THE RESULT</span></div>
+</section>
+
+<section class="card" id="other">
+ <div class="top"><b>06 / OTHER ROUTES</b><span>HARNESS-DISCOVERED · ATTEMPTED</span></div>
+ <div class="body grid" style="grid-template-columns:1.05fr .95fr;gap:64px">
+  <div>
+   <div class="kicker">TRIED AFTER THE REQUIRED ROUTES</div>
+   <h2>其他路线：<br>跑到一半。</h2>
+   <div class="mono">AI Video Upscaler · Real-ESRGAN on-device<br>46% · CPU (no graphics card) · “about 13 minutes left”<br>我们的等待窗口结束 → <span class="red">无输出</span></div>
+   <div class="rule"></div>
+   <div class="mono">3D Parallax · Depth Anything V2 Small on-device<br>今日免费 path → on-device fallback<br>脚本/窗口未跑完 → <span class="red">无输出</span></div>
+   <div class="rule"></div>
+   <div class="small">这两项不算成功；截图与日志都保留。本轮已经证明：免费、无登录 ≠ 立刻可用的GPU。</div>
+  </div>
+  <div><img class="screenshot" src="../../evidence/web/upscaler_poll24.jpg"><div class="cap">截图：UPSCALING ON YOUR DEVICE … 46% · no graphics card available · about 13 minutes left</div></div>
+ </div>
+ <div class="footer"><span>NOT COMPLETED → NOT COUNTED AS A ROUTE SUCCESS</span><span>2026.12.21</span></div>
+</section>
+
+<section class="card" id="value">
+ <div class="top"><b>07 / WHAT DID 3D ADD?</b><span>同一个 3D 模型 · 两个问题</span></div>
+ <div class="body">
+  <div class="kicker">THE PRACTICAL ANSWER FROM THIS RUN</div>
+  <h2>3D 带来多少额外价值？</h2>
+  <div class="grid" style="gap:55px;margin-top:10px">
+   <div><h3 class="green">它给到了</h3><ul class="clean"><li>✓ 完全相同的起始姿态</li><li>✓ 构图、底座、配色、初始身份</li><li>✓ 一条精确控制 motion 的 baseline</li></ul></div>
+   <div><h3 class="red">它没有锁住</h3><ul class="clean"><li>✗ 运动中的四段折叠链 → 两根支杆</li><li>✗ 黄铜铰链、罩形、比例漂移</li><li>✗ 只靠参考图 → 没有结构约束</li></ul></div>
+  </div>
+  <div class="rule"></div>
+  <div class="quote">结论：3D 只锁住了首帧，没有锁住运动中的几何。<br>下一轮不是“多给一点 prompt”，而是要把 depth / pose / keyframes 真的送进视频模型。</div>
+ </div>
+ <div class="footer"><span>NO TEXT-ONLY BASELINE → CANNOT QUANTIFY PURE-AI VS 3D EXACTLY</span><span>LIMITS STATED</span></div>
+</section>
+
+<section class="card" id="end">
+ <div class="top"><b>08 / AFTER THE LAB</b><span>NO ROUTE IS A WINNER YET</span></div>
+ <div class="body">
+  <div class="kicker">WHAT IS ACTUALLY PROVEN?</div>
+  <h1>还没到<br>“能用”。</h1>
+  <div class="sub" style="font-size:33px">3D baseline：<em>一致，但 CGI 感</em> · Direct AI：<em>更像摄影的光，错的产品</em> · 3D→AI：<em>没拿到免费GPU，未验证</em></div>
+  <div class="rule"></div>
+  <div class="small">Next: 3D depth / pose / 关键帧去约束 AI 视频 · 取得登录后的免费额度 · 再跑同镜头重绘与盲评。<br>本轮：Harness-only H1 · 付费 US$0 · 未发布 · 未改产品代码/main。</div>
+ </div>
+ <div class="footer"><span>EXPERIMENT-04 · E4-A · VISUAL TECHNOLOGY LAB · LUMA IS FICTIONAL</span><span>END</span></div>
+</section>
+
+</body></html>

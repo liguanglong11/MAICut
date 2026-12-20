@@ -357,6 +357,7 @@
 
 | 日期 | 变更 | 影响 |
 |---|---|---|
+| 2026-12-21 | **E4-A Visual Technology Lab（H1）**：同一 LUMA 的 3D baseline + Upsampler LTX 2.5 直接AI（2.04s/768×448）→ 40.47s 多路线实验片；3D→AI重绘/视频被HF ZeroGPU/每日额度挡住，无成功输出；CUA Safari审批超时→网页操作实际Playwright；US$0，不入产品能力。详见 `experiments/EXPERIMENT-04/e4a_visual_lab/` | 实际验证：3D一致但CGI，直接AI光更摄影却把四段臂变两支杆；不可称“已解决” |
 | 2026-12-14 | **安全审计第 4 轮**：付费 AI 接口限速（`rate-limit.ts`，60 次/分共享桶，429 RATE_LIMITED + Retry-After，`MAICUT_RATE_LIMIT_RPM`）；`importSpeaker` SSRF 闸（云元数据地址拒绝 + `MAICUT_FETCH_ALLOW_HOSTS` 白名单）；doctor 新增 `materials` 检查（149 B-roll / 4 批 / 242 配乐）。489→497 测试 | 花钱的接口有上限、URL 抓取有闸 |
 | 2026-12-14 | **本地素材库回迁（materials/）**：NAS 的 4 个 B-roll 批次（743M/149 条）+ 242 首配乐（422M）→ `materials/`（.gitignore）；`loadCatalog` 8899 不通时读本地 manifest、`ensureBgmFile` 读本地音乐、`MAICUT_NAS_BROLL_ROOT` 默认回退 `materials/`；NAS 侧 batch02-04 权限 000 已 chmod。实测 `/api/broll` 149 条、broll candidates cos 0.59 出候选、`auto-audio` 成功（Origami）；`POST /api/doc` 无效文档 500→400 INVALID_DOCUMENT；空 body 冒烟 116 请求无 5xx | Mac 上 B-roll/配乐可用 |
 | 2026-12-14 | **安全审计第 2 轮**：`MAICUT_TOKEN` 访问令牌（header/Bearer/cookie/?token= 换 HttpOnly cookie + 302 抹 query，`/health` 豁免，timingSafeEqual）；回收站 TTL `MAICUT_TRASH_KEEP_DAYS` + 进 `npm run backup`；`new-project` 文案上限 `MAICUT_MAX_SCRIPT_CHARS`（20000，413 SCRIPT_TOO_LONG，调 TTS 前拦）；编辑器预览错误 innerHTML→textContent。482 测试 | 可以安全开公网了（token+ALLOWED_HOSTS 一起设） |

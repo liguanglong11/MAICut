@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 18,
-  "as_of": "2026-12-21T01:24:30+08:00",
-  "updated_at": "2026-12-20T17:24:23.759Z",
+  "revision": 19,
+  "as_of": "2026-12-21T02:04:00+08:00",
+  "updated_at": "2026-12-20T18:03:27.104Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-03：ChatGPT review PASS_WITH_FINDINGS/overall PARTIAL/INCONCLUSIVE 已收件到Round04/05/06（R-01 pending，F-01…F-05 open）；D-07已记；CHATGPT_REVIEWED/HUMAN_ACCEPTED仍需Human命令未设。EXPERIMENT-04设计/修订：Round08 review R-01 pending，F-0020/F-0021 addressed，Round09 HARNESS_REPORTED。F-02：当前产品不能产品原生完成任何E4场景（G-01…G-09，D-0 FAIL）。2026-12-21 D-20261221-01授权E4-A Harness-only实际制作：Round21-02完整交付两版实际视频（25s 16:9/15s 9:16，h264 yuv420p tv bt709，AAC；−15.0/−15.2 LUFS；含MP4/SRT/source/QA）；H1非产品原生，付费US$0；作者自审暂评2.80/4，正式UNRESOLVED（缺独立人耳/6–8盲评）。Round21-01因.gitignore漏MP4已出erratum，以21-02为准。2026-12-21 Human反馈：整体质量OK但转场突然跳/卡点；**我自审未发现**（只看了静态contact sheet，未连续播放）。实测：非丢帧，scene cuts以h3.8/18.0/20.7、v2.8/9.4/12.6为强；h20.7（相机Δ1.40）与v12.6（Δ3.52）同时openness0→1+light0→1一帧瞬变，同布景硬切+每shot smoother归零亦造成卡点。已写05_HUMAN_REVIEW_TRANSITION_POSTMORTEM与transition_metrics/边界triplet；不重渲已发布成片。正式仍UNRESOLVED，Human反馈不作为HUMAN_ACCEPTED。",
+  "technical_state": "EXPERIMENT-03三round review仍pending_human_confirmation；E4 Round08 R-01 pending，F-0020/F-0021 addressed；当前产品E4原生能力G-01…G-09 D-0 FAIL；CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。E4-A Round21-02完整成片与Round21-03转场复盘已完成。2026-12-21 Human任务书D-20261221-02授权 **Visual Technology Lab（Harness-only H1）**：用同一LUMA做30–45s多技术路线视觉探索。已产40.4667s lab片（1920×1080/30fps/1214f，−20.1 LUFS，TP−9.2，decode0）与两条实际clip：3D baseline1920×1080/24fps/4.04s/97f；Upsampler LTX2.5 直接AI768×448/24fps/2.04s/49f（更摄影的光，但四段折叠臂变两杆、铰链消失）。**3D→AI图像/视频重绘未产出**：Upsampler Image Editor每日free runs耗尽；HF LTX2.3 ReStyle ZeroGPU 240s请求vs−120s；Qwen Image Edit 360s vs−180s；Pollinations 403需key；Movoa匿名clip已用但自动化误判未取回；upscaler/parallax未跑完不算成功。**CUA Safari访问审批超时，网页实际全部Playwright（非CUA）**。付费US$0；到final QA约24.5min。作者自审 provisional 8维2.65/4，正式UNRESOLVED（3D→AI无成功输出、无独立盲评/人耳）。不等同产品原生，不入L级。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 ChatGPT/Human 对 Round21-02 的正式评估/接受。下一轮（需另行授权）首要修转场：h3.8/h20.7/v12.6等按05的transition contract、cut-on-action、禁止跨cut状态跃变、连续播放边界QC；未授权前不重渲、不发布、不改产品。此前E4 Round08 R-01与E3 reviews仍pending_human_confirmation；CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。E4-A仅H1 Harness-only，不入产品L级。",
+  "next_action": "等 ChatGPT/Human 审阅 Visual Lab；下一轮最高优先=geometry-constrained AI product motion（3D depth/pose/keyframe控制），但需先由 Human 协助登录免费可用产品或提供可用额度；不购买、不绕过。CUA当前Safari访问审批超时，需Human授权才能恢复CUA。未授权不重渲/发布/改产品；不能声称3D→AI已成功。旧E4 Round08 R-01 / E3 reviews仍pending，CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。",
   "last_change": {
-    "at": "2026-12-20T17:24:23.759Z",
+    "at": "2026-12-20T18:03:27.104Z",
     "by": "agent",
-    "source": "Human post-review feedback (2026-12-21): overall OK but transitions abruptly jump; self-review missed; documented postmortem r18.",
+    "source": "Human D-20261221-02 Visual Technology Lab execution; 40.47s lab film + 3D baseline + actual LTX2.5 clip; 3D→AI routes blocked; CUA timeout; costs $0.",
     "evidence_refs": [
-      "experiments/EXPERIMENT-04/e4a_execution/05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md",
-      "experiments/EXPERIMENT-04/e4a_execution/qa/transition_metrics.csv",
-      "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_triplet.jpg"
+      "experiments/EXPERIMENT-04/e4a_visual_lab/01_EXPERIMENT_REPORT.md",
+      "experiments/EXPERIMENT-04/e4a_visual_lab/03_EFFICIENCY_COST_LEDGER.md",
+      "experiments/EXPERIMENT-04/e4a_visual_lab/qa/attempt_ledger.json"
     ]
   },
   "next_node": "G1-M2"

@@ -1,0 +1,26 @@
+App
+Workflow
+Sign in with Hugging Face
+Image-to-Video Compare
+Input image
+Motion prompt
+Resolution (both models)
+Clip length, seconds (both models)
+Run
+Side by side
+LTX-2
+Wan2.2-I2V-A14B
+Race report
+common.complete
+Runs
+·
+Use via API
+·
+Built with Gradio
+·
+Settings
+ysharma
+/
+image-to-video-compare
+
+0
