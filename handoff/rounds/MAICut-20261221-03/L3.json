@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-03",
+  "project_id": "maicut",
+  "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+  "base_commit": "4ed49f11b3dfe612453394f29ebefdfe0c9214b5",
+  "generated_at": "2026-12-20T17:24:43.452Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 4ed49f11b3dfe612453394f29ebefdfe0c9214b5..44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "file": "handoff/rounds/MAICut-20261221-03/evidence/diff.patch",
+      "bytes": 25159,
+      "lines": 260,
+      "sha256": "0d4e9b68b1ec347bce8816d3ae82953eb8297e09feaaa0ba6e828fe0ab5bf4e0"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261221-03/evidence/git-log.txt",
+      "bytes": 74,
+      "lines": 1,
+      "sha256": "735c1574b0368c06d8c6fabf7ac1d85583a714947743c3951ca71e1319680487"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/03_QA_AND_SELF_REVIEW.md",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/03_QA_AND_SELF_REVIEW.md",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 9322,
+      "lines": 96,
+      "sha256": "f201afd56986a2054035d4a94213ad464eb887fd74eafbc02ee1e1f998a00dc6"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/04_LEARNINGS_AND_NEXT_ROUND.md",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/04_LEARNINGS_AND_NEXT_ROUND.md",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 9942,
+      "lines": 101,
+      "sha256": "d20827d558363b22224ec0086621128748915fd0daefbf760c75627b7ec24b9a"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 9235,
+      "lines": 96,
+      "sha256": "d13c9bc7b84b529f00bfd9597aa4aa7bc0c8f65193621734efcaabe546987f42"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/README.md",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/README.md",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 4677,
+      "lines": 49,
+      "sha256": "5d60777c589d80c0480591ddd6a3eac11fb3c2ac540e57a9c1edc11ca71a671c"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_-1_frame620.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_-1_frame620.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 624465,
+      "lines": 2162,
+      "sha256": "1039c021a9e4ecb5365fb1172c3bfe4da809d2e6912eb070fa6fdc4658de3c5b"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_0_frame621.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_0_frame621.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 773399,
+      "lines": 2785,
+      "sha256": "148a7d0168d6a8098785a88f6c23146867093ef02e32fee20f8c8c1f4abfb74a"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_1_frame622.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_1_frame622.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 758058,
+      "lines": 2685,
+      "sha256": "29887c5793f968c09a13f57eafef77b3d244995e24044c5ea7e2ce85e4712ff9"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_triplet.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_triplet.jpg",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 42366,
+      "lines": 196,
+      "sha256": "141be49260d9a14e816fba2620eedb1049765cd6bd0b25100efc5af9ca03772c"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_-1_frame113.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_-1_frame113.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 629504,
+      "lines": 2156,
+      "sha256": "23046b1f7c228314945e99f057f6779e39b01530841847f68f481dd2b6c704c9"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_0_frame114.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_0_frame114.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 612919,
+      "lines": 2212,
+      "sha256": "7f6471bc0d4efdf7507edc0d4c7b0e39bf7e48b7f8fffa51ff7544dde09b1549"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_1_frame115.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_1_frame115.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 597198,
+      "lines": 2203,
+      "sha256": "c4cea5885f5e7b5b5d7d7c08dfc318613f50ef58ce54c2a673fd11fb498b6598"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_triplet.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_triplet.jpg",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 37531,
+      "lines": 190,
+      "sha256": "c9af6f67da72a0acaf268de33015c034fd608d8fe4ae64117d8ceebfe66716eb"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_-1_frame377.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_-1_frame377.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 643163,
+      "lines": 2656,
+      "sha256": "b73810d4fd40682dccba39ba190585916abb5cebd5db5f603b89bf137396fef6"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_0_frame378.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_0_frame378.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 745375,
+      "lines": 3000,
+      "sha256": "4fc55dfbe0aa083b052b2004b67d90e0c481bee0d1c4ced0e753987bb64ab994"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_1_frame379.png",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_1_frame379.png",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 732997,
+      "lines": 2991,
+      "sha256": "a61728f4c330ff2fe9b5c0ecf6148c90555158e3883298789af784357b9a4ca9"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_triplet.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_triplet.jpg",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 50409,
+      "lines": 203,
+      "sha256": "5d57818b3947fd02904d2a976f0def7f09b0650e3882f9b4ec867ec5de9d3754"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_metrics.csv",
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_metrics.csv",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 822,
+      "lines": 10,
+      "sha256": "fd3ed3a642aebab12373b9a8584836e907fb0e6b8b95e876e910b0e2bca068a6"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+      "bytes": 5813,
+      "lines": 93,
+      "sha256": "63eedba7d1685a3f1c192a86f823bbec166103760392354d256a955533768504"
+    },
+    {
+      "id": "EV-021",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261221-03/evidence/checks.txt",
+      "bytes": 475,
+      "lines": 1,
+      "sha256": "4ef7b8aa1867cc47d637696705f13e81b2b4d58fda45dccb72c25cbcf834ce2e"
+    }
+  ]
+}
