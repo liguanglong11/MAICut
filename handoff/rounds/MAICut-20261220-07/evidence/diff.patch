@@ -1,0 +1,440 @@
+diff --git a/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md b/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md
+index cecdde6..e5ab169 100644
+--- a/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md
++++ b/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md
+@@ -78,6 +78,8 @@
+ 
+ **Round05 补充（优先看）**：[10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md)、[11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)
+ 
++**ChatGPT 审查正式记录**：[12_CHATGPT_REVIEW_RECORD.md](12_CHATGPT_REVIEW_RECORD.md)（PASS_WITH_FINDINGS；结论仍 PARTIAL / INCONCLUSIVE）
++
+ 配套：`research/sample_registry.csv`、`research/douyin_16_recheck_20261220.csv`、`research/xhs_leads_not_samples.md`、`research/observation_notes/`、`research/raw/`（元数据/视频页文本）、`research/videos/`与`research/frames/`（本地媒体证据，版权原因不入git）。
+ 
+ ## 6. 需要 Human 决定/提供的
+diff --git a/experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md b/experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md
+new file mode 100644
+index 0000000..514026d
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md
+@@ -0,0 +1,81 @@
++# 12 — EXPERIMENT-03 ChatGPT Independent Review Formal Record
++
++- 项目：MAICut
++- Review：**ChatGPT Independent Review — EXPERIMENT-03**
++- 收到：2026-12-20（由 Human 在会话中提供原文）
++- **Review verdict：`PASS_WITH_FINDINGS`**
++- **Overall experiment conclusion：`PARTIAL / INCONCLUSIVE`**
++- 范围：审查记录 / 状态同步，**不是新的研发或生产授权；不制作、不发布、不改产品/main。**
++
++## 1. 原文与关联
++
++原文已按 Workbench 协议逐 round 收进：
++- `state/reviews/MAICut-20261220-04/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md`
++- `state/reviews/MAICut-20261220-05/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md`
++- `state/reviews/MAICut-20261220-06/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md`
++
++三份内容相同，**SHA-256 `c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e`**。为通过 Workbench 的判定解析，在原文开头加了 `Verdict: PASS_WITH_FINDINGS` 一行；其余正文保留原样。
++协议为何记录三次：Workbench 的每条 review 只能匹配 `reviewed_commit == round.commit`。同一综合 review 的三个 reviewed commits 分别属于 Round04/05/06，因此逐轮收件，不改各轮原交付。
++
++| Round | delivery commit | review id | receipt status | finding rows (all **open**) |
++|---|---|---|---|---:|
++| Round04 | `5eae9d552602e3a39af53da7141f51683d64bde7` | R-01 | pending_human_confirmation | F-0010,F-0011,F-0012,F-0013,F-0014 |
++| Round05 | `e0d6220a014fee73693902fc6a3d209dde69e532` | R-01 | pending_human_confirmation | F-0015,F-0016,F-0017,F-0018,F-0019 |
++| Round06 | `7f3cc3a4758b6f67e97a898e05588eb1deb5b02e` | R-01 | pending_human_confirmation | F-0005,F-0006,F-0007,F-0008,F-0009 |
++
++原 review 的 `F-01…F-05` 对应各 round 的 source_id（见 `state/findings.jsonl` 的 `source_id`），每 round 五条；它们因协议按 round 去重而生成了 15 条 open finding 记录，**没有关闭/降级/改写任何一条**。共同对应：
++- F-01 样本代表性有限 → Round04 F-0010 / Round05 F-0015 / Round06 F-0005
++- F-02 D2v2 部分元素未被评论支持 → F-0011 / F-0016 / F-0006
++- F-03 评论样本仅为默认展示 → F-0012 / F-0017 / F-0007
++- F-04 小样本盲测阈值只是形成性 → F-0013 / F-0018 / F-0008
++- F-05 媒体级独立核验未完成（review 未重看本地视频） → F-0014 / F-0019 / F-0009
++
++## 2. 已记录 / 未记录的状态（必须分开）
++
++**已记录：**
++- 三round都有 review 原文 + verdict `PASS_WITH_FINDINGS` + 5 findings each（open）；
++- 三round原 `HARNESS_REPORTED` 状态、报告、原 commit 未变；
++- 总结论维持 `PARTIAL / INCONCLUSIVE`；没有把接受 review 写成内容竞争力已验证；
++- `state/decisions.jsonl` 追加 `D-20261220-07`：记录 Human 在 2026-12-20 会话中宣布正式接受审查意见（这是 Human 决定的记录，**不是**状态机的 HUMAN_ACCEPTED）。
++
++**尚未记录：**
++- `CHATGPT_REVIEWED`：**没有设置**。Workbench 协议要求 Human 在 DSH composer 执行 `/workbench confirm-review <round> <review-id>`，由 `command/run` 的用户事件 attestation 触发；agent 不能伪造 commandId/来源。当前三条 review 均为 `pending_human_confirmation`。
++- `HUMAN_ACCEPTED`：**没有设置**。它要求先有 CHATGPT_REVIEWED，再由 Human 输入 `/workbench accept <round> <commit> [note]`；三round `human_acceptance` 均 null。
++
++**因此，本文件记录 Human 的接受意愿，但不能声称正式状态已转换。**
++
++## 3. 需要 Human 在 DSH 输入框执行（不是给 agent 的授权）
++
++先确认 review（三条都）：
++
++```text
++/workbench confirm-review MAICut-20261220-04 R-01
++/workbench confirm-review MAICut-20261220-05 R-01
++/workbench confirm-review MAICut-20261220-06 R-01
++```
++
++随后（三round均已确认后）记录接受：
++
++```text
++/workbench accept MAICut-20261220-04 5eae9d552602e3a39af53da7141f51683d64bde7 接受EXPERIMENT-03 ChatGPT review PASS_WITH_FINDINGS；维持PARTIAL/INCONCLUSIVE；不构成生产授权
++/workbench accept MAICut-20261220-05 e0d6220a014fee73693902fc6a3d209dde69e532 接受EXPERIMENT-03 ChatGPT review PASS_WITH_FINDINGS；维持PARTIAL/INCONCLUSIVE；不构成生产授权
++/workbench accept MAICut-20261220-06 7f3cc3a4758b6f67e97a898e05588eb1deb5b02e 接受EXPERIMENT-03 ChatGPT review PASS_WITH_FINDINGS；维持PARTIAL/INCONCLUSIVE；不构成生产授权
++```
++
++> 命令必须由 Human 在 DSH Composer 发出；写在文件或聊天正文不算。命令执行后，Workbench 才会生成带 `command_id`、`command_source_kind:user`、`command_event_seq` 的确认记录。若你只确认 Round06，也至少执行它的 confirm 与 accept；但为了让三个 reviewed rounds 的状态与 review 关联一致，建议上面三条都执行。
++
++## 4. 仍未解决（不得关闭）
++
++F-01 至 F-05 全部 **open**，未升级/未降级：
++1. 样本代表性有限（1作者/1陵水地，无低表现对照/无随机/无因果）；
++2. D2v2 的“怎么约”“不会游泳能玩”无直接评论支持；“玻璃海”不能代表万宁真实水况；
++3. 评论仅是默认展示，不是系统样本；
++4. 5/8·4/8·2/8 阈值只作定性筛选，不代表爆款预测；
++5. reviewer 未独立重看本地视频/联系表，不能称独立重播或完整哈希核验。
++
++## 5. 边界
++
++- 不改 main、不改产品代码、不制作/不发布、不购买；
++- 不重复相同且失败的 XHS 访问；
++- 不放宽“必须有真实授权素材、真实万宁数据、用户验证”的要求；
++- Review 不是生产授权。下一步仍是等待 Human 提供可访问 XHS 样本/授权环境与真实万宁素材（商家、教练、参与者授权）。
+diff --git a/experiments/EXPERIMENT-03/research/evidence_manifest.csv b/experiments/EXPERIMENT-03/research/evidence_manifest.csv
+index fb157ec..d13d9fe 100644
+--- a/experiments/EXPERIMENT-03/research/evidence_manifest.csv
++++ b/experiments/EXPERIMENT-03/research/evidence_manifest.csv
+@@ -1,6 +1,6 @@
+ path,kind,bytes,sha256,in_git
+ .gitignore,tool,129,c0dd60fdc64eba9d658ebf0142b299478cd3ef8d77a512b0e74790e51582edaf,yes
+-00_EXPERIMENT_SUMMARY.md,report,10825,f32209d08f2cd854a33d1ba34b97c4aa5ccf82d912739f0cd493048cadeb18c8,yes
++00_EXPERIMENT_SUMMARY.md,report,10977,df9242470b5d0a886a206a743bacc0cf539fec59dd25191ab790c92feb29fdf3,yes
+ 01_PLATFORM_RESEARCH.md,report,7744,9923c4b455fd469d6ec1baf22dfa7f76aaa19e9de1b1b786b03eaec87e869c9b,yes
+ 02_BENCHMARK_EVIDENCE.md,report,10557,a2ac1c6c808475f51691dc9d26de8923dcf0aa7f22961ecd926417b45f27083a,yes
+ 03_USER_AND_CONTENT_ANALYSIS.md,report,13095,d69638249f5a5abc9a4e861a2fd9e7957ff302e4c3d04a6b9701076de44ec1b4,yes
+@@ -12,6 +12,7 @@ path,kind,bytes,sha256,in_git
+ 09_FAILURES_AND_LEARNINGS.md,report,8555,e2bd4e67e3a710672073223e6bb44f268ee30772378be63435b8070472535422,yes
+ 10_SUPPLEMENT_SAME_NICHE_DOUYIN.md,report,10888,c7c36ae214a386a8eddf0260e4925d3b285092f03412efc65c67fb0c3c8e05b8,yes
+ 11_SELECTED_CONCEPT_REVISION.md,report,9008,1a8d7fd78f1aedc4c8cfc78c489c24ddff5946ecbc40d34e2681e6983c1809fc,yes
++12_CHATGPT_REVIEW_RECORD.md,report,5761,c10ac0ee64acbb528b316d9c35a22c7e2e3c4b2a74cbbf3e305db394fd6c1d82,yes
+ research/README.md,doc,3091,7cfe3f59c94f278e644f18b9154c45fba639d636c7f438675e8261d2422a4992,yes
+ research/douyin_16_recheck_20261220.csv,research_data,1672,d982695124b11658238f31bd9e9ea502518d2162d239e208b7809fedd4f8b885,yes
+ research/douyin_current_16.json,raw_metadata,6331,32d92c82bb612c071b099d88b0a44f976f9b7ea3190b8060ad14fa1abe45d838,yes
+diff --git a/state/current.json b/state/current.json
+index f376cdf..ef97716 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 12,
+-  "as_of": "2026-12-20T20:22:00+08:00",
+-  "updated_at": "2026-12-20T12:21:35.658Z",
++  "revision": 13,
++  "as_of": "2026-12-20T20:26:30+08:00",
++  "updated_at": "2026-12-20T12:26:33.808Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-03：ChatGPT独立复审已收到并按协议收件为 MAICut-20261220-06 的 R-01（pending_human_confirmation，verdict PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE，findings F-0005…F-0009 open）。未设 CHATGPT_REVIEWED/HUMAN_ACCEPTED。复审确认：研究范围合规，无产品代码/main更改、无新视频、无伪造XHS证据；同赛道3支同作者SUP仅部分证据，无低表现对照/代表性/因果；D2v2部分元素（‘怎么约’、‘不会游泳能玩’）证据不足，必须对真实万宁条件与用户验证；评论为默认展示非系统样本；盲测阈值仅为定性；未独立重看本地视频。结论仍PARTIAL/INCONCLUSIVE。",
++  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,14 +78,15 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "等待 Human 执行 `/workbench confirm-review MAICut-20261220-06 R-01`（未确认前 CHATGPT_REVIEWED/HUMAN_ACCEPTED 均不得填写）；等待 Human 决定是否接受该评审与5条 findings。建议按评审暂停：不重复失败XHS访问，不在无真实万宁素材/授权/可读XHS样本前制作或发布；不启动产品开发。Human 提供新证据条件后再议。",
++  "next_action": "等待 Human 在 DSH Composer 执行三条 `/workbench confirm-review <round> R-01`（04/05/06）及随后三条 `/workbench accept <round> <commit> …`（确切命令见 experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md）；命令执行前 CHATGPT_REVIEWED/HUMAN_ACCEPTED 仍未设置。F-01…F-05 仍全部 open（不得关闭/降级）。无新证据前暂停，不制作/不发布/不启动产品开发。",
+   "last_change": {
+-    "at": "2026-12-20T12:21:35.658Z",
++    "at": "2026-12-20T12:26:33.808Z",
+     "by": "agent",
+-    "source": "ChatGPT Independent Review — EXPERIMENT-03, supplied by Human 2026-12-20 20:20+08:00. workbench_handoff_receive saved R-01 pending_human_confirmation with 5 findings.",
++    "source": "Human 2026-12-20 formal review recording message; review R-01 received for Round04/05/06; Human acceptance recorded as D-20261220-07, formal Workbench status waiting for Human commands per protocol.",
+     "evidence_refs": [
++      "experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md",
+       "state/reviews/MAICut-20261220-06/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md",
+-      "state/rounds/MAICut-20261220-06.json"
++      "state/decisions.jsonl"
+     ]
+   },
+   "next_node": "G1-M2"
+diff --git a/state/decisions.jsonl b/state/decisions.jsonl
+index 0797db4..dd12a4e 100644
+--- a/state/decisions.jsonl
++++ b/state/decisions.jsonl
+@@ -13,3 +13,4 @@
+ {"schema_version":1,"id":"D-20261220-04","title":"EXPERIMENT-03 不预设成片与题材","decision":"不预设必须制作 SUP 宣传片；先研究目标用户、平台内容环境和实际业务价值，再决定是否值得围绕万宁热带雨林 SUP 创作；是否制作完整视频由研究结果和素材条件决定，不是实验预设任务。","status":"confirmed","source":"Human 2026-12-20 EXPERIMENT-03 goal-round 前置决定","recorded_at":"2026-12-20T11:19:31.000Z"}
+ {"schema_version":1,"id":"D-20261220-05","title":"EXPERIMENT-03 真实性、版权与付费边界","decision":"不得编造平台数据、评论、用户反馈或观看记录；不得把研究数量、报告篇幅、技术渲染或自我评价当作研究质量/用户验证；不擅自付费或使用新增付费服务；真实业务宣传必须有真实、授权、准确的素材与业务信息；缺少真实素材时可交文字方案、静态分镜或明确标注的内部 animatic，但不得把异地素材或 AI 生成画面冒充万宁真实体验。","status":"confirmed","source":"Human 2026-12-20 EXPERIMENT-03 goal-round 前置决定","recorded_at":"2026-12-20T11:19:31.000Z"}
+ {"schema_version":1,"id":"D-20261220-06","title":"EXPERIMENT-03 交接与审查状态","decision":"实验结束后创建独立 EXPERIMENT-03 Workbench Round，按现有规范 build/publish，verified=true，HARNESS_REPORTED；保留 Findings、Blockers、Decisions 和待验证假设；等待 ChatGPT 独立审查和 Human 裁定；不得自行填写 CHATGPT_REVIEWED 或 HUMAN_ACCEPTED；证据不足时如实报告 BLOCKED 或 INCONCLUSIVE。","status":"confirmed","source":"Human 2026-12-20 EXPERIMENT-03 goal-round 前置决定","recorded_at":"2026-12-20T11:19:31.000Z"}
++{"schema_version":1,"id":"D-20261220-07","title":"正式接受 EXPERIMENT-03 ChatGPT Independent Review 意见","decision":"Human 于 2026-12-20 会话中正式接受 ChatGPT Independent Review — EXPERIMENT-03（verdict PASS_WITH_FINDINGS；overall PARTIAL / INCONCLUSIVE；F-01…F-05 保留 open）。可以记录相应 Human acceptance；不得将此误写为内容竞争力已验证，不构成新的研发、生产、发布或产品代码授权。正式 CHATGPT_REVIEWED / HUMAN_ACCEPTED 仍按 Workbench 协议等待 Human 的 DSH 命令确认。","status":"confirmed","source":"Human 2026-12-20 “MAICut EXPERIMENT-03 — ChatGPT Review Formal Recording” message","recorded_at":"2026-12-20T12:26:30.000Z"}
+diff --git a/state/findings.jsonl b/state/findings.jsonl
+index 10852b3..2b6f8dc 100644
+--- a/state/findings.jsonl
++++ b/state/findings.jsonl
+@@ -7,3 +7,13 @@
+ {"schema_version":1,"id":"F-0007","round":"MAICut-20261220-06","reviewed_commit":"7f3cc3a4758b6f67e97a898e05588eb1deb5b02e","review_id":"R-01","source_id":"F-03","severity":"P2","summary":"F-03 — P2: Comment-based viewer-task conclusions remain exploratory","status":"open","created_at":"2026-12-20T12:21:21.945Z","updated_at":"2026-12-20T12:21:21.945Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:21:21.945Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
+ {"schema_version":1,"id":"F-0008","round":"MAICut-20261220-06","reviewed_commit":"7f3cc3a4758b6f67e97a898e05588eb1deb5b02e","review_id":"R-01","source_id":"F-04","severity":"P2","summary":"F-04 — P2: Small-sample blind-test thresholds are formative, not performance proof","status":"open","created_at":"2026-12-20T12:21:21.945Z","updated_at":"2026-12-20T12:21:21.945Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:21:21.945Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
+ {"schema_version":1,"id":"F-0009","round":"MAICut-20261220-06","reviewed_commit":"7f3cc3a4758b6f67e97a898e05588eb1deb5b02e","review_id":"R-01","source_id":"F-05","severity":"P2","summary":"F-05 — P2: Media-level independent verification remains incomplete","status":"open","created_at":"2026-12-20T12:21:21.945Z","updated_at":"2026-12-20T12:21:21.945Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:21:21.945Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0010","round":"MAICut-20261220-04","reviewed_commit":"5eae9d552602e3a39af53da7141f51683d64bde7","review_id":"R-01","source_id":"F-01","severity":"P2","summary":"F-01 — P2: Sample representativeness remains limited","status":"open","created_at":"2026-12-20T12:25:58.988Z","updated_at":"2026-12-20T12:25:58.988Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:25:58.988Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0011","round":"MAICut-20261220-04","reviewed_commit":"5eae9d552602e3a39af53da7141f51683d64bde7","review_id":"R-01","source_id":"F-02","severity":"P2","summary":"F-02 — P2: D2v2 contains elements not fully supported by observed comments","status":"open","created_at":"2026-12-20T12:25:58.988Z","updated_at":"2026-12-20T12:25:58.988Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:25:58.988Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0012","round":"MAICut-20261220-04","reviewed_commit":"5eae9d552602e3a39af53da7141f51683d64bde7","review_id":"R-01","source_id":"F-03","severity":"P2","summary":"F-03 — P2: Comment-based viewer-task conclusions remain exploratory","status":"open","created_at":"2026-12-20T12:25:58.988Z","updated_at":"2026-12-20T12:25:58.988Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:25:58.988Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0013","round":"MAICut-20261220-04","reviewed_commit":"5eae9d552602e3a39af53da7141f51683d64bde7","review_id":"R-01","source_id":"F-04","severity":"P2","summary":"F-04 — P2: Small-sample blind-test thresholds are formative, not performance proof","status":"open","created_at":"2026-12-20T12:25:58.988Z","updated_at":"2026-12-20T12:25:58.988Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:25:58.988Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0014","round":"MAICut-20261220-04","reviewed_commit":"5eae9d552602e3a39af53da7141f51683d64bde7","review_id":"R-01","source_id":"F-05","severity":"P2","summary":"F-05 — P2: Media-level independent verification remains incomplete","status":"open","created_at":"2026-12-20T12:25:58.988Z","updated_at":"2026-12-20T12:25:58.988Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:25:58.988Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0015","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-01","severity":"P2","summary":"F-01 — P2: Sample representativeness remains limited","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0016","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-02","severity":"P2","summary":"F-02 — P2: D2v2 contains elements not fully supported by observed comments","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0017","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-03","severity":"P2","summary":"F-03 — P2: Comment-based viewer-task conclusions remain exploratory","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0018","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-04","severity":"P2","summary":"F-04 — P2: Small-sample blind-test thresholds are formative, not performance proof","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0019","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-05","severity":"P2","summary":"F-05 — P2: Media-level independent verification remains incomplete","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
+diff --git a/state/reviews/MAICut-20261220-04/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md b/state/reviews/MAICut-20261220-04/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md
+new file mode 100644
+index 0000000..fe0021d
+--- /dev/null
++++ b/state/reviews/MAICut-20261220-04/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md
+@@ -0,0 +1,86 @@
++# ChatGPT Independent Review — EXPERIMENT-03
++
++Verdict: PASS_WITH_FINDINGS
++
++Project: MAICut
++Repository: liguanglong11/MAICut
++
++Review verdict
++
++PASS_WITH_FINDINGS
++
++Overall experiment conclusion: PARTIAL / INCONCLUSIVE
++
++Reviewed rounds:
++
++* Round04: 5eae9d552602e3a39af53da7141f51683d64bde7
++* Round05: e0d6220a014fee73693902fc6a3d209dde69e532
++* Round06: 7f3cc3a4758b6f67e97a898e05588eb1deb5b02e
++
++Review summary
++
++The experiment followed the authorized research-only scope. It did not modify product code or main, did not produce another video, and did not fabricate inaccessible Xiaohongshu evidence.
++
++Round05 materially improved Round04 by finding and reviewing five additional Douyin videos through the publicly loaded aweme/related requests. The original statement that there were no same-niche videos was correctly superseded.
++
++The three Lingshui SUP videos from the same creator provide a useful observation: similar visual format and account context do not explain the substantial engagement differences. The report correctly avoids presenting this as a causal finding.
++
++The distinction between practical-information viewer tasks and identity/emotion-oriented viewer tasks is a useful exploratory hypothesis, but the comments were default displayed comments rather than a systematic sample.
++
++Round06 reasonably documents a second set of unsuccessful, non-bypass Xiaohongshu access attempts. No new readable samples were obtained. Further repetition of the same public access attempts is not recommended.
++
++Findings
++
++F-01 — P2: Sample representativeness remains limited
++
++Three direct SUP samples come from one creator and one Lingshui destination. The two additional Wanning samples represent adjacent experiences, not direct Wanning SUP evidence.
++
++There is still no ordinary/low-performance comparison group, no representative sampling, and no causal evidence.
++
++Keep all content-mechanism conclusions as hypotheses.
++
++F-02 — P2: D2v2 contains elements not fully supported by observed comments
++
++The questions about location, water temperature and access have direct comment evidence.
++
++However, “how to book” is an inference from creator replies such as “滴你啦”, not a directly established common viewer question. “Can I play if I cannot swim?” is also not sufficiently supported by the currently documented SUP comment samples.
++
++The “glass sea” title must not imply that the actual Wanning business location has the same water conditions as Lingshui or Dazhou Island.
++
++D2v2 may remain a candidate concept, but these elements must be validated against actual Wanning conditions and users.
++
++F-03 — P2: Comment-based viewer-task conclusions remain exploratory
++
++Default displayed comments are not a random or comprehensive sample. Do not generalize their distribution to all viewers or all SUP content.
++
++F-04 — P2: Small-sample blind-test thresholds are formative, not performance proof
++
++The proposed 5/8, 4/8 and 2/8 thresholds can support qualitative concept screening only. They cannot establish platform competitiveness or predict viral performance.
++
++F-05 — P2: Media-level independent verification remains incomplete
++
++This review independently inspected the fixed Workbench handoffs, published reports, sample registry, page-text evidence and access logs. The local-only source videos and contact sheets were not independently re-watched in this review.
++
++Do not describe this review as an independent re-watch or full media-hash verification.
++
++Accepted conclusions
++
++1. EXPERIMENT-03 remains PARTIAL / INCONCLUSIVE.
++2. Douyin research has produced useful preliminary evidence but is not representative or causal.
++3. Xiaohongshu remains BLOCKED; zero readable samples.
++4. D2v2 remains an unvalidated creative hypothesis.
++5. MAICut content competitiveness has not been demonstrated.
++6. No new video production, publication or product-code development is authorized by this review.
++7. Do not repeat the same failed public Xiaohongshu access attempts without a materially new access condition.
++
++Recommended next step
++
++Pause the experiment pending new Human-provided evidence:
++
++* Readable Xiaohongshu samples or an authorized access environment.
++* Genuine Wanning business footage and confirmed current business facts.
++* Appropriate merchant, coach and participant permissions.
++
++Do not convert this review into a production authorization.
++
++Review status: CHATGPT_REVIEWED may only be recorded after this review is formally received and written according to the Workbench protocol. HUMAN_ACCEPTED remains pending Human decision.
+diff --git a/state/reviews/MAICut-20261220-05/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md b/state/reviews/MAICut-20261220-05/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md
+new file mode 100644
+index 0000000..fe0021d
+--- /dev/null
++++ b/state/reviews/MAICut-20261220-05/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md
+@@ -0,0 +1,86 @@
++# ChatGPT Independent Review — EXPERIMENT-03
++
++Verdict: PASS_WITH_FINDINGS
++
++Project: MAICut
++Repository: liguanglong11/MAICut
++
++Review verdict
++
++PASS_WITH_FINDINGS
++
++Overall experiment conclusion: PARTIAL / INCONCLUSIVE
++
++Reviewed rounds:
++
++* Round04: 5eae9d552602e3a39af53da7141f51683d64bde7
++* Round05: e0d6220a014fee73693902fc6a3d209dde69e532
++* Round06: 7f3cc3a4758b6f67e97a898e05588eb1deb5b02e
++
++Review summary
++
++The experiment followed the authorized research-only scope. It did not modify product code or main, did not produce another video, and did not fabricate inaccessible Xiaohongshu evidence.
++
++Round05 materially improved Round04 by finding and reviewing five additional Douyin videos through the publicly loaded aweme/related requests. The original statement that there were no same-niche videos was correctly superseded.
++
++The three Lingshui SUP videos from the same creator provide a useful observation: similar visual format and account context do not explain the substantial engagement differences. The report correctly avoids presenting this as a causal finding.
++
++The distinction between practical-information viewer tasks and identity/emotion-oriented viewer tasks is a useful exploratory hypothesis, but the comments were default displayed comments rather than a systematic sample.
++
++Round06 reasonably documents a second set of unsuccessful, non-bypass Xiaohongshu access attempts. No new readable samples were obtained. Further repetition of the same public access attempts is not recommended.
++
++Findings
++
++F-01 — P2: Sample representativeness remains limited
++
++Three direct SUP samples come from one creator and one Lingshui destination. The two additional Wanning samples represent adjacent experiences, not direct Wanning SUP evidence.
++
++There is still no ordinary/low-performance comparison group, no representative sampling, and no causal evidence.
++
++Keep all content-mechanism conclusions as hypotheses.
++
++F-02 — P2: D2v2 contains elements not fully supported by observed comments
++
++The questions about location, water temperature and access have direct comment evidence.
++
++However, “how to book” is an inference from creator replies such as “滴你啦”, not a directly established common viewer question. “Can I play if I cannot swim?” is also not sufficiently supported by the currently documented SUP comment samples.
++
++The “glass sea” title must not imply that the actual Wanning business location has the same water conditions as Lingshui or Dazhou Island.
++
++D2v2 may remain a candidate concept, but these elements must be validated against actual Wanning conditions and users.
++
++F-03 — P2: Comment-based viewer-task conclusions remain exploratory
++
++Default displayed comments are not a random or comprehensive sample. Do not generalize their distribution to all viewers or all SUP content.
++
++F-04 — P2: Small-sample blind-test thresholds are formative, not performance proof
++
++The proposed 5/8, 4/8 and 2/8 thresholds can support qualitative concept screening only. They cannot establish platform competitiveness or predict viral performance.
++
++F-05 — P2: Media-level independent verification remains incomplete
++
++This review independently inspected the fixed Workbench handoffs, published reports, sample registry, page-text evidence and access logs. The local-only source videos and contact sheets were not independently re-watched in this review.
++
++Do not describe this review as an independent re-watch or full media-hash verification.
++
++Accepted conclusions
++
++1. EXPERIMENT-03 remains PARTIAL / INCONCLUSIVE.
++2. Douyin research has produced useful preliminary evidence but is not representative or causal.
++3. Xiaohongshu remains BLOCKED; zero readable samples.
++4. D2v2 remains an unvalidated creative hypothesis.
++5. MAICut content competitiveness has not been demonstrated.
++6. No new video production, publication or product-code development is authorized by this review.
++7. Do not repeat the same failed public Xiaohongshu access attempts without a materially new access condition.
++
++Recommended next step
++
++Pause the experiment pending new Human-provided evidence:
++
++* Readable Xiaohongshu samples or an authorized access environment.
++* Genuine Wanning business footage and confirmed current business facts.
++* Appropriate merchant, coach and participant permissions.
++
++Do not convert this review into a production authorization.
++
++Review status: CHATGPT_REVIEWED may only be recorded after this review is formally received and written according to the Workbench protocol. HUMAN_ACCEPTED remains pending Human decision.
+diff --git a/state/rounds/MAICut-20261220-04.json b/state/rounds/MAICut-20261220-04.json
+index 72cbad5..5874faf 100644
+--- a/state/rounds/MAICut-20261220-04.json
++++ b/state/rounds/MAICut-20261220-04.json
+@@ -365,7 +365,26 @@
+     "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-04/handoff.md",
+     "branch_created": false
+   },
+-  "reviews": [],
++  "reviews": [
++    {
++      "id": "R-01",
++      "status": "pending_human_confirmation",
++      "received_at": "2026-12-20T12:25:58.988Z",
++      "source": "ChatGPT Independent Review — EXPERIMENT-03 (same combined review text supplied by Human 2026-12-20; covers Round04, Round05 and Round06). Recorded against Round04 delivery commit per Workbench protocol.",
++      "reviewer": "ChatGPT Independent Reviewer (descriptive only; review text supplied by Human)",
++      "reviewed_commit": "5eae9d552602e3a39af53da7141f51683d64bde7",
++      "verdict": "PASS_WITH_FINDINGS",
++      "text_sha256": "c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e",
++      "text_path": "state/reviews/MAICut-20261220-04/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md",
++      "finding_ids": [
++        "F-0010",
++        "F-0011",
++        "F-0012",
++        "F-0013",
++        "F-0014"
++      ]
++    }
++  ],
+   "human_acceptance": null,
+   "context_revision": "c20717fb55ed1ae31a7ba33a5ea827ac4c116bc714e962466072de5821c4e319"
+ }
+diff --git a/state/rounds/MAICut-20261220-05.json b/state/rounds/MAICut-20261220-05.json
+index 0656f90..36bacbe 100644
+--- a/state/rounds/MAICut-20261220-05.json
++++ b/state/rounds/MAICut-20261220-05.json
+@@ -225,7 +225,26 @@
+     "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-05/handoff.md",
+     "branch_created": false
+   },
+-  "reviews": [],
++  "reviews": [
++    {
++      "id": "R-01",
++      "status": "pending_human_confirmation",
++      "received_at": "2026-12-20T12:26:02.497Z",
++      "source": "ChatGPT Independent Review — EXPERIMENT-03 (same combined review text supplied by Human 2026-12-20; covers Round04, Round05 and Round06). Recorded against Round05 delivery commit per Workbench protocol.",
++      "reviewer": "ChatGPT Independent Reviewer (descriptive only; review text supplied by Human)",
++      "reviewed_commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
++      "verdict": "PASS_WITH_FINDINGS",
++      "text_sha256": "c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e",
++      "text_path": "state/reviews/MAICut-20261220-05/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md",
++      "finding_ids": [
++        "F-0015",
++        "F-0016",
++        "F-0017",
++        "F-0018",
++        "F-0019"
++      ]
++    }
++  ],
+   "human_acceptance": null,
+   "context_revision": "7f60820bd6093759d6e3a817243da6755a573f94a7d4226732a3f4317523b30e"
+ }
