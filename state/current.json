@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 8,
-  "as_of": "2026-12-20T18:45:00+08:00",
-  "updated_at": "2026-12-20T10:40:30.997Z",
+  "revision": 9,
+  "as_of": "2026-12-20T19:48:00+08:00",
+  "updated_at": "2026-12-20T11:47:52.373Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "2026-12-20 补充审查（Human 已实际观看 EX-02 后反馈 AI味重/商业广告感/缺真实用户自然感，不像爆款）：复核结论——EXPERIMENT-02 制作期没有真正研究带可靠数据的对标、没有应用项目既有爆款归因/拆片方法；只用 web_search 摘要，未读 16 条抖音对标池/回执、无小红书对标、未遵守“大字退场”等硬规则。内容质量评定为不通过；两条成片只保留为技术样片，不能当内容成功或传播潜力证据。项目 16 条对标池全部抖音知识/财经/科普/情感，无旅游/SUP/户外同赛道，数据为项目 2026-11-13/14 记录（本轮未重抓）。新方法提案：G0真实素材闸→G1同平台/同赛道对标→G2按v2逐镜拆→G3真人故事/口播→G4 540p盲测→G5发布数据；无真实素材不进入生产。此前 EXP-02／EXP-01／G1 原 state 不变，此审查不重做视频、不改产品代码。",
+  "technical_state": "EXPERIMENT-03 内容竞争力探索（research only）已形成 10 份交付：4 支抖音视频全片下载+全时间线抽帧实际看（电子智人90s/艾丽88s/慧慧66.7s/宇宙常数210s），4 篇万宁/亲子抖音图文全图看，7/16 旧池重采（其余9限流）；读视频页默认真实评论、粉丝/获赞/标注。初步机制假设：不是统一快切/无口播/大字/CTA，而是具体问题/欲望+持续视觉化新命题+viewer task；#7转/赞139%，#8藏/赞20.1%；评论有自我补充/伦理担忧/要求声音等。**小红书全部访问路径404/登录墙，XHS_BLOCKED，0真实样本**；抖音搜索/话题列表需登录，同赛道视频为0；样本非随机，无低表现对照、无音频审听/ASR、未做盲测。整体 PARTIAL/INCONCLUSIVE，不能称内容竞争力已证明。未制作新视频、未改产品/ main。Human 已接受 EXP-02 处置；D-20261220-01…06 已追加（原审查历史保留）。选定概念《别急着站起来》仅为待验证文字方案。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,16 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-03（EXPERIMENT-02 补充审查）的独立复审与裁定；在 Human 确认 G0-G5 并补齐真实素材/同赛道对标/商家授权前，不启动新的内容生产或 EX-03；G1-T3/BATCH-T1 仍未授权。",
+  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-04（EXPERIMENT-03）独立复审；需 Human 决定是否提供 XHS 可访问样本/登录环境、同赛道抖音视频线索、真实商家授权素材与参与者授权后再进入下一轮。XHS_BLOCKED 未解、G0 真实素材未满足→不制作新视频/不发布；不启动产品代码开发；G1-T3/BATCH-T1 仍未授权。",
   "last_change": {
-    "at": "2026-12-20T10:40:30.997Z",
+    "at": "2026-12-20T11:47:52.373Z",
     "by": "agent",
-    "source": "Human 2026-12-20 补充审查要求 + actual repository methodology/benchmark audit. Assessment only, no new video, no product code change.",
+    "source": "Human 2026-12-20 EXPERIMENT-03 goal round 前置决定（已记D-20261220-01…06）+ 本轮实际公开样本研究（4 Douyin full videos / 4 same-topic notes / XHS blocked）。",
     "evidence_refs": [
-      "experiments/EXPERIMENT-02-REVIEW-01/00_REVIEW_SUMMARY.md",
-      "experiments/EXPERIMENT-02-REVIEW-01/01_BENCHMARK_EVIDENCE.md",
-      "experiments/EXPERIMENT-02-REVIEW-01/02_METHODOLOGY_AUDIT.md"
+      "experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md",
+      "experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md",
+      "experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md",
+      "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md"
     ]
   },
   "next_node": "G1-M2"
