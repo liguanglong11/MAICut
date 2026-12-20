@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-05",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-20T11:58:41.331Z",
+  "task": {
+    "task_id": "EXPERIMENT-03-SUPPLEMENT-01",
+    "title": "EXPERIMENT-03 Round05 supplement：补入通过公开页面 related XHR 找到并实际观看的5支同赛道/同目的地抖音视频；依据真实评论修订首选概念为D2v2；保留并说明Round04原记录、XHS blocked/无因果/无制作的边界。",
+    "text_path": "state/tasks/MAICut-20261220-05.md",
+    "text_sha256": "515ffe55b5988a1e84504921c14891d34e35cfd65c5c30baa7d880b5f0f86c0e"
+  },
+  "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+  "base_commit": "24b1ca8da0d4fa27068f04c77c711962a7467919",
+  "branch": "experiment-03-content-competitiveness-20261220",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md",
+      "status": "modified",
+      "lines": 88,
+      "bytes": 10825,
+      "sha256": "f32209d08f2cd854a33d1ba34b97c4aa5ccf82d912739f0cd493048cadeb18c8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md",
+      "status": "modified",
+      "lines": 75,
+      "bytes": 10557,
+      "sha256": "a2ac1c6c808475f51691dc9d26de8923dcf0aa7f22961ecd926417b45f27083a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md",
+      "status": "modified",
+      "lines": 103,
+      "bytes": 13095,
+      "sha256": "d69638249f5a5abc9a4e861a2fd9e7957ff302e4c3d04a6b9701076de44ec1b4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md",
+      "status": "modified",
+      "lines": 85,
+      "bytes": 10706,
+      "sha256": "18a8e5f62b676a5171a6a4a4b9a59ffc26ad79400c6b0e560665fee460d86fc0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md",
+      "status": "modified",
+      "lines": 87,
+      "bytes": 7464,
+      "sha256": "f35376207b192c15f705fd06d5b680a246ce5a63bfefe6630ccdda8de47a1586"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md",
+      "status": "modified",
+      "lines": 65,
+      "bytes": 8758,
+      "sha256": "0b10c2cc106370d3be791468de96d3d6431350d0c7040ade524b4910dfb9ed7b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md",
+      "status": "modified",
+      "lines": 63,
+      "bytes": 7242,
+      "sha256": "e6ccb234124bb1e20ac8f92cac2f89a67dd7a4c3e0ceec1b98681fde18a6a3a2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md",
+      "status": "modified",
+      "lines": 85,
+      "bytes": 8281,
+      "sha256": "59467c48728bb5c90a09f78af042d7eddf9a296131cea00139ad8c8bcc63baa8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md",
+      "status": "added",
+      "lines": 100,
+      "bytes": 10888,
+      "sha256": "c7c36ae214a386a8eddf0260e4925d3b285092f03412efc65c67fb0c3c8e05b8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md",
+      "status": "added",
+      "lines": 81,
+      "bytes": 9008,
+      "sha256": "1a8d7fd78f1aedc4c8cfc78c489c24ddff5946ecbc40d34e2681e6983c1809fc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/evidence_manifest.csv",
+      "status": "modified",
+      "lines": 132,
+      "bytes": 18371,
+      "sha256": "567f1b967fed0a232202fc6f04c7c822aa27b0a6c28916bb559906f565e699b9"
+    },
+    {
+      "path": "\"experiments/EXPERIMENT-03/research/observation_notes/DV-09\\350\\207\\26313_\\345\\220\\214\\350\\265\\233\\351\\201\\223\\344\\272\\224\\346\\235\\241.md\"",
+      "status": "added",
+      "lines": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7698569559465433250_video_page.txt",
+      "status": "added",
+      "lines": 223,
+      "bytes": 5907,
+      "sha256": "585458d025b959e2f2672ee1bdd6f71cb1ebc3b881d926f4492f3eee2368f674"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7705437558050769321_video_page.txt",
+      "status": "added",
+      "lines": 239,
+      "bytes": 6791,
+      "sha256": "33579fec961cd134070fcee76fc77abad38d0e1905aba47cf594d6e748de1177"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7708778461191883170_video_page.txt",
+      "status": "added",
+      "lines": 244,
+      "bytes": 6498,
+      "sha256": "7a34dd7dba7be92526514601aebc7b13343850d799b1a854f53ccc1054aee7eb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7714342078620439616_video_page.txt",
+      "status": "added",
+      "lines": 213,
+      "bytes": 6696,
+      "sha256": "ec93e84c90fec1c0bbff8089bb5ce46f6a7fd5905bf2c0eec831cea8af1402ea"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7691712145872283259.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 7540,
+      "sha256": "e8f6bef8382b5f553e6cda0f2e3ed63fc6a06e64f6cbcef41b4d906d1a43aa97"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7698569559465433250.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 7247,
+      "sha256": "a005a2c3814c62c39695051c796513d5f79c9ad25211d013bd320c962c0bcf51"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7705437558050769321.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 8354,
+      "sha256": "fbea2a88fe938d80254ff37742528720ce47031a024c19211591e201af647576"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7708778461191883170.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 6752,
+      "sha256": "558d3ec724d005995e84bea24770ab50da5f006e2b9143b82037022a3dfa83f8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7714342078620439616.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 7122,
+      "sha256": "16fc945ba3c87e7fe5404ce1bf8d9ca445c324b887546af1f769e4b1fda00160"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/related_same_niche_20261220.csv",
+      "status": "added",
+      "lines": 21,
+      "bytes": 5302,
+      "sha256": "a7c76a4faa4766032c497aaf4797cd677e69c69b9f51606916e06b4e23b4b74f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/sample_registry.csv",
+      "status": "modified",
+      "lines": 14,
+      "bytes": 5799,
+      "sha256": "076ecd13c0d881ad2e2319e0f14cf1478c3c37c2e94d8148360b5b021b90265b"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 94,
+      "bytes": 5327,
+      "sha256": "043be88f5dff9a0dd0be392653ba2e6c7d139fca80f8276b3dbf4239fb20ae8b"
+    }
+  ],
+  "plan_changes": [
+    "No product plan change. Recommended next: Human decides whether to supply XHS access and real Wanning merchant/participant authorization before any production/validation; no EX-03 video was made."
+  ],
+  "question": "请独立复审 EXPERIMENT-03 的 Round05 补充证据：1) Round04后通过 aweme/related XHR 发现同赛道SUP3条（陵水·桨板男孩，同作者）与万宁大洲岛/万宁海边骑马各1条。是否证据足够支持“同赛道视频已补上”，还是仍不够代表？我们明确“同赛道视频=0”作废。2) 请检查新数据/评论引用准确性；同作者三条同风格15s航拍数据4,099/4,793/20,635赞的差异是否被我们滥解释？我们声称不能用形式解释。3) 评论区“在哪/水冷吗/怎么去/消费/带娃住哪”为SUP/大洲岛主题，骑马为“太飒/替我自由”主题——这是否支持我们区分viewer task？是否犯“只选有利评论”错误？4) 由D1改为D2v2《玻璃海评论区三问：在哪、水冷吗、怎么约》是合理修正，还是post hoc过度反应/跟着数据走？我们的D2v2是否只是旧“6问攻略”翻新？5) XHS仍BLOCKED；这段新证据能否改变整体INCONCLUSIVE？6) 补充过程的失败/复盘是否足够诚实？请给PASS/PASS_WITH_FINDINGS/FAIL与需Human决策。我们不会再制作视频。",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261220-05/L1.md",
+    "L2": "handoff/rounds/MAICut-20261220-05/L2.md",
+    "L3": "handoff/rounds/MAICut-20261220-05/L3.json"
+  },
+  "report_sha256": {
+    "L1": "87de0f5473d3d285d29820324b4086635031ce22bb6e30764f12fc85758c1d6c",
+    "L2": "afc82e5351ff0cf25dbbe66d80a521e569b719f5172db31ca691ac57e1f98f8d",
+    "L3": "5580cabd1c4a7569a0d10bbdf673eb67780ea65174ea3f3a949678c262f8da06"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261220-05/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T11:58:44.781Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:39cc8e450905a83013f772ff8a94f15ce7c2c9db",
+        "report_hash:00c9e2c05c4c532dce91d5edb8500c4422327a6b6a561995ab0aaa58e37ef1be"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "39cc8e450905a83013f772ff8a94f15ce7c2c9db",
+    "published_at": "2026-12-20T11:58:44.781Z",
+    "verified": true,
+    "files_verified": 94,
+    "report_sha256": {
+      "L1": "87de0f5473d3d285d29820324b4086635031ce22bb6e30764f12fc85758c1d6c",
+      "L2": "afc82e5351ff0cf25dbbe66d80a521e569b719f5172db31ca691ac57e1f98f8d",
+      "L3": "5580cabd1c4a7569a0d10bbdf673eb67780ea65174ea3f3a949678c262f8da06"
+    },
+    "report_hash": "00c9e2c05c4c532dce91d5edb8500c4422327a6b6a561995ab0aaa58e37ef1be",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-05/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "7f60820bd6093759d6e3a817243da6755a573f94a7d4226732a3f4317523b30e"
+}
