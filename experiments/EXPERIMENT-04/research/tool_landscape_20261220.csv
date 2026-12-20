@@ -1,0 +1,36 @@
+category,provider_model,type,sample_price_usd,unit,as_of,source_key,caveat,suggested_use
+video,Veo 3.1 (via Runway),text/image→video with audio,0.40,USD/sec,2026-12-20,runway_pricing,price list; with audio; model availability may change,product/story/IP
+video,Veo 3.1 Fast (via Runway),video generation with audio,0.15,USD/sec,2026-12-20,runway_pricing,fast variant; with audio,product/story/IP
+video,Seedance 2.0 (via Runway),text/image→video,"0.30 (720p), 0.40 (1080p), 1.50 (4K)",USD/sec,2026-12-20,runway_pricing,prices per resolution; not a test result,story/product
+video,Seedance 2.0 Mini (via Runway),lower cost video generation,0.15 (720p),USD/sec,2026-12-20,runway_pricing,low cost draft candidate; quality unknown,P0 draft
+video,Kling 4.5 Preview (via Runway),text/image→video,0.066 (480p) to 0.246 (1080p),USD/sec,2026-12-20,runway_pricing,preview; has sample-to-final mode documented by Kling,product/story
+video,Kling 4.0 (via Runway),text/image→video,"0.157 (720p), 0.235 (1080p), 0.549 (4K)",USD/sec,2026-12-20,runway_pricing,,P0 candidate
+video,Runway Gen-4.5,video generation,0.12,USD/sec,2026-12-20,runway_pricing,starting price,P0 candidate
+video,Gemini Omni 1.2 Flash (via Runway),video generation,"0.07 (720p), 0.10 (1080p)",USD/sec,2026-12-20,runway_pricing,,draft candidate
+video,Hailuo 3 Lite (via Runway),video generation,0.04 (768p),USD/sec,2026-12-20,runway_pricing,low-cost; quality unknown,draft candidate
+video,WAN 3.0 (via Runway),video generation,"0.10 (720p), 0.20 (1080p)",USD/sec,2026-12-20,runway_pricing,,draft candidate
+video,Sora-2,video generation 720p,0.10,USD/sec,2026-12-20,thirdparty_openai_grid,"third-party cross-validation of official grid, not directly verified (OpenAI page 403)",candidate only
+image,GPT Image 2.6 (via Runway),image gen/edit,0.02-0.11,USD/image,2026-12-20,runway_pricing,price range by resolution/option,product/story/IP
+image,Nano Banana 3 (via Runway),image gen/edit,0.04-0.35,USD/image,2026-12-20,runway_pricing,price range by resolution/option,refs/story
+image,Seedream 5.5 (via Runway),image gen/edit,0.02-0.08,USD/image,2026-12-20,runway_pricing,price range by resolution/option,refs/product
+image,FLUX.2 [max],image gen/edit,0.07,USD/MP,2026-12-20,bfl_pricing,official pricing page; additional MP + $0.03/MP; output up to 4MP,product/background
+voice,ElevenLabs v4,TTS,0.05 (Runway) / 0.08 (ElevenLabs page),USD/1000 chars,2026-12-20,runway_pricing+elevenlabs_pricing,sources conflict; confirm at purchase; realistic/expressive,IP/narration
+voice,ElevenLabs v4 Turbo,TTS,0.03,USD/1000 chars,2026-12-20,runway_pricing,cheaper; quality tradeoff unverified,draft
+voice,Seed Audio 1.0,TTS/audio,0.0025,USD/sec,2026-12-20,runway_pricing,,voice candidate
+music,Eleven Music 2.5,music generation,0.20,USD/min,2026-12-20,runway_pricing,license/terms check,music candidate
+music,ACE Music,music generation,0.12,USD/song,2026-12-20,runway_pricing,,music candidate
+music,Lyria 3 Pro (Google Cloud),music generation,0.08,USD/count,2026-12-20,google_cloud_pricing,multimodal input; verify terms,music candidate
+sfx,Mirelo SFX,SFX generation,0.02,USD/sec/variant,2026-12-20,runway_pricing,,SFX candidate
+avatar,HeyGen API,avatar/lip-sync,variable by avatar/engine; $5 min top-up,USD/min etc,2026-12-20,heygen_help,rates vary; consent required; not fixed quote,IP only
+understanding,TwelveLabs API,video understanding/indexing,0.0292,USD/min of video,2026-12-20,twelvelabs_pricing,"developer tier; use for QA assist, not final judgement",QA
+editing,DaVinci Resolve 21.1,NLE/compositing/scripting,not verified; license/hardware separate,—,2026-12-20,blackmagic_release_20260908,official release notes: AI integration + 20 scripting APIs; requires install/licence,editing
+editing,Descript (Underlord beta),transcript-based editing,from $16/mo annual (third-party review),USD/month,2026-12-20,thirdparty_descript_review,beta; variable credits; check official; useful for talking-head,IP draft
+agent,LangGraph (graph/state workflow),agent orchestration framework,OSS; implementation effort not priced,—,2026-12-20,agent_tools_review,enables checkpoints/branching; not reliability by itself,workflow reference
+evaluation,VBench/T2VQA style video eval,automated quality dimensions,"research papers, not purchase price",—,2026-12-20,cvpr2026_survey,technical metrics like smoothness; not audience/commercial fit; do not substitute rubric,QA assist
+research,VideoAgent (ACL 2026),orchestration benchmark paper,not a service,—,2026-12-20,acl_videoagent,reports 87-95% on its own benchmark; not directly generalizable,do not cite as capability
+editing,FFmpeg/Python/Pillow (prior local env),deterministic edit/subtitles/QA,already locally available (no new cost),—,2026-12-20,prior internal experiments,candidate building block only; do not default; previous content failed not because of ffmpeg,edit/captions/QA
+alternative,Canva Magic Video,AI image→short video / template editing,dynamic credits / quota,USD credits,2026-12-20,canva_magic_video,vendor help says AI effect does not accept custom prompts; rate/credits limits; no test,competitive reference only
+alternative,Adobe Firefly 2026,video creation + editing models/tools,not checked,—,2026-12-20,adobe_firefly_2026,vendor blog claims; pricing/licences/regions not checked; no test,competitive reference only
+alternative,InVideo Agent Two,brief→finished cut (claimed),from $20/seat/mo (third-party),USD/month,2026-12-20,thirdparty_invideo_review,third-party review; credit complaints/rating divergence; no test,competitive reference only
+alternative,CapCut / 剪映 AI video,text→video/editable draft; models,not checked,—,2026-12-20,capcut_text_to_video,region/pricing/model limits not checked; no test,competitive reference only
+alternative,Synthesia,AI avatar video,from $29/mo (first month $14),USD/month,2026-12-20,synthesia_pricing,avatar-focused; pricing/annual limits vary; no test,competitive reference only

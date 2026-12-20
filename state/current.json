@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 13,
-  "as_of": "2026-12-20T20:26:30+08:00",
-  "updated_at": "2026-12-20T12:26:33.808Z",
+  "revision": 14,
+  "as_of": "2026-12-20T20:57:46+08:00",
+  "updated_at": "2026-12-20T12:57:51.375Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。",
+  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。2026-12-20 另完成 EXPERIMENT-04 跨场景视频生产能力挑战方案设计（Assessment/Design only）：5场景（E4-A产品广告、E4-B门店、E4-C个人IP、E4-D科普、E4-E故事）；含完整任务书、统一8维0–4 rubric+门禁、工具/路线研究（2026-12-20公开源，35行landscape）、能力归属L0–L4/provenance ledger、预算/时间/风险、顺序与授权边界、能证明/不能证明。未生成视频、未付费、未改产品代码/main；待ChatGPT审查与Human授权。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 Human 在 DSH Composer 执行三条 `/workbench confirm-review <round> R-01`（04/05/06）及随后三条 `/workbench accept <round> <commit> …`（确切命令见 experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md）；命令执行前 CHATGPT_REVIEWED/HUMAN_ACCEPTED 仍未设置。F-01…F-05 仍全部 open（不得关闭/降级）。无新证据前暂停，不制作/不发布/不启动产品开发。",
+  "next_action": "等待 ChatGPT 独立审查 EXPERIMENT-04 跨场景挑战方案（Round08 design assessment），再由 Human 决定是否批准未来 P0 工具标定≤US$120 与 P1 产品广告 pilot≤US$150（不自动启动，未授权前不生成/不采购/不改代码）。EXPERIMENT-03 三条 review 仍为 pending_human_confirmation：仍等 Human 在 DSH 执行 `/workbench confirm-review`（04/05/06，R-01）及随后 `/workbench accept <round> <commit>`；未设 CHATGPT_REVIEWED/HUMAN_ACCEPTED，不改变结论。",
   "last_change": {
-    "at": "2026-12-20T12:26:33.808Z",
+    "at": "2026-12-20T12:57:51.375Z",
     "by": "agent",
-    "source": "Human 2026-12-20 formal review recording message; review R-01 received for Round04/05/06; Human acceptance recorded as D-20261220-07, formal Workbench status waiting for Human commands per protocol.",
+    "source": "EXPERIMENT-04 design task completed (Assessment/Experiment Design, 2026-12-20); state updated for Round08 handoff. No execution/payment/product code change.",
     "evidence_refs": [
-      "experiments/EXPERIMENT-03/12_CHATGPT_REVIEW_RECORD.md",
-      "state/reviews/MAICut-20261220-06/c4084444721da829feb2f1afed3ddead08ea63ff08d2823601063ba9876cd52e.md",
-      "state/decisions.jsonl"
+      "experiments/EXPERIMENT-04/README.md",
+      "experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md",
+      "experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md"
     ]
   },
   "next_node": "G1-M2"
