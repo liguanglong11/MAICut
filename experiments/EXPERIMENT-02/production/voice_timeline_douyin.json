@@ -1,0 +1,82 @@
+{
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+14%",
+  "total": 33.8,
+  "shots": [
+    0,
+    2.68,
+    7.5,
+    11.0,
+    15.4,
+    19.74,
+    23.78,
+    26.63,
+    30.93,
+    33.8
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "text": "去万宁，别只冲浪。",
+      "voice_start": 0.15,
+      "voice_end": 2.574,
+      "file": "production/audio_tests/douyin/line_01.mp3"
+    },
+    {
+      "line": 2,
+      "text": "今年，日月湾的桨板俱乐部，从三家涨到了十三家。",
+      "voice_start": 2.75,
+      "voice_end": 7.406,
+      "file": "production/audio_tests/douyin/line_02.mp3"
+    },
+    {
+      "line": 3,
+      "text": "一个下午，上百人划进田新河。",
+      "voice_start": 7.55,
+      "voice_end": 10.91,
+      "file": "production/audio_tests/douyin/line_03.mp3"
+    },
+    {
+      "line": 4,
+      "text": "第一次玩？教练先讲安全，再扶你上板。",
+      "voice_start": 11.09,
+      "voice_end": 15.314,
+      "file": "production/audio_tests/douyin/line_04.mp3"
+    },
+    {
+      "line": 5,
+      "text": "七岁的小朋友，坐在板上，跟着爸妈一起划。",
+      "voice_start": 15.49,
+      "voice_end": 19.618,
+      "file": "production/audio_tests/douyin/line_05.mp3"
+    },
+    {
+      "line": 6,
+      "text": "两岸的树遮着太阳；下雨，反而凉快。",
+      "voice_start": 19.8,
+      "voice_end": 23.688,
+      "file": "production/audio_tests/douyin/line_06.mp3"
+    },
+    {
+      "line": 7,
+      "text": "划累了，就躺下看云。",
+      "voice_start": 23.84,
+      "voice_end": 26.552,
+      "file": "production/audio_tests/douyin/line_07.mp3"
+    },
+    {
+      "line": 8,
+      "text": "下个假期，去万宁，把一条河划成你的路。",
+      "voice_start": 26.7,
+      "voice_end": 30.708,
+      "file": "production/audio_tests/douyin/line_08.mp3"
+    },
+    {
+      "line": 9,
+      "text": "晴天，还是雨天？",
+      "voice_start": 31.01,
+      "voice_end": 33.482,
+      "file": "production/audio_tests/douyin/line_09.mp3"
+    }
+  ]
+}

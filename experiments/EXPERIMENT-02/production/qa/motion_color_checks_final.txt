@@ -1,0 +1,19 @@
+=== XHS default freezedetect n=0.001, d=0.8 (full frame) ===
+NO HITS
+=== XHS top 620px photo area, strict n=0.003, d=0.8 ===
+NO HITS
+=== Douyin strict n=0.003 full frame ===
+NO HITS
+=== color metadata ===
+douyin
+pix_fmt=yuv420p
+color_range=tv
+color_space=bt709
+color_transfer=bt709
+color_primaries=bt709
+xiaohongshu
+pix_fmt=yuv420p
+color_range=tv
+color_space=bt709
+color_transfer=bt709
+color_primaries=bt709

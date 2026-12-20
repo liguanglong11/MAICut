@@ -1,0 +1,103 @@
+{
+  "douyin": {
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "bit_rate": "9382517",
+          "nb_frames": "1014"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "r_frame_rate": "0/0",
+          "bit_rate": "191018",
+          "nb_frames": "1586"
+        }
+      ],
+      "format": {
+        "duration": "33.800000",
+        "size": "40488633",
+        "bit_rate": "9583108"
+      }
+    },
+    "decode_exit": 0,
+    "decode_stderr_bytes": 0,
+    "blackdetect": [],
+    "freezedetect": [
+      "[Parsed_freezedetect_0 @ 0x12e604e40] lavfi.freezedetect.freeze_start: 7.666667",
+      "[Parsed_freezedetect_0 @ 0x12e604e40] lavfi.freezedetect.freeze_start: 31.1",
+      "[Parsed_freezedetect_0 @ 0x12e604e40] lavfi.freezedetect.freeze_start: 32.4"
+    ],
+    "loudnorm_raw": [
+      "\t\"input_i\" : \"-15.31\",",
+      "\t\"input_tp\" : \"-0.94\",",
+      "\t\"input_lra\" : \"3.20\","
+    ],
+    "audio_seconds": 33.8,
+    "rms_first_0.1s": 0.0027,
+    "rms_last_0.1s": 0.0,
+    "rms_last_1s": 0.0126
+  },
+  "xiaohongshu": {
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1440,
+          "pix_fmt": "yuvj420p",
+          "r_frame_rate": "30/1",
+          "bit_rate": "3971072",
+          "nb_frames": "1854"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "r_frame_rate": "0/0",
+          "bit_rate": "191405",
+          "nb_frames": "2898"
+        }
+      ],
+      "format": {
+        "duration": "61.800000",
+        "size": "32226990",
+        "bit_rate": "4171778"
+      }
+    },
+    "decode_exit": 0,
+    "decode_stderr_bytes": 0,
+    "blackdetect": [],
+    "freezedetect": [
+      "[Parsed_freezedetect_0 @ 0x15ae34d00] lavfi.freezedetect.freeze_start: 12.1",
+      "[Parsed_freezedetect_0 @ 0x15ae34d00] lavfi.freezedetect.freeze_start: 47.166667",
+      "[Parsed_freezedetect_0 @ 0x15ae34d00] lavfi.freezedetect.freeze_start: 55.033333",
+      "[Parsed_freezedetect_0 @ 0x15ae34d00] lavfi.freezedetect.freeze_start: 56.966667"
+    ],
+    "loudnorm_raw": [
+      "\t\"input_i\" : \"-14.93\",",
+      "\t\"input_tp\" : \"-2.24\",",
+      "\t\"input_lra\" : \"2.30\","
+    ],
+    "audio_seconds": 61.8,
+    "rms_first_0.1s": 0.0036,
+    "rms_last_0.1s": 0.0,
+    "rms_last_1s": 0.0062
+  }
+}

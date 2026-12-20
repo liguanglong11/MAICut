@@ -1,0 +1,104 @@
+{
+  "douyin": {
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "bit_rate": "9433194",
+          "nb_frames": "1014"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "r_frame_rate": "0/0",
+          "bit_rate": "191018",
+          "nb_frames": "1586"
+        }
+      ],
+      "format": {
+        "duration": "33.800000",
+        "size": "40702745",
+        "bit_rate": "9633785"
+      }
+    },
+    "decode_exit": 0,
+    "decode_stderr_bytes": 0,
+    "blackdetect": [],
+    "freezedetect": [],
+    "loudnorm_raw": [
+      "\t\"input_i\" : \"-15.31\",",
+      "\t\"input_tp\" : \"-0.94\",",
+      "\t\"input_lra\" : \"3.20\","
+    ],
+    "audio_seconds": 33.8,
+    "rms_first_0.1s": 0.0027,
+    "rms_last_0.1s": 0.0,
+    "rms_last_1s": 0.0126
+  },
+  "xiaohongshu": {
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1440,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1",
+          "bit_rate": "3592310",
+          "nb_frames": "1854"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "r_frame_rate": "0/0",
+          "bit_rate": "191405",
+          "nb_frames": "2898"
+        }
+      ],
+      "format": {
+        "duration": "61.800000",
+        "size": "29301077",
+        "bit_rate": "3793019"
+      }
+    },
+    "decode_exit": 0,
+    "decode_stderr_bytes": 0,
+    "blackdetect": [],
+    "freezedetect": [
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 12.1",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 14.666667",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 17.666667",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 47.166667",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 50.1",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 52.966667",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 55.1",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 56.966667",
+      "[Parsed_freezedetect_0 @ 0x129e18530] lavfi.freezedetect.freeze_start: 59.1"
+    ],
+    "loudnorm_raw": [
+      "\t\"input_i\" : \"-14.93\",",
+      "\t\"input_tp\" : \"-2.24\",",
+      "\t\"input_lra\" : \"2.30\","
+    ],
+    "audio_seconds": 61.8,
+    "rms_first_0.1s": 0.0036,
+    "rms_last_0.1s": 0.0,
+    "rms_last_1s": 0.0062
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-01",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-20T08:44:26.852Z",
+  "task": {
+    "task_id": "EXPERIMENT-01",
+    "title": "EXPERIMENT-01 开放式 AI 视频制作能力实验：独立完成并交付 30 秒 9:16 热带雨林 SUP 概念宣传片（《雨林之上》）、可复核工程质量证据、工作流反向提取与 MAICut 沉淀判断。不是产品开发授权。",
+    "text_path": "state/tasks/MAICut-20261220-01.md",
+    "text_sha256": "1fb3f24314f7b476e8888664a79783a102d8f49c207ca5bf61013eb08df91e64"
+  },
+  "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+  "base_commit": "990adaa48c45b0cff2261a95be09ca17118cd3b6",
+  "branch": "experiment-01-rainforest-sup-20261220",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01.srt",
+      "status": "added",
+      "lines": 40,
+      "bytes": 525,
+      "sha256": "87495c2bf903114a6c69452ff14e81985ea159c4bb803e0b230c7536b316abf3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+      "status": "added",
+      "lines": 150503,
+      "bytes": 38646012,
+      "sha256": "3b6f709132d75fac1429374f30f020d52ae1210adebfddb9d841f32ef8c94e79"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_REPORT.md",
+      "status": "added",
+      "lines": 209,
+      "bytes": 20724,
+      "sha256": "d2b7d433b4066dfa9633903797318803a6a426130c84b6303354112b95ce03b7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_final_contact_sheet.jpg",
+      "status": "added",
+      "lines": 808,
+      "bytes": 318593,
+      "sha256": "80763502dda669bcd8a3a91e2a0879ce138c718fe68a899683e4ea53950b910e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_timeline.json",
+      "status": "added",
+      "lines": 132,
+      "bytes": 3588,
+      "sha256": "cdfd278bc0cc453123f7664366eaa70ac4fc24630a7a5702298894d1c716942e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/EXPERIMENT-01-REPORT.md",
+      "status": "added",
+      "lines": 209,
+      "bytes": 20724,
+      "sha256": "d2b7d433b4066dfa9633903797318803a6a426130c84b6303354112b95ce03b7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/all_photo_contact_sheet.jpg",
+      "status": "added",
+      "lines": 422,
+      "bytes": 117018,
+      "sha256": "9eaabbc0da1e5a078aba4b2a36852872ddc53cbaae7f0242f5b0e6db995667e9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/local_video_contact_sheet.jpg",
+      "status": "added",
+      "lines": 1090,
+      "bytes": 287714,
+      "sha256": "7fdca0dc223fb210067acba98ac5ef9c6d8ce1f678d4bb8f231caeee49b68c26"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/new_video_contact_sheet.jpg",
+      "status": "added",
+      "lines": 220,
+      "bytes": 94023,
+      "sha256": "91c04c0523944d6dccd4ccf40dfdc73aef3c06353b19a1c5deb206b212430b43"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/paddle_aerial_36862413_times.jpg",
+      "status": "added",
+      "lines": 1048,
+      "bytes": 130825,
+      "sha256": "87c000e2d9abd90b3353392b4db4556f855ffb30e4cd40e08cb00f3c48ce491f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/paddle_lake_33916655_times.jpg",
+      "status": "added",
+      "lines": 749,
+      "bytes": 154324,
+      "sha256": "1debbaa56d8964cec7f4e171cfd007e11295071dc61e389597a29b0b4eebb07d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/pexels_photo_contact_sheet.jpg",
+      "status": "added",
+      "lines": 273,
+      "bytes": 60390,
+      "sha256": "9aff0f36bd22af24a8a5f8599ac91b9444ea49fe637f0d67196547e75747b35b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/pexels_video_multiframe_contact_sheet.jpg",
+      "status": "added",
+      "lines": 1881,
+      "bytes": 394601,
+      "sha256": "fd601cdf01af4746c941b16470fd5a6c7c2c78987f7066b7c7a5b2c023a6a900"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/photo_9x16_crops_test.jpg",
+      "status": "added",
+      "lines": 457,
+      "bytes": 159432,
+      "sha256": "0f4483f7b20f9d7d01b677ca76ea4bdbc959404c3ff97d8135e00f63d001ba88"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/analysis/waterfall_times.jpg",
+      "status": "added",
+      "lines": 525,
+      "bytes": 183049,
+      "sha256": "f81462742e098f32f28f31d435e6f117384737f236939275ae95561693b91dda"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/MAICUT_EXPERIMENT-01_RAINFOREST_SUP.srt",
+      "status": "added",
+      "lines": 40,
+      "bytes": 525,
+      "sha256": "87495c2bf903114a6c69452ff14e81985ea159c4bb803e0b230c7536b316abf3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/build_overlays.py",
+      "status": "added",
+      "lines": 101,
+      "bytes": 5113,
+      "sha256": "91b5b85156aa765c4ef37caeea018e1d475dbd7b73b2ecd63511058a1d65d36f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/build_video.log",
+      "status": "added",
+      "lines": 27,
+      "bytes": 8361,
+      "sha256": "0dfc2c55dbe3436d7d1fa4957d126a0f236a80bc8b7d1f16846642da234aa1b8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/build_video.py",
+      "status": "added",
+      "lines": 117,
+      "bytes": 7892,
+      "sha256": "5cf2b501622744abbce6139e825644bad1fbfb759b4ae138345da4721f0bf16a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/final/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+      "status": "added",
+      "lines": 150503,
+      "bytes": 38646012,
+      "sha256": "3b6f709132d75fac1429374f30f020d52ae1210adebfddb9d841f32ef8c94e79"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_01.png",
+      "status": "added",
+      "lines": 366,
+      "bytes": 103867,
+      "sha256": "ed7f4486f441b2763162094173db6d5e2305e9b6d062e8f7b1ab10b6f77404b9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_02.png",
+      "status": "added",
+      "lines": 195,
+      "bytes": 76767,
+      "sha256": "763adceda6e1e70f22d128e1110585aa9f94bae7be0d3af66ed0e867c2061b87"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_03.png",
+      "status": "added",
+      "lines": 305,
+      "bytes": 89750,
+      "sha256": "7afb83f77285d3a8ef753792519a06623eedf5b0f7359cc6ce7fcdf62069a539"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_04.png",
+      "status": "added",
+      "lines": 233,
+      "bytes": 84045,
+      "sha256": "a97848d8a3e4a9cb54c20419512770183b416df8b343ec348145af02bd093276"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_05.png",
+      "status": "added",
+      "lines": 262,
+      "bytes": 81981,
+      "sha256": "c412af354a8bb3f24abdf6da2b836bc32ea37778fe000c9de62ba23b10f20498"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_06.png",
+      "status": "added",
+      "lines": 367,
+      "bytes": 91383,
+      "sha256": "43b49ca23383713cd89df5fa3ab9e735c184e9bd0018926b0b26dbc1ce41a509"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_07.png",
+      "status": "added",
+      "lines": 279,
+      "bytes": 99792,
+      "sha256": "efd08b9ec3dbad997645c3c65262234aa3a082ecaafb17851e0acdb24f769ab8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_08.png",
+      "status": "added",
+      "lines": 476,
+      "bytes": 161369,
+      "sha256": "f0f23cd5b041e54651beee32d13ba69eab5c1d6b3a4277a5d0806fb3124af799"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/preview/maldives_crop_options.jpg",
+      "status": "added",
+      "lines": 247,
+      "bytes": 57072,
+      "sha256": "5cb0f3aca7acb8e0ee195a3071b7e3685c7347eec1ed523e7976ada57e642c85"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/preview/shot02_zoom2_first_last.jpg",
+      "status": "added",
+      "lines": 629,
+      "bytes": 281227,
+      "sha256": "cf1d0a566cbcbdc53c2f1cd90f264a42b57e26a024f1031d73cd7e29a8427b8e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/preview/shot02_zoom_first_last.jpg",
+      "status": "added",
+      "lines": 732,
+      "bytes": 286196,
+      "sha256": "482d9ad017cccabc06df3054b607b4bfda8fb2064079f19c966e48249b0f7640"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/preview/shot1_overlay_preview.jpg",
+      "status": "added",
+      "lines": 726,
+      "bytes": 524186,
+      "sha256": "229a64db2a721eaacab543c89772b64d016475943861edb1f93c885d05bd4115"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/blackdetect_v2.txt",
+      "status": "added",
+      "lines": 2,
+      "bytes": 196,
+      "sha256": "3ce307b84bb0cc7a3b422236093bcf294eeac429cff5100e1eb5fa8a7a7c42ad"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/decode_errors_v2.txt",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/ffprobe_final_v2.json",
+      "status": "added",
+      "lines": 31,
+      "bytes": 764,
+      "sha256": "27951183b9e9cb7dfdd48b17c31e279139bfeacf9cba033fa8a5cf7bac3eb5dc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/final_contact_sheet.jpg",
+      "status": "added",
+      "lines": 843,
+      "bytes": 313246,
+      "sha256": "56b9cf5045109454a4f0ff714d2c736412b7f02bd67b873c34af9398d045871b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/final_contact_sheet_v2.jpg",
+      "status": "added",
+      "lines": 808,
+      "bytes": 318593,
+      "sha256": "80763502dda669bcd8a3a91e2a0879ce138c718fe68a899683e4ea53950b910e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_1.8.jpg",
+      "status": "added",
+      "lines": 893,
+      "bytes": 181010,
+      "sha256": "9882a30e74768c157e3be638122bfa266f22b556fe75d763a9adeb1844a4c14c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_16.4.jpg",
+      "status": "added",
+      "lines": 306,
+      "bytes": 71125,
+      "sha256": "4d34bc9e4c930c73531cb3c1a7ad416a06c6776f8f282010f756f71d95fce717"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_27.5.jpg",
+      "status": "added",
+      "lines": 343,
+      "bytes": 59925,
+      "sha256": "b8d0e92df84e714cbb2e61b9c85dbc2a81591744eca4fc5feea9b59462318f84"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_v2_1.8.jpg",
+      "status": "added",
+      "lines": 911,
+      "bytes": 180897,
+      "sha256": "9aac44634ba5f3076689a353f0fb682ba36279bc16679112b89b8931342a8bd8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_v2_16.4.jpg",
+      "status": "added",
+      "lines": 355,
+      "bytes": 87226,
+      "sha256": "1562af9f52c750c8d03f2cdd8e67fa1a49067da3d1ff555d40dfc87c137e8226"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_v2_27.5.jpg",
+      "status": "added",
+      "lines": 257,
+      "bytes": 60726,
+      "sha256": "5d9d7d899c5dbfe9a62ed0f54d1b3c058a0213a3ed24b065bf4fc3a4b6563b93"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/loudness_v2.txt",
+      "status": "added",
+      "lines": 20,
+      "bytes": 716,
+      "sha256": "0950e2d1fad16d001cd5d120ad0ca5a1649264f10fa9f2d4d41a82f9d830156a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/qa/qa_summary.json",
+      "status": "added",
+      "lines": 47,
+      "bytes": 1616,
+      "sha256": "84643055f5659f5a845c0607741f0c84357526c34ad089d73fdfa69531bbcfbb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_01.mp4",
+      "status": "added",
+      "lines": 73045,
+      "bytes": 18611844,
+      "sha256": "8308fc70b7562f91c9f2df22039a39360bd3436b8f5ae923c5112c3ca87095ed"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_02.mp4",
+      "status": "added",
+      "lines": 21615,
+      "bytes": 5595222,
+      "sha256": "6c0a81d1215fbce5755836768e2c8ceda2846ef0756b7347eeda721fc4baeaeb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_03.mp4",
+      "status": "added",
+      "lines": 16879,
+      "bytes": 4311122,
+      "sha256": "bc113bf732d8282c799f9967ae9aee626ef67114037c24646b00844c8f817b52"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_04.mp4",
+      "status": "added",
+      "lines": 19255,
+      "bytes": 4999905,
+      "sha256": "f2c96ed8722279f8f0cc95079b231e98d90e949c74ada09f6ccbf0262e79885b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_05.mp4",
+      "status": "added",
+      "lines": 12066,
+      "bytes": 3077260,
+      "sha256": "128b25103435456c7eab545f76436b58b235a835f5b075d3a09127a9f3cb6e45"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_06.mp4",
+      "status": "added",
+      "lines": 49827,
+      "bytes": 12838311,
+      "sha256": "b36136440d25111bcd2e3b320b33fde45bfb1d8d2466d4ac26e10ecf6a127097"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_07.mp4",
+      "status": "added",
+      "lines": 9432,
+      "bytes": 2481591,
+      "sha256": "ada19e0c3abf283db70549718c6ceeec818d34316a369416bd67d299f48634fd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_08.mp4",
+      "status": "added",
+      "lines": 8754,
+      "bytes": 2261093,
+      "sha256": "b56ea2fe06d438f8660997524fc4fab4eb4a23f8683f20d7eb0c923c805ad27d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/production/timeline.json",
+      "status": "added",
+      "lines": 132,
+      "bytes": 3588,
+      "sha256": "cdfd278bc0cc453123f7664366eaa70ac4fc24630a7a5702298894d1c716942e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-01/source_candidates/source_manifest.csv",
+      "status": "added",
+      "lines": 16,
+      "bytes": 3421,
+      "sha256": "fea7f598497a39df80ae616d2ff88cea42ed957a087a62e9bf0f3f001c7980b6"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 4962,
+      "sha256": "160889a759135fb649ca7b5f07402f8efb6e271c7e34ed37d630fa9d94e4d8c2"
+    }
+  ],
+  "plan_changes": [
+    "No new product task/authorization added. EXPERIMENT-01 is a one-off capability experiment recorded via a separate delivery round, not added to G1 plan or authorized roadmap."
+  ],
+  "question": "请独立审查 MAICut EXPERIMENT-01（开放式 AI 视频制作能力实验）的交付。请尽量实际查看成片/关键帧、报告、timeline、源码脚本及 QA 证据，并给 PASS / PASS_WITH_FINDINGS / FAIL。重点：1) 是否真的完成 30s 9:16、可播放成片并有 QA 证据；2) 工作流反向提取（工具、命令、参数、耗时、许可）是否真实可复核；3) 是否如实声明限制（Pexels 跨地点素材、非同一真实雨林、无 AI 生成、无旁白、一次性样本、不是产品化）；4) 是否错误暗示产品采纳/G1-T3 授权；5) 哪些可沉淀为 MAICut 可复用策略/确定性自动化，哪些仍需要 Agent 判断。",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261220-01/L1.md",
+    "L2": "handoff/rounds/MAICut-20261220-01/L2.md",
+    "L3": "handoff/rounds/MAICut-20261220-01/L3.json"
+  },
+  "report_sha256": {
+    "L1": "2f76aafb131cd8dd7bac04c297007836e0082865fa22687c3052a1c730ea10b0",
+    "L2": "63ad90227882c0d4831ef7c8de780228353127f8923a9c0e0017a9300cca876c",
+    "L3": "23590ad76f438ae6514d8b5639a483dc8c48d0f96a64b4ef6d35e323b3be103b"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261220-01/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T08:45:35.470Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:7bebe09d945ba397e1cc7493d2c6b351ed436821",
+        "report_hash:54977eb2022d170aaaeb8b7ec942e999d7758d73e79687797e0415e0846dde27"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "7bebe09d945ba397e1cc7493d2c6b351ed436821",
+    "published_at": "2026-12-20T08:45:35.470Z",
+    "verified": true,
+    "files_verified": 54,
+    "report_sha256": {
+      "L1": "2f76aafb131cd8dd7bac04c297007836e0082865fa22687c3052a1c730ea10b0",
+      "L2": "63ad90227882c0d4831ef7c8de780228353127f8923a9c0e0017a9300cca876c",
+      "L3": "23590ad76f438ae6514d8b5639a483dc8c48d0f96a64b4ef6d35e323b3be103b"
+    },
+    "report_hash": "54977eb2022d170aaaeb8b7ec942e999d7758d73e79687797e0415e0846dde27",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-01/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "0c4b39f6181f5a0f2a9297fd6e93b8e67023045997d716da5b479f1186537c24"
+}

@@ -1,0 +1,60 @@
+{
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+14%",
+  "lines": [
+    {
+      "line": 1,
+      "text": "去万宁，别只冲浪。",
+      "file": "production/audio_tests/douyin/line_01.mp3",
+      "duration": 2.424
+    },
+    {
+      "line": 2,
+      "text": "今年，日月湾的桨板俱乐部，从三家涨到了十三家。",
+      "file": "production/audio_tests/douyin/line_02.mp3",
+      "duration": 4.656
+    },
+    {
+      "line": 3,
+      "text": "一个下午，上百人划进田新河。",
+      "file": "production/audio_tests/douyin/line_03.mp3",
+      "duration": 3.36
+    },
+    {
+      "line": 4,
+      "text": "第一次玩？教练先讲安全，再扶你上板。",
+      "file": "production/audio_tests/douyin/line_04.mp3",
+      "duration": 4.224
+    },
+    {
+      "line": 5,
+      "text": "七岁的小朋友，坐在板上，跟着爸妈一起划。",
+      "file": "production/audio_tests/douyin/line_05.mp3",
+      "duration": 4.128
+    },
+    {
+      "line": 6,
+      "text": "两岸的树遮着太阳；下雨，反而凉快。",
+      "file": "production/audio_tests/douyin/line_06.mp3",
+      "duration": 3.888
+    },
+    {
+      "line": 7,
+      "text": "划累了，就躺下看云。",
+      "file": "production/audio_tests/douyin/line_07.mp3",
+      "duration": 2.712
+    },
+    {
+      "line": 8,
+      "text": "下个假期，去万宁，把一条河划成你的路。",
+      "file": "production/audio_tests/douyin/line_08.mp3",
+      "duration": 4.008
+    },
+    {
+      "line": 9,
+      "text": "晴天，还是雨天？",
+      "file": "production/audio_tests/douyin/line_09.mp3",
+      "duration": 2.472
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+12%",
+  "lines": [
+    {
+      "line": 1,
+      "text": "第一次去万宁雨林桨板，先问清这六件事。",
+      "file": "production/audio_tests/xiaohongshu/line_01.mp3",
+      "duration": 3.96
+    },
+    {
+      "line": 2,
+      "text": "在哪？公开报道说的是日月湾附近的田新河；集合点、停车和接送，先问商家。",
+      "file": "production/audio_tests/xiaohongshu/line_02.mp3",
+      "duration": 7.464
+    },
+    {
+      "line": 3,
+      "text": "多久？报道里一家俱乐部，一趟一到两小时，一天三班；具体班次以当天为准。",
+      "file": "production/audio_tests/xiaohongshu/line_03.mp3",
+      "duration": 7.128
+    },
+    {
+      "line": 4,
+      "text": "新手安全吗？教练先讲安全、扶游客上板；记者还看到七岁孩子坐在板上同划。但水深浅不一，穿好救生衣，全程听教练。",
+      "file": "production/audio_tests/xiaohongshu/line_04.mp3",
+      "duration": 11.688
+    },
+    {
+      "line": 5,
+      "text": "穿什么？速干衣裤、防滑鞋、换洗衣物、防晒和驱蚊；手机套上防水袋。",
+      "file": "production/audio_tests/xiaohongshu/line_05.mp3",
+      "duration": 7.2
+    },
+    {
+      "line": 6,
+      "text": "下雨能玩吗？有人专门挑雨天来，也有人遇暴雨犹豫；能不能下水，看天气和商家的安全安排。",
+      "file": "production/audio_tests/xiaohongshu/line_06.mp3",
+      "duration": 8.328
+    },
+    {
+      "line": 7,
+      "text": "多少钱？公开页面有一百四十八到四百五十的报价；教练、时长、拍摄、接送的含项不同，逐条问清。",
+      "file": "production/audio_tests/xiaohongshu/line_07.mp3",
+      "duration": 9.528
+    },
+    {
+      "line": 8,
+      "text": "先收藏，预约前逐条问清。你最卡哪一条？",
+      "file": "production/audio_tests/xiaohongshu/line_08.mp3",
+      "duration": 4.464
+    }
+  ]
+}
