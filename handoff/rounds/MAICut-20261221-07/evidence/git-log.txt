@@ -1,0 +1,2 @@
+05c5db2 docs(experiment): trim trailing whitespace in geometry-lock reports
+eb82bcb feat(experiment): geometry-lock review with controlnet depth and Blender lookdev

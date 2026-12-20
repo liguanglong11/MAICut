@@ -1,0 +1,1577 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-07",
+  "project_id": "maicut",
+  "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+  "base_commit": "f6ea6c5daf1221dca69aa7e5032af129bbabbc35",
+  "generated_at": "2026-12-20T21:18:40.092Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff f6ea6c5daf1221dca69aa7e5032af129bbabbc35..05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "file": "handoff/rounds/MAICut-20261221-07/evidence/diff.patch",
+      "bytes": 254043,
+      "lines": 3145,
+      "sha256": "a9e48365c9f90fb584fd2bd3679f0078ceee6b8ffc44034c6e982a9762a95f7d"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261221-07/evidence/git-log.txt",
+      "bytes": 165,
+      "lines": 2,
+      "sha256": "977e4cd02a866df6cd3ab6d540fb93ff09189e0470ef98a8c61b89cbe1f4af5d"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/.gitignore",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/.gitignore",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 194,
+      "lines": 6,
+      "sha256": "91045b8ac888438f88622d99a06bbedc96c0cadf7d9a53cf2499743166dd6c75"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/01_EXPERIMENT_REPORT.md",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/01_EXPERIMENT_REPORT.md",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 9306,
+      "lines": 110,
+      "sha256": "022e4abf0cd88d4f92f2c623a7779d9c2b67e5f24f9eb74bc80864809d8b22ad"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/02_EVALUATION_AND_LIMITS.md",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/02_EVALUATION_AND_LIMITS.md",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 4277,
+      "lines": 53,
+      "sha256": "12168eed594cb372371b251bae321ff5de147dee798a478a3e257600b084af04"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/03_EFFICIENCY_COST_LEDGER.md",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/03_EFFICIENCY_COST_LEDGER.md",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2950,
+      "lines": 40,
+      "sha256": "02e892398baa6849864e6edd936551ad7471536d41f3d26cce2933cf3b89083c"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/04_LEARNINGS_AND_NEXT.md",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/04_LEARNINGS_AND_NEXT.md",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 4122,
+      "lines": 39,
+      "sha256": "dc8d6d626534ca7ca5d9f24d3298512ad91d06408a7764f9be410d6f36b0bb28"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/README.md",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/README.md",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2976,
+      "lines": 38,
+      "sha256": "eaccc730e59e2528ce2e60518ec591a076a975a62bf0851b69a1bd27fdf281a6"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 5323290,
+      "lines": 21470,
+      "sha256": "33cdd2a50fd8f6b9b4b94eb27b1786ad69fcea94f62af930059c0310f073d36d"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/checksums.sha256",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/checksums.sha256",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2929,
+      "lines": 28,
+      "sha256": "ad0ac1c9679f887de9337cfc4ddbea7474f1ab28d04f62adf69229829792d23d"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/01_3D_open_ref.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/01_3D_open_ref.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 172566,
+      "lines": 774,
+      "sha256": "c9207da4974944bcbee8bb4d783c607f5d777512077d5d3deb85542e3c918c55"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/02_3D_folded_ref.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/02_3D_folded_ref.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 123822,
+      "lines": 260,
+      "sha256": "1098ed7ec6625db30eb983c77a3a5d3b8234b02afe1fa301e9af55791c161788"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/03_3D_side_ref.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/03_3D_side_ref.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 707879,
+      "lines": 2709,
+      "sha256": "3244dca34176d13d34d9267404922af86d719ddfbc0a795f774786a541693a88"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/04_ControlNetDepth_open_v1_512x288.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/04_ControlNetDepth_open_v1_512x288.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 120018,
+      "lines": 451,
+      "sha256": "79920a563a0e8489b46b4dbc5b65192e9bd197cc8eaaa1bb00b3506763254706"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/05_ControlNetDepth_open_v2_512x288.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/05_ControlNetDepth_open_v2_512x288.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 118277,
+      "lines": 477,
+      "sha256": "4ae2893075a1ae995d824934cd17ee2a37516a3ef9be2e915f49b87e2dd59484"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/06_ControlNetDepth_folded_512x288.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/06_ControlNetDepth_folded_512x288.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 104487,
+      "lines": 481,
+      "sha256": "eb2ec78540f36811757a66889d02c8e217ef7799b7701d7574eeb255ef2046ae"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/07_ControlNetDepth_side_512x288.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/07_ControlNetDepth_side_512x288.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 89073,
+      "lines": 314,
+      "sha256": "e3e9f2deb3c24c1935bae016692f73c825484d8ae956bcea13fa65853c542fe3"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/08_BlenderLookdev_open_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/08_BlenderLookdev_open_960x540.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 541745,
+      "lines": 1375,
+      "sha256": "938cce64fd4058fab93e7c685623fa7b46ec6666d13d8e1cda8f89041dc0636b"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/09_BlenderLookdev_folded_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/09_BlenderLookdev_folded_960x540.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 546364,
+      "lines": 1443,
+      "sha256": "52b36c3886ee1ee3137c3d7d7f36dcfc7dca70f19e6f0a90f1824f14eba5f4c5"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/10_BlenderLookdev_side_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/10_BlenderLookdev_side_960x540.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 546259,
+      "lines": 1341,
+      "sha256": "56ccda3bfeec7919f12584f3c35c5ded733636005460103a213687b0cb831b58"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/blender_lookdev_three_views.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/blender_lookdev_three_views.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 25068,
+      "lines": 62,
+      "sha256": "77cd588e553aa0b30b00a2f6f5ba7f68e3d3d635d1674f5fb126fac5f9d65def"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_folded_vs_cn_folded.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_folded_vs_cn_folded.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 19363,
+      "lines": 235,
+      "sha256": "00d48c5e569e86686ab2bb60b61ba980b217fb7a5ddcd4b4c666785fc2873834"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_sd15_v1_v2.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_sd15_v1_v2.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 31984,
+      "lines": 324,
+      "sha256": "0bf32369b302078f6df50a38dd47b6e65aa5229914db838d55cd647d7d1a2baa"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_side_vs_cn_side.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_side_vs_cn_side.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 29591,
+      "lines": 291,
+      "sha256": "c9d7b590a848875c643e1a959e067c55097e2b484247623136a4666f72076fa5"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_blender_lookdev.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_blender_lookdev.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 23146,
+      "lines": 232,
+      "sha256": "611e4d10a4c2debf4dce9e5ebd2a99fc716de3cf0f0505c98f81334a109ed25f"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_sd15controlnet.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_sd15controlnet.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 23515,
+      "lines": 207,
+      "sha256": "77f853767de91ca1fd8ac55f530ff271ac6f7538860483afdaf080e36a21b1f3"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 14869,
+      "lines": 56,
+      "sha256": "026d17a44a63fbff757e3adf6bc86a305a62d4f92951d7a161a943d1274c0fe9"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 19301,
+      "lines": 78,
+      "sha256": "755fc5df68026ac43f2ba23ecc00f01c9ce8b8907ad0fe7367e2a73b1d7a8b8e"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 19385,
+      "lines": 62,
+      "sha256": "c572f030e3089119e188f40c104aede92e3b58ab172ef123bfa10d63a2b7ed59"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 14674,
+      "lines": 41,
+      "sha256": "ca562daeffa512715ae0c4795c4162be6f2d939ce9dbecf15d312fbf3a4ed3c0"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 14889,
+      "lines": 46,
+      "sha256": "b067cff5518eaa74a2a6f9a935f7ff0e3efa8fa5f985a63e589bcde7571d372d"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 15352,
+      "lines": 42,
+      "sha256": "ec198fe257d6b2afc2ffc536c0f37f5af3154bcd77c98ea4dacf037be4ebe5ab"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 139849,
+      "lines": 315,
+      "sha256": "edc29120ed898c50747ef8a0e614244216f42bf677f440062998f1d68ec74d4c"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 178815,
+      "lines": 471,
+      "sha256": "f78b0219a7f323e75bbce8b1e1ee2f47a6473a55966b03bab9fc333f5378d6a6"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 175034,
+      "lines": 473,
+      "sha256": "a88eb19c5c5bb57969456fdfe89f7a0ff4aedeba888c861cdb6e9e34707355aa"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/contact_final.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/contact_final.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 216935,
+      "lines": 1481,
+      "sha256": "54c791f63814f7df2a4c18dcb0280fe5958220b79f000757f893704ea8b4f040"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/final_probe.json",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/final_probe.json",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 510,
+      "lines": 23,
+      "sha256": "2e408a0e92806d8e1ec044de36a0838f38b716b23226c52e38c714e469769a68"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/contact_constraints.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/contact_constraints.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 44114,
+      "lines": 202,
+      "sha256": "bdd392b94418731eb495827f01dddcb1dd4aea9a92aa8267e71a1517c8bb54b6"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 90706,
+      "lines": 201,
+      "sha256": "7f6adf65206183984616107d8690732485cea78990f7b380ea6d05ccd0135cd1"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 88022,
+      "lines": 949,
+      "sha256": "e0ab5f69297870eb0692dd899ab314eb79620961c725584b518193cbe5cfd49e"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 86626,
+      "lines": 1054,
+      "sha256": "c8c533c790cacbd733afa6ce000200a4b702c363a5ec4999a45aef3332330e0b"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 80080,
+      "lines": 252,
+      "sha256": "d3bfec7d45fc031eac8d35262f6b10cc39834c997e9188936cb54879a22f9cc6"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 75612,
+      "lines": 251,
+      "sha256": "0303aad88456b89fe0c89bf41ce4c4614f32b52d358b7378459ccba13b2cf702"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 75165,
+      "lines": 235,
+      "sha256": "12ce96c43c6516979db7c7d23c5078127f345441ccbd6c15ad2aa652fc9510f8"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 48181,
+      "lines": 240,
+      "sha256": "d669bb92844910cc2e1ea8769b602ca8a5957e265a87c6bdfce9e59e174b9185"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 52629,
+      "lines": 139,
+      "sha256": "3842c6f98aa0d4039dde3269ba1a6c463ecd99d5333b85e8982091666b064254"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 52506,
+      "lines": 171,
+      "sha256": "ebfffdcfd1325cf0f9a21ee502987095461d40549f48ebcf3f00cf391243b38d"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 14869,
+      "lines": 56,
+      "sha256": "026d17a44a63fbff757e3adf6bc86a305a62d4f92951d7a161a943d1274c0fe9"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 19301,
+      "lines": 78,
+      "sha256": "755fc5df68026ac43f2ba23ecc00f01c9ce8b8907ad0fe7367e2a73b1d7a8b8e"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 19385,
+      "lines": 62,
+      "sha256": "c572f030e3089119e188f40c104aede92e3b58ab172ef123bfa10d63a2b7ed59"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 14674,
+      "lines": 41,
+      "sha256": "ca562daeffa512715ae0c4795c4162be6f2d939ce9dbecf15d312fbf3a4ed3c0"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 14889,
+      "lines": 46,
+      "sha256": "b067cff5518eaa74a2a6f9a935f7ff0e3efa8fa5f985a63e589bcde7571d372d"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 15352,
+      "lines": 42,
+      "sha256": "ec198fe257d6b2afc2ffc536c0f37f5af3154bcd77c98ea4dacf037be4ebe5ab"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_folded.glb",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_folded.glb",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1247600,
+      "lines": 3491,
+      "sha256": "11e476657df3ed1e9ee0e36cdbea517a7ee5c6b0dafee8b946ea02b68ed5804f"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1247596,
+      "lines": 3491,
+      "sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 139849,
+      "lines": 315,
+      "sha256": "edc29120ed898c50747ef8a0e614244216f42bf677f440062998f1d68ec74d4c"
+    },
+    {
+      "id": "EV-057",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 178815,
+      "lines": 471,
+      "sha256": "f78b0219a7f323e75bbce8b1e1ee2f47a6473a55966b03bab9fc333f5378d6a6"
+    },
+    {
+      "id": "EV-058",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 175034,
+      "lines": 473,
+      "sha256": "a88eb19c5c5bb57969456fdfe89f7a0ff4aedeba888c861cdb6e9e34707355aa"
+    },
+    {
+      "id": "EV-059",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_folded.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_folded.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 64537,
+      "lines": 103,
+      "sha256": "09baea112ed69a82027cd3738bc64232c56dc2fe4b7df93dc859da71a8e474dd"
+    },
+    {
+      "id": "EV-060",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_open.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_open.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 91371,
+      "lines": 270,
+      "sha256": "6aab311993aee03043ba8b062a3e9bed5997f6f5104c5f6bed6b7a1d21a3e223"
+    },
+    {
+      "id": "EV-061",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_side.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_side.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 84830,
+      "lines": 205,
+      "sha256": "a2037c72976eb37d59bf51998ce67c78d4fee530e65aadab5bdfb4ecab9f83b6"
+    },
+    {
+      "id": "EV-062",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_folded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_folded.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 359483,
+      "lines": 1433,
+      "sha256": "c68272b5a97b1b40baa278d401f1d3422c6980762ac060aa64da65b602fa6105"
+    },
+    {
+      "id": "EV-063",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_open.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 754117,
+      "lines": 2780,
+      "sha256": "fefb9b9049b383299476fe890f1237a4078b068046338eb7e17995d2c8190ba8"
+    },
+    {
+      "id": "EV-064",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_side.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_side.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 707879,
+      "lines": 2709,
+      "sha256": "3244dca34176d13d34d9267404922af86d719ddfbc0a795f774786a541693a88"
+    },
+    {
+      "id": "EV-065",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_baseline_unfold.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_baseline_unfold.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1309223,
+      "lines": 5221,
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41"
+    },
+    {
+      "id": "EV-066",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_folded_ref.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_folded_ref.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 123822,
+      "lines": 260,
+      "sha256": "1098ed7ec6625db30eb983c77a3a5d3b8234b02afe1fa301e9af55791c161788"
+    },
+    {
+      "id": "EV-067",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_open_ref.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_open_ref.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 172566,
+      "lines": 774,
+      "sha256": "c9207da4974944bcbee8bb4d783c607f5d777512077d5d3deb85542e3c918c55"
+    },
+    {
+      "id": "EV-068",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_side_ref.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_side_ref.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 707879,
+      "lines": 2709,
+      "sha256": "3244dca34176d13d34d9267404922af86d719ddfbc0a795f774786a541693a88"
+    },
+    {
+      "id": "EV-069",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_lookdev_three_views.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_lookdev_three_views.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 25068,
+      "lines": 62,
+      "sha256": "77cd588e553aa0b30b00a2f6f5ba7f68e3d3d635d1674f5fb126fac5f9d65def"
+    },
+    {
+      "id": "EV-070",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_folded_preview.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_folded_preview.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 546364,
+      "lines": 1443,
+      "sha256": "52b36c3886ee1ee3137c3d7d7f36dcfc7dca70f19e6f0a90f1824f14eba5f4c5"
+    },
+    {
+      "id": "EV-071",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 541745,
+      "lines": 1375,
+      "sha256": "938cce64fd4058fab93e7c685623fa7b46ec6666d13d8e1cda8f89041dc0636b"
+    },
+    {
+      "id": "EV-072",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_side_preview.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_side_preview.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 546259,
+      "lines": 1341,
+      "sha256": "56ccda3bfeec7919f12584f3c35c5ded733636005460103a213687b0cb831b58"
+    },
+    {
+      "id": "EV-073",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_folded_vs_cn_folded.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_folded_vs_cn_folded.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 19363,
+      "lines": 235,
+      "sha256": "00d48c5e569e86686ab2bb60b61ba980b217fb7a5ddcd4b4c666785fc2873834"
+    },
+    {
+      "id": "EV-074",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_sd15_v1_v2.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_sd15_v1_v2.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 31984,
+      "lines": 324,
+      "sha256": "0bf32369b302078f6df50a38dd47b6e65aa5229914db838d55cd647d7d1a2baa"
+    },
+    {
+      "id": "EV-075",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_side_vs_cn_side.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_side_vs_cn_side.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 29591,
+      "lines": 291,
+      "sha256": "c9d7b590a848875c643e1a959e067c55097e2b484247623136a4666f72076fa5"
+    },
+    {
+      "id": "EV-076",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_blender_lookdev.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_blender_lookdev.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 23146,
+      "lines": 232,
+      "sha256": "611e4d10a4c2debf4dce9e5ebd2a99fc716de3cf0f0505c98f81334a109ed25f"
+    },
+    {
+      "id": "EV-077",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_sd15controlnet.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_sd15controlnet.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 23515,
+      "lines": 207,
+      "sha256": "77f853767de91ca1fd8ac55f530ff271ac6f7538860483afdaf080e36a21b1f3"
+    },
+    {
+      "id": "EV-078",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_audio.wav",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_audio.wav",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 8473644,
+      "lines": 89885,
+      "sha256": "c7b30d36dd9831ba86f9201802fae8de7cb1393a4f5634848dd7b0595bfb0862"
+    },
+    {
+      "id": "EV-079",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_lock_timeline.json",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_lock_timeline.json",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 524,
+      "lines": 53,
+      "sha256": "0378a1b1caaf9e51528bbcfe6bd7407ef9315ca1e89773d07acb2b3fb83a4e55"
+    },
+    {
+      "id": "EV-080",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_folded_cpu.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_folded_cpu.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 104487,
+      "lines": 481,
+      "sha256": "eb2ec78540f36811757a66889d02c8e217ef7799b7701d7574eeb255ef2046ae"
+    },
+    {
+      "id": "EV-081",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 120018,
+      "lines": 451,
+      "sha256": "79920a563a0e8489b46b4dbc5b65192e9bd197cc8eaaa1bb00b3506763254706"
+    },
+    {
+      "id": "EV-082",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 118277,
+      "lines": 477,
+      "sha256": "4ae2893075a1ae995d824934cd17ee2a37516a3ef9be2e915f49b87e2dd59484"
+    },
+    {
+      "id": "EV-083",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_side_cpu.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_side_cpu.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 89073,
+      "lines": 314,
+      "sha256": "e3e9f2deb3c24c1935bae016692f73c825484d8ae956bcea13fa65853c542fe3"
+    },
+    {
+      "id": "EV-084",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/ambient_reused.wav",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/ambient_reused.wav",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 7923244,
+      "lines": 84221,
+      "sha256": "1206c7facedaa33e141703e771444b9b4131b441d66684738aa15d0d27ed9b38"
+    },
+    {
+      "id": "EV-085",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/assemble.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/assemble.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2174,
+      "lines": 53,
+      "sha256": "030fa0a96864f752b6ec620afe88212d9bd83fbdf123e3423c405e9294e2a7cc"
+    },
+    {
+      "id": "EV-086",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_diag.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_diag.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1352,
+      "lines": 26,
+      "sha256": "32f250e8045fb7bdcd04d0494a41ab4417aca959a91bb37e4de79d5b0e8aa5d0"
+    },
+    {
+      "id": "EV-087",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_matinfo.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_matinfo.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 471,
+      "lines": 6,
+      "sha256": "e46b630e63b2e7dba888ed73878c69b2033d021301f73a9265b396cacb9e5741"
+    },
+    {
+      "id": "EV-088",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_probe.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_probe.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 558,
+      "lines": 8,
+      "sha256": "6e2d1ea3af0419a50877377e01bc1ba0ecb6319348b87803a6185ea6572f0e3f"
+    },
+    {
+      "id": "EV-089",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 9437,
+      "lines": 162,
+      "sha256": "963d1e8a733615fc690e968734eb100cf1cdee366e21f5757de708e62c933c41"
+    },
+    {
+      "id": "EV-090",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_folded.blend",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_folded.blend",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 856395,
+      "lines": 3064,
+      "sha256": "ff9b1767b21f783aac29e8b524fa6ca5fb383b36326673a0ab6b414eec7d3baa"
+    },
+    {
+      "id": "EV-091",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 856206,
+      "lines": 3079,
+      "sha256": "eb3788ebe37a5bd08f2a2606031bebf44a959afc3ad80bd8289b468bfa57e9f2"
+    },
+    {
+      "id": "EV-092",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend1",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend1",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 856211,
+      "lines": 3074,
+      "sha256": "26d4e18ef4ec505ff17b0332b3aed76b582807dacea38f75bbab6913ca459b4c"
+    },
+    {
+      "id": "EV-093",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_side.blend",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_side.blend",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 856189,
+      "lines": 3085,
+      "sha256": "b5e72569cf47b461c1d6ce1f7fa51bc60b38b9cec0b58c060bff41c875508166"
+    },
+    {
+      "id": "EV-094",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/build_audio_geom.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/build_audio_geom.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2410,
+      "lines": 61,
+      "sha256": "c853195c607a17905c125563946d6c78333eb27d7b7a81c37020014bb0e0dcab"
+    },
+    {
+      "id": "EV-095",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn1.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn1.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 939060,
+      "lines": 2602,
+      "sha256": "99b1d71a714f710d55a5d7b26d372c2869a7279702c80428e74130af4e5c5199"
+    },
+    {
+      "id": "EV-096",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn2.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn2.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 917325,
+      "lines": 2475,
+      "sha256": "5421a8d502be55d1290d9b341d88494a9a0bde93260950c0dd265c6ee10700d5"
+    },
+    {
+      "id": "EV-097",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_context.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_context.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 870020,
+      "lines": 2091,
+      "sha256": "7ad79470f0f25b4b33051c60367f3733926e9bab9e35aa976a0b3d9cbda37e89"
+    },
+    {
+      "id": "EV-098",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_end.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_end.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 820758,
+      "lines": 1752,
+      "sha256": "349922b47b4a3572555a9e1f065c9141e9595af2bd788f1982c839bd85206dd2"
+    },
+    {
+      "id": "EV-099",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_failures.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_failures.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 874713,
+      "lines": 2039,
+      "sha256": "5f25fda193a4158c84a55060a393c99898813d7e67150a8bf09e3b454dbe4593"
+    },
+    {
+      "id": "EV-100",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_ground.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_ground.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 766572,
+      "lines": 2067,
+      "sha256": "77d0524e234a9f3435e9b1ded250ee235a90948f73372d67a093dfca9dfa0efe"
+    },
+    {
+      "id": "EV-101",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_lookdev.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_lookdev.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 815335,
+      "lines": 2242,
+      "sha256": "c5df6cc51d6760f74c33d243ab959dd1e10e72dfcb219960d42663a41cc7ceb1"
+    },
+    {
+      "id": "EV-102",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_motion.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_motion.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 837043,
+      "lines": 1915,
+      "sha256": "8709912ea43a10050f576bdb43972ab99237a76f19ae8768bdfa916cca187612"
+    },
+    {
+      "id": "EV-103",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_multi.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_multi.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 831670,
+      "lines": 2119,
+      "sha256": "40f6f78fd670f8c7d1b3296fe0b2fa21591fcda326320a2ae60c730012846296"
+    },
+    {
+      "id": "EV-104",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_title.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_title.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 804928,
+      "lines": 1840,
+      "sha256": "d51cb97ceb97debaca480d9003f63aa87229d925e801ed386d2e76cd7af80174"
+    },
+    {
+      "id": "EV-105",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_verdict.png",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_verdict.png",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 921446,
+      "lines": 2192,
+      "sha256": "b9e553c77f538cea5556eb32c0503482852c462aa3db64da2dbbfc9a921e4745"
+    },
+    {
+      "id": "EV-106",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/cards_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/cards_contact.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 95647,
+      "lines": 357,
+      "sha256": "a2b0d46e7bae28c1746caa964d88d0d3c6597d1bc34cadac127d59a15ca647bc"
+    },
+    {
+      "id": "EV-107",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/lab_cards.html",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/lab_cards.html",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 16839,
+      "lines": 234,
+      "sha256": "6f1fad65e575f79786e1461613d77705d73ab243939fe1ece2cc7f036a57aac2"
+    },
+    {
+      "id": "EV-108",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/render_cards.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/render_cards.cjs",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 835,
+      "lines": 15,
+      "sha256": "b1c3e76c810ebafdea4c95f4321ac6b493efbfa66c3b693b8dead4231d66787e"
+    },
+    {
+      "id": "EV-109",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/depth_pass.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/depth_pass.cjs",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 3459,
+      "lines": 75,
+      "sha256": "c51cab189b607515563cfe0ea894fffaa2d62dc2d8db9b8d9c8c0194f94aa22a"
+    },
+    {
+      "id": "EV-110",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/qwen_client.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/qwen_client.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 388,
+      "lines": 10,
+      "sha256": "9781deb6652dbe972d8919e5a68ce27d28268f998e411529af6cc4e860b22bbc"
+    },
+    {
+      "id": "EV-111",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/render_3d_constraints.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/render_3d_constraints.cjs",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 4845,
+      "lines": 103,
+      "sha256": "52ae40344af70795bd53148816e7f94427f616fa2322b7aaf0561e6211e8a365"
+    },
+    {
+      "id": "EV-112",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/00_title.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/00_title.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 229741,
+      "lines": 894,
+      "sha256": "bfc1ecebb120b50076a6fcdd9ecabf94343a48c6d6aa4eacb702ea8dea14b5b6"
+    },
+    {
+      "id": "EV-113",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/01_context.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/01_context.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 261869,
+      "lines": 1102,
+      "sha256": "9587b3b70451ca05c4ea25e47963e8212885e22cf9505deadcbf549f02cd9975"
+    },
+    {
+      "id": "EV-114",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/02_ground.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/02_ground.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 241080,
+      "lines": 970,
+      "sha256": "84d7b671086abd1bb39b4ac17ffd6c59f6098dc9f651418140f3d3886474b438"
+    },
+    {
+      "id": "EV-115",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/03_motion.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/03_motion.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 239691,
+      "lines": 963,
+      "sha256": "ddfc78647607bf1ed400459832739643aeec6957349266280e7ff65ae4a26d2a"
+    },
+    {
+      "id": "EV-116",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/04_3dclip.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/04_3dclip.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1048379,
+      "lines": 4148,
+      "sha256": "3617ad45efe9e0d34388872dad3f1e1632c803477bde6dcd69c074c17a77a381"
+    },
+    {
+      "id": "EV-117",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/05_cn1.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/05_cn1.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 279399,
+      "lines": 1186,
+      "sha256": "6c5d64436b29b001f45a6bed733e2494d05b52a200d33b034197b0088b9d823e"
+    },
+    {
+      "id": "EV-118",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/06_cn2.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/06_cn2.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 264893,
+      "lines": 1026,
+      "sha256": "3d83e943cbf6f5b6cb5337e08ecf283eff79384a33355fa6f83d690c49c0a773"
+    },
+    {
+      "id": "EV-119",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_failures.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_failures.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 265563,
+      "lines": 1090,
+      "sha256": "82139faf1cb540b967007abafbf5870cd73a1729ae19fe14e82198b35d59d1b1"
+    },
+    {
+      "id": "EV-120",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_multi.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_multi.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 251364,
+      "lines": 978,
+      "sha256": "a7e597dd3780a8dd7b0e7c94e8f81bdc339de375960d69b8084caff823209884"
+    },
+    {
+      "id": "EV-121",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_failures.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_failures.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 265563,
+      "lines": 1090,
+      "sha256": "82139faf1cb540b967007abafbf5870cd73a1729ae19fe14e82198b35d59d1b1"
+    },
+    {
+      "id": "EV-122",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_lookdev.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_lookdev.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 258736,
+      "lines": 1031,
+      "sha256": "e8c1531d3455c0f340e1360a1c60b2b0635e2ed748e5b9af48c5914dac6781ff"
+    },
+    {
+      "id": "EV-123",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_lookdev.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_lookdev.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 258736,
+      "lines": 1031,
+      "sha256": "e8c1531d3455c0f340e1360a1c60b2b0635e2ed748e5b9af48c5914dac6781ff"
+    },
+    {
+      "id": "EV-124",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_verdict.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_verdict.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 279415,
+      "lines": 1132,
+      "sha256": "24ffbe63cf4922507461f471bb58692ae46897ccf9d49e7a743dbe0ddbb23d8f"
+    },
+    {
+      "id": "EV-125",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_end.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_end.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 236965,
+      "lines": 896,
+      "sha256": "3d0666ff5cfcf174e2d0243cfcb83a6410d8720e255a002006492a8daced41e5"
+    },
+    {
+      "id": "EV-126",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_verdict.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_verdict.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 279415,
+      "lines": 1132,
+      "sha256": "24ffbe63cf4922507461f471bb58692ae46897ccf9d49e7a743dbe0ddbb23d8f"
+    },
+    {
+      "id": "EV-127",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/11_end.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/11_end.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 236965,
+      "lines": 896,
+      "sha256": "3d0666ff5cfcf174e2d0243cfcb83a6410d8720e255a002006492a8daced41e5"
+    },
+    {
+      "id": "EV-128",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/concat_video.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/concat_video.mp4",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 3847575,
+      "lines": 15404,
+      "sha256": "c9a8014eb1f0452890cff2c759a625e43773305b0fa34a3523f849ba3bbbe067"
+    },
+    {
+      "id": "EV-129",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/list.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/list.txt",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1350,
+      "lines": 12,
+      "sha256": "cbf32721161017cc26a0978b3bfed0892fdd7fe1effd17c9bc197c9d55671927"
+    },
+    {
+      "id": "EV-130",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_qwen_official.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_qwen_official.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1269,
+      "lines": 14,
+      "sha256": "53d4bd3dee683bace68636019e74fc09ec27006e727c2e0487c9bf556f4e51e7"
+    },
+    {
+      "id": "EV-131",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1906,
+      "lines": 17,
+      "sha256": "1e1f66fc94a6d37d98d160d05125fc9372a136db5feb5f18e2a4376cef73e50d"
+    },
+    {
+      "id": "EV-132",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_generic.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_generic.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2089,
+      "lines": 35,
+      "sha256": "67862c800f548449ae32ace472ac13314169367a237817e950cf4a650fd75529"
+    },
+    {
+      "id": "EV-133",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_v2.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_v2.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1938,
+      "lines": 17,
+      "sha256": "e5f137a67dce3584ae829e08024abe837d19374ed1abf68aae504f167e10e38b"
+    },
+    {
+      "id": "EV-134",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_depth.py",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_depth.py",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2288,
+      "lines": 23,
+      "sha256": "d8db3aac971730f3bb12b6fb2aa261bbef9b14c5834d438c6e2565f6cc9ff65d"
+    },
+    {
+      "id": "EV-135",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/attempt_ledger.json",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/attempt_ledger.json",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2461,
+      "lines": 74,
+      "sha256": "059952b505062b37fde7615b2cadf779380b5e421cb986145c0d9fc7d44c0b93"
+    },
+    {
+      "id": "EV-136",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/blackdetect.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/blackdetect.txt",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1377,
+      "lines": 26,
+      "sha256": "5ad04500ec7185e7242b28a3a087b000c1b6e767a8070a5f7dfb2d37505f0845"
+    },
+    {
+      "id": "EV-137",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/decode_errors.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/decode_errors.txt",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-138",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/ebur128.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/ebur128.txt",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 76397,
+      "lines": 486,
+      "sha256": "dc1c5d6de3e3034102a3765f00dd93253766a46477cc800623148940040c897d"
+    },
+    {
+      "id": "EV-139",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_contact.jpg",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 216935,
+      "lines": 1481,
+      "sha256": "54c791f63814f7df2a4c18dcb0280fe5958220b79f000757f893704ea8b4f040"
+    },
+    {
+      "id": "EV-140",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_probe.json",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_probe.json",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 510,
+      "lines": 23,
+      "sha256": "2e408a0e92806d8e1ec044de36a0838f38b716b23226c52e38c714e469769a68"
+    },
+    {
+      "id": "EV-141",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/qa_summary.json",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/qa_summary.json",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 6196,
+      "lines": 164,
+      "sha256": "3964afcdc1ab5bd929e523d9e99f5ed6779973906feb3402a06e7cd3e69ef588"
+    },
+    {
+      "id": "EV-142",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_3d_constraints.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_3d_constraints.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 38,
+      "lines": 2,
+      "sha256": "f18b1ff461f42ff9c4910f295ed86920e780e6bd09aa1c0f7b0ae32b1f27f4c0"
+    },
+    {
+      "id": "EV-143",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_cpu.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_cpu.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 3300,
+      "lines": 56,
+      "sha256": "330432f4969ed4d1450202af42ecc0c787e1c01163f59d4c6c0e3c979c50d5fe"
+    },
+    {
+      "id": "EV-144",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_folded_960.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_folded_960.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 3308,
+      "lines": 56,
+      "sha256": "65619b6e49f1a5078a200b5e06cb39ec8ade34282f453e72943f4fd9bbb8102e"
+    },
+    {
+      "id": "EV-145",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 2933,
+      "lines": 51,
+      "sha256": "9a8b1317cabf7bbd9ad2f8f82a34c6fa5ddc0a9a6d9e9226886fa2f26815435f"
+    },
+    {
+      "id": "EV-146",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open_960.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open_960.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 3300,
+      "lines": 56,
+      "sha256": "e9f515fb53934a6c02bc537d4693293f6c9755910bf82eb8d2582baef891d1c5"
+    },
+    {
+      "id": "EV-147",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_side_960.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_side_960.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 3300,
+      "lines": 56,
+      "sha256": "c6d4c307749b0bf8c939f7dc0400d53c999c6e9b90d7ccdd6c4f40e53227214c"
+    },
+    {
+      "id": "EV-148",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_depth_pass.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_depth_pass.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-149",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_qwen_official.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_qwen_official.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1978,
+      "lines": 26,
+      "sha256": "291bc274416e12df873cb8ab269b86e5019c11488e27a53ddfefa50ea2af34ba"
+    },
+    {
+      "id": "EV-150",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1867,
+      "lines": 12,
+      "sha256": "99189f67b876574456702bcba87b01eb97a5381c42ad8fe03732713468647a02"
+    },
+    {
+      "id": "EV-151",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu_v2.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu_v2.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1568,
+      "lines": 12,
+      "sha256": "cb2cc0994a2898495eb2476d8c9d56a1515680753d39bb98258f6e0e04053c5f"
+    },
+    {
+      "id": "EV-152",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_depth.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_depth.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1456,
+      "lines": 12,
+      "sha256": "005799afb84e930aa5c88bbeae96b2575b3448b5a81d76e0d6f101e1e8f33b91"
+    },
+    {
+      "id": "EV-153",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1577,
+      "lines": 12,
+      "sha256": "97311de9b84d69812f4765df3f758ec0ae8083a60e68db45dff44dbcef00f4ac"
+    },
+    {
+      "id": "EV-154",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded_side.run.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded_side.run.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 10,
+      "lines": 1,
+      "sha256": "4ddc0308e12a07a1b1f05015e4ebb776e0b9c121e7dcdcee6304f32f92a80b52"
+    },
+    {
+      "id": "EV-155",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_side.log",
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_side.log",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 1671,
+      "lines": 12,
+      "sha256": "05057f9d5ebe0b92174e246e1a88d39a5cce45afc6e94d382be163670dee6af3"
+    },
+    {
+      "id": "EV-156",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+      "bytes": 5978,
+      "lines": 92,
+      "sha256": "79db73ffd74263cdc4824a7a4bcea0638a80f1128d74c3f1d448d8cfdb5d6c3e"
+    },
+    {
+      "id": "EV-157",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261221-07/evidence/checks.txt",
+      "bytes": 527,
+      "lines": 1,
+      "sha256": "4fcf2505af8ab9e875b20559755a43c5f34f04ffbbaaba66a50fe7974dacc0a3"
+    }
+  ]
+}
