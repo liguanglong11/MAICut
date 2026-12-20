@@ -3,6 +3,8 @@
 **状态：Assessment / Experiment Design 完成稿；未执行、未制作视频、未购买、未改产品代码或 main。**
 本目录提供给 ChatGPT 独立审查、再由 Human 决定是否授权正式执行。
 
+> **2026-12-20 F-01/F-02 修订**：本目录已是 Round08 审查后的修订版（历史 commit 保留）。改：评分判定互斥树（03 §3）、产品/Harness/External执行边界与最小后续路径（05/07）；新增 [10 审查解决记录](10_REVIEW_RESOLUTION_F01_F02.md)、[评分边界测试](research/scoring_boundary_results.md)、[产品当前能力清单](research/maicut_product_capability_inventory_20261220.md)。**现有产品不能产品原生完成任何 E4 场景，D-0 FAIL，P0/P1/P2仍不授权。**
+
 ## 先读
 
 1. [00_EXPERIMENT_04_PLAN.md](00_EXPERIMENT_04_PLAN.md) — 总体方案/阶段/能证明什么一页
@@ -23,8 +25,11 @@
 | [07_EXECUTION_ORDER_AND_NEXT_AUTH.md](07_EXECUTION_ORDER_AND_NEXT_AUTH.md) | 推荐顺序、P0/P1/P2、下一阶段与授权边界 |
 | [08_WHAT_IT_CAN_AND_CANNOT_PROVE.md](08_WHAT_IT_CAN_AND_CANNOT_PROVE.md) | 完成挑战后能/不能证明哪些能力 |
 | [09_VALIDITY_AND_ANTI_GAMING.md](09_VALIDITY_AND_ANTI_GAMING.md) | 预注册、盲评、反挑选、反归因夸大、效度威胁 |
-| [research/tool_landscape_20261220.csv](research/tool_landscape_20261220.csv) | 工具/价格/路线/限制/来源key（30行） |
+| [10_REVIEW_RESOLUTION_F01_F02.md](10_REVIEW_RESOLUTION_F01_F02.md) | Round08审查F-01/F-02解决证据、边界测试、责任矩阵索引、最小路径 |
+| [research/tool_landscape_20261220.csv](research/tool_landscape_20261220.csv) | 工具/价格/路线/限制/来源key（35行） |
 | [research/sources_20261220.md](research/sources_20261220.md) | 来源URL、访问方式、证据限制 |
+| [research/scoring_boundary_tests.py](research/scoring_boundary_tests.py) + [results](research/scoring_boundary_results.md) | F-01 决策规则可复跑全枚举/边界测试 |
+| [research/maicut_product_capability_inventory_20261220.md](research/maicut_product_capability_inventory_20261220.md) | F-02 产品实际执行能力（代码/文档行号证据）与缺口 |
 
 ## 边界重申
 

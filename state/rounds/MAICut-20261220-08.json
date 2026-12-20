@@ -155,7 +155,23 @@
     "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-08/handoff.md",
     "branch_created": false
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "id": "R-01",
+      "status": "pending_human_confirmation",
+      "received_at": "2026-12-20T13:56:44.000Z",
+      "source": "ChatGPT 独立审查 — EXPERIMENT-04 Round08 Findings Resolution（Human 2026-12-20 指令；原文完整保留，仅补 Verdict: 行与 ## Findings 的规范 F-01/F-02 两行以通过 Workbench 解析）",
+      "reviewer": "ChatGPT Independent Reviewer（由 Human 提供的审查文本；描述性标签）",
+      "reviewed_commit": "9077d1195998736c7bde9a8cfe515de4c6b0ac68",
+      "verdict": "PASS_WITH_FINDINGS",
+      "text_sha256": "34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340",
+      "text_path": "state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md",
+      "finding_ids": [
+        "F-0020",
+        "F-0021"
+      ]
+    }
+  ],
   "human_acceptance": null,
   "context_revision": "4639ede85b43f7b86f08282d319e890aaca6df6c4e105bbe41288a016b08886b"
 }

@@ -4,6 +4,8 @@
 > **本轮只设计；任务书尚待 Human 授权执行。** 所有场景的通用评价见 [03_EVALUATION_RUBRIC.md](03_EVALUATION_RUBRIC.md)、能力归属见 [05_CAPABILITY_ATTRIBUTION.md](05_CAPABILITY_ATTRIBUTION.md)。
 > 每个任务要求提交：成片、可编辑工作包（timeline/参数/素材/授权记录）、provenance日志、源/引用、盲评记录、成本/耗时、失败/重试。没有这些，即使画面好也不算完成。
 
+> **F-02 修订 2026-12-20**：下面五份仍是**任务目标规格**。执行时所有关键步骤必须由当前 MAICut 产品入口实际完成（或标产品缺口）；Harness 临时帮做的脚本/创意/素材/修图不计为产品能力，遇到产品不支持的步骤就 `GAP_UNSUPPORTED` 停。当前产品不能完成任何一份任务书（见 [05](05_CAPABILITY_ATTRIBUTION.md) §0、[inventory](research/maicut_product_capability_inventory_20261220.md)）。**本轮不授权实际执行**。
+
 ## E4-A｜产品广告：《LUMA 露玛·折叠台灯》
 
 **1. 测试目标**
