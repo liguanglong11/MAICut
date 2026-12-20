@@ -1,0 +1,151 @@
+{
+  "experiment": "EXPERIMENT-04 E4-A Round 2 — Structure-Constrained Realism",
+  "as_of": "2026-12-21T03:55:00+08:00",
+  "model_type": "Harness-only H1; not MAICut product-native; LUMA is fictional; not for publication",
+  "status": "complete experimental round; acceptance/self-review UNRESOLVED; no blind/human review",
+  "main_film": {
+    "path": "deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
+    "duration_s": 41.266667,
+    "frames": 1238,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "video": "h264 yuv420p tv bt709",
+    "audio": "aac 48k stereo",
+    "lufs": -20.0,
+    "true_peak_dbfs": -9.2,
+    "lra": 5.3,
+    "bytes": 8500284,
+    "sha256": "ced2a99bf7d4dc66e3e88a2d276074a0c652c279ebaf650d46b13cb5da925d13",
+    "decode_errors": 0,
+    "blackdetect_hits": 0,
+    "reformat_warnings": 0
+  },
+  "new_outputs": {
+    "two_key_video": {
+      "path": "deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4",
+      "duration_s": 10.08,
+      "frames": 241,
+      "fps": 24,
+      "width": 1280,
+      "height": 720,
+      "bytes": 905064,
+      "sha256": "7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb",
+      "pipeline": "CUA Doubao AI创作→视频→Seedance 2.0 Mini, 2 Seedream-redrawn keyframes; confirmation required"
+    },
+    "seedream_folded": {
+      "path": "deliverables/clips/02_Seedream55_folded_redraw.png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05"
+    },
+    "seedream_open": {
+      "path": "deliverables/clips/03_Seedream55_open_redraw.png",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750"
+    }
+  },
+  "control": {
+    "3d_baseline": {
+      "path": "deliverables/clips/01_3D_baseline_unfold_4s.mp4",
+      "source": "previous e4a_visual_lab 3d base; 1920x1080 24fps 97f 4.04s; 4-link chain/5 brass joints per scene.html",
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41"
+    }
+  },
+  "scores_self_review_1to5": {
+    "A_3D_baseline": {
+      "realism": 2,
+      "material": 2,
+      "light": 3,
+      "structure_vs_original3d": 5,
+      "dynamics": 5,
+      "camera": 4,
+      "environment": 2,
+      "control": 5,
+      "efficiency": 5,
+      "cost": 5
+    },
+    "B1_LTX25_single": {
+      "realism": 3,
+      "material": 2,
+      "light": 3,
+      "structure_vs_original3d": 1,
+      "dynamics": 2,
+      "camera": 2,
+      "environment": 1,
+      "control": 1,
+      "efficiency": 2,
+      "cost": 5
+    },
+    "B2_Seedance_single": {
+      "realism": 3,
+      "material": 3,
+      "light": 3,
+      "structure_vs_original3d": 1,
+      "dynamics": 2,
+      "camera": 2,
+      "environment": 3,
+      "control": 1,
+      "efficiency": 2,
+      "cost": 4
+    },
+    "C_Seedream_still": {
+      "realism": 4,
+      "material": 4,
+      "light": 4,
+      "structure_vs_original3d": 2,
+      "dynamics": null,
+      "camera": 4,
+      "environment": 4,
+      "control": 2,
+      "efficiency": 4,
+      "cost": 4
+    },
+    "D_two_key_Seedance": {
+      "realism": 4,
+      "material": 4,
+      "light": 4,
+      "structure_vs_original3d": 2,
+      "dynamics": 3,
+      "camera": 4,
+      "environment": 4,
+      "control": 3,
+      "efficiency": 2,
+      "cost": 4
+    }
+  },
+  "required_answers": {
+    "most_realism": "Seedream 5.5 redraw still (static), and Seedream two-keyframes → Seedance 2.0 Mini (actual video). Both self-review only.",
+    "best_structure": "3D baseline: exact 4 links/5 joints, controlled motion.",
+    "both": "No strict pass. Two-keyframe Seedance is closest candidate: endpoints and photography improved; output still carries Seedream-redrawn oversized hinges/brass base; only one run.",
+    "3d_value": "4-link topology, joint geometry, exact motion chain, camera/light/contact ground truth; only its two stills were used this round so mid-sequence geometry was not constrained.",
+    "worth_in_workflow": "Yes as look-dev/keyframe proposal; no as final geometry substitute. Use 3D for geometry/motion, AI for photography; add depth/pose control.",
+    "continue": "Two-keyframe constraint; accessible depth/pose/control-video; auto structural metrics.",
+    "pause": "single-image direct AI; paid-gated VACE/Seedance2.5/2.6; unverified reference-video upload.",
+    "bottleneck": "No working accessible geometry-control input for intermediate frames; plus the upstream Seedream redraw already changes hinge geometry; daily free quota allows only one repeat-blocked success."
+  },
+  "failed_or_blocked": [
+    "HF LTX2.3 ReStyle: after HF login GPU acquired, then error, no output",
+    "Wan2.1 VACE 1.3B HF: shared UI requires paid L40s duplication, not run",
+    "Seedance 2.5/2.6: Doubao subscription gate; not subscribed",
+    "Seedance2.0 Mini video composer accepts images only; MP4 reference not accepted",
+    "chat upload of 3D MP4 produced no attachment",
+    "no 3D render enhancement executed this round; existing baseline already ACES/PBR",
+    "no separate multi-angle test; two-key is not multi-angle"
+  ],
+  "gaffe": {
+    "what": "CUA paste inserted stale unrelated MAIBuild text into video task; text read-back did not contain prompt",
+    "caught_at": "video generation parameter confirmation, before generation",
+    "recovery": "sent 不确认/取消; Doubao replied 好的，已经取消本次视频生成，不会消耗额度。",
+    "then": "fresh conversation, reattached 2 images, typeText, read-back verified exactly once, then confirmation and generation succeeded"
+  },
+  "limitations": [
+    "Harness self-review, not blind/human",
+    "single generation only",
+    "1fps contact+5 full frames+scene change only; no joint reprojection/optical flow",
+    "visual count of links uncertain due perspective",
+    "cost internal currency unknown; no monetary payment; daily free quota used",
+    "sources from prior visual lab; no product code/main changes; no publish"
+  ]
+}

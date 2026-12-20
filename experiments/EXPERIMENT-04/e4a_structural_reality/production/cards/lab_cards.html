@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#040908;color:#efe5d0;font-family:"Avenir Next","Helvetica Neue",sans-serif;}
+.card{display:none;position:relative;width:1920px;height:1080px;padding:64px 92px 58px;overflow:hidden;
+background:radial-gradient(1100px 650px at 72% 18%,rgba(62,86,63,.23),transparent 62%),
+radial-gradient(800px 500px at 20% 95%,rgba(127,91,45,.16),transparent 70%),
+linear-gradient(145deg,#06100c 0%,#040908 60%,#080d0a 100%);}
+.card.on{display:flex;flex-direction:column;}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:
+repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:#9bae9f;border-bottom:1px solid rgba(205,185,140,.25);padding-bottom:18px;z-index:2;}
+.top b{font-weight:500;letter-spacing:.2em;}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:2;min-height:0;}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#c5a36a;margin-bottom:16px;}
+h1{font-family:"Songti SC",serif;font-weight:400;font-size:118px;line-height:1.04;letter-spacing:.01em;margin:0 0 18px;color:#f2e8d5;}
+h2{font-family:"Songti SC",serif;font-weight:400;font-size:76px;line-height:1.14;margin:0 0 20px;color:#f2e8d5;}
+h3{font-family:"Songti SC",serif;font-weight:400;font-size:44px;line-height:1.3;margin:0 0 14px;}
+.sub{font-family:"Songti SC",serif;font-size:38px;line-height:1.5;color:#cfd2bf;max-width:1560px;}
+.sub em{font-style:normal;color:#d3b37a;}
+.small{font-size:24px;color:#aab6a9;line-height:1.55;}
+.mono{font-family:"SF Mono","Menlo",monospace;font-size:22px;letter-spacing:.01em;color:#aab7a8;line-height:1.55;}
+.gold{color:#d3b37a}.green{color:#b5c89f}.red{color:#e59a7d}
+.footer{display:flex;justify-content:space-between;font-size:19px;letter-spacing:.06em;color:#8e9f91;border-top:1px solid rgba(205,185,140,.18);padding-top:14px;z-index:2;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.num{font-size:20px;color:#c5a36a;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:0 0 10px 0;font-size:27px;line-height:1.45;color:#cdd5c6}
+ul.clean li b{color:#e8d8b8;font-weight:500}
+.pill{display:inline-block;border:1px solid rgba(205,185,140,.35);padding:8px 18px;border-radius:99px;font-size:20px;color:#c5bca7;margin-right:12px}
+.rule{height:1px;background:rgba(205,185,140,.3);margin:18px 0}
+.bigstat{font-size:72px;line-height:1;color:#d3b37a;font-family:"Avenir Next";font-weight:500}
+.quote{font-family:"Songti SC";font-size:30px;line-height:1.5;color:#c8c8b5;border-left:2px solid #c5a36a;padding-left:26px}
+.strip{width:100%;height:207px;object-fit:cover;border:1px solid rgba(205,185,140,.24);display:block;}
+.strip.smaller{height:182px}
+.cap{font-size:22px;color:#aab6a9;line-height:1.4;margin-top:5px;}
+.imgstack{display:flex;flex-direction:column;gap:12px;}
+.sideimg{width:640px;height:360px;object-fit:cover;border:1px solid rgba(205,185,140,.25);}
+.wallrow{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.wall{border:1px solid rgba(205,185,140,.22);padding:14px 22px;background:rgba(255,255,255,.018);}
+.wall .t{font-size:25px;color:#efe1c5}.wall .e{font-size:22px;line-height:1.42;color:#c5a48e;margin-top:4px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:10px}
+.col h3{color:#d3b37a;font-size:38px}
+.col p{font-size:26px;line-height:1.45;color:#cad2c3;margin:0 0 8px}
+</style></head><body>
+
+<section class="card" id="title">
+ <div class="top"><b>EXPERIMENT-04 · E4-A · VISUAL TECHNOLOGY LAB · ROUND 2</b><span>2026.12.21 · HARNESS-ONLY H1</span></div>
+ <div class="body">
+  <div class="kicker">STRUCTURE-CONSTRAINED REALISM</div>
+  <h1>真实感，<br>必须拿结构来换吗？</h1>
+  <div class="sub">同一款虚构 LUMA 折叠台灯。<br>这一次，不再只给 AI 一张图 + prompt：<em>给它3D关键帧，试首尾约束。</em></div>
+ </div>
+ <div class="footer"><span>不是完整商业广告 · LUMA IS A FICTIONAL PRODUCT</span><span>NOT MAICUT PRODUCT-NATIVE · NOT FOR PUBLICATION</span></div>
+</section>
+
+<section class="card" id="recap">
+ <div class="top"><b>00 / WHAT THE LAST ROUND PROVED</b><span>从真实失败出发</span></div>
+ <div class="body grid">
+  <div>
+   <div class="kicker">NOT A PROMPT PROBLEM</div>
+   <h2>上一轮：<br>光更像真的，<br>结构却变了。</h2>
+   <div class="mono">3D baseline · 4 links / 5 joints · exact</div>
+   <div class="rule"></div>
+   <div class="small">LTX 2.5 / Seedance 2.0 Mini：只给 folded 静帧+prompt 时，光影/材质提升，但四段链在视频中变成支杆，关节与罩形漂移。<br><br>HF ReStyle 试了 3D动画→视频，登录后拿到 GPU，但仍报错，无输出。<br>VACE 有 control 接口，公开入口要求付费 L40s。</div>
+  </div>
+  <div class="imgstack">
+   <img class="strip smaller" src="../../evidence/outputs/legacy_doubao_frame6.jpg">
+   <div class="cap">上轮 Seedance 2.0 Mini（单静帧参考）：摄影光↑，结构×。</div>
+   <img class="strip smaller" src="../../../e4a_visual_lab/evidence/inputs/luma_ref_h_open.jpg">
+   <div class="cap">3D ground truth：4段链、5个黄铜关节。</div>
+  </div>
+ </div>
+ <div class="footer"><span>ROUND 1 EVIDENCE · SEE e4a_visual_lab</span><span>FAILURE IS EVIDENCE, NOT A CLIP</span></div>
+</section>
+
+<section class="card" id="baseline">
+ <div class="top"><b>01 / CONTROL · NO AI GENERATION</b><span>3D GROUND TRUTH</span></div>
+ <div class="body">
+  <div class="kicker">THREE.JS · 97 FRAMES · 4.04s · LOCAL RENDER</div>
+  <h1>3D baseline</h1>
+  <div class="sub">结构完整性：<em>4段链 / 5个黄铜关节 / 鼠尾草绿罩 / 奶油白底座 / 暖光连续。</em><br>可控性最高，但仍是明显的程序化 CGI。</div>
+  <div class="rule"></div>
+  <div class="mono">ACES · MeshPhysicalMaterial · clearcoat · RoomEnvironment · 2048² shadows. PBR already there; look still synthetic.</div>
+ </div>
+ <div class="footer"><span>CONTROL FOR THE SAME FOLD → LIGHT ACTION</span><span>HARNESS-ONLY H1</span></div>
+</section>
+
+<section class="card" id="redraw">
+ <div class="top"><b>02 / 3D KEYFRAME → AI IMAGE</b><span>SEEDREAM 5.5 · DOUBAO APP · CUA</span></div>
+ <div class="body">
+  <div class="kicker">FIRST MAKE THE KEYFRAME PHOTOGRAPHIC</div>
+  <h2 style="font-size:66px;margin-bottom:12px">Seedream 5.5 重绘：材质、光、反射升级。</h2>
+  <div class="imgstack">
+   <div><img class="strip" src="../../evidence/outputs/compare_3d_vs_seedream55_folded.jpg"><div class="cap">折叠 3D → 重绘：大体保留轮廓与铜棕白点内衬；材质/接触影明显更摄影。</div></div>
+   <div><img class="strip" src="../../evidence/outputs/compare_3d_vs_seedream55_open.jpg"><div class="cap">展开 3D → 重绘：伞罩/底座还在，但黄铜关节被放大、底座多铜环——<span class="red">结构并非严格保持</span>。</div></div>
+  </div>
+ </div>
+ <div class="footer"><span>2048×1152 · TWO KEYFRAMES GENERATED FROM CLEAN 3D FRAMES</span><span>2D REDRAW ≠ STRUCTURE-PRESERVING</span></div>
+</section>
+
+<section class="card" id="two_key">
+ <div class="top"><b>03 / TWO KEYFRAMES → AI VIDEO</b><span>SEEDANCE 2.0 MINI · 10s · 720p</span></div>
+ <div class="body">
+  <div class="kicker">GIVE THE MODEL BOTH END STATES</div>
+  <h1>图1 折叠首帧 → 图2 展开末帧</h1>
+  <div class="sub">不是单图+prompt。两张 Seedream 重绘同时送入 Seedance：<br><em>首尾状态 + 四段臂/铰链数量/比例/颜色的一致性锁。</em></div>
+  <div class="rule"></div>
+  <div class="mono">Seedance 2.0 Mini · 10s · 16:9 · 720p · 1 daily free quota · CUA<br>本次唯一确认任务：图1=folded redraw · 图2=open redraw</div>
+ </div>
+ <div class="footer"><span>ACTUAL GENERATION · NOT A MOCK · NOT YET A WINNER</span><span>HARNESS-ONLY H1</span></div>
+</section>
+
+<section class="card" id="walls">
+ <div class="top"><b>04 / THE CONTROL VIDEO ROAD WE COULD NOT RUN</b><span>DEPTH / POSE / VIDEO REFERENCE</span></div>
+ <div class="body">
+  <div class="kicker">BLOCKED — NOT A SUCCESS CLIP</div>
+  <h2>想要“深度/姿态”控制，<br>但免费入口不通。</h2>
+  <div class="wallrow">
+   <div class="wall"><div class="t">Wan 2.1 VACE-1.3B（HF）</div><div class="e">Gradio 有 src_video / ref images / prompt；公开 Space 仅 shared UI，需复制到 L40s 私卡约 $1.80/h。其它副本：CPU / PAUSED / BUILD_ERROR。</div></div>
+   <div class="wall"><div class="t">HF LTX-2.3 ReStyle</div><div class="e">已上传 3D 97帧动画；HF 登录后 “Successfully acquired a GPU”，ZeroGPU init 80–98%，随后红色“错误”。无输出。</div></div>
+   <div class="wall"><div class="t">Seedance 2.5 / 2.6</div><div class="e">出现在模型菜单；点选 Seedance 2.5 后弹“豆包订阅”。按边界不订阅、不充值。</div></div>
+   <div class="wall"><div class="t">Seedance 2.0 Mini · 视频模式</div><div class="e">“＋”文件框只收图片；参考视频不被接受。普通对话上传 3D MP4 后也没有附件出现。</div></div>
+  </div>
+  <div class="rule"></div>
+  <div class="small">结果：本轮没有可用的 depth/pose 对照视频。我们记录了限制，不用失败产物冒充路线。</div>
+ </div>
+ <div class="footer"><span>NO PAID SUBSCRIPTION · NO PUBLICATION</span><span>CATALOGUE OF BLOCKERS</span></div>
+</section>
+
+<section class="card" id="verdict">
+ <div class="top"><b>05 / WHAT THIS ROUND CAN SAY</b><span>REALISM vs STRUCTURE · SEPARATE SCORES</span></div>
+ <div class="body">
+  <div class="kicker">NOT A SINGLE SCORE</div>
+  <h1>真实感明显前进；<br>结构仍不是原版。</h1>
+  <div class="columns">
+   <div class="col"><h3>赢家 / 候选</h3><p><b>真实感：</b>Seedream 5.5 重绘（材质/阴影/反射最强），两关键帧 Seedance 也保住了摄影质感。</p><p><b>结构：</b>3D baseline 仍最准（4段链/5关节）。<b>最平衡：</b>两张关键帧→Seedance（候选，未通关）。</p></div>
+   <div class="col"><h3>仍未解决</h3><p>首尾贴合、过渡连贯、无硬切；但大铜关节/铜座是 Seedream 改版，<b>不能证实原始4段/5关节</b>。</p><p>中间靠 AI 补间，没有 depth/pose 约束；只有1次成功，未验证可重复。</p></div>
+  </div>
+  <div class="rule"></div>
+  <div class="quote">3D不可替代：给出真实运动链、机位与接触几何。<br>下一步：把 <span class="gold">depth / pose / 3D motion</span> 真正变成输入，再反复跑。</div>
+ </div>
+ <div class="footer"><span>VERDICT AFTER REVIEWING THE ACTUAL 2-KEYFRAME CLIP</span><span>HARNESS-ONLY H1</span></div>
+</section>
+
+<section class="card" id="end">
+ <div class="top"><b>END / NEXT ROUND</b><span>EXPERIMENT-04 · E4-A</span></div>
+ <div class="body">
+  <div class="kicker">STOP HERE, WITH THE LIMIT VISIBLE</div>
+  <h1>不是证明了工具能生成视频——<br>而是看清它为什么还不行。</h1>
+  <div class="sub">下一轮：找到能用的 control-video / depth / pose 入口，<br>用同一 3D 动作做单变量对照；重复，而不是偶然一次。</div>
+ </div>
+ <div class="footer"><span>LUMA IS A FICTIONAL PRODUCT · HARNESS-ONLY</span><span>NOT FOR PUBLICATION · NOT MAICUT NATIVE</span></div>
+</section>
+</body></html>

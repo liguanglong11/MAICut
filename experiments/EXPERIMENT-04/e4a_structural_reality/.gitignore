@@ -1,0 +1,5 @@
+# Root .gitignore excludes *.mp4. Track this round's exact deliverables and evidence clips.
+!deliverables/*.mp4
+!deliverables/clips/*.mp4
+!evidence/*.mp4
+!evidence/outputs/*.mp4
