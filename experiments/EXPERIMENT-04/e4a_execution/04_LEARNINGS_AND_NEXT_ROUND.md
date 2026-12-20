@@ -91,3 +91,11 @@
 - 别发布/接商业客户/声称真实品牌；
 - 别用Harness工作给MAICut补L级证据；
 - 别重复没有新条件的付费图像/视频尝试；等独立评测。
+
+## 4. Post-review addendum（2026-12-21，Human 转场反馈）
+
+Human 看完成片后指出“整体质量OK，但转场衔接会突然跳过去”。**我没发现这点，from static contact-sheet QA；这是本轮自审最该记住的失败。** 已补：`05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md` + `qa/transition_metrics.csv` + `qa/transition_boundaries/`。
+
+- 已定位：不是丢帧；是**同布景硬切 + 每shot smoother 归零 + h20.7/v12.6 跨cut折叠→开灯瞬变**（data见postmortem）。
+- 应对：每cut写 transition contract；同空间硬切必须变≥2维（机位角/景别/背景/光/状态）；**绝不能跨cut改变 openness/light**；cut on action/保持速度； dissolve要匹配位置大小；必须连续播放边界三联帧/人看。
+- 下一轮首选不是加更多视觉，而是 **先修转场**；若要重渲须新授权，本轮未做。此反馈不改变正式自审 UNRESOLVED，不写成 HUMAN_ACCEPTED。

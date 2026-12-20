@@ -84,3 +84,13 @@
 - `qa/timeline_previews/`（时间线早期预览；开发过程；与final的差异已由重渲/替换覆盖）。
 - `qa/render_h.log`, `render_v_v2.log`（逐帧渲染进度/耗时）。
 - `qa/checksums.sha256`（final文件哈希）。
+
+## 7. Post-review addendum — Human 反馈（2026-12-21）
+
+人看过成片后指出：整体质量 OK，但**转场/衔接有突然跳过去的“卡点”**。我的回应与结论：
+
+- **我漏掉了这个问题。** 03 当时只依赖静态 contact sheet + 技术指标，没做连续播放/边界检查。D4 的 2 分虽偏弱，但没抓到具体 cut 不连续；这是我的 QA 方法缺陷。
+- 已复核：**不是丢帧/解码问题**；是硬切/动作曲线/状态设计造成。scene detection 强烈检出 h 3.8/18.0/20.7，v 2.8/9.4/12.6；最刺眼的是 **h20.7 与 v12.6** 在 cut帧同时 `openness 0→1`、`light 0→1` 并带相机位置 1.40/3.52 单位跳变（folded→展开亮灯endcard一帧。）
+- 正式自审仍 **UNRESOLVED**；这次 Human 的“整体OK”是定性反馈，**不写成 HUMAN_ACCEPTED**。
+- 详细根因/避免规则/若重剪的修复方案：[05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md](05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md)；数据：`qa/transition_metrics.csv`，边界三联帧 `qa/transition_boundaries/`。
+- 本轮没有重渲、没有修改已发布成片。**

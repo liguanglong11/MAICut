@@ -1,0 +1,10 @@
+format,boundary_s,camera_delta_world,openness_delta,light_delta,scene_detected_0.08,human_observed_problem,note
+h,3.8,1.07,0,0,yes,yes,"cut from folded close shot to wider; same set"
+h,7.9,0.26,0,0,no,maybe,"small camera jump; same dark set/hero; potential subtle discontinuity"
+h,12.8,0.64,0,0,no,maybe,"camera punch in to feature block; abrupt but state continuous"
+h,18.0,0.45,0,0,yes,maybe,"cut from folded to newer angle; same state"
+h,20.7,1.40,0->1,0->1,yes,strong,"folded->open+lit endcard in one frame; largest perceived jump"
+v,2.8,0.86,0,0,yes,yes,"cut from folded close to unfolding angle; same set"
+v,6.4,0.27,0,0,no,maybe,"small camera jump after unfold"
+v,9.4,0.75,0,0,yes,maybe,"cut to USB/fold shot; state continuous"
+v,12.6,3.52,0->1,0->1,yes,strong,"folded->open+lit endcard in one frame; largest jump"

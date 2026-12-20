@@ -7,6 +7,9 @@
 
 > **ERRATUM / 以 Round21-02 为准**：首次发布的 Round21-01 的 commit/handoff **漏了两个最终 MP4**（根 `.gitignore` 的 `*.mp4` 静默忽略了它们，Workbench当时只验证已跟踪文件）。MP4本地始终存在且哈希一致；现已强制纳入git并新建完整的 **MAICut-20261221-02**。Round21-01 仅保留作历史，请用 [qa/ERRATUM_ROUND21-01.md](qa/ERRATUM_ROUND21-01.md) 与最新 Round21-02。
 
+
+> **2026-12-21 Human 反馈 / 转场复盘**：Human 认可整体质量但指出转场突然跳/“卡点”。**我自审漏了它**（当时只看静帧contact sheet）；已定位h20.7/v12.6是折叠→亮灯一帧瞬变+同布景硬切，并写 [05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md](05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md) 与 `qa/transition_boundaries/`。**不重渲、不改已发布成片；正式自审仍UNRESOLVED，不记为HUMAN_ACCEPTED。**
+
 ## 先看成品
 
 - [25s 16:9 · 1920×1080 · 30fps](deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4) — 23.9MB，750帧，H.264 yuv420p/bt709，AAC 48k stereo，−15.0 LUFS / TP−1.0
