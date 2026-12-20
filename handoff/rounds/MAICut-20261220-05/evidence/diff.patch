@@ -1,0 +1,1569 @@
+diff --git a/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md b/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md
+index 5f5c012..cecdde6 100644
+--- a/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md
++++ b/experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md
+@@ -1,5 +1,7 @@
+ # EXPERIMENT-03 — 内容竞争力探索｜实验总结
+ 
++> **Round05 补充（2026-12-20 晚）**：本文件写于 Round04 时。随后通过视频/图文页正常加载的 `aweme/related` XHR，发现并实际看了 5 支同赛道/同目的地视频（DV-09…13）——原文“同赛道视频=0”等已失效。首选概念也已由 D1 改为 D2v2。请以 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 与 [11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md) 为准；下文保留 Round04 原文作为过程历史。整体仍 XHS_BLOCKED / INCONCLUSIVE。
++
+ - 项目：MAICut｜分支 `experiment-03-content-competitiveness-20261220`
+ - 日期：2026-12-20（Asia/Shanghai）
+ - 性质：**EXPERIMENT / 内容能力探索**。仅研究、分析、方案、脚本与分镜验证；**不修改 main、不修改产品代码、不付费、不发布、不重做完整视频**。
+@@ -74,6 +76,8 @@
+ 9. [08_MAICUT_CAPABILITY_ASSESSMENT.md](08_MAICUT_CAPABILITY_ASSESSMENT.md)
+ 10. [09_FAILURES_AND_LEARNINGS.md](09_FAILURES_AND_LEARNINGS.md)
+ 
++**Round05 补充（优先看）**：[10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md)、[11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)
++
+ 配套：`research/sample_registry.csv`、`research/douyin_16_recheck_20261220.csv`、`research/xhs_leads_not_samples.md`、`research/observation_notes/`、`research/raw/`（元数据/视频页文本）、`research/videos/`与`research/frames/`（本地媒体证据，版权原因不入git）。
+ 
+ ## 6. 需要 Human 决定/提供的
+diff --git a/experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md b/experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md
+index 47d80b6..1202ed3 100644
+--- a/experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md
++++ b/experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md
+@@ -1,5 +1,7 @@
+ # 02 — 对标证据（EXPERIMENT-03）
+ 
++> **Round05 补充**：Round04 后已通过 `aweme/related` XHR 找到并实际看5支同赛道/同目的地视频（DV-09…13；其中3支同作者陵水SUP）。本文的“同赛道视频=0”“A级4支”是Round04时点；请以 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 与更新后的 `sample_registry.csv` 为准。原4支跨赛道样本/4篇图文仍有效。
++
+ ## 1. 证据分级（先说清楚什么算证据）
+ 
+ | 级别 | 定义 | 本轮对象 |
+diff --git a/experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md b/experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md
+index 7801679..c4ed607 100644
+--- a/experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md
++++ b/experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md
+@@ -1,5 +1,7 @@
+ # 03 — 用户与内容机制分析
+ 
++> **Round05 补充**：新增的同赛道SUP/万宁相邻视频评论（DV-09…13）见 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) §3.3。重要新观察：玻璃海/桨板类评论主要是“在哪/水冷吗/怎么去/消费/带娃住哪”；骑马类则“太飒/替我自由”。下文 H01–H07 仍有效，另以此补充为 H-08…H-10 依据（见11）。
++
+ > 依据：4 支抖音视频的全时间线抽帧观察 + 视频页默认展示的真实评论 + 4 篇万宁/亲子抖音图文的全部图片/文案。**没有小红书样本，没有用户访谈/问卷/后台数据；以下机制解释均为假设，不是因果。**
+ > 评论只是页面“默认可见的前几条”，不是全量，也不是随机用户样本。
+ 
+diff --git a/experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md b/experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md
+index 7844eff..8dc1bd3 100644
+--- a/experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md
++++ b/experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md
+@@ -1,5 +1,7 @@
+ # 04 — 独立创意方向（G3）
+ 
++> **Round05 补充**：新同赛道证据（陵水3支SUP+万宁大洲岛+万宁骑马）见 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md)。本轮首选已从 D1 修订为 D2v2（见 [11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)）。D1 保留为备用/第二批候选。
++
+ > 不是从“6个方向/6个卖点”模板里凑数；下方每个方向都从本轮具体观察或明确缺口出发，并写明它**为什么可能有用、哪里可能是错的、需要什么真实条件**。
+ > **全部为待验证创作假设，不是已验证爆款模板。** 当前没有真实、授权万宁素材与商家确认；不得开拍。平台适配里“抖音”只因本轮有抖音样本；“小红书”的适配都是**低置信假设**（XHS_BLOCKED）。
+ 
+diff --git a/experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md b/experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md
+index 6431512..f29bbf2 100644
+--- a/experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md
++++ b/experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md
+@@ -1,5 +1,7 @@
+ # 05 — 选定概念（G4 前门）
+ 
++> **Round05 已修订首选**：新的同赛道SUP/万宁评论证据（见10）把首选改为 D2v2《玻璃海评论区三问：在哪、水冷吗、怎么约》，完整新版见 [11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)。本文件是 Round04 的第一版 D1，保留为备用候选/过程历史，不再是当前首选。
++
+ ## 名称
+ 
+ **《别急着站起来》——一个第一次上板的人，真实的前30秒**
+diff --git a/experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md b/experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md
+index 9aaf03f..4d543d6 100644
+--- a/experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md
++++ b/experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md
+@@ -1,5 +1,7 @@
+ # 06 — 脚本与分镜草案（只供验证/待真实素材）
+ 
++> **Round05 更新**：当前首选已改为 D2v2，修订后的 45–55s 脚本/分镜见 [11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md) §4；本文件是 Round04 的 D1 备用脚本，保留。
++
+ > **状态：文字草案，未拍摄、未配音、未剪辑、未验证。** 本文件不是对现实中某人的引语。任何 `【待实录】` 的台词必须由真实参与者在实际体验后说/同意后才可用；不能说就删或改写为字幕事实。
+ > 不制作完整成片；没有真实素材的话不进入制作。没有 AI 旁白拟真、没有库存镜头、没有把别人/儿童经历当自己的。
+ 
+diff --git a/experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md b/experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md
+index 0f1a754..504986f 100644
+--- a/experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md
++++ b/experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md
+@@ -1,5 +1,7 @@
+ # 08 — MAICut 能力评估（EXPERIMENT-03）
+ 
++> **Round05 补充**：通过检查页面自身 XHR（`aweme/related`）找回同赛道视频，说明“样本发现”仍依赖 agent 临场试错，并非系统能力；能力评估仍判“一次性/依赖工具”。新证据见10。
++
+ > 评价对象不是“这次 Harness 作为一个 Agent 做完没有”，而是：**MAICut 产品/系统是否已具备可重复、可核查、别人也能照着运行的能力。**
+ > 本轮**未改产品代码**；所有工作由 agent + 一次性脚本/外部工具完成。结论首先是：**不能把本轮的一次性表现当作 MAICut 已获得的自主能力。**
+ 
+diff --git a/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md b/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md
+index ed965b3..6384eec 100644
+--- a/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md
++++ b/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md
+@@ -1,5 +1,7 @@
+ # 09 — 失败与学习（EXPERIMENT-03，诚实记录）
+ 
++> **Round05 追加失败/纠正**：Round04 的“同赛道视频=0”过早；后来检查页面正常加载的 `aweme/related` XHR 发现5支同赛道/相邻视频并看了。已补写 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 并修订首选。该过程错误（没想到看XHR）本身也应记住：**“搜不到/登录墙”不等于“平台没有”**；先穷尽公开页面自身的数据路径。XHS仍 BLOCKED。
++
+ ## 1. 从 EXP-02 / REVIEW-01 继承的教训（本轮逐一对照）
+ 
+ | 旧错/教训 | 本轮实际做法 | 是否解决 |
+diff --git a/experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md b/experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md
+new file mode 100644
+index 0000000..6aa5b4e
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md
+@@ -0,0 +1,100 @@
++# 10 — 补充：同赛道抖音视频证据（Round05，覆盖 Round04 的“同赛道=0”）
++
++> 状态：**after Round04 的补充证据**。不是重做实验，不是改旧Round记录；Round04 handoff 的原来内容仍保留（其“同赛道视频=0”是当时状态）。本文及 Round05 一起给出更新。
++> **仍然：XHS_BLOCKED；无因果实验/无盲测/无音频审听；未制作视频。**
++> **2026-12-20** 补充数据，来源同前：公开抖音。
++
++## 1. 怎么找到的（本次的实际方法，不是假装搜索）
++
++Round04 后我检查了万宁/亲子图文页 `https://www.douyin.com/note/7541342875037895974` 的**网络请求**（Playwright response capture）。页面前端请求了
++`https://www.douyin.com/aweme/v1/web/aweme/related/?aweme_id=…`
++返回 JSON `aweme_list`（10条）。其中出现了同赛道“桨板男孩”的玻璃海桨板等。随后我打开它的视频页并用同样方法抓取 `related` 10条；其中同一作者还有3条桨板内容。合计记录20条 related（`research/related_same_niche_20261220.csv`）。
++
++**为何之前说“同赛道视频=0”**：Round04时我只用了 web_search、分享页和搜索/话题页；已发现作者/话题列表登录墙，但没有想到/没有检查**页面正常加载的 related XHR**。这是本轮的过程失误，已在 `09`/本文记录；这不是平台没有内容。
++
++**本轮实际下载/看全的5条**：见 `sample_registry.csv` DV-09…DV-13、`research/observation_notes/DV-09至13_同赛道五条.md`。每条全片下载 + 全时间线抽帧（1.5–2s/帧）；视频页评论若可读则读默认展示。**仍无逐秒播放/音频审听/全量评论**。
++
++## 2. 5条补样（当前元数据，2026-12-20；全部已看全片）
++
++| ID | 作者/链接 | 分类 | 发布 | 时长/下载规格 | 粉/获赞 | 赞 | 评 | 藏 | 转 | 藏/赞 | 转/赞 |
++|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
++| DV-09 | 桨板男孩 [7705437558050769321](https://www.douyin.com/video/7705437558050769321) | **SUP（陵水黎安）** | 2026-11-07 | 15.279s / 1280×720横 | 1.2万/18.8万 | 4,099 | 980 | 1,774 | 5,293 | 43.3% | 129.1% |
++| DV-10 | 桨板男孩 [7708778461191883170](https://www.douyin.com/video/7708778461191883170) | **SUP（陵水黎安）** | 2026-11-16 | 15.167s / 1280×720横 | 1.2万/18.8万 | **20,635** | 1,930 | 8,340 | 30,249 | 40.4% | 146.6% |
++| DV-11 | 桨板男孩 [7691712145872283259](https://www.douyin.com/video/7691712145872283259) | **SUP（陵水黎安）** | 2026-10-01 | 15.000s / 1280×720横 | 1.2万/18.8万 | 4,793 | 626 | 2,369 | 6,807 | 49.4% | 142.1% |
++| DV-12 | 万宁海岛日记 [7698569559465433250](https://www.douyin.com/video/7698569559465433250) | 万宁相邻：大洲岛海色 | 2026-10-20 | 14.867s / 720×1280竖 | 2,570/5.6万 | 8,351 | 430 | 2,103 | 7,697 | 25.2% | 92.2% |
++| DV-13 | CC🏇🏻 [7714342078620439616](https://www.douyin.com/video/7714342078620439616) | 万宁相邻：海边骑马（身份/审美型） | 2026-12-01 | 20.267s / 720×1280竖 | 1.5万/45.1万 | 59,962 | 4,005 | 5,167 | 29,709 | 8.6% | 49.6% |
++
++**数据均为页面当前显示、非平台后台；不能证明长期/因果。** `DV-10` 发布在11-16 22:37（视频页文本），`DV-11` 10-01 22:51；其余见表格。粉丝/获赞为页面显示。`DV-11` 未读视频页评论，仅看全片+metadata（`observation_notes`中已说明）。
++
++## 3. 实际看到了什么
++
++### 3.1 同作者3条 SUP：同风格、15s横屏、玻璃海航拍
++
++- **DV-09** 0–15.3s：航拍浅绿清透海水、沙洲、水椰林、少量桨板/船；主角不可辨；无人物近景/讲解/CTA；文字“冬天最美的海…陵水黎安这片清透的玻璃海…踩上桨板，慢慢漂进蓝色里…”。
++- **DV-10** 0–15.2s：航拍大片浅绿海+大量桨板/人/沙洲，更密集；文案“寒假…清静小岛…桨板漂浮在玻璃海上…”。
++- **DV-11** 0–15.0s：同作者同风格航拍海岸/浅海/桨板；文案“国庆不想挤三亚…陵水…”。
++- **事实层**：三条一致的**视觉审美单位**：清透的蓝绿海/沙洲/从空中看桨板；没有证据它们“教学/教技术”。
++- **不能因果**：同作者同日？不，同账号3条：10-01赞4,793、11-07赞4,099、11-16赞20,635。**形式几乎一样，互动差4–5倍**。可见“同一种形式/同一个账号”也不能解释；发布时机、文案、推荐、初始互动等均可能。不能宣称“航拍玻璃海=爆款公式”。
++- **强信号的指标**：藏/赞40–49%、转/赞129–147% —— 大幅超过跨赛道 #1/#3/#7（5–12%藏，1.6–139%转）中的多数；提示**“我会把它存/发给去海南的朋友”**，这只是行为假设。**不应称“收藏=内容好”**。
++
++### 3.2 万宁相邻两种体验：大洲岛（风景） vs 海边骑马（人物/气质）
++
++- **DV-12 大洲岛** 14.9s：无人物、无讲解，只有清透海色/山岛/浮台。评论区：“这是万宁？！”、“**怎么去呀**”→作者“要坐船过去的”；“划大洲岛 下水点在哪啊”。说明：**万宁本地风景内容可引发很强的“这是哪里/怎么去”询问**；但是大洲岛≠SUP。
++- **DV-13 海边骑马** 20.3s：粉紫晚霞、白裙女子、策马奔驰；没有讲解/地点信息/价格。评论：“现实版叶澜依”“太飒了”“**替我自由**”“勇敢的人先享受世界”。它卖的是**身份想象/情绪**，不是信息。
++- 两者都有高转发（92%/50%转赞）但评论内容不同：**同样是“旅行体验”，用户的观看任务不同**。这支持“不要用单一内容公式/单一互动指标覆盖所有体验类型”。
++
++### 3.3 评论区真正说了什么（真实原句节选）
++
++- **DV-09 桨板男孩（4,099赞）**：
++  “石梅湾吧”（贵州）→作者“不是哈”；“**这两天下水冷吗？**”（四川）→作者“**不冷的**”；“之前和几个朋友去，找好久都没找到这里，白跑一趟”（海南）；
++- **DV-10 桨板男孩（20,635赞）**：
++  “**陵水哪里？**”（辽宁）→作者“**滴你啦**”；“**可以推荐一下谢谢**”（北京）→作者“**滴你啦**”；“陵水消费真的低嘛。？”（广东）；“有没有宝妈独自带娃推荐的住处啊”（黑龙江）；
++- **DV-12 大洲岛**：
++  “这是万宁？！”；“**怎么去呀**”（海南）→作者“**要坐船过去的**”；“划大洲岛 下水点在哪啊？有知道的么”；
++- **DV-13 骑马**：
++  “现实版叶澜依”“太飒了吧”“好帅啊”“**替我自由**”“太帅了”“脱缰的野马”“勇敢的人，先享受世界…”。
++
++**结论（观察层）**：同一平台、同一省内风景内容，评论可以主要是**实用地理想问**，也可以是**身份/审美代入**；**不能把它们都称为“用户喜欢视频”。** 也说明“用户为什么会停/信/分享”是 **viewer task 不同**，不是“爆款有一个共同模板”。
++
++## 4. 修正哪些以前的话
++
++**被补充覆盖/作废的：**
++
++- ❌“本轮没有同赛道 SUP 视频”；→ ✅ **已有3支陵水SUP（同作者）**、1支万宁大洲岛、1支万宁海边骑马，共5支（DV-09…13）。
++- ❌“本轮只有跨赛道高表现视频”；→ ✅ 现在有同赛道/同目的地，但都是**高表现选择样本**，无低表现对照，仍不是代表性调查。
++- ⚠️“我们选 D1《别急着站起来》最值得验证”：→ **Round05 改为 D2v2《玻璃海评论区三问》**（`11`）；D1留作备用/第二批候选。原因是 SUP 实际评论关注地点/水温/消费/推荐；D1的“怕站不起来”在SUP样本视觉评论中未出现（我们看到的是自己的假设，而不是用户的）。
++
++**不被改变的：**
++
++- XHS 仍然0样本、登录/404；不能做 XHS 结论。
++- 4支跨赛道样本（DV-01/03/07/08）仍是事实；它们提供“问题链/对照/过程/人物”的假设，但不是“万宁 SUP为什么火”。
++- 数据都是2026-12-20页面，不证明因果/长期。
++- 无用户盲测、无发布数据、无商业转化；没有真实万宁素材→**未制作新视频**。
++- G0–G5仍待验证；本轮未当成熟标准。
++
++## 5. 这些新证据如何改变“内容策略”假设
++
++1. **至少两种不同的赢法同时存在**：
++   - **风景型**（DV-09–12）：清透玻璃海+目的地名 → 高分享/高收藏 + 评论“在哪/水冷/怎么去/消费”；私信“滴你啦”。
++   - **身份/情绪型**（DV-13）：晚霞+白裙+骑马 → 评论“太飒/替我自由/勇敢的人先享受世界”。
++   - 跨赛道 #7 也是身份/情绪型（童年愿望→现实）；#8 是求知/理解；#3 是作者立场；#1 是工作流 demonstration。**不能用一种策略解释全部**。
++2. **不要照搬“风景大奖赛”**：玻璃海/白裙/骑马需要当地真实景色/时间/无人机/服装/安全与授权。我们**没有真实万宁素材**；照搬到城市画面会重蹈Pexels假景。
++3. **把评论区当“需求线索”而非KPI**：这里可以看到用户问“冷吗/在哪/怎么去/消费/带娃住哪”，而不是“好美”或“点赞”。这些是**可回答的服务信息**；没有商家/政策确认前不能回答。
++4. **作者-评论的交互是内容的一部分**：作者“滴你啦”等答复看不到成交。对业务启示：**及时、真实地回答**是可能的价值；不是“加个评论区话题”。
++
++## 6. 仍未解决的问题
++
++- 没有同赛道的**普通/低表现对照**（都是高表现/相关推荐偏向）；不能说哪个因素导致高。
++- 未拿**播放/完播/推荐来源**；点赞/评论/收藏不直接等于内容质量/商业转化。
++- 不知道“玻璃海”是否真的长期/每天如此；不应用别人的水色代表万宁 SUP；万宁不同水域可能不同。
++- XHS仍 BLOCKED；无法比平台。
++- 未听音/无ASR；无法评声音；未逐秒；评论区只默认。
++- 没有**真实万宁商家**出镜/证言；没有做新片；没有验证D2v2。
++
++## 7. 复现与文件
++
++- 新5条 `sample_registry.csv` DV-09…13；`research/observation_notes/DV-09至13_同赛道五条.md`。
++- `research/related_same_niche_20261220.csv`：从两个 related JSON 抽的20条（ID/作者/desc/时长/统计）；original JSON在 `/tmp`（未入git）。用 `aweme/related` XHR + Playwright可以复现（需要公开页面；不是登录）。
++- 新5条视频/接触表：`research/videos/`、`research/frames/`（本地未入git）；sha256在 `evidence_manifest.csv`。
++- 原始元数据：`research/raw/douyin_current_<id>.json`；页面默认评论：`research/raw/douyin_<id>_video_page.txt`（769171未抓）。
++- 工作假设：不是产品数据，不是推荐算法；所有机制结论待定。
+diff --git a/experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md b/experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md
+new file mode 100644
+index 0000000..99e4027
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md
+@@ -0,0 +1,81 @@
++# 11 — 选定概念修订（Round05）：D2v2《玻璃海评论区三问》
++
++> **这覆盖 05 的“首选D1”**：05仍保留为研究历史/备用候选；Round05 的新同赛道证据使首选改为本文件。
++> 状态：**待验证概念，未拍摄、未验证、未制作**。只有真实商家/教练/场地/评论/授权都到位才进入脚本；否则停在方案。
++> 原 04 的 D2还只是“教练三问”泛概念；本文件用新看到的真实评论把它具体化。
++
++## 1. 新首选一句话
++
++**《玻璃海评论区三问：在哪、水冷吗、怎么约》**
++——用同一个真实水域、同一位真实教练，把观众在这类视频下真实问出的三个问题，现场回答/演示；不念攻略、不写口号。
++
++- 主测平台：**抖音**（当前唯一有真实样本）；小红书版本不立，等 XHS 取样可访问。
++- 形态：9:16 竖屏，目标 **45–55s**；真人现场声、少量字幕；无大字、无AI声、无库存、无强CTA。
++- 生意/内容价值：把“看美景”之后的**不确定性**（在哪/怎么去/水冷不冷/怎么约/会不会不适合）变成可回答的信息；建立信任，可能带来评论/私信。**不等于保证转化。**
++
++## 2. 为什么改为它（证据 vs 猜测）
++
++**新证据（DV-09…12 真实评论）：**
++
++- “**这两天下水冷吗？**”（DV-09 评论区，作者答“不冷的”）
++- “**陵水哪里？**”（DV-10 评论，作者答“滴你啦”）
++- “**怎么去呀**”（DV-12，作者答“要坐船过去的”）
++- “**划大洲岛 下水点在哪啊？有知道的么**”（DV-12）
++- “**之前和几个朋友去，找好久都没找到这里，白跑一趟**”（DV-09）
++- “陵水消费真的低嘛。？”“有没有宝妈独自带娃推荐的住处啊”（DV-10）
++
++**推论（假设）**：对这类万宁/海南“玻璃海+桨板”内容，观众在看完后的首要问题是**目的地/可达/水温/怎么联系**；而不一定先问“第一次怕不怕”。我们的上一轮把“怕站不起来”的痛点当成主假设，证据不足、偏创作方。
++D2v2把真实评论变成内容主线，**不是简单模仿**（样本本身并没有认真回答；它把提问引到私信/主页）。我们做的是**把评论区的问题当真回答**——这既是信息差，也是信任差。
++**仍不能证明**观众会因此更愿意看/预约；需要小样盲测+发布数据。
++
++## 3. 受众 / 需求 / 情绪 / 边界
++
++- 目标：看到过“玻璃海桨板”短视频、正在考虑去万宁但心里没底的人；尤其第一次去想问“到底在哪/冷不冷/不会游泳能不能/怎么找教练”的人。
++- 需求：把“被风景吸引”变成“知道下一步问谁/怎么核实/今天行不行”的**方向感**；不是获取“全套官方攻略”。
++- 情绪：好奇 → 有一点不信任（网图/照骗？）→ 听到本地教练具体/有边界的回答 → 放心一点。
++- 非目标：专业玩家、装备评测；我们不做绝对化“都能玩/都没问题”。
++- 不能借陵水/大洲岛的水温、消费、海底情况来回答万宁某家；必须用**当日当地实际**。
++
++## 4. 45–55s 修订脚本/分镜（**全部实拍、无AI、无大字**）
++
++> 具体数字/地址/预约渠道必须由商家确认；下表的“[实答]”是问题，不是预先编造答案。未确认就不在片中给数字/地址。
++> 若无真实教练/场地同意或评论授权→不拍。评论显示为文字时可匿名引用原句；不得捏造评论。
++
++| 镜/时 | 真实画面 | 现场声 | 台词/字幕（实际为现场原声，非写死） | 目的/必需条件 |
++|---|---|---|---|---|
++| **0–4s S1** | 教练站在真实水边（不是棚拍），后面能看到水/树；手机竖屏自然光 | 现场水声/风/鸟；无配乐 | 教练或旁白字幕（用真实评论原句）：“有人问：之前和朋友去，找好久都没找到这里，白跑一趟。”（来源DV-09评论） → 他说“所以我们先把这三个问题说清。” | 说明内容从“真实问题”来；引文标注“来自评论区”；不要假采访。 |
++| **4–14s S2（在哪/怎么去）** | 真实入口/路标/码头/导航路线；如果商家不愿公开精确地址，画面只拍到会合点+口头说明“提前问集合点”；不要摆地图卡片 | 教练现场指路原声 | 教练：“在哪？从XX导航到…，车停…；具体下水点每天可能不一样，**先问我们当天集合点**。” (【实答】只按商家确认内容；替换) | 回答“白跑一趟/找不到”；不可胡乱报地址/永远固定；不出现其他商家。 |
++| **14–26s S3（水冷吗）** | 教练/工作人员把手伸入水、或当日温度计实测；镜头对着水面真实颜色 | 水声、现场说话 | 教练：“今天水大概…度（若商家实测有）；冷不冷个人感受不同，但今天能下水要看天气和安排。”+提醒带速干/防晒（只按商家确认） | 把“网上的海”落到当日；不把“不冷”做普遍承诺；不造数字。 |
++| **26–41s S4（不会游泳/第一次）** | 教练展示真实救生衣/穿戴、人上板；参与者（如出现）真实、成年人、同意；避免危险姿势 | 现场声 | 教练：“不会游泳？先穿好救生衣、听教练；能不能玩要按当天/个人情况，**我们不保证绝对不会翻**；先电话问我们。” | 回答真实担忧；不承诺安全；不卖焦虑；不放儿童。 |
++| **41–51s S5（怎么约）** | 真实场地前台/教练手机界面（不露个人隐私）/景区预约二维码等，只拍商家确认的渠道；或者直接对着教练说现场怎么找人 | 现场声 | 教练：“想约就…（按商家真实渠道）；提前问班次/价格/接送/保险这些含不含。” | 给真实路径，不长期挂电话/价格；无信息就不填；不硬导流。 |
++| **51–55s S6（收束）** | 同地水面向远处/树影，自然声；教练走入画面外 | 现场水声渐弱 | 无口播。小字可写“别只看玻璃海；先问清今天能不能下水。” **无CTA或只留一个真实问句，不做“评论区告诉我”** | 不升华/不喊“下个假期”！保留真实空间。 |
++
++**字幕**：只在听不清时/引用评论原句；单行≤16字，2行内；不要满屏大字；标注评论原句的来源（如“网友评论，非本人经历”可简写）。
++**声音**：教练/水声为主；不加AI旁白；不加鸡血 BGM（若加环境铺底必须人耳审听）。
++**视觉**：自然色，不套强青绿；保留自拍/手机真实感；不要拍与万宁无关的海/船/桨板。
++**重点**：不“报数字”撑权威，不“名人/奖项”借势（那是 #8式科普，不是本地服务）；这条是以**回答真实问题**为价值。
++
++## 5. 最低真实素材/授权（不满足不拍）
++
++- 真实商家/主理人授权：姓名/店名/场地/当季价格、班次、时段、接送、保险、雨天/儿童/不会游泳规则；授权出镜。
++- 真实教练（至少1位）出镜/录音同意；真实水域当日拍摄；至少3个问题都有**实际可拍**的答案/动作。
++- 任何出现的人（尤其参与者）同意；不拍未成年。
++- 展示的评论原句：能核实存在、可匿名；不要伪造/编造；不要拿别人的评论当受访者。
++- 安全：救生衣、教练、按商家规则；不为拍“冷/不会游泳”做危险动作。
++- 没有以上→停；不可用别的景区素材/AI生成顶替；不做“验证版”广告。
++
++## 6. 验证如何改（接07，只列差异）
++
++- 主对比：D2v2 的“**真实教练现场答三问**” vs **同样真实素材的“泛攻略/念稿版”**（不是AI/假景）→ 盲测看是否更能复述、更信、少广告感。
++- H-08：≥5/8 能说出“它回答的问题”而非“好美/宣传”。
++- H-09：≥4/8 能说出“哪里/水冷/怎么约”之一，并觉得是有用信息（不强制数字精确）。
++- H-10：≤2/8 首评“像广告/摆拍”；若“像地方宣传”多，需要改，不是换词。
++- **失败**：找不到真实评论/商家不确认→不拍；盲测里“更像广告/像导游背诵”→“不通过”；没有形成信任/问题回答 → 回研究。
++- 发布后若测：先看评论里是否还继续出现**可回答的真实问题**、是否有询问，不把赞当转化；账号/商家实际预约数据另记（需同意）。
++
++## 7. 现在还不能说什么
++
++- D2v2只是**从邻接真实评论+1条万宁大洲岛评论**提出的待验证概念；不代表“万宁SUP用户已说过这些”。陵水玻璃海≠万宁水域；不能借用。
++- 我们没有真实万宁商家/教练/评论同意；没拍摄；未测效果；不知道能否带来咨询/预约。
++- 没有XHS数据；没有根据‘小红书用户爱收藏’设计。
++- “评论里有人问”≠“问的人多”；默认评论之一不具代表性。
+diff --git a/experiments/EXPERIMENT-03/research/evidence_manifest.csv b/experiments/EXPERIMENT-03/research/evidence_manifest.csv
+index 3250005..5cb49aa 100644
+--- a/experiments/EXPERIMENT-03/research/evidence_manifest.csv
++++ b/experiments/EXPERIMENT-03/research/evidence_manifest.csv
+@@ -1,30 +1,36 @@
+ path,kind,bytes,sha256,in_git
+ .gitignore,tool,129,c0dd60fdc64eba9d658ebf0142b299478cd3ef8d77a512b0e74790e51582edaf,yes
+-00_EXPERIMENT_SUMMARY.md,report,10098,f067f1b2934781c09dd3b52da5d5f138eb8fe130ce3fe004045d69df92110a25,yes
++00_EXPERIMENT_SUMMARY.md,report,10825,f32209d08f2cd854a33d1ba34b97c4aa5ccf82d912739f0cd493048cadeb18c8,yes
+ 01_PLATFORM_RESEARCH.md,report,7551,ac5c7e23ff991812947902ad354526f7d767b6684974c45a88885cb302e59e1d,yes
+-02_BENCHMARK_EVIDENCE.md,report,10154,6a7be23b9b9a0280e708425e2071dc475228795f7d134cccbe3c9ee950930170,yes
+-03_USER_AND_CONTENT_ANALYSIS.md,report,12696,9c71b413772a5d06ec2b01e899e1d12f726e12f813f979e9ce76abdc10bf8a76,yes
+-04_CREATIVE_DIRECTIONS.md,report,10384,36be68831745ddee0b7b49c7dcd1c57e61b9d443108573745ff492bd67d541dd,yes
+-05_SELECTED_CONCEPT.md,report,7111,df473586e3e9b5f311a7e83487b4796fe5ed7ad3223b2395494716ff15bb8a29,yes
+-06_SCRIPT_AND_STORYBOARD.md,report,8540,93386a1d82aec5363949838791c7a40a08643878532e83107657048226ce33cc,yes
++02_BENCHMARK_EVIDENCE.md,report,10557,a2ac1c6c808475f51691dc9d26de8923dcf0aa7f22961ecd926417b45f27083a,yes
++03_USER_AND_CONTENT_ANALYSIS.md,report,13095,d69638249f5a5abc9a4e861a2fd9e7957ff302e4c3d04a6b9701076de44ec1b4,yes
++04_CREATIVE_DIRECTIONS.md,report,10706,18a8e5f62b676a5171a6a4a4b9a59ffc26ad79400c6b0e560665fee460d86fc0,yes
++05_SELECTED_CONCEPT.md,report,7464,f35376207b192c15f705fd06d5b680a246ce5a63bfefe6630ccdda8de47a1586,yes
++06_SCRIPT_AND_STORYBOARD.md,report,8758,0b10c2cc106370d3be791468de96d3d6431350d0c7040ade524b4910dfb9ed7b,yes
+ 07_VALIDATION_PLAN.md,report,7066,01d104052108a32cfa9019fc2122e88d42d3ddca6d5c5f80888750649b2b066b,yes
+-08_MAICUT_CAPABILITY_ASSESSMENT.md,report,7002,49e09e970fd7d87878424ab67f0da11dd7b1dc3d52f0c5a19057f18f36ca9877,yes
+-09_FAILURES_AND_LEARNINGS.md,report,7823,b678b65f499436879e32dc77871b06b5c23bb888b2081c896f8d3a8cf8cd7f0a,yes
++08_MAICUT_CAPABILITY_ASSESSMENT.md,report,7242,e6ccb234124bb1e20ac8f92cac2f89a67dd7a4c3e0ceec1b98681fde18a6a3a2,yes
++09_FAILURES_AND_LEARNINGS.md,report,8281,59467c48728bb5c90a09f78af042d7eddf9a296131cea00139ad8c8bcc63baa8,yes
++10_SUPPLEMENT_SAME_NICHE_DOUYIN.md,report,10888,c7c36ae214a386a8eddf0260e4925d3b285092f03412efc65c67fb0c3c8e05b8,yes
++11_SELECTED_CONCEPT_REVISION.md,report,9008,1a8d7fd78f1aedc4c8cfc78c489c24ddff5946ecbc40d34e2681e6983c1809fc,yes
+ research/README.md,doc,3091,7cfe3f59c94f278e644f18b9154c45fba639d636c7f438675e8261d2422a4992,yes
+ research/douyin_16_recheck_20261220.csv,research_data,1672,d982695124b11658238f31bd9e9ea502518d2162d239e208b7809fedd4f8b885,yes
+ research/douyin_current_16.json,raw_metadata,6331,32d92c82bb612c071b099d88b0a44f976f9b7ea3190b8060ad14fa1abe45d838,yes
+ research/douyin_current_16_ids.txt,raw_metadata,140,c6ed21486c0e4244212d29e25c7f63699675bf07193e22830fc970f4cda7a42d,yes
+ research/frames/douyin_7448976399584496933_note_page.png,local_media,611654,853a7f92397292232dd3b24c9ae803d57ad368b72e4d35e2c6814075cf221569,no (local-only)
+ research/frames/douyin_7541342875037895974_note_page.png,local_media,449809,9a894a5b3f76785311109824572c6649d2850877f3a3b7fd89af45ac4c35a48a,no (local-only)
++research/frames/douyin_7691712145872283259_sheet_1.jpg,local_media,253566,f8c64b85f2b446edfdb32df7f640fcfc39da8c6a640bdb39ffbc66933fe62c68,no (local-only)
+ research/frames/douyin_7693232955136675072_sheet_1.jpg,local_media,229316,0beedd58c5c6c9743eccc1ba3a5ade54c0406b5be21c76a3ac40037214b9b299,no (local-only)
+ research/frames/douyin_7693232955136675072_sheet_2.jpg,local_media,182718,8bc606e325e4c67a6ebc82e5d0560a7ad0c78ee4688a5520375b0b9e2143ab72,no (local-only)
+ research/frames/douyin_7693232955136675072_sheet_3.jpg,local_media,171983,488cf20830f319734cb8d4868b041d6d7f3a639a090e8576a600855ac1ae9f93,no (local-only)
+ research/frames/douyin_7693232955136675072_sheet_4.jpg,local_media,170343,ff16229f4ef269d97ffc2749ca9ac8db899977c8305fc6638213ec4ce0e4d0ad,no (local-only)
+ research/frames/douyin_7693232955136675072_sheet_5.jpg,local_media,61150,db21445a1c6c3f607a125bb0d4d93e47cddf8805bd14703302dfe82fbcfbd5e4,no (local-only)
+ research/frames/douyin_7693232955136675072_video_page.png,local_media,473888,96e02bdde757b8d36656e430d55018c583bf6b3d6ed6171edaa0fac75a938dc5,no (local-only)
++research/frames/douyin_7698569559465433250_sheet_1.jpg,local_media,610004,7f3f5ca47e71a4e64e16f46593b80ccf3e204914a6d79f0a06ba2d8fcc0f303b,no (local-only)
+ research/frames/douyin_7700199502904413478_sheet_1.jpg,local_media,692296,13ea2e24c4ee82203d748d0fc8d9cf86fa2861cfab48c0dbb1eeadb91f933ae8,no (local-only)
+ research/frames/douyin_7700199502904413478_sheet_2.jpg,local_media,674695,5ad14c74fd46d8ca85499c598836085ebe21923ee81e8ab1b10df21bb8e30d7d,no (local-only)
+ research/frames/douyin_7700199502904413478_sheet_3.jpg,local_media,202563,d0130d4b070750d405e990923d17fec4568ba8bf129713fb81673a63628cf38b,no (local-only)
++research/frames/douyin_7705437558050769321_sheet_1.jpg,local_media,251048,450c2d9f56a69459fc325c6c278223e1d543f4ec389254c92a2013b17eda3344,no (local-only)
++research/frames/douyin_7705437558050769321_video_page.png,local_media,465603,c2d0960303038f2d08b7dd1bfadcd595e89f1b27e9ef4efcd2da136f9d3d05ab,no (local-only)
+ research/frames/douyin_7706091306736536842_sheet_1.jpg,local_media,251381,7f9855f2f064d285cd86e33f0ea9f1d97bc00e10a71e1c8284a20d0af2ce7bec,no (local-only)
+ research/frames/douyin_7706091306736536842_sheet_2.jpg,local_media,180483,6dfe5a2ed8e2dc1100c9cc904e4cb70922d42402685185e447d3948589fae747,no (local-only)
+ research/frames/douyin_7706091306736536842_sheet_3.jpg,local_media,147905,95d07782a84f29ac688f4fe8398935050e9c414dcc6a5716569459fe0e523063,no (local-only)
+@@ -35,6 +41,8 @@ research/frames/douyin_7707414406179622331_sheet_2.jpg,local_media,505782,78cccd
+ research/frames/douyin_7707414406179622331_sheet_3.jpg,local_media,541563,88ba5957e931f3d1e475d0496746c81ca4160bfe2f7e8fb94d3fb75492c3645c,no (local-only)
+ research/frames/douyin_7707414406179622331_sheet_4.jpg,local_media,43101,f5e9cb7207cffd9e5f4936974c07e0edae10afab65fbab15dc3b186cb09d8a7d,no (local-only)
+ research/frames/douyin_7707414406179622331_video_page.png,local_media,351039,78f839cf2c8a202b7e50dd85506385d7ec774830beb97e2f1ba31a370f3cbea6,no (local-only)
++research/frames/douyin_7708778461191883170_sheet_1.jpg,local_media,291503,42972c53cbe2a21b325c67fb0caeaca5d83e7392561ad53821982edab9f3adfe,no (local-only)
++research/frames/douyin_7714342078620439616_sheet_1.jpg,local_media,316952,19f7eedb290c13b335606b0616fb70b83522eedee56759ac8eb9c8d9ab7e86ad,no (local-only)
+ research/frames/note_7186163778843659578_contact.jpg,local_media,187567,855f9c730890ca5ae77f8c76c3d65f642399095ca7e03d7feef582975b9d1947,no (local-only)
+ research/frames/note_7381042827653811483_contact.jpg,local_media,493278,7c1d2b5d7e0cfb03b3b18952e242d7dd43201622b921161beee10006e6b0c778,no (local-only)
+ research/frames/note_7448976399584496933_contact.jpg,local_media,461057,06ff08a482f4289796b330abd4b9a71013308ffff1e30c64bb710622917cdcbd,no (local-only)
+@@ -81,6 +89,7 @@ research/observation_notes/DV-01_电子智人.md,observation,5451,79957e57599bb8
+ research/observation_notes/DV-03_艾丽.md,observation,4735,ecfb58b703598255a3b219ff05ab949838f666d0deb627cbbddaf5bd0d2b9fe5,yes
+ research/observation_notes/DV-07_慧慧饱饱.md,observation,5147,e7f5dfd42b94208b360fa94b8234ba9431e485e87ad043bf20817662a4f909c3,yes
+ research/observation_notes/DV-08_宇宙常数.md,observation,6364,bb29a8834d52681189dd822b95487e886f217d28e410cf6a4039f2c82ff94efb,yes
++research/observation_notes/DV-09至13_同赛道五条.md,observation,9905,a7d4b34fd387d4acc20e3c21928ebd5dd389c91820a7c90af8f7ecb5eda1c2cc,yes
+ research/raw/douyin_7186163778843659578.json,raw_metadata,41526,8a09f2ca0f1168742b8930b0c8c1b84e7b87bfb04c11dd1f3995f2dfcf76c704,yes
+ research/raw/douyin_7381042827653811483.json,raw_metadata,53180,d869e43d8b9a1a13476451767dae525d1c6106e1bba232d5973f5fb15bdd31d3,yes
+ research/raw/douyin_7448976399584496933.json,raw_metadata,48930,ade4bbbcbdd8cc19ac0d408758acddbcdaf02e4a85ec3b77c5b3d1d926366e00,yes
+@@ -88,21 +97,36 @@ research/raw/douyin_7448976399584496933_note_page.txt,raw_metadata,10784,18aeb18
+ research/raw/douyin_7541342875037895974.json,raw_metadata,71361,e377bd1187f892c74d1683bf345a8934481a89353e8b17a0430c7165e49b499d,yes
+ research/raw/douyin_7541342875037895974_note_page.txt,raw_metadata,9564,71b016fe7e338772fce2ef7171797db31834e20fc89a8419d7240e6da561756d,yes
+ research/raw/douyin_7693232955136675072_video_page.txt,raw_metadata,9704,307d9190790580606db3a5dccf9176ce5af67633b01192ba1cc6ff2ae6768c5a,yes
++research/raw/douyin_7698569559465433250_video_page.txt,raw_metadata,5907,585458d025b959e2f2672ee1bdd6f71cb1ebc3b881d926f4492f3eee2368f674,yes
+ research/raw/douyin_7700199502904413478.json,raw_metadata,6677,456e3c022c7d579508b7fc3a28fa29ad0ee15b306ad1b8a4f4444d9a66b990ce,yes
+ research/raw/douyin_7700199502904413478_video_page.txt,raw_metadata,6586,b5ea1a8c979529620a5df1f3035c788cdbe5c57f99ddfcbfbfe1d71139a07173,yes
++research/raw/douyin_7705437558050769321_video_page.txt,raw_metadata,6791,33579fec961cd134070fcee76fc77abad38d0e1905aba47cf594d6e748de1177,yes
+ research/raw/douyin_7706091306736536842_video_page.txt,raw_metadata,9945,56b32fdb06bdfc64e1319cf8f9287f20f974478f330c141cba4b108fa88e5560,yes
+ research/raw/douyin_7707414406179622331_video_page.txt,raw_metadata,5041,5c28f99a60b89e6126d690de70f7d53b43a0842e0fae6b4077cdf82480fcd9ad,yes
++research/raw/douyin_7708778461191883170_video_page.txt,raw_metadata,6498,7a34dd7dba7be92526514601aebc7b13343850d799b1a854f53ccc1054aee7eb,yes
++research/raw/douyin_7714342078620439616_video_page.txt,raw_metadata,6696,ec93e84c90fec1c0bbff8089bb5ce46f6a7fd5905bf2c0eec831cea8af1402ea,yes
++research/raw/douyin_current_7691712145872283259.json,raw_metadata,7540,e8f6bef8382b5f553e6cda0f2e3ed63fc6a06e64f6cbcef41b4d906d1a43aa97,yes
+ research/raw/douyin_current_7693232955136675072.json,raw_metadata,7890,3830acfdcf9c3f0f60d3d3aa2934bf94732072fe1b5b9b997beb013b9b9ba6e4,yes
+ research/raw/douyin_current_7697174089315650843.json,raw_metadata,7163,a6d05883595fed39002813c76237601bea14ec3870764d59170d34a84dab8bdf,yes
+ research/raw/douyin_current_7697713178855116066.json,raw_metadata,8250,f3ac96f8d4e62e239db79cc7f18590b32da51ffcb31cecce5778947678c418ba,yes
++research/raw/douyin_current_7698569559465433250.json,raw_metadata,7247,a005a2c3814c62c39695051c796513d5f79c9ad25211d013bd320c962c0bcf51,yes
+ research/raw/douyin_current_7700199502904413478.json,raw_metadata,6658,0897f94f047831f3551e0c9019705bebbdd3efb8c5fed434f354aabc0a16269a,yes
+ research/raw/douyin_current_7703114074384633129.json,raw_metadata,7773,bbe94a4de6f93bc25481c9f10db4eb5c884736671f0510e01f914b093aee50a9,yes
++research/raw/douyin_current_7705437558050769321.json,raw_metadata,8354,fbea2a88fe938d80254ff37742528720ce47031a024c19211591e201af647576,yes
+ research/raw/douyin_current_7706091306736536842.json,raw_metadata,6072,3399cb54b06a84852a415aabe572cae2199b3036f6d2efdc29e95d367ac4e2fb,yes
+ research/raw/douyin_current_7707414406179622331.json,raw_metadata,6894,54973d648852e9552dd2ca3c57619937877efea86e4258ce6a85df1f405ba87f,yes
+-research/sample_registry.csv,research_data,3483,0ce84623c877d4ab8b9fbf0858fa41b28cebffd76da901aa47ed2d6bd10859ee,yes
++research/raw/douyin_current_7708778461191883170.json,raw_metadata,6752,558d3ec724d005995e84bea24770ab50da5f006e2b9143b82037022a3dfa83f8,yes
++research/raw/douyin_current_7714342078620439616.json,raw_metadata,7122,16fc945ba3c87e7fe5404ce1bf8d9ca445c324b887546af1f769e4b1fda00160,yes
++research/related_same_niche_20261220.csv,research_data,5302,a7c76a4faa4766032c497aaf4797cd677e69c69b9f51606916e06b4e23b4b74f,yes
++research/sample_registry.csv,research_data,5799,076ecd13c0d881ad2e2319e0f14cf1478c3c37c2e94d8148360b5b021b90265b,yes
+ research/tools/make_contact_sheets.py,tool,2075,331267dbdf0bbdede0d9b5cc88744c7b6a33b3b142f9fba69198a8abeb52bdcd,yes
++research/videos/douyin_7691712145872283259.mp4,local_media,6214295,08a1034afad8ea83db859794ef1b68fd8930efe35f7e3f4c664c1a53bc98a398,no (local-only)
+ research/videos/douyin_7693232955136675072.mp4,local_media,27604948,f48af9dd7d9175c5f1836e4b6c421f951b53fa9196411c8fff3043154cfc27f9,no (local-only)
++research/videos/douyin_7698569559465433250.mp4,local_media,8073616,2c39093a80f9d412f9320331e848152b4c326a035cbe3e29722a1d104f9865bf,no (local-only)
+ research/videos/douyin_7700199502904413478.mp4,local_media,13328677,75adfa2bd2214d83dd36ec254fc8924dfd9e9ca0076598126313a0b119fc9f77,no (local-only)
++research/videos/douyin_7705437558050769321.mp4,local_media,6829323,c9be7f65a6b20bbec340980eb1f531240b4021e9d5d0eb19b2030307eeb77596,no (local-only)
+ research/videos/douyin_7706091306736536842.mp4,local_media,34871236,76358a3a73e5286d6b7efe7d7f273e4d0711d4b42038ad38e9ee59c2de8f02fb,no (local-only)
+ research/videos/douyin_7707414406179622331.mp4,local_media,10089447,1dc34efe279b5fa0202187530f911f383cef3d249a06417612b2bf24faf64825,no (local-only)
++research/videos/douyin_7708778461191883170.mp4,local_media,8181157,58f2d525ab51d0c3e36892ddeec2849e7a426a146b82c34d9cf9ea31013294d8,no (local-only)
++research/videos/douyin_7714342078620439616.mp4,local_media,3393307,6dc5ac40bcfbed4b7c92ce85a601a6733617b1af3f6873108111ce23d4f895fc,no (local-only)
+ research/xhs_leads_not_samples.md,doc,4828,0d5d8d81907413983578acd4f642218c94154ba6aa9eace201c029efbef0261c,yes
+diff --git "a/experiments/EXPERIMENT-03/research/observation_notes/DV-09\350\207\26313_\345\220\214\350\265\233\351\201\223\344\272\224\346\235\241.md" "b/experiments/EXPERIMENT-03/research/observation_notes/DV-09\350\207\26313_\345\220\214\350\265\233\351\201\223\344\272\224\346\235\241.md"
+new file mode 100644
+index 0000000..0820cd0
+--- /dev/null
++++ "b/experiments/EXPERIMENT-03/research/observation_notes/DV-09\350\207\26313_\345\220\214\350\265\233\351\201\223\344\272\224\346\235\241.md"
+@@ -0,0 +1,85 @@
++# DV-09 至 DV-13 观察笔记｜同赛道 SUP 与万宁相邻体验（Round05补充）
++
++> 发现方式：Round04发布后，在抖音图文页/视频页的XHR `aweme/related` JSON 里发现同赛道推荐列表（见 `10_SUPPLEMENT_SAME_NICHE_DOUYIN.md`）。本文件是**真的看了这5支全片**之后的观察。
++> 观看：完整文件下载 + 全时间线每1.5–2秒抽帧一张接触表（全部12–15帧）；相应视频页读默认评论（缺的说明）。未逐秒播放/未听音。
++
++## DV-09｜桨板男孩：陵水黎安「冬天最美的海」（4,099赞）— 15.279s / 横 1280×720
++
++- URL：https://www.douyin.com/video/7705437558050769321 ；发布 2026-11-07 22:33；作者页粉丝1.2万/获赞18.8万；sha256 `c9be7f65a6b20bbec340980eb1f531240b4021e9d5d0eb19b2030307eeb77596`
++- 数据：赞4,099 / 评980 / 藏1,774 / 转5,293（评/赞23.9%，藏/赞43.3%，转/赞129.1%）；视频页有标题、地点搜索“陵水黎安镇”；未见口播/人物近景（画面是航拍）。
++- **画面逐段**：0–15.3s几乎单一素材：**航拍浅绿玻璃海、沙洲、水椰林、桨板和船**；镜头缓慢移动/俯拍，没有可辨认的主角、对话、教学、价格。文案“冬天最美的海，不在人潮里，在陵水黎安这片清透的玻璃海上…踩上桨板，慢慢漂进蓝色里…”
++- **视频页默认评论（真实原句）**：
++  - “石梅湾吧”（0赞，1月前·贵州）→ 作者：“不是哈”。
++  - “**这两天下水冷吗？**”（0赞，1月前·四川）→ 作者：“**不冷的**”。
++  - “之前和几个朋友去，找好久都没找到这里，白跑一趟”（0赞，1月前·海南）；
++  - “我同事说他老家在这附近，可恶，我家怎么不在这附近”（四川）等。
++- **解释**：内容供给的是“绝美海色+想象”；评论不是观众在“被技能打动”，而是**地点/水温/如何找到**的实用询问。作者用评论回复＋主页/私信接；“白跑一趟”是**观看→线下成本**的证据（仅评论自述，不可当多数）。
++- 限制：评论默认前几条非全量；未听音；视频文案写的“玻璃海”是否当日真实我们无现场核验；该账号可能靠航拍/当地资源，不可单因“航拍”复制。
++
++## DV-10｜桨板男孩：陵水「寒假躲进清静小岛」（20,635赞）— 15.167s / 横 1280×720
++
++- URL：https://www.douyin.com/video/7708778461191883170 ；发布 2026-11-16 22:37；同作者1.2万粉/18.8万获赞；sha256 `58f2d525ab51d0c3e36892ddeec2849e7a426a146b82c34d9cf9ea31013294d8`
++- 数据：赞20,635 / 评1,930 / 藏8,340 / 转30,249（评/赞9.4%，藏/赞40.4%，转/赞146.6%）；图画面是**航拍玻璃海+大量桨板/人的沙洲**，与DV-09同风格，但场景更密集、更“度假”。
++- 视频页评论：
++  - “**陵水哪里？**”（0赞，4周前·辽宁）→ 作者：“**滴你啦**”；
++  - “**可以推荐一下谢谢**”（0赞，1周前·北京）→ 作者：“**滴你啦**”；
++  - “陵水消费真的低嘛。？”（3赞，1周前·广东）；
++  - “有没有宝妈独自带娃推荐的住处啊”（0赞，2周前·黑龙江）等。
++- **解释**：与DV-09一样的“海色/宁静”审美，评论更多指向**地点、消费、住宿、推荐**。作者的回复不是公开长答，而是“滴你啦（私信）”，这是一种**平台上的直接咨询/线索导流**。仅页面可见，不可知真伪/成交；无证据说明这是算法主因。
++
++## DV-11｜桨板男孩：陵水「国庆不想挤三亚」（4,793赞）— 15.000s / 横 1280×720
++
++- URL：https://www.douyin.com/video/7691712145872283259 ；发布 2026-10-01 22:51；同作者；sha256 `08a1034afad8ea83db859794ef1b68fd8930efe35f7e3f4c664c1a53bc98a398`
++- 数据：赞4,793 / 评626 / 藏2,369 / 转6,807（评/赞13.1%，藏/赞49.4%，转/赞142.1%）。
++- 画面：与上两条同作者、同15s、同横屏航拍海岸/浅碧海/桨板；文案“国庆不想挤三亚…”。**未取该条视频页默认评论（仅元数据）**。
++- **同账号三支对照（本轮可见）**：4,099 / 4,793 / 20,635赞；同为一条航拍海岸，文案差异（冬天/国庆/寒假）不完全对应量级。**不能**用“内容形式”解释谁爆谁不爆——可能受发布时间、话题热度、推荐、账号连发、文案、初始互动等影响；没有后台数据无法分辨。
++- 备注：根据用户要求不能用其他地点的素材冒充万宁。以上是陵水的**同赛道参考**，不是万宁业务事实。
++
++## DV-12｜万宁海岛日记：万宁大洲岛「南海最后的秘境」（8,351赞）— 14.867s / 竖 720×1280
++
++- URL：https://www.douyin.com/video/7698569559465433250 ；发布 2026-10-20 10:21；粉丝2,570/获赞5.6万；sha256 `2c39093a80f9d412f9320331e848152b4c326a035cbe3e29722a1d104f9865bf`
++- 数据：赞8,351 / 评430 / 藏2,103 / 转7,697（藏/赞25.2%，转/赞92.2%）。
++- 画面：全14.9s是**青绿清透海/山岛/黄浮台/无人沙滩**的竖屏空镜，没有人物/桨板/讲解。文案“南海最后的秘境…万宁大洲岛…玻璃海”。
++- 评论：
++  - “这是万宁？！”（3赞，1月前·内蒙古）；
++  - “划大洲岛 下水点在哪啊？有知道的么”（0赞，1月前·海南）；
++  - “**怎么去呀**”（1赞，1月前·海南）→ 作者：“**要坐船过去的**”；
++  - “我在万宁明天出发到陵水…求推荐”等。
++- **解释**：同是“纯海色+目的地名”的内容；评论问“这是哪里/怎么去/下水点”。与SUP样本同构：**美色让我们看到，评论让问题出现**。大洲岛是万宁境内；但该片无 SUP，不能当“万宁 SUP用户”样本，只能当“万宁相邻体验”的参考。
++
++## DV-13｜CC🏇🏻：万宁海边骑马（59,962赞）— 20.267s / 竖 720×1280
++
++- URL：https://www.douyin.com/video/7714342078620439616 ；发布 2026-12-01 22:27；粉丝1.5万/获赞45.1万；sha256 `6dc5ac40bcfbed4b7c92ce85a601a6733617b1af3f6873108111ce23d4f895fc`
++- 数据：赞59,962 / 评4,005 / 藏5,167 / 转29,709（评/赞6.7%，藏/赞8.6%，转/赞49.6%）。
++- 画面：粉紫晚霞/海滩，白裙女子策马奔跑、回望、跨步；无讲解/无数字/无CTA；文案“如果每天都做了自己想做的事，怎么会有遗憾 #海边骑马 #三亚骑马 #三亚旅行 #海南 #万宁”。
++- 评论（默认）：
++  - “现实版叶澜依”“太飒了吧”“好帅啊”“替我自由”“太帅了”“脱缰的野马”；
++  - “勇敢的人，先享受世界…”；
++  - “刚想说这裙子太长了…然后不好意思你继续跑起来”。
++- **解释**：此处评论主力不是“地点怎么去”，而是**人物气质/自由/勇气/审美代入**。这跟SUP/大洲岛样本的“信息型询问”形成明显对比（只是观察，不能量化，受题材/账号影响）。提醒：同一平台/同一目的地，不同类型的体验内容，评论动机可以是“信息”或“身份想象”。
++
++## 本轮补充能得出/不能得出
++
++**更强支持（观察层）**
++- 同赛道/同目的地高表现中确实存在**“风景奇观+一句想去的未来”**的内容：SUP作者同账号15s横屏航拍，4,099–20,635赞；万宁大洲岛竖屏空镜8,351赞；万宁海边骑马59,962赞。
++- 这些样本的**藏/赞和转/赞极高**（SUP3条：藏/赞40–49%、转/赞129–147%；大洲岛92%转/赞；骑马50%转/赞）——和他们展示的“稀缺海色/自由体验”一致；**收藏/分享可能用于存下未来旅行或发给他人**（假设）。
++- **评论主要问地点/水温/怎么去/消费**（SUP、大洲岛）；不能把“观众被内容打动”误读为“他们知道怎么去/会买”。作者的“滴你啦/要坐船/不冷的”给出了观察到的**评论→私信/答复线索**的路径（无法测转化）。
++- 同账号三个相似SUP片的数据差异很大（4,099/4,793/20,635）——**不能以能看到的形式差别断定原因**，这反驳了“套模板就有流量”。
++
++**仍不能**
++- 不能称这些是“万宁 SUP”的代表性样本：SUP3条是陵水；大洲岛/骑马不是 SUP；每条都是高表现（无失败对照）。
++- 不能证明“航拍/玻璃海/15s”是爆款原因；同账号对照弱、无推荐/播放/完播；可能连发/热点/账号流量。
++- 不能把海水清澈/水温/消费的评论当万宁事实；不能把作者“不冷的”当普遍承诺。
++- 不能把评论区提问/私信路径等同预约/成交，不能从“评论多”推“转化高”。
++- 无 XHS；无低表现；无音频审听。
++
++**对当前选定方向的影响（重要）**
++- 原来的D1《别急着站起来》确实是一个**没人验证过的差异化假设**，但同赛道SUP样本的评论**没有**看到“我怕站不起来”的问题——我们原先从#7/#8借的“身份/问题”并不等于SUP用户实际提问。
++- 新证据更直接指向：**“这个地方到底在哪/水怎样/怎么去”**是用户看到这类风景后首先问的。
++- 因此 Round05 修订：**首选改为 D2v2《玻璃海评论区三问：在哪、水冷吗、怎么约》**（教练现场答，见 `11_SELECTED_CONCEPT_REVISION.md`）；D1保留为**第二批候选**，不再称为首选。
++
++## 文件/哈希
++
++- 5个文件的实际 sha256、字节数在 `research/evidence_manifest.csv` 与各上段；视频位于 `research/videos/`（本地，版权原因未入git）。
++- 原meta JSON：`research/raw/douyin_current_<id>.json`；页面文本：`research/raw/douyin_<id>_video_page.txt`（769171未取页面文本）；contact sheet：`research/frames/douyin_<id>_sheet_1.jpg`。
++- 20条related发现记录：`research/related_same_niche_20261220.csv`；相同XHR的原始JSON只在/tmp（未入git），但ID和链接都在table可重取。
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_7698569559465433250_video_page.txt b/experiments/EXPERIMENT-03/research/raw/douyin_7698569559465433250_video_page.txt
+new file mode 100644
+index 0000000..7db665c
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_7698569559465433250_video_page.txt
+@@ -0,0 +1,223 @@
++开启读屏标签
++读屏标签已关闭
++精选
++推荐
++AI抖音
++关注
++朋友
++我的
++直播
++放映厅
++短剧
++下载抖音精选
++2026 © 抖音
++京ICP备16016397号-3
++京公网安备11010802050006号
++电子营业执照
++信息网络传播视听节目许可证 0126733
++广播电视节目制作经营许可证 （京）字第11313号
++增值电信业务经营许可证 京B2-20170846
++网络文化经营许可证 京网文〔2025〕0181-061号
++互联网宗教信息服务许可证 京（2025）0000017
++药品医疗器械网络信息服务备案 （京）网药械信息备字（2023）第00570号
++互联网新闻信息服务许可证 11220230001
++（京）人服证字〔2026〕第0600005023号
++网络谣言曝光台
++网上有害信息举报
++违法和不良信息举报 400-140-2108 feedback@douyin.com
++算法推荐专项举报 sfjubao@bytedance.com
++体育饭圈专项举报 tyfq@bytedance.com
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++大洲岛
++搜索
++
++充钻石
++
++客户端
++
++壁纸
++
++通知
++
++消息
++
++投稿
++
++登录
++
++00:06 / 00:15
++登录后可发布弹幕
++发送
++倍速
++智能
++清屏
++连播
++你咋不说这是西宁呢
++好搞笑
++真假的？
++南海最后的秘境 大洲岛的美，胜在原始。玻璃色的海、无人的沙滩与青翠山林相遇，拼凑出独属于南海小岛的浪漫，每一眼，都是让人难忘的山海画卷。#寻找有海的地方 #旅行推荐官 #万宁 #大洲岛 #玻璃海
++8351
++430
++2103
++7697
++举报
++发布时间：2026-10-20 10:21
++全部评论
++请先登录后发表评论
++大家都在搜：
++大洲岛
++做个平常心
++...
++这是万宁？！
++1月前·内蒙古
++
++3
++
++分享
++回复
++展开5条回复
++你很特别@
++...
++划大洲岛 下水点在哪啊？有知道的么
++1月前·海南
++
++0
++
++分享
++回复
++展开2条回复
++...
++怎么去呀
++1月前·海南
++
++1
++
++分享
++回复
++万宁海岛日记
++作者
++...
++要坐船过去的
++1月前·海南
++
++1
++
++分享
++回复
++展开5条回复
++奥恩榴莲种植
++...
++青岛
++1月前·山东
++
++3
++
++分享
++回复
++展开5条回复
++冰陌
++...
++我在万宁明天出发到陵水，这之间有哪个值得去的湾或者岛啊？求推荐。
++1周前·海南
++
++0
++
++分享
++回复
++展开1条回复
++登录后即可参与互动讨论
++立即登录
++万宁海岛日记
++
++粉丝2570获赞5.6万
++
++关注
++推荐视频
++00:15
++马尔代夫，海浪海鸥，这才是真的度假 #马尔代夫 #海岛躺平指南 #怎么能不去马尔代夫呢
++1707
++途牛马尔代夫旅游Maldives
++00:10
++海南已进入最佳赏味期！陵水你美！ #海南已进入最佳赏味期 #海南 #陵水 #陵水度假
++46.3万
++半岛茶
++00:12
++这是一个外国人给再多钱都不能去的地方-西沙群岛，真正的玻璃海 #西沙群岛 #可以治愈一切的海 #进进陪你逛吃逛吃
++9957
++进进陪你游
++00:07
++11月12号 海南的夏天永不停歇.#海南把季节停在了夏天
++1.9万
++金子在哪儿
++00:15
++記錄澎湖的顏色 吉貝島 前端海的顏色是漸層
++#治愈系海景分享 #小众海岛打卡地 #海岛风光 #澎湖湾 #弯弯
++3.9万
++Ari
++00:06
++好海水是真的在汕尾 地点：汕尾红海湾后澳玻璃海
++中午过来很大几率能看到玻璃海！！
++#汕尾红海湾 #汕尾旅游 #汕尾玻璃海 #后澳玻璃海 #汕尾包车
++3157
++汕尾包车-啊林
++00:09
++坐在这里发呆心情也会愉悦 #海南万宁 #找个地方发呆 #石梅湾
++1.5万
++咸蛋黄-
++00:33
++海天一色醉游人！#无边海景泳池 #海岛度假分享 #三亚
++6948
++海南岛岛主民哥
++00:21
++出不了国，那就来湛江吧！ #湛江 #湛江旅游 #湛江旅游攻略 #硇洲岛 #南极村
++2.9万
++潮汕品质游
++00:10
++以为到了普吉岛，结果还在广西 #沙滩玻璃海 #广西北海 #涠洲岛 #涠洲岛慢生活
++6532
++涠洲分晏
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++网络谣言曝光台 ｜
++网上有害信息举报
++｜ 违法和不良信息举报：400-140-2108 feedback@douyin.com ｜ 算法推荐专项举报：sfjubao@bytedance.com | 体育饭圈专项举报：tyfq@bytedance.com
++京ICP备16016397号-3
++｜ 信息网络传播视听节目许可证 0126733
++｜ 广播电视节目制作经营许可证 （京）字第11313号
++｜ 增值电信业务经营许可证 京B2-20170846
++｜ 网络文化经营许可证 京网文〔2025〕0181-061号 ｜
++京公网安备11010802050006号
++｜ 互联网宗教信息服务许可证 京（2025）0000017 ｜
++电子营业执照
++｜（京）人服证字〔2026〕第0600005023号
++热门：抖音精选抖音音乐稻草人仿真绿雕景区户外雕塑厂家孩子写作业间隙我就给他放会儿科大讯飞新闻思辨播客，放松的同时还能学点东西，也不用特意抽时间专门学。 #科大讯飞AI学习机 #用科大思辨能力每日练2025焦作高考考点分布高考释怀2023高考语文作文题目ai母女在大屏前起舞被拍下走红一个小小的化妆好物vlog～#包持热爱 #星引力计划 #妆容分享 #妆前乳五年级语文上册《四季之美》趣味闯关动画课文解析#儿童动画 #动画 #启蒙早教 #四季#美福州仓山收车实拍 22款23年哈弗H6 1.5T两驱Max版#抖音二手车 #福州二手车 #收车实录 #哈弗H6好听爱听超爱听的歌在这 #快到2025年#感恩感谢#感恩遇到你@美人🎤 愿你一生幸福快乐！谢谢每一位支持陪伴的朋友完整版甜蜜近距离“你画我猜”。poom输了被惩罚撒娇，up说撒娇对poom来说不是惩罚是长处……#uppoom #up #poompps #泰剧职业替身荃网爆火防晒测评！一定能选出适合你的防晒#防晒 #防晒霜 #防晒测评 #硬核防晒
++登录后免费畅享高清视频
++扫码登录
++如何扫码
++
++打开「抖音APP」点击左上角
++
++扫一扫
++
++验证码登录
++密码登录
++获取验证码
++登录
++登录即代表同意用户协议和隐私政策
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_7705437558050769321_video_page.txt b/experiments/EXPERIMENT-03/research/raw/douyin_7705437558050769321_video_page.txt
+new file mode 100644
+index 0000000..df8cebf
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_7705437558050769321_video_page.txt
+@@ -0,0 +1,239 @@
++开启读屏标签
++读屏标签已关闭
++精选
++推荐
++AI抖音
++关注
++朋友
++我的
++直播
++放映厅
++短剧
++下载抖音精选
++2026 © 抖音
++京ICP备16016397号-3
++京公网安备11010802050006号
++电子营业执照
++信息网络传播视听节目许可证 0126733
++广播电视节目制作经营许可证 （京）字第11313号
++增值电信业务经营许可证 京B2-20170846
++网络文化经营许可证 京网文〔2025〕0181-061号
++互联网宗教信息服务许可证 京（2025）0000017
++药品医疗器械网络信息服务备案 （京）网药械信息备字（2023）第00570号
++互联网新闻信息服务许可证 11220230001
++（京）人服证字〔2026〕第0600005023号
++网络谣言曝光台
++网上有害信息举报
++违法和不良信息举报 400-140-2108 feedback@douyin.com
++算法推荐专项举报 sfjubao@bytedance.com
++体育饭圈专项举报 tyfq@bytedance.com
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++陵水黎安镇
++搜索
++
++充钻石
++
++客户端
++
++壁纸
++
++通知
++
++消息
++
++投稿
++
++登录
++
++00:04 / 00:15
++登录后可发布弹幕
++发送
++因浏览器限制，当前为静音
++打开声音
++倍速
++智能
++清屏
++连播
++展开
++冬天最美的海，不在人潮里，在陵水黎安这片清透的玻璃海上。踩上桨板，慢慢漂进蓝色里，看阳光洒海面，看珊瑚🪸藏在浅滩。安静、温柔、清澈，这才是寒假该有的度假感。#治愈系海景分享 #真实生活分享计划 #海岛度假日常 #海水清澈湛蓝 #玻璃海
++4099
++980
++1774
++5293
++举报
++发布时间：2026-11-07 22:33
++全部评论
++请先登录后发表评论
++大家都在搜：
++陵水黎安镇玻璃海
++旭
++...
++石梅湾吧
++1月前·贵州
++
++0
++
++分享
++回复
++桨板男孩
++作者
++...
++不是哈
++1月前·海南
++
++0
++
++分享
++回复
++海梅沙果
++...
++我同事说他老家在这附近，可恶，我家怎么不在这附近
++1月前·四川
++
++0
++
++分享
++回复
++展开1条回复
++家有风狗
++...
++前几天去了，怎么没有看到这里，我也想坐这个、可是一个没看到
++1月前·海南
++
++0
++
++分享
++回复
++小小毅。
++...
++这两天下水冷吗？
++1月前·四川
++
++0
++
++分享
++回复
++桨板男孩
++作者
++...
++不冷的
++1月前·海南
++
++0
++
++分享
++回复
++晴 天
++...
++之前和几个朋友去，找好久都没找到这里，白跑一趟
++1月前·海南
++
++0
++
++分享
++回复
++登录后即可参与互动讨论
++立即登录
++桨板男孩
++
++粉丝1.2万获赞18.8万
++
++关注
++推荐视频
++00:15
++国庆不想挤三亚！来陵水这座宝藏小岛，坐在桨板上吹温柔海风。海水通透见底，海底藏着海星、螃蟹与珊瑚🪸，治愈感拉满，这才是假期该有的样子#我的假期生活图鉴 #玻璃海水 #海南小众景点 #国庆亲子游#海边度假
++4793
++桨板男孩
++00:07
++告别三亚的热闹 我在清水湾找到另一种海南#陵水 #海南 #清水湾 #海滩
++7583
++金子在哪儿
++00:10
++海南已进入最佳赏味期！陵水你美！ #海南已进入最佳赏味期 #海南 #陵水 #陵水度假
++46.3万
++半岛茶
++00:12
++这是一个外国人给再多钱都不能去的地方-西沙群岛，真正的玻璃海 #西沙群岛 #可以治愈一切的海 #进进陪你逛吃逛吃
++9957
++进进陪你游
++00:07
++11月12号 海南的夏天永不停歇.#海南把季节停在了夏天
++1.9万
++金子在哪儿
++00:15
++寒假，我选择躲进这座清静小岛。
++有风掠过海面，有鱼穿梭水下，
++踩着桨板漂浮在玻璃海上，
++不用赶行程，只享受这份无忧无虑#海岛旅行记录 #真实生活分享计划 #治愈系海景分享 #激情桨板 #玻璃海
++2.1万
++桨板男孩
++00:06
++好海水是真的在汕尾 地点：汕尾红海湾后澳玻璃海
++中午过来很大几率能看到玻璃海！！
++#汕尾红海湾 #汕尾旅游 #汕尾玻璃海 #后澳玻璃海 #汕尾包车
++3157
++汕尾包车-啊林
++00:21
++在汕尾找到悬崖海边营地
++大树遮阴，车子可以直接开到草坪，搭起帐篷面朝蓝海。
++海风裹着海浪声，城市里所有烦恼，一瞬间都被吹走。
++#汕尾沙角尾 #海边露营 #广东小众海边 #自驾露营 #小众露营地分享...
++5699
++牛肉肠粉
++00:15
++别再挤三亚了！
++海南陵水黎安这片玻璃海，才是冬天的隐藏宝藏
++高空视角下，海水清澈得像一块蓝绿色果冻
++水面平静，桨板慢慢划过，连时间都变慢了
++人少、安静、海色通透#治愈系自然风景分享 #真实生活分享计划 #桨板 #玩海一时爽,一直玩海一直爽 #原生态海岸线
++9822
++桨板男孩
++00:10
++以为到了普吉岛，结果还在广西 #沙滩玻璃海 #广西北海 #涠洲岛 #涠洲岛慢生活
++6532
++涠洲分晏
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++网络谣言曝光台 ｜
++网上有害信息举报
++｜ 违法和不良信息举报：400-140-2108 feedback@douyin.com ｜ 算法推荐专项举报：sfjubao@bytedance.com | 体育饭圈专项举报：tyfq@bytedance.com
++京ICP备16016397号-3
++｜ 信息网络传播视听节目许可证 0126733
++｜ 广播电视节目制作经营许可证 （京）字第11313号
++｜ 增值电信业务经营许可证 京B2-20170846
++｜ 网络文化经营许可证 京网文〔2025〕0181-061号 ｜
++京公网安备11010802050006号
++｜ 互联网宗教信息服务许可证 京（2025）0000017 ｜
++电子营业执照
++｜（京）人服证字〔2026〕第0600005023号
++热门：抖音电脑版抖音音乐小狼省实江门小学部开放日来啦！ #江门 #江门学校 #江门家长 #江门学生江西大学录取分数线 一本志愿冲一冲百分之几会录取浙江省高考一分一段排名广东消防驰援广西横州灾区苏家屯科目三考场六号线，视频制作不易，觉得有用点赞加回复#关注教练学车不迷路 #逢考必过接好运 #报名学车 #科目三考试细节#幼儿园公开课 小班语言《花裤衩》活动目标： 1、感受绘本故事中花裤衩一物多用的乐趣，大胆讲述故事情节。 2、尝试在角色体验玩裤衩中，学说角色之间的对话。NPD家庭➕重男轻女家庭的女儿处境简化版本全篇#网球 #网球集锦 #明月千里共婵娟 中秋节，怎么能少的了我月的戏码？祝大家中秋快乐，阖家幸福👍🏻圣诞节晚上一定要来一个豪华套餐,灵魂麻酱麻辣牛肉水饺搭配灵魂麻辣小炸串太好吃了吃饱饱了。 #记录真实生活#韩大仙2024版除醛净化器选购指南！10款空气净化器对比评测 #家电 #空气净化器 #拆解 #评测
++登录后免费畅享高清视频
++扫码登录
++如何扫码
++
++打开「抖音APP」点击左上角
++
++扫一扫
++
++验证码登录
++密码登录
++获取验证码
++登录
++登录即代表同意用户协议和隐私政策
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_7708778461191883170_video_page.txt b/experiments/EXPERIMENT-03/research/raw/douyin_7708778461191883170_video_page.txt
+new file mode 100644
+index 0000000..7ab085a
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_7708778461191883170_video_page.txt
+@@ -0,0 +1,244 @@
++开启读屏标签
++读屏标签已关闭
++精选
++推荐
++AI抖音
++关注
++朋友
++我的
++直播
++放映厅
++短剧
++下载抖音精选
++2026 © 抖音
++京ICP备16016397号-3
++京公网安备11010802050006号
++电子营业执照
++信息网络传播视听节目许可证 0126733
++广播电视节目制作经营许可证 （京）字第11313号
++增值电信业务经营许可证 京B2-20170846
++网络文化经营许可证 京网文〔2025〕0181-061号
++互联网宗教信息服务许可证 京（2025）0000017
++药品医疗器械网络信息服务备案 （京）网药械信息备字（2023）第00570号
++互联网新闻信息服务许可证 11220230001
++（京）人服证字〔2026〕第0600005023号
++网络谣言曝光台
++网上有害信息举报
++违法和不良信息举报 400-140-2108 feedback@douyin.com
++算法推荐专项举报 sfjubao@bytedance.com
++体育饭圈专项举报 tyfq@bytedance.com
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++陵水黎安镇
++搜索
++
++充钻石
++
++客户端
++
++壁纸
++
++通知
++
++消息
++
++投稿
++
++登录
++
++00:04 / 00:15
++登录后可发布弹幕
++发送
++因浏览器限制，当前为静音
++打开声音
++倍速
++智能
++清屏
++连播
++寒假，我选择躲进这座清静小岛。有风掠过海面，有鱼穿梭水下，踩着桨板漂浮在玻璃海上，不用赶行程，只享受这份无忧无虑#海岛旅行记录 #真实生活分享计划 #治愈系海景分享 #激情桨板 #玻璃海
++2.1万
++1930
++8340
++3.0万
++举报
++发布时间：2026-11-16 22:37
++全部评论
++请先登录后发表评论
++大家都在搜：
++陵水黎安镇
++105208642
++...
++计划去陵水定居，已经开始行动了
++4周前·山东
++
++10
++
++分享
++回复
++桨板男孩
++作者
++...
++欢迎
++4周前·海南
++
++2
++
++分享
++回复
++展开9条回复
++关我什么事
++...
++陵水消费真的低嘛。？
++1周前·广东
++
++3
++
++分享
++回复
++展开3条回复
++西雅
++...
++陵水哪里？
++4周前·辽宁
++
++0
++
++分享
++回复
++桨板男孩
++作者
++...
++滴你啦
++3周前·海南
++
++0
++
++分享
++回复
++暴君xuę
++...
++可以推荐一下谢谢
++1周前·北京
++
++0
++
++分享
++回复
++桨板男孩
++作者
++...
++滴你啦
++1周前·海南
++
++0
++
++分享
++回复
++想种一棵葡萄树
++...
++有没有宝妈独自带娃推荐的住处啊
++2周前·黑龙江
++
++0
++
++分享
++回复
++展开4条回复
++登录后即可参与互动讨论
++立即登录
++桨板男孩
++
++粉丝1.2万获赞18.8万
++
++关注
++推荐视频
++00:15
++马尔代夫，海浪海鸥，这才是真的度假 #马尔代夫 #海岛躺平指南 #怎么能不去马尔代夫呢
++1707
++途牛马尔代夫旅游Maldives
++00:07
++告别三亚的热闹 我在清水湾找到另一种海南#陵水 #海南 #清水湾 #海滩
++7583
++金子在哪儿
++00:12
++这是一个外国人给再多钱都不能去的地方-西沙群岛，真正的玻璃海 #西沙群岛 #可以治愈一切的海 #进进陪你逛吃逛吃
++9957
++进进陪你游
++00:15
++国庆不想挤三亚！来陵水这座宝藏小岛，坐在桨板上吹温柔海风。海水通透见底，海底藏着海星、螃蟹与珊瑚🪸，治愈感拉满，这才是假期该有的样子#我的假期生活图鉴 #玻璃海水 #海南小众景点 #国庆亲子游#海边度假
++4793
++桨板男孩
++00:10
++海南已进入最佳赏味期！陵水你美！ #海南已进入最佳赏味期 #海南 #陵水 #陵水度假
++46.3万
++半岛茶
++00:12
++《南极冰墙》如果不是亲眼所见，再神奇也只是传说！
++身临其下真正感受它的神秘和震撼！仿佛来到了世界的尽头！#南极洲 #冰川 #旅行大玩家 #南极 #大疆pocket4P
++78.0万
++Alianz
++00:07
++11月12号 海南的夏天永不停歇.#海南把季节停在了夏天
++1.9万
++金子在哪儿
++00:14
++这才是冬天该看的海！蒂芙尼蓝太治愈了～马尔代夫图杜岛7ooo双人5天4晚
++#图杜岛 #马尔代夫居民岛 #马尔代夫选岛 #马尔代夫自由行 #马尔代夫图杜岛
++4269
++大乔在马尔代夫
++00:21
++在汕尾找到悬崖海边营地
++大树遮阴，车子可以直接开到草坪，搭起帐篷面朝蓝海。
++海风裹着海浪声，城市里所有烦恼，一瞬间都被吹走。
++#汕尾沙角尾 #海边露营 #广东小众海边 #自驾露营 #小众露营地分享...
++5699
++牛肉肠粉
++00:15
++記錄澎湖的顏色 吉貝島 前端海的顏色是漸層
++#治愈系海景分享 #小众海岛打卡地 #海岛风光 #澎湖湾 #弯弯
++3.9万
++Ari
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++网络谣言曝光台 ｜
++网上有害信息举报
++｜ 违法和不良信息举报：400-140-2108 feedback@douyin.com ｜ 算法推荐专项举报：sfjubao@bytedance.com | 体育饭圈专项举报：tyfq@bytedance.com
++京ICP备16016397号-3
++｜ 信息网络传播视听节目许可证 0126733
++｜ 广播电视节目制作经营许可证 （京）字第11313号
++｜ 增值电信业务经营许可证 京B2-20170846
++｜ 网络文化经营许可证 京网文〔2025〕0181-061号 ｜
++京公网安备11010802050006号
++｜ 互联网宗教信息服务许可证 京（2025）0000017 ｜
++电子营业执照
++｜（京）人服证字〔2026〕第0600005023号
++热门：抖音网页版入口抖音游戏遇见优品英语差到死先补什么，别信什么技巧，最笨的方法反而更高效 #英语学习 #英语 #初中英语 #高中数学 #学习方法春考复读有用吗2025年湖南对口高考数学莘县高考清华北大全村老人已读乱回火了春运返乡高峰还剩四五天，顺风车长途和短途到底哪个更有性价比？#顺风车经验分享 #网约车 #哈啰出行 #滴滴车主 #顺风车【老高与小茉】看似普通却充满神秘的光，光的神秘面纱！#老高与小茉 #知识科普 #老高与小茉视频 #光#护手霜#身体乳 雪花膏满满的回忆，还是那个香味#持久留香！#滋润保湿全国高校数量最多的省份竟然是河南？疯狂建大专的背后，河南人是怎么想的？#高考#楠哥有才气#商业 #财经 #商业思维#我国规划撞击一颗小行星 电磁炮撞小行星是否靠谱#蒋院长讲航天 #小行星防御系统 #中国航天 #航天知识局 @航天知识局 @蒋院长讲航天听书版守了一下午，就这一个货！#真实户外 #户外打甲鱼 #打甲鱼技巧 #路亚雷强黑鱼打黑
++登录后免费畅享高清视频
++扫码登录
++如何扫码
++
++打开「抖音APP」点击左上角
++
++扫一扫
++
++验证码登录
++密码登录
++获取验证码
++登录
++登录即代表同意用户协议和隐私政策
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_7714342078620439616_video_page.txt b/experiments/EXPERIMENT-03/research/raw/douyin_7714342078620439616_video_page.txt
+new file mode 100644
+index 0000000..1faa0a4
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_7714342078620439616_video_page.txt
+@@ -0,0 +1,213 @@
++开启读屏标签
++读屏标签已关闭
++精选
++推荐
++AI抖音
++关注
++朋友
++我的
++直播
++放映厅
++短剧
++下载抖音精选
++2026 © 抖音
++京ICP备16016397号-3
++京公网安备11010802050006号
++电子营业执照
++信息网络传播视听节目许可证 0126733
++广播电视节目制作经营许可证 （京）字第11313号
++增值电信业务经营许可证 京B2-20170846
++网络文化经营许可证 京网文〔2025〕0181-061号
++互联网宗教信息服务许可证 京（2025）0000017
++药品医疗器械网络信息服务备案 （京）网药械信息备字（2023）第00570号
++互联网新闻信息服务许可证 11220230001
++（京）人服证字〔2026〕第0600005023号
++网络谣言曝光台
++网上有害信息举报
++违法和不良信息举报 400-140-2108 feedback@douyin.com
++算法推荐专项举报 sfjubao@bytedance.com
++体育饭圈专项举报 tyfq@bytedance.com
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++骑马三亚
++搜索
++
++充钻石
++
++客户端
++
++壁纸
++
++通知
++
++消息
++
++投稿
++
++登录
++
++00:05 / 00:20
++登录后可发布弹幕
++发送
++倍速
++智能
++清屏
++连播
++现实版叶澜依
++太飒了吧
++好帅啊
++虞姬骑乌骓啊
++15
++替我自由
++太帅了
++这是真帅啊
++脱缰的野马
++如果每天都做了自己想做的事，怎么会有遗憾 #海边骑马 #三亚骑马 #三亚旅行 #海南 #万宁
++6.0万
++4005
++5167
++3.0万
++举报
++发布时间：2026-12-01 22:27
++全部评论
++请先登录后发表评论
++大家都在搜：
++骑马超燃视频
++栀欧.特恩
++...
++不好意思，黑靴子，我还以为腿是断的
++2周前·福建
++
++1
++
++分享
++回复
++七零后的男人
++...
++我这样驰骋在沙滩的时候，会兴奋的脱衣服，太兴奋了
++6天前·吉林
++
++0
++
++分享
++回复
++余生 劉娇
++...
++佩服，勇敢的人，先享受世界像我们去找个工作都唯唯诺诺的，的太失败
++2周前·广东
++
++1
++
++分享
++回复
++Reiko（东京）
++...
++刚想说这裙子太长了马匹会….. 然后不好意思你继续跑起来
++2周前·广西
++
++2
++
++分享
++回复
++贝贝险连锁
++...
++亲身经历在这内蒙古最难忘的就是骑马，刚好那天有其他事不能跟着团，然后只有我们四个人，两个师傅带着我们，我胆子是特别小的那一种，还有恐高上马鞍的那一下，我用这40年来最卑微的口吻，马师傅求救，我说可不可以一起？他摇摇头，那一刻我就知道我谁都靠不住了，只能靠自己，当我自己能驾驭的时候，哇塞，一望无际，骑着马好爽哦，一生难忘，在一望无际的地方，骑马那种感觉真的是好爽好爽
++1周前·广东
++
++3
++
++分享
++回复
++登录后即可参与互动讨论
++立即登录
++CC
++
++粉丝1.5万获赞45.1万
++
++关注
++推荐视频
++00:07
++告别三亚的热闹 我在清水湾找到另一种海南#陵水 #海南 #清水湾 #海滩
++7583
++金子在哪儿
++00:24
++让我们红尘作伴，活得潇潇洒洒 #策马奔腾 #海边骑马 #海骑 #厦门旅游 #厦门
++5908
++马背莹(海骑，骑射，马术教学)
++00:12
++年轻不冲动一次 老了后悔一生#赛里木湖#骑马教学#海骑
++1.9万
++开心小miu（野骑教学）
++00:11
++“一想到人会死 那其实怎么活都行” #骑马 #自由 #海边骑马自由
++10.9万
++琪儿
++00:15
++当卸掉枷锁 剩下的只有自由#骑马#海边骑马#马背上自由的风
++4.9万
++𝙝𝙤𝙧𝙨𝙚
++00:19
++为了这条海边策马崩腾，我彻底放开自我. @寻一。（万宁短片.骑马）
++#海边骑马 #万宁 #万宁骑马 #威海骑马 #威海
++9670
++寻一. 《威海破碎短片-骑马》
++00:07
++11月12号 海南的夏天永不停歇.#海南把季节停在了夏天
++1.9万
++金子在哪儿
++00:10
++海南已进入最佳赏味期！陵水你美！ #海南已进入最佳赏味期 #海南 #陵水 #陵水度假
++46.3万
++半岛茶
++00:12
++只有懦夫才会找借口 勇敢的人优先享受世界！#赛里木湖#骑马教学 #疆骑摄影
++8.1万
++开心小miu（野骑教学）
++00:13
++我不需要完美，我只需要真实和勇敢#海边骑马自由 #三亚海边骑马
++14.3万
++悠乐美
++广告投放
++用户服务协议
++隐私政策
++账号找回
++联系我们
++加入我们
++友情链接
++站点地图
++下载抖音
++抖音电商
++网络谣言曝光台 ｜
++网上有害信息举报
++｜ 违法和不良信息举报：400-140-2108 feedback@douyin.com ｜ 算法推荐专项举报：sfjubao@bytedance.com | 体育饭圈专项举报：tyfq@bytedance.com
++京ICP备16016397号-3
++｜ 信息网络传播视听节目许可证 0126733
++｜ 广播电视节目制作经营许可证 （京）字第11313号
++｜ 增值电信业务经营许可证 京B2-20170846
++｜ 网络文化经营许可证 京网文〔2025〕0181-061号 ｜
++京公网安备11010802050006号
++｜ 互联网宗教信息服务许可证 京（2025）0000017 ｜
++电子营业执照
++｜（京）人服证字〔2026〕第0600005023号
++热门：抖音网页版入口抖音网页版广东朗仁律师事务所株洲消防设施操作员培训机构推荐 📌 基本门槛 高中毕业（或同等学力）；年满18周岁；色觉、视觉、听觉正常，四肢健全，具备相应观察判断与应急应变能力。 📌 初级工（五级） 满足其一即可：年满18周岁拟从事本职业或相关职业；年满18周岁已从事本职业或相关职业。 📌 中级工（四级） 满足其一：累计从事本职业或相关职业满5年；取得初级证书后累计工作满3年；取得相关专业技工院校或中等及以上职业院校、专科及以上高校毕业证书（含在读应届生）。 #消防设施操作员 #消防设施操作员培训 #中级消防设施操作员 #消控证 #考南昌工业学院录取分数线保定学院 录取通知书固始三中高考考点日军侵华亲历者仍在等待日本道歉天气实在太热了差点中暑，幸好找到一栋自带阳台的废弃楼避暑露营认识双管正激开关电源 #电子爱好者 #电源 #修电脑第八十集｜ 历时二十四天，终于把大门门楼做好了，两次进医院，也还是坚持下来了，看到最终效果，摔一跤都值了，也让大家久等了。#旧房改造#我的乡村生活 #乡村生活家#中式门楼 #纪录真实生活这件黄翡财神吊坠，真的太好看了 #玉石魅力 #玉文化 #吊坠挂件 #玉雕设计 #珠宝首饰周鹏 又名萨顶顶《咚巴拉》 人美歌甜当年红遍大街小巷的歌曲，放到现在依然那么经典好听 ... #经典怀旧歌曲 #萨顶顶 #咚巴拉
++登录后免费畅享高清视频
++扫码登录
++如何扫码
++
++打开「抖音APP」点击左上角
++
++扫一扫
++
++验证码登录
++密码登录
++获取验证码
++登录
++登录即代表同意用户协议和隐私政策
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_current_7691712145872283259.json b/experiments/EXPERIMENT-03/research/raw/douyin_current_7691712145872283259.json
+new file mode 100644
+index 0000000..f02870d
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_current_7691712145872283259.json
+@@ -0,0 +1 @@
++{"fetched_at": "2026-12-20T19:54:37+0800", "source_url": "https://www.iesdouyin.com/share/video/7691712145872283259/", "item": {"aweme_id": "7691712145872283259", "desc": "国庆不想挤三亚！来陵水这座宝藏小岛🏝️，坐在桨板上吹温柔海风。海水通透见底，海底藏着海星、螃蟹与珊瑚🪸，治愈感拉满，这才是假期该有的样子🌊#我的假期生活图鉴 #玻璃海水 #海南小众景点 #国庆亲子游#海边度假", "create_time": 1790866290, "author": {"short_id": "98652724646", "nickname": "桨板男孩", "signature": "🌊陵水本地桨板\n🐶带修勾解锁海边快乐日常\n📸分享桨板玩法 \n💬约玩/路线攻略，看✨（置顶）或（丝我）", "avatar_thumb": {"uri": "100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF", "url_list": ["https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062"], "width": 720, "height": 720}, "avatar_medium": {"uri": "100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF", "url_list": ["https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062"], "width": 720, "height": 720}, "follow_status": 0, "aweme_count": 137, "following_count": 0, "favoriting_count": 0, "unique_id": "98652724646", "mplatform_followers_count": 0, "followers_detail": null, "platform_sync_info": null, "geofencing": null, "policy_version": null, "sec_uid": "MS4wLjABAAAAyMbx9uFsWH1V-L26mQUQfIb2_aS6lKj64L_FkK4x4KBAohfxSDIQwpv2S1AgDU1X", "type_label": null, "card_entries": null, "mix_info": null}, "music": {"mid": "7670452611783510025", "title": "甜甜的日常（治愈系纯音乐）一何金水", "author": "何金水", "cover_hd": {"uri": "tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu", "url_list": ["https://p26.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg", "https://p11.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg"], "width": 720, "height": 720}, "cover_large": {"uri": "tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu", "url_list": ["https://p26.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg", "https://p11.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg"], "width": 720, "height": 720}, "cover_medium": {"uri": "tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu", "url_list": ["https://p26.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg", "https://p11.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg"], "width": 720, "height": 720}, "cover_thumb": {"uri": "tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu", "url_list": ["https://p26.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg", "https://p11.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/oQfOBP7aWiMhE2XihA1QiAxxEusKBAMQBAgARu.jpeg"], "width": 720, "height": 720}, "duration": 167, "position": null, "status": 1}, "cha_list": null, "video": {"play_addr": {"uri": "v2800fgi0000dav73lfog65gqukppe6g", "url_list": ["https://aweme.snssdk.com/aweme/v1/playwm/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v2800fgi0000dav73lfog65gqukppe6g"]}, "cover": {"uri": "tos-cn-p-0015c000-ce/oc3AEvVo9QAnccQ15IcHefFEawEhrBD9qIM9RF", "url_list": ["https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015c000-ce/oc3AEvVo9QAnccQ15IcHefFEawEhrBD9qIM9RF~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=wUlKMRWYcXiudx6e4absSm%2BcZOc%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195436C7CF6627C6D0F467EF9F", "https://p11-sign.douyinpic.com/tos-cn-p-0015c000-ce/oc3AEvVo9QAnccQ15IcHefFEawEhrBD9qIM9RF~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=NBhHCjrdjEzyuVcEN2UhGaBmS1M%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195436C7CF6627C6D0F467EF9F", "https://p26-sign.douyinpic.com/tos-cn-p-0015c000-ce/oc3AEvVo9QAnccQ15IcHefFEawEhrBD9qIM9RF~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=b%2BqE%2FTFdmwAzLpvgaNidAdNsxVY%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195436C7CF6627C6D0F467EF9F", "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015c000-ce/oc3AEvVo9QAnccQ15IcHefFEawEhrBD9qIM9RF~tplv-dy-resize-walign-adapt-aq:720:q75.jpeg?lk3s=138a59ce&x-expires=1798974000&x-signature=9OPolmC15Z%2BiNUpWXlQF6cXPauw%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195436C7CF6627C6D0F467EF9F"], "width": 720, "height": 405}, "height": 1080, "width": 1920, "bit_rate": null, "duration": 15001, "big_thumbs": null}, "statistics": {"aweme_id": "7691712145872283259", "comment_count": 626, "digg_count": 4793, "play_count": 0, "share_count": 6807, "collect_count": 2369}, "text_extra": [{"start": 72, "end": 81, "type": 1, "hashtag_name": "我的假期生活图鉴", "hashtag_id": 7690162054898387000}, {"start": 82, "end": 87, "type": 1, "hashtag_name": "玻璃海水", "hashtag_id": 1625432547203080}, {"start": 88, "end": 95, "type": 1, "hashtag_name": "海南小众景点", "hashtag_id": 1659576631572494}, {"start": 96, "end": 102, "type": 1, "hashtag_name": "国庆亲子游", "hashtag_id": 1613213820854276}], "video_labels": null, "aweme_type": 4, "image_infos": null, "risk_infos": {"warn": true, "type": 3, "content": "该行为存在风险，请勿轻易模仿", "reflow_unplayable": 0}, "comment_list": null, "geofencing": null, "video_text": null, "label_top_text": null, "promotions": null, "long_video": null, "anchor_info": {"id": "6601184024129964036", "name": "", "type": 2}, "images": null, "group_id_str": "7691712145872283259", "aweme_poi_info": {"icon": {"uri": "33a2200013bb98733b01e", "url_list": ["https://p11-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=83QQbJ3rbdTt6JrzAZ%2BkceMWlM0%3D&from=2788469086", "https://p26-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=dqLBl1%2FPLaGCCnkPZK7e8jb%2FJOQ%3D&from=2788469086", "https://p5-ex-gddgtc-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=1orrSQXF0ylB8dMPKQW9BSfAbL0%3D&from=2788469086"]}, "poi_name": "黎安镇", "type_name": "陵水", "tag": "点击了解视频中的地点"}, "chapter_list": null, "interaction_stickers": null, "img_bitrate": null, "chapter_bar_color": null, "common_labels": null}, "play_url": "https://aweme.snssdk.com/aweme/v1/play/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v2800fgi0000dav73lfog65gqukppe6g"}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_current_7698569559465433250.json b/experiments/EXPERIMENT-03/research/raw/douyin_current_7698569559465433250.json
+new file mode 100644
+index 0000000..84c8fc5
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_current_7698569559465433250.json
+@@ -0,0 +1 @@
++{"fetched_at": "2026-12-20T19:53:52+0800", "source_url": "https://www.iesdouyin.com/share/video/7698569559465433250/", "item": {"aweme_id": "7698569559465433250", "desc": "南海最后的秘境🏝️ 大洲岛的美，胜在原始。玻璃色的海、无人的沙滩与青翠山林相遇，拼凑出独属于南海小岛的浪漫，每一眼，都是让人难忘的山海画卷。\n#寻找有海的地方 #旅行推荐官 #万宁 #大洲岛 #玻璃海", "create_time": 1792462906, "author": {"short_id": "1470549875", "nickname": "万宁海岛日记", "signature": "大自然🍃的搬运工", "avatar_thumb": {"uri": "100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf", "url_list": ["https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf.jpeg?from=327834062", "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf.jpeg?from=327834062"], "width": 720, "height": 720}, "avatar_medium": {"uri": "100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf", "url_list": ["https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf.jpeg?from=327834062", "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_28496a7bdef2132a6f1324a75a6e22bf.jpeg?from=327834062"], "width": 720, "height": 720}, "follow_status": 0, "aweme_count": 179, "following_count": 0, "favoriting_count": 0, "unique_id": "ZOE60009", "mplatform_followers_count": 0, "followers_detail": null, "platform_sync_info": null, "geofencing": null, "policy_version": null, "sec_uid": "MS4wLjABAAAA-CsnUc459JUxvp5gEkNtkyKTDWkkhr8da86Z-ZnrF4g", "type_label": null, "card_entries": null, "mix_info": null}, "music": {"mid": "7555187531505567784", "title": "Sea（治愈系）一AYLIS", "author": "AYLIS", "cover_hd": {"uri": "tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6", "url_list": ["https://p26.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg", "https://p11.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg"], "width": 720, "height": 720}, "cover_large": {"uri": "tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6", "url_list": ["https://p26.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg", "https://p11.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg"], "width": 720, "height": 720}, "cover_medium": {"uri": "tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6", "url_list": ["https://p26.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg", "https://p11.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg"], "width": 720, "height": 720}, "cover_thumb": {"uri": "tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6", "url_list": ["https://p26.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg", "https://p11.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/oo1N0DZiLIKQarpAmLAunhRAEwb4ZEWqABPi6.jpeg"], "width": 720, "height": 720}, "duration": 146, "position": null, "status": 1}, "cha_list": null, "video": {"play_addr": {"uri": "v0200fg10000dbbd00vog65lb251p9mg", "url_list": ["https://aweme.snssdk.com/aweme/v1/playwm/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v0200fg10000dbbd00vog65lb251p9mg"]}, "cover": {"uri": "tos-cn-p-0015/oMWIgaBIpI1piTcgkCfBeWBTD1pn02AoAiAtvE", "url_list": ["https://p26-sign.douyinpic.com/tos-cn-p-0015/oMWIgaBIpI1piTcgkCfBeWBTD1pn02AoAiAtvE~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=apusuqSZq9aDjcgpRDBuOLtApdM%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195351E9CEE7EF65A54C591795", "https://p3-sign.douyinpic.com/tos-cn-p-0015/oMWIgaBIpI1piTcgkCfBeWBTD1pn02AoAiAtvE~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=o3W%2FlBEREJhyBsnuVue2ou1v4Lg%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195351E9CEE7EF65A54C591795", "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015/oMWIgaBIpI1piTcgkCfBeWBTD1pn02AoAiAtvE~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=3z%2FKxbkFW5x%2Bl4MRU%2FUnT76TWks%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195351E9CEE7EF65A54C591795", "https://p26-sign.douyinpic.com/tos-cn-p-0015/oMWIgaBIpI1piTcgkCfBeWBTD1pn02AoAiAtvE~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&x-expires=1798974000&x-signature=Ngs7xOlMgZbSq351tv7L2MsL5ks%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195351E9CEE7EF65A54C591795"], "width": 540, "height": 960}, "height": 3378, "width": 1900, "bit_rate": null, "duration": 14867, "big_thumbs": null}, "statistics": {"aweme_id": "7698569559465433250", "comment_count": 430, "digg_count": 8351, "play_count": 0, "share_count": 7697, "collect_count": 2103}, "text_extra": [{"start": 72, "end": 80, "type": 1, "hashtag_name": "寻找有海的地方", "hashtag_id": 7529857089750239000}, {"start": 81, "end": 87, "type": 1, "hashtag_name": "旅行推荐官", "hashtag_id": 1666634254425100}, {"start": 88, "end": 91, "type": 1, "hashtag_name": "万宁", "hashtag_id": 1606070750203912}, {"start": 92, "end": 96, "type": 1, "hashtag_name": "大洲岛", "hashtag_id": 1611410858300435}, {"start": 97, "end": 101, "type": 1, "hashtag_name": "玻璃海", "hashtag_id": 1592738357279747}], "video_labels": null, "aweme_type": 4, "image_infos": null, "risk_infos": {"warn": false, "type": 0, "content": "", "reflow_unplayable": 0}, "comment_list": null, "geofencing": null, "video_text": null, "label_top_text": null, "promotions": null, "long_video": null, "anchor_info": {"id": "6841702655039916047", "name": "", "type": 2}, "images": null, "group_id_str": "7698569559465433250", "aweme_poi_info": {"icon": {"uri": "33a2200013bb98733b01e", "url_list": ["https://p5-ex-gddgtc-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=1orrSQXF0ylB8dMPKQW9BSfAbL0%3D&from=2788469086", "https://p26-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=dqLBl1%2FPLaGCCnkPZK7e8jb%2FJOQ%3D&from=2788469086", "https://p3-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=HZ7toP9kLC1k4mFIabJd4ICI%2BlQ%3D&from=2788469086"]}, "poi_name": "新群湾", "type_name": "万宁市", "tag": "点击了解视频中的地点"}, "chapter_list": null, "interaction_stickers": null, "img_bitrate": null, "chapter_bar_color": null, "common_labels": null}, "play_url": "https://aweme.snssdk.com/aweme/v1/play/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v0200fg10000dbbd00vog65lb251p9mg"}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_current_7705437558050769321.json b/experiments/EXPERIMENT-03/research/raw/douyin_current_7705437558050769321.json
+new file mode 100644
+index 0000000..d58ad13
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_current_7705437558050769321.json
+@@ -0,0 +1 @@
++{"fetched_at": "2026-12-20T19:53:47+0800", "source_url": "https://www.iesdouyin.com/share/video/7705437558050769321/", "item": {"aweme_id": "7705437558050769321", "desc": "冬天最美的海，不在人潮里，\n在陵水黎安这片清透的玻璃海🌊上。\n踩上桨板，慢慢漂进蓝色里，\n看阳光洒海面，看珊瑚🪸藏在浅滩。\n安静、温柔🥰、清澈，\n这才是寒假该有的度假感。#治愈系海景分享 #真实生活分享计划 #海岛度假日常 #海水清澈湛蓝 #玻璃海", "create_time": 1794061986, "author": {"short_id": "98652724646", "nickname": "桨板男孩", "signature": "🌊陵水本地桨板\n🐶带修勾解锁海边快乐日常\n📸分享桨板玩法 \n💬约玩/路线攻略，看✨（置顶）或（丝我）", "avatar_thumb": {"uri": "100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF", "url_list": ["https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062"], "width": 720, "height": 720}, "avatar_medium": {"uri": "100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF", "url_list": ["https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062"], "width": 720, "height": 720}, "follow_status": 0, "aweme_count": 137, "following_count": 0, "favoriting_count": 0, "unique_id": "98652724646", "mplatform_followers_count": 0, "followers_detail": null, "platform_sync_info": null, "geofencing": null, "policy_version": null, "sec_uid": "MS4wLjABAAAAyMbx9uFsWH1V-L26mQUQfIb2_aS6lKj64L_FkK4x4KBAohfxSDIQwpv2S1AgDU1X", "type_label": null, "card_entries": null, "mix_info": null}, "music": {"mid": "7704960497889823529", "title": "@咕咕唧唧嘎创作的原声一咕咕唧唧嘎", "author": "咕咕唧唧嘎", "cover_hd": {"uri": "1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2", "url_list": ["https://p11.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062"], "width": 720, "height": 720}, "cover_large": {"uri": "1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2", "url_list": ["https://p11.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062"], "width": 720, "height": 720}, "cover_medium": {"uri": "720x720/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2", "url_list": ["https://p11.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2.jpeg?from=327834062"], "width": 720, "height": 720}, "cover_thumb": {"uri": "168x168/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2", "url_list": ["https://p11.douyinpic.com/img/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2~c5_168x168.jpeg?from=327834062", "https://p3.douyinpic.com/img/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2~c5_168x168.jpeg?from=327834062", "https://p26.douyinpic.com/img/aweme-avatar/tos-cn-i-0813_b1b64b7eb9704db78e889deaa95fc6b2~c5_168x168.jpeg?from=327834062"], "width": 720, "height": 720}, "duration": 86, "position": null, "status": 1}, "cha_list": null, "video": {"play_addr": {"uri": "v2700fgi0000dbnjbrnog65ukkbpv11g", "url_list": ["https://aweme.snssdk.com/aweme/v1/playwm/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v2700fgi0000dbnjbrnog65ukkbpv11g"]}, "cover": {"uri": "tos-cn-i-0813c000-ce/oMnDoALAEDqAIqFwqBxAsNzfDae9CgA7vEE8DF", "url_list": ["https://p26-sign.douyinpic.com/tos-cn-i-0813c000-ce/oMnDoALAEDqAIqFwqBxAsNzfDae9CgA7vEE8DF~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=x48T35dDSyhIRYd5UEjXFh7oeLA%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195346BA4C0C7E0E65B63AACF0", "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813c000-ce/oMnDoALAEDqAIqFwqBxAsNzfDae9CgA7vEE8DF~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=BJtYXQ4wjtDc1LyWSO%2B%2F07n9pXo%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195346BA4C0C7E0E65B63AACF0", "https://p11-sign.douyinpic.com/tos-cn-i-0813c000-ce/oMnDoALAEDqAIqFwqBxAsNzfDae9CgA7vEE8DF~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=i%2FFuAVl9VZcyWJWUxwak4wzhaR8%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195346BA4C0C7E0E65B63AACF0", "https://p26-sign.douyinpic.com/tos-cn-i-0813c000-ce/oMnDoALAEDqAIqFwqBxAsNzfDae9CgA7vEE8DF~tplv-dy-resize-walign-adapt-aq:720:q75.jpeg?lk3s=138a59ce&x-expires=1798974000&x-signature=nKi7KCe3oquMf0OHCYpMKvCK%2FlY%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195346BA4C0C7E0E65B63AACF0"], "width": 720, "height": 540}, "height": 1080, "width": 1920, "bit_rate": null, "duration": 15279, "big_thumbs": null}, "statistics": {"aweme_id": "7705437558050769321", "comment_count": 980, "digg_count": 4099, "play_count": 0, "share_count": 5293, "collect_count": 1774}, "text_extra": [{"start": 88, "end": 96, "type": 1, "hashtag_name": "治愈系海景分享", "hashtag_id": 7412097241797626000}, {"start": 97, "end": 106, "type": 1, "hashtag_name": "真实生活分享计划", "hashtag_id": 7512672201834547000}, {"start": 107, "end": 114, "type": 1, "hashtag_name": "海岛度假日常", "hashtag_id": 7381322259622791000}, {"start": 115, "end": 122, "type": 1, "hashtag_name": "海水清澈湛蓝", "hashtag_id": 1663766975860748}, {"start": 123, "end": 127, "type": 1, "hashtag_name": "玻璃海", "hashtag_id": 1592738357279747}], "video_labels": null, "aweme_type": 4, "image_infos": null, "risk_infos": {"warn": false, "type": 0, "content": "", "reflow_unplayable": 0}, "comment_list": null, "geofencing": null, "video_text": null, "label_top_text": null, "promotions": null, "long_video": null, "anchor_info": {"id": "6601184024129964036", "name": "", "type": 2}, "images": null, "group_id_str": "7705437558050769321", "aweme_poi_info": {"icon": {"uri": "33a2200013bb98733b01e", "url_list": ["https://p5-ex-gddgtc-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=1orrSQXF0ylB8dMPKQW9BSfAbL0%3D&from=2788469086", "https://p11-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=83QQbJ3rbdTt6JrzAZ%2BkceMWlM0%3D&from=2788469086", "https://p5-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=Rk3e18ucebsCP1gCBeCRSTLzOgc%3D&from=2788469086"]}, "poi_name": "黎安镇", "type_name": "陵水", "tag": "点击了解视频中的地点"}, "chapter_list": null, "interaction_stickers": null, "img_bitrate": null, "chapter_bar_color": null, "common_labels": null}, "play_url": "https://aweme.snssdk.com/aweme/v1/play/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v2700fgi0000dbnjbrnog65ukkbpv11g"}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_current_7708778461191883170.json b/experiments/EXPERIMENT-03/research/raw/douyin_current_7708778461191883170.json
+new file mode 100644
+index 0000000..d192bab
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_current_7708778461191883170.json
+@@ -0,0 +1 @@
++{"fetched_at": "2026-12-20T19:54:34+0800", "source_url": "https://www.iesdouyin.com/share/video/7708778461191883170/", "item": {"aweme_id": "7708778461191883170", "desc": "寒假，我选择躲进这座清静小岛🏝️。\n有风掠过海面，有鱼穿梭水下，\n踩着桨板漂浮在玻璃海上，\n不用赶行程，只享受这份无忧无虑🌊#海岛旅行记录 #真实生活分享计划 #治愈系海景分享 #激情桨板 #玻璃海", "create_time": 1794839852, "author": {"short_id": "98652724646", "nickname": "桨板男孩", "signature": "🌊陵水本地桨板\n🐶带修勾解锁海边快乐日常\n📸分享桨板玩法 \n💬约玩/路线攻略，看✨（置顶）或（丝我）", "avatar_thumb": {"uri": "100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF", "url_list": ["https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062"], "width": 720, "height": 720}, "avatar_medium": {"uri": "100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF", "url_list": ["https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_oohBgHLwdIGJNrAAaGAgeuIuTAQZ7NeJQA0PeF.jpeg?from=327834062"], "width": 720, "height": 720}, "follow_status": 0, "aweme_count": 137, "following_count": 0, "favoriting_count": 0, "unique_id": "98652724646", "mplatform_followers_count": 0, "followers_detail": null, "platform_sync_info": null, "geofencing": null, "policy_version": null, "sec_uid": "MS4wLjABAAAAyMbx9uFsWH1V-L26mQUQfIb2_aS6lKj64L_FkK4x4KBAohfxSDIQwpv2S1AgDU1X", "type_label": null, "card_entries": null, "mix_info": null}, "music": {"mid": "7692115390289201966", "title": "@🎣创作的原声一🎣（原声中的歌曲：Thread of Mine-早安咖啡）", "author": "🎣", "cover_hd": {"uri": "1080x1080/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1", "url_list": ["https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1.jpeg?from=327834062"], "width": 720, "height": 720}, "cover_large": {"uri": "1080x1080/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1", "url_list": ["https://p3.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1.jpeg?from=327834062"], "width": 720, "height": 720}, "cover_medium": {"uri": "720x720/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1", "url_list": ["https://p3.douyinpic.com/aweme/720x720/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1.jpeg?from=327834062"], "width": 720, "height": 720}, "cover_thumb": {"uri": "168x168/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1", "url_list": ["https://p3.douyinpic.com/img/aweme-avatar/tos-cn-avt-0015_f843bf985050975efdfa112de76df7b1~c5_168x168.jpeg?from=327834062"], "width": 720, "height": 720}, "duration": 53, "position": null, "status": 1}, "cha_list": null, "video": {"play_addr": {"uri": "v1e00fgi0000dbth9bfog65ltb1b0p3g", "url_list": ["https://aweme.snssdk.com/aweme/v1/playwm/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v1e00fgi0000dbth9bfog65ltb1b0p3g"]}, "cover": {"uri": "tos-cn-i-0813c000-ce/oY5ub8KAMsPAoBhWDAViWIiznaiS7YvAEFhAP", "url_list": ["https://p3-sign.douyinpic.com/tos-cn-i-0813c000-ce/oY5ub8KAMsPAoBhWDAViWIiznaiS7YvAEFhAP~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=wuFznWV0KvOzaWNzQH61KhlDQ%2F8%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612201954334694F8C90B1ADA31E921", "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813c000-ce/oY5ub8KAMsPAoBhWDAViWIiznaiS7YvAEFhAP~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=YG1UQjVd%2FcbaJE%2F7krBUOSzU4%2F0%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612201954334694F8C90B1ADA31E921", "https://p26-sign.douyinpic.com/tos-cn-i-0813c000-ce/oY5ub8KAMsPAoBhWDAViWIiznaiS7YvAEFhAP~tplv-dy-resize-walign-adapt-aq:720:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=TEyFKQNeEougzirpoQhtJZHmIw8%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612201954334694F8C90B1ADA31E921", "https://p3-sign.douyinpic.com/tos-cn-i-0813c000-ce/oY5ub8KAMsPAoBhWDAViWIiznaiS7YvAEFhAP~tplv-dy-resize-walign-adapt-aq:720:q75.jpeg?lk3s=138a59ce&x-expires=1798974000&x-signature=RDI25KVxJ0rbXVy8io8qMdFwLiA%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=202612201954334694F8C90B1ADA31E921"], "width": 720, "height": 540}, "height": 1080, "width": 1920, "bit_rate": null, "duration": 15167, "big_thumbs": null}, "statistics": {"aweme_id": "7708778461191883170", "comment_count": 1930, "digg_count": 20635, "play_count": 0, "share_count": 30249, "collect_count": 8340}, "text_extra": [{"start": 64, "end": 71, "type": 1, "hashtag_name": "海岛旅行记录", "hashtag_id": 1729536180153351}, {"start": 72, "end": 81, "type": 1, "hashtag_name": "真实生活分享计划", "hashtag_id": 7512672201834547000}, {"start": 82, "end": 90, "type": 1, "hashtag_name": "治愈系海景分享", "hashtag_id": 7412097241797626000}, {"start": 91, "end": 96, "type": 1, "hashtag_name": "激情桨板", "hashtag_id": 1769572724891720}, {"start": 97, "end": 101, "type": 1, "hashtag_name": "玻璃海", "hashtag_id": 1592738357279747}], "video_labels": null, "aweme_type": 4, "image_infos": null, "risk_infos": {"warn": false, "type": 0, "content": "", "reflow_unplayable": 0}, "comment_list": null, "geofencing": null, "video_text": null, "label_top_text": null, "promotions": null, "long_video": null, "anchor_info": {"id": "6601184024129964036", "name": "", "type": 2}, "images": null, "group_id_str": "7708778461191883170", "aweme_poi_info": {"icon": {"uri": "33a2200013bb98733b01e", "url_list": ["https://p3-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=HZ7toP9kLC1k4mFIabJd4ICI%2BlQ%3D&from=2788469086", "https://p5-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=Rk3e18ucebsCP1gCBeCRSTLzOgc%3D&from=2788469086", "https://p11-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=83QQbJ3rbdTt6JrzAZ%2BkceMWlM0%3D&from=2788469086"]}, "poi_name": "黎安镇", "type_name": "陵水", "tag": "点击了解视频中的地点"}, "chapter_list": null, "interaction_stickers": null, "img_bitrate": null, "chapter_bar_color": null, "common_labels": null}, "play_url": "https://aweme.snssdk.com/aweme/v1/play/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v1e00fgi0000dbth9bfog65ltb1b0p3g"}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/raw/douyin_current_7714342078620439616.json b/experiments/EXPERIMENT-03/research/raw/douyin_current_7714342078620439616.json
+new file mode 100644
+index 0000000..84b3aac
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/raw/douyin_current_7714342078620439616.json
+@@ -0,0 +1 @@
++{"fetched_at": "2026-12-20T19:53:59+0800", "source_url": "https://www.iesdouyin.com/share/video/7714342078620439616/", "item": {"aweme_id": "7714342078620439616", "desc": "如果每天都做了自己想做的事，怎么会有遗憾 #海边骑马 #三亚骑马 #三亚旅行 #海南 #万宁", "create_time": 1796135233, "author": {"short_id": "1009877432", "nickname": "CC🏇🏻", "signature": "骑马在Rock岩石马场学的\n海边骑马/草原骑马/沙漠骑马🏇🏻\n➕V :  qima278", "avatar_thumb": {"uri": "100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c", "url_list": ["https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c.jpeg?from=327834062"], "width": 720, "height": 720}, "avatar_medium": {"uri": "100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c", "url_list": ["https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c.jpeg?from=327834062", "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c.jpeg?from=327834062", "https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_60f44a196edbbe707cd315903426b43c.jpeg?from=327834062"], "width": 720, "height": 720}, "follow_status": 0, "aweme_count": 340, "following_count": 0, "favoriting_count": 0, "unique_id": "", "mplatform_followers_count": 0, "followers_detail": null, "platform_sync_info": null, "geofencing": null, "policy_version": null, "sec_uid": "MS4wLjABAAAAcC_juPgEv9pGukdMl7eySQyPH93Vm3LVfyagmsDy27g", "type_label": null, "card_entries": null, "mix_info": null}, "music": {"mid": "7025634481667049502", "title": "韩文dj舞曲-摆动起来一小奶瓶+小可+寐加岛", "author": "小奶瓶+小可+寐加岛", "cover_hd": {"uri": "tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf", "url_list": ["https://p26.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg", "https://p11.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg"], "width": 720, "height": 720}, "cover_large": {"uri": "tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf", "url_list": ["https://p26.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg", "https://p11.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg"], "width": 720, "height": 720}, "cover_medium": {"uri": "tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf", "url_list": ["https://p26.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg", "https://p11.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg"], "width": 720, "height": 720}, "cover_thumb": {"uri": "tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf", "url_list": ["https://p26.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg", "https://p11.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/f396901402f64183b3427fae4f4a71bf.jpeg"], "width": 720, "height": 720}, "duration": 128, "position": null, "status": 1}, "cha_list": null, "video": {"play_addr": {"uri": "v0300fg10000dc7d47vog65h3n96fkc0", "url_list": ["https://aweme.snssdk.com/aweme/v1/playwm/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v0300fg10000dc7d47vog65h3n96fkc0"]}, "cover": {"uri": "tos-cn-i-0813/ocffAKnAbW8XIAEfsuYFIBEDE0AIHQ7dJiGAAB", "url_list": ["https://p3-sign.douyinpic.com/tos-cn-i-0813/ocffAKnAbW8XIAEfsuYFIBEDE0AIHQ7dJiGAAB~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=jqOR68zFy%2FjPm%2F9ceiJb4I2%2ByJ4%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195354AE8A96B5AA5F137996F6", "https://p26-sign.douyinpic.com/tos-cn-i-0813/ocffAKnAbW8XIAEfsuYFIBEDE0AIHQ7dJiGAAB~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=xIL7PSsxTULrlv7wt9KX4EPMMPc%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195354AE8A96B5AA5F137996F6", "https://p11-sign.douyinpic.com/tos-cn-i-0813/ocffAKnAbW8XIAEfsuYFIBEDE0AIHQ7dJiGAAB~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce&x-expires=1798974000&x-signature=29ASYTQ3xI0ksw%2BtoILlI7QFkMA%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195354AE8A96B5AA5F137996F6", "https://p3-sign.douyinpic.com/tos-cn-i-0813/ocffAKnAbW8XIAEfsuYFIBEDE0AIHQ7dJiGAAB~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&x-expires=1798974000&x-signature=bUGFGBe6fCmnd3UoKWx0kvzTtDU%3D&from=327834062&s=PackSourceEnum_DOUYIN_REFLOW&se=false&sc=cover&biz_tag=aweme_video&l=20261220195354AE8A96B5AA5F137996F6"], "width": 540, "height": 720}, "height": 3840, "width": 2160, "bit_rate": null, "duration": 20267, "big_thumbs": null}, "statistics": {"aweme_id": "7714342078620439616", "comment_count": 4005, "digg_count": 59962, "play_count": 0, "share_count": 29709, "collect_count": 5167}, "text_extra": [{"start": 21, "end": 26, "type": 1, "hashtag_name": "海边骑马", "hashtag_id": 1577787448913934}, {"start": 27, "end": 32, "type": 1, "hashtag_name": "三亚骑马", "hashtag_id": 1668926841493533}, {"start": 33, "end": 38, "type": 1, "hashtag_name": "三亚旅行", "hashtag_id": 1585994408925198}, {"start": 39, "end": 42, "type": 1, "hashtag_name": "海南", "hashtag_id": 1569880671219713}, {"start": 43, "end": 46, "type": 1, "hashtag_name": "万宁", "hashtag_id": 1606070750203912}], "video_labels": null, "aweme_type": 4, "image_infos": null, "risk_infos": {"warn": false, "type": 0, "content": "", "reflow_unplayable": 0}, "comment_list": null, "geofencing": null, "video_text": null, "label_top_text": null, "promotions": null, "long_video": null, "anchor_info": {"id": "7501952823093889034", "name": "", "type": 2}, "images": null, "group_id_str": "7714342078620439616", "aweme_poi_info": {"icon": {"uri": "33a2200013bb98733b01e", "url_list": ["https://p26-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=dqLBl1%2FPLaGCCnkPZK7e8jb%2FJOQ%3D&from=2788469086", "https://p11-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=83QQbJ3rbdTt6JrzAZ%2BkceMWlM0%3D&from=2788469086", "https://p5-ex-gddgtc-sign.douyinpic.com/obj/33a2200013bb98733b01e?lk3s=a634a95e&x-expires=1797937200&x-signature=1orrSQXF0ylB8dMPKQW9BSfAbL0%3D&from=2788469086"]}, "poi_name": "三亚Rock岩石马场", "type_name": "三亚市", "tag": "点击了解视频中的地点"}, "chapter_list": null, "interaction_stickers": null, "img_bitrate": null, "chapter_bar_color": null, "common_labels": null}, "play_url": "https://aweme.snssdk.com/aweme/v1/play/?line=0&logo_name=aweme_diversion_search&ratio=720p&video_id=v0300fg10000dc7d47vog65h3n96fkc0"}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-03/research/related_same_niche_20261220.csv b/experiments/EXPERIMENT-03/research/related_same_niche_20261220.csv
+new file mode 100644
+index 0000000..e5695a1
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/related_same_niche_20261220.csv
+@@ -0,0 +1,21 @@
++source_context,aweme_id,author,desc,create_time_epoch,duration_ms,likes,comments,saves,shares
++note_754134_related,7713237841098923355,吾家有星文,#妈妈是超人也是超人打工人,1795878132,425669,23808,258,8226,18819
++note_754134_related,7708589505808538075,涠洲分晏,以为到了普吉岛，结果还在广西 #沙滩玻璃海 #广西北海 #涠洲岛 #涠洲岛慢生活,1794795856,10467,6532,584,449,2952
++note_754134_related,7707469532528562866,给我一个椰子,“这个冬天怎么能不去三亚.”#三亚 #一起看海 #海南的夏天永不停歇,1794535092,7434,121729,2911,6145,44832
++note_754134_related,7698569559465433250,万宁海岛日记,南海最后的秘境🏝️ 大洲岛的美，胜在原始。玻璃色的海、无人的沙滩与青翠山林相遇，拼凑出独属于南海小岛的浪漫，每一眼，都是让人难忘的山海画卷。 #寻找有海的地方 #旅行推荐官 #万宁 #大洲岛 #玻璃海,1792462906,14867,8351,430,2103,7697
++note_754134_related,7714342078620439616,CC🏇🏻,如果每天都做了自己想做的事，怎么会有遗憾 #海边骑马 #三亚骑马 #三亚旅行 #海南 #万宁,1796135233,20267,59962,4005,5167,29709
++note_754134_related,7690125704118216384,寻一. 《威海破碎短片-骑马》,为了这条海边策马崩腾，我彻底放开自我. @寻一。（万宁短片.骑马）  #海边骑马 #万宁 #万宁骑马 #威海骑马 #威海,1790496918,19200,9670,954,2057,7765
++note_754134_related,7705437558050769321,桨板男孩,冬天最美的海，不在人潮里， 在陵水黎安这片清透的玻璃海🌊上。 踩上桨板，慢慢漂进蓝色里， 看阳光洒海面，看珊瑚🪸藏在浅滩。 安静、温柔🥰、清澈， 这才是寒假该有的度假感。#治愈系海景分享 #真实生活分享计划 #海岛度假日常 #海水清澈湛蓝 #玻璃海,1794061986,15279,4099,980,1774,5293
++note_754134_related,7703830791289098751,薯汁.,面向海风 咸咸的爱 #海滩自由 #沙滩 #北海 #涠洲岛,1793687882,11579,40235,884,1788,11000
++note_754134_related,7706104055382446586,打卡三亚,“这个冬天怎么能不去三亚.”#三亚 #一起看海 #海南的夏天永不停歇,1794217168,7383,15399,551,1209,5820
++note_754134_related,7705348142007352043,海南岛岛主,冬天就得来海南享受沙滩大海阳光！ #海南 #旅游 #海边美景 #海岛慢生活 #无敌海景,1794041168,7067,20723,360,1440,9008
++video_770543_related,7691712145872283259,桨板男孩,国庆不想挤三亚！来陵水这座宝藏小岛🏝️，坐在桨板上吹温柔海风。海水通透见底，海底藏着海星、螃蟹与珊瑚🪸，治愈感拉满，这才是假期该有的样子🌊#我的假期生活图鉴 #玻璃海水 #海南小众景点 #国庆亲子游#海边度假,1790866290,15001,4793,626,2369,6807
++video_770543_related,7693437488479649702,金子在哪儿,告别三亚的热闹 我在清水湾找到另一种海南#陵水 #海南 #清水湾 #海滩,1791268003,7467,7583,699,2408,8404
++video_770543_related,7700153655370639202,半岛茶,海南已进入最佳赏味期！陵水你美！ #海南已进入最佳赏味期 #海南 #陵水 #陵水度假,1792831733,9914,462865,13027,28806,372660
++video_770543_related,7708220784607253611,进进陪你游,这是一个外国人给再多钱都不能去的地方-西沙群岛，真正的玻璃海 #西沙群岛 #可以治愈一切的海 #进进陪你逛吃逛吃,1794710007,11934,9957,1257,9725,5392
++video_770543_related,7707114646267796170,金子在哪儿,11月12号 海南的夏天永不停歇.#海南把季节停在了夏天,1794452465,7434,19101,701,2137,18001
++video_770543_related,7708778461191883170,桨板男孩,寒假，我选择躲进这座清静小岛🏝️。 有风掠过海面，有鱼穿梭水下， 踩着桨板漂浮在玻璃海上， 不用赶行程，只享受这份无忧无虑🌊#海岛旅行记录 #真实生活分享计划 #治愈系海景分享 #激情桨板 #玻璃海,1794839852,15167,20635,1930,8340,30249
++video_770543_related,7690459419742590307,汕尾包车-啊林,好海水是真的在汕尾 地点：汕尾红海湾后澳玻璃海 中午过来很大几率能看到玻璃海！！  #汕尾红海湾 #汕尾旅游 #汕尾玻璃海 #后澳玻璃海 #汕尾包车,1790583780,6067,3157,538,1282,5053
++video_770543_related,7698896625515836395,牛肉肠粉,在汕尾找到悬崖海边营地🌊 大树遮阴，车子可以直接开到草坪，搭起帐篷面朝蓝海。 海风裹着海浪声，城市里所有烦恼，一瞬间都被吹走。 #汕尾沙角尾 #海边露营 #广东小众海边 #自驾露营 #小众露营地分享...,1792539057,20874,5699,761,3324,8795
++video_770543_related,7711747498125455333,桨板男孩,"别再挤三亚了！ 海南陵水黎安这片玻璃海，才是冬天的隐藏宝藏🌊  高空视角下，海水清澈得像一块蓝绿色果冻 水面平静，桨板慢慢划过，连时间都变慢了 人少、安静、海色通透#治愈系自然风景分享 #真实生活分享计划 #桨板 #玩海一时爽,一直玩海一直爽 #原生态海岸线",1795531134,14967,9822,1282,4319,11660
++video_770543_related,7708589505808538075,涠洲分晏,以为到了普吉岛，结果还在广西 #沙滩玻璃海 #广西北海 #涠洲岛 #涠洲岛慢生活,1794795856,10467,6532,584,449,2952
+diff --git a/experiments/EXPERIMENT-03/research/sample_registry.csv b/experiments/EXPERIMENT-03/research/sample_registry.csv
+index 59f9d07..1356581 100644
+--- a/experiments/EXPERIMENT-03/research/sample_registry.csv
++++ b/experiments/EXPERIMENT-03/research/sample_registry.csv
+@@ -7,3 +7,8 @@ DN-7541,抖音,图文,喵妈亲子游,今年暑假我只带娃去一个地方：
+ DN-7381,抖音,图文,张小椰餐饮（万宁日月湾店）,三天两夜万宁旅游攻略 必踩篇~,https://www.douyin.com/note/7381042827653811483,7381042827653811483,2024-06-18 10:02,,未取,未取,1,1,2,1,2026-12-20T19:20:00+0800,,,,全部9图看接触表；无人物/无文字，主要是海景；文案有椰林桨板,低可见度；本地上班族口吻
+ DN-7186,抖音,图文,Chris在巴厘岛潜水,万宁日月湾海景民宿春节短租,https://www.douyin.com/note/7186163778843659578,7186163778843659578,2023-01-08 14:25,,未取,未取,26,50,13,37,2026-12-20T19:20:00+0800,,,,全部6图看接触表；房间照片+短租信息；民宿广告/短租,低赞但评论数最高；可能咨询型，不可当内容质量
+ DN-7448,抖音,图文,喵妈亲子游,冬季带娃避寒☀就去这6个地方❗,https://www.douyin.com/note/7448976399584496933,7448976399584496933,2024-12-16 19:53,,1.4万,15.6万,4209,435,3819,3521,2026-12-20T19:20:00+0800,,,,全部7图看接触表；图1为6城地图清单，其余为每城拼图+大字地名；评论需登录仅见计数,高可见度；非单一SUP内容；旧帖
++DV-09,抖音,视频,桨板男孩,冬天最美的海，不在人潮里，在陵水黎安这片清透的玻璃海上。,https://www.douyin.com/video/7705437558050769321,7705437558050769321,2026-11-07 22:33,15.279,1.2万,18.8万,4099,980,1774,5293,2026-12-20T19:53:47+0800,43.3,129.1,,全片下载；0–15.0s每1.5s抽帧1张接触表；视频页/默认评论已读,同一作者；横屏航拍玻璃海；评论问石梅湾/水冷吗/找不到；作者答不是/不冷
++DV-10,抖音,视频,桨板男孩,寒假，我选择躲进这座清静小岛（陵水黎安·玻璃海桨板）,https://www.douyin.com/video/7708778461191883170,7708778461191883170,2026-11-16 22:37,15.167,1.2万,18.8万,20635,1930,8340,30249,2026-12-20T19:54:34+0800,40.4,146.6,,全片下载；0–15.0s每1.5s抽帧1张接触表；视频页/默认评论已读,同一作者；航拍玻璃海+密集桨板；评论问陵水哪里/消费低吗/宝妈住哪→作者“滴你啦”
++DV-11,抖音,视频,桨板男孩,国庆不想挤三亚！来陵水这座宝藏小岛，坐在桨板上吹温柔海风。,https://www.douyin.com/video/7691712145872283259,7691712145872283259,2026-10-01 22:51,15.000,1.2万,18.8万,4793,626,2369,6807,2026-12-20T19:54:37+0800,49.4,142.0,,全片下载；0–15.0s每1.5s抽帧1张接触表；未读视频页评论,同一作者；同风格航拍；同账号三支可见数据差距，不能因果
++DV-12,抖音,视频,万宁海岛日记,南海最后的秘境：万宁大洲岛的玻璃海/无人沙滩,https://www.douyin.com/video/7698569559465433250,7698569559465433250,2026-10-20 10:21,14.867,2570,5.6万,8351,430,2103,7697,2026-12-20T19:53:52+0800,25.2,92.2,,全片下载；0–14.7s每1.5s抽帧1张接触表；视频页/默认评论已读,万宁相邻体验；纯海色空镜；评论“这是万宁?!”“怎么去”“下水点在哪”→作者答坐船
++DV-13,抖音,视频,CC🏇🏻,如果每天都做了自己想做的事，怎么会有遗憾（万宁海边骑马）,https://www.douyin.com/video/7714342078620439616,7714342078620439616,2026-12-01 22:27,20.267,1.5万,45.1万,59962,4005,5167,29709,2026-12-20T19:53:59+0800,8.6,49.5,,全片下载；0–20.0s每2s抽帧1张接触表；视频页/默认评论已读,万宁相邻体验；晚霞白裙骑马；评论“太飒/替我自由/勇敢的人先享受世界”
+diff --git a/state/current.json b/state/current.json
+index a7412bf..751a7b6 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 9,
+-  "as_of": "2026-12-20T19:48:00+08:00",
+-  "updated_at": "2026-12-20T11:47:52.373Z",
++  "revision": 10,
++  "as_of": "2026-12-20T19:57:41+08:00",
++  "updated_at": "2026-12-20T11:57:45.235Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-03 内容竞争力探索（research only）已形成 10 份交付：4 支抖音视频全片下载+全时间线抽帧实际看（电子智人90s/艾丽88s/慧慧66.7s/宇宙常数210s），4 篇万宁/亲子抖音图文全图看，7/16 旧池重采（其余9限流）；读视频页默认真实评论、粉丝/获赞/标注。初步机制假设：不是统一快切/无口播/大字/CTA，而是具体问题/欲望+持续视觉化新命题+viewer task；#7转/赞139%，#8藏/赞20.1%；评论有自我补充/伦理担忧/要求声音等。**小红书全部访问路径404/登录墙，XHS_BLOCKED，0真实样本**；抖音搜索/话题列表需登录，同赛道视频为0；样本非随机，无低表现对照、无音频审听/ASR、未做盲测。整体 PARTIAL/INCONCLUSIVE，不能称内容竞争力已证明。未制作新视频、未改产品/ main。Human 已接受 EXP-02 处置；D-20261220-01…06 已追加（原审查历史保留）。选定概念《别急着站起来》仅为待验证文字方案。",
++  "technical_state": "EXPERIMENT-03 Round04后补充（Round05）：检查页面正常加载的 aweme/related XHR，找到并实际看 5 支同赛道/同目的地视频：桨板男孩 3 支陵水SUP（4,099/4,793/20,635赞，均15s横屏航拍玻璃海、同作者；藏/赞40–49%、转/赞129–147%），万宁海岛日记大洲岛（8,351赞；评论这是万宁?!/怎么去/下水点在哪），CC万宁海边骑马（59,962赞；评论太飒/替我自由）。实看评论显示 SUP/大洲岛主要问‘在哪/水冷吗/怎么去/消费’，骑马是身份/情绪。**此前Round04的“同赛道视频=0”已作废（XHR路径未穷尽）**；新增证据仍为高表现选择样、无低表现对照/无因果/无音频/XHS仍blocked。首选概念由D1改为 **D2v2《玻璃海评论区三问：在哪、水冷吗、怎么约》**（待验证，未拍）。仍未制作新视频/未改产品代码。",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,16 +78,16 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-04（EXPERIMENT-03）独立复审；需 Human 决定是否提供 XHS 可访问样本/登录环境、同赛道抖音视频线索、真实商家授权素材与参与者授权后再进入下一轮。XHS_BLOCKED 未解、G0 真实素材未满足→不制作新视频/不发布；不启动产品代码开发；G1-T3/BATCH-T1 仍未授权。",
++  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-04 与05补充的独立复审；需 Human 决定是否提供 XHS 可访问样本/登录环境、万宁真实商家/教练/参与者授权与当季事实后再进入制作或盲测。XHS_BLOCKED 未解、无真实素材→不制作/不发布；不启动产品开发；G1-T3/BATCH-T1仍未授权。",
+   "last_change": {
+-    "at": "2026-12-20T11:47:52.373Z",
++    "at": "2026-12-20T11:57:45.235Z",
+     "by": "agent",
+-    "source": "Human 2026-12-20 EXPERIMENT-03 goal round 前置决定（已记D-20261220-01…06）+ 本轮实际公开样本研究（4 Douyin full videos / 4 same-topic notes / XHS blocked）。",
++    "source": "Round05补充证据：页面 aweme/related XHR (2026-12-20) + 4支可视/评论阅读 + 同账号比较；修订首选D2v2。",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md",
+-      "experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md",
+-      "experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md",
+-      "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md"
++      "experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md",
++      "experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md",
++      "experiments/EXPERIMENT-03/research/sample_registry.csv",
++      "experiments/EXPERIMENT-03/research/observation_notes/DV-09至13_同赛道五条.md"
+     ]
+   },
+   "next_node": "G1-M2"

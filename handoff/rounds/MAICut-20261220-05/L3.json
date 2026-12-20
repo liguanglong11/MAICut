@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-05",
+  "project_id": "maicut",
+  "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+  "base_commit": "24b1ca8da0d4fa27068f04c77c711962a7467919",
+  "generated_at": "2026-12-20T11:58:41.331Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 24b1ca8da0d4fa27068f04c77c711962a7467919..e0d6220a014fee73693902fc6a3d209dde69e532",
+      "file": "handoff/rounds/MAICut-20261220-05/evidence/diff.patch",
+      "bytes": 134685,
+      "lines": 1569,
+      "sha256": "48f8fd2ba74faa38a61cafd97f99b8368240abb6d47280d911ad86d6ff698b02"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261220-05/evidence/git-log.txt",
+      "bytes": 100,
+      "lines": 1,
+      "sha256": "000d54fe02df43ea985fb4642290eef93698e81da4cf1ad47a7d194593e476a7"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md",
+      "path": "experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 10825,
+      "lines": 88,
+      "sha256": "f32209d08f2cd854a33d1ba34b97c4aa5ccf82d912739f0cd493048cadeb18c8"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md",
+      "path": "experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 10557,
+      "lines": 75,
+      "sha256": "a2ac1c6c808475f51691dc9d26de8923dcf0aa7f22961ecd926417b45f27083a"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md",
+      "path": "experiments/EXPERIMENT-03/03_USER_AND_CONTENT_ANALYSIS.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 13095,
+      "lines": 103,
+      "sha256": "d69638249f5a5abc9a4e861a2fd9e7957ff302e4c3d04a6b9701076de44ec1b4"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md",
+      "path": "experiments/EXPERIMENT-03/04_CREATIVE_DIRECTIONS.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 10706,
+      "lines": 85,
+      "sha256": "18a8e5f62b676a5171a6a4a4b9a59ffc26ad79400c6b0e560665fee460d86fc0"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md",
+      "path": "experiments/EXPERIMENT-03/05_SELECTED_CONCEPT.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 7464,
+      "lines": 87,
+      "sha256": "f35376207b192c15f705fd06d5b680a246ce5a63bfefe6630ccdda8de47a1586"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md",
+      "path": "experiments/EXPERIMENT-03/06_SCRIPT_AND_STORYBOARD.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 8758,
+      "lines": 65,
+      "sha256": "0b10c2cc106370d3be791468de96d3d6431350d0c7040ade524b4910dfb9ed7b"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md",
+      "path": "experiments/EXPERIMENT-03/08_MAICUT_CAPABILITY_ASSESSMENT.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 7242,
+      "lines": 63,
+      "sha256": "e6ccb234124bb1e20ac8f92cac2f89a67dd7a4c3e0ceec1b98681fde18a6a3a2"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md",
+      "path": "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 8281,
+      "lines": 85,
+      "sha256": "59467c48728bb5c90a09f78af042d7eddf9a296131cea00139ad8c8bcc63baa8"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md",
+      "path": "experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 10888,
+      "lines": 100,
+      "sha256": "c7c36ae214a386a8eddf0260e4925d3b285092f03412efc65c67fb0c3c8e05b8"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md",
+      "path": "experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 9008,
+      "lines": 81,
+      "sha256": "1a8d7fd78f1aedc4c8cfc78c489c24ddff5946ecbc40d34e2681e6983c1809fc"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/evidence_manifest.csv",
+      "path": "experiments/EXPERIMENT-03/research/evidence_manifest.csv",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 18371,
+      "lines": 132,
+      "sha256": "567f1b967fed0a232202fc6f04c7c822aa27b0a6c28916bb559906f565e699b9"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "\"experiments/EXPERIMENT-03/research/observation_notes/DV-09\\350\\207\\26313_\\345\\220\\214\\350\\265\\233\\351\\201\\223\\344\\272\\224\\346\\235\\241.md\"",
+      "path": "\"experiments/EXPERIMENT-03/research/observation_notes/DV-09\\350\\207\\26313_\\345\\220\\214\\350\\265\\233\\351\\201\\223\\344\\272\\224\\346\\235\\241.md\"",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": null,
+      "lines": null,
+      "sha256": null
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_7698569559465433250_video_page.txt",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7698569559465433250_video_page.txt",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 5907,
+      "lines": 223,
+      "sha256": "585458d025b959e2f2672ee1bdd6f71cb1ebc3b881d926f4492f3eee2368f674"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_7705437558050769321_video_page.txt",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7705437558050769321_video_page.txt",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 6791,
+      "lines": 239,
+      "sha256": "33579fec961cd134070fcee76fc77abad38d0e1905aba47cf594d6e748de1177"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_7708778461191883170_video_page.txt",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7708778461191883170_video_page.txt",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 6498,
+      "lines": 244,
+      "sha256": "7a34dd7dba7be92526514601aebc7b13343850d799b1a854f53ccc1054aee7eb"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_7714342078620439616_video_page.txt",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_7714342078620439616_video_page.txt",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 6696,
+      "lines": 213,
+      "sha256": "ec93e84c90fec1c0bbff8089bb5ce46f6a7fd5905bf2c0eec831cea8af1402ea"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_current_7691712145872283259.json",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7691712145872283259.json",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 7540,
+      "lines": 1,
+      "sha256": "e8f6bef8382b5f553e6cda0f2e3ed63fc6a06e64f6cbcef41b4d906d1a43aa97"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_current_7698569559465433250.json",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7698569559465433250.json",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 7247,
+      "lines": 1,
+      "sha256": "a005a2c3814c62c39695051c796513d5f79c9ad25211d013bd320c962c0bcf51"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_current_7705437558050769321.json",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7705437558050769321.json",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 8354,
+      "lines": 1,
+      "sha256": "fbea2a88fe938d80254ff37742528720ce47031a024c19211591e201af647576"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_current_7708778461191883170.json",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7708778461191883170.json",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 6752,
+      "lines": 1,
+      "sha256": "558d3ec724d005995e84bea24770ab50da5f006e2b9143b82037022a3dfa83f8"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/raw/douyin_current_7714342078620439616.json",
+      "path": "experiments/EXPERIMENT-03/research/raw/douyin_current_7714342078620439616.json",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 7122,
+      "lines": 1,
+      "sha256": "16fc945ba3c87e7fe5404ce1bf8d9ca445c324b887546af1f769e4b1fda00160"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/related_same_niche_20261220.csv",
+      "path": "experiments/EXPERIMENT-03/research/related_same_niche_20261220.csv",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 5302,
+      "lines": 21,
+      "sha256": "a7c76a4faa4766032c497aaf4797cd677e69c69b9f51606916e06b4e23b4b74f"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/sample_registry.csv",
+      "path": "experiments/EXPERIMENT-03/research/sample_registry.csv",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 5799,
+      "lines": 14,
+      "sha256": "076ecd13c0d881ad2e2319e0f14cf1478c3c37c2e94d8148360b5b021b90265b"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "e0d6220a014fee73693902fc6a3d209dde69e532",
+      "bytes": 5327,
+      "lines": 94,
+      "sha256": "043be88f5dff9a0dd0be392653ba2e6c7d139fca80f8276b3dbf4239fb20ae8b"
+    },
+    {
+      "id": "EV-027",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261220-05/evidence/checks.txt",
+      "bytes": 633,
+      "lines": 1,
+      "sha256": "ea53b7a0bbaae96eccbf06807da1c63dba516ca46c0fd0d551417b76e0415824"
+    }
+  ]
+}
