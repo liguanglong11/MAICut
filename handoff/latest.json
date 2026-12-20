@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "round": "MAICut-20261221-05",
-  "slug": "MAICut-20261221-05",
-  "generated_at": "2026-12-20T18:12:35.073Z",
-  "commit": "cc5562971cea140574a989c8403bb877c6510132",
-  "base": "e0e7123ac2a2ced7488b4bcb5c02a2b8e0b9cccc",
+  "round": "MAICut-20261221-06",
+  "slug": "MAICut-20261221-06",
+  "generated_at": "2026-12-20T19:57:00.125Z",
+  "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+  "base": "a9c29b40f5bab28b2768c4e5589f473742f6e34a",
   "repo": "liguanglong11/MAICut",
-  "page_path": "handoff/rounds/MAICut-20261221-05/handoff.md",
-  "manifest_path": "handoff/rounds/MAICut-20261221-05/manifest.json",
-  "request_path": "handoff/rounds/MAICut-20261221-05/review-request.txt",
-  "message": "请读 MAICut 的交接页并独立审查（MAICut-20261221-05）：\nhttps://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md\n\n本轮固定 commit：cc5562971cea140574a989c8403bb877c6510132\n",
+  "page_path": "handoff/rounds/MAICut-20261221-06/handoff.md",
+  "manifest_path": "handoff/rounds/MAICut-20261221-06/manifest.json",
+  "request_path": "handoff/rounds/MAICut-20261221-06/review-request.txt",
+  "message": "请读 MAICut 的交接页并独立审查（MAICut-20261221-06）：\nhttps://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md\n\n本轮固定 commit：98f7359428d100aacb6b5360aba92424ccf70a5b\n",
   "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-05/handoff.md",
+  "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-06/handoff.md",
   "publication": {
     "branch": "handoff",
-    "commit": "aed3fc489657a8bd1512b60de5cb631f8fdc7f56",
-    "published_at": "2026-12-20T18:12:41.852Z",
+    "commit": "9b77a0bad5cc9a988f5c2d6d77b917d873bf9f80",
+    "published_at": "2026-12-20T19:57:06.447Z",
     "verified": true,
     "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
-    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-05/handoff.md"
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-06/handoff.md"
   }
 }

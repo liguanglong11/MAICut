@@ -1,0 +1,1678 @@
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore b/experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore
+new file mode 100644
+index 0000000..c60db75
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore
+@@ -0,0 +1,5 @@
++# Root .gitignore excludes *.mp4. Track this round's exact deliverables and evidence clips.
++!deliverables/*.mp4
++!deliverables/clips/*.mp4
++!evidence/*.mp4
++!evidence/outputs/*.mp4
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md b/experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md
+new file mode 100644
+index 0000000..a7fb90b
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md
+@@ -0,0 +1,98 @@
++# 01 · 实验报告：结构约束下的真实感提升
++
++日期：2026-12-21 03:26–03:55（Asia/Shanghai）
++性质：EXPERIMENT-04 E4-A · Harness-only H1 · 虚构 LUMA 折叠台灯 · 不发布
++
++## 0. 先说上一轮的真实结论
++
++上一轮已经验证：
++
++- **3D baseline 结构最稳**：场景源码里 `LENS` 有 4 个长度、`linkGroups` 4 个、`jointObjects` 5 个 → 4 段链/5 个黄铜关节；97帧/4.04s/1920×1080 的展开→亮灯是可控 ground truth。
++- **单图 + prompt 的直接 AI 不可控**：Upsampler LTX 2.5（2.04s）和 Doubao Seedance 2.0 Mini（10.08s/720p）光影更像摄影，但把折叠臂变成支杆，关节/罩形漂移。
++- **HF LTX-2.3 ReStyle（3D 97帧视频→AI视频）**：登录 HF 后拿到 GPU、ZeroGPU init 80–98%，但仍报“错误”，无输出。
++- 之前“CUA 0”只是当时审批超时；后面 CUA 已恢复正常并完成了上传/操作/下载。
++
++因此本轮不再“再写长一点 prompt”。问题改成：**能不能用 3D 的几何/运动信息约束 AI，而不是让 AI 猜？**
++
++## 1. 本轮实际做了什么
++
++### 路线 A（control）：3D ground truth
++
++沿用上一轮 3D baseline；未改 3D 模型。它的价值是提供精确的 4段链/5关节、机位、灯光和运动真值。它的短板仍是程序化 CGI 感（虽然已使用 ACES、PBR、clearcoat、RoomEnvironment、阴影等）。
++
++### 路线 B（新）：3D 关键帧 → Seedream 5.5 重绘 → 两张关键帧 → Seedance 2.0 Mini
++
++1. 从干净 3D 折叠帧/展开帧各取一张 1920×1080 静帧。
++2. 在 **Doubao App → AI 创作 → 图像 → Seedream 5.5**（CUA 操作）上传 raw 3D 静止帧，用强结构锁 prompt 做摄影重绘。
++3. 得到两张 2048×1152 重绘图：
++   - `seedream55_folded_redraw.png`
++   - `seedream55_open_redraw.png`
++4. 在 **AI 创作 → 视频 → Seedance 2.0 Mini** 中**同时**附上图1（折叠首帧）和图2（展开末帧），发送“图1首帧、图2末帧，四段臂依次展开并精准回到图2”的完整 prompt；等豆包“视频生成参数确认”二次确认后回复“确认，开始生成视频”。
++5. 03:42 确认，03:48 得到成品；下载。
++
++**这是本轮与上一轮真正不同的测试**：不是“单张 folded 参考图 + prompt”，而是**提供首/尾两个结构性端点**（且它们来自 3D 渲染的重绘）。豆包视频 composer 接受了 2 张图（在“＋”里先后添加，两个 blob 缩略图同时存在）。
++
++### 未跑通 / 未纳入的路线
++
++- **Depth / Pose / video-to-video 约束**：查到 `fffiloni/Wan2.1-VACE-1.3B` 的 Gradio `/generate` 有 `src_video`、3张参考图、prompt 等输入，但公开 Space 源码写明需 `duplicate` 到 L40s 私卡（约 $1.80/h）；其他副本为 CPU/PAUSED/BUILD_ERROR。按边界没有付费。HF ReStyle 再次确认：取得 GPU 后仍错误，无输出。Seedance 2.5/2.6 在菜单中可选，但点选弹出“豆包订阅”。
++- **视频 reference 上传**：Seedance 2.0 Mini 的“＋”文件框只收图片；普通对话的上传文件也没附上 3D MP4。未得到 reference-video 输入。
++- **3D 渲染增强**：只读了旧场景材质(已用 PBR)与灯光，没有交付新的增强3D版本；不把旧 baseline 当“新渲染增强成功”。 这是本轮时间/优先级取舍，未验证。
++- **多角度参考**：没有单独跑多角度；本轮多参考是“两张关键帧”，不等同多视角。
++
++## 2. 实际结果
++
++### 2.1 Seedream 5.5 重绘
++
++- 折叠态：原 3D 的深绿背景、奶油白圆盘、鼠尾草绿罩、铜棕内衬+白点、缝线与接口都近似保留；材质颗粒、台面反射、接触阴影、黄铜高光明显更摄影。
++- 展开态：**并非严格保形**。明显增加了粗圆柱状的黄铜关节（原 3D 是细小关节）、灯臂从底座起的黄铜大座/底座铜环也变粗；虽然大轮廓和“白臂+黄铜关节+绿罩+奶油底座”的身份仍可辨，但工程结构已被重设计。
++- 修正过的一次误读：折叠帧的“铜棕内衬+白点”在原 3D 里本来就有；不是 Seedream 新造的。重绘 open 的关节放大才是结构差异。
++
++### 2.2 Seedance 2.0 Mini 两张关键帧 → 视频
++
++**成功的部分**
++
++- 实际输出：1280×720 / 24fps / 241帧 / 10.08s / H.264+AAC / 905,064B。
++- 时间线（1fps接触表 + 0/2.5/5/7.5/10s全帧检视）：折叠→灯罩抬起→半展开→展开→稳定；单镜头轻推，全程无硬切（scene change>0.25 0 个）；罩、底座、铜棕点阵内衬、接缝、USB口在相当长时段保持。
++- **首尾和输入重绘非常接近**（同机位、同物形/材质，构图略放大）；比上轮单图直接AI的视频在身份/形态上稳得多。
++
++**没有通过的部分**
++
++- 输出从一开始就继承了 Seedream 重绘的**改版关节/铜座**；无法证明源 3D 的4段链、5个黄铜关节在运动中被逐节保留。视觉上展开态只清楚看到 2 段白色折臂（源 3D 代码为4段链；存在透视重叠，不能仅凭一视角断言数量，但也没有任何时刻清楚呈现4段）。
++- “真实感、材质、光”确有提升；但“产品结构按原 3D 保持”未达成。不能把它当完全过关样品。
++- **只成功生成1次**（每日免费额度1次），未做重复性验证。
++
++### 2.3 本轮实验片（30–45s）
++
++`deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4`
++
++- 41.266667s，1920×1080 /30fps /1238帧，H.264 yuv420p (tv/bt709) + AAC 48k stereo。
++- −20.0 LUFS，true peak −9.2dBFS；全片解码0错误；blackdetect0命中；统一色域后0“参数变化”警告。
++- 片段顺序：标题3.0→上轮复盘4.0→3D baseline卡2.8→3D clip4.03→Seedream重绘4.4→两关键帧卡3.4→**新Seedance clip10.03**→控制阻塞3.0→判定4.0→结尾2.6。
++
++## 3. 必须回答的七个问题
++
++**Q1 哪条路线的真实感提升最明显？**
++静态是 **Seedream 5.5 重绘**；如果只算真正视频，则是 **Seedream两张关键帧→Seedance 2.0 Mini**。后者的材质、台面反射、接触影、景深和景内光最接近产品摄影，但两者不是独立验证。
++
++**Q2 哪条路线最能保留产品结构？**
++**3D baseline**。它精确给出4段链/5关节和可重复动作。Seedream重绘展开态已放大关节并多出铜座；两关键帧视频继承了这个改版。
++
++**Q3 是否存在同时兼顾真实感与结构一致性的路线？**
++**没有严格兼顾的路线。** 相对最平衡的候选是 **两张Seedream关键帧→Seedance 2.0 Mini**：它保住了重绘版首尾身份且过渡连贯，比单图直接AI稳；但结构不是3D ground truth，且只一跑。不能称为稳定能力。
++
++**Q4 3D 在这条路线中提供什么不可替代的价值？**
++提供**几何定义、关节拓扑、真实运动链、机位/灯光/接触关系的 ground truth**。没有3D，就没有可比对的结构真值和可控的逐帧 pose/深度候选；AI负责把材质/摄影做真，不应负责发明关节。当前路线只用了3D的**两个静帧**，所以只约束端点，无法约束中间结构——这是3D价值还没充分用上的部分。
++
++**Q5 AI重绘/视频生成值得引入现有3D工作流吗？**
++**值得作为 look-dev / 关键帧提案 / 候选片段，不应当直接替代最终3D结构。** 最合理接口：3D提供精确几何、首尾关键帧和相机；AI提供摄影质感；然后由 control-video/depth/pose 或人工回检守结构。单图直接AI暂时不值得下生产。
++
++**Q6 哪些路线继续/淘汰？**
++继续：①双关键帧+Seedance（作为候选）、②去拿到可运行的 depth/pose/control-video、③自动结构评测。暂缓：单图直接AI（Upsampler LTX2.5/Seedance单图）、Seedance2.5/2.6与VACE的付费入口（不付费前提）、未验证的 reference-video 上传。不要继续靠加长prompt。
++
++**Q7 如果本轮仍未解决，最主要技术瓶颈？**
++**缺少可用的“几何约束”生成入口：** 首先2D重绘本身已改硬件（上游污染）；其次是没有任何可免费接入的depth/pose control video让中间帧受约束。免费额度只容许一次视频成功，也限制了重复。
++不是“工具能不能出视频”——已经会；是“能不能按原3D结构出视频”。
++
++## 4. 限制
++
++见 `02_EVALUATION_AND_LIMITS.md`。核心：Harness 自审，非盲评；单次运行；只检视1fps+5个全帧，未做3D重投影误差或光学评鉴；Seedream/Seedance版本来自 App 界面；未对输入角色作正式人类标注。
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md b/experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md
+new file mode 100644
+index 0000000..485031f
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md
+@@ -0,0 +1,51 @@
++# 02 · 十维自审与限制
++
++说明：评分是 **Harness 自审 1–5**（5最好），按用户给的十项。**真实感与产品一致性分开列**，不合成总分。不是人类盲测、不是正式验收。
++“产品一致性”以原始3D ground truth（4段链/5黄铜关节/罩形比例/配色）为准；不是“像一张Seedream图”。
++
++| 路线 | 真实感 | 材质 | 光照 | 产品一致性 | 动态稳定性 | 镜头质量 | 环境融合 | 可控性 | 效率 | 成本 |
++|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
++| A · 3D baseline（4.04s） | 2 | 2 | 3 | **5** | **5** | 4 | 2 | **5** | 5 | 5 |
++| B1 · LTX 2.5 单图（上轮，2.04s） | 3 | 2 | 3 | 1 | 2 | 2 | 1 | 1 | 2 | 5 |
++| B2 · Seedance 2.0 Mini 单图（上轮，10.08s） | 3 | 3 | 3 | 1 | 2 | 2 | 3 | 1 | 2 | 4 |
++| C · Seedream 5.5 重绘 still（2张） | 4 | 4 | 4 | 2 | — | 4 | 4 | 2 | 4 | 4 |
++| D · Seedream两关键帧→Seedance 2.0 Mini（10.08s） | **4** | **4** | **4** | **2** | 3 | 4 | 4 | 3 | 2 | 4 |
++
++## 为什么这么评
++
++### A · 3D baseline
++- 结构真值：`e4a_execution/production/scene.html` 中 `LENS` 有4段，`linkGroups` 4个、`jointObjects` 5个；可逐帧控制角度/开合。
++- 所有部件、配色、缝线、点阵都是设计；无随机漂移。
++- 仍显“程序化CGI”：虽然已有 ACES、MeshPhysicalMaterial/clearcoat、RoomEnvironment、软阴影；这也是事实而非未加材质。故真实感低。
++
++### B1 / B2 · 上轮单图直接AI
++- B1: Upsampler LTX2.5，2.04s/768×448。真实光更戏剧化，但四段链变两根支杆、铰链消失。上轮报告有全部记录。
++- B2: Doubao Seedance2.0 Mini，10.08s/1280×720。更摄影且能长，但四段链→V形杆，关节/内罩变化；单图只约束起点。
++- 这两条仅作对照背景，不是本轮新证据。
++
++### C · Seedream 5.5重绘
++- 材质/阴影/反射/景深明显提升，摄影质感最强；构图基本同机位。
++- 折叠态：轮廓、铜棕内衬白点、缝线、接口等保留较好。展开态：黄铜关节被画成粗圆柱，添粗铜座/底座铜环；原3D的细关节/臂形变。`compare_seedream55_open_vs_3d.jpg` 可复核。
++- 所以“真实感4 / 一致性2”是真实冲突；不是用“整体更漂亮”盖过。
++
++### D · 两关键帧 Seedance 2.0 Mini
++- 真实视频 1280×720 / 24fps / 241帧 / 10.08s / H.264+AAC / 905,064B。
++- 1fps contact + 0/2.5/5/7.5/10s全帧：折叠→抬罩→半开→展开稳定；无硬切（`select=gt(scene,0.25)` 0帧），镜头轻微推进；首尾与两张Seedream重绘输入近似。
++- 结构仍=Seedream改版；没有证据保留原始4段/5关节。因此产品一致性 2。
++- 较上一轮单图：起始/结束跨度和关键部件稳定更好；这是“最平衡候选”。
++- 效率2：确认03:42→03:48（约5–6min），App预告5分钟；一天只成功1次。成本4：本次明确消耗“每日免费额度”，未付费。
++
++## 边界和未验证
++
++- **自审非盲评**：我既是实验者也是评审者；没有独立人类/模型盲评。正式状态是 UNRESOLVED。
++- **仅一次成功**：D 路线只生成1次；豆包提示“消耗每日免费额度”，未再浪费额度重复。因此不能声称为稳定能力。
++- **动态检查程度有限**：1fps 接触表 + 5张全帧 + scene-change 检测；没有做逐帧3D投影/光流/关节重建误差，不能排除每秒内细抖或瞬态变形。未做声音设计评审。
++- **观察不能当测量**：展开态“只清楚看到2段白臂”是视觉观察；4段源来自代码。没有独立几何测量证明所有4段的视角遮挡情况。
++- **未实际跑**：depth/pose控制、3D渲染增强、多角度参考、reference-video输入。它们只记录为未成功/未执行，不是成功clip。
++- **模型版本**：Seedream 5.5（图像）与 Seedance 2.0 Mini（视频）来自 Doubao App UI标签；无独立API型号可核。黑盒可能变更/限流。
++- **成本未列单价**：只能确认未输入支付方式/未买订阅；App说消耗每日免费额度，未显示内部货币价格。
++- **人评/正式验收/发布**：无。
++
++## 与上一轮的真实差异一句话
++
++上一轮 = 单图+prompt，结构×；本轮 = Seedream重绘的两个关键端点，让视频首尾明显更稳、摄影感更强；但重绘已改关节，**答案不是“真解决”，是“有方向、更近、仍不达结构”**。
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md b/experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md
+new file mode 100644
+index 0000000..ac9feb2
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md
+@@ -0,0 +1,41 @@
++# 03 · 效率与成本账（实际发生）
++
++时间均为 2026-12-21 Asia/Shanghai。没有可用API用量单时只写观察值，不猜。
++
++## 本轮成功路径
++
++| 步骤 | 平台/方式 | 时间/额度 | 结果 |
++|---|---|---|---|
++| 3D 关键帧（折叠/展开） | 上轮 Three.js 场景原图；仅读取，不改模型 | 沿用资产 | 1920×1080 两张 |
++| Seedream 5.5 折叠重绘 | Doubao App → AI创作→图像；CUA 上传/提示/下载 | 发送03:29；观察≤1分钟出现结果；未出现付款 | 2048×1152 PNG，972,629B |
++| Seedream 5.5 展开重绘 | 同上 | 发送03:36；观察≤~2分钟（轮询有延迟） | 2048×1152 PNG，1,991,613B |
++| Seedance 2.0 Mini 两关键帧视频 | Doubao App → AI创作→视频；CUA；两张图+首尾prompt；视频生成参数二次确认 | 确认03:42 → 约03:48完成；App提示约5分钟；**消耗每日免费额度1次** | 10.08s，720p/24fps，905,064B |
++| 下载 | CUA → 视频编辑预览 → 保存/下载；`~/Downloads/生成折叠臂展开视频.mp4` | ~1分钟（含等待界面） | 已移入工作区 |
++| 成片剪辑/音频/QA | 本地 ffmpeg、Playwright/Chromium、numpy | 数分钟；本机 | 41.2667s，主片8,500,284B |
++
++**付费：$0。未订阅、未充值、未购买。** Doubao App 声称该视频“本次生成将消耗每日免费额度”；额度数字未显示，不称“零资源消耗”。
++
++## 尝试但没得到输出的路线
++
++| 路线 | 方法 | 耗时/成本 | 实际结果 |
++|---|---|---|---|
++| HF LTX-2.3 ReStyle，3D视频→AI | Safari CUA 上传 3D 97帧；Human 已登录 HF；点击 Restyle | 前轮已发生；曾见 “Successfully acquired a GPU”、ZeroGPU init 80–98% | 红色“错误”，无输出；未付费 |
++| Wan2.1 VACE-1.3B（HF fffiloni） | 查 `/gradio_api/info` + 源码 | 未提交推理 | Space 为 shared UI，README源码写明需 duplicate 到 L40s 私卡(约$1.80/h)；其他副本 CPU/PAUSED/BUILD_ERROR。**按边界不付费 -> 未跑** |
++| Seedance 2.5 / 2.6 | Doubao模型菜单点选 | 未付费 | 弹“豆包订阅”后关闭，未订阅 |
++| Seedance 2.0 Mini 的“视频参考”上传 | “＋”文件框选择 3D MP4 | 尝试 | 只显示/接受 jpg；打开按钮禁用 |
++| 普通对话上传 3D MP4 作参考 | 上传文件或图片 -> mp4 | 尝试 | 对话框关闭但无附件出现；未参与生成 |
++| 上一轮 Seedance 单图视频 | 上轮已做 | 记录 | 10.08s / 720p，成功但结构不合；不计本轮新成功 |
++
++## 误操作（已纠正，未扣额度）
++
++在两关键帧任务初试时，CUA paste 错误地把一段**旧剪贴板 MAIBuild 文本**放进输入框，而我们的读回并未找到“参考图1...”；仍点击发送后出现“MAIBuild…参数确认”，**没有生成**。我们立即回复“不确认，请取消这次生成…不要开始，不消耗额度”，豆包回复：“好的，已经取消本次视频生成，不会消耗额度。”
++
++随后 Shift+Cmd+K 开新对话→重新选两张图→用 `typeText` 输入→**读出“参考图1是首帧…”且出现1次、无MAIBuild**→才发送→确认→生成成功。
++教训：CUA `paste` 的 dispatched 不等于内容正确；重要输入必须读回。该失败不是付费任务，不计输出。
++
++## QA/计算
++
++- 编码：主片 41.2667s / 1238帧 / 1920×1080 / 30fps / yuv420p(tv,bt709)；AAC 48k stereo；8,500,284B；SHA256 `ced2a99b…925d13`。
++- 音频合成：−24.8→经 +4.8dB → **−20.0 LUFS / true peak −9.2 dBFS / LRA5.3**（本轮中性ambient，不是音乐版权素材）。
++- 全片 decode error 0；blackdetect 0；色域统一后 reformat warning 0。
++- 所有交付文件 SHA256 在 `deliverables/checksums.sha256`。
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md b/experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md
+new file mode 100644
+index 0000000..5830d5a
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md
+@@ -0,0 +1,44 @@
++# 04 · 可复用经验、失败原因与下一步
++
++## 本轮确认的
++
++1. **两张关键帧是真实、有效的新输入方式。** Doubao Seedance 2.0 Mini 的 AI创作→视频 composer 可以先后添加两张图；与单图相比，这次视频的首/尾与两张重绘输入明显更贴合，运动过程也更连续。这是可用的事实，不是因为“prompt更长”。
++2. **只控制端点，控制不了几何真值。** 两张图来自 Seedream；Seedream 展开图已经把黄铜关节/铜座改大。视频忠实地把这个“改版”动起来，因此结构一致性问题早在重绘阶段发生；视频阶段不能修复。
++3. **真实感与结构必须分开打分。** Seedream重绘//两关键帧视频真实感最好（4/5自审），但一致性只2/5；3D baseline一致性5、真实感2。合成一个分只会掩盖冲突。
++4. **3D baseline的不可替代不是“更真实”，而是定义结构和运动真值。** 任何AI都是在这个 ground truth 上做外观提案。真正值得做的下一步是把 depth/pose/3D motion 作为输入，而不是仅把3D当首帧来源。
++
++## 哪些做法不值得继续
++
++- 反复更换“更长/更精确”的 prompt、只换模型：上一轮已证否；本轮再次确认。
++- 把“单张参考图+prompt”的直接AI作为产品几何的最终生成。
++- 为跑通一个实验去订阅/买GPU；本轮维持不付费并如实标出不能跑。
++- 用失败尝试的截图/视频冒充分路线成片。
++
++## 失败机制（按因果顺序）
++
++1. **上游几何漂移**：Seedream 5.5 的重绘不是结构保持的 image edit；在折叠态几乎看不出，展开态关节会变形。
++2. **中间无约束**：两关键帧只固定首/尾；中间靠模型补间，无法知道真实4段链的逐节姿态/深度；无可用 VACE/ReStyle。
++3. **评估手段有限**：1fps + 5全帧 + scene detect；没有关节级/重投影误差。需要自动的3D结构评测。
++4. **额度只允许1次**：无法验证可重复；“成功一次”不当稳定能力。
++
++## 复用的工程经验
++
++- Doubao AI创作→视频：`资源选择`后需等1s+再看文件对话框；新放入目录需关闭重开对话框才刷新；选中文件后点击“打开”，AX `AXOpen` 可能报 -25205。
++- 多图：在视频 composer 里先添加一张，再点“＋”添加第二张；两块 blob 缩略图会并存。顺序=prompt 图1/图2。
++- 读回：CUA `typeText` 对长中文可能延迟(>0.8s)生效；先**等1–3秒再读**，否则会重输导致重复。`paste` 不保证内容正确；**必须读回**具体关键词、次数、排除旧文本。
++- 豆包的“视频生成参数确认”是二次确认门；在确认之前尚未生成——误发能在这一步阻断；之后回复“不确认/取消”会回复“不会消耗额度”。不要点发送后不看。
++- 下载路径：`AI创作` video->完成->点缩略图进入预览（新UI右上“保存”即下载）-> ~/Downloads/最新mp4。具体文件名随时间变化，以 mtime/size 验证。
++- 内容规范：图片缩略图路径从 AXImage 的 blob: 无法直接外取；结果签名 URL 可 HTTP下载（Cua 首帧 from UI）。必须核对是哪个结果。
++- 颜色：不同来源混合后要统一 yuv420p/tv/bt709；最终再编码；QA应检查 `color_range/space` 和 decode errors。
++
++## 下一步（建议优先顺序）
++
++1. **找可用的 depth/pose/3D-control video 入口**（免费网页/可用GPU）：3D场景直接输出 depth/pose/edge/关键帧，先用短(≤4s)且低帧数测试，保证可重复；本次 VACE只能付费所以未试成。
++2. **先解决image edit的保形**：试试更低自由度 edit、局部重绘（只改材质/光，锁轮廓 mask）、多角度/多参考一致；把关节作为重点mask。
++3. **给关键帧加中段**：在4段链的关键枢轴角度画3–4张中间关键帧，而不是只用首尾；2D控制图与3D关键帧对应。
++4. **自动结构评测**：用同相机渲染轮廓/关节投影到每一帧，或至少人工逐帧计数；避免只凭“看起来像”。
++5. **重复验证**：固定输入至少3次，记录成功率；本轮只1次免费额度，不算稳定。
++
++## 一句话
++
++**本轮不是把产品做对了，而是确定了下一步的正确变量：让真实3D几何/运动成为AI的输入（不是只当参考首帧），并且约束要在重绘阶段就开始。**
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/README.md b/experiments/EXPERIMENT-04/e4a_structural_reality/README.md
+new file mode 100644
+index 0000000..7c6074c
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/README.md
+@@ -0,0 +1,34 @@
++# E4-A · 结构约束下的真实感提升（Round 2）
++
++**一句话：先把 3D 关键帧重绘成真实摄影，再把「折叠首帧 + 展开末帧」两张图一起交给 Seedance 2.0 Mini。**
++真实感明显提高，首尾也能贴合重绘输入；但 Seedream 在重绘时已经改了部分硬件结构（尤其黄铜关节/底座铜环），所以视频仍是“重绘版 LUMA”，不是严格保真的原 3D 结构。
++
++## 先看
++
++- **主实验片（41.27s / 1920×1080 / 30fps）**
++  [`deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4`](deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4)
++- 本轮最重要新证据（真实视频）
++  [`deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4`](deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4)
++  1280×720 · 24fps · 241帧 · 10.08s · H.264+AAC · 905,064B
++- 两张重绘关键帧（2048×1152）
++  [`02_Seedream55_folded_redraw.png`](deliverables/clips/02_Seedream55_folded_redraw.png) · [`03_Seedream55_open_redraw.png`](deliverables/clips/03_Seedream55_open_redraw.png)
++- 3D ground truth（4段链 / 5关节）
++  [`01_3D_baseline_unfold_4s.mp4`](deliverables/clips/01_3D_baseline_unfold_4s.mp4)
++- 关键对比图
++  [`contact_final.jpg`](deliverables/contact_final.jpg) · [`compare_seedream55_open_vs_3d.jpg`](deliverables/compare_seedream55_open_vs_3d.jpg) · [`compare_seedance2key_endpoints.png`](deliverables/compare_seedance2key_endpoints.png)
++
++## 报告
++
++1. [01_EXPERIMENT_REPORT.md](01_EXPERIMENT_REPORT.md) — 方法、结果、7个必答问题
++2. [02_EVALUATION_AND_LIMITS.md](02_EVALUATION_AND_LIMITS.md) — 十维自审（真实感与结构分列）、限制
++3. [03_EFFICIENCY_COST_LEDGER.md](03_EFFICIENCY_COST_LEDGER.md) — 时间、失败/额度、成本
++4. [04_LEARNINGS_AND_NEXT.md](04_LEARNINGS_AND_NEXT.md) — 复用经验、失败原因、下一步
++5. [qa/qa_summary.json](qa/qa_summary.json) · [qa/final_probe.json](qa/final_probe.json) · [qa/final_contact.jpg](qa/final_contact.jpg)
++
++## 事实边界
++
++- **Harness-only H1**：外部工具（Doubao App / Seedream 5.5 / Seedance 2.0 Mini、Hugging Face Space 等）是 Harness 独立操作；**不是 MAICut 产品原生能力**。
++- LUMA 是**虚构产品**；视频不是可发布商业广告。
++- 没有付费、充值、订阅；没有发布视频；没有改 main、产品代码或旧实验文件。
++- 正式自审仍为 **UNRESOLVED**；没有盲测/人听/人评，不把 Harness 自评当正式验收。
++- 本轮唯一可用的“约束视频”样本只成功生成 **1 次**（消耗豆包每日免费额度 1 次）；不能宣称稳定可重复。
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4
+new file mode 100644
+index 0000000..009f634
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256 b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256
+new file mode 100644
+index 0000000..b473d36
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256
+@@ -0,0 +1,8 @@
++ced2a99bf7d4dc66e3e88a2d276074a0c652c279ebaf650d46b13cb5da925d13  ./LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4
++e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41  ./clips/01_3D_baseline_unfold_4s.mp4
++874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05  ./clips/02_Seedream55_folded_redraw.png
++391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750  ./clips/03_Seedream55_open_redraw.png
++7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb  ./clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4
++155bfa22663477f565396a51c1e3755450fbbde74a42a3abf2584748688fdad3  ./compare_seedance2key_endpoints.png
++57a79bcce2fad70f5d9485f9d7d8f967f57951d09b8198f5210d2536e6491834  ./compare_seedream55_open_vs_3d.jpg
++7b0ea5e9d7677193dfbed804cb7f81f30d75117fd9aab4ea983fcd07795cae4e  ./contact_final.jpg
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4
+new file mode 100644
+index 0000000..88a15ab
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png
+new file mode 100644
+index 0000000..b4624e2
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png
+new file mode 100644
+index 0000000..e2b2a2d
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4
+new file mode 100644
+index 0000000..add889e
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png
+new file mode 100644
+index 0000000..d9b91ff
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg
+new file mode 100644
+index 0000000..5392d8e
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg
+new file mode 100644
+index 0000000..9b6fb17
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4
+new file mode 100644
+index 0000000..88a15ab
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png
+new file mode 100644
+index 0000000..01ecfdc
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg
+new file mode 100644
+index 0000000..6909235
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg
+new file mode 100644
+index 0000000..5392d8e
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png
+new file mode 100644
+index 0000000..0fbf1a9
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png
+new file mode 100644
+index 0000000..4ab045b
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png
+new file mode 100644
+index 0000000..43eb8eb
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png
+new file mode 100644
+index 0000000..56021e3
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg
+new file mode 100644
+index 0000000..93483b5
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png
+new file mode 100644
+index 0000000..e3269e4
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png
+new file mode 100644
+index 0000000..d9b91ff
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png
+new file mode 100644
+index 0000000..8861361
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png
+new file mode 100644
+index 0000000..b857b97
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png
+new file mode 100644
+index 0000000..9d69bec
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png
+new file mode 100644
+index 0000000..c1bbe62
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png
+new file mode 100644
+index 0000000..55b6d99
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png
+new file mode 100644
+index 0000000..8861361
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4
+new file mode 100644
+index 0000000..add889e
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav
+new file mode 100644
+index 0000000..8aa5918
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json
+new file mode 100644
+index 0000000..ac1d691
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json
+@@ -0,0 +1,45 @@
++{
++  "segs": [
++    [
++      "title",
++      3.0
++    ],
++    [
++      "recap",
++      4.0
++    ],
++    [
++      "baseline",
++      2.8
++    ],
++    [
++      "3dclip",
++      4.041667
++    ],
++    [
++      "redraw",
++      4.4
++    ],
++    [
++      "two_key",
++      3.4
++    ],
++    [
++      "2keyclip",
++      10.08
++    ],
++    [
++      "walls",
++      3.0
++    ],
++    [
++      "verdict",
++      4.0
++    ],
++    [
++      "end",
++      2.6
++    ]
++  ],
++  "actual_concat_duration": 41.266667
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg
+new file mode 100644
+index 0000000..3c0226d
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg
+new file mode 100644
+index 0000000..6eae2f0
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png
+new file mode 100644
+index 0000000..b4624e2
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png
+new file mode 100644
+index 0000000..e2b2a2d
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py b/experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py
+new file mode 100644
+index 0000000..fa79e6e
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py
+@@ -0,0 +1,66 @@
++import subprocess, json, os
++from pathlib import Path
++
++FF = '/Users/wang/.local/bin/ffmpeg'
++FP = '/Users/wang/.local/bin/ffprobe'
++root = Path(__file__).resolve().parent.parent
++cards = root / 'production' / 'cards'
++out = root / 'evidence' / 'outputs'
++td = root / 'production' / 'segments'
++td.mkdir(parents=True, exist_ok=True)
++
++segs = [
++    ('title', 3.0),
++    ('recap', 4.0),
++    ('baseline', 2.8),
++    ('3dclip', 4.041667),
++    ('redraw', 4.4),
++    ('two_key', 3.4),
++    ('2keyclip', 10.08),
++    ('walls', 3.0),
++    ('verdict', 4.0),
++    ('end', 2.6),
++]
++
++def run(cmd):
++    p = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
++    if p.returncode:
++        raise RuntimeError(p.stderr[-2000:])
++
++files = []
++for i, (name, d) in enumerate(segs):
++    op = td / f'{i:02d}_{name}.mp4'
++    fade = f'fade=t=in:st=0:d=0.20,fade=t=out:st={d-0.20:.4f}:d=0.20'
++    if name == '3dclip':
++        src = root / 'evidence' / '3d_base_unfold_legacy.mp4'
++        cmd = [FF, '-y', '-v', 'error', '-i', str(src), '-an',
++               '-vf', f'fps=30,scale=1920:1080,format=yuv420p,{fade}',
++               '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(op)]
++    elif name == '2keyclip':
++        src = out / 'doubao_seedance20mini_2key_unfold.mp4'
++        cmd = [FF, '-y', '-v', 'error', '-i', str(src), '-an',
++               '-vf', f'fps=30,scale=1920:1080:flags=lanczos,format=yuv420p,{fade}',
++               '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(op)]
++    else:
++        img = cards / f'card_{name}.png'
++        cmd = [FF, '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', str(img), '-t', str(d),
++               '-r', '30', '-vf', f'format=yuv420p,{fade}',
++               '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-an', str(op)]
++    run(cmd)
++    files.append(str(op))
++    pr = subprocess.run([FP, '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(op)],
++                        capture_output=True, text=True, check=True)
++    print(os.path.basename(op), pr.stdout.strip())
++
++lst = td / 'list.txt'
++lst.write_text(''.join("file '"+f.replace("'", "'\\''")+"'\n" for f in files))
++concat = td / 'concat_video.mp4'
++run([FF, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', str(concat)])
++dur = float(subprocess.run([FP, '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(concat)],
++                           capture_output=True, text=True, check=True).stdout.strip())
++print('CONCAT DURATION', dur)
++
++json.dump({'segs': segs, 'actual_concat_duration': dur}, open(out / 'lab_timeline.json', 'w'), ensure_ascii=False, indent=2)
++conf = out.parent / 'lab_timeline.json'
++if conf.exists():
++    conf.write_text((out / 'lab_timeline.json').read_text())
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py b/experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py
+new file mode 100644
+index 0000000..cad3cc9
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py
+@@ -0,0 +1,61 @@
++import numpy as np, wave, json
++from pathlib import Path
++
++root = Path(__file__).resolve().parent.parent
++out = root / 'evidence' / 'outputs'
++tl = json.load(open(out / 'lab_timeline.json'))
++dur = float(tl['actual_concat_duration'])
++segs = tl['segs']
++sr = 48000
++N = int(round(dur * sr))
++t = np.arange(N) / sr
++outv = np.zeros(N, dtype=np.float64)
++
++bounds = [0.0]
++for _, d in segs:
++    bounds.append(bounds[-1] + float(d))
++chord_bounds = [0, dur/6, dur/3, dur/2, 2*dur/3, 5*dur/6, dur]
++chords = [
++    [146.83, 220.0, 329.63, 369.99, 554.37],
++    [123.47, 196.0, 220.0, 293.66, 329.63],
++    [98.0, 196.0, 246.94, 293.66, 369.99],
++    [110.0, 220.0, 277.18, 329.63, 369.99],
++    [123.47, 196.0, 220.0, 293.66, 329.63],
++    [146.83, 220.0, 329.63, 369.99, 554.37],
++]
++for (a, b), fs in zip(zip(chord_bounds[:-1], chord_bounds[1:]), chords):
++    u = np.clip((t-a)/max(1e-9, b-a), 0, 1)
++    env = np.clip(np.minimum(1, u*5)*np.minimum(1, (1-u)*5), 0, 1)**1.6
++    for j, f in enumerate(fs):
++        ph = 2*np.pi*f*t + .7*np.sin(2*np.pi*.11*t+j)
++        outv += env*(.052/(1+j*.35))*np.sin(ph)*(1+.22*np.sin(2*np.pi*(.07+j*.013)*t+j*1.7))
++    outv += env*.065*np.sin(2*np.pi*(fs[0]/2)*t) + env*.045*np.sin(2*np.pi*(fs[0]/2*.5)*t)
++
++# felt-bell on the starts of the new film's chapters
++bell_fs = [587.33, 659.25, 739.99, 880.0, 587.33, 739.99, 659.25, 880.0, 587.33, 659.25]
++for tt, f in zip(bounds[:-1], bell_fs):
++    tt = max(.15, tt + .06)
++    d = t - tt
++    m = (d >= 0) & (d < 2.2)
++    dm = d[m]
++    bell = np.exp(-dm*2.8)*(1-np.exp(-dm*120))*np.sin(2*np.pi*f*dm) + .35*np.exp(-dm*4.0)*np.sin(2*np.pi*f*2.01*dm)
++    outv[m] += 0.045*bell
++
++# subtle transition air
++for tt in [b for b in bounds[1:] if b < dur - .2]:
++    d = t - tt
++    m = (d >= -.05) & (d < .45)
++    x = np.clip((d[m]+.05)/.5, 0, 1)
++    env = np.sin(np.pi*x)**2
++    outv[m] += .012*env*np.sin(2*np.pi*(520+900*x)*d[m])*np.exp(-x*2)
++
++outv[:int(.4*sr)] *= np.linspace(0, 1, int(.4*sr))
++outv[-int(1.0*sr):] *= np.linspace(1, 0, int(1.0*sr))
++outv = outv / np.max(np.abs(outv)) * 0.20
++st = np.stack([outv, np.concatenate([np.zeros(330), outv[:-330]])*0.92], axis=1)
++st = np.clip(st, -.95, .95)
++wav = out / 'lab_audio.wav'
++with wave.open(str(wav), 'wb') as w:
++    w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
++    w.writeframes((st*32767).astype('<i2').tobytes())
++print('wrote', wav, 'duration', dur, 'peak', float(np.max(np.abs(st))))
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png
+new file mode 100644
+index 0000000..c988430
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png
+new file mode 100644
+index 0000000..8f00247
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png
+new file mode 100644
+index 0000000..84d2ae9
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png
+new file mode 100644
+index 0000000..2e5852b
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png
+new file mode 100644
+index 0000000..c16d042
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png
+new file mode 100644
+index 0000000..5e4536d
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png
+new file mode 100644
+index 0000000..83ea047
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png
+new file mode 100644
+index 0000000..781beb1
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg
+new file mode 100644
+index 0000000..fd9cfa7
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html
+new file mode 100644
+index 0000000..3c0d4a0
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html
+@@ -0,0 +1,157 @@
++<!doctype html>
++<html lang="zh-CN"><head><meta charset="utf-8">
++<style>
++*{box-sizing:border-box}
++html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#040908;color:#efe5d0;font-family:"Avenir Next","Helvetica Neue",sans-serif;}
++.card{display:none;position:relative;width:1920px;height:1080px;padding:64px 92px 58px;overflow:hidden;
++background:radial-gradient(1100px 650px at 72% 18%,rgba(62,86,63,.23),transparent 62%),
++radial-gradient(800px 500px at 20% 95%,rgba(127,91,45,.16),transparent 70%),
++linear-gradient(145deg,#06100c 0%,#040908 60%,#080d0a 100%);}
++.card.on{display:flex;flex-direction:column;}
++.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:
++repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
++radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
++.top{display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:#9bae9f;border-bottom:1px solid rgba(205,185,140,.25);padding-bottom:18px;z-index:2;}
++.top b{font-weight:500;letter-spacing:.2em;}
++.body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:2;min-height:0;}
++.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#c5a36a;margin-bottom:16px;}
++h1{font-family:"Songti SC",serif;font-weight:400;font-size:118px;line-height:1.04;letter-spacing:.01em;margin:0 0 18px;color:#f2e8d5;}
++h2{font-family:"Songti SC",serif;font-weight:400;font-size:76px;line-height:1.14;margin:0 0 20px;color:#f2e8d5;}
++h3{font-family:"Songti SC",serif;font-weight:400;font-size:44px;line-height:1.3;margin:0 0 14px;}
++.sub{font-family:"Songti SC",serif;font-size:38px;line-height:1.5;color:#cfd2bf;max-width:1560px;}
++.sub em{font-style:normal;color:#d3b37a;}
++.small{font-size:24px;color:#aab6a9;line-height:1.55;}
++.mono{font-family:"SF Mono","Menlo",monospace;font-size:22px;letter-spacing:.01em;color:#aab7a8;line-height:1.55;}
++.gold{color:#d3b37a}.green{color:#b5c89f}.red{color:#e59a7d}
++.footer{display:flex;justify-content:space-between;font-size:19px;letter-spacing:.06em;color:#8e9f91;border-top:1px solid rgba(205,185,140,.18);padding-top:14px;z-index:2;}
++.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
++.num{font-size:20px;color:#c5a36a;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;}
++ul.clean{list-style:none;margin:0;padding:0}
++ul.clean li{padding:0 0 10px 0;font-size:27px;line-height:1.45;color:#cdd5c6}
++ul.clean li b{color:#e8d8b8;font-weight:500}
++.pill{display:inline-block;border:1px solid rgba(205,185,140,.35);padding:8px 18px;border-radius:99px;font-size:20px;color:#c5bca7;margin-right:12px}
++.rule{height:1px;background:rgba(205,185,140,.3);margin:18px 0}
++.bigstat{font-size:72px;line-height:1;color:#d3b37a;font-family:"Avenir Next";font-weight:500}
++.quote{font-family:"Songti SC";font-size:30px;line-height:1.5;color:#c8c8b5;border-left:2px solid #c5a36a;padding-left:26px}
++.strip{width:100%;height:207px;object-fit:cover;border:1px solid rgba(205,185,140,.24);display:block;}
++.strip.smaller{height:182px}
++.cap{font-size:22px;color:#aab6a9;line-height:1.4;margin-top:5px;}
++.imgstack{display:flex;flex-direction:column;gap:12px;}
++.sideimg{width:640px;height:360px;object-fit:cover;border:1px solid rgba(205,185,140,.25);}
++.wallrow{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
++.wall{border:1px solid rgba(205,185,140,.22);padding:14px 22px;background:rgba(255,255,255,.018);}
++.wall .t{font-size:25px;color:#efe1c5}.wall .e{font-size:22px;line-height:1.42;color:#c5a48e;margin-top:4px}
++.columns{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:10px}
++.col h3{color:#d3b37a;font-size:38px}
++.col p{font-size:26px;line-height:1.45;color:#cad2c3;margin:0 0 8px}
++</style></head><body>
++
++<section class="card" id="title">
++ <div class="top"><b>EXPERIMENT-04 · E4-A · VISUAL TECHNOLOGY LAB · ROUND 2</b><span>2026.12.21 · HARNESS-ONLY H1</span></div>
++ <div class="body">
++  <div class="kicker">STRUCTURE-CONSTRAINED REALISM</div>
++  <h1>真实感，<br>必须拿结构来换吗？</h1>
++  <div class="sub">同一款虚构 LUMA 折叠台灯。<br>这一次，不再只给 AI 一张图 + prompt：<em>给它3D关键帧，试首尾约束。</em></div>
++ </div>
++ <div class="footer"><span>不是完整商业广告 · LUMA IS A FICTIONAL PRODUCT</span><span>NOT MAICUT PRODUCT-NATIVE · NOT FOR PUBLICATION</span></div>
++</section>
++
++<section class="card" id="recap">
++ <div class="top"><b>00 / WHAT THE LAST ROUND PROVED</b><span>从真实失败出发</span></div>
++ <div class="body grid">
++  <div>
++   <div class="kicker">NOT A PROMPT PROBLEM</div>
++   <h2>上一轮：<br>光更像真的，<br>结构却变了。</h2>
++   <div class="mono">3D baseline · 4 links / 5 joints · exact</div>
++   <div class="rule"></div>
++   <div class="small">LTX 2.5 / Seedance 2.0 Mini：只给 folded 静帧+prompt 时，光影/材质提升，但四段链在视频中变成支杆，关节与罩形漂移。<br><br>HF ReStyle 试了 3D动画→视频，登录后拿到 GPU，但仍报错，无输出。<br>VACE 有 control 接口，公开入口要求付费 L40s。</div>
++  </div>
++  <div class="imgstack">
++   <img class="strip smaller" src="../../evidence/outputs/legacy_doubao_frame6.jpg">
++   <div class="cap">上轮 Seedance 2.0 Mini（单静帧参考）：摄影光↑，结构×。</div>
++   <img class="strip smaller" src="../../../e4a_visual_lab/evidence/inputs/luma_ref_h_open.jpg">
++   <div class="cap">3D ground truth：4段链、5个黄铜关节。</div>
++  </div>
++ </div>
++ <div class="footer"><span>ROUND 1 EVIDENCE · SEE e4a_visual_lab</span><span>FAILURE IS EVIDENCE, NOT A CLIP</span></div>
++</section>
++
++<section class="card" id="baseline">
++ <div class="top"><b>01 / CONTROL · NO AI GENERATION</b><span>3D GROUND TRUTH</span></div>
++ <div class="body">
++  <div class="kicker">THREE.JS · 97 FRAMES · 4.04s · LOCAL RENDER</div>
++  <h1>3D baseline</h1>
++  <div class="sub">结构完整性：<em>4段链 / 5个黄铜关节 / 鼠尾草绿罩 / 奶油白底座 / 暖光连续。</em><br>可控性最高，但仍是明显的程序化 CGI。</div>
++  <div class="rule"></div>
++  <div class="mono">ACES · MeshPhysicalMaterial · clearcoat · RoomEnvironment · 2048² shadows. PBR already there; look still synthetic.</div>
++ </div>
++ <div class="footer"><span>CONTROL FOR THE SAME FOLD → LIGHT ACTION</span><span>HARNESS-ONLY H1</span></div>
++</section>
++
++<section class="card" id="redraw">
++ <div class="top"><b>02 / 3D KEYFRAME → AI IMAGE</b><span>SEEDREAM 5.5 · DOUBAO APP · CUA</span></div>
++ <div class="body">
++  <div class="kicker">FIRST MAKE THE KEYFRAME PHOTOGRAPHIC</div>
++  <h2 style="font-size:66px;margin-bottom:12px">Seedream 5.5 重绘：材质、光、反射升级。</h2>
++  <div class="imgstack">
++   <div><img class="strip" src="../../evidence/outputs/compare_3d_vs_seedream55_folded.jpg"><div class="cap">折叠 3D → 重绘：大体保留轮廓与铜棕白点内衬；材质/接触影明显更摄影。</div></div>
++   <div><img class="strip" src="../../evidence/outputs/compare_3d_vs_seedream55_open.jpg"><div class="cap">展开 3D → 重绘：伞罩/底座还在，但黄铜关节被放大、底座多铜环——<span class="red">结构并非严格保持</span>。</div></div>
++  </div>
++ </div>
++ <div class="footer"><span>2048×1152 · TWO KEYFRAMES GENERATED FROM CLEAN 3D FRAMES</span><span>2D REDRAW ≠ STRUCTURE-PRESERVING</span></div>
++</section>
++
++<section class="card" id="two_key">
++ <div class="top"><b>03 / TWO KEYFRAMES → AI VIDEO</b><span>SEEDANCE 2.0 MINI · 10s · 720p</span></div>
++ <div class="body">
++  <div class="kicker">GIVE THE MODEL BOTH END STATES</div>
++  <h1>图1 折叠首帧 → 图2 展开末帧</h1>
++  <div class="sub">不是单图+prompt。两张 Seedream 重绘同时送入 Seedance：<br><em>首尾状态 + 四段臂/铰链数量/比例/颜色的一致性锁。</em></div>
++  <div class="rule"></div>
++  <div class="mono">Seedance 2.0 Mini · 10s · 16:9 · 720p · 1 daily free quota · CUA<br>本次唯一确认任务：图1=folded redraw · 图2=open redraw</div>
++ </div>
++ <div class="footer"><span>ACTUAL GENERATION · NOT A MOCK · NOT YET A WINNER</span><span>HARNESS-ONLY H1</span></div>
++</section>
++
++<section class="card" id="walls">
++ <div class="top"><b>04 / THE CONTROL VIDEO ROAD WE COULD NOT RUN</b><span>DEPTH / POSE / VIDEO REFERENCE</span></div>
++ <div class="body">
++  <div class="kicker">BLOCKED — NOT A SUCCESS CLIP</div>
++  <h2>想要“深度/姿态”控制，<br>但免费入口不通。</h2>
++  <div class="wallrow">
++   <div class="wall"><div class="t">Wan 2.1 VACE-1.3B（HF）</div><div class="e">Gradio 有 src_video / ref images / prompt；公开 Space 仅 shared UI，需复制到 L40s 私卡约 $1.80/h。其它副本：CPU / PAUSED / BUILD_ERROR。</div></div>
++   <div class="wall"><div class="t">HF LTX-2.3 ReStyle</div><div class="e">已上传 3D 97帧动画；HF 登录后 “Successfully acquired a GPU”，ZeroGPU init 80–98%，随后红色“错误”。无输出。</div></div>
++   <div class="wall"><div class="t">Seedance 2.5 / 2.6</div><div class="e">出现在模型菜单；点选 Seedance 2.5 后弹“豆包订阅”。按边界不订阅、不充值。</div></div>
++   <div class="wall"><div class="t">Seedance 2.0 Mini · 视频模式</div><div class="e">“＋”文件框只收图片；参考视频不被接受。普通对话上传 3D MP4 后也没有附件出现。</div></div>
++  </div>
++  <div class="rule"></div>
++  <div class="small">结果：本轮没有可用的 depth/pose 对照视频。我们记录了限制，不用失败产物冒充路线。</div>
++ </div>
++ <div class="footer"><span>NO PAID SUBSCRIPTION · NO PUBLICATION</span><span>CATALOGUE OF BLOCKERS</span></div>
++</section>
++
++<section class="card" id="verdict">
++ <div class="top"><b>05 / WHAT THIS ROUND CAN SAY</b><span>REALISM vs STRUCTURE · SEPARATE SCORES</span></div>
++ <div class="body">
++  <div class="kicker">NOT A SINGLE SCORE</div>
++  <h1>真实感明显前进；<br>结构仍不是原版。</h1>
++  <div class="columns">
++   <div class="col"><h3>赢家 / 候选</h3><p><b>真实感：</b>Seedream 5.5 重绘（材质/阴影/反射最强），两关键帧 Seedance 也保住了摄影质感。</p><p><b>结构：</b>3D baseline 仍最准（4段链/5关节）。<b>最平衡：</b>两张关键帧→Seedance（候选，未通关）。</p></div>
++   <div class="col"><h3>仍未解决</h3><p>首尾贴合、过渡连贯、无硬切；但大铜关节/铜座是 Seedream 改版，<b>不能证实原始4段/5关节</b>。</p><p>中间靠 AI 补间，没有 depth/pose 约束；只有1次成功，未验证可重复。</p></div>
++  </div>
++  <div class="rule"></div>
++  <div class="quote">3D不可替代：给出真实运动链、机位与接触几何。<br>下一步：把 <span class="gold">depth / pose / 3D motion</span> 真正变成输入，再反复跑。</div>
++ </div>
++ <div class="footer"><span>VERDICT AFTER REVIEWING THE ACTUAL 2-KEYFRAME CLIP</span><span>HARNESS-ONLY H1</span></div>
++</section>
++
++<section class="card" id="end">
++ <div class="top"><b>END / NEXT ROUND</b><span>EXPERIMENT-04 · E4-A</span></div>
++ <div class="body">
++  <div class="kicker">STOP HERE, WITH THE LIMIT VISIBLE</div>
++  <h1>不是证明了工具能生成视频——<br>而是看清它为什么还不行。</h1>
++  <div class="sub">下一轮：找到能用的 control-video / depth / pose 入口，<br>用同一 3D 动作做单变量对照；重复，而不是偶然一次。</div>
++ </div>
++ <div class="footer"><span>LUMA IS A FICTIONAL PRODUCT · HARNESS-ONLY</span><span>NOT FOR PUBLICATION · NOT MAICUT NATIVE</span></div>
++</section>
++</body></html>
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs
+new file mode 100644
+index 0000000..64be88c
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs
+@@ -0,0 +1,15 @@
++const pw=require('/tmp/e03_pydeps/playwright/driver/package');
++const path=require('path');
++(async()=>{
++  const b=await pw.chromium.launch({executablePath:'/tmp/e03_browsers/chrome-headless-shell-mac-arm64/chrome-headless-shell',headless:true,args:['--allow-file-access-from-files']});
++  const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
++  await p.goto('file://'+path.join(__dirname,'lab_cards.html'));
++  const ids=['title','recap','baseline','redraw','two_key','walls','verdict','end'];
++  for(const id of ids){
++    await p.evaluate(id=>{document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id===id));},id);
++    await p.waitForTimeout(300);
++    await p.screenshot({path:path.join(__dirname,'card_'+id+'.png')});
++    console.log(id);
++  }
++  await b.close();
++})();
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4
+new file mode 100644
+index 0000000..81ffeeb
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4
+new file mode 100644
+index 0000000..7dae8f0
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4
+new file mode 100644
+index 0000000..df5692b
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4
+new file mode 100644
+index 0000000..1f5f840
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4
+new file mode 100644
+index 0000000..31444aa
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4
+new file mode 100644
+index 0000000..05088d5
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4
+new file mode 100644
+index 0000000..8224b07
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4
+new file mode 100644
+index 0000000..2ef0958
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4
+new file mode 100644
+index 0000000..24780ad
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4
+new file mode 100644
+index 0000000..94d2736
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4 b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4
+new file mode 100644
+index 0000000..eabc60d
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4 differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt
+new file mode 100644
+index 0000000..766b9ab
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt
+@@ -0,0 +1,10 @@
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4'
++file '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4'
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json
+new file mode 100644
+index 0000000..bec4cf5
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json
+@@ -0,0 +1,20 @@
++{
++    "streams": [
++        {
++            "codec_name": "h264",
++            "width": 1280,
++            "height": 720,
++            "r_frame_rate": "24/1",
++            "nb_frames": "241"
++        },
++        {
++            "codec_name": "aac",
++            "r_frame_rate": "0/0",
++            "nb_frames": "437"
++        }
++    ],
++    "format": {
++        "duration": "10.080000",
++        "size": "905064"
++    }
++}
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt
+new file mode 100644
+index 0000000..55f391b
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt
+@@ -0,0 +1,26 @@
++Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4':
++  Metadata:
++    major_brand     : isom
++    minor_version   : 512
++    compatible_brands: isomiso2avc1mp41
++    encoder         : Lavf63.21.102
++  Duration: 00:00:41.27, start: 0.000000, bitrate: 1647 kb/s
++  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 1446 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
++    Metadata:
++      handler_name    : VideoHandler
++      encoder         : Lavc63.30.100 libx264
++  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 191 kb/s (default)
++    Metadata:
++      handler_name    : SoundHandler
++Stream mapping:
++  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
++Press [q] to stop, [?] for help
++Output #0, null, to 'pipe:':
++  Metadata:
++    encoder         : Lavf63.21.102
++  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1920x1080, q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
++    Metadata:
++      encoder         : Lavc63.30.100 wrapped_avframe
++      handler_name    : VideoHandler
++[out#0/null @ 0x1556186c0] video:513KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
++frame= 1238 fps=0.0 q=-0.0 Lsize=N/A time=00:00:41.26 bitrate=N/A speed=  53x elapsed=0:00:00.77    
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt
+new file mode 100644
+index 0000000..6302b18
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt
+@@ -0,0 +1,457 @@
++Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4':
++  Metadata:
++    major_brand     : isom
++    minor_version   : 512
++    compatible_brands: isomiso2avc1mp41
++    encoder         : Lavf63.21.102
++  Duration: 00:00:41.27, start: 0.000000, bitrate: 1647 kb/s
++  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 1446 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
++    Metadata:
++      handler_name    : VideoHandler
++      encoder         : Lavc63.30.100 libx264
++  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 191 kb/s (default)
++    Metadata:
++      handler_name    : SoundHandler
++Stream mapping:
++  Stream #0:1 (aac) -> ebur128:default
++  ebur128:out0 -> Stream #0:0 (pcm_s16le)
++  Stream #0:0 -> #0:1 (h264 (native) -> wrapped_avframe (native))
++Press [q] to stop, [?] for help
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.0999792  TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -62.7 -66.5 dBFS  TPK: -62.7 -66.5 dBFS
++Output #0, null, to 'pipe:':
++  Metadata:
++    encoder         : Lavf63.21.102
++  Stream #0:0: Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s
++    Metadata:
++      encoder         : Lavc63.30.100 pcm_s16le
++  Stream #0:1(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1920x1080, q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
++    Metadata:
++      encoder         : Lavc63.30.100 wrapped_avframe
++      handler_name    : VideoHandler
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.199979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -28.3 -29.0 dBFS  TPK: -28.3 -29.0 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.299979   TARGET:-23 LUFS    M:-120.7 S:-120.7     I: -70.0 LUFS       LRA:   0.0 LU  FTPK: -26.3 -27.0 dBFS  TPK: -26.3 -27.0 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.399979   TARGET:-23 LUFS    M: -33.1 S:-120.7     I: -33.1 LUFS       LRA:   0.0 LU  FTPK: -24.4 -25.2 dBFS  TPK: -24.4 -25.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.499979   TARGET:-23 LUFS    M: -31.3 S:-120.7     I: -32.1 LUFS       LRA:   0.0 LU  FTPK: -23.0 -23.7 dBFS  TPK: -23.0 -23.7 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.599979   TARGET:-23 LUFS    M: -30.2 S:-120.7     I: -31.4 LUFS       LRA:   0.0 LU  FTPK: -22.0 -22.8 dBFS  TPK: -22.0 -22.8 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.699979   TARGET:-23 LUFS    M: -29.5 S:-120.7     I: -30.8 LUFS       LRA:   0.0 LU  FTPK: -21.8 -22.6 dBFS  TPK: -21.8 -22.6 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.799979   TARGET:-23 LUFS    M: -28.4 S:-120.7     I: -30.2 LUFS       LRA:   0.0 LU  FTPK: -18.3 -19.1 dBFS  TPK: -18.3 -19.1 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.899979   TARGET:-23 LUFS    M: -27.1 S:-120.7     I: -29.5 LUFS       LRA:   0.0 LU  FTPK: -16.7 -17.4 dBFS  TPK: -16.7 -17.4 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 0.999979   TARGET:-23 LUFS    M: -25.6 S:-120.7     I: -28.7 LUFS       LRA:   0.0 LU  FTPK: -16.8 -17.5 dBFS  TPK: -16.7 -17.4 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.099979   TARGET:-23 LUFS    M: -24.1 S:-120.7     I: -27.8 LUFS       LRA:   0.0 LU  FTPK: -15.7 -16.5 dBFS  TPK: -15.7 -16.5 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.199979   TARGET:-23 LUFS    M: -22.7 S:-120.7     I: -26.8 LUFS       LRA:   0.0 LU  FTPK: -14.7 -15.5 dBFS  TPK: -14.7 -15.5 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.299979   TARGET:-23 LUFS    M: -21.4 S:-120.7     I: -25.9 LUFS       LRA:   0.0 LU  FTPK: -12.9 -13.6 dBFS  TPK: -12.9 -13.6 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.399979   TARGET:-23 LUFS    M: -20.2 S:-120.7     I: -24.9 LUFS       LRA:   0.0 LU  FTPK: -12.8 -13.6 dBFS  TPK: -12.8 -13.6 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.499979   TARGET:-23 LUFS    M: -19.3 S:-120.7     I: -24.1 LUFS       LRA:   0.0 LU  FTPK: -12.3 -13.4 dBFS  TPK: -12.3 -13.4 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.599979   TARGET:-23 LUFS    M: -18.8 S:-120.7     I: -23.3 LUFS       LRA:   0.0 LU  FTPK: -12.2 -12.9 dBFS  TPK: -12.2 -12.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.699979   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -22.4 LUFS       LRA:   0.0 LU  FTPK: -11.2 -11.9 dBFS  TPK: -11.2 -11.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.799979   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -22.0 LUFS       LRA:   0.0 LU  FTPK: -10.5 -11.2 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.899979   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -21.6 LUFS       LRA:   0.0 LU  FTPK: -11.2 -11.6 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 1.999979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -21.3 LUFS       LRA:   0.0 LU  FTPK: -10.8 -11.6 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.099979   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -21.1 LUFS       LRA:   0.0 LU  FTPK: -10.9 -11.6 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.199979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -20.6 LUFS       LRA:   0.0 LU  FTPK: -11.7 -12.2 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.299979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -20.5 LUFS       LRA:   0.0 LU  FTPK: -12.6 -13.4 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.399979   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -20.3 LUFS       LRA:   0.0 LU  FTPK: -11.1 -11.8 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.499979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -20.2 LUFS       LRA:   0.0 LU  FTPK: -11.4 -12.1 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.599979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -20.1 LUFS       LRA:   0.0 LU  FTPK: -11.8 -12.5 dBFS  TPK: -10.5 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.699979   TARGET:-23 LUFS    M: -18.4 S:-120.7     I: -20.0 LUFS       LRA:   0.0 LU  FTPK: -10.4 -11.8 dBFS  TPK: -10.4 -11.2 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.799979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -19.9 LUFS       LRA:   0.0 LU  FTPK:  -9.6 -10.3 dBFS  TPK:  -9.6 -10.3 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.899979   TARGET:-23 LUFS    M: -18.3 S:-120.7     I: -19.7 LUFS       LRA:   0.0 LU  FTPK:  -9.8 -10.6 dBFS  TPK:  -9.6 -10.3 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 2.999979   TARGET:-23 LUFS    M: -18.3 S: -20.2     I: -19.6 LUFS       LRA:  20.0 LU  FTPK:  -9.3 -10.3 dBFS  TPK:  -9.3 -10.3 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.099979   TARGET:-23 LUFS    M: -18.3 S: -20.0     I: -19.5 LUFS       LRA:  20.1 LU  FTPK:  -9.2  -9.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.199979   TARGET:-23 LUFS    M: -18.1 S: -19.7     I: -19.5 LUFS       LRA:  20.2 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.299979   TARGET:-23 LUFS    M: -18.0 S: -19.5     I: -19.4 LUFS       LRA:  20.3 LU  FTPK: -10.8 -11.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.399979   TARGET:-23 LUFS    M: -18.0 S: -19.3     I: -19.4 LUFS       LRA:   0.8 LU  FTPK: -11.0 -11.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.499979   TARGET:-23 LUFS    M: -18.0 S: -19.2     I: -19.3 LUFS       LRA:   1.0 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.599979   TARGET:-23 LUFS    M: -18.2 S: -19.0     I: -19.3 LUFS       LRA:   1.2 LU  FTPK: -10.8 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.699979   TARGET:-23 LUFS    M: -18.3 S: -18.9     I: -19.2 LUFS       LRA:   1.3 LU  FTPK: -10.7 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.799979   TARGET:-23 LUFS    M: -18.3 S: -18.7     I: -19.2 LUFS       LRA:   1.5 LU  FTPK: -11.8 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.899979   TARGET:-23 LUFS    M: -18.4 S: -18.6     I: -19.2 LUFS       LRA:   1.6 LU  FTPK: -11.5 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 3.999979   TARGET:-23 LUFS    M: -18.4 S: -18.5     I: -19.1 LUFS       LRA:   1.6 LU  FTPK: -12.0 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.099979   TARGET:-23 LUFS    M: -18.4 S: -18.4     I: -19.0 LUFS       LRA:   1.7 LU  FTPK: -10.8 -11.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.199979   TARGET:-23 LUFS    M: -18.4 S: -18.4     I: -19.0 LUFS       LRA:   1.8 LU  FTPK: -11.0 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.299979   TARGET:-23 LUFS    M: -18.4 S: -18.3     I: -19.0 LUFS       LRA:   1.8 LU  FTPK: -10.3 -11.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.399979   TARGET:-23 LUFS    M: -18.4 S: -18.3     I: -19.0 LUFS       LRA:   1.6 LU  FTPK:  -9.8 -10.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.499979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -11.6 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.599979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.699979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -10.6 -11.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.799979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -11.8 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.899979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -10.6 -11.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 4.999979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -10.3 -11.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.099979   TARGET:-23 LUFS    M: -18.5 S: -18.3     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -11.4 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.199979   TARGET:-23 LUFS    M: -18.6 S: -18.4     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -10.2 -11.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.299979   TARGET:-23 LUFS    M: -18.6 S: -18.4     I: -18.9 LUFS       LRA:   1.6 LU  FTPK: -10.4 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.399979   TARGET:-23 LUFS    M: -18.6 S: -18.4     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -11.7 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.499979   TARGET:-23 LUFS    M: -18.6 S: -18.4     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -11.6 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.599979   TARGET:-23 LUFS    M: -18.7 S: -18.4     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -12.5 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.699979   TARGET:-23 LUFS    M: -19.1 S: -18.5     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -13.6 -14.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.799979   TARGET:-23 LUFS    M: -19.7 S: -18.5     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -15.0 -15.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.899979   TARGET:-23 LUFS    M: -20.6 S: -18.6     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -15.9 -16.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 5.999979   TARGET:-23 LUFS    M: -21.8 S: -18.7     I: -18.9 LUFS       LRA:   1.4 LU  FTPK: -17.8 -18.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.099979   TARGET:-23 LUFS    M: -23.2 S: -18.9     I: -19.0 LUFS       LRA:   1.4 LU  FTPK: -19.1 -19.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.199979   TARGET:-23 LUFS    M: -24.6 S: -19.1     I: -19.0 LUFS       LRA:   1.4 LU  FTPK: -20.5 -21.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.299979   TARGET:-23 LUFS    M: -26.3 S: -19.2     I: -19.1 LUFS       LRA:   1.4 LU  FTPK: -21.3 -22.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.399979   TARGET:-23 LUFS    M: -28.1 S: -19.4     I: -19.2 LUFS       LRA:   1.2 LU  FTPK: -24.0 -24.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.499979   TARGET:-23 LUFS    M: -30.1 S: -19.6     I: -19.2 LUFS       LRA:   1.3 LU  FTPK: -27.0 -27.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.599979   TARGET:-23 LUFS    M: -32.6 S: -19.8     I: -19.2 LUFS       LRA:   1.4 LU  FTPK: -28.9 -29.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.699979   TARGET:-23 LUFS    M: -35.4 S: -20.0     I: -19.2 LUFS       LRA:   1.5 LU  FTPK: -35.1 -35.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.799979   TARGET:-23 LUFS    M: -38.8 S: -20.2     I: -19.2 LUFS       LRA:   1.6 LU  FTPK: -40.5 -41.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.899979   TARGET:-23 LUFS    M: -43.1 S: -20.5     I: -19.2 LUFS       LRA:   1.7 LU  FTPK: -54.4 -54.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 6.999979   TARGET:-23 LUFS    M: -48.6 S: -20.7     I: -19.2 LUFS       LRA:   1.9 LU  FTPK: -46.6 -47.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.099979   TARGET:-23 LUFS    M: -36.5 S: -20.9     I: -19.2 LUFS       LRA:   1.9 LU  FTPK: -21.6 -22.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.199979   TARGET:-23 LUFS    M: -30.9 S: -21.1     I: -19.2 LUFS       LRA:   2.1 LU  FTPK: -22.0 -22.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.299979   TARGET:-23 LUFS    M: -29.3 S: -21.4     I: -19.3 LUFS       LRA:   2.4 LU  FTPK: -22.6 -23.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.399979   TARGET:-23 LUFS    M: -28.4 S: -21.7     I: -19.4 LUFS       LRA:   2.4 LU  FTPK: -23.0 -23.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.499979   TARGET:-23 LUFS    M: -28.3 S: -22.0     I: -19.4 LUFS       LRA:   2.6 LU  FTPK: -20.0 -20.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.599979   TARGET:-23 LUFS    M: -29.0 S: -22.3     I: -19.6 LUFS       LRA:   2.8 LU  FTPK: -21.1 -21.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.699979   TARGET:-23 LUFS    M: -28.7 S: -22.6     I: -19.7 LUFS       LRA:   3.1 LU  FTPK: -19.6 -20.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.799979   TARGET:-23 LUFS    M: -27.4 S: -22.9     I: -19.7 LUFS       LRA:   3.4 LU  FTPK: -17.6 -18.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.899979   TARGET:-23 LUFS    M: -26.1 S: -23.2     I: -19.8 LUFS       LRA:   3.6 LU  FTPK: -15.7 -16.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 7.999979   TARGET:-23 LUFS    M: -24.7 S: -23.4     I: -19.8 LUFS       LRA:   3.9 LU  FTPK: -14.9 -16.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.099979   TARGET:-23 LUFS    M: -23.3 S: -23.7     I: -19.9 LUFS       LRA:   4.2 LU  FTPK: -12.0 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.199979   TARGET:-23 LUFS    M: -22.2 S: -23.8     I: -19.9 LUFS       LRA:   4.5 LU  FTPK: -13.4 -14.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.299979   TARGET:-23 LUFS    M: -20.9 S: -23.9     I: -19.9 LUFS       LRA:   4.9 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.399979   TARGET:-23 LUFS    M: -20.2 S: -24.0     I: -19.9 LUFS       LRA:   4.9 LU  FTPK: -12.3 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.499979   TARGET:-23 LUFS    M: -19.7 S: -24.1     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.599979   TARGET:-23 LUFS    M: -19.4 S: -24.1     I: -19.9 LUFS       LRA:   5.4 LU  FTPK: -13.0 -13.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.699979   TARGET:-23 LUFS    M: -19.5 S: -24.1     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -12.4 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.799979   TARGET:-23 LUFS    M: -19.4 S: -23.9     I: -19.9 LUFS       LRA:   5.6 LU  FTPK: -11.0 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.899979   TARGET:-23 LUFS    M: -19.4 S: -23.7     I: -19.9 LUFS       LRA:   5.6 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 8.999979   TARGET:-23 LUFS    M: -19.4 S: -23.5     I: -19.9 LUFS       LRA:   5.6 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.099979   TARGET:-23 LUFS    M: -19.4 S: -23.2     I: -19.9 LUFS       LRA:   5.6 LU  FTPK:  -9.9 -10.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.199979   TARGET:-23 LUFS    M: -19.5 S: -22.9     I: -19.9 LUFS       LRA:   5.6 LU  FTPK: -11.4 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.299979   TARGET:-23 LUFS    M: -19.4 S: -22.6     I: -19.9 LUFS       LRA:   5.6 LU  FTPK: -11.5 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.399979   TARGET:-23 LUFS    M: -19.4 S: -22.3     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.499979   TARGET:-23 LUFS    M: -19.4 S: -22.1     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.599979   TARGET:-23 LUFS    M: -19.4 S: -21.8     I: -19.8 LUFS       LRA:   5.5 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.699979   TARGET:-23 LUFS    M: -19.4 S: -21.6     I: -19.8 LUFS       LRA:   5.5 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.799979   TARGET:-23 LUFS    M: -19.4 S: -21.3     I: -19.8 LUFS       LRA:   5.5 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.899979   TARGET:-23 LUFS    M: -19.3 S: -21.1     I: -19.8 LUFS       LRA:   5.5 LU  FTPK: -11.2 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 9.999979   TARGET:-23 LUFS    M: -19.1 S: -20.9     I: -19.8 LUFS       LRA:   5.5 LU  FTPK: -10.8 -11.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.099979  TARGET:-23 LUFS    M: -19.0 S: -20.6     I: -19.8 LUFS       LRA:   5.5 LU  FTPK:  -9.3 -10.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.199979  TARGET:-23 LUFS    M: -19.0 S: -20.5     I: -19.8 LUFS       LRA:   5.5 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.299979  TARGET:-23 LUFS    M: -19.0 S: -20.3     I: -19.7 LUFS       LRA:   5.5 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.399979  TARGET:-23 LUFS    M: -19.2 S: -20.2     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.499979  TARGET:-23 LUFS    M: -19.3 S: -20.0     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.599979  TARGET:-23 LUFS    M: -19.3 S: -19.9     I: -19.7 LUFS       LRA:   5.4 LU  FTPK:  -9.6 -10.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.699979  TARGET:-23 LUFS    M: -19.4 S: -19.7     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -11.1 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.799979  TARGET:-23 LUFS    M: -19.4 S: -19.6     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -10.4 -11.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.899979  TARGET:-23 LUFS    M: -19.3 S: -19.5     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 10.999979  TARGET:-23 LUFS    M: -19.5 S: -19.4     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -11.4 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.099979  TARGET:-23 LUFS    M: -19.3 S: -19.4     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.199979  TARGET:-23 LUFS    M: -19.4 S: -19.3     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -10.7 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.299979  TARGET:-23 LUFS    M: -19.4 S: -19.3     I: -19.7 LUFS       LRA:   5.4 LU  FTPK: -12.6 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.399979  TARGET:-23 LUFS    M: -19.4 S: -19.3     I: -19.7 LUFS       LRA:   5.3 LU  FTPK: -10.6 -11.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.499979  TARGET:-23 LUFS    M: -19.5 S: -19.3     I: -19.7 LUFS       LRA:   5.3 LU  FTPK: -12.3 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.599979  TARGET:-23 LUFS    M: -19.3 S: -19.3     I: -19.7 LUFS       LRA:   5.3 LU  FTPK: -10.4 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.699979  TARGET:-23 LUFS    M: -19.4 S: -19.3     I: -19.7 LUFS       LRA:   5.3 LU  FTPK: -12.2 -11.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.799979  TARGET:-23 LUFS    M: -19.3 S: -19.3     I: -19.7 LUFS       LRA:   5.3 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.899979  TARGET:-23 LUFS    M: -19.3 S: -19.3     I: -19.6 LUFS       LRA:   5.3 LU  FTPK: -12.5 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 11.999979  TARGET:-23 LUFS    M: -19.4 S: -19.3     I: -19.6 LUFS       LRA:   5.3 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.099979  TARGET:-23 LUFS    M: -19.3 S: -19.3     I: -19.6 LUFS       LRA:   5.3 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.199979  TARGET:-23 LUFS    M: -19.4 S: -19.3     I: -19.6 LUFS       LRA:   5.3 LU  FTPK: -10.2 -11.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.299979  TARGET:-23 LUFS    M: -19.3 S: -19.3     I: -19.6 LUFS       LRA:   5.3 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.399979  TARGET:-23 LUFS    M: -19.3 S: -19.3     I: -19.6 LUFS       LRA:   5.1 LU  FTPK:  -9.7 -10.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.499979  TARGET:-23 LUFS    M: -19.5 S: -19.3     I: -19.6 LUFS       LRA:   5.1 LU  FTPK: -12.5 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.599979  TARGET:-23 LUFS    M: -19.9 S: -19.4     I: -19.6 LUFS       LRA:   5.1 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.699979  TARGET:-23 LUFS    M: -20.6 S: -19.4     I: -19.6 LUFS       LRA:   5.1 LU  FTPK: -14.6 -15.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.799979  TARGET:-23 LUFS    M: -21.5 S: -19.5     I: -19.7 LUFS       LRA:   5.1 LU  FTPK: -15.3 -16.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.899979  TARGET:-23 LUFS    M: -22.7 S: -19.7     I: -19.7 LUFS       LRA:   5.1 LU  FTPK: -17.8 -18.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 12.999979  TARGET:-23 LUFS    M: -24.1 S: -19.8     I: -19.7 LUFS       LRA:   5.1 LU  FTPK: -16.9 -17.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.099979  TARGET:-23 LUFS    M: -25.5 S: -20.0     I: -19.7 LUFS       LRA:   5.1 LU  FTPK: -20.3 -21.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.199979  TARGET:-23 LUFS    M: -27.2 S: -20.1     I: -19.8 LUFS       LRA:   5.1 LU  FTPK: -21.4 -22.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.299979  TARGET:-23 LUFS    M: -29.0 S: -20.3     I: -19.8 LUFS       LRA:   5.1 LU  FTPK: -24.9 -25.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.399979  TARGET:-23 LUFS    M: -31.2 S: -20.5     I: -19.8 LUFS       LRA:   5.1 LU  FTPK: -28.8 -29.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.499979  TARGET:-23 LUFS    M: -33.7 S: -20.7     I: -19.8 LUFS       LRA:   5.1 LU  FTPK: -30.4 -31.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.599979  TARGET:-23 LUFS    M: -36.6 S: -20.9     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -36.3 -37.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.699979  TARGET:-23 LUFS    M: -40.2 S: -21.1     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -44.0 -44.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.799979  TARGET:-23 LUFS    M: -44.7 S: -21.3     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -57.8 -58.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.899979  TARGET:-23 LUFS    M: -49.9 S: -21.5     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -41.6 -42.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 13.999979  TARGET:-23 LUFS    M: -32.5 S: -21.7     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -21.6 -22.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.099979  TARGET:-23 LUFS    M: -30.1 S: -22.0     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -22.9 -23.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.199979  TARGET:-23 LUFS    M: -29.1 S: -22.2     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -22.8 -23.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.299979  TARGET:-23 LUFS    M: -28.4 S: -22.5     I: -19.9 LUFS       LRA:   5.1 LU  FTPK: -23.3 -24.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.399979  TARGET:-23 LUFS    M: -29.5 S: -22.7     I: -20.0 LUFS       LRA:   4.8 LU  FTPK: -22.5 -23.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.499979  TARGET:-23 LUFS    M: -29.7 S: -23.0     I: -20.0 LUFS       LRA:   4.8 LU  FTPK: -19.5 -20.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.599979  TARGET:-23 LUFS    M: -28.9 S: -23.3     I: -20.0 LUFS       LRA:   5.0 LU  FTPK: -19.3 -20.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.699979  TARGET:-23 LUFS    M: -27.6 S: -23.6     I: -20.1 LUFS       LRA:   5.1 LU  FTPK: -17.4 -18.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.799979  TARGET:-23 LUFS    M: -26.1 S: -23.9     I: -20.1 LUFS       LRA:   5.1 LU  FTPK: -16.3 -17.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.899979  TARGET:-23 LUFS    M: -24.7 S: -24.1     I: -20.1 LUFS       LRA:   5.3 LU  FTPK: -14.9 -16.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 14.999979  TARGET:-23 LUFS    M: -23.3 S: -24.3     I: -20.1 LUFS       LRA:   5.3 LU  FTPK: -14.3 -15.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.099979  TARGET:-23 LUFS    M: -22.1 S: -24.4     I: -20.1 LUFS       LRA:   5.4 LU  FTPK: -12.4 -13.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.199979  TARGET:-23 LUFS    M: -21.0 S: -24.4     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.299979  TARGET:-23 LUFS    M: -20.3 S: -24.5     I: -20.2 LUFS       LRA:   5.5 LU  FTPK: -12.3 -13.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.399979  TARGET:-23 LUFS    M: -19.8 S: -24.5     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -12.6 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.499979  TARGET:-23 LUFS    M: -19.6 S: -24.4     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.599979  TARGET:-23 LUFS    M: -19.6 S: -24.3     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -12.4 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.699979  TARGET:-23 LUFS    M: -19.5 S: -24.1     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -13.2 -13.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.799979  TARGET:-23 LUFS    M: -19.5 S: -23.8     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.899979  TARGET:-23 LUFS    M: -19.5 S: -23.6     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 15.999979  TARGET:-23 LUFS    M: -19.5 S: -23.3     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.9 -13.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.099979  TARGET:-23 LUFS    M: -19.4 S: -23.0     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -13.5 -14.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.199979  TARGET:-23 LUFS    M: -19.4 S: -22.7     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.6 -13.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.299979  TARGET:-23 LUFS    M: -19.4 S: -22.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.9 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.399979  TARGET:-23 LUFS    M: -19.4 S: -22.1     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.499979  TARGET:-23 LUFS    M: -19.4 S: -21.9     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.6 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.599979  TARGET:-23 LUFS    M: -19.4 S: -21.6     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.699979  TARGET:-23 LUFS    M: -19.4 S: -21.4     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.799979  TARGET:-23 LUFS    M: -19.3 S: -21.1     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.899979  TARGET:-23 LUFS    M: -19.3 S: -20.9     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 16.999979  TARGET:-23 LUFS    M: -19.3 S: -20.8     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.1 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.099979  TARGET:-23 LUFS    M: -19.3 S: -20.6     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.199979  TARGET:-23 LUFS    M: -19.3 S: -20.4     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -10.7 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.299979  TARGET:-23 LUFS    M: -19.3 S: -20.2     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.8 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.399979  TARGET:-23 LUFS    M: -19.2 S: -20.1     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.2 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.499979  TARGET:-23 LUFS    M: -19.2 S: -19.9     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.6 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.599979  TARGET:-23 LUFS    M: -19.2 S: -19.8     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.699979  TARGET:-23 LUFS    M: -19.2 S: -19.7     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.6 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.799979  TARGET:-23 LUFS    M: -19.2 S: -19.5     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.6 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.899979  TARGET:-23 LUFS    M: -19.2 S: -19.5     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.8 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 17.999979  TARGET:-23 LUFS    M: -19.3 S: -19.4     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.099979  TARGET:-23 LUFS    M: -19.2 S: -19.4     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.4 -13.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.199979  TARGET:-23 LUFS    M: -19.2 S: -19.3     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -13.1 -13.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.299979  TARGET:-23 LUFS    M: -19.2 S: -19.3     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.6 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.399979  TARGET:-23 LUFS    M: -19.0 S: -19.3     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -11.1 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.499979  TARGET:-23 LUFS    M: -18.9 S: -19.3     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -10.6 -11.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.599979  TARGET:-23 LUFS    M: -18.8 S: -19.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -12.0 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.699979  TARGET:-23 LUFS    M: -18.8 S: -19.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.799979  TARGET:-23 LUFS    M: -19.0 S: -19.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -10.2 -10.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.899979  TARGET:-23 LUFS    M: -19.1 S: -19.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 18.999979  TARGET:-23 LUFS    M: -19.2 S: -19.2     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -12.8 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.099979  TARGET:-23 LUFS    M: -19.3 S: -19.2     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -12.4 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.199979  TARGET:-23 LUFS    M: -19.3 S: -19.2     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -10.6 -11.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.299979  TARGET:-23 LUFS    M: -19.3 S: -19.2     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -10.7 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.399979  TARGET:-23 LUFS    M: -19.5 S: -19.2     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -12.3 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.499979  TARGET:-23 LUFS    M: -20.0 S: -19.3     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -14.7 -15.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.599979  TARGET:-23 LUFS    M: -20.8 S: -19.4     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -15.0 -15.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.699979  TARGET:-23 LUFS    M: -21.9 S: -19.5     I: -19.9 LUFS       LRA:   5.5 LU  FTPK: -16.1 -16.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.799979  TARGET:-23 LUFS    M: -23.2 S: -19.6     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -18.4 -19.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.899979  TARGET:-23 LUFS    M: -24.5 S: -19.7     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -19.6 -20.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 19.999979  TARGET:-23 LUFS    M: -26.1 S: -19.9     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -21.4 -22.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.099979  TARGET:-23 LUFS    M: -27.8 S: -20.0     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -23.8 -24.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.199979  TARGET:-23 LUFS    M: -29.7 S: -20.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -25.7 -26.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.299979  TARGET:-23 LUFS    M: -31.9 S: -20.4     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -29.3 -30.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.399979  TARGET:-23 LUFS    M: -34.4 S: -20.6     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -34.5 -34.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.499979  TARGET:-23 LUFS    M: -37.5 S: -20.8     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -38.7 -39.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.599979  TARGET:-23 LUFS    M: -41.2 S: -21.0     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -45.8 -46.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.699979  TARGET:-23 LUFS    M: -46.1 S: -21.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -56.8 -57.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.799979  TARGET:-23 LUFS    M: -51.7 S: -21.4     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -42.3 -45.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.899979  TARGET:-23 LUFS    M: -50.2 S: -21.7     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -36.3 -37.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 20.999979  TARGET:-23 LUFS    M: -44.6 S: -21.9     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -32.1 -32.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.099979  TARGET:-23 LUFS    M: -40.0 S: -22.2     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -27.4 -28.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.199979  TARGET:-23 LUFS    M: -36.7 S: -22.5     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -25.6 -26.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.299979  TARGET:-23 LUFS    M: -33.7 S: -22.8     I: -20.0 LUFS       LRA:   5.5 LU  FTPK: -23.7 -24.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.399979  TARGET:-23 LUFS    M: -31.2 S: -23.1     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -21.0 -21.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.499979  TARGET:-23 LUFS    M: -29.1 S: -23.5     I: -20.1 LUFS       LRA:   5.3 LU  FTPK: -19.6 -20.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.599979  TARGET:-23 LUFS    M: -27.3 S: -23.8     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -17.7 -18.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.699979  TARGET:-23 LUFS    M: -25.6 S: -24.1     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -16.4 -17.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.799979  TARGET:-23 LUFS    M: -23.6 S: -24.3     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -13.6 -14.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.899979  TARGET:-23 LUFS    M: -22.1 S: -24.4     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -13.0 -13.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 21.999979  TARGET:-23 LUFS    M: -21.0 S: -24.4     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -12.7 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.099979  TARGET:-23 LUFS    M: -20.0 S: -24.4     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -11.4 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.199979  TARGET:-23 LUFS    M: -19.7 S: -24.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.5 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.299979  TARGET:-23 LUFS    M: -19.4 S: -24.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.2 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.399979  TARGET:-23 LUFS    M: -19.4 S: -24.3     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.499979  TARGET:-23 LUFS    M: -19.4 S: -24.2     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.599979  TARGET:-23 LUFS    M: -19.4 S: -24.0     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.0 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.699979  TARGET:-23 LUFS    M: -19.5 S: -23.7     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.799979  TARGET:-23 LUFS    M: -19.5 S: -23.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.2 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.899979  TARGET:-23 LUFS    M: -19.5 S: -23.1     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.1 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 22.999979  TARGET:-23 LUFS    M: -19.5 S: -22.8     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.1 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.099979  TARGET:-23 LUFS    M: -19.5 S: -22.6     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.199979  TARGET:-23 LUFS    M: -19.5 S: -22.3     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.6 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.299979  TARGET:-23 LUFS    M: -19.5 S: -22.0     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.1 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.399979  TARGET:-23 LUFS    M: -19.5 S: -21.8     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.499979  TARGET:-23 LUFS    M: -19.5 S: -21.5     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.599979  TARGET:-23 LUFS    M: -19.5 S: -21.3     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.7 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.699979  TARGET:-23 LUFS    M: -19.5 S: -21.1     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.799979  TARGET:-23 LUFS    M: -19.5 S: -20.9     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.899979  TARGET:-23 LUFS    M: -19.5 S: -20.7     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.1 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 23.999979  TARGET:-23 LUFS    M: -19.6 S: -20.5     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.6 -13.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.099979  TARGET:-23 LUFS    M: -19.6 S: -20.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.199979  TARGET:-23 LUFS    M: -19.6 S: -20.2     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.1 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.299979  TARGET:-23 LUFS    M: -19.6 S: -20.0     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.5 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.399979  TARGET:-23 LUFS    M: -19.6 S: -19.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.4 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.499979  TARGET:-23 LUFS    M: -19.6 S: -19.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.2 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.599979  TARGET:-23 LUFS    M: -19.6 S: -19.7     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.6 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.699979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.9 -13.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.799979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.3 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.899979  TARGET:-23 LUFS    M: -19.6 S: -19.5     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.1 -13.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 24.999979  TARGET:-23 LUFS    M: -19.6 S: -19.5     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.099979  TARGET:-23 LUFS    M: -19.6 S: -19.5     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.4 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.199979  TARGET:-23 LUFS    M: -19.6 S: -19.5     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.299979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.7 -13.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.399979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -13.0 -13.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.499979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.8 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.599979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -10.8 -11.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.699979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.5 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.799979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.8 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.899979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.1 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 25.999979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -10.7 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.099979  TARGET:-23 LUFS    M: -19.6 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -11.0 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.199979  TARGET:-23 LUFS    M: -19.7 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.3 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.299979  TARGET:-23 LUFS    M: -20.0 S: -19.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -12.0 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.399979  TARGET:-23 LUFS    M: -20.4 S: -19.7     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -14.3 -15.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.499979  TARGET:-23 LUFS    M: -21.3 S: -19.8     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -14.9 -15.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.599979  TARGET:-23 LUFS    M: -22.4 S: -19.9     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -17.5 -18.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.699979  TARGET:-23 LUFS    M: -23.7 S: -20.0     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -17.2 -17.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.799979  TARGET:-23 LUFS    M: -25.1 S: -20.2     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -21.2 -21.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.899979  TARGET:-23 LUFS    M: -26.7 S: -20.3     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -22.9 -23.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 26.999979  TARGET:-23 LUFS    M: -28.4 S: -20.5     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -25.4 -26.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.099979  TARGET:-23 LUFS    M: -30.4 S: -20.7     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -26.9 -27.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.199979  TARGET:-23 LUFS    M: -32.6 S: -20.8     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -30.3 -31.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.299979  TARGET:-23 LUFS    M: -35.3 S: -21.0     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -34.4 -34.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.399979  TARGET:-23 LUFS    M: -38.4 S: -21.2     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -39.1 -39.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.499979  TARGET:-23 LUFS    M: -42.5 S: -21.5     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -48.8 -49.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.599979  TARGET:-23 LUFS    M: -47.3 S: -21.7     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -51.2 -54.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.699979  TARGET:-23 LUFS    M: -52.5 S: -21.9     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -40.6 -41.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.799979  TARGET:-23 LUFS    M: -48.9 S: -22.2     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -32.8 -37.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.899979  TARGET:-23 LUFS    M: -43.5 S: -22.4     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -31.3 -32.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 27.999979  TARGET:-23 LUFS    M: -39.3 S: -22.7     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -27.6 -28.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.099979  TARGET:-23 LUFS    M: -35.8 S: -23.0     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -23.4 -24.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.199979  TARGET:-23 LUFS    M: -33.1 S: -23.3     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -22.7 -23.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.299979  TARGET:-23 LUFS    M: -30.7 S: -23.6     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -20.0 -20.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.399979  TARGET:-23 LUFS    M: -28.6 S: -23.9     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -17.0 -17.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.499979  TARGET:-23 LUFS    M: -26.8 S: -24.2     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -17.0 -17.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.599979  TARGET:-23 LUFS    M: -25.2 S: -24.4     I: -20.2 LUFS       LRA:   5.5 LU  FTPK: -15.9 -16.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.699979  TARGET:-23 LUFS    M: -23.8 S: -24.6     I: -20.2 LUFS       LRA:   5.6 LU  FTPK: -13.4 -14.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.799979  TARGET:-23 LUFS    M: -22.5 S: -24.7     I: -20.2 LUFS       LRA:   5.6 LU  FTPK: -12.4 -15.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.899979  TARGET:-23 LUFS    M: -21.2 S: -24.7     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -12.1 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 28.999979  TARGET:-23 LUFS    M: -20.3 S: -24.7     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.099979  TARGET:-23 LUFS    M: -19.7 S: -24.6     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.199979  TARGET:-23 LUFS    M: -19.3 S: -24.6     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.299979  TARGET:-23 LUFS    M: -19.2 S: -24.4     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -10.4 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.399979  TARGET:-23 LUFS    M: -19.2 S: -24.2     I: -20.2 LUFS       LRA:   5.7 LU  FTPK:  -9.6 -10.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.499979  TARGET:-23 LUFS    M: -19.2 S: -23.9     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -12.0 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.599979  TARGET:-23 LUFS    M: -19.2 S: -23.6     I: -20.2 LUFS       LRA:   5.7 LU  FTPK: -11.5 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.699979  TARGET:-23 LUFS    M: -19.2 S: -23.3     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.0 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.799979  TARGET:-23 LUFS    M: -19.2 S: -23.0     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.4 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.899979  TARGET:-23 LUFS    M: -19.1 S: -22.7     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.5 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 29.999979  TARGET:-23 LUFS    M: -19.2 S: -22.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK:  -9.6 -10.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.099979  TARGET:-23 LUFS    M: -19.1 S: -22.1     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.2 -11.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.199979  TARGET:-23 LUFS    M: -19.1 S: -21.8     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -10.4 -11.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.299979  TARGET:-23 LUFS    M: -19.0 S: -21.5     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.0 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.399979  TARGET:-23 LUFS    M: -19.0 S: -21.3     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.0 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.499979  TARGET:-23 LUFS    M: -19.0 S: -21.1     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.599979  TARGET:-23 LUFS    M: -19.0 S: -20.8     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.699979  TARGET:-23 LUFS    M: -19.0 S: -20.6     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.799979  TARGET:-23 LUFS    M: -19.0 S: -20.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -10.3 -11.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.899979  TARGET:-23 LUFS    M: -18.9 S: -20.2     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.6 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 30.999979  TARGET:-23 LUFS    M: -19.0 S: -20.0     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -10.4 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.099979  TARGET:-23 LUFS    M: -18.9 S: -19.8     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.6 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.199979  TARGET:-23 LUFS    M: -18.9 S: -19.7     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.299979  TARGET:-23 LUFS    M: -18.9 S: -19.5     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -12.1 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.399979  TARGET:-23 LUFS    M: -18.8 S: -19.4     I: -20.1 LUFS       LRA:   5.7 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.499979  TARGET:-23 LUFS    M: -18.8 S: -19.3     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.599979  TARGET:-23 LUFS    M: -18.8 S: -19.2     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.699979  TARGET:-23 LUFS    M: -18.8 S: -19.1     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.799979  TARGET:-23 LUFS    M: -18.8 S: -19.0     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.0 -10.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.899979  TARGET:-23 LUFS    M: -18.5 S: -19.0     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.3 -10.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 31.999979  TARGET:-23 LUFS    M: -18.4 S: -18.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK:  -9.6 -10.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.099979  TARGET:-23 LUFS    M: -18.3 S: -18.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.6 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.199979  TARGET:-23 LUFS    M: -18.3 S: -18.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.9 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.299979  TARGET:-23 LUFS    M: -18.5 S: -18.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.399979  TARGET:-23 LUFS    M: -18.6 S: -18.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.2 -10.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.499979  TARGET:-23 LUFS    M: -18.6 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.0 -11.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.599979  TARGET:-23 LUFS    M: -18.6 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.0 -10.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.699979  TARGET:-23 LUFS    M: -18.7 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.5 -11.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.799979  TARGET:-23 LUFS    M: -18.7 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -10.6 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.899979  TARGET:-23 LUFS    M: -18.7 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 32.999979  TARGET:-23 LUFS    M: -18.7 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -11.0 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.099979  TARGET:-23 LUFS    M: -18.8 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.2 -12.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.199979  TARGET:-23 LUFS    M: -19.1 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -12.6 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.299979  TARGET:-23 LUFS    M: -19.7 S: -18.8     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -13.7 -14.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.399979  TARGET:-23 LUFS    M: -20.5 S: -18.9     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -14.3 -15.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.499979  TARGET:-23 LUFS    M: -21.7 S: -19.0     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -16.1 -16.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.599979  TARGET:-23 LUFS    M: -23.0 S: -19.1     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -15.3 -16.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.699979  TARGET:-23 LUFS    M: -24.4 S: -19.3     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -18.8 -20.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.799979  TARGET:-23 LUFS    M: -26.0 S: -19.4     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -22.0 -19.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.899979  TARGET:-23 LUFS    M: -27.8 S: -19.6     I: -20.0 LUFS       LRA:   5.7 LU  FTPK: -25.0 -23.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 33.999979  TARGET:-23 LUFS    M: -29.9 S: -19.7     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -27.5 -28.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.099979  TARGET:-23 LUFS    M: -32.2 S: -19.9     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -31.3 -32.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.199979  TARGET:-23 LUFS    M: -35.1 S: -20.1     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -34.7 -35.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.299979  TARGET:-23 LUFS    M: -38.3 S: -20.3     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -40.7 -41.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.399979  TARGET:-23 LUFS    M: -42.4 S: -20.5     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -52.2 -53.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.499979  TARGET:-23 LUFS    M: -47.8 S: -20.7     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -48.7 -49.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.599979  TARGET:-23 LUFS    M: -51.6 S: -21.0     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -39.1 -39.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.699979  TARGET:-23 LUFS    M: -46.6 S: -21.2     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -32.7 -33.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.799979  TARGET:-23 LUFS    M: -39.1 S: -21.5     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -23.0 -23.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.899979  TARGET:-23 LUFS    M: -30.8 S: -21.7     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -19.6 -20.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 34.999979  TARGET:-23 LUFS    M: -28.6 S: -22.0     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -18.8 -19.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.099979  TARGET:-23 LUFS    M: -27.3 S: -22.3     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -19.6 -20.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.199979  TARGET:-23 LUFS    M: -26.2 S: -22.6     I: -20.0 LUFS       LRA:   5.6 LU  FTPK: -18.0 -18.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.299979  TARGET:-23 LUFS    M: -25.9 S: -22.9     I: -20.1 LUFS       LRA:   5.6 LU  FTPK: -16.4 -17.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.399979  TARGET:-23 LUFS    M: -25.0 S: -23.1     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -16.5 -17.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.499979  TARGET:-23 LUFS    M: -23.9 S: -23.4     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -15.2 -15.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.599979  TARGET:-23 LUFS    M: -22.6 S: -23.5     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -14.7 -15.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.699979  TARGET:-23 LUFS    M: -21.4 S: -23.6     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -13.4 -14.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.799979  TARGET:-23 LUFS    M: -20.3 S: -23.7     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -12.4 -13.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.899979  TARGET:-23 LUFS    M: -19.5 S: -23.6     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -11.2 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 35.999979  TARGET:-23 LUFS    M: -19.0 S: -23.6     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -10.5 -11.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.099979  TARGET:-23 LUFS    M: -18.7 S: -23.6     I: -20.1 LUFS       LRA:   5.5 LU  FTPK: -11.4 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.199979  TARGET:-23 LUFS    M: -18.6 S: -23.5     I: -20.1 LUFS       LRA:   5.5 LU  FTPK:  -9.7 -10.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.299979  TARGET:-23 LUFS    M: -18.7 S: -23.3     I: -20.1 LUFS       LRA:   5.5 LU  FTPK:  -9.8 -10.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.399979  TARGET:-23 LUFS    M: -18.7 S: -23.1     I: -20.1 LUFS       LRA:   5.4 LU  FTPK: -11.1 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.499979  TARGET:-23 LUFS    M: -18.7 S: -22.8     I: -20.1 LUFS       LRA:   5.4 LU  FTPK: -10.9 -11.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.599979  TARGET:-23 LUFS    M: -18.7 S: -22.5     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.7 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.699979  TARGET:-23 LUFS    M: -18.7 S: -22.2     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.9 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.799979  TARGET:-23 LUFS    M: -18.8 S: -21.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.1 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.899979  TARGET:-23 LUFS    M: -18.8 S: -21.7     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.8 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 36.999979  TARGET:-23 LUFS    M: -18.8 S: -21.4     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.6 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.099979  TARGET:-23 LUFS    M: -18.8 S: -21.2     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.9 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.199979  TARGET:-23 LUFS    M: -18.8 S: -20.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.8 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.299979  TARGET:-23 LUFS    M: -18.9 S: -20.7     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.7 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.399979  TARGET:-23 LUFS    M: -18.9 S: -20.5     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.8 -12.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.499979  TARGET:-23 LUFS    M: -18.9 S: -20.3     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.5 -13.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.599979  TARGET:-23 LUFS    M: -18.9 S: -20.1     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.0 -12.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.699979  TARGET:-23 LUFS    M: -18.9 S: -19.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.7 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.799979  TARGET:-23 LUFS    M: -18.9 S: -19.7     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.1 -12.8 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.899979  TARGET:-23 LUFS    M: -19.0 S: -19.6     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.7 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 37.999979  TARGET:-23 LUFS    M: -19.0 S: -19.5     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.3 -13.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.099979  TARGET:-23 LUFS    M: -19.0 S: -19.3     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.4 -13.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.199979  TARGET:-23 LUFS    M: -19.0 S: -19.2     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.5 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.299979  TARGET:-23 LUFS    M: -19.0 S: -19.1     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -12.8 -13.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.399979  TARGET:-23 LUFS    M: -19.0 S: -19.0     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.9 -12.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.499979  TARGET:-23 LUFS    M: -19.0 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.5 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.599979  TARGET:-23 LUFS    M: -19.0 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.3 -12.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.699979  TARGET:-23 LUFS    M: -19.0 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.3 -12.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.799979  TARGET:-23 LUFS    M: -19.0 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.8 -13.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.899979  TARGET:-23 LUFS    M: -18.8 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -10.4 -11.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 38.999979  TARGET:-23 LUFS    M: -18.7 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -11.3 -11.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.099979  TARGET:-23 LUFS    M: -18.7 S: -18.9     I: -20.0 LUFS       LRA:   5.4 LU  FTPK: -10.9 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.199979  TARGET:-23 LUFS    M: -18.7 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK: -10.7 -11.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.299979  TARGET:-23 LUFS    M: -18.8 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK: -11.7 -12.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.399979  TARGET:-23 LUFS    M: -19.0 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK: -11.0 -11.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.499979  TARGET:-23 LUFS    M: -19.0 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK:  -9.9 -10.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.599979  TARGET:-23 LUFS    M: -19.1 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK: -11.0 -11.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.699979  TARGET:-23 LUFS    M: -19.1 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK:  -9.7 -10.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.799979  TARGET:-23 LUFS    M: -19.1 S: -18.9     I: -19.9 LUFS       LRA:   5.4 LU  FTPK:  -9.7 -10.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.899979  TARGET:-23 LUFS    M: -19.1 S: -19.0     I: -19.9 LUFS       LRA:   5.4 LU  FTPK: -11.8 -12.5 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 39.999979  TARGET:-23 LUFS    M: -19.3 S: -19.0     I: -19.9 LUFS       LRA:   5.3 LU  FTPK: -11.5 -12.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.099979  TARGET:-23 LUFS    M: -19.7 S: -19.0     I: -19.9 LUFS       LRA:   5.3 LU  FTPK: -13.2 -13.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.199979  TARGET:-23 LUFS    M: -20.3 S: -19.1     I: -19.9 LUFS       LRA:   5.3 LU  FTPK: -15.7 -15.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.299979  TARGET:-23 LUFS    M: -21.3 S: -19.2     I: -19.9 LUFS       LRA:   5.3 LU  FTPK: -16.0 -16.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.399979  TARGET:-23 LUFS    M: -22.6 S: -19.3     I: -19.9 LUFS       LRA:   5.3 LU  FTPK: -17.2 -17.9 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.499979  TARGET:-23 LUFS    M: -24.1 S: -19.5     I: -19.9 LUFS       LRA:   5.3 LU  FTPK: -21.3 -22.0 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.599979  TARGET:-23 LUFS    M: -26.1 S: -19.6     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -23.0 -23.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.699979  TARGET:-23 LUFS    M: -28.6 S: -19.8     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -27.5 -28.2 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.799979  TARGET:-23 LUFS    M: -31.3 S: -20.0     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -30.0 -30.7 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.899979  TARGET:-23 LUFS    M: -34.6 S: -20.2     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -33.9 -34.6 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 40.999979  TARGET:-23 LUFS    M: -38.4 S: -20.4     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -40.6 -41.1 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 41.099979  TARGET:-23 LUFS    M: -42.5 S: -20.6     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -44.6 -45.3 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] t: 41.199979  TARGET:-23 LUFS    M: -47.8 S: -20.8     I: -20.0 LUFS       LRA:   5.3 LU  FTPK: -59.1 -59.4 dBFS  TPK:  -9.2  -9.9 dBFS
++[Parsed_ebur128_0 @ 0x150004e20] Summary:
++
++  Integrated loudness:
++    I:         -20.0 LUFS
++    Threshold: -30.6 LUFS
++
++  Loudness range:
++    LRA:         5.3 LU
++    Threshold: -40.5 LUFS
++    LRA low:   -23.9 LUFS
++    LRA high:  -18.6 LUFS
++
++  True peak:
++    Peak:       -9.2 dBFS
++[out#0/null @ 0x147618f00] video:513KiB audio:7738KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
++frame= 1238 fps=0.0 q=-0.0 Lsize=N/A time=00:00:41.26 bitrate=N/A speed=51.8x elapsed=0:00:00.79    
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg
+new file mode 100644
+index 0000000..9b6fb17
+Binary files /dev/null and b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg differ
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json
+new file mode 100644
+index 0000000..395d967
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json
+@@ -0,0 +1,23 @@
++{
++    "streams": [
++        {
++            "codec_name": "h264",
++            "width": 1920,
++            "height": 1080,
++            "pix_fmt": "yuv420p",
++            "color_range": "tv",
++            "color_space": "bt709",
++            "r_frame_rate": "30/1",
++            "nb_frames": "1238"
++        },
++        {
++            "codec_name": "aac",
++            "r_frame_rate": "0/0",
++            "nb_frames": "1936"
++        }
++    ],
++    "format": {
++        "duration": "41.266667",
++        "size": "8500284"
++    }
++}
+diff --git a/experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json
+new file mode 100644
+index 0000000..d94ad84
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json
+@@ -0,0 +1,151 @@
++{
++  "experiment": "EXPERIMENT-04 E4-A Round 2 — Structure-Constrained Realism",
++  "as_of": "2026-12-21T03:55:00+08:00",
++  "model_type": "Harness-only H1; not MAICut product-native; LUMA is fictional; not for publication",
++  "status": "complete experimental round; acceptance/self-review UNRESOLVED; no blind/human review",
++  "main_film": {
++    "path": "deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
++    "duration_s": 41.266667,
++    "frames": 1238,
++    "fps": 30,
++    "width": 1920,
++    "height": 1080,
++    "video": "h264 yuv420p tv bt709",
++    "audio": "aac 48k stereo",
++    "lufs": -20.0,
++    "true_peak_dbfs": -9.2,
++    "lra": 5.3,
++    "bytes": 8500284,
++    "sha256": "ced2a99bf7d4dc66e3e88a2d276074a0c652c279ebaf650d46b13cb5da925d13",
++    "decode_errors": 0,
++    "blackdetect_hits": 0,
++    "reformat_warnings": 0
++  },
++  "new_outputs": {
++    "two_key_video": {
++      "path": "deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4",
++      "duration_s": 10.08,
++      "frames": 241,
++      "fps": 24,
++      "width": 1280,
++      "height": 720,
++      "bytes": 905064,
++      "sha256": "7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb",
++      "pipeline": "CUA Doubao AI创作→视频→Seedance 2.0 Mini, 2 Seedream-redrawn keyframes; confirmation required"
++    },
++    "seedream_folded": {
++      "path": "deliverables/clips/02_Seedream55_folded_redraw.png",
++      "width": 2048,
++      "height": 1152,
++      "sha256": "874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05"
++    },
++    "seedream_open": {
++      "path": "deliverables/clips/03_Seedream55_open_redraw.png",
++      "width": 2048,
++      "height": 1152,
++      "sha256": "391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750"
++    }
++  },
++  "control": {
++    "3d_baseline": {
++      "path": "deliverables/clips/01_3D_baseline_unfold_4s.mp4",
++      "source": "previous e4a_visual_lab 3d base; 1920x1080 24fps 97f 4.04s; 4-link chain/5 brass joints per scene.html",
++      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41"
++    }
++  },
++  "scores_self_review_1to5": {
++    "A_3D_baseline": {
++      "realism": 2,
++      "material": 2,
++      "light": 3,
++      "structure_vs_original3d": 5,
++      "dynamics": 5,
++      "camera": 4,
++      "environment": 2,
++      "control": 5,
++      "efficiency": 5,
++      "cost": 5
++    },
++    "B1_LTX25_single": {
++      "realism": 3,
++      "material": 2,
++      "light": 3,
++      "structure_vs_original3d": 1,
++      "dynamics": 2,
++      "camera": 2,
++      "environment": 1,
++      "control": 1,
++      "efficiency": 2,
++      "cost": 5
++    },
++    "B2_Seedance_single": {
++      "realism": 3,
++      "material": 3,
++      "light": 3,
++      "structure_vs_original3d": 1,
++      "dynamics": 2,
++      "camera": 2,
++      "environment": 3,
++      "control": 1,
++      "efficiency": 2,
++      "cost": 4
++    },
++    "C_Seedream_still": {
++      "realism": 4,
++      "material": 4,
++      "light": 4,
++      "structure_vs_original3d": 2,
++      "dynamics": null,
++      "camera": 4,
++      "environment": 4,
++      "control": 2,
++      "efficiency": 4,
++      "cost": 4
++    },
++    "D_two_key_Seedance": {
++      "realism": 4,
++      "material": 4,
++      "light": 4,
++      "structure_vs_original3d": 2,
++      "dynamics": 3,
++      "camera": 4,
++      "environment": 4,
++      "control": 3,
++      "efficiency": 2,
++      "cost": 4
++    }
++  },
++  "required_answers": {
++    "most_realism": "Seedream 5.5 redraw still (static), and Seedream two-keyframes → Seedance 2.0 Mini (actual video). Both self-review only.",
++    "best_structure": "3D baseline: exact 4 links/5 joints, controlled motion.",
++    "both": "No strict pass. Two-keyframe Seedance is closest candidate: endpoints and photography improved; output still carries Seedream-redrawn oversized hinges/brass base; only one run.",
++    "3d_value": "4-link topology, joint geometry, exact motion chain, camera/light/contact ground truth; only its two stills were used this round so mid-sequence geometry was not constrained.",
++    "worth_in_workflow": "Yes as look-dev/keyframe proposal; no as final geometry substitute. Use 3D for geometry/motion, AI for photography; add depth/pose control.",
++    "continue": "Two-keyframe constraint; accessible depth/pose/control-video; auto structural metrics.",
++    "pause": "single-image direct AI; paid-gated VACE/Seedance2.5/2.6; unverified reference-video upload.",
++    "bottleneck": "No working accessible geometry-control input for intermediate frames; plus the upstream Seedream redraw already changes hinge geometry; daily free quota allows only one repeat-blocked success."
++  },
++  "failed_or_blocked": [
++    "HF LTX2.3 ReStyle: after HF login GPU acquired, then error, no output",
++    "Wan2.1 VACE 1.3B HF: shared UI requires paid L40s duplication, not run",
++    "Seedance 2.5/2.6: Doubao subscription gate; not subscribed",
++    "Seedance2.0 Mini video composer accepts images only; MP4 reference not accepted",
++    "chat upload of 3D MP4 produced no attachment",
++    "no 3D render enhancement executed this round; existing baseline already ACES/PBR",
++    "no separate multi-angle test; two-key is not multi-angle"
++  ],
++  "gaffe": {
++    "what": "CUA paste inserted stale unrelated MAIBuild text into video task; text read-back did not contain prompt",
++    "caught_at": "video generation parameter confirmation, before generation",
++    "recovery": "sent 不确认/取消; Doubao replied 好的，已经取消本次视频生成，不会消耗额度。",
++    "then": "fresh conversation, reattached 2 images, typeText, read-back verified exactly once, then confirmation and generation succeeded"
++  },
++  "limitations": [
++    "Harness self-review, not blind/human",
++    "single generation only",
++    "1fps contact+5 full frames+scene change only; no joint reprojection/optical flow",
++    "visual count of links uncertain due perspective",
++    "cost internal currency unknown; no monetary payment; daily free quota used",
++    "sources from prior visual lab; no product code/main changes; no publish"
++  ]
++}
+\ No newline at end of file
+diff --git a/state/current.json b/state/current.json
+index a7c34c5..9f0111e 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 21,
+-  "as_of": "2026-12-21T02:50:00+08:00",
+-  "updated_at": "2026-12-20T18:49:58.319Z",
++  "revision": 22,
++  "as_of": "2026-12-21T03:53:00+08:00",
++  "updated_at": "2026-12-20T19:52:45.691Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "E3三round review/EX4 Round08 R-01仍pending；CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。E4-A主实验 Round21-05 完整（40.4667s lab film；3D baseline+Upsampler LTX2.5）。**CUA 重试更正**：Human指出CUA此前多次可用并登录HF+提示豆包App后，CUA实际成功操作Safari与Doubao.app（此前CUA=0仅指审批超时的那一段）。Safari HF Restyle：登录后Guest quota消失，重传3D视频/图/prompt，点击Restyle→“Successfully acquired a GPU”、ZeroGPU init80–98%→红错误；默认768×448/97f/8步和降低512×288/49f/4步均无输出；DOM/Console无traceback；3D→AI视频仍未成功。**Doubao.app AI创作→视频·Seedance 2.0 Mini·10s/16:9/720p·CUA成功生成**：上传luma_ref_h_folded+prompt+确认，约4分钟完成，下载到文件；1280×720/24fps/241f/10.08s/H264+AAC 661084B。新clip=deliverables/clips/03_direct_ai_Doubao_Seedance20Mini_unfold.mp4；更摄影但四段臂→V支杆、罩内棕底白点、暖光未保持→产品一致性仍差。主片40.47s未重剪。新增05_CUA_DOUBAO_ADDENDUM；付费$0（可能用用户豆包额度，未见数字）。",
++  "technical_state": "EXPERIMENT-04 E4-A Round2 completed locally on branch experiment-04-e4a-structural-realism-20261221. Prior: 3D baseline (4 links/5 joints per scene.html) structure-stable but CGI; LTX2.5 & Seedance single-image still drift; HF ReStyle GPU-acquired then error no output. New: (1) CUA Doubao Seedream5.5 redrew folded+open raw3D keyframes to 2048x1152 photoreal stills; folded broadly similar (brown dotted inner existed originally), open redraw changes hinges/brass collar -> not strict shape. (2) Two redrawn keyframes attached together to Seedance2.0Mini via CUA; prompt typeText read back exact once; 2nd confirmation; actual 1280x720/24fps/241f/10.08s mp4. Endpoints close; smooth slow unfold, no scene cuts; but inherits redrawn oversized brass joints, source 4-link/5-joint fidelity not verified; only 1 run (daily free quota). (3) Depth/pose: Wan2.1-VACE HF requires paid L40s duplicate -> not run; Seedance2.5/2.6 subscription gate; video-reference upload not accepted. (4) Accidental stale clipboard MAIBuild prompt caught at confirmation, canceled before generation; redone clean. Deliverable 41.2667s/1920x1080/30fps main film; decode0, LUFS-20, TP-9.2, no black; color normalized tv/bt709. Reports & QA in experiments/EXPERIMENT-04/e4a_structural_reality. Formal review UNRESOLVED; self-review only, no blind; not product-native; not published; no payment.",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,14 +78,14 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "等 ChatGPT/Human 看新CUA+Doubao clip及补充报告。下一轮：3D深度/姿态/关键帧约束+可用免费GPU/登录；CUA已恢复（注意新app访问审批可能需Human点允许、Safari要前台激活）。不重剪/不发布/不改产品代码；仍不能称3D→AI已验证。",
++  "next_action": "Review 41.27s film & deliverables; prioritize free usable depth/pose/control-video or masked/keyframe-preserving redraw; run repeatability≥3 (this round only1 due daily quota); no paid/subscription; don't call two-key route fully solved — it is closest candidate only.",
+   "last_change": {
+-    "at": "2026-12-20T18:49:58.319Z",
++    "at": "2026-12-20T19:52:45.691Z",
+     "by": "agent",
+-    "source": "Human CUA correction + HF login + Doubao availability; CUA Safari restyle retry failed after GPU init; Doubao Seedance 2.0 Mini actual10s720p success (structure drift).",
++    "source": "EXPERIMENT-04 E4-A Round2 test artifacts, QA and deliverables (2026-12-21)",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-04/e4a_visual_lab/05_CUA_DOUBAO_ADDENDUM.md",
+-      "experiments/EXPERIMENT-04/e4a_visual_lab/evidence/outputs/doubao_seedance20_mini_unfold_contact.jpg"
++      "experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md",
++      "experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json"
+     ]
+   },
+   "next_node": "G1-M2"
