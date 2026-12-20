@@ -37,8 +37,8 @@
 ## 4. 可用性
 
 - **可自动化**：ControlNet、Blender、3D depth/normal/GLB导出全部本地脚本可重复；Qwen/Doubao只有CUA可用，无稳定API。
-- **重复**：本地ControlNet每个状态只跑1次，未做≥3次；Blender结果确定；无法证明稳定成功率。  
-- **耗时**：SD CPU512×288三组为 368.7s / 180.3s / 281.1s / 202.7s（不含模型加载）。Blender CPU 960×540/20samples 约9.7–11.6s/张。  
+- **重复**：本地ControlNet每个状态只跑1次，未做≥3次；Blender结果确定；无法证明稳定成功率。
+- **耗时**：SD CPU512×288三组为 368.7s / 180.3s / 281.1s / 202.7s（不含模型加载）。Blender CPU 960×540/20samples 约9.7–11.6s/张。
 - **成本**：未付费；用了HF登录用户的免费ZeroGPU额度（一次66.7s后中止），结果无输出；本地模型/Blender免费。
 
 ## 5. 限制
