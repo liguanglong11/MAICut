@@ -2,7 +2,7 @@
 
 **状态：Harness-only execution (H1)。不是 MAICut 产品原生能力，也未发布。**
 **正式质量自审：UNRESOLVED（缺独立人耳/盲评，按 Round09 门禁不得自行 PASS）。**
-**实际付费支出：US$0。**  
+**实际付费支出：US$0。**
 **日期：2026-12-20 夜–12-21 凌晨。** 所有品牌/产品为虚构，画面写有 `FICTIONAL EXERCISE`。
 
 > **ERRATUM / 以 Round21-02 为准**：首次发布的 Round21-01 的 commit/handoff **漏了两个最终 MP4**（根 `.gitignore` 的 `*.mp4` 静默忽略了它们，Workbench当时只验证已跟踪文件）。MP4本地始终存在且哈希一致；现已强制纳入git并新建完整的 **MAICut-20261221-02**。Round21-01 仅保留作历史，请用 [qa/ERRATUM_ROUND21-01.md](qa/ERRATUM_ROUND21-01.md) 与最新 Round21-02。
