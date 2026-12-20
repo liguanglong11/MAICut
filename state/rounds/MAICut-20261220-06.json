@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-06",
+  "project_id": "maicut",
+  "mode": "assessment",
+  "created_at": "2026-12-20T12:06:29.800Z",
+  "task": {
+    "task_id": "EXPERIMENT-03-XHS-ATTEMPT-02",
+    "title": "EXPERIMENT-03 Round06：记录第二轮合法公开 XHS 访问尝试与失败，确认 XHS_BLOCKED 持续；保持 PARTIAL/INCONCLUSIVE，不重复无效路径，等待 Human 条件。",
+    "text_path": "state/tasks/MAICut-20261220-06.md",
+    "text_sha256": "bf88d631bc684d2284b3ae2bb55d814ef75af2f6978623d82ebc5aa41984ee6b"
+  },
+  "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+  "base_commit": "9698859f3cac309308b646cff82848f3d2bda3d3",
+  "branch": "experiment-03-content-competitiveness-20261220",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md",
+      "status": "modified",
+      "lines": 69,
+      "bytes": 7744,
+      "sha256": "9923c4b455fd469d6ec1baf22dfa7f76aaa19e9de1b1b786b03eaec87e869c9b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md",
+      "status": "modified",
+      "lines": 87,
+      "bytes": 8555,
+      "sha256": "e2bd4e67e3a710672073223e6bb44f268ee30772378be63435b8070472535422"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/evidence_manifest.csv",
+      "status": "modified",
+      "lines": 133,
+      "bytes": 18483,
+      "sha256": "e148009530d23522ebc50417f28f0d8fb49609780a6fa2e79c209951e5a71662"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/xhs_access_log_round2.md",
+      "status": "added",
+      "lines": 31,
+      "bytes": 3249,
+      "sha256": "14a358aaa6e45b58e5f5a568297d25f32c7241d17851431649a721ae4fafc9e3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md",
+      "status": "modified",
+      "lines": 55,
+      "bytes": 5919,
+      "sha256": "258129af06d9402d45e9e2e73e710431340c8f2064659ae1e79d508b5bbde647"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 4811,
+      "sha256": "fab420fe16714b1099816a3e9317c890aa77e502a0811bb87f45bcc2944caa69"
+    }
+  ],
+  "plan_changes": [
+    "No plan change. If no Human-provided access, keep XHS blocked and do not repeatedly retry same failures."
+  ],
+  "question": "请复审 EXPERIMENT-03 第二轮 XHS 访问尝试（re: Round04已 BLOCKED）。我们补充了新的具体笔记URL、Bing/Google/Baidu搜索入口、r.jina.ai文本代理、xhslink搜索；全部失败/无可用笔记。请判断：1) 我们是否已尝试合理合法的公开路径，还是仍有明显未试的公开路径（不要建议绕过登录/验证）？2) “XHS_BLOCKED 自Round04起持续”的事实与证据记录是否足够；是否该将XHS视为必须由Human提供条件？3) 新搜索摘要（教练坦诚/不保证出片/本地教练讲生态/落水营救）是否仍被正确限定为线索而非样本？4) 在XHS不可访问、同赛道仍无低表现对照的情况下，整体结论是否应保持 PARTIAL/INCONCLUSIVE？5) 是否同意不再重复同一组失败尝试，等待Human提供可访问样本/授权环境/商家素材？",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261220-06/L1.md",
+    "L2": "handoff/rounds/MAICut-20261220-06/L2.md",
+    "L3": "handoff/rounds/MAICut-20261220-06/L3.json"
+  },
+  "report_sha256": {
+    "L1": "43533a601bf360947ce58437277fa0ca12913afacbb0228af8db502f2bee97e7",
+    "L2": "39901e15c93f3f4a4425916fbbbb8d25cddfb824100cd5cf518285aef3065c2b",
+    "L3": "d1aef470005725e97a95dc894046370dc0d78633c855fa99e37d1aecd975cd0a"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261220-06/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T12:06:32.861Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:04370c106844cf9c7d0cb78142dc6ced52f8a9f4",
+        "report_hash:56a34424b924eef713b438cebfd1d3096a025db9737c816f3c317d243e1ef927"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "04370c106844cf9c7d0cb78142dc6ced52f8a9f4",
+    "published_at": "2026-12-20T12:06:32.861Z",
+    "verified": true,
+    "files_verified": 104,
+    "report_sha256": {
+      "L1": "43533a601bf360947ce58437277fa0ca12913afacbb0228af8db502f2bee97e7",
+      "L2": "39901e15c93f3f4a4425916fbbbb8d25cddfb824100cd5cf518285aef3065c2b",
+      "L3": "d1aef470005725e97a95dc894046370dc0d78633c855fa99e37d1aecd975cd0a"
+    },
+    "report_hash": "56a34424b924eef713b438cebfd1d3096a025db9737c816f3c317d243e1ef927",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-06/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "71309cd4b74b234713eac943889cc110f649b720b5aa9aed75206084d05709bb"
+}

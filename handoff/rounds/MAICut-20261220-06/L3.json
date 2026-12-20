@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-06",
+  "project_id": "maicut",
+  "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+  "base_commit": "9698859f3cac309308b646cff82848f3d2bda3d3",
+  "generated_at": "2026-12-20T12:06:29.800Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 9698859f3cac309308b646cff82848f3d2bda3d3..7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "file": "handoff/rounds/MAICut-20261220-06/evidence/diff.patch",
+      "bytes": 14288,
+      "lines": 158,
+      "sha256": "6475df312a682fdf37afd97ff370f9d2f06f479c250d63fd81882241ad08106e"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261220-06/evidence/git-log.txt",
+      "bytes": 80,
+      "lines": 1,
+      "sha256": "b6c063b48234d5463a17e6869b6e30606b74263edcbdb3f9e1a93a926b806794"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md",
+      "path": "experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md",
+      "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "bytes": 7744,
+      "lines": 69,
+      "sha256": "9923c4b455fd469d6ec1baf22dfa7f76aaa19e9de1b1b786b03eaec87e869c9b"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md",
+      "path": "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md",
+      "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "bytes": 8555,
+      "lines": 87,
+      "sha256": "e2bd4e67e3a710672073223e6bb44f268ee30772378be63435b8070472535422"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/evidence_manifest.csv",
+      "path": "experiments/EXPERIMENT-03/research/evidence_manifest.csv",
+      "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "bytes": 18483,
+      "lines": 133,
+      "sha256": "e148009530d23522ebc50417f28f0d8fb49609780a6fa2e79c209951e5a71662"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/xhs_access_log_round2.md",
+      "path": "experiments/EXPERIMENT-03/research/xhs_access_log_round2.md",
+      "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "bytes": 3249,
+      "lines": 31,
+      "sha256": "14a358aaa6e45b58e5f5a568297d25f32c7241d17851431649a721ae4fafc9e3"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md",
+      "path": "experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md",
+      "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "bytes": 5919,
+      "lines": 55,
+      "sha256": "258129af06d9402d45e9e2e73e710431340c8f2064659ae1e79d508b5bbde647"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "7f3cc3a4758b6f67e97a898e05588eb1deb5b02e",
+      "bytes": 4811,
+      "lines": 92,
+      "sha256": "fab420fe16714b1099816a3e9317c890aa77e502a0811bb87f45bcc2944caa69"
+    },
+    {
+      "id": "EV-009",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261220-06/evidence/checks.txt",
+      "bytes": 574,
+      "lines": 1,
+      "sha256": "47e963d6ad090af7efa05ce5cecd385c9baf47b96b1a547c90888b5eb5570eaa"
+    }
+  ]
+}
