@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 16,
-  "as_of": "2026-12-21T01:09:00+08:00",
-  "updated_at": "2026-12-20T17:09:05.461Z",
+  "revision": 17,
+  "as_of": "2026-12-21T01:14:57+08:00",
+  "updated_at": "2026-12-20T17:15:01.211Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-03：ChatGPT review PASS_WITH_FINDINGS/overall PARTIAL/INCONCLUSIVE 已收件到 Round04/05/06（R-01 pending，F-01…F-05 open）；D-07 Human接受声明已记。CHATGPT_REVIEWED/HUMAN_ACCEPTED仍需Human命令，未设。EXPERIMENT-04设计/修订：Round08 review PASS_WITH_FINDINGS 收件R-01 pending；F-0020/F-0021 addressed；Round09 审阅修订已发布（HARNESS_REPORTED）。F-02 产品审计：当前产品不能产品原生完成任何E4场景（G-01…G-09，D-0 FAIL）；未拿产品/产品代码当能力。2026-12-21 Human D-20261221-01 单独授权 E4-A Harness-only实际制作：已完成两版实际视频（25s 16:9 1920×1080 30fps h264 yuv420p/tv/bt709 + AAC 48k stereo，−15.0 LUFS/TP−1.0；15s 9:16 1080×1920 30fps，−15.2 LUFS/TP−1.3），SRT+poster+source/QA。实际付费US$0；到QA墙钟28分19秒；非产品原生/H1。作者自审（非独立非盲评）暂评2.80/4，正式按Round09门禁=UNRESOLVED（缺人耳听评/6–8盲评），不得称PASS。无发布、无main/产品代码改动。",
+  "technical_state": "EXPERIMENT-03：ChatGPT review PASS_WITH_FINDINGS/overall PARTIAL/INCONCLUSIVE 已收件到 Round04/05/06（R-01 pending，F-01…F-05 open）；D-07 Human接受声明已记。CHATGPT_REVIEWED/HUMAN_ACCEPTED仍需Human命令，未设。EXPERIMENT-04设计/修订：Round08 review PASS_WITH_FINDINGS 收件R-01 pending；F-0020/F-0021 addressed；Round09 审阅修订已发布（HARNESS_REPORTED）。F-02 产品审计：当前产品不能产品原生完成任何E4场景（G-01…G-09，D-0 FAIL）；未拿产品/产品代码当能力。2026-12-21 Human D-20261221-01 单独授权 E4-A Harness-only实际制作：已完成两版实际视频（25s 16:9 1920×1080 30fps h264 yuv420p/tv/bt709 + AAC 48k stereo，−15.0 LUFS/TP−1.0；15s 9:16 1080×1920 30fps，−15.2 LUFS/TP−1.3），SRT+poster+source/QA。实际付费US$0；到QA墙钟28分19秒；非产品原生/H1。作者自审（非独立非盲评）暂评2.80/4，正式按Round09门禁=UNRESOLVED（缺人耳听评/6–8盲评），不得称PASS。无发布、无main/产品代码改动。**ERRATUM**：Round21-01的publication因root .gitignore *.mp4静默忽略了两个final MP4（当时144文件已验证但不含视频！）；本地文件/哈希一直正确。已强制add两MP4、写qa/ERRATUM_ROUND21-01.md、新建完整Round21-02（以它为最终交付）；21-01仅历史不可作最终下载。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,14 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 ChatGPT 对 E4-A 两版成片、报告与自审的独立评估，及 Human 最终接受；优先补真实人耳听评+6–8人盲评。当前正式质量自审=UNRESOLVED；不得把 Harness-only 结果当 MAICut 产品原生能力（H1不入L级）。不自动启动下一轮/不发布。此前 EX4 Round08 R-01 与 E3 三round review 仍 pending_human_confirmation（Human 命令未执行），CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。本轮 E4-A 授权仅到当前执行/自审/交接，不扩到 P0/P1/P2 或产品代码。",
+  "next_action": "以 MAICut-20261221-02 完整交付（含两版MP4）为准，等待 ChatGPT 独立评估+Human 最终接受；优先补真实人耳听评+6–8人盲评。正式质量自审=UNRESOLVED，不能称PASS，Harness-only H1不计MAICut产品原生L级。不自动启动下一轮/不发布/不改产品代码。Round21-01为资产不完整历史。EX4 Round08 R-01与E3三round reviews仍pending_human_confirmation，CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。",
   "last_change": {
-    "at": "2026-12-20T17:09:05.461Z",
+    "at": "2026-12-20T17:15:01.211Z",
     "by": "agent",
-    "source": "Human 2026-12-21 E4-A actual execution authorization (D-20261221-01); two Harness-only videos + QA + self-review delivered; current r16.",
+    "source": "Post-publication asset audit found MP4 omitted due .gitignore; force-added files, erratum, state r17; will re-deliver as Round21-02.",
     "evidence_refs": [
-      "experiments/EXPERIMENT-04/e4a_execution/README.md",
-      "experiments/EXPERIMENT-04/e4a_execution/03_QA_AND_SELF_REVIEW.md",
-      "experiments/EXPERIMENT-04/e4a_execution/qa/qa_summary.json"
+      "experiments/EXPERIMENT-04/e4a_execution/qa/ERRATUM_ROUND21-01.md",
+      "experiments/EXPERIMENT-04/e4a_execution/qa/checksums.sha256"
     ]
   },
   "next_node": "G1-M2"
