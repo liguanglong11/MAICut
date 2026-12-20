@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-01",
+  "project_id": "maicut",
+  "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+  "base_commit": "990adaa48c45b0cff2261a95be09ca17118cd3b6",
+  "generated_at": "2026-12-20T08:44:26.852Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 990adaa48c45b0cff2261a95be09ca17118cd3b6..1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "file": "handoff/rounds/MAICut-20261220-01/evidence/diff.patch",
+      "bytes": 99018,
+      "lines": 1421,
+      "sha256": "6157c83f81aefcaa0da26ad4cc7a2fc968d98236570a759f7853ba8baddf4d3a"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261220-01/evidence/git-log.txt",
+      "bytes": 89,
+      "lines": 1,
+      "sha256": "c7e58123fa8b2a42acee87e733d08b806bb0e00f539c94f6dbbe9c7d7ea9becd"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01.srt",
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01.srt",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 525,
+      "lines": 40,
+      "sha256": "87495c2bf903114a6c69452ff14e81985ea159c4bb803e0b230c7536b316abf3"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 38646012,
+      "lines": 150503,
+      "sha256": "3b6f709132d75fac1429374f30f020d52ae1210adebfddb9d841f32ef8c94e79"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_REPORT.md",
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_REPORT.md",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 20724,
+      "lines": 209,
+      "sha256": "d2b7d433b4066dfa9633903797318803a6a426130c84b6303354112b95ce03b7"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_final_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_final_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 318593,
+      "lines": 808,
+      "sha256": "80763502dda669bcd8a3a91e2a0879ce138c718fe68a899683e4ea53950b910e"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_timeline.json",
+      "path": "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_timeline.json",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 3588,
+      "lines": 132,
+      "sha256": "cdfd278bc0cc453123f7664366eaa70ac4fc24630a7a5702298894d1c716942e"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/EXPERIMENT-01-REPORT.md",
+      "path": "experiments/EXPERIMENT-01/EXPERIMENT-01-REPORT.md",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 20724,
+      "lines": 209,
+      "sha256": "d2b7d433b4066dfa9633903797318803a6a426130c84b6303354112b95ce03b7"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/all_photo_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/all_photo_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 117018,
+      "lines": 422,
+      "sha256": "9eaabbc0da1e5a078aba4b2a36852872ddc53cbaae7f0242f5b0e6db995667e9"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/local_video_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/local_video_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 287714,
+      "lines": 1090,
+      "sha256": "7fdca0dc223fb210067acba98ac5ef9c6d8ce1f678d4bb8f231caeee49b68c26"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/new_video_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/new_video_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 94023,
+      "lines": 220,
+      "sha256": "91c04c0523944d6dccd4ccf40dfdc73aef3c06353b19a1c5deb206b212430b43"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/paddle_aerial_36862413_times.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/paddle_aerial_36862413_times.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 130825,
+      "lines": 1048,
+      "sha256": "87c000e2d9abd90b3353392b4db4556f855ffb30e4cd40e08cb00f3c48ce491f"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/paddle_lake_33916655_times.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/paddle_lake_33916655_times.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 154324,
+      "lines": 749,
+      "sha256": "1debbaa56d8964cec7f4e171cfd007e11295071dc61e389597a29b0b4eebb07d"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/pexels_photo_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/pexels_photo_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 60390,
+      "lines": 273,
+      "sha256": "9aff0f36bd22af24a8a5f8599ac91b9444ea49fe637f0d67196547e75747b35b"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/pexels_video_multiframe_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/pexels_video_multiframe_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 394601,
+      "lines": 1881,
+      "sha256": "fd601cdf01af4746c941b16470fd5a6c7c2c78987f7066b7c7a5b2c023a6a900"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/photo_9x16_crops_test.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/photo_9x16_crops_test.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 159432,
+      "lines": 457,
+      "sha256": "0f4483f7b20f9d7d01b677ca76ea4bdbc959404c3ff97d8135e00f63d001ba88"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/analysis/waterfall_times.jpg",
+      "path": "experiments/EXPERIMENT-01/analysis/waterfall_times.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 183049,
+      "lines": 525,
+      "sha256": "f81462742e098f32f28f31d435e6f117384737f236939275ae95561693b91dda"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/MAICUT_EXPERIMENT-01_RAINFOREST_SUP.srt",
+      "path": "experiments/EXPERIMENT-01/production/MAICUT_EXPERIMENT-01_RAINFOREST_SUP.srt",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 525,
+      "lines": 40,
+      "sha256": "87495c2bf903114a6c69452ff14e81985ea159c4bb803e0b230c7536b316abf3"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/build_overlays.py",
+      "path": "experiments/EXPERIMENT-01/production/build_overlays.py",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 5113,
+      "lines": 101,
+      "sha256": "91b5b85156aa765c4ef37caeea018e1d475dbd7b73b2ecd63511058a1d65d36f"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/build_video.log",
+      "path": "experiments/EXPERIMENT-01/production/build_video.log",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 8361,
+      "lines": 27,
+      "sha256": "0dfc2c55dbe3436d7d1fa4957d126a0f236a80bc8b7d1f16846642da234aa1b8"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/build_video.py",
+      "path": "experiments/EXPERIMENT-01/production/build_video.py",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 7892,
+      "lines": 117,
+      "sha256": "5cf2b501622744abbce6139e825644bad1fbfb759b4ae138345da4721f0bf16a"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/final/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+      "path": "experiments/EXPERIMENT-01/production/final/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 38646012,
+      "lines": 150503,
+      "sha256": "3b6f709132d75fac1429374f30f020d52ae1210adebfddb9d841f32ef8c94e79"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_01.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_01.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 103867,
+      "lines": 366,
+      "sha256": "ed7f4486f441b2763162094173db6d5e2305e9b6d062e8f7b1ab10b6f77404b9"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_02.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_02.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 76767,
+      "lines": 195,
+      "sha256": "763adceda6e1e70f22d128e1110585aa9f94bae7be0d3af66ed0e867c2061b87"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_03.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_03.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 89750,
+      "lines": 305,
+      "sha256": "7afb83f77285d3a8ef753792519a06623eedf5b0f7359cc6ce7fcdf62069a539"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_04.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_04.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 84045,
+      "lines": 233,
+      "sha256": "a97848d8a3e4a9cb54c20419512770183b416df8b343ec348145af02bd093276"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_05.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_05.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 81981,
+      "lines": 262,
+      "sha256": "c412af354a8bb3f24abdf6da2b836bc32ea37778fe000c9de62ba23b10f20498"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_06.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_06.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 91383,
+      "lines": 367,
+      "sha256": "43b49ca23383713cd89df5fa3ab9e735c184e9bd0018926b0b26dbc1ce41a509"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_07.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_07.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 99792,
+      "lines": 279,
+      "sha256": "efd08b9ec3dbad997645c3c65262234aa3a082ecaafb17851e0acdb24f769ab8"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/overlays/overlay_08.png",
+      "path": "experiments/EXPERIMENT-01/production/overlays/overlay_08.png",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 161369,
+      "lines": 476,
+      "sha256": "f0f23cd5b041e54651beee32d13ba69eab5c1d6b3a4277a5d0806fb3124af799"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/preview/maldives_crop_options.jpg",
+      "path": "experiments/EXPERIMENT-01/production/preview/maldives_crop_options.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 57072,
+      "lines": 247,
+      "sha256": "5cb0f3aca7acb8e0ee195a3071b7e3685c7347eec1ed523e7976ada57e642c85"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/preview/shot02_zoom2_first_last.jpg",
+      "path": "experiments/EXPERIMENT-01/production/preview/shot02_zoom2_first_last.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 281227,
+      "lines": 629,
+      "sha256": "cf1d0a566cbcbdc53c2f1cd90f264a42b57e26a024f1031d73cd7e29a8427b8e"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/preview/shot02_zoom_first_last.jpg",
+      "path": "experiments/EXPERIMENT-01/production/preview/shot02_zoom_first_last.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 286196,
+      "lines": 732,
+      "sha256": "482d9ad017cccabc06df3054b607b4bfda8fb2064079f19c966e48249b0f7640"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/preview/shot1_overlay_preview.jpg",
+      "path": "experiments/EXPERIMENT-01/production/preview/shot1_overlay_preview.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 524186,
+      "lines": 726,
+      "sha256": "229a64db2a721eaacab543c89772b64d016475943861edb1f93c885d05bd4115"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/blackdetect_v2.txt",
+      "path": "experiments/EXPERIMENT-01/production/qa/blackdetect_v2.txt",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 196,
+      "lines": 2,
+      "sha256": "3ce307b84bb0cc7a3b422236093bcf294eeac429cff5100e1eb5fa8a7a7c42ad"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/decode_errors_v2.txt",
+      "path": "experiments/EXPERIMENT-01/production/qa/decode_errors_v2.txt",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/ffprobe_final_v2.json",
+      "path": "experiments/EXPERIMENT-01/production/qa/ffprobe_final_v2.json",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 764,
+      "lines": 31,
+      "sha256": "27951183b9e9cb7dfdd48b17c31e279139bfeacf9cba033fa8a5cf7bac3eb5dc"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/final_contact_sheet.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/final_contact_sheet.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 313246,
+      "lines": 843,
+      "sha256": "56b9cf5045109454a4f0ff714d2c736412b7f02bd67b873c34af9398d045871b"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/final_contact_sheet_v2.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/final_contact_sheet_v2.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 318593,
+      "lines": 808,
+      "sha256": "80763502dda669bcd8a3a91e2a0879ce138c718fe68a899683e4ea53950b910e"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/frame_1.8.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_1.8.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 181010,
+      "lines": 893,
+      "sha256": "9882a30e74768c157e3be638122bfa266f22b556fe75d763a9adeb1844a4c14c"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/frame_16.4.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_16.4.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 71125,
+      "lines": 306,
+      "sha256": "4d34bc9e4c930c73531cb3c1a7ad416a06c6776f8f282010f756f71d95fce717"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/frame_27.5.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_27.5.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 59925,
+      "lines": 343,
+      "sha256": "b8d0e92df84e714cbb2e61b9c85dbc2a81591744eca4fc5feea9b59462318f84"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/frame_v2_1.8.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_v2_1.8.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 180897,
+      "lines": 911,
+      "sha256": "9aac44634ba5f3076689a353f0fb682ba36279bc16679112b89b8931342a8bd8"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/frame_v2_16.4.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_v2_16.4.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 87226,
+      "lines": 355,
+      "sha256": "1562af9f52c750c8d03f2cdd8e67fa1a49067da3d1ff555d40dfc87c137e8226"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/frame_v2_27.5.jpg",
+      "path": "experiments/EXPERIMENT-01/production/qa/frame_v2_27.5.jpg",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 60726,
+      "lines": 257,
+      "sha256": "5d9d7d899c5dbfe9a62ed0f54d1b3c058a0213a3ed24b065bf4fc3a4b6563b93"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/loudness_v2.txt",
+      "path": "experiments/EXPERIMENT-01/production/qa/loudness_v2.txt",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 716,
+      "lines": 20,
+      "sha256": "0950e2d1fad16d001cd5d120ad0ca5a1649264f10fa9f2d4d41a82f9d830156a"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/qa/qa_summary.json",
+      "path": "experiments/EXPERIMENT-01/production/qa/qa_summary.json",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 1616,
+      "lines": 47,
+      "sha256": "84643055f5659f5a845c0607741f0c84357526c34ad089d73fdfa69531bbcfbb"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_01.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_01.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 18611844,
+      "lines": 73045,
+      "sha256": "8308fc70b7562f91c9f2df22039a39360bd3436b8f5ae923c5112c3ca87095ed"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_02.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_02.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 5595222,
+      "lines": 21615,
+      "sha256": "6c0a81d1215fbce5755836768e2c8ceda2846ef0756b7347eeda721fc4baeaeb"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_03.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_03.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 4311122,
+      "lines": 16879,
+      "sha256": "bc113bf732d8282c799f9967ae9aee626ef67114037c24646b00844c8f817b52"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_04.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_04.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 4999905,
+      "lines": 19255,
+      "sha256": "f2c96ed8722279f8f0cc95079b231e98d90e949c74ada09f6ccbf0262e79885b"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_05.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_05.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 3077260,
+      "lines": 12066,
+      "sha256": "128b25103435456c7eab545f76436b58b235a835f5b075d3a09127a9f3cb6e45"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_06.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_06.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 12838311,
+      "lines": 49827,
+      "sha256": "b36136440d25111bcd2e3b320b33fde45bfb1d8d2466d4ac26e10ecf6a127097"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_07.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_07.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 2481591,
+      "lines": 9432,
+      "sha256": "ada19e0c3abf283db70549718c6ceeec818d34316a369416bd67d299f48634fd"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/shots/shot_08.mp4",
+      "path": "experiments/EXPERIMENT-01/production/shots/shot_08.mp4",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 2261093,
+      "lines": 8754,
+      "sha256": "b56ea2fe06d438f8660997524fc4fab4eb4a23f8683f20d7eb0c923c805ad27d"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/production/timeline.json",
+      "path": "experiments/EXPERIMENT-01/production/timeline.json",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 3588,
+      "lines": 132,
+      "sha256": "cdfd278bc0cc453123f7664366eaa70ac4fc24630a7a5702298894d1c716942e"
+    },
+    {
+      "id": "EV-057",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-01/source_candidates/source_manifest.csv",
+      "path": "experiments/EXPERIMENT-01/source_candidates/source_manifest.csv",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 3421,
+      "lines": 16,
+      "sha256": "fea7f598497a39df80ae616d2ff88cea42ed957a087a62e9bf0f3f001c7980b6"
+    },
+    {
+      "id": "EV-058",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+      "bytes": 4962,
+      "lines": 92,
+      "sha256": "160889a759135fb649ca7b5f07402f8efb6e271c7e34ed37d630fa9d94e4d8c2"
+    },
+    {
+      "id": "EV-059",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261220-01/evidence/checks.txt",
+      "bytes": 623,
+      "lines": 1,
+      "sha256": "e076003c5f2cc9b66b5b514f8d2e012271cf402fd17a68bafdfbd8494d821858"
+    }
+  ]
+}
