@@ -1,0 +1,1267 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261220-02",
+  "project_id": "maicut",
+  "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+  "base_commit": "1f87bbb35e1775bc5505c41afd309b1cdb3f2697",
+  "generated_at": "2026-12-20T10:19:57.161Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 1f87bbb35e1775bc5505c41afd309b1cdb3f2697..fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "file": "handoff/rounds/MAICut-20261220-02/evidence/diff.patch",
+      "bytes": 564898,
+      "lines": 7444,
+      "sha256": "f6513007215527edb241efa1a253216a4ac441a94d4266e2e47594d812db2213"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261220-02/evidence/git-log.txt",
+      "bytes": 105,
+      "lines": 1,
+      "sha256": "71190a68ead205364c086523ef8e83d4dadd581a2549ac1efc72b467d4586a22"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/DOUYIN_timeline.json",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/DOUYIN_timeline.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2639,
+      "lines": 112,
+      "sha256": "3251a947f1f1d88b8ea1723ec8732b82274899063e631335d597c9ed006004f2"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/FINAL_HASHES.txt",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/FINAL_HASHES.txt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2631,
+      "lines": 24,
+      "sha256": "f473827da3c1f5b435a1658e8b1ef22f0cd4843dfd2f3d0fbcb928ea8b0e7fcd"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN.srt",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN.srt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 719,
+      "lines": 35,
+      "sha256": "8a71e90baf3594aca80234abd707317e577bec3088e3e9c7ccc5d88f6b162174"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 40702745,
+      "lines": 158922,
+      "sha256": "699be4b11c60250da68156a627ff15f7df8d31da5e91c86082ac8d39c702ab6a"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_QA_REPORT.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_QA_REPORT.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 10087,
+      "lines": 78,
+      "sha256": "05c9cca6ed250d07a301d58f410172928168a4da7a705ae63187057ca3d71c8c"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_REPORT.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_REPORT.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 29917,
+      "lines": 255,
+      "sha256": "08b1e953cb46bb1faa27660ff03b6e2c3bdf3eb36969fe32e940b7fb703ba784"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_XIAOHONGSHU.srt",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_XIAOHONGSHU.srt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 1114,
+      "lines": 31,
+      "sha256": "0a66df1a4e70769d4a84348f785a6b5ed5ea0ebe6443ec85c667d1ce332d2296"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_XIAOHONGSHU_1080x1440_61.8s.mp4",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_XIAOHONGSHU_1080x1440_61.8s.mp4",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 29474940,
+      "lines": 115094,
+      "sha256": "ff8b53ceedcd462ba4e1084235f4bc923eb1dc527f4c510098047ed1ff4935b9"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/README.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/README.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 1983,
+      "lines": 28,
+      "sha256": "b7e406d4aff073b60eb781ab59a78784b25787024385eb5c3617b171de81bcd0"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/XIAOHONGSHU_timeline.json",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/XIAOHONGSHU_timeline.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2947,
+      "lines": 102,
+      "sha256": "0d4de3035806f52062e01d8e8a08e544bc5cffb84cd45710b6b874ff5b14ed9d"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/covers/douyin_cover_1.3.jpg",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/covers/douyin_cover_1.3.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 176942,
+      "lines": 710,
+      "sha256": "82b96bc52b59a3b9d820f7ada6477bf3f3956f9fd6edbdad6567cc7212f48dca"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/covers/douyin_cover_5.0.jpg",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/covers/douyin_cover_5.0.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 417780,
+      "lines": 1352,
+      "sha256": "7f1feeafe8a6929bf24236151ae850cb32ea341ad14e59897f47421ce49a1c00"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/covers/xiaohongshu_cover_2.5.jpg",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/covers/xiaohongshu_cover_2.5.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 355139,
+      "lines": 1043,
+      "sha256": "68d8a9c96381e1d719fb85fe6ba224cd7bd8c71dbb52db8d64f0b1821b58134e"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/covers/xiaohongshu_cover_51.5.jpg",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/covers/xiaohongshu_cover_51.5.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 132498,
+      "lines": 318,
+      "sha256": "605971c7a88cb7f0a1ccb29023be78f5538ae4e219ec518dc3ad0ec7e1a89df0"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/douyin_contact_sheet_final.jpg",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/douyin_contact_sheet_final.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 341220,
+      "lines": 958,
+      "sha256": "1baca465ca878a3ac646f785226a4a9c86d9dbdef40f2f3dc35ab8171071f77b"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/publishing/publishing_playbook.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/publishing/publishing_playbook.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 9389,
+      "lines": 93,
+      "sha256": "5ddbceda1f7b42a09af9225ebcda3faf609e0961764fb3f01ad721f77e063a44"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/research/media_manifest.csv",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/research/media_manifest.csv",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 3581,
+      "lines": 15,
+      "sha256": "90d730350cfcdccf22f66fe98efebd271b5f9a168bea7b518723ba9025abeed7"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/research/platform_research.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/research/platform_research.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 14701,
+      "lines": 99,
+      "sha256": "792dbd423d10196e6f5a34548bc0b2cbb543937f91666e47a7da361778db5f41"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/research/source_registry.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/research/source_registry.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 12033,
+      "lines": 55,
+      "sha256": "102d8090b8b10a0c30fc9c37e625dbf61b2afb5075ba6925fdd29fb96807088e"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/scripts/creative_matrix.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/scripts/creative_matrix.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 6096,
+      "lines": 47,
+      "sha256": "8d1728bdc0cbe7446e1e08392287b5a786ac5d6d16faa4c967d56566e71c7878"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/scripts/douyin_script.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/scripts/douyin_script.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 11874,
+      "lines": 129,
+      "sha256": "20324425f5f5c197375ce0fb567e8eda40f13cfb70fbebe92f189127f6621674"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/scripts/xiaohongshu_script.md",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/scripts/xiaohongshu_script.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 10541,
+      "lines": 112,
+      "sha256": "a8f5bef6a6956c5345c54068f3dd7fceaae7f3b5f6755bd19e46a3c18344f1ef"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/voice_timeline_douyin.json",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/voice_timeline_douyin.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2072,
+      "lines": 82,
+      "sha256": "b1e1e11c7b9dac7e140b1aec65e42a1260bd6bb07e05f13e213c80c07dbf7d5d"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/voice_timeline_xiaohongshu.json",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/voice_timeline_xiaohongshu.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2374,
+      "lines": 74,
+      "sha256": "7b44d018476221518743d90c57edc947a59ad1ab2ec2da1bf39f69e41dd335e6"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/DELIVERABLES/xhs_contact_sheet_final.jpg",
+      "path": "experiments/EXPERIMENT-02/DELIVERABLES/xhs_contact_sheet_final.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 495655,
+      "lines": 1547,
+      "sha256": "8c91c32f3593e7d80774aab45a0738f8185647c380c34445193367c7ab0d59f1"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/README.md",
+      "path": "experiments/EXPERIMENT-02/production/README.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 1554,
+      "lines": 15,
+      "sha256": "63f8a4962c6cc77b44e6c6bd8f81d38db04f9438caf4ff6e89bea070498d4581"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_01.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_01.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 14544,
+      "lines": 44,
+      "sha256": "9a1874e1fdda45b23405fd46e4685a39b6504f723af3fbaa2bf9df457734f8ad"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_02.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_02.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 27936,
+      "lines": 120,
+      "sha256": "fd7f3455075ccac49d0f7296f975c14ae37645bf58687ffbb18eac013a15dbd8"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_03.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_03.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 20160,
+      "lines": 81,
+      "sha256": "5dc9c81d491c07a282f65938815d2d82d90d3b61919902d8165458fb8650c841"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_04.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_04.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 25344,
+      "lines": 80,
+      "sha256": "9811e4de44c2c1a01ce72552ed8cc9b7e568846a60c5535af36b47406c8677b4"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_05.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_05.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 24768,
+      "lines": 91,
+      "sha256": "81c0315a8dc744a719bbeccd28e11a1c5f89bb249c6bc820f60be4c52f9557fc"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_06.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_06.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 23328,
+      "lines": 90,
+      "sha256": "29eb0025429006812266af023b507fb11d7513d0381ad69de19d13fe5dbc6b30"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_07.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_07.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 16272,
+      "lines": 53,
+      "sha256": "598aea30abe86a9dcccdf893e61e616a04554eb127898b1f747ba0d3931c0f72"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_08.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_08.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 24048,
+      "lines": 101,
+      "sha256": "9c962564f0998125485fc10818872fb8fa4418f38e7a1b868c814d8944f4f826"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_09.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin/line_09.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 14832,
+      "lines": 53,
+      "sha256": "fb1e1171778c2d234948229e411f9a829b5750a1e8f6a83b57562a618ba58916"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/douyin_probe.json",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/douyin_probe.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 1663,
+      "lines": 60,
+      "sha256": "c7be588cf4c9efbe8c30357c3990d6e48df62c86a6b6e19cd53713f167d57ac6"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/test_xiaoxiao.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/test_xiaoxiao.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 14544,
+      "lines": 56,
+      "sha256": "21f1599c247b3178f41e7971677e10723608c7e9efee7ed8b518163f321b4cff"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/test_xiaoyi.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/test_xiaoyi.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 15840,
+      "lines": 41,
+      "sha256": "99b7a10f9e17f202f37419a5d7e31fa62e053da8987622e13ca938b4253b32ba"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/test_yunjian.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/test_yunjian.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 16560,
+      "lines": 41,
+      "sha256": "e8609545adc6258c843bbf6c333f5e3808ed19af1bfa61b46709e86ecc3884c4"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_01.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_01.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 23760,
+      "lines": 96,
+      "sha256": "9826a0c90f1313cb91e2200c979eee4a589ba3d788a0342372d547873d74d7fe"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_02.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_02.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 44784,
+      "lines": 165,
+      "sha256": "f04027af1d5562f012324f5d137d19f566533564ff2df4b9c20f9ca5bbab8881"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_03.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_03.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 42768,
+      "lines": 172,
+      "sha256": "23da3abfd8d4b83aa145c09ec3487b37fcd889864766591acf1a2e75a9a8aa4c"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_04.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_04.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 70128,
+      "lines": 272,
+      "sha256": "cc0b6f8061fd40467783e4c53a910c351d13c4e4dd1707355261365b3ecc20e6"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_05.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_05.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 43200,
+      "lines": 188,
+      "sha256": "70f6c7f843cb0786a1560b385048d3b0a4a753726efc7d06cc2ccf555a78e8f4"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_06.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_06.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 49968,
+      "lines": 230,
+      "sha256": "f7e6505e3f14b3200cae202cc39d1ee545123a48365af589ef395e4d4bde0395"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_07.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_07.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 57168,
+      "lines": 230,
+      "sha256": "752a73d77a10a9b927a20bce8aa51be6b82897193de148fab891210e69292f9a"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_08.mp3",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu/line_08.mp3",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 26784,
+      "lines": 97,
+      "sha256": "6824e458cc69503f3d7e43df6d87087add3a7d9900627a00188f0d8e3a1a56f0"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu_probe.json",
+      "path": "experiments/EXPERIMENT-02/production/audio_tests/xiaohongshu_probe.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2001,
+      "lines": 54,
+      "sha256": "6e52a6f03f986ad11f5495cfbc3e6c2ae8e8d88637748473cbdc0c8008bdd322"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/build_douyin_overlays.py",
+      "path": "experiments/EXPERIMENT-02/production/build_douyin_overlays.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 5313,
+      "lines": 90,
+      "sha256": "970168fac3e520bd8c777c27954497a873eb83a4ee66000878374f6be37f7e17"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/build_douyin_video.py",
+      "path": "experiments/EXPERIMENT-02/production/build_douyin_video.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 5550,
+      "lines": 67,
+      "sha256": "da7e789244fb6f8b3807969df168ead5337bc699c47320867e676564111b2dd3"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/build_xhs_overlays.py",
+      "path": "experiments/EXPERIMENT-02/production/build_xhs_overlays.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 8567,
+      "lines": 117,
+      "sha256": "6fd34f12bc4d49557bfc9d7d51408436e612c1f62deb64efcc4ca77ada472173"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/build_xhs_video.py",
+      "path": "experiments/EXPERIMENT-02/production/build_xhs_video.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 5172,
+      "lines": 49,
+      "sha256": "36d134ab9eb16e25e179a6b56fc36f12b7fc74dcd9be95fcf8e35d0e1ffec652"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/build.log",
+      "path": "experiments/EXPERIMENT-02/production/douyin/build.log",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 9233,
+      "lines": 20,
+      "sha256": "7a2c6497cf9b8f7218e668c7e5e78b79cfa12a4fada1f88e0a470d9a9658f183"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_01.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_01.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 120440,
+      "lines": 554,
+      "sha256": "a9a6d6b8023746454db04e457e93f3667b27c275f5c31daad3e0d80c62e47266"
+    },
+    {
+      "id": "EV-057",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_02.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_02.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 161968,
+      "lines": 478,
+      "sha256": "2fc3aa6f81d33acdfa2361889222558c2c631f65aa6d3c413953f0032d064dda"
+    },
+    {
+      "id": "EV-058",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_03.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_03.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 141383,
+      "lines": 403,
+      "sha256": "a4c26d8f317816036885e77843ee3429fa0a75fd9b2ecad650036f34ca9717eb"
+    },
+    {
+      "id": "EV-059",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_04.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_04.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 163560,
+      "lines": 513,
+      "sha256": "157d489a090542df0696f06708875baef262d761e2647504ed6bb424c2ab1af2"
+    },
+    {
+      "id": "EV-060",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_05.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_05.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 149418,
+      "lines": 445,
+      "sha256": "dee8b09129d392ef3cdd338bc11ada076b6fd63c54f69460c959bb6183025174"
+    },
+    {
+      "id": "EV-061",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_06.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_06.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 174504,
+      "lines": 620,
+      "sha256": "88e2f96fef6130098858b5bfbd4eef0e15dc7834f5b3fd3e82de9d755645163a"
+    },
+    {
+      "id": "EV-062",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_07.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_07.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 125047,
+      "lines": 459,
+      "sha256": "c90b5fd87b29f86e4dac3afed23fb3f85432f76dd170db4a058beb12ab578481"
+    },
+    {
+      "id": "EV-063",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_08.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_08.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 170213,
+      "lines": 585,
+      "sha256": "5196ccee3b8c25f3a485de6820e011ebb7b063b61c02626149bd7991b4e8b423"
+    },
+    {
+      "id": "EV-064",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_09.png",
+      "path": "experiments/EXPERIMENT-02/production/douyin/overlays/douyin_09.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 188443,
+      "lines": 528,
+      "sha256": "8c5db349bf52ba371eda616da8862596ff4f1d05fee1d466fab2015061e31757"
+    },
+    {
+      "id": "EV-065",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/douyin/timeline.json",
+      "path": "experiments/EXPERIMENT-02/production/douyin/timeline.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2639,
+      "lines": 112,
+      "sha256": "3251a947f1f1d88b8ea1723ec8732b82274899063e631335d597c9ed006004f2"
+    },
+    {
+      "id": "EV-066",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/make_voice.py",
+      "path": "experiments/EXPERIMENT-02/production/make_voice.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 1850,
+      "lines": 27,
+      "sha256": "dd131785c66f720a7a1a09844b91f40f4310cc40ab714fb1d80bb7301b39eb45"
+    },
+    {
+      "id": "EV-067",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/overlay_utils.py",
+      "path": "experiments/EXPERIMENT-02/production/overlay_utils.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 3350,
+      "lines": 66,
+      "sha256": "5207c7b3c7b225c269761f10360662d516d8fc8bf48939ed4680ff33fa662ce8"
+    },
+    {
+      "id": "EV-068",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/covers_contact.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/covers_contact.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 154872,
+      "lines": 490,
+      "sha256": "11e8a652d4fec456f9a681e537abcf29ff54ed8bf781a8fa80f4ae8b69723c3b"
+    },
+    {
+      "id": "EV-069",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/douyin_contact_sheet_final.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/douyin_contact_sheet_final.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 341220,
+      "lines": 958,
+      "sha256": "1baca465ca878a3ac646f785226a4a9c86d9dbdef40f2f3dc35ab8171071f77b"
+    },
+    {
+      "id": "EV-070",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/douyin_contact_sheet_v1.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/douyin_contact_sheet_v1.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 322550,
+      "lines": 734,
+      "sha256": "ab5c529566f2bfba391b9e14ff999446e213198b423fbc41840e6933d06962d7"
+    },
+    {
+      "id": "EV-071",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/keyframes/douyin_end_32.1.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/keyframes/douyin_end_32.1.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 67319,
+      "lines": 353,
+      "sha256": "727e4bc495f7bf78432738f0dd07750279c0fe3fd0e4bc3878824ab653ea544e"
+    },
+    {
+      "id": "EV-072",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/keyframes/douyin_safety_13.5.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/keyframes/douyin_safety_13.5.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 103940,
+      "lines": 405,
+      "sha256": "2f0af19019963034e1d05d095ad5552a0665f0ce61680d5a447b09c2490e39e2"
+    },
+    {
+      "id": "EV-073",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/keyframes/xhs_q3_26.5.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/keyframes/xhs_q3_26.5.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 87781,
+      "lines": 237,
+      "sha256": "81fc3e46014dc1e9517c7cb909685c037539640b844bc96c594ae37bc8069cf2"
+    },
+    {
+      "id": "EV-074",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/keyframes/xhs_q6_51.5.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/keyframes/xhs_q6_51.5.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 67359,
+      "lines": 448,
+      "sha256": "7a68cca5fc3454ad8084c540891ccdfdc0b680a72830f4ba141b1f14bea84ad9"
+    },
+    {
+      "id": "EV-075",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/keyframes/xhs_q6_v2_51.5.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/keyframes/xhs_q6_v2_51.5.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 63027,
+      "lines": 415,
+      "sha256": "2b5ab35bfd37a06b677881c510e942fdd3966e266fd3ff258b0146383b9089f1"
+    },
+    {
+      "id": "EV-076",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/motion_color_checks_final.txt",
+      "path": "experiments/EXPERIMENT-02/production/qa/motion_color_checks_final.txt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 408,
+      "lines": 19,
+      "sha256": "99c3bd561b6af62e139c0063c30db422287c4470ca6480d774ba89f43bd86221"
+    },
+    {
+      "id": "EV-077",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/qa_results_final.json",
+      "path": "experiments/EXPERIMENT-02/production/qa/qa_results_final.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 3574,
+      "lines": 110,
+      "sha256": "412c731ceb63da3ee303cba86fd54533fbc74ee3f61e4afcee8718800cb2c7d7"
+    },
+    {
+      "id": "EV-078",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/qa_results_v1.json",
+      "path": "experiments/EXPERIMENT-02/production/qa/qa_results_v1.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 3574,
+      "lines": 110,
+      "sha256": "412c731ceb63da3ee303cba86fd54533fbc74ee3f61e4afcee8718800cb2c7d7"
+    },
+    {
+      "id": "EV-079",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/qa_results_v1_before_motion_fix.json",
+      "path": "experiments/EXPERIMENT-02/production/qa/qa_results_v1_before_motion_fix.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2868,
+      "lines": 103,
+      "sha256": "1bde06aca8b6afdff5119d79bcd85882a8d50e0368789dc0a8d5cad873a3005a"
+    },
+    {
+      "id": "EV-080",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/qa_results_v3.json",
+      "path": "experiments/EXPERIMENT-02/production/qa/qa_results_v3.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 3039,
+      "lines": 104,
+      "sha256": "002102a014ae1cc94294af93f1b2f380738a56640985ab25d1a7a37d6d3bf586"
+    },
+    {
+      "id": "EV-081",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/xhs_contact_sheet_final.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/xhs_contact_sheet_final.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 495655,
+      "lines": 1547,
+      "sha256": "8c91c32f3593e7d80774aab45a0738f8185647c380c34445193367c7ab0d59f1"
+    },
+    {
+      "id": "EV-082",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/xhs_contact_sheet_v1.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/xhs_contact_sheet_v1.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 496269,
+      "lines": 1533,
+      "sha256": "4c6b0c561b42df3646c1f08eef7ae845d0b2fbc6a9ebad1ac6c3326de8ab4dca"
+    },
+    {
+      "id": "EV-083",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/qa/xhs_overlays_contact_v1.jpg",
+      "path": "experiments/EXPERIMENT-02/production/qa/xhs_overlays_contact_v1.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 231336,
+      "lines": 931,
+      "sha256": "cad8807c41051b22d5a15b3b5ee4b24c5692a34ce3b4a22925b9a039833606ac"
+    },
+    {
+      "id": "EV-084",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/run_qa.py",
+      "path": "experiments/EXPERIMENT-02/production/run_qa.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2691,
+      "lines": 22,
+      "sha256": "8c83b652cc01b09fb0b9ea412cbca56b076e7bc7f751daab6f80f3ce9fcb2738"
+    },
+    {
+      "id": "EV-085",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/tts_probe.py",
+      "path": "experiments/EXPERIMENT-02/production/tts_probe.py",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2547,
+      "lines": 39,
+      "sha256": "972688493df639da6f7fb61ed17b06ee9069137279a1890c61fc47f19a2a63a8"
+    },
+    {
+      "id": "EV-086",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/voice_timeline_douyin.json",
+      "path": "experiments/EXPERIMENT-02/production/voice_timeline_douyin.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2060,
+      "lines": 82,
+      "sha256": "46bbe910c3b344a6cb2bcd1ac1faae8dc4b1278c6aab042781b43d2633492a01"
+    },
+    {
+      "id": "EV-087",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/voice_timeline_xiaohongshu.json",
+      "path": "experiments/EXPERIMENT-02/production/voice_timeline_xiaohongshu.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2363,
+      "lines": 74,
+      "sha256": "8c6685b9cc7549da1c6da93ea62013a0a7d0cd9f21aa7cc66e47d33c4ed81aee"
+    },
+    {
+      "id": "EV-088",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/build.log",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/build.log",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 9387,
+      "lines": 18,
+      "sha256": "8b9e47a625c93e9b8b174703a3cc6d512970d5b15093834e51f94b41b46aa30e"
+    },
+    {
+      "id": "EV-089",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_01.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_01.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 184095,
+      "lines": 600,
+      "sha256": "da48f44babe4249e20a63ce39a4d40d9df50067d1a4de2cf05e9676c69a379ba"
+    },
+    {
+      "id": "EV-090",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_02.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_02.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 145302,
+      "lines": 447,
+      "sha256": "ab76bdf49077e2cb4065707a54e394e7481a0dcf66611ddee0dfd382892f029d"
+    },
+    {
+      "id": "EV-091",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_03.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_03.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 149115,
+      "lines": 425,
+      "sha256": "ca78a930d62fa5ea17515ffec620bd9d4e315b1db8bb3f99367df930889b0933"
+    },
+    {
+      "id": "EV-092",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_04.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_04.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 230393,
+      "lines": 792,
+      "sha256": "156d2c790b27afe54cefbf7c893ff033438b6ec68da9c5268da9c9d1903980c3"
+    },
+    {
+      "id": "EV-093",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_05.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_05.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 155924,
+      "lines": 491,
+      "sha256": "88ce31c6d53af8e9ea5b0b115ffda11e8d60b01e21516bd2686d7c639ae044c1"
+    },
+    {
+      "id": "EV-094",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_06.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_06.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 196294,
+      "lines": 727,
+      "sha256": "8f04660403961c5e85449d082a0fd430b3f3b11bf0829811f181ea2c32f0969b"
+    },
+    {
+      "id": "EV-095",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_07.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_07.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 169628,
+      "lines": 593,
+      "sha256": "cbfeda27936bc1a65fa9e2b4d83fcf9dd463b63a07da708e0353a1efffed17f9"
+    },
+    {
+      "id": "EV-096",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_08.png",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/overlays/xhs_08.png",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 194720,
+      "lines": 631,
+      "sha256": "f13b899db3aaa5d57fcd13824a6fbac4dd841ed18b9c1bedee5655422e81b4bf"
+    },
+    {
+      "id": "EV-097",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/production/xiaohongshu/timeline.json",
+      "path": "experiments/EXPERIMENT-02/production/xiaohongshu/timeline.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 2947,
+      "lines": 102,
+      "sha256": "0d4de3035806f52062e01d8e8a08e544bc5cffb84cd45710b6b874ff5b14ed9d"
+    },
+    {
+      "id": "EV-098",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/README.md",
+      "path": "experiments/EXPERIMENT-02/research/README.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 553,
+      "lines": 7,
+      "sha256": "606d7fdaba38c1802db6282d6ab3f1ed6f63b8c61126c99c4a19bb097aacec98"
+    },
+    {
+      "id": "EV-099",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/crop_test_3x4.jpg",
+      "path": "experiments/EXPERIMENT-02/research/crop_test_3x4.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 153490,
+      "lines": 469,
+      "sha256": "9a6fb2e45940a1e53e8bdf02c2bdf54cb2c320b116393141696546778a3b9340"
+    },
+    {
+      "id": "EV-100",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/crop_test_9x16.jpg",
+      "path": "experiments/EXPERIMENT-02/research/crop_test_9x16.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 133693,
+      "lines": 461,
+      "sha256": "65180e2f49b6e3f644adc8f52a5f3397d24fe38a2c357ec423a851ec471fba2f"
+    },
+    {
+      "id": "EV-101",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/media_manifest.csv",
+      "path": "experiments/EXPERIMENT-02/research/media_manifest.csv",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 3581,
+      "lines": 15,
+      "sha256": "90d730350cfcdccf22f66fe98efebd271b5f9a168bea7b518723ba9025abeed7"
+    },
+    {
+      "id": "EV-102",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/new_assets_photos.jpg",
+      "path": "experiments/EXPERIMENT-02/research/new_assets_photos.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 129048,
+      "lines": 379,
+      "sha256": "93b426deb385db1f55c3cd8b5207a5242485676aa8cfa4e851cd2869f67e5152"
+    },
+    {
+      "id": "EV-103",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/new_assets_rain_leaves.jpg",
+      "path": "experiments/EXPERIMENT-02/research/new_assets_rain_leaves.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 79957,
+      "lines": 302,
+      "sha256": "d353b5ca91f86f9f7e8ecc96b1662e81028f099c674b048b7109f85bd8cb8a15"
+    },
+    {
+      "id": "EV-104",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/new_assets_video_times.jpg",
+      "path": "experiments/EXPERIMENT-02/research/new_assets_video_times.jpg",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 195117,
+      "lines": 574,
+      "sha256": "1aee343949ef5ec0e3469e44c5aa5c3f2b1cbab6a8ff0fd305a51f0298625741"
+    },
+    {
+      "id": "EV-105",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/platform_research.md",
+      "path": "experiments/EXPERIMENT-02/research/platform_research.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 14701,
+      "lines": 99,
+      "sha256": "792dbd423d10196e6f5a34548bc0b2cbb543937f91666e47a7da361778db5f41"
+    },
+    {
+      "id": "EV-106",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/research/source_registry.md",
+      "path": "experiments/EXPERIMENT-02/research/source_registry.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 12033,
+      "lines": 55,
+      "sha256": "102d8090b8b10a0c30fc9c37e625dbf61b2afb5075ba6925fdd29fb96807088e"
+    },
+    {
+      "id": "EV-107",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/strategy/creative_matrix.md",
+      "path": "experiments/EXPERIMENT-02/strategy/creative_matrix.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 6096,
+      "lines": 47,
+      "sha256": "8d1728bdc0cbe7446e1e08392287b5a786ac5d6d16faa4c967d56566e71c7878"
+    },
+    {
+      "id": "EV-108",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/strategy/douyin_script.md",
+      "path": "experiments/EXPERIMENT-02/strategy/douyin_script.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 11874,
+      "lines": 129,
+      "sha256": "20324425f5f5c197375ce0fb567e8eda40f13cfb70fbebe92f189127f6621674"
+    },
+    {
+      "id": "EV-109",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/strategy/publishing_playbook.md",
+      "path": "experiments/EXPERIMENT-02/strategy/publishing_playbook.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 9389,
+      "lines": 93,
+      "sha256": "5ddbceda1f7b42a09af9225ebcda3faf609e0961764fb3f01ad721f77e063a44"
+    },
+    {
+      "id": "EV-110",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-02/strategy/xiaohongshu_script.md",
+      "path": "experiments/EXPERIMENT-02/strategy/xiaohongshu_script.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 10541,
+      "lines": 112,
+      "sha256": "a8f5bef6a6956c5345c54068f3dd7fceaae7f3b5f6755bd19e46a3c18344f1ef"
+    },
+    {
+      "id": "EV-111",
+      "kind": "file",
+      "title": "handoff/current.md",
+      "path": "handoff/current.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 609,
+      "lines": 18,
+      "sha256": "e93885aa6dabd2fd84d4eeb4f13ef92f618acb8299475fe18c680edab72f0a1a"
+    },
+    {
+      "id": "EV-112",
+      "kind": "file",
+      "title": "handoff/latest.json",
+      "path": "handoff/latest.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 1308,
+      "lines": 23,
+      "sha256": "e2aa94d202b8e9f8551912c3e4e0f280d2c4e1d1354e1c8cd59fd66c8f0402d3"
+    },
+    {
+      "id": "EV-113",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/L1.md",
+      "path": "handoff/rounds/MAICut-20261220-01/L1.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 7762,
+      "lines": 73,
+      "sha256": "2f76aafb131cd8dd7bac04c297007836e0082865fa22687c3052a1c730ea10b0"
+    },
+    {
+      "id": "EV-114",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/L2.md",
+      "path": "handoff/rounds/MAICut-20261220-01/L2.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 16990,
+      "lines": 122,
+      "sha256": "63ad90227882c0d4831ef7c8de780228353127f8923a9c0e0017a9300cca876c"
+    },
+    {
+      "id": "EV-115",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/L3.json",
+      "path": "handoff/rounds/MAICut-20261220-01/L3.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 23683,
+      "lines": 597,
+      "sha256": "23590ad76f438ae6514d8b5639a483dc8c48d0f96a64b4ef6d35e323b3be103b"
+    },
+    {
+      "id": "EV-116",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/evidence/checks.txt",
+      "path": "handoff/rounds/MAICut-20261220-01/evidence/checks.txt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 623,
+      "lines": 1,
+      "sha256": "e076003c5f2cc9b66b5b514f8d2e012271cf402fd17a68bafdfbd8494d821858"
+    },
+    {
+      "id": "EV-117",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/evidence/diff.patch",
+      "path": "handoff/rounds/MAICut-20261220-01/evidence/diff.patch",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 99018,
+      "lines": 1421,
+      "sha256": "6157c83f81aefcaa0da26ad4cc7a2fc968d98236570a759f7853ba8baddf4d3a"
+    },
+    {
+      "id": "EV-118",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/evidence/git-log.txt",
+      "path": "handoff/rounds/MAICut-20261220-01/evidence/git-log.txt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 89,
+      "lines": 1,
+      "sha256": "c7e58123fa8b2a42acee87e733d08b806bb0e00f539c94f6dbbe9c7d7ea9becd"
+    },
+    {
+      "id": "EV-119",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/handoff.md",
+      "path": "handoff/rounds/MAICut-20261220-01/handoff.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 39084,
+      "lines": 108,
+      "sha256": "40d818c02db4d7221e2170a1e2fbd268b93d6ca8d382fb69202c812154add5d5"
+    },
+    {
+      "id": "EV-120",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/manifest.json",
+      "path": "handoff/rounds/MAICut-20261220-01/manifest.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 34592,
+      "lines": 537,
+      "sha256": "69a9526c5aaa6a0ff58f65fdd1dba08f5f0dfbacd42af9ad46dc71f5acc7d47b"
+    },
+    {
+      "id": "EV-121",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/publication.json",
+      "path": "handoff/rounds/MAICut-20261220-01/publication.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 355,
+      "lines": 8,
+      "sha256": "5abc6b03aaaa8f1435fab2e92477d36703491b735bc0a10ed870cfdcaf4bc9d9"
+    },
+    {
+      "id": "EV-122",
+      "kind": "file",
+      "title": "handoff/rounds/MAICut-20261220-01/review-request.txt",
+      "path": "handoff/rounds/MAICut-20261220-01/review-request.txt",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 206,
+      "lines": 5,
+      "sha256": "8407dfb7c414926b0ce05bde39b4cff405b1ef5dae847cb0ca5419a11bb53f59"
+    },
+    {
+      "id": "EV-123",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 5301,
+      "lines": 92,
+      "sha256": "43a21830054509ab2cb01608a0c1ddac1a5d5cec815873688eb803cc00a58396"
+    },
+    {
+      "id": "EV-124",
+      "kind": "file",
+      "title": "state/rounds/MAICut-20261220-01.json",
+      "path": "state/rounds/MAICut-20261220-01.json",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 17070,
+      "lines": 455,
+      "sha256": "d4cd2e646c4933bc226f5727988895c87036e1bd462cdcc4c2a8bec1ad591e6c"
+    },
+    {
+      "id": "EV-125",
+      "kind": "file",
+      "title": "state/tasks/MAICut-20261220-01.md",
+      "path": "state/tasks/MAICut-20261220-01.md",
+      "commit": "fd4db8105eb828115335ab78b852c49ff1dfa506",
+      "bytes": 353,
+      "lines": 1,
+      "sha256": "1fb3f24314f7b476e8888664a79783a102d8f49c207ca5bf61013eb08df91e64"
+    },
+    {
+      "id": "EV-126",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261220-02/evidence/checks.txt",
+      "bytes": 850,
+      "lines": 1,
+      "sha256": "a2ec6468816816b6081bde2d64550a645e6ff3e75284a1b2a5cc58aa713e41f0"
+    }
+  ]
+}
