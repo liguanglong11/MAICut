@@ -1,5 +1,7 @@
 # 09 — 失败与学习（EXPERIMENT-03，诚实记录）
 
+> **Round06 补充**：第二轮XHS尝试（新链接/搜索引擎/文本代理）仍失败；记录在 `research/xhs_access_log_round2.md`。失败条件**持续存在**（Round04起）；不再重复盲试同一路径。需要Human提供可访问链接或授权环境。
+
 > **Round05 追加失败/纠正**：Round04 的“同赛道视频=0”过早；后来检查页面正常加载的 `aweme/related` XHR 发现5支同赛道/相邻视频并看了。已补写 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 并修订首选。该过程错误（没想到看XHR）本身也应记住：**“搜不到/登录墙”不等于“平台没有”**；先穷尽公开页面自身的数据路径。XHS仍 BLOCKED。
 
 ## 1. 从 EXP-02 / REVIEW-01 继承的教训（本轮逐一对照）
