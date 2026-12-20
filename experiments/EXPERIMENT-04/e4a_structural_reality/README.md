@@ -1,20 +1,20 @@
 # E4-A · 结构约束下的真实感提升（Round 2）
 
-**一句话：先把 3D 关键帧重绘成真实摄影，再把「折叠首帧 + 展开末帧」两张图一起交给 Seedance 2.0 Mini。**  
+**一句话：先把 3D 关键帧重绘成真实摄影，再把「折叠首帧 + 展开末帧」两张图一起交给 Seedance 2.0 Mini。**
 真实感明显提高，首尾也能贴合重绘输入；但 Seedream 在重绘时已经改了部分硬件结构（尤其黄铜关节/底座铜环），所以视频仍是“重绘版 LUMA”，不是严格保真的原 3D 结构。
 
 ## 先看
 
-- **主实验片（41.27s / 1920×1080 / 30fps）**  
+- **主实验片（41.27s / 1920×1080 / 30fps）**
   [`deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4`](deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4)
-- 本轮最重要新证据（真实视频）  
-  [`deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4`](deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4)  
+- 本轮最重要新证据（真实视频）
+  [`deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4`](deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4)
   1280×720 · 24fps · 241帧 · 10.08s · H.264+AAC · 905,064B
-- 两张重绘关键帧（2048×1152）  
+- 两张重绘关键帧（2048×1152）
   [`02_Seedream55_folded_redraw.png`](deliverables/clips/02_Seedream55_folded_redraw.png) · [`03_Seedream55_open_redraw.png`](deliverables/clips/03_Seedream55_open_redraw.png)
-- 3D ground truth（4段链 / 5关节）  
+- 3D ground truth（4段链 / 5关节）
   [`01_3D_baseline_unfold_4s.mp4`](deliverables/clips/01_3D_baseline_unfold_4s.mp4)
-- 关键对比图  
+- 关键对比图
   [`contact_final.jpg`](deliverables/contact_final.jpg) · [`compare_seedream55_open_vs_3d.jpg`](deliverables/compare_seedream55_open_vs_3d.jpg) · [`compare_seedance2key_endpoints.png`](deliverables/compare_seedance2key_endpoints.png)
 
 ## 报告
