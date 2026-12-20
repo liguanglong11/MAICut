@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-03",
+  "project_id": "maicut",
+  "mode": "assessment",
+  "created_at": "2026-12-20T17:24:43.452Z",
+  "task": {
+    "task_id": "EXPERIMENT-04-E4A-TRANSITION-FEEDBACK-01",
+    "title": "Record Human post-review feedback that E4-A transitions abruptly jump; analyze objective boundaries/root cause, acknowledge self-review blind spot, document prevention rules and immediate fix plan; no re-render.",
+    "text_path": "state/tasks/MAICut-20261221-03.md",
+    "text_sha256": "74fa97127969bbc15cbeab6e4d92d674d2378d128444271a6799748dbdff0f93"
+  },
+  "commit": "44d36a2be997faaa0d0a0fc1c12e0d0d3ab89f9b",
+  "base_commit": "4ed49f11b3dfe612453394f29ebefdfe0c9214b5",
+  "branch": "experiment-04-e4a-execution-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/03_QA_AND_SELF_REVIEW.md",
+      "status": "modified",
+      "lines": 96,
+      "bytes": 9322,
+      "sha256": "f201afd56986a2054035d4a94213ad464eb887fd74eafbc02ee1e1f998a00dc6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/04_LEARNINGS_AND_NEXT_ROUND.md",
+      "status": "modified",
+      "lines": 101,
+      "bytes": 9942,
+      "sha256": "d20827d558363b22224ec0086621128748915fd0daefbf760c75627b7ec24b9a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/05_HUMAN_REVIEW_TRANSITION_POSTMORTEM.md",
+      "status": "added",
+      "lines": 96,
+      "bytes": 9235,
+      "sha256": "d13c9bc7b84b529f00bfd9597aa4aa7bc0c8f65193621734efcaabe546987f42"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/README.md",
+      "status": "modified",
+      "lines": 49,
+      "bytes": 4677,
+      "sha256": "5d60777c589d80c0480591ddd6a3eac11fb3c2ac540e57a9c1edc11ca71a671c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_-1_frame620.png",
+      "status": "added",
+      "lines": 2162,
+      "bytes": 624465,
+      "sha256": "1039c021a9e4ecb5365fb1172c3bfe4da809d2e6912eb070fa6fdc4658de3c5b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_0_frame621.png",
+      "status": "added",
+      "lines": 2785,
+      "bytes": 773399,
+      "sha256": "148a7d0168d6a8098785a88f6c23146867093ef02e32fee20f8c8c1f4abfb74a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_1_frame622.png",
+      "status": "added",
+      "lines": 2685,
+      "bytes": 758058,
+      "sha256": "29887c5793f968c09a13f57eafef77b3d244995e24044c5ea7e2ce85e4712ff9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_20.7_triplet.jpg",
+      "status": "added",
+      "lines": 196,
+      "bytes": 42366,
+      "sha256": "141be49260d9a14e816fba2620eedb1049765cd6bd0b25100efc5af9ca03772c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_-1_frame113.png",
+      "status": "added",
+      "lines": 2156,
+      "bytes": 629504,
+      "sha256": "23046b1f7c228314945e99f057f6779e39b01530841847f68f481dd2b6c704c9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_0_frame114.png",
+      "status": "added",
+      "lines": 2212,
+      "bytes": 612919,
+      "sha256": "7f6471bc0d4efdf7507edc0d4c7b0e39bf7e48b7f8fffa51ff7544dde09b1549"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_1_frame115.png",
+      "status": "added",
+      "lines": 2203,
+      "bytes": 597198,
+      "sha256": "c4cea5885f5e7b5b5d7d7c08dfc318613f50ef58ce54c2a673fd11fb498b6598"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/h_3.8_triplet.jpg",
+      "status": "added",
+      "lines": 190,
+      "bytes": 37531,
+      "sha256": "c9af6f67da72a0acaf268de33015c034fd608d8fe4ae64117d8ceebfe66716eb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_-1_frame377.png",
+      "status": "added",
+      "lines": 2656,
+      "bytes": 643163,
+      "sha256": "b73810d4fd40682dccba39ba190585916abb5cebd5db5f603b89bf137396fef6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_0_frame378.png",
+      "status": "added",
+      "lines": 3000,
+      "bytes": 745375,
+      "sha256": "4fc55dfbe0aa083b052b2004b67d90e0c481bee0d1c4ced0e753987bb64ab994"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_1_frame379.png",
+      "status": "added",
+      "lines": 2991,
+      "bytes": 732997,
+      "sha256": "a61728f4c330ff2fe9b5c0ecf6148c90555158e3883298789af784357b9a4ca9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_boundaries/v_12.6_triplet.jpg",
+      "status": "added",
+      "lines": 203,
+      "bytes": 50409,
+      "sha256": "5d57818b3947fd02904d2a976f0def7f09b0650e3882f9b4ec867ec5de9d3754"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_execution/qa/transition_metrics.csv",
+      "status": "added",
+      "lines": 10,
+      "bytes": 822,
+      "sha256": "fd3ed3a642aebab12373b9a8584836e907fb0e6b8b95e876e910b0e2bca068a6"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 93,
+      "bytes": 5813,
+      "sha256": "63eedba7d1685a3f1c192a86f823bbec166103760392354d256a955533768504"
+    }
+  ],
+  "plan_changes": [
+    "No plan expansion; next iteration priority is transition continuity, but no re-render authorized."
+  ],
+  "question": "这是 Round21-02 成片后的 Human 转场反馈复盘（assessment only，不重渲染成片）。请审查：1) 我们的定位是否准确：没有丢帧/解码问题，主要是同布景硬切、每shot smoother归零、以及h20.7/v12.6 cut瞬间openness和light从0→1且相机位移1.40/3.52单位？2) 我们的根因/自审盲区（只看静态contact sheet）反思是否诚实、完整；有没有推卸或夸大为素材/模型生成失败？3) “转场合同、同空间硬切至少改两个维度、禁止跨cut状态跳、cut on action、dissolve需match、连续播放边界三联帧/人看”的经验规则是否可操作、还缺什么？4) 自审正式状态是否仍应UNRESOLVED，而不是因Human“整体OK”就写HUMAN_ACCEPTED/PASS？5) 是否同意本轮不重渲、不修改已发布的Round21-02（若要修transitions需新授权）？请指出需再补的证据。",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-03/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-03/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-03/L3.json"
+  },
+  "report_sha256": {
+    "L1": "81f36b5387871a7ed92e7020360456f0303317cff0b3a9c34a6f68975c052da4",
+    "L2": "3c1ffc966e42f7c8ba2535c596493331fd7acf0c3e382aa6ed87a02be2754556",
+    "L3": "bc4f0fdd13b7ba1ab9f91a771ced29be9736cb522c1bc678963422ed26427376"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-03/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T17:24:47.030Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:6fbd9bd52d78474bde66d791a04be1095574d84e",
+        "report_hash:c9b5f0df60d3087547bf71e89cfe4eb963eb6578d562c77edb1b86c01c8338f4"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "6fbd9bd52d78474bde66d791a04be1095574d84e",
+    "published_at": "2026-12-20T17:24:47.030Z",
+    "verified": true,
+    "files_verified": 164,
+    "report_sha256": {
+      "L1": "81f36b5387871a7ed92e7020360456f0303317cff0b3a9c34a6f68975c052da4",
+      "L2": "3c1ffc966e42f7c8ba2535c596493331fd7acf0c3e382aa6ed87a02be2754556",
+      "L3": "bc4f0fdd13b7ba1ab9f91a771ced29be9736cb522c1bc678963422ed26427376"
+    },
+    "report_hash": "c9b5f0df60d3087547bf71e89cfe4eb963eb6578d562c77edb1b86c01c8338f4",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-03/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "9993699c7132db2d76016add440bbce95e5c9c2acdcdcc5367102394bc679cdd"
+}
