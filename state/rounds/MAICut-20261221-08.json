@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-08",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-20T22:04:07.530Z",
+  "task": {
+    "task_id": "E4-A-ai3d-mybuild-blender-assessment",
+    "title": "继续A–H八个方向的实际视觉技术探索，同时完成MyBuild与Blender的同LUMA GLB真实能力对照、Agent操作对照、至少一条协同验证、差距原因/补强方案/优先级和MAICut未来分工建议；保留对失败与不确定性的诚实记录。",
+    "text_path": "state/tasks/MAICut-20261221-08.md",
+    "text_sha256": "ea018cd84e19c6648b6ad603537592f1f5c44627301ecec405e5a666dd6f3738"
+  },
+  "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+  "base_commit": "77c0e3fa1de09638000065a4b1190052a952800b",
+  "branch": "experiment-04-e4a-ai3d-mybuild-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/01_EIGHT_DIRECTIONS_REPORT.md",
+      "status": "added",
+      "lines": 102,
+      "bytes": 11575,
+      "sha256": "787e63c0e0e4e14055026207860164af96ef65d70ecd5f027a94b72af7d3c4ad"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/02_MYBUILD_VS_BLENDER.md",
+      "status": "added",
+      "lines": 102,
+      "bytes": 13555,
+      "sha256": "4dd60225bf31a0340147b447987d58a1dd6927b9cf59b17a73c744b1b9e59205"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/03_SYNERGY_AND_ROUNDTRIP.md",
+      "status": "added",
+      "lines": 69,
+      "bytes": 5965,
+      "sha256": "ac24902ac258b13c797652ad6819a875942ac2039c2fffb7bb9bf71394824ded"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/04_GAP_DECISIONS_AND_PRIORITY.md",
+      "status": "added",
+      "lines": 176,
+      "bytes": 16300,
+      "sha256": "3e83162c1037f16b6c1250076a111d78277f0dcfb5dcab844cc6c50791e416e3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/05_MAICUT_ANSWERS_16.md",
+      "status": "added",
+      "lines": 107,
+      "bytes": 11008,
+      "sha256": "a97068d1965735608582da42e0ff74c57edd480d9f317ffb8af0bceb81486e14"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/README.md",
+      "status": "added",
+      "lines": 71,
+      "bytes": 7526,
+      "sha256": "9c0113c53c6d7c99aa5b65956142fea21357c25a98319ccec27a4e61c3568f59"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_camera_motion_proof_1s.mp4",
+      "status": "added",
+      "lines": 105,
+      "bytes": 28899,
+      "sha256": "337db107a5f88f8f038c78f0d8f13d61c634ebcb8ce7cbc58a2231ff07762235"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_from_mybuild_clean_960x540.png",
+      "status": "added",
+      "lines": 1531,
+      "bytes": 623715,
+      "sha256": "115ad7a4ca05b178a2c130091e0e4b64241f65a5fd1405472d45c7e382604ada"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_lookdev_open_960x540.png",
+      "status": "added",
+      "lines": 1375,
+      "bytes": 541745,
+      "sha256": "938cce64fd4058fab93e7c685623fa7b46ec6666d13d8e1cda8f89041dc0636b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/checksums.sha256",
+      "status": "added",
+      "lines": 9,
+      "bytes": 894,
+      "sha256": "198099a7f761e49d448cfcb23d2a05feec6734ea39d4c50ad7af2df74ce6336a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/composite_real_photo_luma_open.jpg",
+      "status": "added",
+      "lines": 457,
+      "bytes": 217306,
+      "sha256": "366733cf4f9638ec93d4d69a7c3846862f776ac3b81c4ac19ae5e66fcf8f1a15"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/depth_anything_v2_open.png",
+      "status": "added",
+      "lines": 111,
+      "bytes": 29587,
+      "sha256": "9641027eea6e129b635a47cc52c722c028bcd2ddeb242d46422250e61fd68091"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/depth_anything_v2_relief_preview.png",
+      "status": "added",
+      "lines": 645,
+      "bytes": 299541,
+      "sha256": "25baa243d77d24f89b5eacc0829b32516edf821fe9f67b43020ac403c5a8fc36"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/mybuild_room_luma_closeup.png",
+      "status": "added",
+      "lines": 4368,
+      "bytes": 1141101,
+      "sha256": "2c18eda0fd936d87864f2a00eddced306883929290ef82abb81d769a7cfa1f77"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/sd15_env_studio_512x288.png",
+      "status": "added",
+      "lines": 1031,
+      "bytes": 297847,
+      "sha256": "a1d8b36711c6916d1a7e4bf318f4746c1548fe70e7d7adc76c98b1ee4cadc700"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/summary_board.png",
+      "status": "added",
+      "lines": 4113,
+      "bytes": 1169163,
+      "sha256": "d445c97086531871fc4cb76bc117dc2dce547fae26680517f4b038291d28899e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/blender_render_mybuild_export_960x540.png",
+      "status": "added",
+      "lines": 1698,
+      "bytes": 678001,
+      "sha256": "96d5d288b2177807627b95d7c1aef2c17107854d2ad78d2b384341a37b755c05"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/blender_render_mybuild_export_clean_960x540.png",
+      "status": "added",
+      "lines": 1531,
+      "bytes": 623715,
+      "sha256": "115ad7a4ca05b178a2c130091e0e4b64241f65a5fd1405472d45c7e382604ada"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/constraints/luma_open.glb",
+      "status": "added",
+      "lines": 3491,
+      "bytes": 1247596,
+      "sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_01_initial.png",
+      "status": "added",
+      "lines": 1342,
+      "bytes": 346731,
+      "sha256": "60704437d5ac7b2c8c166287e4393b749265375261cfd56a8dbfb292c1270961"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_02_after_glb_import.png",
+      "status": "added",
+      "lines": 1342,
+      "bytes": 346731,
+      "sha256": "60704437d5ac7b2c8c166287e4393b749265375261cfd56a8dbfb292c1270961"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_03_json_loaded.png",
+      "status": "added",
+      "lines": 5532,
+      "bytes": 1409439,
+      "sha256": "30243b8ab82241a75780504382574c4edfe61c2fa41940554bd8446c0a46088f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_04_luma_imported_as_prop.png",
+      "status": "added",
+      "lines": 5590,
+      "bytes": 1413645,
+      "sha256": "239b5e71f3ff523c3ebd912af63ca656157dcbbc120fdffb2cd671ed0e3b1df4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_05_luma_closeup.png",
+      "status": "added",
+      "lines": 4634,
+      "bytes": 1212702,
+      "sha256": "264a6a1e419a0f8843aff2733dab75fb9e751f66c38966b47e9c6fa9bad8b482"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_06_luma_selected_panel.png",
+      "status": "added",
+      "lines": 4890,
+      "bytes": 1225100,
+      "sha256": "321bd459206777e82afa9339d6970b39f5c023703873f58e34b0ec690fc93714"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_06b_luma_selected_expanded.png",
+      "status": "added",
+      "lines": 4754,
+      "bytes": 1209458,
+      "sha256": "5f9e9122d44f39263c7e9704e5f29fba49a0b514cfb766b49c11f86c0264b369"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_07_luma_after_edits.png",
+      "status": "added",
+      "lines": 4728,
+      "bytes": 1213920,
+      "sha256": "df91fb02076f5e83c10bb222c62e764fd247a83d724012289da0c71fdd7bd632"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_08_room_C1_room2_before.png",
+      "status": "added",
+      "lines": 2724,
+      "bytes": 715777,
+      "sha256": "fafc00231b7b169815f6cd541714c939e6d3cb8f76817698d4096e0ad07b12f1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_09_room_C1_room2_luma.png",
+      "status": "added",
+      "lines": 2763,
+      "bytes": 714442,
+      "sha256": "2e4e1a4b952eb572e417e44ad58e04ce312d9abd800212e1482b4acc2a01dbcc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_10_room_luma_closeup.png",
+      "status": "added",
+      "lines": 4368,
+      "bytes": 1141101,
+      "sha256": "2c18eda0fd936d87864f2a00eddced306883929290ef82abb81d769a7cfa1f77"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_clean_loaded_spec.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 5098162,
+      "sha256": "11fca6052d191db5cf445dfbb702496d30de81d3dce4831345522a53ef826a8a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_luma_loaded_edited_spec.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 5098259,
+      "sha256": "491a58ee71d43f7b4728c25f04e82a24e75fa8f5c2002b0a12585916998b2fc3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_scene_export.glb",
+      "status": "added",
+      "lines": 49796,
+      "bytes": 23046908,
+      "sha256": "0193343c9a21588c570adcd34122f1ec26e47f5f555aeb20043526e6dcbad3d7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_scene_export_clean.glb",
+      "status": "added",
+      "lines": 49642,
+      "bytes": 22968616,
+      "sha256": "ddbc6ec7adf6844a10d760792fa63fa2bfffd4f26cf76d28569df5cfe3762e8e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/MAIBuild.html",
+      "status": "added",
+      "lines": 107667,
+      "bytes": 3279578,
+      "sha256": "f4298a8e6d185da6b9a507cde752a6fe435cc546669b89714140874b9a4e71a1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/git_log.txt",
+      "status": "added",
+      "lines": 6,
+      "bytes": 767,
+      "sha256": "2309d6670e0302a1daa2e3aa742b62ee6fbaae3f83606d313dc92347bbfe0481"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/git_status_untracked.txt",
+      "status": "added",
+      "lines": 470,
+      "bytes": 18737,
+      "sha256": "31a1f1962bc7fdbd6248a7654605d2ff65bf2249964eff89a8ed7b12e4bfe474"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/state_current_at_0551.json",
+      "status": "added",
+      "lines": 727,
+      "bytes": 33882,
+      "sha256": "0938fc0f8c9fbad2fbeb6d6258ee765000d523fa523856db71496a439bbac469"
+    },
+    {
+      "path": "\"experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/\\347\\273\\264\\347\\272\\263\\344\\271\\220\\345\\233\\255_\\345\\233\\255\\345\\214\\272\\350\\247\\204\\346\\240\\274.json\"",
+      "status": "added",
+      "lines": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_contact.jpg",
+      "status": "added",
+      "lines": 147,
+      "bytes": 24396,
+      "sha256": "e728000f871188b83f6e077b54a64b9971de8e308adf376b177b4c4ccd63a84d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_001.png",
+      "status": "added",
+      "lines": 411,
+      "bytes": 146379,
+      "sha256": "e50926d5768608409fea11cd896b6ae7edb3d14d3d339aab1a000132ca37a47e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_002.png",
+      "status": "added",
+      "lines": 379,
+      "bytes": 146199,
+      "sha256": "00f1b3e374ed248fda55d4a0b5b109561b3926e8a4aea20872194c8b5eb8cdb6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_003.png",
+      "status": "added",
+      "lines": 414,
+      "bytes": 146197,
+      "sha256": "18a6b4c47cf440924703d16121e9515c36f127f7188a39877ad42e999e5b951a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_004.png",
+      "status": "added",
+      "lines": 416,
+      "bytes": 145963,
+      "sha256": "9a814707ba17fe377728798e2947f99602e0bbffe8115bf660dea534be9a60d7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_005.png",
+      "status": "added",
+      "lines": 387,
+      "bytes": 146359,
+      "sha256": "e8cf1b96f1809bb0d09fbd1002f5dc62e6b1525b6fd9c6d182b3c9f7c7b290dc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_006.png",
+      "status": "added",
+      "lines": 408,
+      "bytes": 146021,
+      "sha256": "48e3f2963c4a3b2258750f4cdab87c6ea3108942871c7c72dbb8d18554fac66d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_007.png",
+      "status": "added",
+      "lines": 385,
+      "bytes": 145926,
+      "sha256": "efeedf8ce852d17977b007e4901c38737788aff39e17cc63ba163eeae0fe6553"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_008.png",
+      "status": "added",
+      "lines": 400,
+      "bytes": 145830,
+      "sha256": "8844fec1bc0e904e4105e5429f9a682880e5d886460693f6a7b028b873883fd7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_009.png",
+      "status": "added",
+      "lines": 460,
+      "bytes": 146437,
+      "sha256": "a7f8affb6f12f8a7394f24d45c98ce5178ab6e9f88135f8f3f2456835a14edfd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_010.png",
+      "status": "added",
+      "lines": 388,
+      "bytes": 145958,
+      "sha256": "9916ef62342a17b8a0d4722ff17f66d80ec64124483935acb3bda267975ea9a6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_011.png",
+      "status": "added",
+      "lines": 381,
+      "bytes": 146390,
+      "sha256": "fee78f81c9c963094071c2f4f00fde7a2a03a38a56062cf65fb38caa96c6a70e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_012.png",
+      "status": "added",
+      "lines": 361,
+      "bytes": 145884,
+      "sha256": "9d5c54cd90fc0563c4bf72112e312fbc900d168cdae9e8991667afff936dc39a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_013.png",
+      "status": "added",
+      "lines": 402,
+      "bytes": 146203,
+      "sha256": "6dccb829b6bd6cf2e3c9916a1cfe30debc4c1b388f2f124a167161368c091b1c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_014.png",
+      "status": "added",
+      "lines": 407,
+      "bytes": 146097,
+      "sha256": "6f0c99f109ea712eca794feb1aa1e6d3577811f73470a1d992d261dc9dbff225"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_015.png",
+      "status": "added",
+      "lines": 396,
+      "bytes": 146350,
+      "sha256": "9afac799e3872949d2ed3c9dee74ce39486f674bca07b7ed90c13a77204184fc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_016.png",
+      "status": "added",
+      "lines": 395,
+      "bytes": 146581,
+      "sha256": "5e3bda9610aacd32bc3b8a957056ad535b24c3b4f81e4143b9fa438b385668df"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_017.png",
+      "status": "added",
+      "lines": 375,
+      "bytes": 146573,
+      "sha256": "4376c32a79742b31bcaf0656d4cafa51da58e5bafbeacd577a8c2831ca2c5319"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_018.png",
+      "status": "added",
+      "lines": 363,
+      "bytes": 146293,
+      "sha256": "532db190b65e86643c224257c2b727782d856840c66cfe698a6a66be0e0b9be6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_019.png",
+      "status": "added",
+      "lines": 438,
+      "bytes": 146816,
+      "sha256": "3578e579e35e71064e01cdb05073b9e57c75365aa49f2fe8d014fa7e52169323"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_020.png",
+      "status": "added",
+      "lines": 411,
+      "bytes": 146612,
+      "sha256": "bba24bd2a64c248519bae0ab3c25400610aaa040cdd41d0a7cf938fdf97b4af5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_021.png",
+      "status": "added",
+      "lines": 402,
+      "bytes": 146476,
+      "sha256": "2cadc53a645530357b25c4e9d040bffd0ef242e08ca9dfb46dc1b143b8fb62ea"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_022.png",
+      "status": "added",
+      "lines": 402,
+      "bytes": 146901,
+      "sha256": "097848814d999c6c479ded49f3212a96446a708f623502635e65c8e95eeba0ac"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_023.png",
+      "status": "added",
+      "lines": 377,
+      "bytes": 146478,
+      "sha256": "d1bb01525b4a8aaf89174fe305adb4de6389b03f97036d7d6d3edf7498a44156"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_024.png",
+      "status": "added",
+      "lines": 400,
+      "bytes": 146500,
+      "sha256": "2d20cd41a8444b18b14d5a6e60ae118788f34536674945482d729f25b118b81a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_proof_1s.mp4",
+      "status": "added",
+      "lines": 105,
+      "bytes": 28899,
+      "sha256": "337db107a5f88f8f038c78f0d8f13d61c634ebcb8ce7cbc58a2231ff07762235"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_luma_matte_open.png",
+      "status": "added",
+      "lines": 238,
+      "bytes": 178174,
+      "sha256": "ccc93cb0eb032f6a9d2cd25d88bc5cbd0219b35d6ddaaba0649c4384dc0eddd1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/compare_real_photo_before_after.jpg",
+      "status": "added",
+      "lines": 837,
+      "bytes": 383143,
+      "sha256": "780ad57327b7ab74081f67b40c2a6522d058554b702cd6db0e196ce45540c37c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/composite_real_photo_luma_open.jpg",
+      "status": "added",
+      "lines": 457,
+      "bytes": 217306,
+      "sha256": "366733cf4f9638ec93d4d69a7c3846862f776ac3b81c4ac19ae5e66fcf8f1a15"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/composite_real_photo_meta.json",
+      "status": "added",
+      "lines": 13,
+      "bytes": 746,
+      "sha256": "bc5ef2efbc8430da0f3288df275d2edaba977547f7498cca04fb3cfdd339d8ce"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open.npy",
+      "status": "added",
+      "lines": 5709,
+      "bytes": 2073728,
+      "sha256": "30bd4b66571105ba0e36b3297725a41ab88e65dfd3c6166c38b3224327ba8913"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open.png",
+      "status": "added",
+      "lines": 111,
+      "bytes": 29587,
+      "sha256": "9641027eea6e129b635a47cc52c722c028bcd2ddeb242d46422250e61fd68091"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open_relief.obj",
+      "status": "added",
+      "lines": 28552,
+      "bytes": 756738,
+      "sha256": "0b3a2a93f283a209d77f840a74151c89cc96f5fd70a92cb4574f366eebd6cb6d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open_relief_preview.png",
+      "status": "added",
+      "lines": 645,
+      "bytes": 299541,
+      "sha256": "25baa243d77d24f89b5eacc0829b32516edf821fe9f67b43020ac403c5a8fc36"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/sd15_env_studio_512x288.png",
+      "status": "added",
+      "lines": 1031,
+      "bytes": 297847,
+      "sha256": "a1d8b36711c6916d1a7e4bf318f4746c1548fe70e7d7adc76c98b1ee4cadc700"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/candidates_contact.jpg",
+      "status": "added",
+      "lines": 487,
+      "bytes": 143064,
+      "sha256": "419f8183cf75f027efcfc522145cc08a9093dbf47643b3c0b76f057908dd6852"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/desk_crop_3x.png",
+      "status": "added",
+      "lines": 1953,
+      "bytes": 457057,
+      "sha256": "f199dc4573dea2a0fa69673ad6ff0da44f3b79ac5ed76a21c0d01dd0b87132f5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_26747989.jpg",
+      "status": "added",
+      "lines": 377,
+      "bytes": 135775,
+      "sha256": "b2afcd9e56b4e6fa10133b4def2307f6b7e69e91583c78be11e37e14c8b070c2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_36159723.jpg",
+      "status": "added",
+      "lines": 502,
+      "bytes": 160173,
+      "sha256": "504ac78df4c15961a91c56f7e8549fcac14a0729bbcae60578ff017e6f88b795"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_37334296.jpg",
+      "status": "added",
+      "lines": 770,
+      "bytes": 237838,
+      "sha256": "89fa7241e3667df65dcbfaf59286480c9ef05265498fe9c10edcf75ee4a499e5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_camera_motion_proof.py",
+      "status": "added",
+      "lines": 20,
+      "bytes": 1392,
+      "sha256": "6f601db2acbe943906002811eb66370d02219d59d952db2e975febc203773fc6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_import_mybuild.py",
+      "status": "added",
+      "lines": 14,
+      "bytes": 808,
+      "sha256": "0c679fe11ab95ef8edc416c6b003733d700d0a17ed8976b9fac71885bbfb62e1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py",
+      "status": "added",
+      "lines": 165,
+      "bytes": 9505,
+      "sha256": "94c3d729583c27ce432ed8723d3f2f55ce38daa79f7190a9bc1663da5fcceed0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_probe.py",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1590,
+      "sha256": "7d5007e439364945b9e4e0e305914866053867f2bd87b7c248b5250207642d20"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_mybuild_export_clean_render.py",
+      "status": "added",
+      "lines": 45,
+      "bytes": 2593,
+      "sha256": "941ce25480b30493227e88797fc03b9ec543709a898a628016a5f015631f2ffa"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_mybuild_export_render.py",
+      "status": "added",
+      "lines": 45,
+      "bytes": 2581,
+      "sha256": "3b8c0c834eed91fbdead0928ff28412214123cd98891e0e8b1759cb1e1932b4a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_relief_preview.py",
+      "status": "added",
+      "lines": 10,
+      "bytes": 1177,
+      "sha256": "bf069a4da142d20458e0977569cd0dcb814789e786cbd7f6c63333b408b18d20"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_studio_open.blend",
+      "status": "added",
+      "lines": 3072,
+      "bytes": 856230,
+      "sha256": "514b0c1c4be2184f815256bb788bd08c5a46e779df3582478e8ee1dfbc7be521"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/cards/render_board.cjs",
+      "status": "added",
+      "lines": 2,
+      "bytes": 551,
+      "sha256": "27b51d343ac008a7957c60452d1ed87519ad55737ab7838a79950b0748d38973"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/cards/summary_board.html",
+      "status": "added",
+      "lines": 38,
+      "bytes": 5326,
+      "sha256": "3d2e4ba1ba7d4701b486e6a47ffd2a2cf1a7bcbea5af8a5b3f81fa42e970e64a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/composite_real_photo.py",
+      "status": "added",
+      "lines": 36,
+      "bytes": 2824,
+      "sha256": "18d1bddf1631db6cd6d74ee27f68c7bb99b4f2ba95e84ea01989ca2b2089c3a7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/depth_anything_probe.py",
+      "status": "added",
+      "lines": 23,
+      "bytes": 1265,
+      "sha256": "1f308de34660901062d5e1deac59f4e50817efcf38aa9ab4f1cbdb5f2cb5d5b5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/depth_to_relief.py",
+      "status": "added",
+      "lines": 21,
+      "bytes": 881,
+      "sha256": "76d25b6cd12ed72e94394f51a94958305597b181728d87bb6733c97b1d3f5391"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_clean_export.cjs",
+      "status": "added",
+      "lines": 19,
+      "bytes": 2092,
+      "sha256": "d20a0c30d98cbe08e11faf4881aa0f34847986b2c933d84950552e403e0784da"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_edit_probe.cjs",
+      "status": "added",
+      "lines": 133,
+      "bytes": 9227,
+      "sha256": "d7711647477b45e15462fe551aa3a186d434bd7b8e6dcdd051e31662dce43370"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_export_and_nl.cjs",
+      "status": "added",
+      "lines": 45,
+      "bytes": 3056,
+      "sha256": "37ffbce8eb234b9961c3fd1c5ea8f6f0913529fce16c61c3b781cd48c9780a95"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_import_after_json.cjs",
+      "status": "added",
+      "lines": 48,
+      "bytes": 3769,
+      "sha256": "3e2bc52b1f4b62935d30beab4b17d05a4e65d3197cf58df23ad57635bec416bc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_nlp_probe.cjs",
+      "status": "added",
+      "lines": 19,
+      "bytes": 1508,
+      "sha256": "84af1f947d889a97cee1c410e5b73277cdac2a28708fc23e36bacdc53e2cd078"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_probe.cjs",
+      "status": "added",
+      "lines": 42,
+      "bytes": 3058,
+      "sha256": "f00de34cb824a2f759f6a4d1263868e7e520a39d37c2f6678e1942b216d0927b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_room_probe.cjs",
+      "status": "added",
+      "lines": 22,
+      "bytes": 2176,
+      "sha256": "807bfd0a632cdee00981eb8fddba3c669f454cc28bf3d6c60ea793be1fb74c7a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_showcase_room.cjs",
+      "status": "added",
+      "lines": 24,
+      "bytes": 2228,
+      "sha256": "c299169f6d9bdc831b8e075d465879a9b227c752409f5d32aa4e1f300b7966be"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/sd15_environment_test.py",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1175,
+      "sha256": "c4d6a348e2bc39a51d2012f9ef513faeb1fa2cc4e78b29592ae0e412d6af6ed4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa/qa_summary.json",
+      "status": "added",
+      "lines": 197,
+      "bytes": 6962,
+      "sha256": "25badbf097a2eaebf2ff3ddd569ed190aaee85f9e6106b04994533e21891f4a1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_camera_motion.log",
+      "status": "added",
+      "lines": 30,
+      "bytes": 4405,
+      "sha256": "cedfd36f641e183a5c3c60e81e59f9d9b74a26fcd36da90414df879b523d38cb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_import_mybuild.log",
+      "status": "added",
+      "lines": 2387,
+      "bytes": 111675,
+      "sha256": "f847576bf0abcb2570ea1505dd37c1665babb1e52d69f3be68555a3ea2bc0d6c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_luma_matte.log",
+      "status": "added",
+      "lines": 56,
+      "bytes": 3297,
+      "sha256": "4528a5ce0fc8bee9559731d1d1890e136b0cdb4e832f60291dfafdc0d94f61fd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_luma_probe.log",
+      "status": "added",
+      "lines": 52,
+      "bytes": 2738,
+      "sha256": "0616fdad210a3616d9525a16fb445395eb49e6aed701e20079cb68eb99a3b8f9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_mybuild_export_clean_render.log",
+      "status": "added",
+      "lines": 2371,
+      "bytes": 110435,
+      "sha256": "d09fd53ef158c063bb9d7d5a3191ae7810127c486f44792fdddb802e91d5f398"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_mybuild_export_render.log",
+      "status": "added",
+      "lines": 2389,
+      "bytes": 111270,
+      "sha256": "b52e1ec7e8a29770970ece5913287cbf80d07755f78c4fafc9c788b35eb900a9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_relief_preview.log",
+      "status": "added",
+      "lines": 5,
+      "bytes": 306,
+      "sha256": "20333956e1a70ec47a2ba9b3ffedb5ea1f54f4089e2a00bb13d3c81d8fc4d4cd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_depth_anything.log",
+      "status": "added",
+      "lines": 6,
+      "bytes": 696,
+      "sha256": "9f93d65bcd3c510ea88ddcd9ae3576c942e82d55ce69043fb8efbb9ce276bea0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_ffmpeg_motion.log",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_clean_export.log",
+      "status": "added",
+      "lines": 2,
+      "bytes": 156,
+      "sha256": "6a3d7a68174c37ab64918210be60e914b7438971b09fa495ba965d94b23604f7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_edit.log",
+      "status": "added",
+      "lines": 20,
+      "bytes": 2174,
+      "sha256": "ef8f0e6acfa8042186dc835e4a58de861a11bf703122c49658389afe421a8ac4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_export_nl.log",
+      "status": "added",
+      "lines": 5,
+      "bytes": 325,
+      "sha256": "69b045a209d19459282d0eefb885c4f36f0385b8f02a658237ed2c670a275c40"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_import_after_json.log",
+      "status": "added",
+      "lines": 3,
+      "bytes": 3154,
+      "sha256": "19ecb4a3acbda9bdfed8a4671fd5cf8af5e82fb89c2698d6b0441ca818a38874"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_mbp_tests.log",
+      "status": "added",
+      "lines": 565,
+      "bytes": 25950,
+      "sha256": "0bea376a4a7f2cfa82c0d89230d57a43ded4b2e15b1de833aeea8e20ba34e4c9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_nlp.log",
+      "status": "added",
+      "lines": 3,
+      "bytes": 2517,
+      "sha256": "1629a4f985f9c0eae6c69f3470372b378a50e3fd05d9a15a503252f2aad99b7e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_probe.log",
+      "status": "added",
+      "lines": 37,
+      "bytes": 7551,
+      "sha256": "7f4fcce955dbfefbce4aafffe656a5609b9144fa3f33a77c73da1b87f0d58109"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_room.log",
+      "status": "added",
+      "lines": 2,
+      "bytes": 590,
+      "sha256": "07fccb06a82b7254fc86252051a13600e7224e2c707a780358f415c500f65784"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_room_showcase.log",
+      "status": "added",
+      "lines": 7,
+      "bytes": 253,
+      "sha256": "ce57562c7ff2fbc005abf1fbf4e79eff12bfb8a6ce440b4eb75e4d892261ec62"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_sd15_env.log",
+      "status": "added",
+      "lines": 8,
+      "bytes": 1240,
+      "sha256": "31c9a7a653107ae501fd9464f80e9f361f94ab96c74722725e36ffea040ead36"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 93,
+      "bytes": 6410,
+      "sha256": "edc286e11c7aa78d2c4652904a3790643c4025f73991a72c4bdcdf3ee9ad38c4"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请复核：1) 是否把MyBuild真实能力/短板/测试版本写清，尤其把UI快照f429…与活跃repo r35区分；2) 是否没有把无API Key/本地SD15负样本/Depth2.5D/实拍拼贴当成功；3) 是否将“MyBuild语义层+Blender保真层+MAICut编排/QA”及P0 gap decision作为基于实测的建议而非已实现承诺；4) 是否没有误以为已修改MyBuild源码或已授权开发。",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-08/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-08/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-08/L3.json"
+  },
+  "report_sha256": {
+    "L1": "136ab48c879baf1d85359cf693ed9da23f57836b0020f04ce834a36cb145f6a7",
+    "L2": "69914efae9d7ade46a4241f933351c256b53d7f342610bc251e7357ff7f499be",
+    "L3": "f08936baf51a014c18d7d10abef7b38c59cdc21bca66123b285c6c3d88af605d"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-08/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-20T22:04:13.077Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:05cb0ff9bea0cf69d2ef39593de8b4b33514d53f",
+        "report_hash:7d4d08eb2d344913bdfdbcca47e225acaf1f92ed021eae4c27509f9993ef9876"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "05cb0ff9bea0cf69d2ef39593de8b4b33514d53f",
+    "published_at": "2026-12-20T22:04:13.077Z",
+    "verified": true,
+    "files_verified": 214,
+    "report_sha256": {
+      "L1": "136ab48c879baf1d85359cf693ed9da23f57836b0020f04ce834a36cb145f6a7",
+      "L2": "69914efae9d7ade46a4241f933351c256b53d7f342610bc251e7357ff7f499be",
+      "L3": "f08936baf51a014c18d7d10abef7b38c59cdc21bca66123b285c6c3d88af605d"
+    },
+    "report_hash": "7d4d08eb2d344913bdfdbcca47e225acaf1f92ed021eae4c27509f9993ef9876",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-08/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "0215f6b7a88177d9d0233d8c0b181531bf2f57946aa6f248d779cfa3116b1550"
+}

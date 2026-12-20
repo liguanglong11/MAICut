@@ -1,0 +1,1257 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-08",
+  "project_id": "maicut",
+  "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+  "base_commit": "77c0e3fa1de09638000065a4b1190052a952800b",
+  "generated_at": "2026-12-20T22:04:07.530Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 77c0e3fa1de09638000065a4b1190052a952800b..f8298775096976c10bf27fc216eeb106a8f1da03",
+      "file": "handoff/rounds/MAICut-20261221-08/evidence/diff.patch",
+      "bytes": 18727390,
+      "lines": 175775,
+      "sha256": "6fafce04ca68a96541d414c09fc4c9771608d340c1d212308ae8e9a7ea1ccc76"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261221-08/evidence/git-log.txt",
+      "bytes": 81,
+      "lines": 1,
+      "sha256": "40249ff8d2590dd26403a3416a6fdd33d13ff9dadc4102c6ccb2b0314dcd1115"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/01_EIGHT_DIRECTIONS_REPORT.md",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/01_EIGHT_DIRECTIONS_REPORT.md",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 11575,
+      "lines": 102,
+      "sha256": "787e63c0e0e4e14055026207860164af96ef65d70ecd5f027a94b72af7d3c4ad"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/02_MYBUILD_VS_BLENDER.md",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/02_MYBUILD_VS_BLENDER.md",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 13555,
+      "lines": 102,
+      "sha256": "4dd60225bf31a0340147b447987d58a1dd6927b9cf59b17a73c744b1b9e59205"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/03_SYNERGY_AND_ROUNDTRIP.md",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/03_SYNERGY_AND_ROUNDTRIP.md",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 5965,
+      "lines": 69,
+      "sha256": "ac24902ac258b13c797652ad6819a875942ac2039c2fffb7bb9bf71394824ded"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/04_GAP_DECISIONS_AND_PRIORITY.md",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/04_GAP_DECISIONS_AND_PRIORITY.md",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 16300,
+      "lines": 176,
+      "sha256": "3e83162c1037f16b6c1250076a111d78277f0dcfb5dcab844cc6c50791e416e3"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/05_MAICUT_ANSWERS_16.md",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/05_MAICUT_ANSWERS_16.md",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 11008,
+      "lines": 107,
+      "sha256": "a97068d1965735608582da42e0ff74c57edd480d9f317ffb8af0bceb81486e14"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/README.md",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/README.md",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 7526,
+      "lines": 71,
+      "sha256": "9c0113c53c6d7c99aa5b65956142fea21357c25a98319ccec27a4e61c3568f59"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_camera_motion_proof_1s.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_camera_motion_proof_1s.mp4",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 28899,
+      "lines": 105,
+      "sha256": "337db107a5f88f8f038c78f0d8f13d61c634ebcb8ce7cbc58a2231ff07762235"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_from_mybuild_clean_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_from_mybuild_clean_960x540.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 623715,
+      "lines": 1531,
+      "sha256": "115ad7a4ca05b178a2c130091e0e4b64241f65a5fd1405472d45c7e382604ada"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_lookdev_open_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/blender_lookdev_open_960x540.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 541745,
+      "lines": 1375,
+      "sha256": "938cce64fd4058fab93e7c685623fa7b46ec6666d13d8e1cda8f89041dc0636b"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/checksums.sha256",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/checksums.sha256",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 894,
+      "lines": 9,
+      "sha256": "198099a7f761e49d448cfcb23d2a05feec6734ea39d4c50ad7af2df74ce6336a"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/composite_real_photo_luma_open.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/composite_real_photo_luma_open.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 217306,
+      "lines": 457,
+      "sha256": "366733cf4f9638ec93d4d69a7c3846862f776ac3b81c4ac19ae5e66fcf8f1a15"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/depth_anything_v2_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/depth_anything_v2_open.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 29587,
+      "lines": 111,
+      "sha256": "9641027eea6e129b635a47cc52c722c028bcd2ddeb242d46422250e61fd68091"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/depth_anything_v2_relief_preview.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/depth_anything_v2_relief_preview.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 299541,
+      "lines": 645,
+      "sha256": "25baa243d77d24f89b5eacc0829b32516edf821fe9f67b43020ac403c5a8fc36"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/mybuild_room_luma_closeup.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/mybuild_room_luma_closeup.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1141101,
+      "lines": 4368,
+      "sha256": "2c18eda0fd936d87864f2a00eddced306883929290ef82abb81d769a7cfa1f77"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/sd15_env_studio_512x288.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/sd15_env_studio_512x288.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 297847,
+      "lines": 1031,
+      "sha256": "a1d8b36711c6916d1a7e4bf318f4746c1548fe70e7d7adc76c98b1ee4cadc700"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/summary_board.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/deliverables/summary_board.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1169163,
+      "lines": 4113,
+      "sha256": "d445c97086531871fc4cb76bc117dc2dce547fae26680517f4b038291d28899e"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/blender_render_mybuild_export_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/blender_render_mybuild_export_960x540.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 678001,
+      "lines": 1698,
+      "sha256": "96d5d288b2177807627b95d7c1aef2c17107854d2ad78d2b384341a37b755c05"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/blender_render_mybuild_export_clean_960x540.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/blender_render_mybuild_export_clean_960x540.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 623715,
+      "lines": 1531,
+      "sha256": "115ad7a4ca05b178a2c130091e0e4b64241f65a5fd1405472d45c7e382604ada"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/constraints/luma_open.glb",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/constraints/luma_open.glb",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1247596,
+      "lines": 3491,
+      "sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_01_initial.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_01_initial.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 346731,
+      "lines": 1342,
+      "sha256": "60704437d5ac7b2c8c166287e4393b749265375261cfd56a8dbfb292c1270961"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_02_after_glb_import.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_02_after_glb_import.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 346731,
+      "lines": 1342,
+      "sha256": "60704437d5ac7b2c8c166287e4393b749265375261cfd56a8dbfb292c1270961"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_03_json_loaded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_03_json_loaded.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1409439,
+      "lines": 5532,
+      "sha256": "30243b8ab82241a75780504382574c4edfe61c2fa41940554bd8446c0a46088f"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_04_luma_imported_as_prop.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_04_luma_imported_as_prop.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1413645,
+      "lines": 5590,
+      "sha256": "239b5e71f3ff523c3ebd912af63ca656157dcbbc120fdffb2cd671ed0e3b1df4"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_05_luma_closeup.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_05_luma_closeup.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1212702,
+      "lines": 4634,
+      "sha256": "264a6a1e419a0f8843aff2733dab75fb9e751f66c38966b47e9c6fa9bad8b482"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_06_luma_selected_panel.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_06_luma_selected_panel.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1225100,
+      "lines": 4890,
+      "sha256": "321bd459206777e82afa9339d6970b39f5c023703873f58e34b0ec690fc93714"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_06b_luma_selected_expanded.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_06b_luma_selected_expanded.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1209458,
+      "lines": 4754,
+      "sha256": "5f9e9122d44f39263c7e9704e5f29fba49a0b514cfb766b49c11f86c0264b369"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_07_luma_after_edits.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_07_luma_after_edits.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1213920,
+      "lines": 4728,
+      "sha256": "df91fb02076f5e83c10bb222c62e764fd247a83d724012289da0c71fdd7bd632"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_08_room_C1_room2_before.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_08_room_C1_room2_before.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 715777,
+      "lines": 2724,
+      "sha256": "fafc00231b7b169815f6cd541714c939e6d3cb8f76817698d4096e0ad07b12f1"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_09_room_C1_room2_luma.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_09_room_C1_room2_luma.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 714442,
+      "lines": 2763,
+      "sha256": "2e4e1a4b952eb572e417e44ad58e04ce312d9abd800212e1482b4acc2a01dbcc"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_10_room_luma_closeup.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_10_room_luma_closeup.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1141101,
+      "lines": 4368,
+      "sha256": "2c18eda0fd936d87864f2a00eddced306883929290ef82abb81d769a7cfa1f77"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_clean_loaded_spec.json",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_clean_loaded_spec.json",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 5098162,
+      "lines": 1,
+      "sha256": "11fca6052d191db5cf445dfbb702496d30de81d3dce4831345522a53ef826a8a"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_luma_loaded_edited_spec.json",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_luma_loaded_edited_spec.json",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 5098259,
+      "lines": 1,
+      "sha256": "491a58ee71d43f7b4728c25f04e82a24e75fa8f5c2002b0a12585916998b2fc3"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_scene_export.glb",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_scene_export.glb",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 23046908,
+      "lines": 49796,
+      "sha256": "0193343c9a21588c570adcd34122f1ec26e47f5f555aeb20043526e6dcbad3d7"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_scene_export_clean.glb",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_scene_export_clean.glb",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 22968616,
+      "lines": 49642,
+      "sha256": "ddbc6ec7adf6844a10d760792fa63fa2bfffd4f26cf76d28569df5cfe3762e8e"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/MAIBuild.html",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/MAIBuild.html",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 3279578,
+      "lines": 107667,
+      "sha256": "f4298a8e6d185da6b9a507cde752a6fe435cc546669b89714140874b9a4e71a1"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/git_log.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/git_log.txt",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 767,
+      "lines": 6,
+      "sha256": "2309d6670e0302a1daa2e3aa742b62ee6fbaae3f83606d313dc92347bbfe0481"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/git_status_untracked.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/git_status_untracked.txt",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 18737,
+      "lines": 470,
+      "sha256": "31a1f1962bc7fdbd6248a7654605d2ff65bf2249964eff89a8ed7b12e4bfe474"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/state_current_at_0551.json",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/state_current_at_0551.json",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 33882,
+      "lines": 727,
+      "sha256": "0938fc0f8c9fbad2fbeb6d6258ee765000d523fa523856db71496a439bbac469"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "\"experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/\\347\\273\\264\\347\\272\\263\\344\\271\\220\\345\\233\\255_\\345\\233\\255\\345\\214\\272\\350\\247\\204\\346\\240\\274.json\"",
+      "path": "\"experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_snapshot/\\347\\273\\264\\347\\272\\263\\344\\271\\220\\345\\233\\255_\\345\\233\\255\\345\\214\\272\\350\\247\\204\\346\\240\\274.json\"",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": null,
+      "lines": null,
+      "sha256": null
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_contact.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 24396,
+      "lines": 147,
+      "sha256": "e728000f871188b83f6e077b54a64b9971de8e308adf376b177b4c4ccd63a84d"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_001.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_001.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146379,
+      "lines": 411,
+      "sha256": "e50926d5768608409fea11cd896b6ae7edb3d14d3d339aab1a000132ca37a47e"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_002.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_002.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146199,
+      "lines": 379,
+      "sha256": "00f1b3e374ed248fda55d4a0b5b109561b3926e8a4aea20872194c8b5eb8cdb6"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_003.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_003.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146197,
+      "lines": 414,
+      "sha256": "18a6b4c47cf440924703d16121e9515c36f127f7188a39877ad42e999e5b951a"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_004.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_004.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 145963,
+      "lines": 416,
+      "sha256": "9a814707ba17fe377728798e2947f99602e0bbffe8115bf660dea534be9a60d7"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_005.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_005.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146359,
+      "lines": 387,
+      "sha256": "e8cf1b96f1809bb0d09fbd1002f5dc62e6b1525b6fd9c6d182b3c9f7c7b290dc"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_006.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_006.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146021,
+      "lines": 408,
+      "sha256": "48e3f2963c4a3b2258750f4cdab87c6ea3108942871c7c72dbb8d18554fac66d"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_007.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_007.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 145926,
+      "lines": 385,
+      "sha256": "efeedf8ce852d17977b007e4901c38737788aff39e17cc63ba163eeae0fe6553"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_008.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_008.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 145830,
+      "lines": 400,
+      "sha256": "8844fec1bc0e904e4105e5429f9a682880e5d886460693f6a7b028b873883fd7"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_009.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_009.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146437,
+      "lines": 460,
+      "sha256": "a7f8affb6f12f8a7394f24d45c98ce5178ab6e9f88135f8f3f2456835a14edfd"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_010.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_010.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 145958,
+      "lines": 388,
+      "sha256": "9916ef62342a17b8a0d4722ff17f66d80ec64124483935acb3bda267975ea9a6"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_011.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_011.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146390,
+      "lines": 381,
+      "sha256": "fee78f81c9c963094071c2f4f00fde7a2a03a38a56062cf65fb38caa96c6a70e"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_012.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_012.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 145884,
+      "lines": 361,
+      "sha256": "9d5c54cd90fc0563c4bf72112e312fbc900d168cdae9e8991667afff936dc39a"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_013.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_013.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146203,
+      "lines": 402,
+      "sha256": "6dccb829b6bd6cf2e3c9916a1cfe30debc4c1b388f2f124a167161368c091b1c"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_014.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_014.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146097,
+      "lines": 407,
+      "sha256": "6f0c99f109ea712eca794feb1aa1e6d3577811f73470a1d992d261dc9dbff225"
+    },
+    {
+      "id": "EV-057",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_015.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_015.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146350,
+      "lines": 396,
+      "sha256": "9afac799e3872949d2ed3c9dee74ce39486f674bca07b7ed90c13a77204184fc"
+    },
+    {
+      "id": "EV-058",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_016.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_016.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146581,
+      "lines": 395,
+      "sha256": "5e3bda9610aacd32bc3b8a957056ad535b24c3b4f81e4143b9fa438b385668df"
+    },
+    {
+      "id": "EV-059",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_017.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_017.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146573,
+      "lines": 375,
+      "sha256": "4376c32a79742b31bcaf0656d4cafa51da58e5bafbeacd577a8c2831ca2c5319"
+    },
+    {
+      "id": "EV-060",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_018.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_018.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146293,
+      "lines": 363,
+      "sha256": "532db190b65e86643c224257c2b727782d856840c66cfe698a6a66be0e0b9be6"
+    },
+    {
+      "id": "EV-061",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_019.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_019.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146816,
+      "lines": 438,
+      "sha256": "3578e579e35e71064e01cdb05073b9e57c75365aa49f2fe8d014fa7e52169323"
+    },
+    {
+      "id": "EV-062",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_020.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_020.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146612,
+      "lines": 411,
+      "sha256": "bba24bd2a64c248519bae0ab3c25400610aaa040cdd41d0a7cf938fdf97b4af5"
+    },
+    {
+      "id": "EV-063",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_021.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_021.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146476,
+      "lines": 402,
+      "sha256": "2cadc53a645530357b25c4e9d040bffd0ef242e08ca9dfb46dc1b143b8fb62ea"
+    },
+    {
+      "id": "EV-064",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_022.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_022.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146901,
+      "lines": 402,
+      "sha256": "097848814d999c6c479ded49f3212a96446a708f623502635e65c8e95eeba0ac"
+    },
+    {
+      "id": "EV-065",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_023.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_023.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146478,
+      "lines": 377,
+      "sha256": "d1bb01525b4a8aaf89174fe305adb4de6389b03f97036d7d6d3edf7498a44156"
+    },
+    {
+      "id": "EV-066",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_024.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_024.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 146500,
+      "lines": 400,
+      "sha256": "2d20cd41a8444b18b14d5a6e60ae118788f34536674945482d729f25b118b81a"
+    },
+    {
+      "id": "EV-067",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_proof_1s.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_proof_1s.mp4",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 28899,
+      "lines": 105,
+      "sha256": "337db107a5f88f8f038c78f0d8f13d61c634ebcb8ce7cbc58a2231ff07762235"
+    },
+    {
+      "id": "EV-068",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_luma_matte_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_luma_matte_open.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 178174,
+      "lines": 238,
+      "sha256": "ccc93cb0eb032f6a9d2cd25d88bc5cbd0219b35d6ddaaba0649c4384dc0eddd1"
+    },
+    {
+      "id": "EV-069",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/compare_real_photo_before_after.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/compare_real_photo_before_after.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 383143,
+      "lines": 837,
+      "sha256": "780ad57327b7ab74081f67b40c2a6522d058554b702cd6db0e196ce45540c37c"
+    },
+    {
+      "id": "EV-070",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/composite_real_photo_luma_open.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/composite_real_photo_luma_open.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 217306,
+      "lines": 457,
+      "sha256": "366733cf4f9638ec93d4d69a7c3846862f776ac3b81c4ac19ae5e66fcf8f1a15"
+    },
+    {
+      "id": "EV-071",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/composite_real_photo_meta.json",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/composite_real_photo_meta.json",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 746,
+      "lines": 13,
+      "sha256": "bc5ef2efbc8430da0f3288df275d2edaba977547f7498cca04fb3cfdd339d8ce"
+    },
+    {
+      "id": "EV-072",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open.npy",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open.npy",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2073728,
+      "lines": 5709,
+      "sha256": "30bd4b66571105ba0e36b3297725a41ab88e65dfd3c6166c38b3224327ba8913"
+    },
+    {
+      "id": "EV-073",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 29587,
+      "lines": 111,
+      "sha256": "9641027eea6e129b635a47cc52c722c028bcd2ddeb242d46422250e61fd68091"
+    },
+    {
+      "id": "EV-074",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open_relief.obj",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open_relief.obj",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 756738,
+      "lines": 28552,
+      "sha256": "0b3a2a93f283a209d77f840a74151c89cc96f5fd70a92cb4574f366eebd6cb6d"
+    },
+    {
+      "id": "EV-075",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open_relief_preview.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/depth_anything_v2_open_relief_preview.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 299541,
+      "lines": 645,
+      "sha256": "25baa243d77d24f89b5eacc0829b32516edf821fe9f67b43020ac403c5a8fc36"
+    },
+    {
+      "id": "EV-076",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/sd15_env_studio_512x288.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/sd15_env_studio_512x288.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 297847,
+      "lines": 1031,
+      "sha256": "a1d8b36711c6916d1a7e4bf318f4746c1548fe70e7d7adc76c98b1ee4cadc700"
+    },
+    {
+      "id": "EV-077",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/candidates_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/candidates_contact.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 143064,
+      "lines": 487,
+      "sha256": "419f8183cf75f027efcfc522145cc08a9093dbf47643b3c0b76f057908dd6852"
+    },
+    {
+      "id": "EV-078",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/desk_crop_3x.png",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/desk_crop_3x.png",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 457057,
+      "lines": 1953,
+      "sha256": "f199dc4573dea2a0fa69673ad6ff0da44f3b79ac5ed76a21c0d01dd0b87132f5"
+    },
+    {
+      "id": "EV-079",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_26747989.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_26747989.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 135775,
+      "lines": 377,
+      "sha256": "b2afcd9e56b4e6fa10133b4def2307f6b7e69e91583c78be11e37e14c8b070c2"
+    },
+    {
+      "id": "EV-080",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_36159723.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_36159723.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 160173,
+      "lines": 502,
+      "sha256": "504ac78df4c15961a91c56f7e8549fcac14a0729bbcae60578ff017e6f88b795"
+    },
+    {
+      "id": "EV-081",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_37334296.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/real_photos/pexels_37334296.jpg",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 237838,
+      "lines": 770,
+      "sha256": "89fa7241e3667df65dcbfaf59286480c9ef05265498fe9c10edcf75ee4a499e5"
+    },
+    {
+      "id": "EV-082",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_camera_motion_proof.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_camera_motion_proof.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1392,
+      "lines": 20,
+      "sha256": "6f601db2acbe943906002811eb66370d02219d59d952db2e975febc203773fc6"
+    },
+    {
+      "id": "EV-083",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_import_mybuild.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_import_mybuild.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 808,
+      "lines": 14,
+      "sha256": "0c679fe11ab95ef8edc416c6b003733d700d0a17ed8976b9fac71885bbfb62e1"
+    },
+    {
+      "id": "EV-084",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 9505,
+      "lines": 165,
+      "sha256": "94c3d729583c27ce432ed8723d3f2f55ce38daa79f7190a9bc1663da5fcceed0"
+    },
+    {
+      "id": "EV-085",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_probe.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_probe.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1590,
+      "lines": 12,
+      "sha256": "7d5007e439364945b9e4e0e305914866053867f2bd87b7c248b5250207642d20"
+    },
+    {
+      "id": "EV-086",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_mybuild_export_clean_render.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_mybuild_export_clean_render.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2593,
+      "lines": 45,
+      "sha256": "941ce25480b30493227e88797fc03b9ec543709a898a628016a5f015631f2ffa"
+    },
+    {
+      "id": "EV-087",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_mybuild_export_render.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_mybuild_export_render.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2581,
+      "lines": 45,
+      "sha256": "3b8c0c834eed91fbdead0928ff28412214123cd98891e0e8b1759cb1e1932b4a"
+    },
+    {
+      "id": "EV-088",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_relief_preview.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_relief_preview.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1177,
+      "lines": 10,
+      "sha256": "bf069a4da142d20458e0977569cd0dcb814789e786cbd7f6c63333b408b18d20"
+    },
+    {
+      "id": "EV-089",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_studio_open.blend",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_studio_open.blend",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 856230,
+      "lines": 3072,
+      "sha256": "514b0c1c4be2184f815256bb788bd08c5a46e779df3582478e8ee1dfbc7be521"
+    },
+    {
+      "id": "EV-090",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/cards/render_board.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/cards/render_board.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 551,
+      "lines": 2,
+      "sha256": "27b51d343ac008a7957c60452d1ed87519ad55737ab7838a79950b0748d38973"
+    },
+    {
+      "id": "EV-091",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/cards/summary_board.html",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/cards/summary_board.html",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 5326,
+      "lines": 38,
+      "sha256": "3d2e4ba1ba7d4701b486e6a47ffd2a2cf1a7bcbea5af8a5b3f81fa42e970e64a"
+    },
+    {
+      "id": "EV-092",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/composite_real_photo.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/composite_real_photo.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2824,
+      "lines": 36,
+      "sha256": "18d1bddf1631db6cd6d74ee27f68c7bb99b4f2ba95e84ea01989ca2b2089c3a7"
+    },
+    {
+      "id": "EV-093",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/depth_anything_probe.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/depth_anything_probe.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1265,
+      "lines": 23,
+      "sha256": "1f308de34660901062d5e1deac59f4e50817efcf38aa9ab4f1cbdb5f2cb5d5b5"
+    },
+    {
+      "id": "EV-094",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/depth_to_relief.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/depth_to_relief.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 881,
+      "lines": 21,
+      "sha256": "76d25b6cd12ed72e94394f51a94958305597b181728d87bb6733c97b1d3f5391"
+    },
+    {
+      "id": "EV-095",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_clean_export.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_clean_export.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2092,
+      "lines": 19,
+      "sha256": "d20a0c30d98cbe08e11faf4881aa0f34847986b2c933d84950552e403e0784da"
+    },
+    {
+      "id": "EV-096",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_edit_probe.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_edit_probe.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 9227,
+      "lines": 133,
+      "sha256": "d7711647477b45e15462fe551aa3a186d434bd7b8e6dcdd051e31662dce43370"
+    },
+    {
+      "id": "EV-097",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_export_and_nl.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_export_and_nl.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 3056,
+      "lines": 45,
+      "sha256": "37ffbce8eb234b9961c3fd1c5ea8f6f0913529fce16c61c3b781cd48c9780a95"
+    },
+    {
+      "id": "EV-098",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_import_after_json.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_import_after_json.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 3769,
+      "lines": 48,
+      "sha256": "3e2bc52b1f4b62935d30beab4b17d05a4e65d3197cf58df23ad57635bec416bc"
+    },
+    {
+      "id": "EV-099",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_nlp_probe.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_nlp_probe.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1508,
+      "lines": 19,
+      "sha256": "84af1f947d889a97cee1c410e5b73277cdac2a28708fc23e36bacdc53e2cd078"
+    },
+    {
+      "id": "EV-100",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_probe.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_probe.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 3058,
+      "lines": 42,
+      "sha256": "f00de34cb824a2f759f6a4d1263868e7e520a39d37c2f6678e1942b216d0927b"
+    },
+    {
+      "id": "EV-101",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_room_probe.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_room_probe.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2176,
+      "lines": 22,
+      "sha256": "807bfd0a632cdee00981eb8fddba3c669f454cc28bf3d6c60ea793be1fb74c7a"
+    },
+    {
+      "id": "EV-102",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_showcase_room.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/mybuild_showcase_room.cjs",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2228,
+      "lines": 24,
+      "sha256": "c299169f6d9bdc831b8e075d465879a9b227c752409f5d32aa4e1f300b7966be"
+    },
+    {
+      "id": "EV-103",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/sd15_environment_test.py",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/sd15_environment_test.py",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1175,
+      "lines": 12,
+      "sha256": "c4d6a348e2bc39a51d2012f9ef513faeb1fa2cc4e78b29592ae0e412d6af6ed4"
+    },
+    {
+      "id": "EV-104",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa/qa_summary.json",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa/qa_summary.json",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 6962,
+      "lines": 197,
+      "sha256": "25badbf097a2eaebf2ff3ddd569ed190aaee85f9e6106b04994533e21891f4a1"
+    },
+    {
+      "id": "EV-105",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_camera_motion.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_camera_motion.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 4405,
+      "lines": 30,
+      "sha256": "cedfd36f641e183a5c3c60e81e59f9d9b74a26fcd36da90414df879b523d38cb"
+    },
+    {
+      "id": "EV-106",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_import_mybuild.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_import_mybuild.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 111675,
+      "lines": 2387,
+      "sha256": "f847576bf0abcb2570ea1505dd37c1665babb1e52d69f3be68555a3ea2bc0d6c"
+    },
+    {
+      "id": "EV-107",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_luma_matte.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_luma_matte.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 3297,
+      "lines": 56,
+      "sha256": "4528a5ce0fc8bee9559731d1d1890e136b0cdb4e832f60291dfafdc0d94f61fd"
+    },
+    {
+      "id": "EV-108",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_luma_probe.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_luma_probe.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2738,
+      "lines": 52,
+      "sha256": "0616fdad210a3616d9525a16fb445395eb49e6aed701e20079cb68eb99a3b8f9"
+    },
+    {
+      "id": "EV-109",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_mybuild_export_clean_render.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_mybuild_export_clean_render.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 110435,
+      "lines": 2371,
+      "sha256": "d09fd53ef158c063bb9d7d5a3191ae7810127c486f44792fdddb802e91d5f398"
+    },
+    {
+      "id": "EV-110",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_mybuild_export_render.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_mybuild_export_render.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 111270,
+      "lines": 2389,
+      "sha256": "b52e1ec7e8a29770970ece5913287cbf80d07755f78c4fafc9c788b35eb900a9"
+    },
+    {
+      "id": "EV-111",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_relief_preview.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_blender_relief_preview.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 306,
+      "lines": 5,
+      "sha256": "20333956e1a70ec47a2ba9b3ffedb5ea1f54f4089e2a00bb13d3c81d8fc4d4cd"
+    },
+    {
+      "id": "EV-112",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_depth_anything.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_depth_anything.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 696,
+      "lines": 6,
+      "sha256": "9f93d65bcd3c510ea88ddcd9ae3576c942e82d55ce69043fb8efbb9ce276bea0"
+    },
+    {
+      "id": "EV-113",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_ffmpeg_motion.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_ffmpeg_motion.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-114",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_clean_export.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_clean_export.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 156,
+      "lines": 2,
+      "sha256": "6a3d7a68174c37ab64918210be60e914b7438971b09fa495ba965d94b23604f7"
+    },
+    {
+      "id": "EV-115",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_edit.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_edit.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2174,
+      "lines": 20,
+      "sha256": "ef8f0e6acfa8042186dc835e4a58de861a11bf703122c49658389afe421a8ac4"
+    },
+    {
+      "id": "EV-116",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_export_nl.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_export_nl.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 325,
+      "lines": 5,
+      "sha256": "69b045a209d19459282d0eefb885c4f36f0385b8f02a658237ed2c670a275c40"
+    },
+    {
+      "id": "EV-117",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_import_after_json.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_import_after_json.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 3154,
+      "lines": 3,
+      "sha256": "19ecb4a3acbda9bdfed8a4671fd5cf8af5e82fb89c2698d6b0441ca818a38874"
+    },
+    {
+      "id": "EV-118",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_mbp_tests.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_mbp_tests.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 25950,
+      "lines": 565,
+      "sha256": "0bea376a4a7f2cfa82c0d89230d57a43ded4b2e15b1de833aeea8e20ba34e4c9"
+    },
+    {
+      "id": "EV-119",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_nlp.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_nlp.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 2517,
+      "lines": 3,
+      "sha256": "1629a4f985f9c0eae6c69f3470372b378a50e3fd05d9a15a503252f2aad99b7e"
+    },
+    {
+      "id": "EV-120",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_probe.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_probe.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 7551,
+      "lines": 37,
+      "sha256": "7f4fcce955dbfefbce4aafffe656a5609b9144fa3f33a77c73da1b87f0d58109"
+    },
+    {
+      "id": "EV-121",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_room.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_room.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 590,
+      "lines": 2,
+      "sha256": "07fccb06a82b7254fc86252051a13600e7224e2c707a780358f415c500f65784"
+    },
+    {
+      "id": "EV-122",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_room_showcase.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_mybuild_room_showcase.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 253,
+      "lines": 7,
+      "sha256": "ce57562c7ff2fbc005abf1fbf4e79eff12bfb8a6ce440b4eb75e4d892261ec62"
+    },
+    {
+      "id": "EV-123",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_sd15_env.log",
+      "path": "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa_sd15_env.log",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 1240,
+      "lines": 8,
+      "sha256": "31c9a7a653107ae501fd9464f80e9f361f94ab96c74722725e36ffea040ead36"
+    },
+    {
+      "id": "EV-124",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "f8298775096976c10bf27fc216eeb106a8f1da03",
+      "bytes": 6410,
+      "lines": 93,
+      "sha256": "edc286e11c7aa78d2c4652904a3790643c4025f73991a72c4bdcdf3ee9ad38c4"
+    },
+    {
+      "id": "EV-125",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261221-08/evidence/checks.txt",
+      "bytes": 579,
+      "lines": 1,
+      "sha256": "6a96143cdb6a672edeeafa2d451fe38857126b7957a5697d06dd217269fbb5bb"
+    }
+  ]
+}
