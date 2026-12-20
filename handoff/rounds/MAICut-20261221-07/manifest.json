@@ -1,0 +1,1419 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T21:18:40.092Z",
+  "round": "MAICut-20261221-07",
+  "slug": "MAICut-20261221-07",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "mode": "delivery",
+  "branch": "experiment-04-e4a-geometry-lock-20261221",
+  "commit": "05c5db20645433fa3e6ab109d0b3e013f3d87093",
+  "base": "f6ea6c5daf1221dca69aa7e5032af129bbabbc35",
+  "question": "请复核：本轮没有找到能同时显著提升真实感并严格保留4段/5关节的AI路线；ControlNet-depth只控粗形，Blender lookdev仅非AI几何零漂移且提升中等，Qwen/标记改图无输出——是否诚实记录、没有过度声称？下一步是否应优先depth+canny/lineart+mask与可用GPU，而不是继续只加depth/长prompt？",
+  "declared_change_count": 154,
+  "cumulative_change_count": 154,
+  "files": [
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/.gitignore",
+      "status": "added",
+      "lines": 6,
+      "bytes": 194,
+      "sha256": "91045b8ac888438f88622d99a06bbedc96c0cadf7d9a53cf2499743166dd6c75",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/.gitignore",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/.gitignore"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/01_EXPERIMENT_REPORT.md",
+      "status": "added",
+      "lines": 110,
+      "bytes": 9306,
+      "sha256": "022e4abf0cd88d4f92f2c623a7779d9c2b67e5f24f9eb74bc80864809d8b22ad",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/01_EXPERIMENT_REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/01_EXPERIMENT_REPORT.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/02_EVALUATION_AND_LIMITS.md",
+      "status": "added",
+      "lines": 53,
+      "bytes": 4277,
+      "sha256": "12168eed594cb372371b251bae321ff5de147dee798a478a3e257600b084af04",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/02_EVALUATION_AND_LIMITS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/02_EVALUATION_AND_LIMITS.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/03_EFFICIENCY_COST_LEDGER.md",
+      "status": "added",
+      "lines": 40,
+      "bytes": 2950,
+      "sha256": "02e892398baa6849864e6edd936551ad7471536d41f3d26cce2933cf3b89083c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/03_EFFICIENCY_COST_LEDGER.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/03_EFFICIENCY_COST_LEDGER.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/04_LEARNINGS_AND_NEXT.md",
+      "status": "added",
+      "lines": 39,
+      "bytes": 4122,
+      "sha256": "dc8d6d626534ca7ca5d9f24d3298512ad91d06408a7764f9be410d6f36b0bb28",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/04_LEARNINGS_AND_NEXT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/04_LEARNINGS_AND_NEXT.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/README.md",
+      "status": "added",
+      "lines": 38,
+      "bytes": 2976,
+      "sha256": "eaccc730e59e2528ce2e60518ec591a076a975a62bf0851b69a1bd27fdf281a6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/README.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4",
+      "status": "added",
+      "lines": 21470,
+      "bytes": 5323290,
+      "sha256": "33cdd2a50fd8f6b9b4b94eb27b1786ad69fcea94f62af930059c0310f073d36d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/checksums.sha256",
+      "status": "added",
+      "lines": 28,
+      "bytes": 2929,
+      "sha256": "ad0ac1c9679f887de9337cfc4ddbea7474f1ab28d04f62adf69229829792d23d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/checksums.sha256",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/checksums.sha256"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/01_3D_open_ref.jpg",
+      "status": "added",
+      "lines": 774,
+      "bytes": 172566,
+      "sha256": "c9207da4974944bcbee8bb4d783c607f5d777512077d5d3deb85542e3c918c55",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/01_3D_open_ref.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/01_3D_open_ref.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/02_3D_folded_ref.jpg",
+      "status": "added",
+      "lines": 260,
+      "bytes": 123822,
+      "sha256": "1098ed7ec6625db30eb983c77a3a5d3b8234b02afe1fa301e9af55791c161788",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/02_3D_folded_ref.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/02_3D_folded_ref.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/03_3D_side_ref.png",
+      "status": "added",
+      "lines": 2709,
+      "bytes": 707879,
+      "sha256": "3244dca34176d13d34d9267404922af86d719ddfbc0a795f774786a541693a88",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/03_3D_side_ref.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/03_3D_side_ref.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/04_ControlNetDepth_open_v1_512x288.png",
+      "status": "added",
+      "lines": 451,
+      "bytes": 120018,
+      "sha256": "79920a563a0e8489b46b4dbc5b65192e9bd197cc8eaaa1bb00b3506763254706",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/04_ControlNetDepth_open_v1_512x288.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/04_ControlNetDepth_open_v1_512x288.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/05_ControlNetDepth_open_v2_512x288.png",
+      "status": "added",
+      "lines": 477,
+      "bytes": 118277,
+      "sha256": "4ae2893075a1ae995d824934cd17ee2a37516a3ef9be2e915f49b87e2dd59484",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/05_ControlNetDepth_open_v2_512x288.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/05_ControlNetDepth_open_v2_512x288.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/06_ControlNetDepth_folded_512x288.png",
+      "status": "added",
+      "lines": 481,
+      "bytes": 104487,
+      "sha256": "eb2ec78540f36811757a66889d02c8e217ef7799b7701d7574eeb255ef2046ae",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/06_ControlNetDepth_folded_512x288.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/06_ControlNetDepth_folded_512x288.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/07_ControlNetDepth_side_512x288.png",
+      "status": "added",
+      "lines": 314,
+      "bytes": 89073,
+      "sha256": "e3e9f2deb3c24c1935bae016692f73c825484d8ae956bcea13fa65853c542fe3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/07_ControlNetDepth_side_512x288.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/07_ControlNetDepth_side_512x288.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/08_BlenderLookdev_open_960x540.png",
+      "status": "added",
+      "lines": 1375,
+      "bytes": 541745,
+      "sha256": "938cce64fd4058fab93e7c685623fa7b46ec6666d13d8e1cda8f89041dc0636b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/08_BlenderLookdev_open_960x540.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/08_BlenderLookdev_open_960x540.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/09_BlenderLookdev_folded_960x540.png",
+      "status": "added",
+      "lines": 1443,
+      "bytes": 546364,
+      "sha256": "52b36c3886ee1ee3137c3d7d7f36dcfc7dca70f19e6f0a90f1824f14eba5f4c5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/09_BlenderLookdev_folded_960x540.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/09_BlenderLookdev_folded_960x540.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/10_BlenderLookdev_side_960x540.png",
+      "status": "added",
+      "lines": 1341,
+      "bytes": 546259,
+      "sha256": "56ccda3bfeec7919f12584f3c35c5ded733636005460103a213687b0cb831b58",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/10_BlenderLookdev_side_960x540.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/clips/10_BlenderLookdev_side_960x540.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/blender_lookdev_three_views.jpg",
+      "status": "added",
+      "lines": 62,
+      "bytes": 25068,
+      "sha256": "77cd588e553aa0b30b00a2f6f5ba7f68e3d3d635d1674f5fb126fac5f9d65def",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/blender_lookdev_three_views.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/blender_lookdev_three_views.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_folded_vs_cn_folded.jpg",
+      "status": "added",
+      "lines": 235,
+      "bytes": 19363,
+      "sha256": "00d48c5e569e86686ab2bb60b61ba980b217fb7a5ddcd4b4c666785fc2873834",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_folded_vs_cn_folded.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_folded_vs_cn_folded.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_sd15_v1_v2.jpg",
+      "status": "added",
+      "lines": 324,
+      "bytes": 31984,
+      "sha256": "0bf32369b302078f6df50a38dd47b6e65aa5229914db838d55cd647d7d1a2baa",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_sd15_v1_v2.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_sd15_v1_v2.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_side_vs_cn_side.jpg",
+      "status": "added",
+      "lines": 291,
+      "bytes": 29591,
+      "sha256": "c9d7b590a848875c643e1a959e067c55097e2b484247623136a4666f72076fa5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_side_vs_cn_side.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_side_vs_cn_side.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_blender_lookdev.jpg",
+      "status": "added",
+      "lines": 232,
+      "bytes": 23146,
+      "sha256": "611e4d10a4c2debf4dce9e5ebd2a99fc716de3cf0f0505c98f81334a109ed25f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_blender_lookdev.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_blender_lookdev.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_sd15controlnet.jpg",
+      "status": "added",
+      "lines": 207,
+      "bytes": 23515,
+      "sha256": "77f853767de91ca1fd8ac55f530ff271ac6f7538860483afdaf080e36a21b1f3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_sd15controlnet.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/comparisons/compare_3d_vs_sd15controlnet.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_folded.png",
+      "status": "added",
+      "lines": 56,
+      "bytes": 14869,
+      "sha256": "026d17a44a63fbff757e3adf6bc86a305a62d4f92951d7a161a943d1274c0fe9",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_open.png",
+      "status": "added",
+      "lines": 78,
+      "bytes": 19301,
+      "sha256": "755fc5df68026ac43f2ba23ecc00f01c9ce8b8907ad0fe7367e2a73b1d7a8b8e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_side.png",
+      "status": "added",
+      "lines": 62,
+      "bytes": 19385,
+      "sha256": "c572f030e3089119e188f40c104aede92e3b58ab172ef123bfa10d63a2b7ed59",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_full_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_folded.png",
+      "status": "added",
+      "lines": 41,
+      "bytes": 14674,
+      "sha256": "ca562daeffa512715ae0c4795c4162be6f2d939ce9dbecf15d312fbf3a4ed3c0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_open.png",
+      "status": "added",
+      "lines": 46,
+      "bytes": 14889,
+      "sha256": "b067cff5518eaa74a2a6f9a935f7ff0e3efa8fa5f985a63e589bcde7571d372d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_side.png",
+      "status": "added",
+      "lines": 42,
+      "bytes": 15352,
+      "sha256": "ec198fe257d6b2afc2ffc536c0f37f5af3154bcd77c98ea4dacf037be4ebe5ab",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/depthcn_lamp_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_folded.png",
+      "status": "added",
+      "lines": 315,
+      "bytes": 139849,
+      "sha256": "edc29120ed898c50747ef8a0e614244216f42bf677f440062998f1d68ec74d4c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_open.png",
+      "status": "added",
+      "lines": 471,
+      "bytes": 178815,
+      "sha256": "f78b0219a7f323e75bbce8b1e1ee2f47a6473a55966b03bab9fc333f5378d6a6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_side.png",
+      "status": "added",
+      "lines": 473,
+      "bytes": 175034,
+      "sha256": "a88eb19c5c5bb57969456fdfe89f7a0ff4aedeba888c861cdb6e9e34707355aa",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/constraints/normal_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/contact_final.jpg",
+      "status": "added",
+      "lines": 1481,
+      "bytes": 216935,
+      "sha256": "54c791f63814f7df2a4c18dcb0280fe5958220b79f000757f893704ea8b4f040",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/contact_final.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/contact_final.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/final_probe.json",
+      "status": "added",
+      "lines": 23,
+      "bytes": 510,
+      "sha256": "2e408a0e92806d8e1ec044de36a0838f38b716b23226c52e38c714e469769a68",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/final_probe.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/final_probe.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/contact_constraints.jpg",
+      "status": "added",
+      "lines": 202,
+      "bytes": 44114,
+      "sha256": "bdd392b94418731eb495827f01dddcb1dd4aea9a92aa8267e71a1517c8bb54b6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/contact_constraints.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/contact_constraints.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_folded.png",
+      "status": "added",
+      "lines": 201,
+      "bytes": 90706,
+      "sha256": "7f6adf65206183984616107d8690732485cea78990f7b380ea6d05ccd0135cd1",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_open.png",
+      "status": "added",
+      "lines": 949,
+      "bytes": 88022,
+      "sha256": "e0ab5f69297870eb0692dd899ab314eb79620961c725584b518193cbe5cfd49e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_side.png",
+      "status": "added",
+      "lines": 1054,
+      "bytes": 86626,
+      "sha256": "c8c533c790cacbd733afa6ce000200a4b702c363a5ec4999a45aef3332330e0b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_full_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_folded.png",
+      "status": "added",
+      "lines": 252,
+      "bytes": 80080,
+      "sha256": "d3bfec7d45fc031eac8d35262f6b10cc39834c997e9188936cb54879a22f9cc6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_open.png",
+      "status": "added",
+      "lines": 251,
+      "bytes": 75612,
+      "sha256": "0303aad88456b89fe0c89bf41ce4c4614f32b52d358b7378459ccba13b2cf702",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_side.png",
+      "status": "added",
+      "lines": 235,
+      "bytes": 75165,
+      "sha256": "12ce96c43c6516979db7c7d23c5078127f345441ccbd6c15ad2aa652fc9510f8",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth2_lamp_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_folded.png",
+      "status": "added",
+      "lines": 240,
+      "bytes": 48181,
+      "sha256": "d669bb92844910cc2e1ea8769b602ca8a5957e265a87c6bdfce9e59e174b9185",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_open.png",
+      "status": "added",
+      "lines": 139,
+      "bytes": 52629,
+      "sha256": "3842c6f98aa0d4039dde3269ba1a6c463ecd99d5333b85e8982091666b064254",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_side.png",
+      "status": "added",
+      "lines": 171,
+      "bytes": 52506,
+      "sha256": "ebfffdcfd1325cf0f9a21ee502987095461d40549f48ebcf3f00cf391243b38d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depth_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_folded.png",
+      "status": "added",
+      "lines": 56,
+      "bytes": 14869,
+      "sha256": "026d17a44a63fbff757e3adf6bc86a305a62d4f92951d7a161a943d1274c0fe9",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_open.png",
+      "status": "added",
+      "lines": 78,
+      "bytes": 19301,
+      "sha256": "755fc5df68026ac43f2ba23ecc00f01c9ce8b8907ad0fe7367e2a73b1d7a8b8e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_side.png",
+      "status": "added",
+      "lines": 62,
+      "bytes": 19385,
+      "sha256": "c572f030e3089119e188f40c104aede92e3b58ab172ef123bfa10d63a2b7ed59",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_full_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_folded.png",
+      "status": "added",
+      "lines": 41,
+      "bytes": 14674,
+      "sha256": "ca562daeffa512715ae0c4795c4162be6f2d939ce9dbecf15d312fbf3a4ed3c0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_open.png",
+      "status": "added",
+      "lines": 46,
+      "bytes": 14889,
+      "sha256": "b067cff5518eaa74a2a6f9a935f7ff0e3efa8fa5f985a63e589bcde7571d372d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_side.png",
+      "status": "added",
+      "lines": 42,
+      "bytes": 15352,
+      "sha256": "ec198fe257d6b2afc2ffc536c0f37f5af3154bcd77c98ea4dacf037be4ebe5ab",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/depthcn_lamp_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_folded.glb",
+      "status": "added",
+      "lines": 3491,
+      "bytes": 1247600,
+      "sha256": "11e476657df3ed1e9ee0e36cdbea517a7ee5c6b0dafee8b946ea02b68ed5804f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_folded.glb",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_folded.glb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb",
+      "status": "added",
+      "lines": 3491,
+      "bytes": 1247596,
+      "sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_folded.png",
+      "status": "added",
+      "lines": 315,
+      "bytes": 139849,
+      "sha256": "edc29120ed898c50747ef8a0e614244216f42bf677f440062998f1d68ec74d4c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_open.png",
+      "status": "added",
+      "lines": 471,
+      "bytes": 178815,
+      "sha256": "f78b0219a7f323e75bbce8b1e1ee2f47a6473a55966b03bab9fc333f5378d6a6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_side.png",
+      "status": "added",
+      "lines": 473,
+      "bytes": 175034,
+      "sha256": "a88eb19c5c5bb57969456fdfe89f7a0ff4aedeba888c861cdb6e9e34707355aa",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/normal_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_folded.jpg",
+      "status": "added",
+      "lines": 103,
+      "bytes": 64537,
+      "sha256": "09baea112ed69a82027cd3738bc64232c56dc2fe4b7df93dc859da71a8e474dd",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_folded.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_folded.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_open.jpg",
+      "status": "added",
+      "lines": 270,
+      "bytes": 91371,
+      "sha256": "6aab311993aee03043ba8b062a3e9bed5997f6f5104c5f6bed6b7a1d21a3e223",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_open.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_open.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_side.jpg",
+      "status": "added",
+      "lines": 205,
+      "bytes": 84830,
+      "sha256": "a2037c72976eb37d59bf51998ce67c78d4fee530e65aadab5bdfb4ecab9f83b6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_side.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/page_side.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_folded.png",
+      "status": "added",
+      "lines": 1433,
+      "bytes": 359483,
+      "sha256": "c68272b5a97b1b40baa278d401f1d3422c6980762ac060aa64da65b602fa6105",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_folded.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_folded.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_open.png",
+      "status": "added",
+      "lines": 2780,
+      "bytes": 754117,
+      "sha256": "fefb9b9049b383299476fe890f1237a4078b068046338eb7e17995d2c8190ba8",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_side.png",
+      "status": "added",
+      "lines": 2709,
+      "bytes": 707879,
+      "sha256": "3244dca34176d13d34d9267404922af86d719ddfbc0a795f774786a541693a88",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_side.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/rgb_side.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_baseline_unfold.mp4",
+      "status": "added",
+      "lines": 5221,
+      "bytes": 1309223,
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_baseline_unfold.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_baseline_unfold.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_folded_ref.jpg",
+      "status": "added",
+      "lines": 260,
+      "bytes": 123822,
+      "sha256": "1098ed7ec6625db30eb983c77a3a5d3b8234b02afe1fa301e9af55791c161788",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_folded_ref.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_folded_ref.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_open_ref.jpg",
+      "status": "added",
+      "lines": 774,
+      "bytes": 172566,
+      "sha256": "c9207da4974944bcbee8bb4d783c607f5d777512077d5d3deb85542e3c918c55",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_open_ref.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_open_ref.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_side_ref.png",
+      "status": "added",
+      "lines": 2709,
+      "bytes": 707879,
+      "sha256": "3244dca34176d13d34d9267404922af86d719ddfbc0a795f774786a541693a88",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_side_ref.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/inputs/3d_side_ref.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_lookdev_three_views.jpg",
+      "status": "added",
+      "lines": 62,
+      "bytes": 25068,
+      "sha256": "77cd588e553aa0b30b00a2f6f5ba7f68e3d3d635d1674f5fb126fac5f9d65def",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_lookdev_three_views.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_lookdev_three_views.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_folded_preview.png",
+      "status": "added",
+      "lines": 1443,
+      "bytes": 546364,
+      "sha256": "52b36c3886ee1ee3137c3d7d7f36dcfc7dca70f19e6f0a90f1824f14eba5f4c5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_folded_preview.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_folded_preview.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png",
+      "status": "added",
+      "lines": 1375,
+      "bytes": 541745,
+      "sha256": "938cce64fd4058fab93e7c685623fa7b46ec6666d13d8e1cda8f89041dc0636b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_side_preview.png",
+      "status": "added",
+      "lines": 1341,
+      "bytes": 546259,
+      "sha256": "56ccda3bfeec7919f12584f3c35c5ded733636005460103a213687b0cb831b58",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_side_preview.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_side_preview.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_folded_vs_cn_folded.jpg",
+      "status": "added",
+      "lines": 235,
+      "bytes": 19363,
+      "sha256": "00d48c5e569e86686ab2bb60b61ba980b217fb7a5ddcd4b4c666785fc2873834",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_folded_vs_cn_folded.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_folded_vs_cn_folded.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_sd15_v1_v2.jpg",
+      "status": "added",
+      "lines": 324,
+      "bytes": 31984,
+      "sha256": "0bf32369b302078f6df50a38dd47b6e65aa5229914db838d55cd647d7d1a2baa",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_sd15_v1_v2.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_sd15_v1_v2.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_side_vs_cn_side.jpg",
+      "status": "added",
+      "lines": 291,
+      "bytes": 29591,
+      "sha256": "c9d7b590a848875c643e1a959e067c55097e2b484247623136a4666f72076fa5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_side_vs_cn_side.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_side_vs_cn_side.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_blender_lookdev.jpg",
+      "status": "added",
+      "lines": 232,
+      "bytes": 23146,
+      "sha256": "611e4d10a4c2debf4dce9e5ebd2a99fc716de3cf0f0505c98f81334a109ed25f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_blender_lookdev.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_blender_lookdev.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_sd15controlnet.jpg",
+      "status": "added",
+      "lines": 207,
+      "bytes": 23515,
+      "sha256": "77f853767de91ca1fd8ac55f530ff271ac6f7538860483afdaf080e36a21b1f3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_sd15controlnet.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/compare_3d_vs_sd15controlnet.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_audio.wav",
+      "status": "added",
+      "lines": 89885,
+      "bytes": 8473644,
+      "sha256": "c7b30d36dd9831ba86f9201802fae8de7cb1393a4f5634848dd7b0595bfb0862",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_audio.wav",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_audio.wav"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_lock_timeline.json",
+      "status": "added",
+      "lines": 53,
+      "bytes": 524,
+      "sha256": "0378a1b1caaf9e51528bbcfe6bd7407ef9315ca1e89773d07acb2b3fb83a4e55",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_lock_timeline.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/geometry_lock_timeline.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_folded_cpu.png",
+      "status": "added",
+      "lines": 481,
+      "bytes": 104487,
+      "sha256": "eb2ec78540f36811757a66889d02c8e217ef7799b7701d7574eeb255ef2046ae",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_folded_cpu.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_folded_cpu.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu.png",
+      "status": "added",
+      "lines": 451,
+      "bytes": 120018,
+      "sha256": "79920a563a0e8489b46b4dbc5b65192e9bd197cc8eaaa1bb00b3506763254706",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png",
+      "status": "added",
+      "lines": 477,
+      "bytes": 118277,
+      "sha256": "4ae2893075a1ae995d824934cd17ee2a37516a3ef9be2e915f49b87e2dd59484",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_side_cpu.png",
+      "status": "added",
+      "lines": 314,
+      "bytes": 89073,
+      "sha256": "e3e9f2deb3c24c1935bae016692f73c825484d8ae956bcea13fa65853c542fe3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_side_cpu.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/sd15_controlnet_depth_side_cpu.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/ambient_reused.wav",
+      "status": "added",
+      "lines": 84221,
+      "bytes": 7923244,
+      "sha256": "1206c7facedaa33e141703e771444b9b4131b441d66684738aa15d0d27ed9b38",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/ambient_reused.wav",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/ambient_reused.wav"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/assemble.py",
+      "status": "added",
+      "lines": 53,
+      "bytes": 2174,
+      "sha256": "030fa0a96864f752b6ec620afe88212d9bd83fbdf123e3423c405e9294e2a7cc",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/assemble.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/assemble.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_diag.py",
+      "status": "added",
+      "lines": 26,
+      "bytes": 1352,
+      "sha256": "32f250e8045fb7bdcd04d0494a41ab4417aca959a91bb37e4de79d5b0e8aa5d0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_diag.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_diag.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_matinfo.py",
+      "status": "added",
+      "lines": 6,
+      "bytes": 471,
+      "sha256": "e46b630e63b2e7dba888ed73878c69b2033d021301f73a9265b396cacb9e5741",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_matinfo.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_matinfo.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_probe.py",
+      "status": "added",
+      "lines": 8,
+      "bytes": 558,
+      "sha256": "6e2d1ea3af0419a50877377e01bc1ba0ecb6319348b87803a6185ea6572f0e3f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_probe.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_probe.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py",
+      "status": "added",
+      "lines": 162,
+      "bytes": 9437,
+      "sha256": "963d1e8a733615fc690e968734eb100cf1cdee366e21f5757de708e62c933c41",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_folded.blend",
+      "status": "added",
+      "lines": 3064,
+      "bytes": 856395,
+      "sha256": "ff9b1767b21f783aac29e8b524fa6ca5fb383b36326673a0ab6b414eec7d3baa",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_folded.blend",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_folded.blend"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend",
+      "status": "added",
+      "lines": 3079,
+      "bytes": 856206,
+      "sha256": "eb3788ebe37a5bd08f2a2606031bebf44a959afc3ad80bd8289b468bfa57e9f2",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend1",
+      "status": "added",
+      "lines": 3074,
+      "bytes": 856211,
+      "sha256": "26d4e18ef4ec505ff17b0332b3aed76b582807dacea38f75bbab6913ca459b4c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend1",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_side.blend",
+      "status": "added",
+      "lines": 3085,
+      "bytes": 856189,
+      "sha256": "b5e72569cf47b461c1d6ce1f7fa51bc60b38b9cec0b58c060bff41c875508166",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_side.blend",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_side.blend"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/build_audio_geom.py",
+      "status": "added",
+      "lines": 61,
+      "bytes": 2410,
+      "sha256": "c853195c607a17905c125563946d6c78333eb27d7b7a81c37020014bb0e0dcab",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/build_audio_geom.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/build_audio_geom.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn1.png",
+      "status": "added",
+      "lines": 2602,
+      "bytes": 939060,
+      "sha256": "99b1d71a714f710d55a5d7b26d372c2869a7279702c80428e74130af4e5c5199",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn1.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn1.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn2.png",
+      "status": "added",
+      "lines": 2475,
+      "bytes": 917325,
+      "sha256": "5421a8d502be55d1290d9b341d88494a9a0bde93260950c0dd265c6ee10700d5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn2.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_cn2.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_context.png",
+      "status": "added",
+      "lines": 2091,
+      "bytes": 870020,
+      "sha256": "7ad79470f0f25b4b33051c60367f3733926e9bab9e35aa976a0b3d9cbda37e89",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_context.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_context.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_end.png",
+      "status": "added",
+      "lines": 1752,
+      "bytes": 820758,
+      "sha256": "349922b47b4a3572555a9e1f065c9141e9595af2bd788f1982c839bd85206dd2",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_end.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_end.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_failures.png",
+      "status": "added",
+      "lines": 2039,
+      "bytes": 874713,
+      "sha256": "5f25fda193a4158c84a55060a393c99898813d7e67150a8bf09e3b454dbe4593",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_failures.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_failures.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_ground.png",
+      "status": "added",
+      "lines": 2067,
+      "bytes": 766572,
+      "sha256": "77d0524e234a9f3435e9b1ded250ee235a90948f73372d67a093dfca9dfa0efe",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_ground.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_ground.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_lookdev.png",
+      "status": "added",
+      "lines": 2242,
+      "bytes": 815335,
+      "sha256": "c5df6cc51d6760f74c33d243ab959dd1e10e72dfcb219960d42663a41cc7ceb1",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_lookdev.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_lookdev.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_motion.png",
+      "status": "added",
+      "lines": 1915,
+      "bytes": 837043,
+      "sha256": "8709912ea43a10050f576bdb43972ab99237a76f19ae8768bdfa916cca187612",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_motion.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_motion.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_multi.png",
+      "status": "added",
+      "lines": 2119,
+      "bytes": 831670,
+      "sha256": "40f6f78fd670f8c7d1b3296fe0b2fa21591fcda326320a2ae60c730012846296",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_multi.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_multi.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_title.png",
+      "status": "added",
+      "lines": 1840,
+      "bytes": 804928,
+      "sha256": "d51cb97ceb97debaca480d9003f63aa87229d925e801ed386d2e76cd7af80174",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_title.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_title.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_verdict.png",
+      "status": "added",
+      "lines": 2192,
+      "bytes": 921446,
+      "sha256": "b9e553c77f538cea5556eb32c0503482852c462aa3db64da2dbbfc9a921e4745",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_verdict.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/card_verdict.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/cards_contact.jpg",
+      "status": "added",
+      "lines": 357,
+      "bytes": 95647,
+      "sha256": "a2b0d46e7bae28c1746caa964d88d0d3c6597d1bc34cadac127d59a15ca647bc",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/cards_contact.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/cards_contact.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/lab_cards.html",
+      "status": "added",
+      "lines": 234,
+      "bytes": 16839,
+      "sha256": "6f1fad65e575f79786e1461613d77705d73ab243939fe1ece2cc7f036a57aac2",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/lab_cards.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/lab_cards.html"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/render_cards.cjs",
+      "status": "added",
+      "lines": 15,
+      "bytes": 835,
+      "sha256": "b1c3e76c810ebafdea4c95f4321ac6b493efbfa66c3b693b8dead4231d66787e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/render_cards.cjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/cards/render_cards.cjs"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/depth_pass.cjs",
+      "status": "added",
+      "lines": 75,
+      "bytes": 3459,
+      "sha256": "c51cab189b607515563cfe0ea894fffaa2d62dc2d8db9b8d9c8c0194f94aa22a",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/depth_pass.cjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/depth_pass.cjs"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/qwen_client.py",
+      "status": "added",
+      "lines": 10,
+      "bytes": 388,
+      "sha256": "9781deb6652dbe972d8919e5a68ce27d28268f998e411529af6cc4e860b22bbc",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/qwen_client.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/qwen_client.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/render_3d_constraints.cjs",
+      "status": "added",
+      "lines": 103,
+      "bytes": 4845,
+      "sha256": "52ae40344af70795bd53148816e7f94427f616fa2322b7aaf0561e6211e8a365",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/render_3d_constraints.cjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/render_3d_constraints.cjs"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/00_title.mp4",
+      "status": "added",
+      "lines": 894,
+      "bytes": 229741,
+      "sha256": "bfc1ecebb120b50076a6fcdd9ecabf94343a48c6d6aa4eacb702ea8dea14b5b6",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/00_title.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/00_title.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/01_context.mp4",
+      "status": "added",
+      "lines": 1102,
+      "bytes": 261869,
+      "sha256": "9587b3b70451ca05c4ea25e47963e8212885e22cf9505deadcbf549f02cd9975",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/01_context.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/01_context.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/02_ground.mp4",
+      "status": "added",
+      "lines": 970,
+      "bytes": 241080,
+      "sha256": "84d7b671086abd1bb39b4ac17ffd6c59f6098dc9f651418140f3d3886474b438",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/02_ground.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/02_ground.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/03_motion.mp4",
+      "status": "added",
+      "lines": 963,
+      "bytes": 239691,
+      "sha256": "ddfc78647607bf1ed400459832739643aeec6957349266280e7ff65ae4a26d2a",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/03_motion.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/03_motion.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/04_3dclip.mp4",
+      "status": "added",
+      "lines": 4148,
+      "bytes": 1048379,
+      "sha256": "3617ad45efe9e0d34388872dad3f1e1632c803477bde6dcd69c074c17a77a381",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/04_3dclip.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/04_3dclip.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/05_cn1.mp4",
+      "status": "added",
+      "lines": 1186,
+      "bytes": 279399,
+      "sha256": "6c5d64436b29b001f45a6bed733e2494d05b52a200d33b034197b0088b9d823e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/05_cn1.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/05_cn1.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/06_cn2.mp4",
+      "status": "added",
+      "lines": 1026,
+      "bytes": 264893,
+      "sha256": "3d83e943cbf6f5b6cb5337e08ecf283eff79384a33355fa6f83d690c49c0a773",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/06_cn2.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/06_cn2.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_failures.mp4",
+      "status": "added",
+      "lines": 1090,
+      "bytes": 265563,
+      "sha256": "82139faf1cb540b967007abafbf5870cd73a1729ae19fe14e82198b35d59d1b1",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_failures.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_failures.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_multi.mp4",
+      "status": "added",
+      "lines": 978,
+      "bytes": 251364,
+      "sha256": "a7e597dd3780a8dd7b0e7c94e8f81bdc339de375960d69b8084caff823209884",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_multi.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/07_multi.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_failures.mp4",
+      "status": "added",
+      "lines": 1090,
+      "bytes": 265563,
+      "sha256": "82139faf1cb540b967007abafbf5870cd73a1729ae19fe14e82198b35d59d1b1",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_failures.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_failures.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_lookdev.mp4",
+      "status": "added",
+      "lines": 1031,
+      "bytes": 258736,
+      "sha256": "e8c1531d3455c0f340e1360a1c60b2b0635e2ed748e5b9af48c5914dac6781ff",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_lookdev.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/08_lookdev.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_lookdev.mp4",
+      "status": "added",
+      "lines": 1031,
+      "bytes": 258736,
+      "sha256": "e8c1531d3455c0f340e1360a1c60b2b0635e2ed748e5b9af48c5914dac6781ff",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_lookdev.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_lookdev.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_verdict.mp4",
+      "status": "added",
+      "lines": 1132,
+      "bytes": 279415,
+      "sha256": "24ffbe63cf4922507461f471bb58692ae46897ccf9d49e7a743dbe0ddbb23d8f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_verdict.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/09_verdict.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_end.mp4",
+      "status": "added",
+      "lines": 896,
+      "bytes": 236965,
+      "sha256": "3d0666ff5cfcf174e2d0243cfcb83a6410d8720e255a002006492a8daced41e5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_end.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_end.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_verdict.mp4",
+      "status": "added",
+      "lines": 1132,
+      "bytes": 279415,
+      "sha256": "24ffbe63cf4922507461f471bb58692ae46897ccf9d49e7a743dbe0ddbb23d8f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_verdict.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/10_verdict.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/11_end.mp4",
+      "status": "added",
+      "lines": 896,
+      "bytes": 236965,
+      "sha256": "3d0666ff5cfcf174e2d0243cfcb83a6410d8720e255a002006492a8daced41e5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/11_end.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/11_end.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/concat_video.mp4",
+      "status": "added",
+      "lines": 15404,
+      "bytes": 3847575,
+      "sha256": "c9a8014eb1f0452890cff2c759a625e43773305b0fa34a3523f849ba3bbbe067",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/concat_video.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/concat_video.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/list.txt",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1350,
+      "sha256": "cbf32721161017cc26a0978b3bfed0892fdd7fe1effd17c9bc197c9d55671927",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/list.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/segments/list.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_qwen_official.py",
+      "status": "added",
+      "lines": 14,
+      "bytes": 1269,
+      "sha256": "53d4bd3dee683bace68636019e74fc09ec27006e727c2e0487c9bf556f4e51e7",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_qwen_official.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_qwen_official.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu.py",
+      "status": "added",
+      "lines": 17,
+      "bytes": 1906,
+      "sha256": "1e1f66fc94a6d37d98d160d05125fc9372a136db5feb5f18e2a4376cef73e50d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_generic.py",
+      "status": "added",
+      "lines": 35,
+      "bytes": 2089,
+      "sha256": "67862c800f548449ae32ace472ac13314169367a237817e950cf4a650fd75529",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_generic.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_generic.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_v2.py",
+      "status": "added",
+      "lines": 17,
+      "bytes": 1938,
+      "sha256": "e5f137a67dce3584ae829e08024abe837d19374ed1abf68aae504f167e10e38b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_v2.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_cpu_v2.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_depth.py",
+      "status": "added",
+      "lines": 23,
+      "bytes": 2288,
+      "sha256": "d8db3aac971730f3bb12b6fb2aa261bbef9b14c5834d438c6e2565f6cc9ff65d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_depth.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_sd15_controlnet_depth.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/attempt_ledger.json",
+      "status": "added",
+      "lines": 74,
+      "bytes": 2461,
+      "sha256": "059952b505062b37fde7615b2cadf779380b5e421cb986145c0d9fc7d44c0b93",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/attempt_ledger.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/attempt_ledger.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/blackdetect.txt",
+      "status": "added",
+      "lines": 26,
+      "bytes": 1377,
+      "sha256": "5ad04500ec7185e7242b28a3a087b000c1b6e767a8070a5f7dfb2d37505f0845",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/blackdetect.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/blackdetect.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/decode_errors.txt",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/decode_errors.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/decode_errors.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/ebur128.txt",
+      "status": "added",
+      "lines": 486,
+      "bytes": 76397,
+      "sha256": "dc1c5d6de3e3034102a3765f00dd93253766a46477cc800623148940040c897d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/ebur128.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/ebur128.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_contact.jpg",
+      "status": "added",
+      "lines": 1481,
+      "bytes": 216935,
+      "sha256": "54c791f63814f7df2a4c18dcb0280fe5958220b79f000757f893704ea8b4f040",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_contact.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_contact.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_probe.json",
+      "status": "added",
+      "lines": 23,
+      "bytes": 510,
+      "sha256": "2e408a0e92806d8e1ec044de36a0838f38b716b23226c52e38c714e469769a68",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_probe.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/final_probe.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/qa_summary.json",
+      "status": "added",
+      "lines": 164,
+      "bytes": 6196,
+      "sha256": "3964afcdc1ab5bd929e523d9e99f5ed6779973906feb3402a06e7cd3e69ef588",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/qa_summary.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa/qa_summary.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_3d_constraints.log",
+      "status": "added",
+      "lines": 2,
+      "bytes": 38,
+      "sha256": "f18b1ff461f42ff9c4910f295ed86920e780e6bd09aa1c0f7b0ae32b1f27f4c0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_3d_constraints.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_3d_constraints.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_cpu.log",
+      "status": "added",
+      "lines": 56,
+      "bytes": 3300,
+      "sha256": "330432f4969ed4d1450202af42ecc0c787e1c01163f59d4c6c0e3c979c50d5fe",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_cpu.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_cpu.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_folded_960.log",
+      "status": "added",
+      "lines": 56,
+      "bytes": 3308,
+      "sha256": "65619b6e49f1a5078a200b5e06cb39ec8ade34282f453e72943f4fd9bbb8102e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_folded_960.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_folded_960.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open.log",
+      "status": "added",
+      "lines": 51,
+      "bytes": 2933,
+      "sha256": "9a8b1317cabf7bbd9ad2f8f82a34c6fa5ddc0a9a6d9e9226886fa2f26815435f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open_960.log",
+      "status": "added",
+      "lines": 56,
+      "bytes": 3300,
+      "sha256": "e9f515fb53934a6c02bc537d4693293f6c9755910bf82eb8d2582baef891d1c5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open_960.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_open_960.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_side_960.log",
+      "status": "added",
+      "lines": 56,
+      "bytes": 3300,
+      "sha256": "c6d4c307749b0bf8c939f7dc0400d53c999c6e9b90d7ccdd6c4f40e53227214c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_side_960.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_blender_side_960.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_depth_pass.log",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_depth_pass.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_depth_pass.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_qwen_official.log",
+      "status": "added",
+      "lines": 26,
+      "bytes": 1978,
+      "sha256": "291bc274416e12df873cb8ab269b86e5019c11488e27a53ddfefa50ea2af34ba",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_qwen_official.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_qwen_official.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu.log",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1867,
+      "sha256": "99189f67b876574456702bcba87b01eb97a5381c42ad8fe03732713468647a02",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu_v2.log",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1568,
+      "sha256": "cb2cc0994a2898495eb2476d8c9d56a1515680753d39bb98258f6e0e04053c5f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu_v2.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_cpu_v2.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_depth.log",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1456,
+      "sha256": "005799afb84e930aa5c88bbeae96b2575b3448b5a81d76e0d6f101e1e8f33b91",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_depth.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_depth.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded.log",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1577,
+      "sha256": "97311de9b84d69812f4765df3f758ec0ae8083a60e68db45dff44dbcef00f4ac",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded_side.run.log",
+      "status": "added",
+      "lines": 1,
+      "bytes": 10,
+      "sha256": "4ddc0308e12a07a1b1f05015e4ebb776e0b9c121e7dcdcee6304f32f92a80b52",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded_side.run.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_folded_side.run.log"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_side.log",
+      "status": "added",
+      "lines": 12,
+      "bytes": 1671,
+      "sha256": "05057f9d5ebe0b92174e246e1a88d39a5cce45afc6e94d382be163670dee6af3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_side.log",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/experiments/EXPERIMENT-04/e4a_geometry_lock/qa_sd15_side.log"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 5978,
+      "sha256": "79db73ffd74263cdc4824a7a4bcea0638a80f1128d74c3f1d448d8cfdb5d6c3e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/05c5db20645433fa3e6ab109d0b3e013f3d87093/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/05c5db20645433fa3e6ab109d0b3e013f3d87093/state/current.json"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-07/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-07/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-07/L3.json"
+  },
+  "report_sha256": {
+    "L1": "e93195d1d416e6bfa2d1fdaa9b7fd33df821c5c0646c06526a282eaae1645851",
+    "L2": "899118b70fb1546f37b7a97b69560afbc43a931ffa281dbf44023bc1e951ec7d",
+    "L3": "e582f3c75abd7ae191e5f582bdd011b51c418978a2c8468a6b9dff0f8ea360cd"
+  }
+}
