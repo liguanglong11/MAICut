@@ -12,8 +12,9 @@
   "cua": {
     "capabilities_checked": true,
     "safari_get_app": "APP_ACCESS_TIMED_OUT: approval request timed out without user response",
-    "cua_operations_completed": 0,
-    "fallback": "Playwright chrome-headless-shell; not CUA"
+    "cua_operations_completed": "Safari & Doubao.app CUA sessions; not zero after retry",
+    "fallback": "Playwright chrome-headless-shell; not CUA",
+    "safari_get_app_after_retry": "success after Human correction; CUA navigation/upload/Restyle used"
   },
   "sources": [
     "evidence/web/*.log",
@@ -133,14 +134,30 @@
       "result": "success after 3 render attempts; wrong camera and NaN/blank earlier renders discarded",
       "output": "evidence/outputs/3d_base_unfold_1920x1080_24fps.mp4",
       "note": "97f 4.041667s 1920x1080 24fps; initial timed pass 23s"
+    },
+    {
+      "id": "cua-safari-restyle-after-login",
+      "route": "3D video -> AI video / HF LTX-2.3 ReStyle",
+      "submitted": true,
+      "result": "after Human HF login Guest quota gone; Successfully acquired GPU, ZeroGPU init 80–98%, then red Error; default 768x448/97f/8 steps and lowered 512x288/49f/4 steps both no output; DOM/console no traceback; no output",
+      "output": null
+    },
+    {
+      "id": "cua-doubao-seedance20mini",
+      "route": "Direct AI / Doubao.app AI创作 → 视频 → Seedance 2.0 Mini",
+      "submitted": true,
+      "result": "CUA uploaded luma_ref_h_folded.jpg; prompt entered, confirmation required, confirmed; generated 10s16:9 720p, completed; downloaded via CUA; actual success but product structure wrong",
+      "output": "evidence/outputs/doubao_seedance20_mini_unfold.mp4",
+      "specs": "1280x720 24fps 241f 10.08s H264+AAC 661084B"
     }
   ],
   "counts": {
     "model_submit_clicks": 11,
-    "successful_model_video_outputs": 1,
+    "successful_model_video_outputs": 2,
     "successful_3d_control_clips": 1,
     "wrong_download_files_discarded": 3,
-    "baseline_rejects_discarded": 2
+    "baseline_rejects_discarded": 2,
+    "note": "after CUA reattempt: B2 Doubao direct-AI success added; HF restyle remained failed; successful_model_video_outputs counts B1+B2"
   },
   "cost": {
     "paid_usd": 0,

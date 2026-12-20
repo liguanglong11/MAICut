@@ -19,11 +19,28 @@
     "direct_ai_ltx25": "deliverables/clips/02_direct_ai_LTX25_unfold.mp4",
     "3d_to_ai_image": "none (quota)",
     "3d_to_ai_video": "none (quota)",
-    "other": "none"
+    "other": "none",
+    "direct_ai_doubao_seedance20mini": "deliverables/clips/03_direct_ai_Doubao_Seedance20Mini_unfold.mp4",
+    "direct_ai_doubao_specs": {
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frames": 241,
+      "duration_s": 10.08,
+      "audio": "AAC",
+      "bytes": 661084
+    }
   },
-  "cua": "not completed: Safari access approval timed out; web actions by Playwright Chrome",
-  "formal_self_review": "UNRESOLVED (no independent blind/human listening; required 3D->AI routes not actually generated)",
+  "cua": "Available and used after Human retry/login: Safari CUA (upload+Restyle; after login got GPU but inference Error, no output) and Doubao.app CUA (Seedance 2.0 Mini success: 10.08s 1280x720). Earlier CUA 0 referred only to pre-retry timeout.",
+  "formal_self_review": "UNRESOLVED; CUA+Doubao direct-AI clip now exists but still no independent blind/human listening; 3D→AI restyle still no output",
   "provisional_round09_weighted": 2.65,
   "paid_usd": 0,
-  "notes": "See 01..04 reports and qa/attempt_ledger.json; failures retained, no fabricated clips"
+  "notes": "See 01..04 reports and qa/attempt_ledger.json; failures retained, no fabricated clips",
+  "doubao_cua_result": {
+    "status": "success_but_structure_drift",
+    "model": "Seedance 2.0 Mini",
+    "prompt_confirmed": true,
+    "download": "downloaded via Doubao UI then moved to evidence/outputs/doubao_seedance20_mini_unfold.mp4",
+    "quality": "better photographic light than LTX2.5; 4-link arms become V-braces, shade inner brown dotted, warm glow not preserved"
+  }
 }

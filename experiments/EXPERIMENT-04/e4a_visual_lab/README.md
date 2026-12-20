@@ -6,11 +6,15 @@
 
 > **ERRATUM，以 Round21-05 为准**：Round21-04 的 publication 虽然174/174 verified，但因根 `.gitignore *.mp4` 又静默漏掉主片和两个 clips。现已 force-add 三件 MP4、加 lab 内 `.gitignore` 例外、写 [qa/ERRATUM_ROUND21-04.md](qa/ERRATUM_ROUND21-04.md)，并建完整 **MAICut-20261221-05**。Round21-04 只保留历史，请以下载21-05为准。
 
+
+> **2026-12-21 02:49 CUA 更正/豆包补充**：Human 提醒后重试，**CUA 实际可用**；Safari 登录 HF 后 Restyle 取得 GPU 仍在推理阶段报“错误”（无输出）。CUA 在 **Doubao.app → AI创作→视频 → Seedance2.0Mini → 10s/720p** 成功生成并下载新片段：`deliverables/clips/03_direct_ai_Doubao_Seedance20Mini_unfold.mp4`（1280×720/24fps/241f/10.08s）。**四段臂仍未保住**；主片40.47s未重剪，此clip作为补充。详见 [05_CUA_DOUBAO_ADDENDUM.md](05_CUA_DOUBAO_ADDENDUM.md)。
+
 ## 先看成品
 
 - **[多技术路线实验片 · 40.47s · 1920×1080 · 30fps](deliverables/LUMA_E4A_VisualTechnologyLab_40s_1920x1080_30fps.mp4)**
   H.264 yuv420p/tv/bt709，AAC 48k stereo 192k，40.4667s / 1214帧，−20.1 LUFS，TP −9.2，6.2MB。内容包含：同一 3D 起点、3D baseline、**实际成功的直接 AI 片段（LTX 2.5）**、同起点/末帧对照、额度失败卡、其他路线未完成卡、价值结论。
 - [3D baseline 实际片段 · 4.04s](deliverables/clips/01_3D_baseline_unfold.mp4) — 1920×1080 24fps，97帧，Three.js；同一折叠态参考相机 → 展开 → 暖光。
+- [Direct AI · Doubao Seedance 2.0 Mini · 10.08s (CUA成功补充) · 1280×720](deliverables/clips/03_direct_ai_Doubao_Seedance20Mini_unfold.mp4)
 - [Direct AI LTX 2.5 实际片段 · 2.04s](deliverables/clips/02_direct_ai_LTX25_unfold.mp4) — 768×448 24fps，49帧，带AAC；Upsampler匿名免费队列生成。
 - [poster](deliverables/poster_visual_tech_lab.jpg) · [终版联系表](deliverables/contact_lab_final.jpg)
 - 输入：`evidence/inputs/luma_ref_h_folded.jpg`、`luma_ref_h_open.jpg`（同款 E4-A 3D LUMA，无标题/无 HUD）。

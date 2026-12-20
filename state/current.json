@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 20,
-  "as_of": "2026-12-21T02:12:00+08:00",
-  "updated_at": "2026-12-20T18:12:24.888Z",
+  "revision": 21,
+  "as_of": "2026-12-21T02:50:00+08:00",
+  "updated_at": "2026-12-20T18:49:58.319Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "E3三round review与E4 Round08 R-01仍pending；G-01…G-09/D-0 FAIL未变；CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。E4-A 主实验 Round21-02/03 已完成。2026-12-21 D-20261221-02 授权 E4-A Visual Technology Lab（Harness-only H1）：40.4667s lab片（1920×1080/30fps/1214f，−20.1 LUFS，decode0）与两条实际clip已完成：3D baseline 97f 4.04s 1920×1080 24fps；Upsampler LTX2.5 直接AI49f2.04s768×448（更摄影光但4段臂→2杆、铰链消失）。3D→AI图像/视频无输出：Upsampler每日free runs耗尽、HF LTX2.3 ReStyle ZeroGPU240s vs−120s、Qwen Image Edit360s vs−180s、Pollinations403；Movoa匿名clip已用但结果未取回；upscaler/parallax未完成不算成功。**CUA Safari审批超时，网页实际全部Playwright（非CUA）**。付费US$0；到final QA约24.5min；正式UNRESOLVED，8维草评2.65。**ERRATUM：Round21-04因root .gitignore *.mp4静默漏了主片和2个clip（174files verified但不含视频）；现已force-add三件MP4+lab内.gitignore例外+ERRATUM，并建完整Round21-05（以它为准），21-04仅历史。**",
+  "technical_state": "E3三round review/EX4 Round08 R-01仍pending；CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。E4-A主实验 Round21-05 完整（40.4667s lab film；3D baseline+Upsampler LTX2.5）。**CUA 重试更正**：Human指出CUA此前多次可用并登录HF+提示豆包App后，CUA实际成功操作Safari与Doubao.app（此前CUA=0仅指审批超时的那一段）。Safari HF Restyle：登录后Guest quota消失，重传3D视频/图/prompt，点击Restyle→“Successfully acquired a GPU”、ZeroGPU init80–98%→红错误；默认768×448/97f/8步和降低512×288/49f/4步均无输出；DOM/Console无traceback；3D→AI视频仍未成功。**Doubao.app AI创作→视频·Seedance 2.0 Mini·10s/16:9/720p·CUA成功生成**：上传luma_ref_h_folded+prompt+确认，约4分钟完成，下载到文件；1280×720/24fps/241f/10.08s/H264+AAC 661084B。新clip=deliverables/clips/03_direct_ai_Doubao_Seedance20Mini_unfold.mp4；更摄影但四段臂→V支杆、罩内棕底白点、暖光未保持→产品一致性仍差。主片40.47s未重剪。新增05_CUA_DOUBAO_ADDENDUM；付费$0（可能用用户豆包额度，未见数字）。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,14 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "以 MAICut-20261221-05 完整交付（含3个MP4）为准，等ChatGPT/Human审阅。下一轮优先geometry-constrained AI product motion；需Human协助登录免费额度；CUA需授权。不重渲/不发布/不改产品。E4 Round08 R-01/E3 reviews仍pending；CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。",
+  "next_action": "等 ChatGPT/Human 看新CUA+Doubao clip及补充报告。下一轮：3D深度/姿态/关键帧约束+可用免费GPU/登录；CUA已恢复（注意新app访问审批可能需Human点允许、Safari要前台激活）。不重剪/不发布/不改产品代码；仍不能称3D→AI已验证。",
   "last_change": {
-    "at": "2026-12-20T18:12:24.888Z",
+    "at": "2026-12-20T18:49:58.319Z",
     "by": "agent",
-    "source": "Post-publication asset audit found Visual Lab MP4s omitted by .gitignore again; force-added + exception + erratum r20; new complete Round21-05.",
+    "source": "Human CUA correction + HF login + Doubao availability; CUA Safari restyle retry failed after GPU init; Doubao Seedance 2.0 Mini actual10s720p success (structure drift).",
     "evidence_refs": [
-      "experiments/EXPERIMENT-04/e4a_visual_lab/qa/ERRATUM_ROUND21-04.md",
-      "experiments/EXPERIMENT-04/e4a_visual_lab/deliverables/checksums.sha256"
+      "experiments/EXPERIMENT-04/e4a_visual_lab/05_CUA_DOUBAO_ADDENDUM.md",
+      "experiments/EXPERIMENT-04/e4a_visual_lab/evidence/outputs/doubao_seedance20_mini_unfold_contact.jpg"
     ]
   },
   "next_node": "G1-M2"
