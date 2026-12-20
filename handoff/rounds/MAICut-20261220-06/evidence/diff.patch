@@ -1,0 +1,158 @@
+diff --git a/experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md b/experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md
+index e5cb0ec..95c9f4b 100644
+--- a/experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md
++++ b/experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md
+@@ -1,5 +1,7 @@
+ # 01 — 平台研究（抖音 / 小红书）
+ 
++> **Round06 补充**：2026-12-20晚第二轮XHS尝试（新笔记直接/搜索引擎入口/文本代理）仍全部失败，详见 `research/xhs_access_log_round2.md`。XHS_BLOCKED 未变。
++
+ ## 1. 本轮回答的核心问题
+ 
+ - 两个平台有哪些真实内容、各自呈现什么叙事/用户任务？
+diff --git a/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md b/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md
+index 6384eec..cf559ad 100644
+--- a/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md
++++ b/experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md
+@@ -1,5 +1,7 @@
+ # 09 — 失败与学习（EXPERIMENT-03，诚实记录）
+ 
++> **Round06 补充**：第二轮XHS尝试（新链接/搜索引擎/文本代理）仍失败；记录在 `research/xhs_access_log_round2.md`。失败条件**持续存在**（Round04起）；不再重复盲试同一路径。需要Human提供可访问链接或授权环境。
++
+ > **Round05 追加失败/纠正**：Round04 的“同赛道视频=0”过早；后来检查页面正常加载的 `aweme/related` XHR 发现5支同赛道/相邻视频并看了。已补写 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 并修订首选。该过程错误（没想到看XHR）本身也应记住：**“搜不到/登录墙”不等于“平台没有”**；先穷尽公开页面自身的数据路径。XHS仍 BLOCKED。
+ 
+ ## 1. 从 EXP-02 / REVIEW-01 继承的教训（本轮逐一对照）
+diff --git a/experiments/EXPERIMENT-03/research/evidence_manifest.csv b/experiments/EXPERIMENT-03/research/evidence_manifest.csv
+index 5cb49aa..fb157ec 100644
+--- a/experiments/EXPERIMENT-03/research/evidence_manifest.csv
++++ b/experiments/EXPERIMENT-03/research/evidence_manifest.csv
+@@ -1,7 +1,7 @@
+ path,kind,bytes,sha256,in_git
+ .gitignore,tool,129,c0dd60fdc64eba9d658ebf0142b299478cd3ef8d77a512b0e74790e51582edaf,yes
+ 00_EXPERIMENT_SUMMARY.md,report,10825,f32209d08f2cd854a33d1ba34b97c4aa5ccf82d912739f0cd493048cadeb18c8,yes
+-01_PLATFORM_RESEARCH.md,report,7551,ac5c7e23ff991812947902ad354526f7d767b6684974c45a88885cb302e59e1d,yes
++01_PLATFORM_RESEARCH.md,report,7744,9923c4b455fd469d6ec1baf22dfa7f76aaa19e9de1b1b786b03eaec87e869c9b,yes
+ 02_BENCHMARK_EVIDENCE.md,report,10557,a2ac1c6c808475f51691dc9d26de8923dcf0aa7f22961ecd926417b45f27083a,yes
+ 03_USER_AND_CONTENT_ANALYSIS.md,report,13095,d69638249f5a5abc9a4e861a2fd9e7957ff302e4c3d04a6b9701076de44ec1b4,yes
+ 04_CREATIVE_DIRECTIONS.md,report,10706,18a8e5f62b676a5171a6a4a4b9a59ffc26ad79400c6b0e560665fee460d86fc0,yes
+@@ -9,7 +9,7 @@ path,kind,bytes,sha256,in_git
+ 06_SCRIPT_AND_STORYBOARD.md,report,8758,0b10c2cc106370d3be791468de96d3d6431350d0c7040ade524b4910dfb9ed7b,yes
+ 07_VALIDATION_PLAN.md,report,7066,01d104052108a32cfa9019fc2122e88d42d3ddca6d5c5f80888750649b2b066b,yes
+ 08_MAICUT_CAPABILITY_ASSESSMENT.md,report,7242,e6ccb234124bb1e20ac8f92cac2f89a67dd7a4c3e0ceec1b98681fde18a6a3a2,yes
+-09_FAILURES_AND_LEARNINGS.md,report,8281,59467c48728bb5c90a09f78af042d7eddf9a296131cea00139ad8c8bcc63baa8,yes
++09_FAILURES_AND_LEARNINGS.md,report,8555,e2bd4e67e3a710672073223e6bb44f268ee30772378be63435b8070472535422,yes
+ 10_SUPPLEMENT_SAME_NICHE_DOUYIN.md,report,10888,c7c36ae214a386a8eddf0260e4925d3b285092f03412efc65c67fb0c3c8e05b8,yes
+ 11_SELECTED_CONCEPT_REVISION.md,report,9008,1a8d7fd78f1aedc4c8cfc78c489c24ddff5946ecbc40d34e2681e6983c1809fc,yes
+ research/README.md,doc,3091,7cfe3f59c94f278e644f18b9154c45fba639d636c7f438675e8261d2422a4992,yes
+@@ -129,4 +129,5 @@ research/videos/douyin_7706091306736536842.mp4,local_media,34871236,76358a3a73e5
+ research/videos/douyin_7707414406179622331.mp4,local_media,10089447,1dc34efe279b5fa0202187530f911f383cef3d249a06417612b2bf24faf64825,no (local-only)
+ research/videos/douyin_7708778461191883170.mp4,local_media,8181157,58f2d525ab51d0c3e36892ddeec2849e7a426a146b82c34d9cf9ea31013294d8,no (local-only)
+ research/videos/douyin_7714342078620439616.mp4,local_media,3393307,6dc5ac40bcfbed4b7c92ce85a601a6733617b1af3f6873108111ce23d4f895fc,no (local-only)
+-research/xhs_leads_not_samples.md,doc,4828,0d5d8d81907413983578acd4f642218c94154ba6aa9eace201c029efbef0261c,yes
++research/xhs_access_log_round2.md,doc,3249,14a358aaa6e45b58e5f5a568297d25f32c7241d17851431649a721ae4fafc9e3,yes
++research/xhs_leads_not_samples.md,doc,5919,258129af06d9402d45e9e2e73e710431340c8f2064659ae1e79d508b5bbde647,yes
+diff --git a/experiments/EXPERIMENT-03/research/xhs_access_log_round2.md b/experiments/EXPERIMENT-03/research/xhs_access_log_round2.md
+new file mode 100644
+index 0000000..f3c8656
+--- /dev/null
++++ b/experiments/EXPERIMENT-03/research/xhs_access_log_round2.md
+@@ -0,0 +1,31 @@
++# XHS 第二轮访问尝试记录（Round06，2026-12-20 晚）
++
++> 结论仍是 **XHS_BLOCKED：0条可读笔记、0条视频、0条评论、0个平台数据**。
++> 本轮没有绕过登录/验证，也没有把搜索摘要改成样本。之前5条尝试（Round04）在 `xhs_leads_not_samples.md` 和 `01_PLATFORM_RESEARCH.md`。
++
++## 尝试列表（全部无成功样本）
++
++| # | 路径 | 结果 | 是否可作证据？ |
++|---:|---|---|---|
++| 1 | 新的具体笔记 `https://www.xiaohongshu.com/discovery/item/6a1d23a00000000007010861`（web_search摘要标题「万宁桨板🏄🏻‍♀️」）直接 HTTP | HTTP 200 但跳到 `/404?...error_code=300031&error_msg=当前笔记暂时无法浏览`；无正文 | 否；只是搜索线索 |
++| 2 | Google/Bing 结果入口：`site:xiaohongshu.com 万宁 桨板` 用无头 Chrome | **Bing**：34,400,000 条但不相关（显示知乎/可画等）；没有可用的 XHS 结果链接；**Google**：`google.com/sorry`（异常流量验证）；**Baidu**：安全验证码 | 否；搜索入口也没得到可读笔记 |
++| 3 | `https://r.jina.ai/http://www.xiaohongshu.com/discovery/item/6a1d23…` 文本代理 | curl 45s 连接超时，无内容 | 否 |
++| 4 | `web_search` 新查询（xhslink.com / 官方分享） | 未发现 xhslink 短链；只得到更多小红书搜索摘要 | 否；仅线索 |
++
++## 新出现但只能当“线索”的 XHS 片段
++
++来自 2026-12-20 `web_search` 摘要；**无作者身份/日期/互动数据，未看正文/图/视频**；不可引用为用户事实，只能生成待核实问题。
++
++- `6a1d23a00000000007010861`《万宁桨板🏄🏻‍♀️》摘要中的自述：教练“不会说天气一定好，拍照一定出片”，会提醒雨天体验差一点；教练是本地海南人，途中讲生态保护，不会强买强卖。
++- `6a6624e200000000110075f9`《万宁桨板》摘要：“桨板小哥的自来水@桨板小哥 万宁好多玩桨板的…”
++- `69e0ed59000000002102f7fd`《浆板真的好玩，下次还去》摘要：说某家物美价廉、教练负责，“老公不幸落水，教练毫不犹豫一个猛子扎进去营救…”。
++- `65cef797000000000b01449c`《2024一路向南》摘要：与娃学冲浪、潜水、桨板、冲浪、万宁旅游攻略（家庭行）。
++
++**以上可能是用户真实叙述，但本轮无法核实发布者、上下文、事实与平台数据；不能作为事实断言或样本。** 它们能提的只是**下一步要调查的问题**：XHS 用户是否更在意“教练坦诚不保证出片/安全/共同生态”等；需原帖和评论验证。
++
++## 第二次尝试为什么停止
++
++- 到这里所有**不绕过登录/验证**的公开路径（直接、搜索页、移动路径、搜索引擎、文本代理）都试过，失败原因分别是404/登录墙/反爬验证/网络超时；再重复不会获得新信息。
++- XHS 的访问需要 Human 提供：可公开访问的笔记链接 / 授权登录环境 / 已合法导出的样本数据。不能在未授权情况下绕过。
++- 本结论仅限制 XHS 样本与平台差异判断；不更改已有抖音证据和概念修订。
++- 后续动作：等待 Human/ ChatGPT。下一轮若无新访问条件，仍会 BLOCKED，不会生成假样本。
+diff --git a/experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md b/experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md
+index bb86aa5..b606b37 100644
+--- a/experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md
++++ b/experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md
+@@ -40,3 +40,16 @@
+ 
+ - 海南日报 2026-10-04 S02（https://res.hndaily.cn/file/news/20261003/cid_153_688209.html）：万宁大黑户外俱乐部采访称“八九成岛外客”“大多由小红书、抖音预约引流”。这是单店受访者说法+记者稿件，只能证明“商家声称这两个平台有预约线索”，不能推断平台机制/转化率。
+ - 中国日报 2026-09-24 转述“小红书兴趣游趋势报告”：体验型旅游搜索环比+48%等（二手，未取得原报告方法）。只能当宏观命题，不能当本轮统计。
++
++## 第二轮访问（Round06，2026-12-20 晚）仍全部失败
++
++详见 `xhs_access_log_round2.md`。新尝试：新笔记 `6a1d23a00000000007010861` 直接打开→404；Bing/Google/Baidu 搜索入口→不相关/验证码；r.jina.ai→超时；xhslink→未找到。**仍 0 个 XHS 可读样本。**
++
++新搜索摘要线索（只当问题，不是样本）：
++
++- `6a1d23a00000000007010861`《万宁桨板》摘要：教练不会说天气一定好/拍照一定出片，提醒雨天体验差，本地教练讲生态保护，不强买强卖。
++- `6a6624e200000000110075f9`《万宁桨板》摘要：提到“桨板小哥”和万宁桨板多。
++- `69e0ed59000000002102f7fd`《浆板真的好玩，下次还去》摘要：说某家物美价廉、教练负责，提到游客落水被教练救起。
++- `65cef797000000000b01449c`《2024一路向南》摘要：亲子冲浪/潜水/桨板、万宁旅游攻略。
++
++以上**未看原帖/图/视频/评论，无日期/数据**，不能当事实或样本；仅为下一轮需要验证的问题（教练坦诚、安全、生态、雨天体验等）。
+diff --git a/state/current.json b/state/current.json
+index 751a7b6..4ad3806 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 10,
+-  "as_of": "2026-12-20T19:57:41+08:00",
+-  "updated_at": "2026-12-20T11:57:45.235Z",
++  "revision": 11,
++  "as_of": "2026-12-20T20:05:56+08:00",
++  "updated_at": "2026-12-20T12:05:58.938Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-03 Round04后补充（Round05）：检查页面正常加载的 aweme/related XHR，找到并实际看 5 支同赛道/同目的地视频：桨板男孩 3 支陵水SUP（4,099/4,793/20,635赞，均15s横屏航拍玻璃海、同作者；藏/赞40–49%、转/赞129–147%），万宁海岛日记大洲岛（8,351赞；评论这是万宁?!/怎么去/下水点在哪），CC万宁海边骑马（59,962赞；评论太飒/替我自由）。实看评论显示 SUP/大洲岛主要问‘在哪/水冷吗/怎么去/消费’，骑马是身份/情绪。**此前Round04的“同赛道视频=0”已作废（XHR路径未穷尽）**；新增证据仍为高表现选择样、无低表现对照/无因果/无音频/XHS仍blocked。首选概念由D1改为 **D2v2《玻璃海评论区三问：在哪、水冷吗、怎么约》**（待验证，未拍）。仍未制作新视频/未改产品代码。",
++  "technical_state": "EXPERIMENT-03内容竞争力探索结果未变：Round05补入同赛道SUP3条+万宁相邻2条，首选修订D2v2；XHS仍 0 真实样本。2026-12-20晚第二轮XHS访问（新找到的具体笔记6a1d23a…直接打开→404；Bing/Google/Baidu搜索入口无结果或被验证；r.jina.ai超时；未找到xhslink）仍全部失败；无新增可读样本。XHS_BLOCKED从Round04起持续。新增的搜索片段只入线索表，不当样本。无新视频/无产品代码改动。",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,16 +78,14 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-04 与05补充的独立复审；需 Human 决定是否提供 XHS 可访问样本/登录环境、万宁真实商家/教练/参与者授权与当季事实后再进入制作或盲测。XHS_BLOCKED 未解、无真实素材→不制作/不发布；不启动产品开发；G1-T3/BATCH-T1仍未授权。",
++  "next_action": "XHS 可读样本/同赛道低表现对照/真实万宁商家授权素材仍必须由 Human 提供或授权（Round04起未变；第二轮公开路径已穷尽）。请 ChatGPT/Human 对 Round04/05/06 作独立复审；在 Human 提供可访问 XHS 样本与授权素材前不制作、不发布、不启动产品开发；G1-T3/BATCH-T1仍未授权。",
+   "last_change": {
+-    "at": "2026-12-20T11:57:45.235Z",
++    "at": "2026-12-20T12:05:58.938Z",
+     "by": "agent",
+-    "source": "Round05补充证据：页面 aweme/related XHR (2026-12-20) + 4支可视/评论阅读 + 同账号比较；修订首选D2v2。",
++    "source": "Round06 XHS access attempt 2 (2026-12-20 evening): direct new note/Google/Bing/Baidu/r.jina all failed; only new search-snippet leads. Same blocker persists.",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md",
+-      "experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md",
+-      "experiments/EXPERIMENT-03/research/sample_registry.csv",
+-      "experiments/EXPERIMENT-03/research/observation_notes/DV-09至13_同赛道五条.md"
++      "experiments/EXPERIMENT-03/research/xhs_access_log_round2.md",
++      "experiments/EXPERIMENT-03/research/xhs_leads_not_samples.md"
+     ]
+   },
+   "next_node": "G1-M2"

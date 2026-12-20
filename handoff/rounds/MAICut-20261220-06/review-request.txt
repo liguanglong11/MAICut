@@ -1,0 +1,5 @@
+请读 MAICut 的交接页并独立审查（MAICut-20261220-06）：
+https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md
+
+本轮固定 commit：7f3cc3a4758b6f67e97a898e05588eb1deb5b02e
+
