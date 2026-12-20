@@ -3,6 +3,9 @@
 **任务：让 LUMA 的产品视频摆脱程序化 3D 感？**
 **性质：Harness-only 视觉技术探索（H1）。不是 MAICut 产品原生能力，也不是产品集成。未发布、未改产品代码/main、未付费。**
 
+
+> **ERRATUM，以 Round21-05 为准**：Round21-04 的 publication 虽然174/174 verified，但因根 `.gitignore *.mp4` 又静默漏掉主片和两个 clips。现已 force-add 三件 MP4、加 lab 内 `.gitignore` 例外、写 [qa/ERRATUM_ROUND21-04.md](qa/ERRATUM_ROUND21-04.md)，并建完整 **MAICut-20261221-05**。Round21-04 只保留历史，请以下载21-05为准。
+
 ## 先看成品
 
 - **[多技术路线实验片 · 40.47s · 1920×1080 · 30fps](deliverables/LUMA_E4A_VisualTechnologyLab_40s_1920x1080_30fps.mp4)**
