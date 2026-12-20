@@ -1,0 +1,3 @@
+cc55629 fix(experiment): include Visual Lab videos with gitignore exception and erratum
+d1c0ed2 chore(workbench): record E4-A Visual Technology Lab publication
+df27bae feat(experiment): run E4-A visual technology lab and hide failed routes visibly
