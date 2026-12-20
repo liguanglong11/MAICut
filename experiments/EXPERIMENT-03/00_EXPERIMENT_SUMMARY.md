@@ -1,5 +1,7 @@
 # EXPERIMENT-03 — 内容竞争力探索｜实验总结
 
+> **Round05 补充（2026-12-20 晚）**：本文件写于 Round04 时。随后通过视频/图文页正常加载的 `aweme/related` XHR，发现并实际看了 5 支同赛道/同目的地视频（DV-09…13）——原文“同赛道视频=0”等已失效。首选概念也已由 D1 改为 D2v2。请以 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 与 [11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md) 为准；下文保留 Round04 原文作为过程历史。整体仍 XHS_BLOCKED / INCONCLUSIVE。
+
 - 项目：MAICut｜分支 `experiment-03-content-competitiveness-20261220`
 - 日期：2026-12-20（Asia/Shanghai）
 - 性质：**EXPERIMENT / 内容能力探索**。仅研究、分析、方案、脚本与分镜验证；**不修改 main、不修改产品代码、不付费、不发布、不重做完整视频**。
@@ -73,6 +75,8 @@
 8. [07_VALIDATION_PLAN.md](07_VALIDATION_PLAN.md)
 9. [08_MAICUT_CAPABILITY_ASSESSMENT.md](08_MAICUT_CAPABILITY_ASSESSMENT.md)
 10. [09_FAILURES_AND_LEARNINGS.md](09_FAILURES_AND_LEARNINGS.md)
+
+**Round05 补充（优先看）**：[10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md)、[11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)
 
 配套：`research/sample_registry.csv`、`research/douyin_16_recheck_20261220.csv`、`research/xhs_leads_not_samples.md`、`research/observation_notes/`、`research/raw/`（元数据/视频页文本）、`research/videos/`与`research/frames/`（本地媒体证据，版权原因不入git）。
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 9,
-  "as_of": "2026-12-20T19:48:00+08:00",
-  "updated_at": "2026-12-20T11:47:52.373Z",
+  "revision": 10,
+  "as_of": "2026-12-20T19:57:41+08:00",
+  "updated_at": "2026-12-20T11:57:45.235Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-03 内容竞争力探索（research only）已形成 10 份交付：4 支抖音视频全片下载+全时间线抽帧实际看（电子智人90s/艾丽88s/慧慧66.7s/宇宙常数210s），4 篇万宁/亲子抖音图文全图看，7/16 旧池重采（其余9限流）；读视频页默认真实评论、粉丝/获赞/标注。初步机制假设：不是统一快切/无口播/大字/CTA，而是具体问题/欲望+持续视觉化新命题+viewer task；#7转/赞139%，#8藏/赞20.1%；评论有自我补充/伦理担忧/要求声音等。**小红书全部访问路径404/登录墙，XHS_BLOCKED，0真实样本**；抖音搜索/话题列表需登录，同赛道视频为0；样本非随机，无低表现对照、无音频审听/ASR、未做盲测。整体 PARTIAL/INCONCLUSIVE，不能称内容竞争力已证明。未制作新视频、未改产品/ main。Human 已接受 EXP-02 处置；D-20261220-01…06 已追加（原审查历史保留）。选定概念《别急着站起来》仅为待验证文字方案。",
+  "technical_state": "EXPERIMENT-03 Round04后补充（Round05）：检查页面正常加载的 aweme/related XHR，找到并实际看 5 支同赛道/同目的地视频：桨板男孩 3 支陵水SUP（4,099/4,793/20,635赞，均15s横屏航拍玻璃海、同作者；藏/赞40–49%、转/赞129–147%），万宁海岛日记大洲岛（8,351赞；评论这是万宁?!/怎么去/下水点在哪），CC万宁海边骑马（59,962赞；评论太飒/替我自由）。实看评论显示 SUP/大洲岛主要问‘在哪/水冷吗/怎么去/消费’，骑马是身份/情绪。**此前Round04的“同赛道视频=0”已作废（XHR路径未穷尽）**；新增证据仍为高表现选择样、无低表现对照/无因果/无音频/XHS仍blocked。首选概念由D1改为 **D2v2《玻璃海评论区三问：在哪、水冷吗、怎么约》**（待验证，未拍）。仍未制作新视频/未改产品代码。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,16 +78,16 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-04（EXPERIMENT-03）独立复审；需 Human 决定是否提供 XHS 可访问样本/登录环境、同赛道抖音视频线索、真实商家授权素材与参与者授权后再进入下一轮。XHS_BLOCKED 未解、G0 真实素材未满足→不制作新视频/不发布；不启动产品代码开发；G1-T3/BATCH-T1 仍未授权。",
+  "next_action": "等待 ChatGPT/Human 对 MAICut-20261220-04 与05补充的独立复审；需 Human 决定是否提供 XHS 可访问样本/登录环境、万宁真实商家/教练/参与者授权与当季事实后再进入制作或盲测。XHS_BLOCKED 未解、无真实素材→不制作/不发布；不启动产品开发；G1-T3/BATCH-T1仍未授权。",
   "last_change": {
-    "at": "2026-12-20T11:47:52.373Z",
+    "at": "2026-12-20T11:57:45.235Z",
     "by": "agent",
-    "source": "Human 2026-12-20 EXPERIMENT-03 goal round 前置决定（已记D-20261220-01…06）+ 本轮实际公开样本研究（4 Douyin full videos / 4 same-topic notes / XHS blocked）。",
+    "source": "Round05补充证据：页面 aweme/related XHR (2026-12-20) + 4支可视/评论阅读 + 同账号比较；修订首选D2v2。",
     "evidence_refs": [
-      "experiments/EXPERIMENT-03/00_EXPERIMENT_SUMMARY.md",
-      "experiments/EXPERIMENT-03/02_BENCHMARK_EVIDENCE.md",
-      "experiments/EXPERIMENT-03/01_PLATFORM_RESEARCH.md",
-      "experiments/EXPERIMENT-03/09_FAILURES_AND_LEARNINGS.md"
+      "experiments/EXPERIMENT-03/10_SUPPLEMENT_SAME_NICHE_DOUYIN.md",
+      "experiments/EXPERIMENT-03/11_SELECTED_CONCEPT_REVISION.md",
+      "experiments/EXPERIMENT-03/research/sample_registry.csv",
+      "experiments/EXPERIMENT-03/research/observation_notes/DV-09至13_同赛道五条.md"
     ]
   },
   "next_node": "G1-M2"

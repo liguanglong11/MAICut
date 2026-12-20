@@ -1,5 +1,7 @@
 # 02 — 对标证据（EXPERIMENT-03）
 
+> **Round05 补充**：Round04 后已通过 `aweme/related` XHR 找到并实际看5支同赛道/同目的地视频（DV-09…13；其中3支同作者陵水SUP）。本文的“同赛道视频=0”“A级4支”是Round04时点；请以 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md) 与更新后的 `sample_registry.csv` 为准。原4支跨赛道样本/4篇图文仍有效。
+
 ## 1. 证据分级（先说清楚什么算证据）
 
 | 级别 | 定义 | 本轮对象 |

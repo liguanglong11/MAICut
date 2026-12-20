@@ -1,5 +1,7 @@
 # 04 — 独立创意方向（G3）
 
+> **Round05 补充**：新同赛道证据（陵水3支SUP+万宁大洲岛+万宁骑马）见 [10_SUPPLEMENT_SAME_NICHE_DOUYIN.md](10_SUPPLEMENT_SAME_NICHE_DOUYIN.md)。本轮首选已从 D1 修订为 D2v2（见 [11_SELECTED_CONCEPT_REVISION.md](11_SELECTED_CONCEPT_REVISION.md)）。D1 保留为备用/第二批候选。
+
 > 不是从“6个方向/6个卖点”模板里凑数；下方每个方向都从本轮具体观察或明确缺口出发，并写明它**为什么可能有用、哪里可能是错的、需要什么真实条件**。
 > **全部为待验证创作假设，不是已验证爆款模板。** 当前没有真实、授权万宁素材与商家确认；不得开拍。平台适配里“抖音”只因本轮有抖音样本；“小红书”的适配都是**低置信假设**（XHS_BLOCKED）。
 
