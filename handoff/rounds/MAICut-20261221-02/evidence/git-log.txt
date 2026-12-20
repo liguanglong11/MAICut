@@ -1,0 +1,4 @@
+135760a style(experiment): strip trailing space in E4-A README
+00f182e fix(experiment): include E4-A final video assets and erratum
+b6ed71f chore(workbench): record E4-A execution handoff publication
+d599190 feat(experiment): execute E4-A LUMA ad as Harness-only 3D production
