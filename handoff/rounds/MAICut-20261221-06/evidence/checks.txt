@@ -1,0 +1,1 @@
+Final 41.2667s film: ffprobe 1920×1080 30fps 1238f; yuv420p/tv/bt709; AAC48k; −20.0 LUFS/true peak −9.2; decode errors 0; blackdetect 0; reformat warnings 0. New clip 1280×720/24fps/241f/10.08s/905064B. Both Seedream PNGs 2048×1152. Deliverables checksums verified. README links 15 checked. Self-review UNRESOLVED; no blind/human.

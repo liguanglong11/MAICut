@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-06",
+  "project_id": "maicut",
+  "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+  "base_commit": "a9c29b40f5bab28b2768c4e5589f473742f6e34a",
+  "generated_at": "2026-12-20T19:57:00.125Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff a9c29b40f5bab28b2768c4e5589f473742f6e34a..98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "file": "handoff/rounds/MAICut-20261221-06/evidence/diff.patch",
+      "bytes": 155067,
+      "lines": 1678,
+      "sha256": "2373bca0879c440343f105bcc60a1096b462e6d02d95f9d46a0daa18474d8473"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261221-06/evidence/git-log.txt",
+      "bytes": 157,
+      "lines": 2,
+      "sha256": "e660fc686d0d43ccb182f5ce26d509e612422809105aab2ab0619558f4170419"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 178,
+      "lines": 5,
+      "sha256": "121aab0d1ee10f4f51cf67d9bb04378f8d50919150f639e470d45bbfcd7b1a59"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 8581,
+      "lines": 98,
+      "sha256": "adacd2d0c6fb479b04c8e28b32b0d886d683e51e9522f11f9a2cf0110e39d7be"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 4427,
+      "lines": 51,
+      "sha256": "3a78f178c65a2a9d6eeb1eb82734f7a8bb5b22e8fe1350613536af04ec2f7715"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 3723,
+      "lines": 41,
+      "sha256": "401d973a532e63057614ca1ce3b082881e989218d88bea11d96e7a3c76b067ff"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 4407,
+      "lines": 44,
+      "sha256": "ad288f7e255114ac4e4b463f2225f8190a19e8cb13eafd1fe34f34895d9fefa0"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/README.md",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/README.md",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 2681,
+      "lines": 34,
+      "sha256": "3edd428c4eef95de6606871463d69c28a56e0d047b99cb4781fa63e049e7f7e9"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 8500284,
+      "lines": 34190,
+      "sha256": "ced2a99bf7d4dc66e3e88a2d276074a0c652c279ebaf650d46b13cb5da925d13"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 854,
+      "lines": 8,
+      "sha256": "7e893e1e64a098e1bc17175313937345d39a72f0a20d7df8ece726cccf416c43"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1309223,
+      "lines": 5221,
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 972629,
+      "lines": 3760,
+      "sha256": "874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1991613,
+      "lines": 7299,
+      "sha256": "391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 905064,
+      "lines": 3648,
+      "sha256": "7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1328813,
+      "lines": 4973,
+      "sha256": "155bfa22663477f565396a51c1e3755450fbbde74a42a3abf2584748688fdad3"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 26461,
+      "lines": 212,
+      "sha256": "57a79bcce2fad70f5d9485f9d7d8f967f57951d09b8198f5210d2536e6491834"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 201871,
+      "lines": 1321,
+      "sha256": "7b0ea5e9d7677193dfbed804cb7f81f30d75117fd9aab4ea983fcd07795cae4e"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1309223,
+      "lines": 5221,
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 810052,
+      "lines": 3132,
+      "sha256": "4d49fe9f2501414e04efdb842317c89087a79e57fe8bb1bf11d6195bf9f888ea"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 25185,
+      "lines": 126,
+      "sha256": "635bd6f6af7c8c755b18f969150f3cb5dc0209a2c8471a6e6d644586146131f8"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 26461,
+      "lines": 212,
+      "sha256": "57a79bcce2fad70f5d9485f9d7d8f967f57951d09b8198f5210d2536e6491834"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 279193,
+      "lines": 1044,
+      "sha256": "25c77ddafee47bd5b18725ea7d417394d84abca88010b763a972aa2fe7a98ccc"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 158106,
+      "lines": 701,
+      "sha256": "b69f897fdb5a83890de3a8ad7fea58fb133ae3af2cf92abcda41758523aab588"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 342915,
+      "lines": 1307,
+      "sha256": "b1e79138c89f68d64f48ae7000440acd321410495f065373d8d16a8099adc8ee"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 836866,
+      "lines": 3157,
+      "sha256": "0e76c7b9123e44928f07c9440a4171225b972a30e57e152fbc7127248f146017"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 51692,
+      "lines": 223,
+      "sha256": "acd74893fc275066d950c698685d2f23ca5f0fc97c3eeb7b5c085c279dca52ac"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 926804,
+      "lines": 3762,
+      "sha256": "490b4b375ad2543231a6c64ea0e628c459a7b7dfd0cee49b81b45f576b0f3acb"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1328813,
+      "lines": 4973,
+      "sha256": "155bfa22663477f565396a51c1e3755450fbbde74a42a3abf2584748688fdad3"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 261337,
+      "lines": 984,
+      "sha256": "f31016239958fbf943a881416bcbaebeed0c310c4b00ac716ac9e1147b8b158a"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 402503,
+      "lines": 1636,
+      "sha256": "30eb826a8785f4dde77925a278965ad49af3b25bfe57eabe1d8c26a54c404f14"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 486670,
+      "lines": 1877,
+      "sha256": "b1fa8231f93b5974f197d834846715d93f29f1949e367564b163d761a98db7e9"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 516021,
+      "lines": 1995,
+      "sha256": "64b87d9f19adf75547c5bcd8ef70dcb41496777322f893263ed8c2bf1d8b976e"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 420362,
+      "lines": 1544,
+      "sha256": "32ee1318ddc8437bb53c780c9a02ac14297072cf866458770a28854c5232dd01"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 261337,
+      "lines": 984,
+      "sha256": "f31016239958fbf943a881416bcbaebeed0c310c4b00ac716ac9e1147b8b158a"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 905064,
+      "lines": 3648,
+      "sha256": "7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 7923244,
+      "lines": 84221,
+      "sha256": "1206c7facedaa33e141703e771444b9b4131b441d66684738aa15d0d27ed9b38"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 454,
+      "lines": 45,
+      "sha256": "5faa4d9e6cd329eba35078111f9b64fcbae2483762c51ca20ae1b32fc77d7402"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 33175,
+      "lines": 128,
+      "sha256": "8c5d6237f80d6faf5ed1275c0e8315bcefc68087531db0621c67d10b9d527cb7"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 36334,
+      "lines": 203,
+      "sha256": "5e3392668c1e273d66b2ac201ced073d6498d35986a00c084979ba0778b679f4"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 972629,
+      "lines": 3760,
+      "sha256": "874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1991613,
+      "lines": 7299,
+      "sha256": "391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 2845,
+      "lines": 66,
+      "sha256": "f05c8f60358bde13e6e56b43392a6843cf48f2dd0199b62fe0bfe8278e5c62d5"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 2395,
+      "lines": 61,
+      "sha256": "2f89b3dbc6c432c57d3fe576469e4f537914f39c02c13e8cb5e7e273b1715555"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 805634,
+      "lines": 1861,
+      "sha256": "3597450831cbb88bdcf70de7faf2f9f2adfe5485e7e6b2a3f9839ccaa26921d7"
+    },
+    {
+      "id": "EV-045",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 831806,
+      "lines": 1916,
+      "sha256": "5cd59d56d64c5206dc6d250c3aac1fce4f344d14b0d58a051efa9f52bff2d151"
+    },
+    {
+      "id": "EV-046",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 881090,
+      "lines": 2138,
+      "sha256": "78f5038406a6776e8688556bb3610798793732fa6fbe9f7ccf65ce3c804f86d3"
+    },
+    {
+      "id": "EV-047",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 827326,
+      "lines": 2239,
+      "sha256": "084c2f3caa751b32029182d101acecd1ca8d96f3fc8cbaa6ebe81ea309b990cd"
+    },
+    {
+      "id": "EV-048",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 822609,
+      "lines": 1922,
+      "sha256": "f83c565b565c43bf0ffbf48dfb65f976c9c8037ae7551120b3fa8ce30309f437"
+    },
+    {
+      "id": "EV-049",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 835384,
+      "lines": 1791,
+      "sha256": "03d3921c32cae561878f956cd5ac986658669d41bb7349891b5ccbec628a21be"
+    },
+    {
+      "id": "EV-050",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 946629,
+      "lines": 2315,
+      "sha256": "0fe12a7511b2f0aa66e3a684fca5ad5fa8b5da8be86face086c95d590c7b5387"
+    },
+    {
+      "id": "EV-051",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 919791,
+      "lines": 2164,
+      "sha256": "a72316c0a23c80537006568ac93c8dabaf9cfdd29402bc6d9c34c9495e1d45eb"
+    },
+    {
+      "id": "EV-052",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 85094,
+      "lines": 628,
+      "sha256": "736000bd5837b1a345c43047a6849572192f30599ff76d431923434ab400cb38"
+    },
+    {
+      "id": "EV-053",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 11719,
+      "lines": 157,
+      "sha256": "c0d32b53f10d93b4df3d75853f0f62f62a800153a1a59acb674838a1bb19cdd8"
+    },
+    {
+      "id": "EV-054",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 812,
+      "lines": 15,
+      "sha256": "bb1d8753965e93631b5d818262ee547f86f04883be2be88512d2e782c575609e"
+    },
+    {
+      "id": "EV-055",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 233749,
+      "lines": 930,
+      "sha256": "67a8076315248905b62b8cd3a32e15433f27cb5764a25854ee27cc48ed3aee21"
+    },
+    {
+      "id": "EV-056",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 261506,
+      "lines": 1063,
+      "sha256": "334a58f91ee27547c22bbe10ea82d87661821fd7276c41cf31fba02ba91033b8"
+    },
+    {
+      "id": "EV-057",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 224489,
+      "lines": 922,
+      "sha256": "429ce81529feac940731e4fdcea501cffd1279141beb99f7f6af0d2855e0ddf5"
+    },
+    {
+      "id": "EV-058",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1048379,
+      "lines": 4148,
+      "sha256": "3617ad45efe9e0d34388872dad3f1e1632c803477bde6dcd69c074c17a77a381"
+    },
+    {
+      "id": "EV-059",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 268210,
+      "lines": 1095,
+      "sha256": "0c08f876fa3a309725ed270e1e3846805d2ccea64ad90c092a8d20a53d036ded"
+    },
+    {
+      "id": "EV-060",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 247065,
+      "lines": 991,
+      "sha256": "963f60f627115e41a439a55e94c0b84b2228260d7c470aead9d90c02668f7df1"
+    },
+    {
+      "id": "EV-061",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 4093549,
+      "lines": 15930,
+      "sha256": "7be8e2a00c3bd10f5d91ba48f977d3568918975a7c6e3b2adf48b9680abce6f4"
+    },
+    {
+      "id": "EV-062",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 274321,
+      "lines": 1128,
+      "sha256": "bac4567831dc07881ef32ed16ddbb8b2be2c3ccf7aa4a2267b34cad6f0fe4b67"
+    },
+    {
+      "id": "EV-063",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 286581,
+      "lines": 1120,
+      "sha256": "05984b572baa7203c0a232bea464cdc280024aafb1a9cb933738d48d801f6c5b"
+    },
+    {
+      "id": "EV-064",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 240265,
+      "lines": 942,
+      "sha256": "09732b6d49532bc63422a3edc2f67a152c2dca362ea2bb34cf9c7939643be208"
+    },
+    {
+      "id": "EV-065",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 7170215,
+      "lines": 28252,
+      "sha256": "c7a00681e1e8fd656baabe8b32d56347b80cc178b47d662f4bbda2a14502694c"
+    },
+    {
+      "id": "EV-066",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1180,
+      "lines": 10,
+      "sha256": "ebadffe014b6b1137c9d65fdbcb422e86df7d6706b103bf85133b0b63f32908b"
+    },
+    {
+      "id": "EV-067",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 403,
+      "lines": 20,
+      "sha256": "264d9223b0a9526e2c267f1dc729d8ce4e3698d5a274787bfd0742c067fea97f"
+    },
+    {
+      "id": "EV-068",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 1385,
+      "lines": 26,
+      "sha256": "78d2c2904909be2dd0f9da18116b19b1ffc834e072cca1c9ca910d4679794e4d"
+    },
+    {
+      "id": "EV-069",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "EV-070",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 71504,
+      "lines": 457,
+      "sha256": "958cc25b4da406fbc67ce884d3220d9a127b215c531eaa8c34019fd937223683"
+    },
+    {
+      "id": "EV-071",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 201871,
+      "lines": 1321,
+      "sha256": "7b0ea5e9d7677193dfbed804cb7f81f30d75117fd9aab4ea983fcd07795cae4e"
+    },
+    {
+      "id": "EV-072",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 510,
+      "lines": 23,
+      "sha256": "06d863bc8c9463ea693b47595f6225f57f610096a4d54eda12e536cfc5e08382"
+    },
+    {
+      "id": "EV-073",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json",
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 6041,
+      "lines": 151,
+      "sha256": "6f7a67fa745a973e81f3fd00454ef51870d9c589a79bac5318c65fed7d8cdd2f"
+    },
+    {
+      "id": "EV-074",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+      "bytes": 5553,
+      "lines": 92,
+      "sha256": "b71f73f238376c1c31f285329f1befaed40acaf794443e5a2529b7f4b585561b"
+    },
+    {
+      "id": "EV-075",
+      "kind": "checks",
+      "title": "validation / tests / checks",
+      "file": "handoff/rounds/MAICut-20261221-06/evidence/checks.txt",
+      "bytes": 338,
+      "lines": 1,
+      "sha256": "fb7cf6bef263d33c346f56a7976716a1053016942c9dd14db41dfa21d4748b0a"
+    }
+  ]
+}

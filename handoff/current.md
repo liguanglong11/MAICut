@@ -1,18 +1,18 @@
 # Project Workbench — current handoff
 
-Latest round: **MAICut-20261221-05** → [handoff page](rounds/MAICut-20261221-05/handoff.md)
+Latest round: **MAICut-20261221-06** → [handoff page](rounds/MAICut-20261221-06/handoff.md)
 
-- Commit: `cc5562971cea140574a989c8403bb877c6510132`
-- Base: `e0e7123ac2a2ced7488b4bcb5c02a2b8e0b9cccc`
-- Generated: 2026-12-20T18:12:35.073Z
+- Commit: `98f7359428d100aacb6b5360aba92424ccf70a5b`
+- Base: `a9c29b40f5bab28b2768c4e5589f473742f6e34a`
+- Generated: 2026-12-20T19:57:00.125Z
 - Stable entry: https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md
 
 ## Message for ChatGPT
 
 ```text
-请读 MAICut 的交接页并独立审查（MAICut-20261221-05）：
+请读 MAICut 的交接页并独立审查（MAICut-20261221-06）：
 https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md
 
-本轮固定 commit：cc5562971cea140574a989c8403bb877c6510132
+本轮固定 commit：98f7359428d100aacb6b5360aba92424ccf70a5b
 ```
 

@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T19:57:00.125Z",
+  "round": "MAICut-20261221-06",
+  "slug": "MAICut-20261221-06",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "mode": "delivery",
+  "branch": "experiment-04-e4a-structural-realism-20261221",
+  "commit": "98f7359428d100aacb6b5360aba92424ccf70a5b",
+  "base": "a9c29b40f5bab28b2768c4e5589f473742f6e34a",
+  "question": "请审阅：①双关键帧 Seedream→Seedance 是否只是“最平衡候选”而不是结构通过？②把“上游重绘改关节”定为最大瓶颈、VACE/Seedance2.5因付费边界未跑、仅1次成功不可当稳定能力，这些判断是否成立？③41.27s片的卡片/结论/QA是否有过度声称？",
+  "declared_change_count": 72,
+  "cumulative_change_count": 72,
+  "files": [
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore",
+      "status": "added",
+      "lines": 5,
+      "bytes": 178,
+      "sha256": "121aab0d1ee10f4f51cf67d9bb04378f8d50919150f639e470d45bbfcd7b1a59",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/.gitignore"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md",
+      "status": "added",
+      "lines": 98,
+      "bytes": 8581,
+      "sha256": "adacd2d0c6fb479b04c8e28b32b0d886d683e51e9522f11f9a2cf0110e39d7be",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md",
+      "status": "added",
+      "lines": 51,
+      "bytes": 4427,
+      "sha256": "3a78f178c65a2a9d6eeb1eb82734f7a8bb5b22e8fe1350613536af04ec2f7715",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/02_EVALUATION_AND_LIMITS.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md",
+      "status": "added",
+      "lines": 41,
+      "bytes": 3723,
+      "sha256": "401d973a532e63057614ca1ce3b082881e989218d88bea11d96e7a3c76b067ff",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/03_EFFICIENCY_COST_LEDGER.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md",
+      "status": "added",
+      "lines": 44,
+      "bytes": 4407,
+      "sha256": "ad288f7e255114ac4e4b463f2225f8190a19e8cb13eafd1fe34f34895d9fefa0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/04_LEARNINGS_AND_NEXT.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/README.md",
+      "status": "added",
+      "lines": 34,
+      "bytes": 2681,
+      "sha256": "3edd428c4eef95de6606871463d69c28a56e0d047b99cb4781fa63e049e7f7e9",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/README.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
+      "status": "added",
+      "lines": 34190,
+      "bytes": 8500284,
+      "sha256": "ced2a99bf7d4dc66e3e88a2d276074a0c652c279ebaf650d46b13cb5da925d13",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256",
+      "status": "added",
+      "lines": 8,
+      "bytes": 854,
+      "sha256": "7e893e1e64a098e1bc17175313937345d39a72f0a20d7df8ece726cccf416c43",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/checksums.sha256"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4",
+      "status": "added",
+      "lines": 5221,
+      "bytes": 1309223,
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/01_3D_baseline_unfold_4s.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png",
+      "status": "added",
+      "lines": 3760,
+      "bytes": 972629,
+      "sha256": "874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/02_Seedream55_folded_redraw.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png",
+      "status": "added",
+      "lines": 7299,
+      "bytes": 1991613,
+      "sha256": "391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/03_Seedream55_open_redraw.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4",
+      "status": "added",
+      "lines": 3648,
+      "bytes": 905064,
+      "sha256": "7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/clips/04_Seedance20Mini_two_keyframes_unfold_10s.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png",
+      "status": "added",
+      "lines": 4973,
+      "bytes": 1328813,
+      "sha256": "155bfa22663477f565396a51c1e3755450fbbde74a42a3abf2584748688fdad3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedance2key_endpoints.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg",
+      "status": "added",
+      "lines": 212,
+      "bytes": 26461,
+      "sha256": "57a79bcce2fad70f5d9485f9d7d8f967f57951d09b8198f5210d2536e6491834",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/compare_seedream55_open_vs_3d.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg",
+      "status": "added",
+      "lines": 1321,
+      "bytes": 201871,
+      "sha256": "7b0ea5e9d7677193dfbed804cb7f81f30d75117fd9aab4ea983fcd07795cae4e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/contact_final.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4",
+      "status": "added",
+      "lines": 5221,
+      "bytes": 1309223,
+      "sha256": "e5330955492f05ab5919fc24d20033a0fa2a0ffe37be1f78ce68cba694453d41",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/3d_base_unfold_legacy.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png",
+      "status": "added",
+      "lines": 3132,
+      "bytes": 810052,
+      "sha256": "4d49fe9f2501414e04efdb842317c89087a79e57fe8bb1bf11d6195bf9f888ea",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/arm_detail_triptych.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg",
+      "status": "added",
+      "lines": 126,
+      "bytes": 25185,
+      "sha256": "635bd6f6af7c8c755b18f969150f3cb5dc0209a2c8471a6e6d644586146131f8",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_folded.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg",
+      "status": "added",
+      "lines": 212,
+      "bytes": 26461,
+      "sha256": "57a79bcce2fad70f5d9485f9d7d8f967f57951d09b8198f5210d2536e6491834",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/compare_3d_vs_seedream55_open.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png",
+      "status": "added",
+      "lines": 1044,
+      "bytes": 279193,
+      "sha256": "25c77ddafee47bd5b18725ea7d417394d84abca88010b763a972aa2fe7a98ccc",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_2key_end.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png",
+      "status": "added",
+      "lines": 701,
+      "bytes": 158106,
+      "sha256": "b69f897fdb5a83890de3a8ad7fea58fb133ae3af2cf92abcda41758523aab588",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_orig_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png",
+      "status": "added",
+      "lines": 1307,
+      "bytes": 342915,
+      "sha256": "b1e79138c89f68d64f48ae7000440acd321410495f065373d8d16a8099adc8ee",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/crop_seedream_open.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png",
+      "status": "added",
+      "lines": 3157,
+      "bytes": 836866,
+      "sha256": "0e76c7b9123e44928f07c9440a4171225b972a30e57e152fbc7127248f146017",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_5frame_story.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg",
+      "status": "added",
+      "lines": 223,
+      "bytes": 51692,
+      "sha256": "acd74893fc275066d950c698685d2f23ca5f0fc97c3eeb7b5c085c279dca52ac",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png",
+      "status": "added",
+      "lines": 3762,
+      "bytes": 926804,
+      "sha256": "490b4b375ad2543231a6c64ea0e628c459a7b7dfd0cee49b81b45f576b0f3acb",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_contact.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png",
+      "status": "added",
+      "lines": 4973,
+      "bytes": 1328813,
+      "sha256": "155bfa22663477f565396a51c1e3755450fbbde74a42a3abf2584748688fdad3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_endpoints_compare.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png",
+      "status": "added",
+      "lines": 984,
+      "bytes": 261337,
+      "sha256": "f31016239958fbf943a881416bcbaebeed0c310c4b00ac716ac9e1147b8b158a",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f0.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png",
+      "status": "added",
+      "lines": 1636,
+      "bytes": 402503,
+      "sha256": "30eb826a8785f4dde77925a278965ad49af3b25bfe57eabe1d8c26a54c404f14",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f120.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png",
+      "status": "added",
+      "lines": 1877,
+      "bytes": 486670,
+      "sha256": "b1fa8231f93b5974f197d834846715d93f29f1949e367564b163d761a98db7e9",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f180.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png",
+      "status": "added",
+      "lines": 1995,
+      "bytes": 516021,
+      "sha256": "64b87d9f19adf75547c5bcd8ef70dcb41496777322f893263ed8c2bf1d8b976e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f240.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png",
+      "status": "added",
+      "lines": 1544,
+      "bytes": 420362,
+      "sha256": "32ee1318ddc8437bb53c780c9a02ac14297072cf866458770a28854c5232dd01",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_f60.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png",
+      "status": "added",
+      "lines": 984,
+      "bytes": 261337,
+      "sha256": "f31016239958fbf943a881416bcbaebeed0c310c4b00ac716ac9e1147b8b158a",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_2key_first.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4",
+      "status": "added",
+      "lines": 3648,
+      "bytes": 905064,
+      "sha256": "7db9aba8afdfbf94acdc6cd070ce4dc8fcfdbc6cab4c353067bd74b2bee5c6fb",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/doubao_seedance20mini_2key_unfold.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav",
+      "status": "added",
+      "lines": 84221,
+      "bytes": 7923244,
+      "sha256": "1206c7facedaa33e141703e771444b9b4131b441d66684738aa15d0d27ed9b38",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_audio.wav"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json",
+      "status": "added",
+      "lines": 45,
+      "bytes": 454,
+      "sha256": "5faa4d9e6cd329eba35078111f9b64fcbae2483762c51ca20ae1b32fc77d7402",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/lab_timeline.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg",
+      "status": "added",
+      "lines": 128,
+      "bytes": 33175,
+      "sha256": "8c5d6237f80d6faf5ed1275c0e8315bcefc68087531db0621c67d10b9d527cb7",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_contact.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg",
+      "status": "added",
+      "lines": 203,
+      "bytes": 36334,
+      "sha256": "5e3392668c1e273d66b2ac201ced073d6498d35986a00c084979ba0778b679f4",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/legacy_doubao_frame6.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png",
+      "status": "added",
+      "lines": 3760,
+      "bytes": 972629,
+      "sha256": "874a1a74c86be9e28d44e56fbab71762aa5ecb5b2ee891170fac218997811d05",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_folded_redraw.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png",
+      "status": "added",
+      "lines": 7299,
+      "bytes": 1991613,
+      "sha256": "391aa21f164bd933762e632a61746d192ba24e9170e623a2ed376d26faf3e750",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/evidence/outputs/seedream55_open_redraw.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py",
+      "status": "added",
+      "lines": 66,
+      "bytes": 2845,
+      "sha256": "f05c8f60358bde13e6e56b43392a6843cf48f2dd0199b62fe0bfe8278e5c62d5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/assemble.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py",
+      "status": "added",
+      "lines": 61,
+      "bytes": 2395,
+      "sha256": "2f89b3dbc6c432c57d3fe576469e4f537914f39c02c13e8cb5e7e273b1715555",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/build_audio.py"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png",
+      "status": "added",
+      "lines": 1861,
+      "bytes": 805634,
+      "sha256": "3597450831cbb88bdcf70de7faf2f9f2adfe5485e7e6b2a3f9839ccaa26921d7",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_baseline.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png",
+      "status": "added",
+      "lines": 1916,
+      "bytes": 831806,
+      "sha256": "5cd59d56d64c5206dc6d250c3aac1fce4f344d14b0d58a051efa9f52bff2d151",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_end.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png",
+      "status": "added",
+      "lines": 2138,
+      "bytes": 881090,
+      "sha256": "78f5038406a6776e8688556bb3610798793732fa6fbe9f7ccf65ce3c804f86d3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_recap.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png",
+      "status": "added",
+      "lines": 2239,
+      "bytes": 827326,
+      "sha256": "084c2f3caa751b32029182d101acecd1ca8d96f3fc8cbaa6ebe81ea309b990cd",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_redraw.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png",
+      "status": "added",
+      "lines": 1922,
+      "bytes": 822609,
+      "sha256": "f83c565b565c43bf0ffbf48dfb65f976c9c8037ae7551120b3fa8ce30309f437",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_title.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png",
+      "status": "added",
+      "lines": 1791,
+      "bytes": 835384,
+      "sha256": "03d3921c32cae561878f956cd5ac986658669d41bb7349891b5ccbec628a21be",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_two_key.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png",
+      "status": "added",
+      "lines": 2315,
+      "bytes": 946629,
+      "sha256": "0fe12a7511b2f0aa66e3a684fca5ad5fa8b5da8be86face086c95d590c7b5387",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_verdict.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png",
+      "status": "added",
+      "lines": 2164,
+      "bytes": 919791,
+      "sha256": "a72316c0a23c80537006568ac93c8dabaf9cfdd29402bc6d9c34c9495e1d45eb",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/card_walls.png"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg",
+      "status": "added",
+      "lines": 628,
+      "bytes": 85094,
+      "sha256": "736000bd5837b1a345c43047a6849572192f30599ff76d431923434ab400cb38",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/cards_contact.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html",
+      "status": "added",
+      "lines": 157,
+      "bytes": 11719,
+      "sha256": "c0d32b53f10d93b4df3d75853f0f62f62a800153a1a59acb674838a1bb19cdd8",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/lab_cards.html"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs",
+      "status": "added",
+      "lines": 15,
+      "bytes": 812,
+      "sha256": "bb1d8753965e93631b5d818262ee547f86f04883be2be88512d2e782c575609e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/cards/render_cards.cjs"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4",
+      "status": "added",
+      "lines": 930,
+      "bytes": 233749,
+      "sha256": "67a8076315248905b62b8cd3a32e15433f27cb5764a25854ee27cc48ed3aee21",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/00_title.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4",
+      "status": "added",
+      "lines": 1063,
+      "bytes": 261506,
+      "sha256": "334a58f91ee27547c22bbe10ea82d87661821fd7276c41cf31fba02ba91033b8",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/01_recap.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4",
+      "status": "added",
+      "lines": 922,
+      "bytes": 224489,
+      "sha256": "429ce81529feac940731e4fdcea501cffd1279141beb99f7f6af0d2855e0ddf5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/02_baseline.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4",
+      "status": "added",
+      "lines": 4148,
+      "bytes": 1048379,
+      "sha256": "3617ad45efe9e0d34388872dad3f1e1632c803477bde6dcd69c074c17a77a381",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/03_3dclip.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4",
+      "status": "added",
+      "lines": 1095,
+      "bytes": 268210,
+      "sha256": "0c08f876fa3a309725ed270e1e3846805d2ccea64ad90c092a8d20a53d036ded",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/04_redraw.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4",
+      "status": "added",
+      "lines": 991,
+      "bytes": 247065,
+      "sha256": "963f60f627115e41a439a55e94c0b84b2228260d7c470aead9d90c02668f7df1",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/05_two_key.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4",
+      "status": "added",
+      "lines": 15930,
+      "bytes": 4093549,
+      "sha256": "7be8e2a00c3bd10f5d91ba48f977d3568918975a7c6e3b2adf48b9680abce6f4",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/06_2keyclip.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4",
+      "status": "added",
+      "lines": 1128,
+      "bytes": 274321,
+      "sha256": "bac4567831dc07881ef32ed16ddbb8b2be2c3ccf7aa4a2267b34cad6f0fe4b67",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/07_walls.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4",
+      "status": "added",
+      "lines": 1120,
+      "bytes": 286581,
+      "sha256": "05984b572baa7203c0a232bea464cdc280024aafb1a9cb933738d48d801f6c5b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/08_verdict.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4",
+      "status": "added",
+      "lines": 942,
+      "bytes": 240265,
+      "sha256": "09732b6d49532bc63422a3edc2f67a152c2dca362ea2bb34cf9c7939643be208",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/09_end.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4",
+      "status": "added",
+      "lines": 28252,
+      "bytes": 7170215,
+      "sha256": "c7a00681e1e8fd656baabe8b32d56347b80cc178b47d662f4bbda2a14502694c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/concat_video.mp4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt",
+      "status": "added",
+      "lines": 10,
+      "bytes": 1180,
+      "sha256": "ebadffe014b6b1137c9d65fdbcb422e86df7d6706b103bf85133b0b63f32908b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/production/segments/list.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json",
+      "status": "added",
+      "lines": 20,
+      "bytes": 403,
+      "sha256": "264d9223b0a9526e2c267f1dc729d8ce4e3698d5a274787bfd0742c067fea97f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/2key_show_probe.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt",
+      "status": "added",
+      "lines": 26,
+      "bytes": 1385,
+      "sha256": "78d2c2904909be2dd0f9da18116b19b1ffc834e072cca1c9ca910d4679794e4d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/blackdetect.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt",
+      "status": "added",
+      "lines": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/decode_errors.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt",
+      "status": "added",
+      "lines": 457,
+      "bytes": 71504,
+      "sha256": "958cc25b4da406fbc67ce884d3220d9a127b215c531eaa8c34019fd937223683",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/ebur128.txt"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg",
+      "status": "added",
+      "lines": 1321,
+      "bytes": 201871,
+      "sha256": "7b0ea5e9d7677193dfbed804cb7f81f30d75117fd9aab4ea983fcd07795cae4e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_contact.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json",
+      "status": "added",
+      "lines": 23,
+      "bytes": 510,
+      "sha256": "06d863bc8c9463ea693b47595f6225f57f610096a4d54eda12e536cfc5e08382",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/final_probe.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json",
+      "status": "added",
+      "lines": 151,
+      "bytes": 6041,
+      "sha256": "6f7a67fa745a973e81f3fd00454ef51870d9c589a79bac5318c65fed7d8cdd2f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 5553,
+      "sha256": "b71f73f238376c1c31f285329f1befaed40acaf794443e5a2529b7f4b585561b",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/98f7359428d100aacb6b5360aba92424ccf70a5b/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/98f7359428d100aacb6b5360aba92424ccf70a5b/state/current.json"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-06/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-06/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-06/L3.json"
+  },
+  "report_sha256": {
+    "L1": "e78689e99e5daaff664f764ab462bd192054b5257f20fed11f15e0d3224c8965",
+    "L2": "5c4abd58f3095808cb8a37a25a68fcfd1e1f70ef6686ac3a0a2ae30c44558a3f",
+    "L3": "30fb0f45b3b68f8eff6f54465c3db50c2d1c1f7b0a11662bfd84e37cb1e45363"
+  }
+}

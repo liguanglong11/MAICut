@@ -1,0 +1,2 @@
+98f7359 docs(experiment): trim trailing whitespace in round-2 report
+fe1d292 feat(experiment): E4-A structural-reality round with two-keyframe Seedance test
