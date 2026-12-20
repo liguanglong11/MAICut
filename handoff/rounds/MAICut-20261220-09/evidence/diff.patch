@@ -1,0 +1,1244 @@
+diff --git a/experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md b/experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md
+index ae2d567..1309b37 100644
+--- a/experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md
++++ b/experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md
+@@ -5,6 +5,8 @@
+ - 状态：**方案设计，尚未获得执行授权；未制作任何视频、未发布、未付费、未改 main/产品代码。**
+ - 权限：本轮仅研究、调查、设计、评估。本文档不构成 ChatGPT 审查通过或 Human 执行授权。
+ 
++> **F-01/F-02 修订 2026-12-20**：本文件是 Round08 后修订版。评分互斥判定见 [03](03_EVALUATION_RUBRIC.md) §3（权重不变）；产品/Harness执行边界见 [05](05_CAPABILITY_ATTRIBUTION.md) §0、§3 与 [07](07_EXECUTION_ORDER_AND_NEXT_AUTH.md) §0–2。结论：**当前产品不能产品原生完成任何 E4 完整场景（G-01…G-09）；D-0 FAIL，P0/P1/P2不启动**；原来的三阶段顺序保留但被产品能力缺口前置阻断。详见 [10_REVIEW_RESOLUTION_F01_F02.md](10_REVIEW_RESOLUTION_F01_F02.md)。
++
+ ## 0. 提案一句话
+ 
+ **用 5 个限定为“虚构练习”的跨场景短片任务，检验 MAICut 能否在可追溯、可重复、受约束的前提下，把创作目标变成成片，并由独立盲评判断质量；它检验“通用 AI 视频生产编排能力”，不检验单一模型或既有 SUP 模板。**
+diff --git a/experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md b/experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md
+index 3d817c2..57e7c7f 100644
+--- a/experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md
++++ b/experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md
+@@ -4,6 +4,8 @@
+ > **本轮只设计；任务书尚待 Human 授权执行。** 所有场景的通用评价见 [03_EVALUATION_RUBRIC.md](03_EVALUATION_RUBRIC.md)、能力归属见 [05_CAPABILITY_ATTRIBUTION.md](05_CAPABILITY_ATTRIBUTION.md)。
+ > 每个任务要求提交：成片、可编辑工作包（timeline/参数/素材/授权记录）、provenance日志、源/引用、盲评记录、成本/耗时、失败/重试。没有这些，即使画面好也不算完成。
+ 
++> **F-02 修订 2026-12-20**：下面五份仍是**任务目标规格**。执行时所有关键步骤必须由当前 MAICut 产品入口实际完成（或标产品缺口）；Harness 临时帮做的脚本/创意/素材/修图不计为产品能力，遇到产品不支持的步骤就 `GAP_UNSUPPORTED` 停。当前产品不能完成任何一份任务书（见 [05](05_CAPABILITY_ATTRIBUTION.md) §0、[inventory](research/maicut_product_capability_inventory_20261220.md)）。**本轮不授权实际执行**。
++
+ ## E4-A｜产品广告：《LUMA 露玛·折叠台灯》
+ 
+ **1. 测试目标**
+diff --git a/experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md b/experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md
+index 568f651..fb7eea2 100644
+--- a/experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md
++++ b/experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md
+@@ -104,15 +104,62 @@
+ **加权分** = 0.15D1 + 0.15D2 + 0.15D3 + 0.10D4 + 0.10D5 + 0.10D6 + 0.10D7 + 0.15D8（0–4）。
+ 权重是**事前选择的判断**，不是科学真理；P0标定后若要变，须在正式盲评前公开记录原因；不能看完成片后改权重。
+ 
+-## 3. 评分决策规则（示例；执行前锁定）
+-
+-- **Gate fail**：任何G1–G8 + 场景专属 gate失败 → 该场景 **FAIL**（即使加权分高），记录failed_gate/证据。
+-- **PASS**：Gate全过且加权分≥3.0，且无任何维<2，且盲评没触发“广告/AI不自然”红线（见下）。
+-- **PARTIAL**：Gate全过，加权2.5–2.99或一维2（但仍≥2）；可修1轮再评，不宣称通过。
+-- **FAIL（质量）**：加权<2.5或任一维≤1；或者故事理解/产品一致/科学事实等场景gate失败。
+-- **无法判断**：样本、授权、素材等问题使评价不足 → 不得自动补成PASS。
+-- 评分报告须同时报：每维原始分（每个评者）+ 中位/范围 + 加权分 +门禁；不得只报一个总分。
+-- 仲裁：2名评分者同维差≥2分→第三名重看；记录所有原始分/分歧/仲裁理由。
++## 3. 评分决策规则（F-01 修订版，2026-12-20；执行前锁定）
++
++**本节替代 Round08 稿中旧的第3节。权重不变（满分100；见上一节）。** 修订原因：旧稿的 PASS 与 PARTIAL 条件可同时成立（例如 W≥3.0 且一维=2），没有唯一判定；本版用一个**有先后顺序、互斥且穷尽**的决策树。
++
++### 3.1 判定输入
++
++- **Gate**：以下门禁是布尔判定；任一确定失败 = `gate=失败`。全部确定通过 = `gate=通过`。任一门禁或盲评红线尚无结论 = `gate=未决`。
++  包含：G1–G8、场景专属gate、03第4节的盲评红线（当作gate处理，不能靠加权分抵消）。
++- **D1…D8**：评价组用于判定的**最终维度分**，必须是 8 个各自属于 `{0,1,2,3,4}` 的整数。
++  - 共识规则（不改变锚点/权重）：独立评分后，如两名评分者同维差≤1且能达成统一整数，直接用；如差≥2→第三人独立评分，取三人中位数（整数）；如两人差1但无法统一→取**较低分**（保守）；任何维没有有效分→该维 `缺失`。所有这些过程与原始分/分歧都要保留。
++  - 不把0.5分、缺失、区间分数偷偷代入公式；未形成有效整数前就是“无法判断”。
++- **W** = 0.15D1+0.15D2+0.15D3+0.10D4+0.10D5+0.10D6+0.10D7+0.15D8，范围0–4。
++
++### 3.2 唯一判定树（自上而下，命中即停止）
++
++```text
++1. gate == 失败
++   → FAIL（gate 失败，不用加权分翻案；记录 failed_gate）
++2. 否则，若 gate != 通过（未决），或 D1…D8 任一缺失/非法（不是8个0–4整数），
++   或评分冲突尚未仲裁
++   → UNRESOLVED（无法判断；不得自动补 PASS/PARTIAL/FAIL）
++3. 否则（gate=通过，8维完整有效）：
++   3a. 任一 D_i ≤ 1          → FAIL（质量底线失败）
++   3b. W < 2.50              → FAIL（总分不够）
++   3c. 2.50 ≤ W < 3.00      → PARTIAL
++   3d. W ≥ 3.00              → PASS
++```
++
++**互斥/穷尽性**：1与2互斥（gate是三值）；2有缺失数据，3只处理完整数据；3a–3d的区间相连接不重叠，且3a优先于分数（所以高总分不能救`≤1`的维度）。对完整有效输入，恰好落入 FAIL/PARTIAL/PASS 一个分支；对不完整输入只能是 UNRESOLVED，不能伪装成质量档。
++**本版删除了**旧稿“PARTIAL…或一维=2但仍≥2”的分支：现在 D_i=2 且 W≥3.0/无其他维<2 按 3d 唯一为 PASS；D_i=2 且 W<3.0 按3c为 PARTIAL。**没有修改任何权重、锚点或门槛数值。**
++
++### 3.3 边界案例（全部已由脚本验证）
++
++以下均 `gate=通过`（除特别注明），详细机器输出见 `research/scoring_boundary_results.md`，可复跑脚本 `research/scoring_boundary_tests.py`：
++
++- `D=(3,3,3,3,3,3,3,3)`，W=3.00 → **PASS**（等号属于PASS）。
++- `D=(2,2,2,3,4,4,4,4)`，W=3.00，且所有维≥2 → **PASS**（旧稿会同时命中PASS/PARTIAL；新版唯一PASS）。
++- `D=(2,2,2,4,4,4,4,3)`，W=2.95 → **PARTIAL**。
++- `D=(2,2,2,2,2,2,4,4)`，W=2.50 → **PARTIAL**（等号属于PARTIAL）。
++- `D=(2,2,2,2,2,3,4,3)`，W=2.45 → **FAIL**（差0.05）。
++- `D=(2,2,2,2,2,2,2,2)`，W=2.00 → **FAIL**（虽所有维≥2，但W<2.50）。
++- `D=(0,3,4,4,4,4,4,4)`，W=3.25 → **FAIL**（维度≤1优先于总分）。
++- `D=(1,4,4,4,4,4,4,4)`，W=3.55 → **FAIL**（同上）。
++- `gate=失败`，D全4、W=4.00 → **FAIL**（gate优先）。
++- `gate=通过`，D8缺失或D只有3项 → **UNRESOLVED**（不能算PASS/PARTIAL/FAIL）。
++- `gate=未决`，D全4 → **UNRESOLVED**。
++
++**穷举结果**（gate=通过，完整整数分；5^8=390,625）：PASS=3,501；PARTIAL=2,820；FAIL=384,304；回退判定 overlap=0/gap=0；用独立谓词计数复核每个组合恰好命中一个结果。脚本若断言失败会以非0退出。
++**额外边界**：枚举时发现“只有3个D值”的输入曾被旧分类器当作有效→已修为长度≠8即UNRESOLVED；这是本轮修 F-01 的实测缺陷之一。
++
++### 3.4 输出与仲裁（不变）
++
++- 评分报告须同时报：每维原始分（每个评者）+ 中位/范围 + 加权分 + gate + 最终判定；不得只报一个总分。
++- 2名评分者同维差≥2→第三名重看；记录原始分/分歧/仲裁理由。仲裁未完成 → `UNRESOLVED`，不是 low score。
++- `PARTIAL` 是可修1轮再评的状态，**不得宣称通过**；是否修/何时停止按预注册与预算。
++- **不能改权重/门槛来使某条片通过**；任何修订必须在正式盲评前，写原因并保留旧版（pre-registration）。
+ 
+ ## 4. 盲评/用户验证方案（不是平台数据）
+ 
+diff --git a/experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md b/experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md
+index dd7b0c2..3f0a501 100644
+--- a/experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md
++++ b/experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md
+@@ -2,6 +2,8 @@
+ 
+ > 范围：桌面研究，**不采购、不调用付费API、不把此文档当工具实测结果**。价格/模型/条款会变化；所有数字是采集时公开页面的 list price 或转述，**必须在执行授权前按官方重新核对**。本轮的“推荐”是待测路线。来源索引见 `research/sources_20261220.md`；价格明细表 `research/tool_landscape_20261220.csv`。
+ 
++> **F-02 规范**：这里的工具研究由 Harness 完成、属于外部研究，**不是 MAICut 产品能力证据**。未来如要计产品能力，工具选择/调用必须由 MAICut 产品代码内的入口与流程实际执行并留 P 证据；Harness 不能代做后称产品通过（见05）。当前产品只有受限数字人 i2v（G-04/G-06）；P0 工具方向保留，但本轮不授权。
++
+ ## 1. 研究问题（不是罗列工具）
+ 
+ - 哪些能力必须由 MAICut 自己掌握：**目标/受众理解、创意与脚本、约束与一致性、工具路由、过程状态、质量裁定、权利/披露、反馈学习**。
+diff --git a/experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md b/experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md
+index 71cd22d..df95b6d 100644
+--- a/experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md
++++ b/experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md
+@@ -1,91 +1,173 @@
+-# 05 — MAICut 自身能力 vs 外部工具 / Harness 一次性协助：区分方法
++# 05 — MAICut 产品能力 vs 外部工具 / Harness 临时协助（F-02 修订版）
+ 
+-## 1. 基本定义
++> **F-02 修订 2026-12-20。** 本轮不修改产品代码；只更正“谁能计为 MAICut 能力”的判定规则与执行方案。
++> 事实基座（源码/文档行号）：[research/maicut_product_capability_inventory_20261220.md](research/maicut_product_capability_inventory_20261220.md)。
+ 
+-- **MAICut 能力**：由 MAICut 的定义/流程/系统实际拥有并复用的一项功能，**无需每次由会话里的 agent 临场想、临场手改**；在给定输入下有可重复的结果；有边界、成本、失败证据。
+-- **Harness 一次性协助**：本次会话的 agent 用通用工具完成了步骤，但没有在 MAICut 内形成可重跑的流程。它可证明“agent可以做一次”，不能证明“产品拥有”。
+-- **外部能力**：生成模型、TTS、音乐、视频理解、NLE/渲染等供应商提供的能力。可以采购/调用/组合，不能说“MAICut自研/自主掌握”除非我们真正自建并验证。
+-- **人工输入**：选角/文案最终决定/伦理判断/授权/发布审批等；要计耗时，不能藏在“自动化”里。
++## 0. F-02 修订结论（先读）
+ 
+-## 2. 证据级别（L0–L4；本轮设计不先给任何级别）
++**截至审计基线 `889e9c84…`（产品文档最后更新 2026-12-14），当前 MAICut 产品并不能独立完成 EXPERIMENT-04 的任何一个完整场景（E4-A–E）。**
+ 
+-| 级别 | 含义 | 最低证据 | 能对外怎么讲 |
+-|---|---|---|---|
+-| **L0 设想** | 只是方案/设想 | 设计文档；无执行证据 | 不能说“已具备” |
+-| **L1 单次演示** | 在人工/agent实时协助下成功一次 | 成片+完整来源/操作记录；可故意选的最佳例 | “一次演示，不是可重复能力” |
+-| **L2 同条件可重复** | 同brief另起一次/数次，没有临时手改关键路径，仍达到门槛 | ≥2次干净run（写清工具版本/费用）；失败也上报；无选择性汇报 | “在相同条件下可重复” |
+-| **L3 新输入泛化** | 对未见过的任务/约束仍能完成 | 至少多种未见任务；A/B消融；评分者未参与制作；错误边界 | “在限定任务域有泛化证据” |
+-| **L4 生产集成** | 作为系统/服务可靠运行 | 可观测、回滚、权限、SLA、成本、失败率、回归集；安全合规 | “具备生产部署资格” |
+-
+-**关键规则：**
+-- “L1的一次成功”不能升级为“可重复执行”；更不能用它证明“能力已验证”。
+-- 任何能力声明要带 **场景、条件、证据、边界、成本**。例如：“在 E4-A 产品广告、有虚构设定与授权字体、无人物出镜、成本≤$150 的条件下，L2 通过”；不能写“MAICut会做产品广告”。
+-- 若核心依赖某个外部视频模型的**单次幸运输出**，最多是那个模型+人工选样的展示；不是平台能力。
+-- 外部模型自己能力不是MAICut能力；MAICut能力在**“选择/约束/编排/评估/修复/学习”**。若此贡献无可分离证据，只报“集成系统结果”。
++- 它已实际具备的是：**给定文案/口播视频 → TTS/ASR、规则排镜、时间轴/字幕编辑、B-roll素材池匹配、合规扫描、渲染、技术QC、导出**等口播视频工具链（详见 inventory §2）。
++- 它**没有**的产品入口/能力：
++  - G-01 brief→受众/约束→创意与方案选择；
++  - G-02 自动研究/事实核查/来源台账；
++  - G-03 自动脚本/故事/分镜创作（现有 `createProject` 的输入是 `script: string`，不是 brief）；
++  - G-04 通用图像/视频生成、供应商路由/成本路由、素材获取（源码只有限的数字人底片 `src/ai/image-to-video.ts`）；
++  - G-05 产品/人物/场景跨镜一致性检查；
++  - G-06 工具候选横评/路由（现有 `scripts/model-bakeoff.ts` 只是≤8字卡文标签的小横评，不是产品能力）；
++  - G-07 内容质量/盲评/事实/一致性 gate 的产品化闭环（现有QC只是技术拼装；eval基准集0/20）；
++  - G-08 多场景任务/尝试/失败/成本/provenance/重复性统一闭环；
++  - G-09 生成式内容权利/披露/同意的产品化审计（只有部分 asset provenance + 口型 consent）。
++- **因此：当前如果按原 E4 任务书直接跑，就必须让 Harness 做创意/研究/脚本/素材生成等关键步骤。那样只能叫“Harness 协助的集成演示”，不能叫 MAICut 产品能力，不能通过 E4。**
++- 本轮设计的通过/未通过不是执行结果；**不授权 P0、P1、P2**，见 [07](07_EXECUTION_ORDER_AND_NEXT_AUTH.md)。
+ 
+-## 3. 本挑战的能力归属表（设计时）
++## 1. 定义（修订）
+ 
+-| 步骤 | 谁主要拥有 | 外部/临时成分 | MAICut应留下什么证据 |
+-|---|---|---|---|
+-| 读 brief/受众→可检验的创意 | MAICut | LLM可辅助；最终判断不能外包 | idea list、选定理由、约束冲突清单、被拒想法 |
+-| 研究发现/事实核查 | MAICut（流程） | web_search/模型可助；来源校验需人/规则 | claim ledger、来源URL/时间、未证实标记 |
+-| 脚本/台词/分镜 | MAICut | LLM草稿可 | 版本diff、人工改了什么、镜头目的/时长 |
+-| 素材生成 | 外部模型 | 模型/服务、提示词；是外部能力 | 生成工具/模型版本、seed/参数/成本/失败/许可 |
+-| 一致性维护 | **MAICut关键** | 外部模型可能原生参考图 | reference sheet、帧抽样一致性对比、修/未修记录 |
+-| 配音/音乐 | 外部+MAICut选择 | 生成/授权；声音克隆需同意 | provider、voice id、字符数/费用、人耳审听、A/试听 |
+-| 剪辑/转场/字幕/版式 | MAICut+外部NLE/库 | 终端工具执行 | timeline、NLE/脚本、字体许可、时间码 |
+-| 渲染/技术QA | 可外部/本地 | 工具 | ffprobe/loudness/blackdetect输出、错误及修复 |
+-| 内容/受众评价 | MAICut流程 + 独立盲评 | 人评/工具只是证据 | 评分表、原话、分歧、门槛判定 |
+-| 迭代/修复决策 | MAICut | 模型执行 | 问题→假设→修改→复查→是否复发 |
+-| 成本/耗时/日志 | **MAICut必须拥有** | 计费API | 时间线/cost ledger/模型失败重试 |
+-
+-## 4. 每次执行必须记录的 Attribution Ledger（字段）
+-
+-每个场景至少一条 `provenance.json`（或等效）并附原文：
++- **MAICut 产品能力（可计入）**：该步骤由 **当前产品代码/已部署产品入口**实际执行，有运行证据（entrypoint、run id、input/output hash、版本、日志、原始结果）；人工只可提供任务输入/授权/最终决定，Harness 只可当测试驱动/记录，不可代替产品产出中间成果。
++- **Harness 一次性协助（H 类，不可计入）**：会话 agent 用 shell/网页/LLM/外部工具做了某关键步骤，但该能力没有在 MAICut 产品里形成可执行流程。它只证明“agent可以协助做”，**不能计为 MAICut 产品能力，也不得升 L1–L4**。
++- **外部模型/工具能力（X 类）**：图像/视频/语音/LLM/视频理解/NLE/渲染/FFmpeg 等供应商或依赖工具的能力。产品可以调用/编排，不能宣称自研或拥有底层模型。
++- **人类（U 类）**：任务授权、选择/否决、真人表演/声音许可、独立评审、最终裁定。要记录，不得被写成自动化。
+ 
+-```json
+-{
+-  "round": "EXPERIMENT-04",
+-  "scene": "E4-A",
+-  "artifact_version": "v1",
+-  "steps": [
+-    {
+-      "seq": 1, "stage": "brief", "actor": "MAICut|harness_agent|external_service|human|local_tool",
+-      "who": "exact tool model+version / person role (not real name)",
+-      "input_ref": "...", "output_ref": "...", "decision": "...",
+-      "prompt_or_params_ref": "...", "license_or_consent_ref": "...",
+-      "seconds": 0, "usd": 0.0, "attempt": 1, "outcome": "accepted|rejected|failed",
+-      "manual_edit": "none|描述; who; before/after",
+-      "evidence": ["path/hash/URL"]
+-    }
+-  ],
+-  "repeat_runs": [{"run_id":"...", "same_brief":true, "manual_edits":0, "result":"pass/fail"}],
+-  "claim": {"level":"L0|L1|L2|L3|L4", "scope":"...", "limits":"..."}
+-}
+-```
++**判定引用优先级**：`产品实际执行的步骤 → 可计产品能力`；只有`Harness做`或`外部模型原生产出`的步骤 → 不能计产品所有。混合步骤只计产品实际负责的子部分（如“TTS流程由产品调用；声音合成是外部模型”），写清边界。
+ 
+-**判断“manual edit”**：任何人/agent 在生成后手动改画面/语音/文字/镜头也算人工介入（除非已被编码为重复规则并有测试）。对 L2，**关键路径不得在运行中实时手改**；可预先设置配置。
+-**重复性测试**：同一brief至少2次独立 run（可不同日期），记录每次结果和成本；不能只交最好的一次。报告全部run。
+-**新输入泛化**：P2若获批，应在主数据集之外增加1个未提前透露（held-out）的小任务；若只做原来5个，则不能称L3。
+-**消融/对照**：R0单模型直出 vs R1编排；同一提示内容/基础模型。甚至可做“去掉 MAICut 的 QA/修复步骤”对照，确认编排哪一段带来增量。不能只比“自己的精修 vs 对方的糙稿”。
++## 2. 证据等级（L0–L4只对产品原生证据；保留等级名称）
+ 
+-## 5. 防止“能力归属”被夸大的规则
++| 级别 | 含义（修订后） | 最低证据 |
++|---|---|---|
++| **L0 设想** | 方案/设想，未执行 | 设计文档；无执行证据；不可称已具备 |
++| **L1 产品原生单次** | **通过 MAICut产品入口**完成一次完整任务，未由Harness代做关键步骤 | 成片 + 产品run日志 + 入口/版本 + 所有步骤的P/H/X/U标注；可故意选最佳例但必须标明 |
++| **L2 同条件可重复** | 同brief另起≥2次产品原生干净run，无临场手改关键路径，仍达门槛 | 所有run（含失败）结果/成本；无选择性汇报 |
++| **L3 新输入泛化** | 对未见过任务/约束仍可完成 | 多种未见输入 + 对照/消融 + 独立评审 |
++| **L4 生产集成** | 成为可靠服务 | 可观测、回滚、权限、SLA、成本、失败率、回归集、安全合规 |
+ 
+-1. **不把工具能力写成MAICut自研**：生成模型、TTS、NLE都是外部；MAICut若没有自研就不能说“我们的模型”。
+-2. **不把提示工程/临场救火当产品能力**：若需要 agent 在每次运行时时改 prompt 才能成功→L1。
+-3. **不用一两次成功断言普遍性**：需要重复/新输入/失败样本；未满足即待验证。
+-4. **不在报告删掉失败/人工介入**：所有attempt与rejected输出记录。失败是学习资料，不可只交成功。
+-5. **评估与生产分离**：做片的人不能单独决定过不过；盲评程序/仲裁。
+-6. **Harness≠产品**：本轮的脚本/文档是“design deliverable”，不能变成“MAICut已拥有”；未改产品代码。
++- **H 类不是 L 级别**：`H1_HARNESS_INTEGRATION_DEMO` = Harness可用多种工具拼一次结果；要单列“非MAICut产品能力”。不得写“MAICut达到L1”只要关键步骤是Harness做的。
++- **产品调用外部 API 仍算产品步骤**（若该调用集成在产品代码/产品流程中并有运行证据）；**外部模型能力本身不计产品能力**，只计产品在该步骤的编排/约束/缓存/费用/重试责任。
++- “L1的一次成功”不能升L2；“L2”不能当L3/L4；仍需任务范围、条件、边界、成本。
++- 本轮设计本身是 **L0 / Harness design work**；没有给任何能力升到L1。
+ 
+-## 6. 本轮（设计）能力归属结论
++## 3. 执行责任矩阵（F-02）
+ 
+-- 本轮是 **L0（设计层面）**：没有任何实际视频/执行结果，不能声称 MAICut 已具备任何级别的成片能力。
+-- 我们提出的是**验证方法**：下一阶段用 5 场景 + 对照run+盲评+ledger，决定哪些能力能升 L1/L2；不预先给级别。
+-- **不继承旧成功**：过去EX-01/EX-02技术上产出过视频不等于本挑战能重复，更不能作为本轮证据；本轮重新选工具、重新测试。
+-- **历史失败要继承**：无证据/无授权/无真实素材时不能硬做；无内容QA/盲评不能宣成功；技术渲染成功不是能力；不重复失败的XHS路径等。
++### 3.1 当前事实：每关键步骤现在谁实际执行
+ 
+-## 7. “如果成功完成挑战，能证明 MAICut 具备什么”的判定口径（详见08）
+-
+-- 可说：**集成系统**（MAICut方案+外部模型+审核者）在**给定工具/预算/场景范围**下达到门槛，并列出由MAICut拥有/外部/人工各自的贡献。
+-- 不可说：MAICut 已“自主”/“通用”/“有爆款能力”/“可规模化生产”/“无需人工”；这些要后续L3/L4或真实数据。
++| 步骤 | 当前实际执行者 | 产品入口/源码证据（现状） | 现在可计入 MAICut? |
++|---|---|---|---|
++| 读brief/受众→创意/方案选择 | **Harness（H）** | 无产品入口；`createProject`只收`script` | **否（G-01）** |
++| 事实/网页研究/来源核验 | **Harness（H）** | 无产品研究流程 | **否（G-02）** |
++| 脚本/故事/分镜创作 | **Harness + 外部LLM（H+X）** | 无创意脚本入口；`planDocument`只是给定句子的规则排镜 | **否（G-03）** |
++| 按给定的口播/文案→TTS→规则排镜→document | **产品执行流程**；TTS模型是外部（X） | `POST /api/new-project` `src/server/http.ts:592` → `createProject` `src/pipeline/new-project.ts:93` | **仅可计“给定文案→配音/排镜”的产品子能力**，不能计brief理解/创意 |
++| 口播视频导入→ASR/断句→document | 产品流程；ASR外部 | `src/server/http.ts:380` | 可计该子流程 |
++| 选择/生成任意产品/人物/场景视觉素材 | **Harness + 外部模型（H+X）**；产品只有受限数字人底片 | `src/ai/image-to-video.ts:1-6,15-17`只服务口型/头像；无通用生成 | **否（G-04）** |
++| 跨镜产品/人物/场景一致性 | **Harness（H）** | 无产品identity检查 | **否（G-05）** |
++| 工具发现/候选横评/供应商路由 | **Harness（H）** | `scripts/model-bakeoff.ts`仅卡文横评；不是产品路由 | **否（G-06）** |
++| 声音/音乐/音效获得 | 产品调用部分外部TTS/素材库；音乐生成未作为产品能力 | `new-project` TTS；BGM库；无通用音乐生成产品能力 | 仅产品实际集成的部分；不能称自研 |
++| 剪辑/字幕/转场/版式/音频 | **产品** | `/api/doc/:id/...` ops `src/server/http.ts:662`; chat intents白名单 | 可计产品已实现子能力 |
++| 渲染/技术QC（帧/时长/音轨/SSIM） | **产品** | `/api/render` `src/server/http.ts:1579`; `src/render/qc.ts` | 可计“技术QC”，不是内容质量 |
++| 合规词/授权口型 consent/部分成本闸 | 产品部分实现；外部限制仍存在 | `src/compliance/gate.ts`；`docs/PROJECT.md` P10 | 可计已实现部分；不能当版权/事实全审 |
++| 内容/受众评价、6–8人盲评 | **人类独立评（U）**/Harness组织；不是产品 | 03 rubric属于待执行设计；`scripts/eval-video.ts`基准0/20 | **否（G-07）** |
++| 全流程provenance/失败/成本/重复门禁 | 设计/Harness；产品只有局部任务记录 | 产品有版本/asset provenance/费用闸，但无挑战所需统一ledger | **否（G-08）** |
++| 生成式权利/披露/出镜许可审计 | 部分产品字段 + **Harness/Human** | 只有部分consent；无全场景产品审计 | **否（G-09）** |
++
++**逐场景判定**（原任务书要求）：E4-A/B/C/D/E **当前均不能产品原生完整运行**；见 inventory §4。
++**当前若有人给出“已验证MAICut会做5场景”的说法：不成立；那是把Harness工作误记在产品头上。**
++
++### 3.2 目标/后续许可的责任矩阵（满足此表才可申请执行）
++
++| 阶段 | MAICut产品必须自己执行（P） | Harness可做（H，且不计能力） | 外部（X） | 人类（U） |
++|---|---|---|---|---|
++| 输入 | 接收任务brief、约束/授权字段；保存run | 以测试驱动身份调用产品入口、记录日志；不得重写成内部brief | — | 提交brief、预算/授权 |
++| 创意/研究/脚本 | 产品研究/策略/创意→脚本/分镜（若有工具，产品调用并记录） | 只能整理测试记录/做独立评审，**不得代写脚本或用LLM补创意** | LLM可被产品调用（X），但不计为MAICut自研 | 选择方向/可否决 |
++| 素材 | 产品发起外部生成/获取、控制一致性、记录许可 | **不得手工生成/挑选/替换素材后称产品完成**（若做，标H1，不计） | 图像/视频/TTS/音乐供应商 | 批准/许可/选角 |
++| 制作 | 产品剪辑/字幕/声音/渲染/技术QC | 运行测试、读日志、整理证据，不改产品产物 | 渲染引擎等 | — |
++| 质量/受众 | 产品内置可重复的质检规则；*内容评价由独立人评，不要求产品拥有* | 组织盲评（不计产品能力） | VLM等只作辅助建议 | 独立评分/仲裁/接受 |
++| 学习/记录 | 产品记录run/失败/成本/版本，可复跑 | 只能导出/分析，不能伪造通过 | — | 决定下一阶段 |
++
++- **允许的 Harness（驱动者）**：提交/传递人工批准的 brief、调用产品API/操作产品UI、配置参数、收集 raw response/日志/时间线、调度人类评审、编制报告。
++- **不允许的 Harness（伪产品）**：在运行时写创意/脚本/分镜/提示词来补产品空缺；生成/修改素材并塞回产品；用shell命令/旧脚本完成本应由产品做的流程步骤；给产品结果打“通过”却注明是Harness产出的素材；把 H1 结果写进L1–L4。
++- **产品缺口就是缺口**：遇到 G-01…G-09 任一步无产品入口/实现 → 记为 `GAP_UNSUPPORTED`，该场景**不通过且不开始付费生成**；不能用Harness补后称通过。必须走下一节的最小后续验证路径。
++
++## 4. 关键能力的执行证据（每项都要有）
++
++### 4.1 必需字段（在上一版ledger基础上增加）
++
++每个步骤记录：
++```json
++{
++  "seq": 1, "stage": "brief|research|script|asset|consistency|edit|voice|render|qa|...",
++  "executor": "product|external_service|human|harness",
++  "product_entrypoint": "/api/... or web UI only if product owned",
++  "product_build": "commit SHA/version",
++  "product_run_id": "job/run/doc/version id",
++  "input_refs": [{"path": "...", "sha256": "..."}],
++  "output_refs": [{"path": "...", "sha256": "..."}],
++  "prompt_or_params_ref": "...", "tool_model_version": "...",
++  "license_or_consent_ref": "...",
++  "seconds": 0, "usd": 0.0, "attempt": 1, "outcome": "accepted|rejected|failed",
++  "manual_edit": "none or who/what",
++  "evidence_class": "P|X|U|H",
++  "counts_as_product_capability": true,
++  "evidence_refs": ["path/hash/URL"]
++}
++```
++- `counts_as_product_capability=true` **only if** `executor=product` + `product_entrypoint` + `product_build` + `product_run_id` all present + output hash + a check that no H step supplied needed intermediate. Any `H` step key can set false.
++- 对于没有产品入口的步骤：`executor=harness`, `counts_as_product_capability=false`, `gap_id=G-xx`, `outcome=gaps`。
++
++### 4.2 每项关键能力的“必须证据”
++
++| 关键能力 | 至少需要的执行证据（产品原生才算） |
++|---|---|
++| brief理解/创意选择 | 产品brief入口、输入与版本、候选/拒绝理由、产品决策日志（当前无→G-01） |
++| 研究/事实 | 产品research入口、来源URL/日期、claim→source映射/产品校验（无→G-02） |
++| 脚本/分镜 | 产品script/shot-plan对象、版本、时间码、镜头目的（当前只有规则排镜，无创意→G-03） |
++| 素材生成/选择 | 产品调用供应商的request/job id、模型版本、prompt/params、输入参考、输出hash、费用、失败/重试、许可；**不能由Harness帮生成/选完后补记** |
++| 人物/产品一致性 | 产品参考sheet/一致性规则；逐镜抽帧对比结果+失败/修复记录 |
++| 声音/配音 | 产品调用TTS的文本/voice参数、字符数、费用、音轨文件hash、听评结果；如用外部模型另标X |
++| 剪辑/字幕/转场/渲染 | timeline/doc版本、ops、渲染job、ffprobe、QC原始输出、错误/重试 |
++| 技术/内容QA | 技术QC命令/输出；内容rubric的独立评分原话/分数/分歧；不得D1–D8由制作人自评 |
++| 成本/耗时/失败 | 全部run的实际计费、token/秒/张、人工时（含等待）、重试；不能用估计冒充实测 |
++| 重复/泛化 | 同brief≥2次产品原生 run；新brief held-out；失败都列出；见第6节 |
++| 权利/披露 | 每asset来源/许可/consent、AI/虚构标识；没有的标G-09，不做“默认合规” |
++
++### 4.3 判定规则
++
++1. 一个能力只有拥有 **至少一个P级步骤**，且该步骤产出被后续成片实际用到，才可有资格计产品能力。
++2. 若关键步骤必须H完成，整个 end-to-end **不能计为产品能力**；可报告为 **H1 Harness integration demo**（非L级）。
++3. 若 P + H 混合：报告每个P子能力（带证据+范围）；整体任务标“Harness-assisted, not product-native pass”。不得把整体写为L1+。
++4. 评估/盲评本来就该由独立人类做，不算产品能力缺口，记为U；不能用U替代产品制作步骤。
++5. 重复/泛化按第6节，任何声称>L1必须额外证据；本轮均未满足。
++
++## 5. 允许 Harness / Human / External 的边界（简版）
++
++- **Harness可以**：调用产品API/点产品UI，写入人工给定输入，整理/出示证据，组织独立评审，导出报告。
++- **Harness不可以**：生成/改写 creative/script/shot list以填补产品G-01/G-03；代替产品选模型/生成素材/改片；拿外部模型demo当产品；把一次 Harness 集成演示改叫 L1。
++- **外部模型可以**：按产品/获批流程生成图像/视频/语音/音乐/文字；其产物归X能力，不归MAICut自研。
++- **人类可以**：给brief、授权/预算、选择方向、独立盲评、最终接受；不得将自行手工做成片当产品能力。
++
++## 6. 可重复性与泛化（保留）
++
++- **L2**：同brief至少 2 次独立、无关键手改的产品原生 run，记录全部结果；失败不能隐藏。
++- **L3**：另给未见brief/held-out（不含之前的内容/答案）；至少多种未见输入；需要消融/对照。
++- **对照**：R0单模型直出 vs 产品编排；或相同基础模型下产品流程 vs Harness；公平，不能“产品精修对对方糙稿”。
++- 单纯“把同一批素材复制/抽几个seed/改文件名”不等于重复或泛化。
++- 本轮 design 无 repeat run，不能升L1以上。
++
++## 7. 防止能力归属被夸大（保留并强调）
++
++1. 生成模型/TTS/NLE是外部，不是MAICut自研。
++2. 临场提示工程/脚本救火 = H，不计。
++3. 一次成功≠可重复；无证据不升级。
++4. 全部失败/人工介入/旧版本保留。
++5. 制作与评审分离；盲评独立。
++6. **Harness≠产品**：本轮09份文档本身是Harness设计工作，不能计入产品能力。
++7. **产品缺口不得“用Harness绕过后宣称通过”**：找不到入口就标 GAP_UNSUPPORTED。
++
++## 8. 结论与最直接回答
++
++- **“在不让Harness代替产品执行下，如何用 E4 验证MAICut真实能力？”**
++  → 只有 **产品原生运行（P证据）** 的步骤才计；当前产品不具备 E4 的核心执行入口，因此当前无法进行任何 E4 场景的“产品原生完整验证”。
++  → 先用最小路径补 / 验证：见 [07_EXECUTION_ORDER_AND_NEXT_AUTH.md](07_EXECUTION_ORDER_AND_NEXT_AUTH.md) §1.2 的 **PN-0 / PV-1 / PV-2**；在缺口关闭前不批准 P0/P1/P2 执行。
++  → 现有产品能力可以另做**产品原生子链基线测试**（给定文案→配音→排镜→渲染），那只能证明该子链，不是 E4 通过；且本轮未授权/未执行。
++- **“如果现有产品能力不足？”** → 明确指出：G-01…G-09均存在；见 inventory §2–6、05 §3.1。**不改产品代码，不绕过，不预填L级。** 最小后续路径见07。
++
++## 9. 如果成功完成挑战，能证明什么（详见08）
++
++**只能**说“本集成系统在特定条件/限定场景下达到门槛并各自贡献清楚”；**不能**说“MAICut通用自主/商业效果/长期可靠”。在F-02修订后，只有产品原生 P证据才有资格用于“MAICut能力”的陈述；否则一律H1。
+diff --git a/experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md b/experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md
+index d90181f..85f3c49 100644
+--- a/experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md
++++ b/experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md
+@@ -3,6 +3,8 @@
+ > **本轮设计阶段实际花费：US$0。没有购买订阅、没有调用付费服务、没有下单。**
+ > 以下为“若获得授权后”的建议预算/时限；来源为2026-12-20公开价（Runway Dev官方聚合价页等），价格会变且未实测。**不预计任何销售/爆款回报**，只估直接生产投入。
+ 
++> **F-02（2026-12-20）**：当前 D-0 FAIL（产品缺 brief→创意/研究/通用素材/一致性QA等），**下列 P0/P1/P2 金额仍不授权**；不新增预算。PN-0若获准只能从原 P1≤$150 内≤$20；PV-1产品开发费用另立授权、不在原API预算。见 [07](07_EXECUTION_ORDER_AND_NEXT_AUTH.md) §4。
++
+ ## 1. 成本结构公式（以 API 公开价计）
+ 
+ ```
+diff --git a/experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md b/experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md
+index 9e75203..9ea18d3 100644
+--- a/experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md
++++ b/experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md
+@@ -1,69 +1,115 @@
+-# 07 — 推荐首轮执行顺序、下一阶段建议与授权边界
++# 07 — 推荐执行顺序、最小后续验证路径与授权边界（F-02 修订版）
+ 
+-> **本轮仅为设计/评估；以下没有自动启动。** 需要 ChatGPT 独立审查方案，再由 Human 决定是否授权正式执行。
+-> 授权建议拆成三段；**未获得下一阶段授权，不花钱、不生成、不接入付费API**。
++> **本文件 2026-12-20 按 F-02 重写。** 本轮仅修改设计文档，**不授权 P0、P1、P2 或任何实际执行**；不改产品代码/main。
++> **当前执行状态：BLOCKED BY PRODUCT CAPABILITY GAP（G-01…G-09）**。产品质量/能力基线见 [05](05_CAPABILITY_ATTRIBUTION.md) 与 [research/maicut_product_capability_inventory_20261220.md](research/maicut_product_capability_inventory_20261220.md)。
+ 
+-## 1. 首轮顺序（推荐）
++## 0. 先回答 F-02：不靠Harness代做，怎么验证 MAICut 自身能力？
+ 
+-| 顺序 | 阶段/场景 | 先回答什么 | 进入下一项的条件 | 预算上限建议 |
++**只有产品原生执行（P证据）才能计为 MAICut 能力。** 当前产品不能完成 E4 的五个完整任务；因此现在无法直接启动“验证MAICut跨场景能力”的付费执行。
++我们要按“**先补产品缺口、再做产品原生 pilot**”的路径，而不是让 Harness 写创意/脚本/生成素材后把结果算产品。验证规则：
++- 产品输入=任务 brief；产品输出=成片及其evidence；
++- 每一步必须有 `product_entrypoint`、`product_build`、`product_run_id`、输入/输出哈希、日志/费用；任何关键步骤是 Harness 做的 = `H`，该整体不得计为产品能力（可另称 H1集成演示）；
++- 若产品没有该入口 → `GAP_UNSUPPORTED`，停，不补、不执行后续、不宣通过；
++- 外部模型可被产品调用，但其原生能力归外部；人在环用于授权/选择/独立盲评，不被写成自动化；详见05 §3–4。
++
++## 1. 准入前置条件：D-0 Product-Native Readiness Gate（当前 FAIL）
++
++在任何付费/模型试验（原P0/P1/P2）之前，必须过 **D-0**：
++
++| 检查 | 结果（2026-12-20，设计审计） |
++|---|---|
++| 能否从E4-A brief开始，由产品生成创意/脚本/分镜? | **否**：无产品入口（G-01/G-03） |
++| 能否由产品完成通用产品图/视频生成/工具选择与成本路由? | **否**：只有数字人底片 i2v（G-04/G-06） |
++| 能否产品做跨镜产品一致性/事实/内容QA gate? | **否**：只有技术QC/违禁词，eval基准0/20（G-05/G-07） |
++| 能否产品记录全过程并重复? | **否**：只有局部版本/asset元数据（G-08） |
++| 能否产品处理权利/披露/同意的全流程? | **否**：仅局部 consent/provenance（G-09） |
++| 现有能做的产品子链是什么? | 给定文案/口播→TTS/ASR→规则排镜/编辑→渲染/技术QC/导出（见inventory §2） |
++
++**D-0 结论：FAIL。故原 P0/P1/P2 的“跨场景能力执行”不启动。** P0 工具调研可以作为 Harness 研究保留（见下方），但它不是产品能力测试；本轮也未授权。
++
++### F-02 后的两条轨道（不能混写）
++
++| 轨道 | 谁能做 | 可否作MAICut能力证据 | 现在授权 |
++|---|---|---|---|
++| **A · Product-native verification（唯一能计产品能力）** | 产品代码/入口；Harness只作测试驱动/记录 | **可**（需05证据规则） | **否（D-0 fail）** |
++| **B · Harness-assisted integration exploration（H1）** | Harness+外部模型 | **不可；只称 H1 集成演示** | 否（本轮未授权，也不在E4结论中算） |
++
++> 原“工具探索方向”保留：可以调研视频/图像/TTS/音乐/编辑/agent/理解工具（最多原P0≤$120 if approved separately）；但结果只能作为**产品设计输入/比较**，不能计入产品能力，也不能在无产品入口时拿它替代E4。
++
++## 2. 最小化后续验证路径（不扩大原授权；本轮不执行）
++
++> 以下每一步都需 **另一次 Human 明确授权**；本轮没有授权任何一步。金额不增加：沿用原 caps，并只在再批准后可用。
++
++### PN-0 · 现有产品原生基线（**无新产品代码**；不是E4A通过）
++
++目的：证明“产品真能自己跑多少”，而不是让Harness做一条样片。
++- 输入：**Human 事先给定**的一小段中文稿（不是Harness代写；本测试不是creative challenge）。
++- 路径：产品 UI/`POST /api/new-project` → `style=cards`（或已有人像的talking）→ `POST /api/render` → 取QC/耗时/费用；
++- 输出：产品原生 sub-capability 证据（P级），记录入口/版本/run id/hash/时间/费用/失败/重试。
++- 结论上限：只证明“给定稿件→[cards]→产品出片子链”；**不算E4-A通过，不证明 brief→creative/工具/素材能力**。如做≥2次同稿，可另称此子链 L1/L2（仅此子链）。
++- 预计：仅用产品现有 TTS；从原 P1 的 ≤US$150 上限内**≤US$20**；未授权不得调用。
++- 如果连这个都不能产品原生过（其实产品文档/测试称能）：记录具体产品bug/限制，不上升。
++
++### PV-1 · E4-A产品原生最小垂直切片（需另授权产品代码，不在本轮）
++
++**要验证 MAICut 真实能力，最少必须补齐这些产品缺口：**
++
++1. **Brief→创意/脚本/分镜**（G-01/G-03）：产品入口接受结构化 E4-A brief，调用已登记的外部LLM生成候选概念/脚本/shot list，保留版本/选择/拒绝理由；不允许Harness代写。
++2. **通用素材生成适配器**（G-04）：产品可调用获批图像/视频生成供应商，根据 reference 产出产品 hero/keyframes/shots；含供应商选择/成本帽/缓存/重试/provenance/hash/许可字段；不只是数字人头像i2v。
++3. **产品级一致性与质量 gate**（G-05/G-07）：按镜检测同一产品外观/标签一致；内容/事实门禁保留人工独立复审；输出 gate结果；不能只靠技术SSIM。
++4. **产品 run/cost/provenance/重复记录**（G-08/G-09）：把每一步、模型、费用、失败、人工干预、权利/披露写到可导出ledger，支持同brief重跑；无Harness补洞。
++5. 产品回归：同brief 2次产品原生 run（L2）才能说“可重复”；在新brief held-out前不能说L3。
++
++**这些是产品代码工作，本轮不授权、不改代码**；需另立产品开发任务（范围/成本/工期另估，不占/不扩原P0–P2 API预算）。在该切片通过代码审查和产品原生 E4-A pilot 前，**不能启动 P2 四场景**。
++
++### E4-A pilot（原首个Pilot保留）→ P2（可条件恢复）
++
++- 原顺序 **P0(工具探索)→E4-A首要Pilot→E4-D→E4-B→E4-C→E4-E** 保留为概念顺序。
++- F-02 后的执行前提：**D-0 通过 → PV-1 完成（产品代码另批）→ E4-A产品原生pilot通过**，才可按原顺序恢复 P2。
++- 原 P0 工具标定的方向保留（R0/R1/R2/R3）但只作Harness研究/产品输入，不计能力；其预算没被扩大。
++- **当前状态：D-0 fail；E4-A/P0/P1/P2 均不可执行，本轮不启动。**
++
++### PV-1之前可做的“零生成”审计
++
++- 只读代码/文档盘点（本轮已完成）：产品能力缺口。
++- 设计/评分边界研究（本轮已完成）。
++- 不用付费生成、不产出成片。
++除此之外，需要 Human 的明确新授权。
++
++## 3. 原首轮顺序（保留，但前置 D-0/PV-1；当前不得执行）
++
++| 原序 | 阶段/场景 | 原进入条件 | 原预算上限（**不扩**） | F-02新增前置 |
+ |---:|---|---|---|---|
+-| **0** | **P0 工具与评分标定**（不交完整成片） | 同类短任务哪条路线真有效？标定rubric是否可用？成本/耗时实测？ | 2–3位评分者一致性尚可（同维差>1需仲裁）、能测出差异、费用可承担 | ≤US$120 |
+-| **1** | **E4-A 产品广告 pilot** | 能否让同一产品跨镜头/跨画幅不漂？shortest end-to-end？事实/claim gate能过？ | 全部门禁+加权≥3.0（03）；否则停 | ≤US$150 |
+-| **2** | **E4-D 知识科普** | 能否事实准确+可视化解释，不靠画面美遮错？ | Gate+≥3.0；事实audit通过 | ≤US$80 |
+-| **3** | **E4-B 门店宣传** | 能否把有限事实变成有“人味”的店，而不是空广告？ | Gate+≥3.0；事实/CTA检查 | ≤US$100 |
+-| **4** | **E4-C 个人 IP** | 同一个人/声/观点能否保持可信、跨镜一致？ | Gate+≥3.0；身份一致与盲评 | ≤US$120 |
+-| **5** | **E4-E 故事短片** | 无解说也讲清冲突/转折+多角色连续？ | Gate+≥3.0；故事理解≥5/6（且无重大连续性错误） | ≤US$250 |
+-
+-**为什么从产品广告 pilot 开始**：它最短、任务/事实封闭、可自动/人工核对的点最多，能最早暴露“产品一致性与素材管线”的问题；若这个都过不了，不宜马上烧钱做故事。产品广告不是最终目的，是工具路线+QA的first end-to-end测试。
+-**为什么科普第二**：不需要人物一致，可用 R2 程序化图文，先检验事实/解释；同时为“程序动画 vs生成视频”路线的比较提供数据。
+-**为什么故事最后**：多角色/场次/连续性/无解说理解最难，应该等记录、预算、评估磨合后再做。没有“必须一次全做5条”的授权建议。
+-
+-## 2. P0 工具与评分标定（必须先行）
+-
+-1. **候选路线**：R0 单模型直出、R1 图先定形→I2V→确定性编辑、R2 程序化动效（科普用）、R3口播/转录式（IP用）。具体供应商不得预设；看公开可访问/授权/不付费。
+-2. **同题小样**（均为测试素材，不交成片、不发布）：
+-   - 产品灯：同一产品图3个不同角度/运动；5秒image-to-video ×候选；验证形状/文字/动作；
+-   - 人物：同一参考角色两个动作/两句话；看脸/声一致性；
+-   - 知识：一张动态图表（雨滴→气溶胶/geosmin）可读性；
+-   - 长一点的故事镜头：两个角色同框1个镜头。
+-3. **测量**：生成视频秒数/实际成本/时延/失败率/重试次数、关键约束的通过率（product consistency、identity、text）、声音可听度、VLM/OCR/ASR是否可靠。不能用“demo好看”打分。
+-4. **标定rubric**：2位评分者独立对3–5个不同质量样给0–4；反复培训，使同维差≤1；P0记录评分者一致性。若无法稳定使用锚点，则调整**在正式主试验前**并写原因，不得事后改。
+-5. **退出条件**：若预算/时间超限、实际成本>估计2倍、工具不可访问/条款不明 → 停，回报。若 P0 无可接受路线，P1不启动。
+-
+-## 3. 授权边界（明确“需 Human 决定”的事项）
+-
+-本方案不含以下授权：
+-
+-- **产品代码/架构/自动工作流接入**：不修改 `main`、`src/`、`remotion/`；不新增生产功能；接入付费API/模型需另批。
+-- **付费**：不购买订阅、不充值、不调用付费API；P0/P1/P2各自有独立预算上限与范围；不能先花再报。
+-- **发布**：不把虚构练习投放任何平台；不把虚构品牌/人/店当真；不买推广。
+-- **真实素材/真人**：不需要真实商家/出名人像；如使用真人需书面肖像/声音同意。不得用名人/真实商标。
+-- **工具许可/数据**：新供应商/数据上传需确认条款；不得发送真实个人信息/客户数据。
+-- **评估人员**：每场景6–8位目标观众——可来自团队成员/外部用户/临时招募；需记录筛选和盲法；不得只找熟人制造好评。
+-- **新实验**：不能自动启动EXPERIMENT-05或下一轮；不能把此设计当已执行。
+-
+-建议 Human 分次批准：
+-1. **A：P0 ≤US$120 + 评分标定**（可继续或停）
+-2. **B：P1 E4-A ≤US$150**（根据P0结果决定）
+-3. **C：P2 四场景（分场景授权，逐项上限）**；故事/人物等高风险项单独批准。
+-4. **D：任何平台发布/真实商业使用/产品集成**——完全另行评估，不属于本设计/执行。
+-
+-## 4. 每阶段退出/停止标准
+-
+-- 任何 Gate fail → 记录 failure，不将就；不重复“只报成功”。
+-- 加权<3.0或任一维≤1 → 该场景未通过（可修1轮，不可无限重试）。
+-- 产品/人物一致性或事实/权限 gate失败 → 不能靠增加精美度遮盖。
+-- 预算达到 cap 的80% → 先停并报告；未获追加不准继续。
+-- 未达到“可重复”证据（同brief第二run通过） → 只称L1；不可外推。
+-- 遇到真实品牌/人物/许可/安全风险 → 立即停，不擅自替换。
+-
+-## 5. 下一阶段（只有在ChatGPT评审+Human批准后）
+-
+-**正式执行建议**：用新授权 — `EXPERIMENT-04-EXECUTION-01`（不是自动开始）：
+-1. 做P0（≤2-3days）并发布证据；
+-2. 通过后只做P1产品广告；
+-3. P1后根据真实评分/成本决定P2；
+-4. 全完成后写 **execution report**，明确每个能力L1/L2, gate results、未解决、成本。
+-5. 如果需要“可重复能力”的结论，再加 **至少一次同brief Repeat run** + 一个新brief（held-out）作为单独任务；本设计不能代替。
+-
+-**不授权**：MAICut产品代码开发、main修改、付费订阅、真实品牌合作、发布/广告投放、把本轮输出当客户交付。本轮设计 end: 仅方案，等待 ChatGPT 审查与 Human 决定。
++| 0 | P0工具/评分标定 | 2–3评分者一致、成本可承担 | ≤US$120 | 只能在D-0通过/另批后；仅Harness研究不计产品 |
++| 1 | E4-A产品广告（首个Pilot） | Gate全过且W≥3.0（新版） | ≤US$150 | 需PV-1产品缺口补齐+新授权；产品原生 |
++| 2 | E4-D科普 | 同上 | ≤US$80 | E4-A通过后 |
++| 3 | E4-B门店 | 同上 | ≤US$100 | 同上 |
++| 4 | E4-C个人IP | 同上 | ≤US$120 | 同上 |
++| 5 | E4-E故事 | 同上 | ≤US$250 | 最后 |
++
++原选择的理由（产品广告最短、事实封闭、最早暴露管线）保留；但“最短”不再意味着跳过产品能力缺口。
++
++## 4. 预算与授权边界（不扩大）
++
++- **本轮实际费用 $0（仅读文档/写设计；无付费TTS/生成/采购）。**
++- 原提案 caps：P0≤$120、P1/A≤$150、P2≤$550（总≤$820，原20%缓冲为$984）——**仍未授权，且不得在D-0/产品原生 gate前使用**。
++- **没有新增预算**：PN-0最多从原P1的$150内≤$20；PV-1产品开发成本另估、不属于原API预算；任何新的产品开发/人工/素材费用都不是此授权的一部分。
++- 原“总预算不扩大”继续有效；F-02不会追加；若未来要追加必须另申请。
++- 未授权：P0、P1、P2实际执行、产品代码开发、购买/订阅、发布、真实客户素材、main修改。
++- ChatGPT审查/Human接受不等于执行授权；本轮只交设计修订。
++
++## 5. 停止/失败规则（修订）
++
++- **GAP_UNSUPPORTED**：关键步骤缺产品入口→记录缺口、停止、不可用Harness补后宣通过。
++- 当前D-0 fail→P0/P1/P2不启动；不“先跑一跑看看”。
++- Gate fail→FAIL；score rules用03新版；不得改权重/门槛。
++- 预算80%预警；超cap停；未获追加不继续。
++- 同brief至少2次产品原生通过才能L2；没有就只L1；H类绝不升L。
++- 遇到真实品牌/肖像/声音/许可风险→停；不擅自替换。
++
++## 6. 本轮之后（需Human决定）
++
++1. ChatGPT独立复审本轮 F-01/F-02 修订（新的 Report-only Round，不是执行）。
++2. Human决定：是否接受修订；是否只授权 **PN-0（≤US$20，现有产品子链基线）**；是否另立产品开发任务做PV-1。
++3. **不自动启动**：原P0/P1/P2仍不许；先解决产品原生能力不足。
++4. 若不改产品且不另授权：只保留当前设计与已完成的产品能力盘点；无MAICut能力升级结论。
+diff --git a/experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md b/experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md
+index ef764ad..93283db 100644
+--- a/experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md
++++ b/experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md
+@@ -3,6 +3,8 @@
+ > 目前**尚未执行**；本文是“证据能推到哪”的预先契约，不是成果。任何结果都不能跨过此边界宣称。
+ > “完成”指：5个场景都按03门槛/门禁评估、保留全部run/成本/provenance、有至少每场景6–8人盲评、并经独立复审。
+ 
++> **F-02（2026-12-20）补充**：下面的“能证明”只在 **MAICut产品原生执行（P证据）** 成立时才有资格归到 MAICut；Harness 临时编创/生成/修补过的结果只能是 H1 集成演示，不能写成产品能力。当前产品还不能完成任何 E4 场景（G-01…G-09），故现在什么也证明不了；见 [05](05_CAPABILITY_ATTRIBUTION.md) 与 [07](07_EXECUTION_ORDER_AND_NEXT_AUTH.md)。
++
+ ## 1. 能证明（条件式；必须带上范围）
+ 
+ 如果一切证据通过，**最多**可支持以下具体声明：
+diff --git a/experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md b/experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md
+index c5a1513..d5732fe 100644
+--- a/experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md
++++ b/experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md
+@@ -2,6 +2,8 @@
+ 
+ > 这组挑战的目的是**真的测能力**，不是做得像一次胜利。设计必须预先防止：只挑最好的、自己给自己打分、换标准、美图掩盖事实错、拿外部模型当自己能力、把一点小样本当市场结论。
+ 
++> **F-02 修订（2026-12-20）**：反作弊还包括“**不把Harness代替产品的步骤算成产品能力**”。任何 `counts_as_product_capability=true` 必须有产品入口/版本/run id/哈希证据；缺产品入口的记录为GAP。见 [05](05_CAPABILITY_ATTRIBUTION.md) §4。本轮产品原生能力审计当前FAIL，故不执行。
++
+ ## 1. 预先登记（Pre-registration）
+ 
+ 在P1/P2开始前，写进执行记录并锁定：
+diff --git a/experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md b/experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md
+new file mode 100644
+index 0000000..2c17fd3
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md
+@@ -0,0 +1,110 @@
++# 10 — EXPERIMENT-04 Round08 审查 F-01/F-02 解决记录
++
++- 修订日期：2026-12-20
++- 被审查对象：Round08 / 固定 delivery commit `9077d1195998736c7bde9a8cfe515de4c6b0ac68`
++- 原审查 Verdict：`PASS_WITH_FINDINGS`（总体方案通过；保留两个 P1 findings）
++- 本文件对应：**设计修订与管理性记录，不是产品能力验证，也不等于执行授权。**
++- 保留原则：Round08 的 commit `9077d119…`、手稿报告状态与 L1/L2/L3 不被覆盖；修订作为新的 commit/新的 Review Resolution Round（`MAICut-20261220-09`）交付，原 Round08 仍可访问。
++- 本文件不修改 Round08 原始文本——历史文本仍在 commit 里；当前工作树为修订版。
++
++## 1. F-01 — 评分 PASS / PARTIAL 条件逻辑重叠
++
++### 1.1 Finding（原话要点）
++- PASS 与 PARTIAL 的判定条件存在逻辑重叠；要求 PASS、PARTIAL、FAIL、无法判断互斥，所有加权/单维组合有唯一判定，不许改权重掩盖，给边界案例验证。
++
++### 1.2 根因
++Round08 的 03 §3 写了：
++- PASS = Gate全过 + 加权≥3.0 + 无任何维<2；
++- PARTIAL = Gate全过 + 加权2.5–2.99 **或一维2（仍≥2）**。
++
++其中“一维=2”的 PARTIAL 分支**没有限制加权<3.0**；例如 D=(2,2,2,3,4,4,4,4) 的 W=3.00，PASS 与 PARTIAL 同时为真。不能只按排列顺序“优先 PASS”掩盖条件重叠。
++
++### 1.3 解决（03 §3，2026-12-20修订）
++使用**按顺序、互斥且穷尽**的判定树（不再用并列 bullet 条件）：
++1. Gate=失败 → **FAIL**（不管W）；
++2. gate未决 或 D1…D8 缺失/非法/未仲裁 → **UNRESOLVED（无法判断）**；
++3. gate=通过且8维完整有效：
++   - 任一D_i≤1 → **FAIL**；
++   - W<2.50 → **FAIL**；
++   - 2.50≤W<3.00 → **PARTIAL**；
++   - W≥3.00 → **PASS**。
++
++- **权重完全未变**：15/15/15/10/10/10/10/15（合计100）；锚点/门槛数值不变。
++- 删除旧“一维=2可PARTIAL”分支：D_i=2且 W≥3/其他维≥2 → 唯一PASS；D_i=2且 W<3 → PARTIAL。
++- “无法判断”是证据不足/未决，不是质量分档；不得自动补齐。
++- 评分者同维差≥2的仲裁流程保留；仲裁未完成仍 UNRESOLVED；最终分类只接受0–4整数；缺失/0.5/非法→UNRESOLVED。
++**详见03 §3.1–3.4（当前工作树）。**
++
++### 1.4 边界测试与验证证据
++- 可复跑脚本：[research/scoring_boundary_tests.py](research/scoring_boundary_tests.py)
++- 机器输出：[research/scoring_boundary_results.md](research/scoring_boundary_results.md)
++- **全枚举**：gate=通过、8维完整整数评分 `5^8 = 390,625` 个组合 → PASS=3,501、PARTIAL=2,820、FAIL=384,304；gate=失败的另390,625个组合→全为FAIL；合计781,250个complete组合无重叠/无空档。用独立谓词计数复核 **overlap=0、gap=0**，脚本所有断言通过（exit 0）。
++- **Gate 失败覆盖**：即使D全4、W=4.00也判 FAIL；不因高分翻案。
++- **缺失输入**：D8缺失/只有3项/ gate未决 → UNRESOLVED（不得进数值档）。
++- **边界案例**（详见结果文件）：W=3.00→PASS；2.95→PARTIAL；2.50→PARTIAL；2.45→FAIL；D1=0且W=3.25→FAIL；D1=1且W=3.55→FAIL；D全2(W=2.00)→FAIL。
++- **测试发现的修后缺陷**：D 只有3项曾被分类器当作有效→已修为长度≠8即UNRESOLVED。这是本finding解决过程中真实被测试抓到的；不是假装一步到底。
++
++### 1.5 F-01 的边界/未解决
++- 该验证是**评分规则的形式/枚举测试**，不是成片质量验证，也不是外部审查确认。
++- 未改任何权重或已有rater流程实质；若未来要改weights仍须预注册、留旧版——本轮没有改。
++- Workbench finding行的最终状态由 Workbench记录；本文件不自行把它标closed。
++
++## 2. F-02 — MAICut 产品实际执行能力 vs Harness 临时执行能力边界
++
++### 2.1 Finding（原话要点）
++方案没有充分说明：MAICut产品自身实际能执行什么；Harness仅提供什么临时协助；外部模型/工具提供什么；关键能力如何对应执行证据；Harness临时完成不得计为产品能力；现有产品不能承担的步骤必须记为缺口，不能用Harness绕过后称通过；不要求本轮改产品代码；必须回答如何在不让Harness代替产品执行下验证真实能力，产品不足要指出并给最小路径。
++
++### 2.2 现状审计（有证据）
++新增 [research/maicut_product_capability_inventory_20261220.md](research/maicut_product_capability_inventory_20261220.md)：
++- 审计基线：本分支 `889e9c84…`（Round08发布的state），产品文档最后更新2026-12-14；只读源码/文档/API路由；**没有执行付费TTS/生成、没有改产品代码**。
++- **当前产品能自行执行的**：已有文案/口播视频→TTS/ASR→规则排镜；时间轴/字幕/转场/版式/音频 ops；渲染/技术QC；合规词扫描；B-roll本地素材池；部分有限数字人i2v/口型（需consent、成本闸，3min全片耗时仍超目标）；批量/导出。
++   - 证据：`src/server/http.ts:592`(new-project), `:380`(ingest), `:662`(ops), `:1579`(render); `src/pipeline/new-project.ts:93-152`; `src/chat/intents.ts:1-40`; `src/render/qc.ts`; `src/ai/image-to-video.ts:1-6,15-17`; `docs/PROJECT.md` 等。
++- **当前产品没有的（G-01…G-09）**：brief→受众/创意、自主研究/事实核查、自动脚本/故事/分镜（`createProject`输入明确是`script:string`）、通用图像/视频生成与供应商/成本路由（源码仅数字人i2v）、跨镜一致性检查、通用工具候选横评、内容质量/盲评/事实 gate的产品闭环（现有QC只是技术拼装；eval基准0/20）、统一run/provenance/重复门槛、全场景权利/披露审计。
++- **逐场景结论：E4-A/B/C/D/E在现状下均不能被产品原生完整执行。** 这不是“产品什么都不会”，而是不能把上述缺失步骤交给Harness后还叫产品能力。
++
++### 2.3 解决（05/07为正文）
++1. **05 全文改为F-02修订版**：
++   - 新增 §0“F-02结论”（当前产品能力/缺口；当前不能产品原生完成任何E4）；
++   - §1定义“MAICut产品能力/ Harness H/ External X / Human U”；
++   - **L0–L4只对产品原生证据**；H类单列H1集成演示，**不得计为L1–L4**（保留L0–L4名称和含义方向）；
++   - §3.1当前执行责任矩阵：每关键步骤现在实际由谁做/产品入口/能否计入（多数为H或缺口）；
++   - §3.2目标责任矩阵：产品必须执行的P/H可做边界/X/U；
++   - §4必需证据字段：`product_entrypoint`, `product_build`, `product_run_id`, 输入输出hash, executor, evidence_class, `counts_as_product_capability`；列每项关键能力的证据；`counts_as_product_capability=true`仅当产品入口/版本/run/哈希齐全；
++   - 规定：产品缺口≠能用Harness补；找不到产品入口 → GAP_UNSUPPORTED；若混合只能报产品子能力+整体不算产品通过。
++2. **07 全文重写为F-02版**：
++   - 开头回答“不让Harness代替产品下如何验证”：只有产品原生P证据才计，当前不能执行完整E4；先产品能力前置。
++   - 新增 **D-0 Product-Native Readiness Gate**，当前检查结果 FAIL（G-01…G-09）；P0/P1/P2不启动。
++   - 两条轨道不得混：Product-native verification（可计）/ Harness-assisted H1（不可计）。
++   - **最小后续路径**：PN-0（现有产品子链基线，无产品新码，给定Human文案；不是E4通过，预算最多原P1内≤$20）→PV-1（最小产品缺口垂直切片，需另行产品代码授权：brief→创意/脚本/分镜、通用素材生成适配器、一致性/质量gate、run/cost/provenance/重复记录；本轮不改代码）→E4-A产品原生pilot（原首个pilot保留）→通过后才可能原顺序P2。
++   - 预算不扩大：原 caps P0≤$120/P1≤$150/P2≤$550（+20%缓冲）仍未授权、无新增；PN-0向原P1内；PV-1产品开发另估另批；不授权P0/P1/P2、实际生成、发布、产品开发或main修改。
++3. **02/04/06/08/09/00/README同步**：这些文件顶部/关键处新增F-02指针：Harness工具研究/设计文档属H非产品；原任务书是目标规格；当前D-0 FAIL；没有改五场景、产品广告首Pilot顺序、权重、L0–L4、历史失败记录；不重做大规模工具研究。
++
++### 2.4 直接回答
++**问：在不让Harness代替产品执行的情况下，我们如何通过EXPERIMENT-04验证MAICut自身真实能力？**
++答：按05的P证据规则，唯一可行的路径是：产品必须成为每一步的实际执行者，Harness仅作为测试驱动/记录；若产品没有某步骤入口，该场景标 GAP_UNSUPPORTED，不计为产品能力。当前产品缺 G-01…G-09，因此**目前无法产品原生验证完整E4**；应先按07的PN-0→PV-1→E4-A产品原生pilot路径补齐并另获授权，不能以Harness拼接替代。
++
++**问：若现有产品能力不足？**
++答：**明确指出：不足**（G-01…G-09，且五场景均不能产品原生完整运行）。最小后续路径是 PN-0（只验证现有子链，最快可见）→PV-1（最小产品缺口切片，需另立产品代码工作/D-0复评）→E4-A产品原生pilot；在此之前不批准P0/P1/P2。**本轮不改产品代码**。
++
++**当前产品实际可以做的边界**（不得夸大）：给定文案→TTS→规则排镜→给定素材→编辑→渲染→技术QC；以及已有口播、B-roll池匹配、受限授权数字人；不是从brief自主选工具/创意/生成多场景成片。
++**Harness本轮做的设计/研究**：本文件、00–09修订、工具调研、rubric测试脚本 = H/设计，不计产品能力，不得升L级。
++**外部模型/工具**：视频/图像/TTS/音乐/理解/NLE/FFmpeg等是X；产品调用也不把它们算自研；只计产品调用/约束/编排；当前产品除受限i2v外没有通用生成适配器。
++
++## 3. 状态与边界（必须区分）
++
++- **本 Round08 Review 收件**：见 Workbench状态（R-01 maybe pending_human_confirmation；无自行CHATGPT_REVIEWED）。
++- **Round09 Review Resolution**：新的assessment round，仍只 `HARNESS_REPORTED`；等待 ChatGPT/Human复核；**不是新的执行授权**。
++- **CHATGPT_REVIEWED**：只有 Human 通过 `/workbench confirm-review <round> <review-id>` 才写；当前**未设**。
++- **HUMAN_ACCEPTED**：只有 Human 通过 `/workbench accept <round> <commit>` 才写；当前**未设**。
++- 不应将“提交修订/自审通过”写成外部review通过或Human接受。
++- **不授权 P0/P1/P2 实际执行**；实际花费0、无视频、无产品代码/main修改。
++
++## 4. 交付清单（本轮）
++
++- 修订：[03_EVALUATION_RUBRIC.md](03_EVALUATION_RUBRIC.md) §3（F-01）、[05_CAPABILITY_ATTRIBUTION.md](05_CAPABILITY_ATTRIBUTION.md)（F-02）、[07_EXECUTION_ORDER_AND_NEXT_AUTH.md](07_EXECUTION_ORDER_AND_NEXT_AUTH.md)（F-02/min path/budget）
++- 本文件：F-01/F-02解决证据、边界案例索引、责任矩阵/最小路径摘要
++- `research/scoring_boundary_tests.py`, `research/scoring_boundary_results.md`
++- `research/maicut_product_capability_inventory_20261220.md`
++- 同步指针：00,02,04,06,08,09,README
++- Workbench新 Round09（delivery commit、publication、verified、L1/L2/L3）——见 Round09 handoff。
++- 原始 Round08 commit/报告/状态保留，不覆盖。
+diff --git a/experiments/EXPERIMENT-04/README.md b/experiments/EXPERIMENT-04/README.md
+index 9fbb4bc..3286786 100644
+--- a/experiments/EXPERIMENT-04/README.md
++++ b/experiments/EXPERIMENT-04/README.md
+@@ -3,6 +3,8 @@
+ **状态：Assessment / Experiment Design 完成稿；未执行、未制作视频、未购买、未改产品代码或 main。**
+ 本目录提供给 ChatGPT 独立审查、再由 Human 决定是否授权正式执行。
+ 
++> **2026-12-20 F-01/F-02 修订**：本目录已是 Round08 审查后的修订版（历史 commit 保留）。改：评分判定互斥树（03 §3）、产品/Harness/External执行边界与最小后续路径（05/07）；新增 [10 审查解决记录](10_REVIEW_RESOLUTION_F01_F02.md)、[评分边界测试](research/scoring_boundary_results.md)、[产品当前能力清单](research/maicut_product_capability_inventory_20261220.md)。**现有产品不能产品原生完成任何 E4 场景，D-0 FAIL，P0/P1/P2仍不授权。**
++
+ ## 先读
+ 
+ 1. [00_EXPERIMENT_04_PLAN.md](00_EXPERIMENT_04_PLAN.md) — 总体方案/阶段/能证明什么一页
+@@ -23,8 +25,11 @@
+ | [07_EXECUTION_ORDER_AND_NEXT_AUTH.md](07_EXECUTION_ORDER_AND_NEXT_AUTH.md) | 推荐顺序、P0/P1/P2、下一阶段与授权边界 |
+ | [08_WHAT_IT_CAN_AND_CANNOT_PROVE.md](08_WHAT_IT_CAN_AND_CANNOT_PROVE.md) | 完成挑战后能/不能证明哪些能力 |
+ | [09_VALIDITY_AND_ANTI_GAMING.md](09_VALIDITY_AND_ANTI_GAMING.md) | 预注册、盲评、反挑选、反归因夸大、效度威胁 |
+-| [research/tool_landscape_20261220.csv](research/tool_landscape_20261220.csv) | 工具/价格/路线/限制/来源key（30行） |
++| [10_REVIEW_RESOLUTION_F01_F02.md](10_REVIEW_RESOLUTION_F01_F02.md) | Round08审查F-01/F-02解决证据、边界测试、责任矩阵索引、最小路径 |
++| [research/tool_landscape_20261220.csv](research/tool_landscape_20261220.csv) | 工具/价格/路线/限制/来源key（35行） |
+ | [research/sources_20261220.md](research/sources_20261220.md) | 来源URL、访问方式、证据限制 |
++| [research/scoring_boundary_tests.py](research/scoring_boundary_tests.py) + [results](research/scoring_boundary_results.md) | F-01 决策规则可复跑全枚举/边界测试 |
++| [research/maicut_product_capability_inventory_20261220.md](research/maicut_product_capability_inventory_20261220.md) | F-02 产品实际执行能力（代码/文档行号证据）与缺口 |
+ 
+ ## 边界重申
+ 
+diff --git a/experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md b/experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md
+new file mode 100644
+index 0000000..a49daac
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md
+@@ -0,0 +1,77 @@
++# MAICut 产品当前实际执行能力清单（F-02 事实基座）
++
++- 审计日期：2026-12-20
++- 审计基线：分支 `experiment-04-design-20261220`，HEAD `889e9c84b7f69854720797023c9672bf742994bb`（Round08 发布的 state），产品文档最后更新 2026-12-14。
++- 方法：只读检查 `docs/PROJECT.md`、`docs/开发计划.md`、产品源码/API路由与本地脚本。**未运行新的付费 TTS/生成，未改产品代码或 main。**
++- 注意：本清单是**当前事实**，不是能力验证；写设计文档这件事由 Harness 完成，不能算 MAICut 产品能力。
++
++## 1. 一句话结论
++
++**当前 MAICut 产品最成熟的是一条“给定文案或口播视频 → 语音/字幕/规则排镜/素材匹配 → 时间轴编辑 → 渲染/技术QC/导出”的口播短视频工具链；它不是已经实现的“从任意 brief 自主创意、研究、生成多场景素材、一致性把关、工具选优”的通用 AI 视频编排平台。**
++
++因此按 `EXPERIMENT-04` 原任务书从 brief 到成片、所有必需步骤都必须由产品执行的标准：**5 个场景目前均不能做“产品原生完整运行”。** 这不是说“MAICut 什么都不会”；能执行的环节很多，但不能把 Harness 做的 creative/tool/asset 工作混进来。
++
++## 2. 产品实际已实现/可调用的入口（有代码或权威文档证据）
++
++| # | 能力/入口 | 实际执行 | 证据（路径/行） | 边界/不是能力 |
++|---|---|---|---|---|
++| P1 | 新建项目：文案→配音→排镜→文档 | `POST /api/new-project` 调 `createProject`：按句调 TTS（默认 qwen3-tts-flash）→对齐→`planDocument`→文档。**输入是已有文案，不是brief。** | `src/server/http.ts:592-609`；`src/pipeline/new-project.ts:1-6,93-152,110-132` | 不含“从brief研究/创意/写稿”；TTS是外部模型，产品只做流程/缓存/注入 |
++| P2 | 口播视频导入 | `POST /api/ingest/video` → 抽音、ASR、断句、talking/字幕/原声 document | `src/server/http.ts:380`；`docs/PROJECT.md:124`、`docs/开发计划.md:63-76` | 不是“根据brief拍口播”；依赖上传真实口播 |
++| P3 | 规则排镜/台词结构 | 规则导演：数字/对比/步骤/公式/枚举等→镜型；B-roll 本地素材语义匹配（已有149条）；片头尾/音效/BGM | `src/pipeline/new-project.ts:149-152`；`docs/PROJECT.md:151-153,184-186,193,204` | 规则启发式；不是故事情节/分镜创作，也不能生成不存在的商品/角色镜头 |
++| P4 | 文档/时间轴编辑（用户驱动） | 文本/时间轴 ops：切/删/插/移/排序/复制/字幕/转场/BGM/高亮/J-cut/模板/撤销等 | `src/server/http.ts:662`; `docs/PROJECT.md:210-215,235` | 是用户/操作输入驱动；不是自动化导演或创意 |
++| P5 | 受控对话编辑 | 24条白名单意图 + LLM仅做自然语言→JSON；dry-run/确认 | `src/chat/intents.ts:1-40`; `docs/PROJECT.md:279-289` | 只改已有文档的受限动作；没有“生成新片”或任意工具调用 |
++| P6 | 服务端渲染/生成视频 | `POST /api/render` → 子进程渲染队列；Remotion/FFmpeg拼装；QC检查帧数/时长/音轨/SSIM | `src/server/http.ts:1579-1602`；`src/render/qc.ts:1-11`；`docs/PROJECT.md:132-143,195-198` | QC是技术/拼装校验，不是内容吸引力/叙事质量评估 |
++| P7 | 画质/声音/合规预处理 | loudness、降噪、去气口、违规词扫描、渲染前block gate；版本/持久化；影音增强 | `src/compliance/gate.ts:1-14`; `docs/PROJECT.md:118-125,291-315,360-366` | 词表/技术过滤不是事实核查、版权审查或内容质量评价 |
++| P8 | 素材匹配 | 本机预建素材目录的embedding/词面匹配、按句B-roll、B-roll库242首BGM；可上传本地素材 | `docs/PROJECT.md:123,177-186`; `src/assets/*`；`src/server/http.ts:633-640` | 是已存在素材池匹配；**没有自主搜索互联网/新供应商素材**；不能用异地素材冒充现场 |
++| P9 | 数字人/口型（受限） | 图像→动态底片（万相 i2v，默认只做轻微眨眼/点头/呼吸）+ 逐镜授权口型同步；有 consentId、成本闸、失败回退；全片3min耗时仍超10min目标 | `src/ai/image-to-video.ts:1-6,15-17,27-37`; `src/avatar/generate.ts:1-3`; `docs/PROJECT.md:317-331` | **只做已授权人像/数字人底片，不是通用图像/视频生成**；不接受任意商品/故事镜头；P10全片受限：⚠ |
++| P10 | 批量 | 批量矩阵、队列、重试、manifest等 | `src/server/http.ts:1440-1520`; `docs/PROJECT.md:378-388` | 批量重复/组合，不等于创意多样性或工具探索 |
++| P11 | 导出 | 剪映草稿、FCP7 XML、无字版、SRT、中英双语等 | `docs/PROJECT.md:156-178` | 导出不产生新创作能力 |
++
++## 3. 现有源码里**没有**（不能计为产品能力）
++
++1. **没有 brief 解析→目标受众→创意方向/提案→选方向**的产品入口或流程。
++2. **没有自动研究/网页检索/事实核查/来源claim ledger**的产品入口。
++3. **没有通用 AI 图像/视频生成器/供应商路由**：源码搜索只找到 `src/ai/image-to-video.ts` 的万相人物i2v；它固定为数字人底片，并不是任意产品/场景生成。`docs/开发计划.md:223-239` 明确“AI视频/图片生成平台：接第三方API即可，不自建”；当前没有通用生成 adapter + shot planning 产品。
++4. **没有通用“brief→脚本→镜头→素材需求/生成→选样”** 自动管线。`createProject` 的输入类型是 `script: string`（已有文案），无 brief/target audience/creative options。
++5. **没有产品化的跨人物/商品/场景一致性校核**（如必含Reference sheet+逐镜 identity check）；这些在原设计里只是方法论。
++6. **没有通用的工具发现/横评/路由/按任务选择供应商**：`scripts/model-bakeoff.ts` 是「≤8字 卡文标签」的本地横评脚本，不含视频/图像/TTS/编辑，且不是产品入口；不能当工具路由能力。
++7. **没有内容质量判断/盲评回流的自动闭环**：`scripts/eval-video.ts` 是本地5维评测工具，文档写明基准集 **0/20**（`docs/PROJECT.md:101`）；产品渲染QC只校验技术拼装。6–8人盲评、反game、creative QA均为外部评估流程，不是产品所拥有。
++8. **没有“多场景任务/尝试/失败/成本/provenance ledger/重复门槛”的统一产品作业记录**：产品有部分 asset provenance/enhancement、task持久化、成本闸（P10），但不是本挑战要求的全证据链；本轮ledger设计是Harness文档，不是产品实现。
++9. **没有多场景的自动化生产编排**：现有“批量”是对已有文档/素材组合，不是从brief到多场景自主生成。
++10. **没有“自我进化/长期学习闭环”证据**——如08早已说明。
++
++> 说明：上面“没有”基于 2026-12-20 该基线的代码/权威文档。不能把本设计文档、Harness脚本、一般LLM能力或供应商demo当产品已实现。
++
++## 4. 逐场景：当前产品能否执行 E4 的完整任务？（按原任务书）
++
++| 场景 | 当前产品能做的子集（仅当提供现成输入） | 缺少的产品原生步骤 | 现在可产品原生运行? |
++|---|---|---|---|
++| E4-A 产品广告 | 若给已写好的广告文案→TTS→规则排镜/卡片→渲染；可手动导入素材；可设aspect | brief→创意/脚本/分镜；生成/选择产品图与视频；产品跨镜外观一致；事实claim审计；双画幅创意重构 | **否** |
++| E4-B 门店 | 同上；可导入已有门店素材/B-roll | brief→受众洞察→创意→脚本；门店/环境素材生成；本地事实/CTA约束自动核对 | **否** |
++| E4-C 个人IP | 可用给定口播稿；有 talking/pip风格/口播导入；数字人需已有授权人像/底片 | persona建模、脚本观点、自动选人设/声音、一致性验证、AI广告腔检查 | **否** |
++| E4-D 科普 | 可用给定文字→TTS→卡片/数字图表/时间线渲染 | 研究/来源核查、解释结构自动生成、机制可视化创作、claim验证 | **否** |
++| E4-E 故事 | 可渲染/编辑已设计好的document；可手动拼接给定素材 | 故事创意、脚本/beat、多角色/场景生成、连续性、导演剪辑决策 | **否** |
++
++**所以：当前产品不能直接开始 P0/P1/P2 当作“验证MAICut能力”。如果这样做且让Harness补空缺，只能证明Harness能整合工具，不能证明MAICut产品能力。**
++
++## 5. 本设计/本轮修订本身属于哪一种？
++
++- 撰写 00–09、F-01/F-02 修订、阅读资料、写评分测试 = **Harness（本会话 agent）完成的设计工作**。
++- 即使它们很有价值，也 **不属于 MAICut 产品能力证据**，不能用于升 L级。
++- 产品代码在本轮没有修改；所以这轮之后产品的执行能力与 Round08 前一致。
++
++## 6. 产品能力缺口的编号（供 05/07/10 引用）
++
++| ID | 缺口（当前产品不具备） | 对E4的影响 |
++|---|---|---|
++| G-01 | Brief→受众/目标约束→可验证创意/方案选择 | 5场景都不能从brief独立开始 |
++| G-02 | 自动研究/事实核查/来源台账 | D/所有事实主张；B门店事实 |
++| G-03 | 自动脚本/故事/分镜创作（不是已有文案的规则排镜） | 全部；E4-E尤甚 |
++| G-04 | 通用图像/视频生成、供应商选择/成本路由、素材获取 | A/B/C/E；D的机制图 |
++| G-05 | 产品/人物/场景跨镜一致性检查与修复 | A/C/E |
++| G-06 | 工具候选横评/模型路由（不是卡文小横评） | P0 工具探索无法由产品自主完成 |
++| G-07 | 内容质量/盲评/事实/一致性 gate 的产品化闭环 | 03 rubric不是产品已具备的QA |
++| G-08 | 多场景任务、尝试/失败/预算/provenance/重复性统一闭环 | 05 ledger/重复验证目前是设计/Harness |
++| G-09 | 生成式内容权利/披露/同意的产品化审计（目前仅部分 asset provenance + lip sync consent） | 所有场景；仍不能称为已合规 |
++
++**这些缺口的证据已经指向具体文件和功能；不是推测。**
+diff --git a/experiments/EXPERIMENT-04/research/scoring_boundary_results.md b/experiments/EXPERIMENT-04/research/scoring_boundary_results.md
+new file mode 100644
+index 0000000..5a61808
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/research/scoring_boundary_results.md
+@@ -0,0 +1,45 @@
++# Scoring boundary test results (F-01)
++
++Source rule: 03_EVALUATION_RUBRIC.md §3 (F-01 revision). Weights unchanged.
++Exhaustive complete vectors: 5^8 = 390625
++
++## Gate=True, all 390,625 complete integer vectors
++PASS=3501 PARTIAL=2820 FAIL=384304
++Overlap=0 Gap=0
++Result: PASS/FAIL/PARTIAL partitions are mutually exclusive and exhaustive (no other outcome exists for complete inputs).
++
++## Gate=False, all 390,625 complete integer vectors
++FAIL=390625 (only outcome); overlap=0; gap=0
++
++## Incomplete input / gate not adjudicated
++gate=True d=(None, 3, 3, 3, 3, 3, 3, 3) -> UNRESOLVED
++gate=True d=(3, 3, 3) -> UNRESOLVED
++gate=None d=(4, 4, 4, 4, 4, 4, 4, 4) -> UNRESOLVED
++
++gate=False d=(4, 4, 4, 4, 4, 4, 4, 4) W=4.00 -> FAIL
++gate=False d=(0, 0, 0, 0, 0, 0, 0, 0) W=0.00 -> FAIL
++gate=False d=(3, 3, 3, 3, 3, 3, 3, 3) W=3.00 -> FAIL
++
++## Boundary cases
++|case|gate|D1..D8|W|expected|actual|note|
++|---|---|---|---:|---|---|---|
++|all fours, gate pass|True|[4, 4, 4, 4, 4, 4, 4, 4]|4.00|PASS|PASS|top score, W=4.00|
++|all 3s, W=3.00|True|[3, 3, 3, 3, 3, 3, 3, 3]|3.00|PASS|PASS|PASS uses >=, not >|
++|W=3.00, all>=2|True|[2, 2, 2, 3, 4, 4, 4, 4]|3.00|PASS|PASS|exact PASS threshold|
++|W=2.95, all>=2|True|[2, 2, 2, 4, 4, 4, 4, 3]|2.95|PARTIAL|PARTIAL|just below PASS|
++|W=2.50 exactly|True|[2, 2, 2, 2, 2, 2, 4, 4]|2.50|PARTIAL|PARTIAL|PARTIAL uses >= 2.50|
++|W=2.45|True|[2, 2, 2, 2, 2, 3, 4, 3]|2.45|FAIL|FAIL|just below PARTIAL|
++|all 2s, W=2.00|True|[2, 2, 2, 2, 2, 2, 2, 2]|2.00|FAIL|FAIL|all>=2 but W<2.50|
++|dimension floor but high W|True|[0, 3, 4, 4, 4, 4, 4, 4]|3.25|FAIL|FAIL|D1=0 overrides W=3.25|
++|D1=1 but high W|True|[1, 4, 4, 4, 4, 4, 4, 4]|3.55|FAIL|FAIL|D1=1 overrides W=3.55|
++|gate fail, all 4s|False|[4, 4, 4, 4, 4, 4, 4, 4]|4.00|FAIL|FAIL|gate fail overrides any score|
++|missing D8|True|[3, 3, 3, 3, 3, 3, 3, None]|n/a|UNRESOLVED|UNRESOLVED|missing evidence cannot be PASS/PARTIAL/FAIL|
++|gate not adjudicated|None|[4, 4, 4, 4, 4, 4, 4, 4]|4.00|UNRESOLVED|UNRESOLVED|gate unknown|
++
++## Exact threshold neighborhoods on the integer grid (gate pass, all dimension scores 2..4)
++W=2.45 example=(2, 2, 2, 2, 2, 3, 4, 3) -> FAIL
++W=2.50 example=(2, 2, 2, 2, 2, 2, 4, 4) -> PARTIAL
++W=2.95 example=(2, 2, 2, 4, 4, 4, 4, 3) -> PARTIAL
++W=3.00 example=(2, 2, 2, 3, 4, 4, 4, 4) -> PASS
++
++ALL ASSERTIONS PASSED
+diff --git a/experiments/EXPERIMENT-04/research/scoring_boundary_tests.py b/experiments/EXPERIMENT-04/research/scoring_boundary_tests.py
+new file mode 100644
+index 0000000..1326ac6
+--- /dev/null
++++ b/experiments/EXPERIMENT-04/research/scoring_boundary_tests.py
+@@ -0,0 +1,159 @@
++#!/usr/bin/env python3
++"""EXPERIMENT-04 F-01 boundary tests for the mutually exclusive decision rule.
++
++This is a DESIGN test, not a video/render capability claim.
++It runs entirely on the 8-dimension rubric scores; no network/payment.
++
++Weights are unchanged from 03_EVALUATION_RUBRIC.md:
++15,15,15,10,10,10,10,15 (sum 100).
++"""
++
++from itertools import product
++from collections import Counter
++
++WEIGHTS = (15, 15, 15, 10, 10, 10, 10, 15)  # hundredths; sum=100
++ALL_SCORES = tuple(product(range(5), repeat=8))  # 5^8 = 390,625 integer vectors
++
++
++def weighted_100(d):
++    """Weighted score in hundredths of a point (0..400)."""
++    return sum(w * x for w, x in zip(WEIGHTS, d))
++
++
++def normalized(d):
++    return round(weighted_100(d) / 100.0, 2)
++
++
++def classify(gate, d):
++    """The ordered decision tree (F-01 revision).
++
++    gate: True = all gates adjudicated and passed; False = at least one gate
++          failed; None = gate assessment incomplete.
++    d: tuple of 8 integer dimension scores 0..4; use None for a missing score.
++
++    Ordered precedence is itself the proof of mutual exclusivity and coverage
++    for complete inputs: exactly one branch is reached and returns immediately.
++    """
++    if gate is False:
++        return "FAIL"
++    if gate is not True:
++        return "UNRESOLVED"
++    if len(d) != 8 or any(x is None or x < 0 or x > 4 for x in d):
++        return "UNRESOLVED"
++    if any(x <= 1 for x in d):
++        return "FAIL"
++    w = weighted_100(d)
++    if w < 250:
++        return "FAIL"
++    if w < 300:
++        return "PARTIAL"
++    return "PASS"
++
++
++def independent_predicate_hits(gate, d):
++    """Independent overlap check: do not reuse the ordered classifier.
++
++    For complete inputs, count how many outcome predicates are true.
++    Exactly one must be true (no overlap/no gap).  For gate=False all FAIL;
++    for missing data UNRESOLVED is the only outcome.
++    """
++    if gate is False:
++        return {"FAIL": 1}
++    if gate is not True or any(x is None for x in d):
++        return {"UNRESOLVED": 1}
++    w = weighted_100(d)
++    hits = {
++        "PASS": int(min(d) >= 2 and w >= 300),
++        "PARTIAL": int(min(d) >= 2 and 250 <= w < 300),
++        "FAIL": int(min(d) <= 1 or w < 250),
++    }
++    return {k: v for k, v in hits.items() if v}
++
++
++def run():
++    print("# Scoring boundary test results (F-01)")
++    print("")
++    print("Source rule: 03_EVALUATION_RUBRIC.md §3 (F-01 revision). Weights unchanged.")
++    print("Exhaustive complete vectors: 5^8 = %d" % len(ALL_SCORES))
++    print("")
++    # 1) Complete gate=True: all 390,625 combinations must have exactly one hit.
++    counts = Counter()
++    overlap = 0
++    gaps = 0
++    for d in ALL_SCORES:
++        outcome = classify(True, d)
++        hits = independent_predicate_hits(True, d)
++        counts[outcome] += 1
++        if not hits:
++            gaps += 1
++        elif sum(hits.values()) > 1:
++            overlap += 1
++        if hits != {outcome: 1}:
++            raise AssertionError((d, outcome, hits))
++    print("## Gate=True, all 390,625 complete integer vectors")
++    print("PASS=%d PARTIAL=%d FAIL=%d" % (counts["PASS"], counts["PARTIAL"], counts["FAIL"]))
++    print("Overlap=%d Gap=%d" % (overlap, gaps))
++    assert overlap == 0 and gaps == 0
++    print("Result: PASS/FAIL/PARTIAL partitions are mutually exclusive and exhaustive (no other outcome exists for complete inputs).")
++    print("")
++    # 1b) Gate=False over every integer score vector must always be FAIL.
++    gate_false = Counter(classify(False, d) for d in ALL_SCORES)
++    print("## Gate=False, all 390,625 complete integer vectors")
++    print("FAIL=%d (only outcome); overlap=0; gap=0" % gate_false["FAIL"])
++    assert gate_false == Counter({"FAIL": len(ALL_SCORES)})
++    print("")
++    # 2) Empty-score / gate-unknown cases: UNRESOLVED only.
++    unresolved_cases = [
++        (True, (None, 3, 3, 3, 3, 3, 3, 3)),
++        (True, (3, 3, 3)),
++        (None, (4, 4, 4, 4, 4, 4, 4, 4)),
++    ]
++    print("## Incomplete input / gate not adjudicated")
++    for g, d in unresolved_cases:
++        print("gate=%r d=%r -> %s" % (g, d, classify(g, d)))
++        assert classify(g, d) == "UNRESOLVED"
++    print("")
++    # 3) Gate fail overrides any scores; a high score cannot rescue a gate fail.
++    for d in [(4,)*8, (0,)*8, (3,3,3,3,3,3,3,3)]:
++        print("gate=False d=%r W=%.2f -> %s" % (d, normalized(d), classify(False, d)))
++        assert classify(False, d) == "FAIL"
++    print("")
++    # 4) Concrete boundary rows.
++    boundary = [
++        ("all fours, gate pass", True, (4,)*8, "PASS", "top score, W=4.00"),
++        ("all 3s, W=3.00", True, (3,)*8, "PASS", "PASS uses >=, not >"),
++        ("W=3.00, all>=2", True, (2,2,2,3,4,4,4,4), "PASS", "exact PASS threshold"),
++        ("W=2.95, all>=2", True, (2,2,2,4,4,4,4,3), "PARTIAL", "just below PASS"),
++        ("W=2.50 exactly", True, (2,2,2,2,2,2,4,4), "PARTIAL", "PARTIAL uses >= 2.50"),
++        ("W=2.45", True, (2,2,2,2,2,3,4,3), "FAIL", "just below PARTIAL"),
++        ("all 2s, W=2.00", True, (2,)*8, "FAIL", "all>=2 but W<2.50"),
++        ("dimension floor but high W", True, (0,3,4,4,4,4,4,4), "FAIL", "D1=0 overrides W=3.25"),
++        ("D1=1 but high W", True, (1,4,4,4,4,4,4,4), "FAIL", "D1=1 overrides W=3.55"),
++        ("gate fail, all 4s", False, (4,)*8, "FAIL", "gate fail overrides any score"),
++        ("missing D8", True, (3,3,3,3,3,3,3,None), "UNRESOLVED", "missing evidence cannot be PASS/PARTIAL/FAIL"),
++        ("gate not adjudicated", None, (4,)*8, "UNRESOLVED", "gate unknown"),
++    ]
++    print("## Boundary cases")
++    print("|case|gate|D1..D8|W|expected|actual|note|")
++    print("|---|---|---|---:|---|---|---|")
++    for name, gate, d, exp, note in boundary:
++        got = classify(gate, d)
++        w = "n/a" if any(x is None for x in d) else "%.2f" % normalized(d)
++        print("|%s|%s|%s|%s|%s|%s|%s|" % (name, gate, list(d), w, exp, got, note))
++        assert got == exp, (name, got, exp)
++    print("")
++    # 5) Find and show the exact threshold neighborhoods available on the integer grid.
++    print("## Exact threshold neighborhoods on the integer grid (gate pass, all dimension scores 2..4)")
++    targets = {}
++    for d in product(range(2, 5), repeat=8):
++        w = weighted_100(d)
++        if w in (245, 250, 295, 300) and w not in targets:
++            targets[w] = d
++    for w in (245, 250, 295, 300):
++        print("W=%.2f example=%r -> %s" % (w/100, targets[w], classify(True, targets[w])))
++    print("")
++    print("ALL ASSERTIONS PASSED")
++
++
++if __name__ == "__main__":
++    run()
+diff --git a/handoff/latest.json b/handoff/latest.json
+index f656197..06098d2 100644
+--- a/handoff/latest.json
++++ b/handoff/latest.json
+@@ -19,5 +19,11 @@
+     "verified": true,
+     "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+     "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-08/handoff.md"
++  },
++  "review": {
++    "received_at": "2026-12-20T13:56:44.000Z",
++    "verdict": "PASS_WITH_FINDINGS",
++    "findings": 2,
++    "status": "pending_human_confirmation"
+   }
+ }
+diff --git a/state/current.json b/state/current.json
+index f76d28d..186bf38 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 14,
+-  "as_of": "2026-12-20T20:57:46+08:00",
+-  "updated_at": "2026-12-20T12:57:51.375Z",
++  "revision": 15,
++  "as_of": "2026-12-20T21:56:52+08:00",
++  "updated_at": "2026-12-20T13:56:56.957Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。2026-12-20 另完成 EXPERIMENT-04 跨场景视频生产能力挑战方案设计（Assessment/Design only）：5场景（E4-A产品广告、E4-B门店、E4-C个人IP、E4-D科普、E4-E故事）；含完整任务书、统一8维0–4 rubric+门禁、工具/路线研究（2026-12-20公开源，35行landscape）、能力归属L0–L4/provenance ledger、预算/时间/风险、顺序与授权边界、能证明/不能证明。未生成视频、未付费、未改产品代码/main；待ChatGPT审查与Human授权。",
++  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。2026-12-20 另完成 EXPERIMENT-04 跨场景视频生产能力挑战方案设计（Assessment/Design only）：5场景、完整任务书、统一8维0–4 rubric+门禁、工具/路线研究、能力归属L0–L4、预算/时间/风险、顺序与授权边界、能证明/不能证明。随后收到 ChatGPT Round08 审查 PASS_WITH_FINDINGS，2条P1（F-01评分判定重叠、F-02产品/Harness执行边界）；已收件 MAICut-20261220-08 R-01 pending_human_confirmation，finding F-0020/F-0021。已完成设计修订：互斥评分决策树+781,250组合测试全通过；产品真实能力审计（当前产品不能产品原生完成任何E4场景，G-01…G-09，D-0 FAIL）；P0/P1/P2仍不授权；未改产品代码/main、无视频/付费。",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,15 +78,15 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "等待 ChatGPT 独立审查 EXPERIMENT-04 跨场景挑战方案（Round08 design assessment），再由 Human 决定是否批准未来 P0 工具标定≤US$120 与 P1 产品广告 pilot≤US$150（不自动启动，未授权前不生成/不采购/不改代码）。EXPERIMENT-03 三条 review 仍为 pending_human_confirmation：仍等 Human 在 DSH 执行 `/workbench confirm-review`（04/05/06，R-01）及随后 `/workbench accept <round> <commit>`；未设 CHATGPT_REVIEWED/HUMAN_ACCEPTED，不改变结论。",
++  "next_action": "等待 ChatGPT/Human 复审 Round09 的 F-01/F-02 修订（Round08 R-01 仍需 Human 执行 `/workbench confirm-review MAICut-20261220-08 R-01`；未设 CHATGPT_REVIEWED/HUMAN_ACCEPTED）。当前产品能力不足（G-01…G-09，D-0 FAIL）：不授权 P0/P1/P2；须先另批产品原生最小路径 PN-0（原P1预算内≤US$20，不是E4通过）与 PV-1 产品缺口切片（需另授权产品代码，当前禁止/未授权）。EXPERIMENT-03 三条 review 仍 pending，原 Human 命令也仍待执行。",
+   "last_change": {
+-    "at": "2026-12-20T12:57:51.375Z",
++    "at": "2026-12-20T13:56:56.957Z",
+     "by": "agent",
+-    "source": "EXPERIMENT-04 design task completed (Assessment/Experiment Design, 2026-12-20); state updated for Round08 handoff. No execution/payment/product code change.",
++    "source": "Human 2026-12-20 Round08 F-01/F-02 resolution instruction; review received pending; design revision complete (03/05/07/10 + tests/inventory); current r15.",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-04/README.md",
+-      "experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md",
+-      "experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md"
++      "experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md",
++      "experiments/EXPERIMENT-04/research/scoring_boundary_results.md",
++      "experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md"
+     ]
+   },
+   "next_node": "G1-M2"
+diff --git a/state/decisions.jsonl b/state/decisions.jsonl
+index dd12a4e..95424b0 100644
+--- a/state/decisions.jsonl
++++ b/state/decisions.jsonl
+@@ -14,3 +14,4 @@
+ {"schema_version":1,"id":"D-20261220-05","title":"EXPERIMENT-03 真实性、版权与付费边界","decision":"不得编造平台数据、评论、用户反馈或观看记录；不得把研究数量、报告篇幅、技术渲染或自我评价当作研究质量/用户验证；不擅自付费或使用新增付费服务；真实业务宣传必须有真实、授权、准确的素材与业务信息；缺少真实素材时可交文字方案、静态分镜或明确标注的内部 animatic，但不得把异地素材或 AI 生成画面冒充万宁真实体验。","status":"confirmed","source":"Human 2026-12-20 EXPERIMENT-03 goal-round 前置决定","recorded_at":"2026-12-20T11:19:31.000Z"}
+ {"schema_version":1,"id":"D-20261220-06","title":"EXPERIMENT-03 交接与审查状态","decision":"实验结束后创建独立 EXPERIMENT-03 Workbench Round，按现有规范 build/publish，verified=true，HARNESS_REPORTED；保留 Findings、Blockers、Decisions 和待验证假设；等待 ChatGPT 独立审查和 Human 裁定；不得自行填写 CHATGPT_REVIEWED 或 HUMAN_ACCEPTED；证据不足时如实报告 BLOCKED 或 INCONCLUSIVE。","status":"confirmed","source":"Human 2026-12-20 EXPERIMENT-03 goal-round 前置决定","recorded_at":"2026-12-20T11:19:31.000Z"}
+ {"schema_version":1,"id":"D-20261220-07","title":"正式接受 EXPERIMENT-03 ChatGPT Independent Review 意见","decision":"Human 于 2026-12-20 会话中正式接受 ChatGPT Independent Review — EXPERIMENT-03（verdict PASS_WITH_FINDINGS；overall PARTIAL / INCONCLUSIVE；F-01…F-05 保留 open）。可以记录相应 Human acceptance；不得将此误写为内容竞争力已验证，不构成新的研发、生产、发布或产品代码授权。正式 CHATGPT_REVIEWED / HUMAN_ACCEPTED 仍按 Workbench 协议等待 Human 的 DSH 命令确认。","status":"confirmed","source":"Human 2026-12-20 “MAICut EXPERIMENT-03 — ChatGPT Review Formal Recording” message","recorded_at":"2026-12-20T12:26:30.000Z"}
++{"schema_version":1,"id":"D-20261220-08","title":"EXPERIMENT-04 Round08 审查 F-01/F-02 设计修订（非执行授权）","decision":"Human 2026-12-20 指令：接受 ChatGPT 对 Round08 的独立审查（verdict PASS_WITH_FINDINGS；保留两项P1 F-01评分判定重叠、F-02产品/Harness边界未落实），要求在仅设计修订范围内修正并提交新的 Workbench Review Resolution Round；保留Round08固定交付和所有历史。不得扩大原预算/授权；不授权 P0/P1/P2 实际执行；不制作、不发布、不采购、不调用付费服务、不改 main/产品代码。此决定不是对修订完成的接受，也不是 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态。","status":"confirmed","source":"Human 2026-12-20 “MAICut EXPERIMENT-04｜ChatGPT 独立审查 Findings Resolution” instruction","recorded_at":"2026-12-20T13:56:52.000Z"}
+diff --git a/state/findings.jsonl b/state/findings.jsonl
+index 2b6f8dc..c047a1f 100644
+--- a/state/findings.jsonl
++++ b/state/findings.jsonl
+@@ -17,3 +17,5 @@
+ {"schema_version":1,"id":"F-0017","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-03","severity":"P2","summary":"F-03 — P2: Comment-based viewer-task conclusions remain exploratory","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
+ {"schema_version":1,"id":"F-0018","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-04","severity":"P2","summary":"F-04 — P2: Small-sample blind-test thresholds are formative, not performance proof","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
+ {"schema_version":1,"id":"F-0019","round":"MAICut-20261220-05","reviewed_commit":"e0d6220a014fee73693902fc6a3d209dde69e532","review_id":"R-01","source_id":"F-05","severity":"P2","summary":"F-05 — P2: Media-level independent verification remains incomplete","status":"open","created_at":"2026-12-20T12:26:02.497Z","updated_at":"2026-12-20T12:26:02.497Z","closure_evidence":[],"history":[{"status":"open","at":"2026-12-20T12:26:02.497Z","by":"ChatGPT review","evidence_refs":["R-01"]}]}
++{"schema_version":1,"id":"F-0020","round":"MAICut-20261220-08","reviewed_commit":"9077d1195998736c7bde9a8cfe515de4c6b0ac68","review_id":"R-01","source_id":"F-01","severity":"P1","summary":"F-01 — P1: 评分 PASS / PARTIAL 判定条件存在逻辑重叠。","status":"addressed","created_at":"2026-12-20T13:56:44.000Z","updated_at":"2026-12-20T13:56:59.767Z","closure_evidence":["experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md#3-评分决策规则f-01-修订版2026-12-20执行前锁定","experiments/EXPERIMENT-04/research/scoring_boundary_tests.py","experiments/EXPERIMENT-04/research/scoring_boundary_results.md","experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md"],"history":[{"status":"open","at":"2026-12-20T13:56:44.000Z","by":"ChatGPT review","evidence_refs":["R-01"]},{"status":"addressed","at":"2026-12-20T13:56:59.767Z","by":"agent-or-human","note":"F-01修订：03 §3改为先后有序、互斥穷尽的判定树（权重不变）；5^8×2 gate组合穷举测试全断言通过；含边界案例与D长度/缺失输入修复。待ChatGPT/Human复核，未关闭。","evidence_refs":["experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md#3-评分决策规则f-01-修订版2026-12-20执行前锁定","experiments/EXPERIMENT-04/research/scoring_boundary_tests.py","experiments/EXPERIMENT-04/research/scoring_boundary_results.md","experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md"]}]}
++{"schema_version":1,"id":"F-0021","round":"MAICut-20261220-08","reviewed_commit":"9077d1195998736c7bde9a8cfe515de4c6b0ac68","review_id":"R-01","source_id":"F-02","severity":"P1","summary":"F-02 — P1: MAICut 产品实际执行能力与 Harness 临时执行能力的边界尚未充分落实到执行方案。","status":"addressed","created_at":"2026-12-20T13:56:44.000Z","updated_at":"2026-12-20T13:57:00.983Z","closure_evidence":["experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md","experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md","experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md","experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md"],"history":[{"status":"open","at":"2026-12-20T13:56:44.000Z","by":"ChatGPT review","evidence_refs":["R-01"]},{"status":"addressed","at":"2026-12-20T13:57:00.983Z","by":"agent-or-human","note":"F-02修订：05增加产品现状/执行责任矩阵/H类不计L级/证据字段；07增加D-0 FAIL、PN-0→PV-1→E4-A产品原生pilot最小路径、预算不扩大；产品审计确认当前5场景不能产品原生完整运行，G-01…G-09。待复核，未关闭。","evidence_refs":["experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md","experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md","experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md","experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md"]}]}
+diff --git a/state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md b/state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md
+new file mode 100644
+index 0000000..455724f
+--- /dev/null
++++ b/state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md
+@@ -0,0 +1,91 @@
++# ChatGPT 独立审查 — EXPERIMENT-04 Round08（Findings Resolution）
++
++Verdict: PASS_WITH_FINDINGS
++
++项目：MAICut
++仓库：liguanglong11/MAICut
++审查对象：Round08，固定 commit 9077d1195998736c7bde9a8cfe515de4c6b0ac68
++
++## Findings
++
++F-01 — P1: 评分 PASS / PARTIAL 判定条件存在逻辑重叠。
++F-02 — P1: MAICut 产品实际执行能力与 Harness 临时执行能力的边界尚未充分落实到执行方案。
++
++## 一、审查结论
++
++ChatGPT 独立审查 Verdict：
++
++PASS_WITH_FINDINGS
++
++总体方案通过，保留两个 P1 Findings：
++
++* F-01：评分 PASS / PARTIAL 判定条件存在逻辑重叠。
++* F-02：MAICut 产品实际执行能力与 Harness 临时执行能力的边界尚未充分落实到执行方案。
++
++完整审查意见以本指令为准。
++
++## 二、修正任务
++
++F-01：修正评分判定逻辑
++
++修改 03_EVALUATION_RUBRIC.md。
++
++要求：
++
++* PASS、PARTIAL、FAIL、无法判断必须互斥。
++* 所有可能的加权分和单维分组合必须有唯一判定。
++* 不允许修改评分权重来掩盖现有问题。
++* 给出边界案例，验证评分规则没有冲突。
++
++F-02：明确 MAICut 与 Harness 的执行边界
++
++修改 05_CAPABILITY_ATTRIBUTION.md、07_EXECUTION_ORDER_AND_NEXT_AUTH.md，必要时同步其他相关任务书。
++
++要求：
++
++1. 明确 MAICut 产品自身实际执行的步骤。
++2. 明确 Harness 仅提供的临时协助。
++3. 明确外部模型和工具提供的能力。
++4. 每项关键能力必须有对应执行证据。
++5. Harness 临时完成的工作不得计为 MAICut 产品能力。
++6. 如果现有 MAICut 产品无法承担某个步骤，记录为产品能力缺口，不得用 Harness 绕过后宣称通过。
++7. 不要求本轮修改 MAICut 产品代码。
++
++必须回答：
++
++在不让 Harness 代替产品执行的情况下，我们如何通过 EXPERIMENT-04 验证 MAICut 自身的真实能力？
++
++如果现有产品能力不足，必须明确指出，并给出最小化的后续验证路径。
++
++## 三、保持不变的事项
++
++* 保留五个既定场景。
++* 保留产品广告作为首个 Pilot。
++* 保留现有工具探索方向。
++* 保留八维评分权重，除非发现计算错误。
++* 保留 L0–L4 证据等级。
++* 保留所有历史实验失败记录。
++* 不重新开展大规模工具研究。
++* 不制作视频、不发布。
++* 不调用付费服务、不采购。
++* 不修改 main。
++* 不修改产品代码。
++
++## 四、交付要求
++
++一次性完成修订、自审和边界案例验证。
++
++创建新的 Workbench Review Resolution Round，保留 Round08 原始固定交付，不覆盖历史文件。
++
++交付：
++
++* 修订文件；
++* F-01/F-02 解决证据；
++* 评分边界测试结果；
++* MAICut/Harness/External 的执行责任矩阵；
++* 最小化执行路径；
++* 新的预算和授权边界（不得扩大原授权）。
++
++最终状态明确区分 HARNESS_REPORTED、CHATGPT_REVIEWED 和 HUMAN_ACCEPTED。
++
++本任务仅授权设计修订，不授权 P0、P1 或 P2 实际执行。
+diff --git a/state/rounds/MAICut-20261220-08.json b/state/rounds/MAICut-20261220-08.json
+index 205ffc0..e5d390f 100644
+--- a/state/rounds/MAICut-20261220-08.json
++++ b/state/rounds/MAICut-20261220-08.json
+@@ -155,7 +155,23 @@
+     "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261220-08/handoff.md",
+     "branch_created": false
+   },
+-  "reviews": [],
++  "reviews": [
++    {
++      "id": "R-01",
++      "status": "pending_human_confirmation",
++      "received_at": "2026-12-20T13:56:44.000Z",
++      "source": "ChatGPT 独立审查 — EXPERIMENT-04 Round08 Findings Resolution（Human 2026-12-20 指令；原文完整保留，仅补 Verdict: 行与 ## Findings 的规范 F-01/F-02 两行以通过 Workbench 解析）",
++      "reviewer": "ChatGPT Independent Reviewer（由 Human 提供的审查文本；描述性标签）",
++      "reviewed_commit": "9077d1195998736c7bde9a8cfe515de4c6b0ac68",
++      "verdict": "PASS_WITH_FINDINGS",
++      "text_sha256": "34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340",
++      "text_path": "state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md",
++      "finding_ids": [
++        "F-0020",
++        "F-0021"
++      ]
++    }
++  ],
+   "human_acceptance": null,
+   "context_revision": "4639ede85b43f7b86f08282d319e890aaca6df6c4e105bbe41288a016b08886b"
+ }

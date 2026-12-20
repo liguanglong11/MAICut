@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T13:57:22.300Z",
+  "round": "MAICut-20261220-09",
+  "slug": "MAICut-20261220-09",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "mode": "assessment",
+  "branch": "experiment-04-review-resolution-20261220",
+  "commit": "5eb132f473e941a15ab0a2c53f2fcd5689e28fed",
+  "base": "889e9c84b7f69854720797023c9672bf742994bb",
+  "question": "这是 Round08 的 Review Resolution / design-only round，请只复核 F-01/F-02 是否解决与本轮是否遵守边界；不是执行请求、也不构成生产授权。F-01：03 §3 是否已为互斥且穷尽的唯一判定（gate失败、未决/缺失、W<2.5、2.5≤W<3、W≥3及D≤1优先）；权重未改；5^8×2=781,250 全枚举/边界案例是否足够、是否仍有漏洞？F-02：05 是否清楚给出当前产品实际执行的步骤、Harness仅测试驱动/不得代做、外部与人类边界；工作台finding F-0021的解决证据是否足够？07 的D-0 FAIL、产品原生 vs Harness H1两轨、PN-0→PV-1→E4-A产品原生pilot最小路径、预算不扩大是否合理；是否还有把Harness完成算作MAICut能力或绕过缺口的地方？请核对当前产品不能产品原生完成任何E4场景的判断是否有源码依据、是否过度。请指出必须再修之处；如同意两项已addressed请明确，但仍不要写任何未获Human命令确认的正式状态/执行授权。",
+  "declared_change_count": 20,
+  "cumulative_change_count": 20,
+  "files": [
+    {
+      "path": "experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md",
+      "status": "modified",
+      "lines": 102,
+      "bytes": 11097,
+      "sha256": "a0cdfef3491fea430d3d60166419efd95c4f836b01c1bb35394da495d6c73901",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/00_EXPERIMENT_04_PLAN.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md",
+      "status": "modified",
+      "lines": 254,
+      "bytes": 21007,
+      "sha256": "3fb878b2fda4219da146964e451b7fe1c3cab681d287a9f03b75936f3b140e44",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/02_SCENARIO_BRIEFS.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md",
+      "status": "modified",
+      "lines": 203,
+      "bytes": 17214,
+      "sha256": "d8b28fb056f05ef53d4ca7ec0a25578cc16a6da221ebb0ad49a4a277aba48318",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/03_EVALUATION_RUBRIC.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md",
+      "status": "modified",
+      "lines": 96,
+      "bytes": 14277,
+      "sha256": "123fcdca070dcf2dc4755396de82c4d718cc33a3ce58abaa959a6f20e3971b73",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/04_TOOL_TECH_ROUTE_RESEARCH.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md",
+      "status": "modified",
+      "lines": 173,
+      "bytes": 16845,
+      "sha256": "5c732670ed93228405dbfc5323239e670bd60ce88280899d5ec4b3be9bc72859",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/05_CAPABILITY_ATTRIBUTION.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md",
+      "status": "modified",
+      "lines": 83,
+      "bytes": 7289,
+      "sha256": "5d6cab8944309f0eabff3a5fcf9801beed164ce29d98ca590b73b0d83a869fdd",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/06_BUDGET_TIME_RISK.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md",
+      "status": "modified",
+      "lines": 115,
+      "bytes": 9547,
+      "sha256": "0734fd2b20bb543d85ca0ab530dd632708c81f74f3aa314420bb6090c89e2b33",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/07_EXECUTION_ORDER_AND_NEXT_AUTH.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md",
+      "status": "modified",
+      "lines": 76,
+      "bytes": 7267,
+      "sha256": "1db1a9273a459e47912d4084b4fb598b2337170e354842c2f3f5477c2a452bb0",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/08_WHAT_IT_CAN_AND_CANNOT_PROVE.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md",
+      "status": "modified",
+      "lines": 86,
+      "bytes": 6105,
+      "sha256": "7aa03279479ba6b0cc257d10d9edc758698e0877bc827e342ef2dd4ee68b4d23",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/09_VALIDITY_AND_ANTI_GAMING.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md",
+      "status": "added",
+      "lines": 110,
+      "bytes": 11422,
+      "sha256": "60e32cbb5e4e837e43984f7a23821a20297fc9dda7625c474becc6121ec1bba7",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/README.md",
+      "status": "modified",
+      "lines": 40,
+      "bytes": 3703,
+      "sha256": "b447aa3a2156c6511f899081f43141ed8ec0dd37bada018cf4bf004053f50857",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/README.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md",
+      "status": "added",
+      "lines": 77,
+      "bytes": 10080,
+      "sha256": "d083c137cd326b3996657db7586286bf85401deaa44a1f19f42301fffa8ac7e3",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/research/scoring_boundary_results.md",
+      "status": "added",
+      "lines": 45,
+      "bytes": 2297,
+      "sha256": "a58e81bd2ee3a8df7e7681689d1581008ad1c7929d4a1ba21818652e99a0b242",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/research/scoring_boundary_results.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/research/scoring_boundary_results.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-04/research/scoring_boundary_tests.py",
+      "status": "added",
+      "lines": 159,
+      "bytes": 6485,
+      "sha256": "ceb8cf62a6bb43e4f0a0e168687a749a28313625263e0c714b4688673124b606",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/research/scoring_boundary_tests.py",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/experiments/EXPERIMENT-04/research/scoring_boundary_tests.py"
+    },
+    {
+      "path": "handoff/latest.json",
+      "status": "modified",
+      "lines": 29,
+      "bytes": 1473,
+      "sha256": "3d9c26260e27e2b5a15656fc41e659e9e55eb1e4946e3af74680d4c8b4e0f64d",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/handoff/latest.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/handoff/latest.json"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 93,
+      "bytes": 6039,
+      "sha256": "30d17de9d2f1cc692834fa6d11fc348a55231d3e18fb5aa979971e6567a9ef95",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/current.json"
+    },
+    {
+      "path": "state/decisions.jsonl",
+      "status": "modified",
+      "lines": 17,
+      "bytes": 8054,
+      "sha256": "bdbed86d5524d6190eba562e8793f73e9d6f729709a06a79f3cb76a793224c6c",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/decisions.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/decisions.jsonl"
+    },
+    {
+      "path": "state/findings.jsonl",
+      "status": "modified",
+      "lines": 21,
+      "bytes": 15451,
+      "sha256": "5ea68d175bfafec7b6c9d8f3c6ab34cf2d52564f0277d47aff0cf9006d5638f9",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/findings.jsonl",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/findings.jsonl"
+    },
+    {
+      "path": "state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md",
+      "status": "added",
+      "lines": 91,
+      "bytes": 2992,
+      "sha256": "34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/reviews/MAICut-20261220-08/34f4f5cf868682d1dcd0faca7db847350e0126ef436871591a106250102a2340.md"
+    },
+    {
+      "path": "state/rounds/MAICut-20261220-08.json",
+      "status": "modified",
+      "lines": 177,
+      "bytes": 7912,
+      "sha256": "ea593fd9a41624641bffb65aa8646749ad4b4fcff6b068b44268a6e48faae212",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/rounds/MAICut-20261220-08.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/5eb132f473e941a15ab0a2c53f2fcd5689e28fed/state/rounds/MAICut-20261220-08.json"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261220-09/L1.md",
+    "L2": "handoff/rounds/MAICut-20261220-09/L2.md",
+    "L3": "handoff/rounds/MAICut-20261220-09/L3.json"
+  },
+  "report_sha256": {
+    "L1": "fc3e301b2b27f2355ec831f36f5bc56aa358735e8750e6e2512c8a165201dfc5",
+    "L2": "9823f5024bb377b8df89b6b42e62be931d909e95b4acda9debb1d42541e30d39",
+    "L3": "6e76f8b4289620914d1ddd510a0cfe0a3743f9b5cdfc5ba11a74ee0426ddceb9"
+  }
+}
