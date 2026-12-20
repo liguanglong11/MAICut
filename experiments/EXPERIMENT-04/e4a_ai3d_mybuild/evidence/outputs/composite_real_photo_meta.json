@@ -1,0 +1,13 @@
+{
+  "source_photo": "Pexels #26747989 (photo by Image Hunter) https://www.pexels.com/fr-fr/photo/maisons-bureau-peinture-maison-26747989/ License: Pexels free",
+  "photo_file": "evidence/real_photos/pexels_26747989.jpg",
+  "lamp_matte": "evidence/outputs/blender_luma_matte_open.png (Blender Cycles CPU, original LUMA GLB, film_transparent)",
+  "placement_px": [
+    625,
+    530
+  ],
+  "lamp_height_px": 180,
+  "scaling_note": "tiny desk-lamp scale (~0.43m), not original 1.5m product height; single view; simplified shadow only",
+  "lighting_note": "photo window is right; the transparent render main key came from left/HDRI - direction mismatch remains",
+  "occlusion_note": "no per-pixel occlusion from chair/wall; shallow compositing only"
+}

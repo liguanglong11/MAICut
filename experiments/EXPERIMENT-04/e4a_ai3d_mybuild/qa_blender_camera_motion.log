@@ -1,0 +1,30 @@
+00:00.632  blend            | Read blend: "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio_open.blend"
+00:01.997  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_001.png'
+00:02.952  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_002.png'
+00:03.941  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_003.png'
+00:04.972  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_004.png'
+00:05.948  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_005.png'
+00:06.967  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_006.png'
+00:07.977  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_007.png'
+00:08.998  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_008.png'
+00:10.422  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_009.png'
+00:11.449  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_010.png'
+00:12.512  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_011.png'
+00:13.508  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_012.png'
+00:14.579  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_013.png'
+00:15.585  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_014.png'
+00:16.527  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_015.png'
+00:17.551  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_016.png'
+00:18.524  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_017.png'
+00:19.496  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_018.png'
+00:20.469  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_019.png'
+00:21.418  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_020.png'
+00:22.366  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_021.png'
+00:23.303  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_022.png'
+00:24.297  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_023.png'
+00:25.295  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_camera_motion_frames/frame_024.png'
+CAM_ORIG (1.95, -4.35, 1.38) target (0.18000000715255737, 0.0, 0.8799999952316284)
+MOTION_DONE 24
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

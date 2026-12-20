@@ -1,0 +1,37 @@
+CONSOLE log [渲染器] 启动完成 179 ms（含库初始化；后处理预编译 35 ms）
+CONSOLE warning [.WebGL-0x11c0082e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CONSOLE warning [.WebGL-0x11c0082e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CONSOLE warning [.WebGL-0x11c0082e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CONSOLE warning [.WebGL-0x11c0082e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+TITLE MAIBuild · 园区规格渲染器
+BODY_TEXT 打开 JSON…
+示例
+保存
+另存为…
+☁ 存回服务器
+✨ 画质
+🌙 夜景
+✂ 剖切
+⬚ 结构
+🧱 可拆
+复位视角
+标注
+🧨 炸散
+✅ 自检
+🔍 体检
+📊 清单造价
+导出 GLB
+↶
+↷
+未加载 JSON · 请打开文件或拖入 .json
+MAIBuild · 园区渲染器
+
+尚未加载 —— 点击左上角「打开 JSON…」选择规格文件（.json / 本渲染器导出的 .glb）
+
+或直接把 维纳乐园_园区规格.json / .glb 拖入窗口
+
+左键旋转 · 滚轮缩放 · 右键/Shift 平移 · 点击建筑→楼层→房间逐层下钻 · Esc 回园区 · Ctrl+Z 撤销 / Ctrl+Shift+Z 重做
+DOM {"inputs":[{"id":"file","type":"file","accept":".json,.glb,application/json,model/gltf-binary","style":null,"value":""},{"id":"chk-labels","type":"checkbox","accept":null,"style":null,"value":"on"}],"buttons":[{"id":"btn-open","text":"打开 JSON…","title":"","disabled":false},{"id":"btn-demo","text":"示例","title":"","disabled":false},{"id":"btn-save","text":"保存","title":"","disabled":false},{"id":"btn-export","text":"另存为…","title":"","disabled":false},{"id":"btn-sync","text":"☁ 存回服务器","title":"把当前规格存回服务器（/api/yp-spec），代理可直接读取并作为下一版调整的基础","disabled":false},{"id":"btn-fx","text":"✨ 画质","title":"画质链路：环境光 + 接触阴影（夜景加辉光）；关掉=直渲对比","disabled":false},{"id":"btn-night","text":"🌙 夜景","title":"切换夜间光照：熄日光、点亮灯具真光源、点亮建筑窗","disabled":false},{"id":"btn-section","text":"✂ 剖切","title":"剖切：沿 X/Z 方向切一刀看内部（再点关闭）","disabled":false},{"id":"btn-struct","text":"⬚ 结构","title":"结构件显示/隐藏（规格里有 建筑.结构 时生效）","disabled":false},{"id":"btn-teardown","text":"🧱 可拆","title":"改造视角：绿=可拆 · 红=承重（依据构件清单的 承重/可拆 标记）","disabled":false},{"id":"btn-reset","text":"复位视角","title":"回到初始视角","disabled":false},{"id":"btn-explode","text":"🧨 炸散","title":"楼栋分层炸散：把当前楼栋的各层摊开，点某层楼板即可进入该层","disabled":false},{"id":"btn-check","text":"✅ 自检","title":"只读自检：朝向表一致性 / 尺寸覆盖 / 引擎件与手工件构成","disabled":false},{"id":"btn-audit","text":"🔍 体检","title":"陈设体检（室内 7 条 + 户外 5 条），导出问题清单 CSV","disabled":false},{"id":"btn-sheet","text":"📊 清单造价","title":"房间面积 / 陈设清单 / 类型汇总 / 造价汇总，4 份 CSV","disabled":false},{"id":"btn-glb","text":"导出 GLB","title":"","disabled":false},{"id":"btn-undo","text":"↶","title":"Ctrl+Z","disabled":true},{"id":"btn-redo","text":"↷","title":"Ctrl+Shift+Z / Ctrl+Y","disabled":true},{"id":"load-demo","text":"载入示例园区（在线）","title":"","disabled":false}],"selects":[],"globals":["__SKY_PHOTO","__THREE__","__venaEmbedded","__venaRailRanges","__venaRailingGroups","__vena"],"loaderMessages":null}
+INPUT_COUNT 1
+SET_INPUT_FILES_OK
+AFTER {"body":"打开 JSON…\n示例\n保存\n另存为…\n☁ 存回服务器\n✨ 画质\n🌙 夜景\n✂ 剖切\n⬚ 结构\n🧱 可拆\n复位视角\n标注\n🧨 炸散\n✅ 自检\n🔍 体检\n📊 清单造价\n导出 GLB\n↶\n↷\n未加载 JSON · 请打开文件或拖入 .json\n请先加载园区 JSON，再导入 GLB 摆件\nMAIBuild · 园区渲染器\n\n尚未加载 —— 点击左上角「打开 JSON…」选择规格文件（.json / 本渲染器导出的 .glb）\n\n或直接把 维纳乐园_园区规格.json / .glb 拖入窗口\n\n左键旋转 · 滚轮缩放 · 右键/Shift 平移 · 点击建筑→楼层→房间逐层下钻 · Esc 回园区 · Ctrl+Z 撤销 / Ctrl+Shift+Z 重做","toast":["window.__SKY_PHOTO=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgI","导出 GLB","请先加载园区 JSON，再导入 GLB 摆件","尚未加载 —— 点击左上角「打开 JSON…」选择规格文件（.json / 本渲染器导出的 .glb）","维纳乐园_园区规格.json / .glb","松开以加载园区规格 JSON / GLB","{\n \"schema版本\": 1,\n \"说明\": \"furnish 引擎规则库（数据文件，引擎只读）。四层结构：维度通道注册表（有哪些可调维度）→ 全局约束（所有布局的硬底线）→ 常识规则库（功能→家具清单模板）→ 设计模式卡片（大师原则，可被风格包引用）→ 风格包（维度取值的签名）。新增理念/风格 = 加数据，不改引擎。\",\n \"维度通道\": [\n  {\n   \"id\": \"布局\",\n   \"适","{\n \"schema版本\": \"1.0\",\n \"文件说明\": \"素材注册表（L3，立项书 §4/§5.0）：渲染器与 furnish 引擎按 id 引用素材；JSON 出现未登记类型时跳过并 toast，规则卡引用缺失素材自动降级同类默认。类型：generator=参数化生成器（引用=PROP_GENS key，几何现场编译，体积增量 0）；procedural=程序化纹理（引用=内置纹理器 fa","window.FurnishEngine = (function () {\n/**\n * furnish 引擎 v0.2（一期：布局通道 + 五套功能模板 + 语义朝向）\n * - 同构：node CLI 与浏览器单文件渲染器共用同一核心（零依赖、不碰 fs/process/DOM）\n * - 浏览器：build.mjs 把本文件包成 IIFE → window.FurnishEngine = {","window.THREE = (function () {\nconst __core = (function () {\n/**\n * @license\n * Copyright 2010-2026 Three.js Authors\n * SPDX-License-Identifier: MIT\n */\nconst REVISION = '186';\n\n/**\n * Represents mouse","window.GLTFExporter = (function () {\nconst {\n\tBufferAttribute,\n\tClampToEdgeWrapping,\n\tColor,\n\tDoubleSide,\n\tInterpolateDiscrete,\n\tInterpolateLinear,\n\tNoColorSpace,\n\tLinearFilter,\n\tLinearMipmapLinearFil","window.GLTFLoader = (function () {\nconst __BGU = (function () {\nconst {\n\tBufferAttribute,\n\tBufferGeometry,\n\tFloat32BufferAttribute,\n\tInstancedBufferAttribute,\n\tInterleavedBuffer,\n\tInterleavedBufferAtt","/* 维纳乐园 · 园区规格离线渲染器\n * 纯本地单文件运行：不联网、不依赖任何服务或 AI。\n * 几何规则与 Edit3D 项目（vena-park）一致：\n * 规格坐标 X东/Y北/Z上 → Three X东/Y上/Z=-y（z 南正北负）。\n * 全局依赖：window.THREE（由构建脚本内联注入）。 */\n(function () {\n'use strict'\nconst T0 "],"inputs":[{"id":"file","accept":".json,.glb,application/json,model/gltf-binary","value":"","hidden":true},{"id":"chk-labels","accept":null,"value":"on","hidden":false}],"canvasCount":1,"globals":["__SKY_PHOTO","__THREE__","__venaEmbedded","__venaRailRanges","__venaRailingGroups","__vena"]}

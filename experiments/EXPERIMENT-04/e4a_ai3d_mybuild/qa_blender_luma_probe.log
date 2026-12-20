@@ -1,0 +1,52 @@
+05:55:43 | INFO: Data are loaded, start creating Blender stuff
+05:55:43 | INFO: Blender create Mesh node 0
+05:55:43 | INFO: Blender create Mesh node 1
+05:55:43 | INFO: Blender create Mesh node 2
+05:55:43 | INFO: Blender create Mesh node 3
+05:55:43 | INFO: Blender create Mesh node 4
+05:55:43 | INFO: Blender create Mesh node 5
+05:55:43 | INFO: Blender create Mesh node 6
+05:55:43 | INFO: Blender create Mesh node 7
+05:55:43 | INFO: Blender create Mesh node 8
+05:55:43 | INFO: Blender create Mesh node 9
+05:55:43 | INFO: Blender create Mesh node 10
+05:55:43 | INFO: Blender create Mesh node 11
+05:55:43 | INFO: Blender create Mesh node 12
+05:55:43 | INFO: Blender create Mesh node 13
+05:55:43 | INFO: Blender create Mesh node 14
+05:55:43 | INFO: Blender create Mesh node 15
+05:55:43 | INFO: Blender create Mesh node 16
+05:55:43 | INFO: Blender create Mesh node 17
+05:55:43 | INFO: Blender create Mesh node 18
+05:55:43 | INFO: Blender create Mesh node 19
+05:55:43 | INFO: Blender create Mesh node 20
+05:55:43 | INFO: Blender create Mesh node 21
+05:55:43 | INFO: Blender create Mesh node 22
+05:55:43 | INFO: Blender create Mesh node 23
+05:55:43 | INFO: Blender create Mesh node 24
+05:55:43 | INFO: Blender create Mesh node 25
+05:55:43 | INFO: Blender create Mesh node 26
+05:55:43 | INFO: Blender create Mesh node 27
+05:55:43 | INFO: Blender create Mesh node 28
+05:55:43 | INFO: Blender create Mesh node 29
+05:55:43 | INFO: Blender create Mesh node 30
+05:55:43 | INFO: Blender create Mesh node 31
+05:55:43 | INFO: Blender create Mesh node 32
+05:55:43 | INFO: Blender create Mesh node 33
+05:55:43 | INFO: Blender create Mesh node 34
+05:55:43 | INFO: Blender create Mesh node 35
+05:55:43 | INFO: Blender create Mesh node 36
+05:55:43 | INFO: Blender create Mesh node 37
+05:55:43 | INFO: Blender create Mesh node 38
+05:55:43 | INFO: glTF import finished in 0.09s
+IMPORT_SECONDS 0.204
+COUNTS 53 MESH 43 EMPTY 10 CAM 0 LIGHT 0
+ACTION_COUNT 0 MATERIAL_COUNT 10 IMAGE_COUNT 1
+PARENT_COUNTS 52 ROOTS 1 MAX_DEPTH n/a
+TOP_NAMES ['Mesh_0', 'Mesh_1', 'Mesh_10', 'Mesh_11', 'Mesh_12', 'Mesh_13', 'Mesh_14', 'Mesh_15', 'Mesh_16', 'Mesh_17', 'Mesh_18', 'Mesh_19', 'Mesh_2', 'Mesh_20', 'Mesh_21']
+MATERIAL_NAMES ['Material_0', 'Material_1', 'Material_2', 'Material_3', 'Material_4', 'Material_5', 'Material_6', 'Material_7', 'Material_8', 'Material_9']
+DIMENSIONS [2.133, 2.156, 1.906]
+PARENT_EXAMPLES [('Mesh_0', 'Node_0'), ('Mesh_1', 'Node_0'), ('Mesh_10', 'Node_10'), ('Mesh_11', 'Node_0'), ('Mesh_12', 'Node_0'), ('Mesh_13', 'Node_16'), ('Mesh_14', 'Node_16'), ('Mesh_15', 'Node_16'), ('Mesh_16', 'Node_20'), ('Mesh_17', 'Node_20'), ('Mesh_18', 'Node_20'), ('Mesh_19', 'Node_24')]
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

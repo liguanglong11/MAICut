@@ -1,0 +1,6 @@
+a4a8bb4 2026-12-21 05:50:40 +0800 workbench: record Commercial Alpha publication HARNESS_REPORTED @ 16e42280
+bb5711e 2026-12-21 05:44:45 +0800 workbench: round 3DBUILD-COMMERCIAL-ALPHA-01 delivery (AC-01/AR-01 alpha, evidence, limits)
+10fb9a2 2026-12-21 05:44:29 +0800 feat(alpha): commercial AC-01/AR-01 controlled run, method library, Shapely/CP-SAT/IFC experiments, 16-dim eval and limitations
+d9f1528 2026-12-21 05:30:45 +0800 workbench: 记录 3DBUILD-20261221-06 A0+A1 发布（HARNESS_REPORTED @ eeba64f2）
+3c1cb7d 2026-12-21 05:24:44 +0800 workbench: round 3DBUILD-20261221-06 A0+A1 Design Core foundation delivery
+87edf32 2026-12-21 05:24:27 +0800 feat(design-core): A0 freeze + A1 registry, runner, evidence/eval/decision, revision/rollback (13 new tests)

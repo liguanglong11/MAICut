@@ -1,0 +1,22 @@
+const pw=require('/tmp/e03_pydeps/playwright/driver/package');
+const path=require('path');
+(async()=>{
+  const root=path.resolve(__dirname,'..'); const mb='/Users/wang/projects/3D建模/交接包/MAIBuild.html';
+  const specPath='/Users/wang/projects/3D建模/交接包/维纳乐园_园区规格.json';
+  const luma='/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb';
+  const b=await pw.chromium.launch({executablePath:'/tmp/e03_browsers/chrome-headless-shell-mac-arm64/chrome-headless-shell',headless:true,args:['--allow-file-access-from-files','--enable-webgl','--ignore-gpu-blocklist']});
+  const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
+  await p.goto('file://'+mb,{waitUntil:'load',timeout:120000});
+  await p.locator('#file').setInputFiles(specPath); await p.waitForFunction(()=>!!window.__venaSpec,{timeout:120000}); await p.waitForTimeout(500);
+  await p.evaluate(()=>window.__vena.focusTo({level:'room',bid:'C',fidx:0,ridx:2}));
+  await p.waitForTimeout(1200);
+  console.log('ROOM',JSON.stringify(await p.evaluate(()=>({loc:window.__vena.propLoc(),txt:(document.body.innerText||'').split('\n').filter(x=>/C栋|房间2|m²|摆件/.test(x)).slice(0,10)}))));
+  await p.screenshot({path:path.join(root,'evidence/mybuild_08_room_C1_room2_before.png')});
+  await p.locator('#file').setInputFiles(luma);
+  await p.waitForFunction(()=>JSON.stringify(window.__venaSpec||{}).includes('luma_open'),{timeout:60000});
+  await p.waitForTimeout(5000);
+  let info=await p.evaluate(()=>{let s=window.__venaSpec; let rs=[];const scan=(loc,arr)=>{for(const x of arr||[])if(x.名称==='luma_open')rs.push({loc,id:x.id,位置:x.位置,旋转:x.旋转,参数:x.参数})}; scan('park',s.园区.摆件);for(const [bid,b] of Object.entries(s.园区.建筑||{}))for(const [fi,f] of (b.楼层||[]).entries())for(const [ri,r] of (f.房间||[]).entries())scan([bid,fi,ri],r.摆件);return {loc:window.__vena.propLoc(),rs};});
+  console.log('IMPORTED',JSON.stringify(info).slice(0,800));
+  await p.screenshot({path:path.join(root,'evidence/mybuild_09_room_C1_room2_luma.png')});
+  await b.close();
+})();

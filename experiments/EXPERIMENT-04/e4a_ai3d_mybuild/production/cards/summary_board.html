@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#050b08;color:#eee3cd;font-family:"Avenir Next","Helvetica Neue",sans-serif}
+.board{width:1920px;height:1080px;padding:34px 46px 24px;background:radial-gradient(1100px 650px at 20% 0%,rgba(66,110,79,.25),transparent 60%),linear-gradient(145deg,#07100b,#040908 70%);display:flex;flex-direction:column}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(210,185,140,.28);padding-bottom:12px}
+h1{font-family:"Songti SC",serif;font-weight:400;font-size:43px;letter-spacing:.04em;margin:0}
+.sub{font-size:17px;color:#9eb09b;letter-spacing:.12em;text-align:right;line-height:1.45}
+.grid{flex:1;display:grid;grid-template-columns:670px 1fr 1fr;grid-template-rows:410px 1fr;gap:18px;padding-top:18px;min-height:0}
+.p{position:relative;border:1px solid rgba(210,185,140,.22);border-radius:4px;overflow:hidden;background:#0a120e}
+.p img{width:100%;height:100%;object-fit:contain;display:block}
+.p .lab{position:absolute;left:0;bottom:0;width:100%;padding:8px 12px;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.0));font-size:18px;line-height:1.3}
+.p .tag{position:absolute;left:10px;top:10px;padding:4px 9px;background:#06110bcc;border:1px solid #c7a66a80;border-radius:3px;font-size:16px;color:#e6cc99}
+.a{grid-row:1/3}.b{grid-column:2;grid-row:1}.c{grid-column:3;grid-row:1}.d{grid-column:2;grid-row:2}.e{grid-column:3;grid-row:2}
+.diptych{display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%}
+.diptych img{height:100%;object-fit:contain;width:100%}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.stat{border:1px solid rgba(210,185,140,.25);padding:10px 14px;background:rgba(255,255,255,.022)}.stat b{display:block;font-size:26px;color:#e6cc99;font-weight:500}.stat span{font-size:16px;color:#adc0ac}
+.directions{font-size:17px;color:#b9c5b7;line-height:1.55;margin-top:12px}.directions b{color:#e3c68e;font-weight:500}
+.foot{display:flex;justify-content:space-between;color:#7f9583;font-size:14px;border-top:1px solid rgba(210,185,140,.2);padding-top:9px;margin-top:10px}
+.red{color:#e39a7b}.grn{color:#b7cf9f}.amb{color:#e3c68e}
+</style></head><body><div class="board">
+ <div class="hdr"><h1>AI × 3D 视觉生产 · MyBuild × Blender 实照对照</h1><div class="sub">EXPERIMENT-04 E4-A · ROUND 4 (2026-12-21)<br>HARNESS-ONLY · LUMA IS FICTIONAL</div></div>
+ <div class="grid">
+  <div class="p a"><span class="tag">MYBUILD · 真实室内场景，最佳展示</span><img src="../../evidence/mybuild_10_room_luma_closeup.png"><div class="lab">MyBuild：同一LUMA GLB→C栋1F-2；实时WebGL 1600×900。可摆位，但灯光/材质不可精调，灯罩有瑕疵。</div></div>
+  <div class="p b"><span class="tag">BLENDER · 原GLB lookdev（非AI）</span><img src="../../../e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png"><div class="lab">原mesh零漂移；HDRI+3面光+材质微调。960×540/20samples≈10s/张，仍是clean3D。</div></div>
+  <div class="p c"><span class="tag">MYBUILD→GLB→BLENDER · 6.03s渲染</span><img src="../../evidence/blender_render_mybuild_export_clean_960x540.png"><div class="lab">导出22.97MB/56.2s → 导入23.2s/16856对象 → Blender重建灯与相机 → 局部65mesh渲染。0相机/0动画被交接。</div></div>
+  <div class="p d"><span class="tag amb">C · 实拍+透明3D合成（未过）</span><img src="../../evidence/outputs/composite_real_photo_luma_open.jpg"><div class="lab">Pexels #26747989真实照片 + 原LUMA透明底。明显拼贴感：尺度/光向/遮挡/阴影不匹配。</div></div>
+  <div class="p e"><span class="tag amb">F · Depth Anything V2 → 2.5D relief</span><div class="diptych"><img src="../../evidence/outputs/depth_anything_v2_open.png"><img src="../../evidence/outputs/depth_anything_v2_open_relief_preview.png"></div><div class="lab">960×540 depth（1.49s）→ 14,400顶点单面浮雕；背面为空，四段/五关节无法辨；只可背景/视差。</div></div>
+ </div>
+ <div class="statrow">
+  <div class="stat"><b>0.204s</b><span>Blender导入原LUMA GLB · 53对象/52有父级</span></div>
+  <div class="stat"><b>≈25s</b><span>MyBuild到LUMA可见（含载入2.7–3.2s）</span></div>
+  <div class="stat"><b>22.97MB / 56.2s</b><span>MyBuild clean全场景GLB导出</span></div>
+  <div class="stat"><b>23.2s / 6.03s</b><span>Blender导入 / 局部渲染960×540</span></div>
+  <div class="stat"><b>24f / 1.00s</b><span>Blender相机弧线动画（480×270 · CPU）</span></div>
+ </div>
+ <div class="directions"><b>A–H：</b>A环境部分未闭环 · B光照 <span class="grn">3D lookdev最稳</span> · C实拍融合 <span class="red">未过</span> · D动态 <span class="amb">AI有片子但改形/3D可控</span> · E材质 3D lookdev可 · F生成3D <span class="red">仅2.5D</span> · G镜头3D可复现 · H端到端：实际单向协同，未产品化</div>
+ <div class="foot"><span>实测UI build SHA f4298a8e…（05:31构建）；repo r31→r35变化中，MBP 111/111 tests。只读未改MyBuild源码。</span><span>未付费 · 未改main · 未发布视频 · 正式自审 UNRESOLVED</span></div>
+</div></body></html>

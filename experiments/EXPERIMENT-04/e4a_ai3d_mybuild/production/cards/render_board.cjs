@@ -1,0 +1,2 @@
+const pw=require('/tmp/e03_pydeps/playwright/driver/package'); const path=require('path');
+(async()=>{const b=await pw.chromium.launch({executablePath:'/tmp/e03_browsers/chrome-headless-shell-mac-arm64/chrome-headless-shell',headless:true,args:['--allow-file-access-from-files']}); const p=await b.newPage({viewport:{width:1920,height:1080}}); await p.goto('file://'+path.join(__dirname,'summary_board.html')); await p.waitForTimeout(1200); await p.screenshot({path:path.join(__dirname,'../../deliverables/summary_board.png')}); await b.close();})();

@@ -1,0 +1,20 @@
+LUMA_ID p1-u400
+TIMES {"loadAndJsonMs":9227,"afterImportMs":25172}
+LUMA_MESHES {"count":43,"center":[-10,0.716104719862851,-1],"size":[1.5,1.3722094197561097,1.5],"vis":[true,true,true,true,true]}
+CLICK_XY {"x":720,"y":450,"ndc":[0,0,0.8128065453761434],"cam":[-7.4,2.7161047198628507,3.2]}
+SELECTED {"pid":"p1-u400","loc":{"level":"park"}}
+EDIT_FIELDS [{"field":"x","value":"-10"},{"field":"y","value":"1"},{"field":"z","value":"0.03"},{"field":"rot","value":"0"},{"field":"参数.目标尺寸_m","value":"1.5"}]
+FIELDS_VISIBLE true
+REC_BEFORE {"参数":{"目标尺寸_m":1.5,"缩放":1},"位置":[-10,1,0.03],"旋转":0}
+SET 参数.目标尺寸_m 2 => {"target":2,"x":-10,"y":1,"z":0.03,"rot":0}
+SET x -8 => {"target":2,"x":-8,"y":1,"z":0.03,"rot":0}
+SET rot 30 => {"target":2,"x":-8,"y":1,"z":0.03,"rot":30}
+UNDO_BTN_COUNT 1
+REC_AFTER_UNDO {"参数":{"目标尺寸_m":2,"缩放":1},"位置":[-8,1,0.03],"旋转":0}
+CMD_COUNT 1
+NLP_TOAST []
+NLP_TEXT []
+SPEC_SAVED_BYTES 5098259
+EMBED_SHA {"bytes":1247596,"sha":"64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b","head":[103,108,84,70],"hasMeshes":true}
+ORIG_SHA 64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b 1247596
+FINAL_LOGS ["log [渲染器] 启动完成 187 ms（含库初始化；后处理预编译 38 ms）","log [渲染器] 构建完成： 读取 1026 ms · 解析 7 ms · 构建 289 ms · 首帧 305 ms · 共 2826 ms 来源：维纳乐园_园区规格.json","log [渲染器] 构建完成： 构建 100 ms · 首帧 446 ms · 共 3138 ms 来源：维纳乐园_园区规格.json","log [渲染器] 构建完成： 构建 105 ms · 首帧 181 ms · 共 3073 ms 来源：维纳乐园_园区规格.json","log [渲染器] 构建完成： 构建 122 ms · 首帧 173 ms · 共 3629 ms 来源：维纳乐园_园区规格.json","log [渲染器] 构建完成： 构建 137 ms · 首帧 183 ms · 共 3201 ms 来源：维纳乐园_园区规格.json","log [渲染器] 构建完成： 构建 99 ms · 首帧 135 ms · 共 1332 ms 来源：维纳乐园_园区规格.json","log [渲染器] 构建完成： 构建 150 ms · 首帧 156 ms · 共 2629 ms 来源：维纳乐园_园区规格.json"]

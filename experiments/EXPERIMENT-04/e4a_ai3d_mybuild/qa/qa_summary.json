@@ -1,0 +1,197 @@
+{
+  "experiment": "EXPERIMENT-04 E4-A Round4 — AI×3D visual production + MyBuild(MAIBuild)/Blender comparison",
+  "as_of": "2026-12-21T06:03:00+08:00",
+  "status": "harness-only evidence collection; self-review UNRESOLVED; no blind/human review; not published; no source/main changes",
+  "boundaries": [
+    "No MyBuild source modification",
+    "No MAICut main modification",
+    "No payment/subscription",
+    "No video publication",
+    "LUMA fictional; MyBuild is separate project and not MAICut-native",
+    "MyBuild worktree changed concurrently during tests; actual tested UI snapshot frozen"
+  ],
+  "mybuild_version": {
+    "project": "/Users/wang/projects/3D建模",
+    "observed_head_sequence": [
+      "0397dff(r31)",
+      "d9f1528(r33)",
+      "a4a8bb4(r35)"
+    ],
+    "ui_build_sha256": "f4298a8e6d185da6b9a507cde752a6fe435cc546669b89714140874b9a4e71a1",
+    "ui_build_bytes": 3279578,
+    "ui_build_mtime": "2026-12-21 05:31:15 +0800",
+    "snapshot": "evidence/mybuild_snapshot/MAIBuild.html",
+    "snapshot_spec_sha256": "69c7f89b4510ed398c81d15ec46c1b7325794fb420bd9fe3b0651966cebc7566",
+    "mbp_tests": {
+      "run_at": "2026-12-21T05:51+08",
+      "tests": 111,
+      "pass": 111,
+      "fail": 0,
+      "seconds": 17.19
+    },
+    "state_snapshot": "evidence/mybuild_snapshot/state_current_at_0551.json (r35)",
+    "note": "UI build f429 was used through UI tests; repo advanced r31→r35 and new A0/A1/Commercial Alpha features not re-tested in viewer"
+  },
+  "mybuild_measured": {
+    "load_json_ready_seconds": "8.6–9.2 (incl page start; console build≈2.7–3.2)",
+    "luma_import_to_mesh_total_from_start_seconds": 25.17,
+    "luma_import_approx_seconds": "≈16 (total−json ready)",
+    "glb_prop_record": {
+      "name": "luma_open",
+      "type": "GLB模型",
+      "default_target_size_m": 1.5,
+      "b64_chars": 1663464,
+      "decoded_bytes": 1247596,
+      "decoded_sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b",
+      "same_as_original_glb": true,
+      "meshes_in_scene": 43,
+      "flattened": true,
+      "names_hierarchy_lost": true
+    },
+    "ui_edit": {
+      "fields": [
+        "x",
+        "y",
+        "z",
+        "rot",
+        "参数.目标尺寸_m"
+      ],
+      "changes": {
+        "目标尺寸_m": "1.5→2.0",
+        "x": "−10→−8",
+        "rot": "0→30"
+      },
+      "rebuild_seconds": "2.6–3.6 per change",
+      "undo": "#btn-undo once: rot30→0, size2/x−8 retained (snapshot per operation)"
+    },
+    "nl_rules": {
+      "把 luma_open 放大到2米": "n=0, 未识别",
+      "把 luma_open 放大到2米并移到桌面上": "n=1, added 桌子1 at [-10,1,0.03], LUMA unchanged",
+      "放3棵树": "n=3, added 树1-3"
+    },
+    "export_clean": {
+      "bytes": 22968616,
+      "seconds": 56.2,
+      "gltf_nodes": 16856,
+      "gltf_meshes_defs": 2358,
+      "materials": 1727,
+      "images": 24,
+      "animations": 0,
+      "cameras": 0,
+      "node_names_blank": "14411/16856",
+      "material_names_blank": "1569/1727"
+    },
+    "mybuild_screenshot": "evidence/mybuild_10_room_luma_closeup.png (1600×900, C/1F/room2)"
+  },
+  "blender_measured": {
+    "version": "5.3.0",
+    "original_luma_import": {
+      "seconds": 0.204,
+      "objects": 53,
+      "mesh": 43,
+      "empty": 10,
+      "parents": 52,
+      "roots": 1,
+      "materials": 10,
+      "images": 1,
+      "cameras": 0,
+      "lights": 0,
+      "actions": 0,
+      "dimensions_m": [
+        2.133,
+        2.156,
+        1.906
+      ]
+    },
+    "lookdev_prior_round": {
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": 20,
+      "render_seconds": "9.7–11.6 per view",
+      "geometry_edited": false
+    },
+    "mybuild_export_import": {
+      "seconds": 23.18,
+      "objects": 16856,
+      "mesh": 14753,
+      "kept_local_render_mesh": 65
+    },
+    "render_from_mybuild_scene": {
+      "seconds": 6.03,
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": 12,
+      "new_lights": 3,
+      "new_camera": true
+    },
+    "camera_motion_proof": {
+      "frames": 24,
+      "resolution": [
+        480,
+        270
+      ],
+      "fps": 24,
+      "duration_s": 1.0,
+      "file": "evidence/outputs/blender_camera_motion_proof_1s.mp4"
+    }
+  },
+  "synergy": {
+    "route": "MyBuild(load Vena JSON, import LUMA as GLB prop, clean export)→GLB→Blender(import, local keep, new camera/lights/Cycles render)",
+    "one_way_validated": true,
+    "lossless_roundtrip": false,
+    "lost": [
+      "camera",
+      "animation",
+      "most node/material names",
+      "real units auto-normalized to1.5m",
+      "hierarchy/semantic IDs"
+    ],
+    "what_survived": [
+      "LUMA geometry (19/19 unique vertex counts among original prims)",
+      "most materials/images",
+      "spec extraneous via extras"
+    ],
+    "blender_to_mybuild": {
+      "done": true,
+      "asset": "original luma_open.glb imported as prop",
+      "cameras_animation": false
+    }
+  },
+  "eight_directions": {
+    "A": "partial/negative; prior Seedream整图环境弱证据; current generate_images failed missing Google key; local SD1.5 (512x288/4 steps/181.6s) output stone wall panels, ignored prompt, not usable environment",
+    "B": "Blender HDRI/area lookdev works geometry-safe moderate; AI relight only partial",
+    "C": "real Pexels photo+LUMA matte composite done but obvious pasted; fail",
+    "D": "prior Seedance videos modified geometry; Blender 24f camera motion proof succeeded; no new AI constrained dynamic",
+    "E": "Blender material lookdev moderate; no complete PBR texture estimation",
+    "F": "Depth Anything V2 Small depth (load9.7s, infer1.49s)+2.5D relief OBJ 14400 verts; not product geometry",
+    "G": "Blender FOV/DOF/camera path deterministic; AI style only",
+    "H": "MyBuild→GLB→Blender→render actually ran; no stable API, lost semantic/camera; no automated visual QA"
+  },
+  "main_answers": "see 05_MAICUT_ANSWERS_16.md; top next workflow=original GLB truth→MyBuild semantic placement→manifest→Blender lookdev/camera→structure/visual QA→MAICut packaging",
+  "limitations": [
+    "No human/blind review",
+    "Current MyBuild evolves during test",
+    "Only one generation per AI/3D case; not repeated",
+    "No full commercial studio from MyBuild; demo in Vena room not same as Blender studio",
+    "C composite is hand-made 2D and fails",
+    "No NeRF/Gaussian Splatting/true 3D generative test",
+    "No real video fusion test",
+    "All scores Harness self-audit not product acceptance"
+  ],
+  "sd15_environment_test": {
+    "model": "/tmp/e04g_models/sd15 (local)",
+    "size": [
+      512,
+      288
+    ],
+    "steps": 4,
+    "cpu_generation_s": 181.6,
+    "total_s": 189.4,
+    "output": "evidence/outputs/sd15_env_studio_512x288.png",
+    "result": "actual output but does not match requested deep green wall/wood table/empty studio; stone wall/moss panels; fail as usable environment"
+  }
+}

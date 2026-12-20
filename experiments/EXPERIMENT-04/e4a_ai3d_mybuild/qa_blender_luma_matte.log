@@ -1,0 +1,56 @@
+05:56:57 | INFO: Data are loaded, start creating Blender stuff
+05:56:57 | INFO: Blender create Mesh node 0
+05:56:57 | INFO: Blender create Mesh node 1
+05:56:57 | INFO: Blender create Mesh node 2
+05:56:57 | INFO: Blender create Mesh node 3
+05:56:57 | INFO: Blender create Mesh node 4
+05:56:57 | INFO: Blender create Mesh node 5
+05:56:57 | INFO: Blender create Mesh node 6
+05:56:57 | INFO: Blender create Mesh node 7
+05:56:57 | INFO: Blender create Mesh node 8
+05:56:57 | INFO: Blender create Mesh node 9
+05:56:57 | INFO: Blender create Mesh node 10
+05:56:57 | INFO: Blender create Mesh node 11
+05:56:57 | INFO: Blender create Mesh node 12
+05:56:57 | INFO: Blender create Mesh node 13
+05:56:57 | INFO: Blender create Mesh node 14
+05:56:57 | INFO: Blender create Mesh node 15
+05:56:57 | INFO: Blender create Mesh node 16
+05:56:57 | INFO: Blender create Mesh node 17
+05:56:57 | INFO: Blender create Mesh node 18
+05:56:57 | INFO: Blender create Mesh node 19
+05:56:57 | INFO: Blender create Mesh node 20
+05:56:57 | INFO: Blender create Mesh node 21
+05:56:57 | INFO: Blender create Mesh node 22
+05:56:57 | INFO: Blender create Mesh node 23
+05:56:57 | INFO: Blender create Mesh node 24
+05:56:57 | INFO: Blender create Mesh node 25
+05:56:57 | INFO: Blender create Mesh node 26
+05:56:57 | INFO: Blender create Mesh node 27
+05:56:57 | INFO: Blender create Mesh node 28
+05:56:57 | INFO: Blender create Mesh node 29
+05:56:57 | INFO: Blender create Mesh node 30
+05:56:57 | INFO: Blender create Mesh node 31
+05:56:57 | INFO: Blender create Mesh node 32
+05:56:57 | INFO: Blender create Mesh node 33
+05:56:57 | INFO: Blender create Mesh node 34
+05:56:57 | INFO: Blender create Mesh node 35
+05:56:57 | INFO: Blender create Mesh node 36
+05:56:57 | INFO: Blender create Mesh node 37
+05:56:57 | INFO: Blender create Mesh node 38
+05:56:57 | INFO: glTF import finished in 0.10s
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py:73: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py:22: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/production/blender_luma_matte.py:101: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('Studio_World'); world.use_nodes = True
+Info: Saved as "blender_studio_open.blend"
+RENDER_START /Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_luma_matte_open.png
+00:04.485  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_luma_matte_open.png'
+RENDER_DONE /Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_ai3d_mybuild/evidence/outputs/blender_luma_matte_open.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
