@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "experiment": "EXPERIMENT-04-E4A",
+  "execution_mode": "Harness-only H1 (not MAICut product-native)",
+  "date": "2026-12-21",
+  "product": "LUMA 露玛 折叠台灯 (fictional)",
+  "product_code_modified": false,
+  "main_modified": false,
+  "published": false,
+  "paid_spend_usd": 0,
+  "product_evidence": {
+    "product_entrypoint": null,
+    "product_build": "1c564ce841e9ddfe015751f5d12167357fb23150",
+    "product_run_id": null,
+    "counts_as_product_capability": false,
+    "level": "H1_HARNESS_INTEGRATION_DEMO"
+  },
+  "cost_time": {
+    "task_start": "2026-12-21T00:38:41+08:00",
+    "qa_end": "2026-12-21T01:07:00+08:00",
+    "wall_clock_to_qa": "28m19s",
+    "render_h_s": 257.4,
+    "render_v_final_s": 173.5,
+    "render_frames_total": 1200,
+    "paid_spend_usd": 0
+  },
+  "final_outputs": [
+    {
+      "path": "deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4",
+      "bytes": 23934448,
+      "sha256": "8773cfe8636d01ccb73e57c87ac1f2793715c23d096819cf63f416e83f9ac8e8"
+    },
+    {
+      "path": "deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4",
+      "bytes": 15690358,
+      "sha256": "505ab5efb9ebc262095bc2610a9989e88d575b909063dce279089569f45660f2"
+    },
+    {
+      "path": "deliverables/LUMA_E4A_25s_16x9_zh.srt",
+      "bytes": 388,
+      "sha256": "ace4b9be4435f43ba1563edb0b826f61573f01a185ad06fa625d476d2662a4e7"
+    },
+    {
+      "path": "deliverables/LUMA_E4A_15s_9x16_zh.srt",
+      "bytes": 278,
+      "sha256": "32007b213a5f203900410280046c42b4b8ceee0bb461063ca40dbf4e09337676"
+    },
+    {
+      "path": "deliverables/poster_16x9.jpg",
+      "bytes": 48530,
+      "sha256": "b408bd15c4fbaa25f2b004c707cdd684e1079d7b0a0ef4e305c1abeebacbbc66"
+    },
+    {
+      "path": "deliverables/poster_9x16.jpg",
+      "bytes": 49709,
+      "sha256": "27c085f59a06db1c172073d3cd5f43e00e7888bf9843fceb73b98aa45f047bd7"
+    }
+  ],
+  "steps": [
+    {
+      "seq": 1,
+      "stage": "state+history",
+      "executor": "harness",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "Read current r15, D-07/08, EXP-01 report, EXP-02 production README/review summary; selected new route.",
+      "evidence": [
+        "00_ROUTE_AND_EXPLORATION.md",
+        "../00_EXPERIMENT_04_PLAN.md"
+      ]
+    },
+    {
+      "seq": 2,
+      "stage": "image-tool-attempt",
+      "executor": "external",
+      "evidence_class": "X",
+      "counts_as_product_capability": false,
+      "what": "generate_image failed: Google Gemini API key not configured.",
+      "outcome": "failed",
+      "evidence": [
+        "00_ROUTE_AND_EXPLORATION.md"
+      ]
+    },
+    {
+      "seq": 3,
+      "stage": "image-tool-attempt",
+      "executor": "external",
+      "evidence_class": "X",
+      "counts_as_product_capability": false,
+      "what": "Pollinations free Sana test 512 image (wrong shape, watermark); flux/paid 402; not used.",
+      "outcome": "rejected",
+      "evidence": [
+        "00_ROUTE_AND_EXPLORATION.md"
+      ]
+    },
+    {
+      "seq": 4,
+      "stage": "3d-scene",
+      "executor": "harness",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "Built procedural LUMA in Three.js: 4-link folding arms, ivory/sage/brass, light disc, floor, particles, camera; HTML/CSS typography.",
+      "evidence": [
+        "production/scene.html"
+      ]
+    },
+    {
+      "seq": 5,
+      "stage": "lighting+camera-iterations",
+      "executor": "harness",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "3 lighting passes and camera tests hA-hF/vA-vF; corrected endcard overlap and later ALL-DAY wording.",
+      "evidence": [
+        "qa/previews/",
+        "qa/camera_tests/",
+        "qa/timeline_previews/"
+      ]
+    },
+    {
+      "seq": 6,
+      "stage": "voice-tts",
+      "executor": "external",
+      "evidence_class": "X",
+      "counts_as_product_capability": false,
+      "what": "edge-tts zh-CN-XiaoxiaoNeural rate-2% pitch-2Hz, same voice both cuts; 3 timing iterations; final 6+5 lines.",
+      "evidence": [
+        "production/audio_src/",
+        "production/audio_src/voice_h_timeline.json",
+        "production/audio_src/voice_v_timeline.json"
+      ]
+    },
+    {
+      "seq": 7,
+      "stage": "original-score",
+      "executor": "harness",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "Numpy additive synth score (piano,pads,sub,bells), whoosh/click, FFT reverb, ducking; loudnorm.",
+      "evidence": [
+        "production/build_audio.py",
+        "qa/ebur128_audio.txt"
+      ]
+    },
+    {
+      "seq": 8,
+      "stage": "frame-render",
+      "executor": "harness",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "Playwright/Chrome headless renders scene; screenshots->ffmpeg libx264; h750 frames 257.4s, v450 frames 173.5s after final correction.",
+      "evidence": [
+        "production/render_final.cjs",
+        "qa/render_h.log",
+        "qa/render_v_v2.log"
+      ]
+    },
+    {
+      "seq": 9,
+      "stage": "mux+finish",
+      "executor": "harness",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "AAC192k/48k mux, SRT from measured voice timing, posters, metadata; fixed color yuvj/pc/bg470->yuv420p/tv/bt709; removed ALL DAY.",
+      "evidence": [
+        "production/build_srt.py",
+        "deliverables/"
+      ]
+    },
+    {
+      "seq": 10,
+      "stage": "qa+self-review",
+      "executor": "harness+external-tools",
+      "evidence_class": "H",
+      "counts_as_product_capability": false,
+      "what": "ffprobe/decode/ebur128/blackdetect/freezedetect/SRT checks; author self-review only, formal UNRESOLVED due no human listening/blind.",
+      "evidence": [
+        "03_QA_AND_SELF_REVIEW.md",
+        "qa/final/",
+        "qa/checksums.sha256"
+      ]
+    }
+  ]
+}

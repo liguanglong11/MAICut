@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 15,
-  "as_of": "2026-12-20T21:56:52+08:00",
-  "updated_at": "2026-12-20T13:56:56.957Z",
+  "revision": 16,
+  "as_of": "2026-12-21T01:09:00+08:00",
+  "updated_at": "2026-12-20T17:09:05.461Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-03 ChatGPT Independent Review（PASS_WITH_FINDINGS，overall PARTIAL/INCONCLUSIVE）已按协议逐轮收件关联到 MAICut-20261220-04、05、06；三round各有 R-01/pending_human_confirmation、原文hash c4084444…、5条open findings（合计15条，F-01…F-05映射每轮；未关/未降）。Human 2026-12-20 已正式声明接受该审查意见，已记入 D-20261220-07；但正式 CHATGPT_REVIEWED/HUMAN_ACCEPTED 状态仍必须由 Human 在 DSH 中执行 /workbench confirm-review 与 /workbench accept 命令产生，agent不能伪造。结论仍 PARTIAL/INCONCLUSIVE，不是内容竞争力已验证；不制作、不发布、不改产品代码/main；不重复失败XHS访问。2026-12-20 另完成 EXPERIMENT-04 跨场景视频生产能力挑战方案设计（Assessment/Design only）：5场景、完整任务书、统一8维0–4 rubric+门禁、工具/路线研究、能力归属L0–L4、预算/时间/风险、顺序与授权边界、能证明/不能证明。随后收到 ChatGPT Round08 审查 PASS_WITH_FINDINGS，2条P1（F-01评分判定重叠、F-02产品/Harness执行边界）；已收件 MAICut-20261220-08 R-01 pending_human_confirmation，finding F-0020/F-0021。已完成设计修订：互斥评分决策树+781,250组合测试全通过；产品真实能力审计（当前产品不能产品原生完成任何E4场景，G-01…G-09，D-0 FAIL）；P0/P1/P2仍不授权；未改产品代码/main、无视频/付费。",
+  "technical_state": "EXPERIMENT-03：ChatGPT review PASS_WITH_FINDINGS/overall PARTIAL/INCONCLUSIVE 已收件到 Round04/05/06（R-01 pending，F-01…F-05 open）；D-07 Human接受声明已记。CHATGPT_REVIEWED/HUMAN_ACCEPTED仍需Human命令，未设。EXPERIMENT-04设计/修订：Round08 review PASS_WITH_FINDINGS 收件R-01 pending；F-0020/F-0021 addressed；Round09 审阅修订已发布（HARNESS_REPORTED）。F-02 产品审计：当前产品不能产品原生完成任何E4场景（G-01…G-09，D-0 FAIL）；未拿产品/产品代码当能力。2026-12-21 Human D-20261221-01 单独授权 E4-A Harness-only实际制作：已完成两版实际视频（25s 16:9 1920×1080 30fps h264 yuv420p/tv/bt709 + AAC 48k stereo，−15.0 LUFS/TP−1.0；15s 9:16 1080×1920 30fps，−15.2 LUFS/TP−1.3），SRT+poster+source/QA。实际付费US$0；到QA墙钟28分19秒；非产品原生/H1。作者自审（非独立非盲评）暂评2.80/4，正式按Round09门禁=UNRESOLVED（缺人耳听评/6–8盲评），不得称PASS。无发布、无main/产品代码改动。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "等待 ChatGPT/Human 复审 Round09 的 F-01/F-02 修订（Round08 R-01 仍需 Human 执行 `/workbench confirm-review MAICut-20261220-08 R-01`；未设 CHATGPT_REVIEWED/HUMAN_ACCEPTED）。当前产品能力不足（G-01…G-09，D-0 FAIL）：不授权 P0/P1/P2；须先另批产品原生最小路径 PN-0（原P1预算内≤US$20，不是E4通过）与 PV-1 产品缺口切片（需另授权产品代码，当前禁止/未授权）。EXPERIMENT-03 三条 review 仍 pending，原 Human 命令也仍待执行。",
+  "next_action": "等待 ChatGPT 对 E4-A 两版成片、报告与自审的独立评估，及 Human 最终接受；优先补真实人耳听评+6–8人盲评。当前正式质量自审=UNRESOLVED；不得把 Harness-only 结果当 MAICut 产品原生能力（H1不入L级）。不自动启动下一轮/不发布。此前 EX4 Round08 R-01 与 E3 三round review 仍 pending_human_confirmation（Human 命令未执行），CHATGPT_REVIEWED/HUMAN_ACCEPTED未设。本轮 E4-A 授权仅到当前执行/自审/交接，不扩到 P0/P1/P2 或产品代码。",
   "last_change": {
-    "at": "2026-12-20T13:56:56.957Z",
+    "at": "2026-12-20T17:09:05.461Z",
     "by": "agent",
-    "source": "Human 2026-12-20 Round08 F-01/F-02 resolution instruction; review received pending; design revision complete (03/05/07/10 + tests/inventory); current r15.",
+    "source": "Human 2026-12-21 E4-A actual execution authorization (D-20261221-01); two Harness-only videos + QA + self-review delivered; current r16.",
     "evidence_refs": [
-      "experiments/EXPERIMENT-04/10_REVIEW_RESOLUTION_F01_F02.md",
-      "experiments/EXPERIMENT-04/research/scoring_boundary_results.md",
-      "experiments/EXPERIMENT-04/research/maicut_product_capability_inventory_20261220.md"
+      "experiments/EXPERIMENT-04/e4a_execution/README.md",
+      "experiments/EXPERIMENT-04/e4a_execution/03_QA_AND_SELF_REVIEW.md",
+      "experiments/EXPERIMENT-04/e4a_execution/qa/qa_summary.json"
     ]
   },
   "next_node": "G1-M2"

@@ -5,6 +5,8 @@
 
 > **2026-12-20 F-01/F-02 修订**：本目录已是 Round08 审查后的修订版（历史 commit 保留）。改：评分判定互斥树（03 §3）、产品/Harness/External执行边界与最小后续路径（05/07）；新增 [10 审查解决记录](10_REVIEW_RESOLUTION_F01_F02.md)、[评分边界测试](research/scoring_boundary_results.md)、[产品当前能力清单](research/maicut_product_capability_inventory_20261220.md)。**现有产品不能产品原生完成任何 E4 场景，D-0 FAIL，P0/P1/P2仍不授权。**
 
+> **2026-12-21 E4-A Harness-only execution**：Human 另行授权实际制作（D-20261221-01）。已按新路线（原创程序化 3D 产品电影）产出 25s 16:9 + 15s 9:16 两个实际成片、SRT、poster、QA/自审。**不是 MAICut 产品原生能力（H1）；正式自审=UNRESOLVED（缺独立人耳/盲评，不自评PASS）；未发布/未改main/产品代码；付费US$0。** 执行包见 [e4a_execution/README.md](e4a_execution/README.md)。
+
 ## 先读
 
 1. [00_EXPERIMENT_04_PLAN.md](00_EXPERIMENT_04_PLAN.md) — 总体方案/阶段/能证明什么一页

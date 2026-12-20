@@ -1,0 +1,84 @@
+{
+  "experiment": "EXPERIMENT-04 E4-A",
+  "execution_mode": "Harness-only H1",
+  "not_product_native": true,
+  "output_specs": {
+    "h": {
+      "file": "deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4",
+      "bytes": 23934448,
+      "duration_s": 25.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frames": 750,
+      "video": "h264/yuv420p/tv/bt709",
+      "audio": "aac 48k stereo 192k",
+      "lufs": -15.0,
+      "true_peak_dbfs": -1.0
+    },
+    "v": {
+      "file": "deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4",
+      "bytes": 15690358,
+      "duration_s": 15.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "frames": 450,
+      "video": "h264/yuv420p/tv/bt709",
+      "audio": "aac 48k stereo 192k",
+      "lufs": -15.2,
+      "true_peak_dbfs": -1.3
+    }
+  },
+  "technical_checks": {
+    "decode_errors": 0,
+    "blackdetect": "only intentional fade-in first 0.133s(h)/0.100s(v); no other",
+    "freezedetect": "none",
+    "srt": {
+      "h_cues": 6,
+      "v_cues": 5,
+      "overlap": false
+    }
+  },
+  "self_review": {
+    "formal_verdict": "UNRESOLVED",
+    "reason": "G3 human listening and blind redline not adjudicated (no independent listeners/6-8 audience); not PASS",
+    "provisional_scores_h": {
+      "D1": 3,
+      "D2": 3,
+      "D3": 3,
+      "D4": 2,
+      "D5": 2,
+      "D6": 3,
+      "D7": 3,
+      "D8": 3
+    },
+    "provisional_scores_v": {
+      "D1": 3,
+      "D2": 3,
+      "D3": 3,
+      "D4": 2,
+      "D5": 2,
+      "D6": 3,
+      "D7": 3,
+      "D8": 3
+    },
+    "provisional_weighted_h": 2.8,
+    "provisional_weighted_v": 2.8,
+    "D5_is_placeholder_not_valid_scoring": true,
+    "not_independent_not_blind": true
+  },
+  "cost_time": {
+    "wall_clock_to_qa": "28m19s",
+    "paid_usd": 0,
+    "render_frames_total": 1200
+  },
+  "hashes": {
+    "LUMA_E4A_25s_16x9_1920x1080_30fps.mp4": "8773cfe8636d01ccb73e57c87ac1f2793715c23d096819cf63f416e83f9ac8e8",
+    "LUMA_E4A_15s_9x16_1080x1920_30fps.mp4": "505ab5efb9ebc262095bc2610a9989e88d575b909063dce279089569f45660f2",
+    "LUMA_E4A_25s_16x9_zh.srt": "ace4b9be4435f43ba1563edb0b826f61573f01a185ad06fa625d476d2662a4e7",
+    "LUMA_E4A_15s_9x16_zh.srt": "32007b213a5f203900410280046c42b4b8ceee0bb461063ca40dbf4e09337676",
+    "poster_16x9.jpg": "b408bd15c4fbaa25f2b004c707cdd684e1079d7b0a0ef4e305c1abeebacbbc66",
+    "poster_9x16.jpg": "27c085f59a06db1c172073d3cd5f43e00e7888bf9843fceb73b98aa45f047bd7"
+  }
+}

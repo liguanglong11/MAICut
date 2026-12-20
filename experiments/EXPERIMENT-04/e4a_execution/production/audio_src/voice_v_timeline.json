@@ -1,0 +1,32 @@
+{
+  "v1": {
+    "text": "夜，很长。",
+    "file_start": 0.3,
+    "speech_onset": 0.476,
+    "speech_end": 1.574
+  },
+  "v2": {
+    "text": "打开。一小片黄昏。",
+    "file_start": 2.95,
+    "speech_onset": 3.14,
+    "speech_end": 5.407
+  },
+  "v3": {
+    "text": "三档光，四段折叠。",
+    "file_start": 6.4,
+    "speech_onset": 6.577,
+    "speech_end": 8.487
+  },
+  "v4": {
+    "text": "USB-C，最长八小时。",
+    "file_start": 9.4,
+    "speech_onset": 9.591,
+    "speech_end": 11.824
+  },
+  "v5": {
+    "text": "LUMA 露玛。",
+    "file_start": 12.85,
+    "speech_onset": 13.039,
+    "speech_end": 13.862
+  }
+}

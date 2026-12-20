@@ -1,0 +1,1 @@
+[Parsed_blackdetect_0 @ 0x149e06150] black_start:0 black_end:0.133333 black_duration:0.133333

@@ -1,0 +1,6 @@
+{
+  "name": "e4a-luma-ad-production",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "0.187.0" }
+}

@@ -1,0 +1,38 @@
+{
+  "hL1": {
+    "text": "夜，有时候很长。",
+    "file_start": 0.55,
+    "speech_onset": 0.724,
+    "speech_end": 2.283
+  },
+  "hL2": {
+    "text": "打开。一小片黄昏，落在桌上。",
+    "file_start": 4.15,
+    "speech_onset": 4.34,
+    "speech_end": 7.715
+  },
+  "hL3": {
+    "text": "三档光。",
+    "file_start": 9.45,
+    "speech_onset": 9.631,
+    "speech_end": 10.348
+  },
+  "hL4": {
+    "text": "四段折叠。USB-C 充电，最长八小时。",
+    "file_start": 12.7,
+    "speech_onset": 12.876,
+    "speech_end": 17.196
+  },
+  "hL5": {
+    "text": "合上，带走。",
+    "file_start": 18.2,
+    "speech_onset": 18.382,
+    "speech_end": 19.7
+  },
+  "hL6": {
+    "text": "LUMA 露玛。把黄昏，带在身边。",
+    "file_start": 20.8,
+    "speech_onset": 20.989,
+    "speech_end": 24.182
+  }
+}
