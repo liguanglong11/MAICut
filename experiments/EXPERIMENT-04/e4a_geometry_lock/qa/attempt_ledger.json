@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-12-21T05:15:00+08:00",
+  "attempts": [
+    {
+      "id": "qwen_official_logged_in",
+      "tool": "Qwen/Qwen-Image-Edit Space via Safari CUA",
+      "input": "luma_ref_h_open.jpg",
+      "prompt": "preserve 4 links/5 joints, only improve materials/lighting",
+      "result": "GPU task aborted after 66.7/54.2s; retry daily ZeroGPU limit; no output"
+    },
+    {
+      "id": "doubao_mark_edit",
+      "tool": "Doubao AI创作→图像→标记改图",
+      "input": "luma_ref_h_open.jpg + region#1 lamp shade",
+      "prompt": "only material/lighting, preserve outline/size/position; other regions unchanged",
+      "result": "submitted; no observable output; not counted"
+    },
+    {
+      "id": "sd15_controlnet_depth_open_v1",
+      "tool": "local SD1.5 + ControlNet depth, CPU",
+      "params": "512x288 seed20261221 strength .55 5 steps",
+      "time": 368.7,
+      "result": "actual image; coarse shape; not structural pass; no significant realism gain"
+    },
+    {
+      "id": "sd15_controlnet_depth_open_v2",
+      "tool": "local SD1.5 + ControlNet depth, CPU",
+      "params": "512x288 strength.36 3 steps",
+      "time": 180.3,
+      "result": "closer to original; still not pass"
+    },
+    {
+      "id": "sd15_controlnet_depth_folded",
+      "tool": "same",
+      "params": "512x288 strength.36 3 steps",
+      "time": 281.1,
+      "result": "gross fold shape; dot pattern lost; fail"
+    },
+    {
+      "id": "sd15_controlnet_depth_side",
+      "tool": "same",
+      "params": "512x288 strength.36 3 steps",
+      "time": 202.7,
+      "result": "gross pose; details inconsistent; fail"
+    },
+    {
+      "id": "blender_lookdev",
+      "tool": "Blender 5.3 Cycles CPU",
+      "params": "original GLB; HDRI studio.exr; area lights; 960x540 20 samples",
+      "time": "~10s/image",
+      "result": "geometry zero drift; moderate realism gain; non-AI"
+    },
+    {
+      "id": "sd15_MPS",
+      "tool": "local SD1.5 ControlNet MPS",
+      "result": "0/12 steps after 13min; killed; no output"
+    },
+    {
+      "id": "blender_metal",
+      "tool": "Blender Cycles Metal 960x540 preview",
+      "result": "17.5min no output; killed; CPU succeeded"
+    },
+    {
+      "id": "vace",
+      "tool": "Wan2.1 VACE 1.3B HF",
+      "result": "shared UI requires paid L40s (~$1.80/h); not run"
+    },
+    {
+      "id": "seedance2.5",
+      "tool": "Doubao video model menu",
+      "result": "subscription modal; not subscribed"
+    }
+  ]
+}

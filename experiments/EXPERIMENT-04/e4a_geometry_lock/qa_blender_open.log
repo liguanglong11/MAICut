@@ -1,0 +1,51 @@
+04:28:33 | INFO: Data are loaded, start creating Blender stuff
+04:28:33 | INFO: Blender create Mesh node 0
+04:28:33 | INFO: Blender create Mesh node 1
+04:28:33 | INFO: Blender create Mesh node 2
+04:28:33 | INFO: Blender create Mesh node 3
+04:28:33 | INFO: Blender create Mesh node 4
+04:28:33 | INFO: Blender create Mesh node 5
+04:28:33 | INFO: Blender create Mesh node 6
+04:28:33 | INFO: Blender create Mesh node 7
+04:28:33 | INFO: Blender create Mesh node 8
+04:28:33 | INFO: Blender create Mesh node 9
+04:28:33 | INFO: Blender create Mesh node 10
+04:28:33 | INFO: Blender create Mesh node 11
+04:28:33 | INFO: Blender create Mesh node 12
+04:28:33 | INFO: Blender create Mesh node 13
+04:28:33 | INFO: Blender create Mesh node 14
+04:28:33 | INFO: Blender create Mesh node 15
+04:28:33 | INFO: Blender create Mesh node 16
+04:28:33 | INFO: Blender create Mesh node 17
+04:28:33 | INFO: Blender create Mesh node 18
+04:28:33 | INFO: Blender create Mesh node 19
+04:28:33 | INFO: Blender create Mesh node 20
+04:28:33 | INFO: Blender create Mesh node 21
+04:28:33 | INFO: Blender create Mesh node 22
+04:28:33 | INFO: Blender create Mesh node 23
+04:28:33 | INFO: Blender create Mesh node 24
+04:28:33 | INFO: Blender create Mesh node 25
+04:28:33 | INFO: Blender create Mesh node 26
+04:28:33 | INFO: Blender create Mesh node 27
+04:28:33 | INFO: Blender create Mesh node 28
+04:28:33 | INFO: Blender create Mesh node 29
+04:28:33 | INFO: Blender create Mesh node 30
+04:28:33 | INFO: Blender create Mesh node 31
+04:28:33 | INFO: Blender create Mesh node 32
+04:28:33 | INFO: Blender create Mesh node 33
+04:28:33 | INFO: Blender create Mesh node 34
+04:28:33 | INFO: Blender create Mesh node 35
+04:28:33 | INFO: Blender create Mesh node 36
+04:28:33 | INFO: Blender create Mesh node 37
+04:28:33 | INFO: Blender create Mesh node 38
+04:28:33 | INFO: glTF import finished in 0.17s
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py:73: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py:22: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/production/blender_studio.py:101: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('Studio_World'); world.use_nodes = True
+Info: Saved as "blender_studio_open.blend"
+RENDER_START /Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png

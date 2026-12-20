@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 22,
-  "as_of": "2026-12-21T03:53:00+08:00",
-  "updated_at": "2026-12-20T19:52:45.691Z",
+  "revision": 23,
+  "as_of": "2026-12-21T05:16:00+08:00",
+  "updated_at": "2026-12-20T21:16:34.899Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-04 E4-A Round2 completed locally on branch experiment-04-e4a-structural-realism-20261221. Prior: 3D baseline (4 links/5 joints per scene.html) structure-stable but CGI; LTX2.5 & Seedance single-image still drift; HF ReStyle GPU-acquired then error no output. New: (1) CUA Doubao Seedream5.5 redrew folded+open raw3D keyframes to 2048x1152 photoreal stills; folded broadly similar (brown dotted inner existed originally), open redraw changes hinges/brass collar -> not strict shape. (2) Two redrawn keyframes attached together to Seedance2.0Mini via CUA; prompt typeText read back exact once; 2nd confirmation; actual 1280x720/24fps/241f/10.08s mp4. Endpoints close; smooth slow unfold, no scene cuts; but inherits redrawn oversized brass joints, source 4-link/5-joint fidelity not verified; only 1 run (daily free quota). (3) Depth/pose: Wan2.1-VACE HF requires paid L40s duplicate -> not run; Seedance2.5/2.6 subscription gate; video-reference upload not accepted. (4) Accidental stale clipboard MAIBuild prompt caught at confirmation, canceled before generation; redone clean. Deliverable 41.2667s/1920x1080/30fps main film; decode0, LUFS-20, TP-9.2, no black; color normalized tv/bt709. Reports & QA in experiments/EXPERIMENT-04/e4a_structural_reality. Formal review UNRESOLVED; self-review only, no blind; not product-native; not published; no payment.",
+  "technical_state": "EXPERIMENT-04 E4-A Round3 (geometry lock & AI realism enhancement) completed locally on branch experiment-04-e4a-geometry-lock-20261221. Built exact 3D truth assets from original scene (folded/open/side RGB; real3D depth/normal; GLB; 4-link/5-joint confirmed from scene.html). Tried free geometry-constrained routes: (a) local SD1.5 + ControlNet-depth (CPU, 512x288, seed20261221, scale.95, DDIM): open v1 strength.55→5 steps 368.7s; open v2 strength.36→3 steps 180.3s; folded 281.1s; side 202.7s. All produced real images; gross silhouette/pose follows depth, but joints/4-link topology not preserved; details (top cap, base buttons/USB, folded dot pattern) changed; realism not significantly improved. (b) Qwen-Image-Edit official Space via logged-in Safari HF: processing 66.7/54.2s then ZeroGPU worker error GPU task aborted; retry hit daily ZeroGPU limit; no output. (c) Doubao 标记改图 region#1 shade-only material/light prompt submitted; no observable output. VACE paid L40s/Seedance2.5 subscription not used. NON-AI Blender 5.3 Cycles CPU lookdev of original GLB (materials/HDRI/area lights; no mesh edits) produced 3 consistent geometry-zero-drift stills at 960×540, ~10s each; moderate realism gain, still clean3D. No AI dynamic result this round. Deliverable evidence film=44.133333s/1324f/30fps/1920×1080, yuv420p tv bt709, −20.0LUFS, decode0, sha33cdd2a50fd8f6b9b4b94eb27b1786ad69fcea94f62af930059c0310f073d36d; reports/QA in experiments/EXPERIMENT-04/e4a_geometry_lock. $0/未付费；未发布；未改main/产品代码。Formal self-review UNRESOLVED; no blind/human.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,14 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "Review 41.27s film & deliverables; prioritize free usable depth/pose/control-video or masked/keyframe-preserving redraw; run repeatability≥3 (this round only1 due daily quota); no paid/subscription; don't call two-key route fully solved — it is closest candidate only.",
+  "next_action": "No validated AI route that both preserves part-level geometry and significantly improves realism this round. Continue: depth+canny/lineart+mask/multi-reference at higher res on usable GPU; add automated structure metrics; continue non-AI 3D lookdev as geometry-safe baseline. Immediate bottlenecks: depth alone lacks part topology; low-res redraw prior simplifies details; ZeroGPU quota/paywall/MPS issues. 1 generation per local state only, no repeatability.",
   "last_change": {
-    "at": "2026-12-20T19:52:45.691Z",
+    "at": "2026-12-20T21:16:34.899Z",
     "by": "agent",
-    "source": "EXPERIMENT-04 E4-A Round2 test artifacts, QA and deliverables (2026-12-21)",
+    "source": "EXPERIMENT-04 E4-A Round3 geometry-lock experiment results, QA and attempt ledger (2026-12-21)",
     "evidence_refs": [
-      "experiments/EXPERIMENT-04/e4a_structural_reality/01_EXPERIMENT_REPORT.md",
-      "experiments/EXPERIMENT-04/e4a_structural_reality/qa/qa_summary.json"
+      "experiments/EXPERIMENT-04/e4a_geometry_lock/01_EXPERIMENT_REPORT.md",
+      "experiments/EXPERIMENT-04/e4a_geometry_lock/qa/qa_summary.json"
     ]
   },
   "next_node": "G1-M2"

@@ -1,0 +1,164 @@
+{
+  "experiment": "EXPERIMENT-04 E4-A Round 3 — Geometry Lock & AI Realism Enhancement",
+  "as_of": "2026-12-21T05:15:00+08:00",
+  "type": "Harness-only H1; not MAICut product-native; LUMA fictional; not published",
+  "status": "experimental round complete; formal self-review UNRESOLVED; no blind/human review",
+  "main_film": {
+    "path": "deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4",
+    "duration_s": 44.133333,
+    "frames": 1324,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "video": "h264 yuv420p tv bt709",
+    "audio": "aac 48k stereo",
+    "lufs": -20.0,
+    "true_peak_dbfs": -9.2,
+    "lra": 5.8,
+    "bytes": 5323290,
+    "sha256": "33cdd2a50fd8f6b9b4b94eb27b1786ad69fcea94f62af930059c0310f073d36d",
+    "decode_errors": 0,
+    "blackdetect_hits": 0
+  },
+  "3d_truth": {
+    "links": 4,
+    "joints": 5,
+    "source": "e4a_execution/production/scene.html LENS/linkGroups/jointObjects",
+    "outputs": [
+      "evidence/constraints/depthcn_full_open.png",
+      "evidence/constraints/depthcn_full_folded.png",
+      "evidence/constraints/depthcn_full_side.png",
+      "evidence/constraints/normal_open.png",
+      "evidence/constraints/luma_open.glb",
+      "evidence/constraints/luma_folded.glb"
+    ]
+  },
+  "routes": {
+    "A_3D_baseline": {
+      "output": "evidence/inputs/3d_baseline_unfold.mp4",
+      "result": "structure ground truth; still CGI"
+    },
+    "C_SD15_ControlNetDepth": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + lllyasviel/control_v11f1p_sd15_depth",
+      "size": "512x288",
+      "seed": 20261221,
+      "configs": [
+        {
+          "state": "open",
+          "strength": 0.55,
+          "actual_steps": 5,
+          "seconds": 368.7,
+          "output": "evidence/outputs/sd15_controlnet_depth_open_cpu.png"
+        },
+        {
+          "state": "open",
+          "strength": 0.36,
+          "actual_steps": 3,
+          "seconds": 180.3,
+          "output": "evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png"
+        },
+        {
+          "state": "folded",
+          "strength": 0.36,
+          "actual_steps": 3,
+          "seconds": 281.1,
+          "output": "evidence/outputs/sd15_controlnet_depth_folded_cpu.png"
+        },
+        {
+          "state": "side",
+          "strength": 0.36,
+          "actual_steps": 3,
+          "seconds": 202.7,
+          "output": "evidence/outputs/sd15_controlnet_depth_side_cpu.png"
+        }
+      ],
+      "result": "gross pose/silhouette follows depth; fine structure/joints/details not preserved; realism not significantly improved; static only; no repeat"
+    },
+    "D_BlenderLookdev_nonAI": {
+      "outputs": [
+        "evidence/outputs/blender_studio_open_preview.png",
+        "evidence/outputs/blender_studio_folded_preview.png",
+        "evidence/outputs/blender_studio_side_preview.png"
+      ],
+      "result": "same original GLB mesh; only materials/lighting/HDRI/camera; geometry zero drift; moderate realism gain; non-AI; 960x540 CPU ~10s/image"
+    },
+    "Qwen_official": {
+      "result": "logged-in Safari HF: processing 66.7/54.2s then ZeroGPU worker error GPU task aborted; retry hits daily ZeroGPU limit; no output"
+    },
+    "Doubao_mark_edit": {
+      "result": "selected lampshade region #1 and submitted material/lighting-only prompt; no observable output"
+    },
+    "paid_gated": {
+      "VACE": "public shared UI needs L40s duplication ~$1.80/h - not run",
+      "Seedance2.5_2.6": "subscription gate - not subscribed"
+    }
+  },
+  "scores_self_review_1to5": {
+    "A_3D_baseline": {
+      "realism": 2,
+      "material": 2,
+      "light": 3,
+      "structure_vs_original3d": 5,
+      "dynamics": 5,
+      "camera": 4,
+      "environment": 2,
+      "control": 5,
+      "efficiency": 5,
+      "cost": 5
+    },
+    "B_Blender_lookdev_nonAI": {
+      "realism": 3,
+      "material": 3,
+      "light": 4,
+      "structure_vs_original3d": 5,
+      "dynamics": null,
+      "camera": 4,
+      "environment": 3,
+      "control": 5,
+      "efficiency": 4,
+      "cost": 5
+    },
+    "C_ControlNet_v1": {
+      "realism": 2,
+      "material": 2,
+      "light": 2,
+      "structure_vs_original3d": 2,
+      "dynamics": null,
+      "camera": 2,
+      "environment": 2,
+      "control": 2,
+      "efficiency": 1,
+      "cost": 5
+    },
+    "D_ControlNet_v2": {
+      "realism": 2,
+      "material": 2,
+      "light": 2,
+      "structure_vs_original3d": 2,
+      "dynamics": null,
+      "camera": 3,
+      "environment": 2,
+      "control": 3,
+      "efficiency": 2,
+      "cost": 5
+    }
+  },
+  "required_answers": {
+    "1_effective_AI_geometry_lock": "No validated method this round. Local ControlNet-depth controls coarse silhouette only; Qwen and Doubao mark-edit produced no output.",
+    "2_AI_realism_without_geometry_change": "Not demonstrated. ControlNet v1/v2 changed details and did not yield significant photographic realism.",
+    "3_static_dynamic": "AI static geometry-lock failed; non-AI Blender lookdev static works geometry-zero-drift (moderate gain); no AI dynamic this round; 3D clip is only dynamic ground truth.",
+    "4_multiangle_motion": "3D truth consistent; AI folded/open/side only gross shape; details inconsistent; no AI motion test.",
+    "5_constraints": "Depth+low-strength ControlNet influences coarse silhouette (v2 closer than v1); depth alone does not lock mechanical parts; text constraints do not fix them; exact-geometry 3D lookdev is only strict lock.",
+    "6_continue": "depth+lineart/canny+mask/multi-reference at higher resolution on real GPU with auto structural metrics; keep 3D lookdev as safe non-AI path.",
+    "7_bottleneck": "Model/representation (depth lacks part topology; low-res redraw prior simplifies details) plus tool availability/compute (ZeroGPU quota, paywalls, MPS hang; CPU 3–6min at 512x288). Video model not primary bottleneck."
+  },
+  "constraints": [
+    "No payment/subscription",
+    "No main branch change",
+    "No video publication",
+    "No MAICut product code changes",
+    "Fictional product; Harness-only not native",
+    "Only one generation per local state; no repeat validation",
+    "Formal self-review UNRESOLVED; no blind/human"
+  ]
+}

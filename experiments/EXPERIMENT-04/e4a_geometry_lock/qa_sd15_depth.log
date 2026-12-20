@@ -1,0 +1,12 @@
+/tmp/e04g_torch39/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/tmp/e04g_torch39/torch/amp/autocast_mode.py:266: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn(
+torch 2.8.0 mps True
+control loaded 0.2611057758331299
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:01,  3.64it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00,  8.12it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  8.03it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  9.40it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  8.35it/s]
+pipe loaded 24.84049677848816
+Token indices sequence length is longer than the specified maximum sequence length for this model (93 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['micro - texture , 8 5 mm product photography , crisp detail , photorealistic .']
+  0%|          | 0/12 [00:00<?, ?it/s]

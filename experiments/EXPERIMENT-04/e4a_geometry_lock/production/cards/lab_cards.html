@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#040908;color:#efe5d0;font-family:"Avenir Next","Helvetica Neue",sans-serif;}
+.card{display:none;position:relative;width:1920px;height:1080px;padding:62px 90px 56px;overflow:hidden;
+background:radial-gradient(1100px 650px at 72% 18%,rgba(62,86,63,.23),transparent 62%),
+radial-gradient(800px 500px at 20% 95%,rgba(127,91,45,.15),transparent 70%),
+linear-gradient(145deg,#06100c 0%,#040908 60%,#080d0a 100%);}
+.card.on{display:flex;flex-direction:column;}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:
+repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:#9bae9f;border-bottom:1px solid rgba(205,185,140,.25);padding-bottom:16px;z-index:2;}
+.top b{font-weight:500;letter-spacing:.2em;}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:2;min-height:0;}
+.kicker{font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:#c5a36a;margin-bottom:12px;}
+h1{font-family:"Songti SC",serif;font-weight:400;font-size:108px;line-height:1.05;letter-spacing:.01em;margin:0 0 16px;color:#f2e8d5;}
+h2{font-family:"Songti SC",serif;font-weight:400;font-size:68px;line-height:1.14;margin:0 0 16px;color:#f2e8d5;}
+.sub{font-family:"Songti SC",serif;font-size:34px;line-height:1.5;color:#cfd2bf;max-width:1560px;}
+.sub em{font-style:normal;color:#d3b37a;}
+.small{font-size:23px;color:#aab6a9;line-height:1.5;}
+.tiny{font-size:19px;color:#8f9d92;line-height:1.45;}
+.mono{font-family:"SF Mono","Menlo",monospace;font-size:21px;letter-spacing:.01em;color:#aab7a8;line-height:1.5;}
+.gold{color:#d3b37a}.green{color:#b5c89f}.red{color:#e59a7d}
+.footer{display:flex;justify-content:space-between;font-size:18px;letter-spacing:.06em;color:#8e9f91;border-top:1px solid rgba(205,185,140,.18);padding-top:12px;z-index:2;}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.pic{display:block;width:100%;border:1px solid rgba(205,185,140,.24);object-fit:contain;background:#050b09;}
+.pic.rounded{border-radius:3px}
+.cap{font-size:20px;line-height:1.35;color:#aab6a9;margin-top:6px;}
+.rule{height:1px;background:rgba(205,185,140,.26);margin:14px 0}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:0 0 12px 0;font-size:25px;line-height:1.5;color:#cdd5c6}
+ul.clean li b{color:#e8d8b8;font-weight:500}
+.tag{display:inline-block;border:1px solid rgba(205,185,140,.35);padding:6px 14px;border-radius:99px;font-size:18px;color:#c5bca7;margin-right:8px}
+.big{font-size:62px;line-height:1;color:#d3b37a;font-family:"Avenir Next";font-weight:500}
+.quote{font-family:"Songti SC";font-size:29px;line-height:1.52;color:#c8c8b5;border-left:2px solid #c5a36a;padding-left:24px}
+.failrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:10px}
+.failbox{border:1px solid rgba(205,185,140,.22);background:rgba(255,255,255,.018);padding:16px 20px;min-height:118px}
+.failbox .t{font-size:24px;color:#efe1c5;margin-bottom:3px}.failbox .e{font-size:20px;line-height:1.4;color:#c5a48e}
+.tworow{display:flex;gap:22px;align-items:flex-start}
+.shot{width:780px;height:439px;object-fit:cover;border:1px solid rgba(205,185,140,.24)}
+.subtitle{font-size:22px;color:#aab6a9;line-height:1.45}
+.scores{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:10px}
+.sbox{border:1px solid rgba(205,185,140,.22);background:rgba(255,255,255,.018);padding:15px 20px}
+.sbox .k{font-size:18px;letter-spacing:.15em;color:#c5a36a;text-transform:uppercase;margin-bottom:4px}
+.sbox .v{font-size:29px;line-height:1.35;color:#ebdfc7}
+.sbox .d{font-size:19px;line-height:1.4;color:#aab6a9;margin-top:2px}
+</style></head><body>
+
+<section class="card" id="title">
+ <div class="top"><b>EXPERIMENT-04 · E4-A · GEOMETRY-LOCK REALISM · ROUND 3</b><span>2026.12.21 · HARNESS-ONLY H1</span></div>
+ <div class="body">
+  <div class="kicker">ONE LUMA · FOUR LINKS · FIVE BRASS JOINTS</div>
+  <h1>锁得住几何，<br>再谈真实感。</h1>
+  <div class="sub">这一轮不再让 AI 重生成“像 LUMA 的灯”。<br>先给它真实 3D 的 <em>深度 / 法线 / 多视角</em>，检查它到底保留了什么。</div>
+ </div>
+ <div class="footer"><span>虚构产品 LUMA · 非商业广告</span><span>NOT MAICUT PRODUCT-NATIVE · NOT FOR PUBLICATION</span></div>
+</section>
+
+<section class="card" id="context">
+ <div class="top"><b>00 / WHAT COUNTS AS A WIN</b><span>结构优先，不用“更好看”掩盖</span></div>
+ <div class="body">
+  <div class="kicker">A CLEAR PASS / FAIL LINE</div>
+  <h2>不是“更像”，<br>而是“像同一件”。</h2>
+  <div class="grid2">
+   <ul class="clean">
+    <li><b>必须保留：</b>四段细长折叠臂、五个黄铜关节、所有连接关系、灯罩/底座比例、当前姿态。</li>
+    <li><b>不能接受：</b>只要“整体像灯”就算过；关节被改大、臂被简化、按键/USB口消失仍是结构失败。</li>
+    <li><b>上轮事实：</b>Seedream两关键帧→Seedance有摄影质感、运动连续，但已继承重绘的上游改形——不能算几何锁定。</li>
+   </ul>
+   <div>
+    <div class="big">4段 / 5关节</div>
+    <div class="small" style="margin-top:8px">这是 LUMA 3D 场景里的真实定义：<br><span class="mono">LENS.length = 4 · jointObjects.length = 5</span></div>
+    <div class="rule"></div>
+    <div class="small">本轮测试：<span class="gold">3D 真实深度图 + SD1.5 ControlNet</span> 能否锁形状；同时试官方 Qwen Image Edit 与 Doubao 标记改图。</div>
+   </div>
+  </div>
+ </div>
+ <div class="footer"><span>STRUCTURE SCORED SEPARATELY FROM REALISM</span><span>NO SINGLE SCORE</span></div>
+</section>
+
+<section class="card" id="ground">
+ <div class="top"><b>01 / 3D GROUND TRUTH + GEOMETRY INPUTS</b><span>原模型不改 · 同源导出</span></div>
+ <div class="body">
+  <div class="kicker">FOLDED · OPEN · SIDE / RGB + REAL DEPTH + NORMAL</div>
+  <h2 style="font-size:55px;margin-bottom:9px">先把 3D 的“形状真值”变成可比较资产</h2>
+  <div class="grid3">
+   <div><img class="pic" src="../../evidence/inputs/3d_folded_ref.jpg"><div class="cap">折叠 · 原 3D 参考</div></div>
+   <div><img class="pic" src="../../evidence/inputs/3d_open_ref.jpg"><div class="cap">展开 · 原 3D 参考</div></div>
+   <div><img class="pic" src="../../evidence/inputs/3d_side_ref.png"><div class="cap">侧面 · 同场景改相机</div></div>
+  </div>
+  <div class="grid3" style="margin-top:12px">
+   <div><img class="pic" src="../../evidence/constraints/depthcn_lamp_open.png"><div class="cap">真实 3D 深度（倒转归一化，灯仅）</div></div>
+   <div><img class="pic" src="../../evidence/constraints/normal_open.png"><div class="cap">3D 法线（view-space）</div></div>
+   <div><img class="pic" src="../../evidence/constraints/depthcn_lamp_side.png"><div class="cap">侧面的 3D 深度</div></div>
+  </div>
+  <div class="small" style="margin-top:9px">同一原 Three.js 场景：导出 lampRoot GLB，并用真实相机渲染 depth/normal。未改几何。</div>
+ </div>
+ <div class="footer"><span>ASSETS: evidence/constraints · luma_open.glb / luma_folded.glb</span><span>GEOMETRY GROUND TRUTH</span></div>
+</section>
+
+<section class="card" id="motion">
+ <div class="top"><b>01B / THE DYNAMIC QUESTION</b><span>NO STRUCTURE-SAFE AI MOTION OUTPUT THIS ROUND</span></div>
+ <div class="body">
+  <div class="kicker">WHAT FOLLOWS IS 3D GROUND TRUTH, NOT AN AI ENHANCEMENT</div>
+  <h1>动态：<br>AI 这一轮没有可用输出。</h1>
+  <div class="sub">为了检查“结构变化”的真值，下面放上原 3D 的 4.04s 展开→亮灯对照。<br><em>四段链 / 五关节 / 原始运动逻辑</em>，作为唯一稳定的动态参照。</div>
+  <div class="rule"></div>
+  <div class="mono">3D baseline · 1920×1080 · 97 frames · 24 fps · local motion ground truth</div>
+ </div>
+ <div class="footer"><span>NO AI-GENERATED STRUCTURE-CONSTRAINED MOTION THIS ROUND</span><span>DON'T COUNT PREVIOUS ROUND'S DRIFT AS PASS</span></div>
+</section>
+
+<section class="card" id="cn1">
+ <div class="top"><b>02 / CONTROLNET-DEPTH · RUN 1</b><span>LOCAL SD1.5 · IMG2IMG + DEPTH</span></div>
+ <div class="body grid2">
+  <div>
+   <div class="kicker">ACTUAL OUTPUT · 512×288</div>
+   <img class="pic rounded" src="../../evidence/outputs/sd15_controlnet_depth_open_cpu.png">
+   <div class="cap">SD1.5 + lllyasviel control_v11f1p_sd15_depth · strength .55 · 5 actual steps · CPU 368.7s</div>
+  </div>
+  <div>
+   <h2 style="font-size:58px">深度把大形拉回来，<br>却没锁住结构。</h2>
+   <ul class="clean" style="font-size:24px">
+    <li><b>粗轮廓：</b>灯罩/底座/折叠臂的整体姿态与构图大致跟住深度。</li>
+    <li><b>结构：</b>黄铜关节、四段链未得到证实；底座按键/USB、灯罩顶帽、关节细节被重设计。</li>
+    <li><b>真实感：</b>仍明显 CGI/clean 3D，没有显著摄影提升。</li>
+   </ul>
+   <div class="tag">STRUCTURE: FAIL</div><div class="tag">REALISM: NO SIGNIFICANT GAIN</div>
+  </div>
+ </div>
+ <div class="footer"><span>REAL OUTPUT, NOT A MOCK · see qa_sd15_cpu.log</span><span>DEPTH ONLY ≠ EXACT MECHANISM</span></div>
+</section>
+
+<section class="card" id="cn2">
+ <div class="top"><b>03 / CONTROLNET-DEPTH · MORE CONSERVATIVE</b><span>STRENGTH .36 · 3 STEPS</span></div>
+ <div class="body grid2">
+  <div>
+   <div class="kicker">ACTUAL OUTPUT · 512×288</div>
+   <img class="pic rounded" src="../../evidence/outputs/sd15_controlnet_depth_open_cpu_v2.png">
+   <div class="cap">strength .36 → 3 actual steps · CPU 180.3s · same seed / depth map</div>
+  </div>
+  <div>
+   <h2 style="font-size:58px">更保守 = 更接近，<br>但仍没有显著提升。</h2>
+   <ul class="clean" style="font-size:24px">
+    <li>罩帽、底座更接近原 3D，构图也回到同一位置。</li>
+    <li>臂部/接缝/点阵细节仍不稳定，四段与五关节无法确认保留。</li>
+    <li>视觉仍是原 3D 的近似，不是“真实摄影替代品”。</li>
+   </ul>
+   <div class="quote" style="font-size:24px">深度约束能约束粗轮廓，<br>但不能单独约束机械零件级几何。</div>
+  </div>
+ </div>
+ <div class="footer"><span>SAME DEPTH, LOWER DENOISE → CLOSER BUT NOT PASS</span><span>NOT A WINNER</span></div>
+</section>
+
+<section class="card" id="multi">
+ <div class="top"><b>03B / MULTI-STATE & MULTI-VIEW CHECK</b><span>SAME CONTROLNET-DEPTH · STRENGTH .36</span></div>
+ <div class="body">
+  <div class="kicker">FOLDED 281s · SIDE 203s · 512×288 · CPU</div>
+  <h2 style="font-size:52px;margin-bottom:8px">折叠 / 侧面：粗形可以跟，细节还是丢。</h2>
+  <div class="grid2">
+   <div>
+    <img class="pic" src="../../evidence/outputs/compare_3d_folded_vs_cn_folded.jpg">
+    <div class="cap">左：原3D折叠 → 右：ControlNet。姿态在；<span class="red">白色点阵内衬变平、底座细节改变</span>。</div>
+   </div>
+   <div>
+    <img class="pic" src="../../evidence/outputs/compare_3d_side_vs_cn_side.jpg">
+    <div class="cap">左：3D侧视 → 右：ControlNet。整体像同一类灯；关节/细节/比例仍不能确认。</div>
+   </div>
+  </div>
+  <div class="rule"></div>
+  <div class="small">同一深度约束在三个状态都能跟住“大形”，但不同视角/状态下仍出现细节变化；<b class="red">多角度身份一致性未通过</b>。动态没有成功运行的AI约束样本。</div>
+ </div>
+ <div class="footer"><span>GROSS POSE FOLLOWS DEPTH · PART-LEVEL IDENTITY DOES NOT</span><span>NOT A PASS</span></div>
+</section>
+
+<section class="card" id="failures">
+ <div class="top"><b>04 / WHAT ELSE DID NOT RUN</b><span>TOOL AVAILABILITY + ACTUAL RESULTS</span></div>
+ <div class="body">
+  <div class="kicker">FAILED / GATED — NOT COUNTED AS SUCCESS</div>
+  <h2 style="font-size:60px">更强的模型，今天没有实际样本。</h2>
+  <div class="failrow">
+   <div class="failbox"><div class="t">Qwen-Image-Edit · 官方 Space</div><div class="e">Safari已登录HF上传原3D+严格几何锁prompt；处理到66.7/54.2s → “ZeroGPU worker error / GPU task aborted”。随后重试弹 “You've hit your daily ZeroGPU limit”。无输出。</div></div>
+   <div class="failbox"><div class="t">Doubao · 标记改图</div><div class="e">原始3D open 上传，单击选中绿色灯罩得区域#1，写入“只改材质/光照”，提交后标题变化但一直没有图片/异常文本。无输出，不作成功。</div></div>
+   <div class="failbox"><div class="t">其它控制模型 / 付费</div><div class="e">HF VACE公开入口要复制到私卡L40s（约$1.80/h）；Seedance2.5/2.6点选弹“豆包订阅”。按边界不付费；不是因“模型不好”，而是未获可用验证。</div></div>
+  </div>
+  <div class="rule"></div>
+  <div class="small">没有把这些“没跑成”或“额度不足”写成模型能力的失败；只记为：本轮没有得到可供判断的输出。</div>
+ </div>
+ <div class="footer"><span>NO PAYMENT · NO SUBSCRIPTION · NO FAKE CLIP</span><span>AVAILABILITY ≠ MODEL PERFORMANCE</span></div>
+</section>
+
+<section class="card" id="lookdev">
+ <div class="top"><b>05 / GEOMETRY-SAFE CONTROL · NON-AI</b><span>BLENDER 5.3 · CYCLES CPU</span></div>
+ <div class="body">
+  <div class="kicker">ORIGINAL GLB · SAME MESH · SHADER / HDRI / SOFTBOXES / CAMERA</div>
+  <h2 style="font-size:56px;margin-bottom:8px">真正零漂移的提升：把 3D 自己拍得更好。</h2>
+  <img class="pic" src="../../evidence/outputs/blender_lookdev_three_views.jpg">
+  <div class="grid2" style="margin-top:12px">
+   <div class="small"><b class="gold">几何：</b>GLB 直接来自原 lampRoot，未改 mesh/pose；open / folded / side 同一模型，几何零漂移。</div>
+   <div class="small"><b class="gold">真实感：</b>HDRI 反射、柔光箱、接触影与更厚的材质感——有改善，但仍 clean 3D，提升“中等”不是质变。<br>CPU 960×540 / 20 samples；同一Blender GPU路径曾挂起，CPU成功。</div>
+  </div>
+ </div>
+ <div class="footer"><span>HONEST LIMIT: THIS IS NON-AI · STILL NOT REAL PHOTOGRAPHY</span><span>GEOMETRY = EXACT</span></div>
+</section>
+
+<section class="card" id="verdict">
+ <div class="top"><b>06 / WHAT THIS ROUND CAN SAY</b><span>SEPARATE SCORES · NO MAGIC ROUTE</span></div>
+ <div class="body">
+  <div class="kicker">THE ANSWER IS NOT “YES”</div>
+  <h1>没有找到一条<br>同时通关的 AI 路线。</h1>
+  <div class="scores">
+   <div class="sbox"><div class="k">结构最可靠</div><div class="v">3D ground truth / Blender lookdev</div><div class="d">同一原 mesh：4段链/5关节/比例不变。后者的真实感提升是几何安全的，但非 AI。</div></div>
+   <div class="sbox"><div class="k">AI 里最接近</div><div class="v">SD1.5 ControlNet-depth</div><div class="d">粗轮廓和姿态跟住；细节、关节、真实感未过。更多研究≠已可用。</div></div>
+   <div class="sbox"><div class="k">没有验证</div><div class="v">更高质量几何控制入口</div><div class="d">Qwen官方/标记改图无输出；VACE/Seedance更高模型被付费/额度挡住。</div></div>
+   <div class="sbox"><div class="k">下一步重点</div><div class="v">canny/lineart + depth + 多参考</div><div class="d">加自动关节/轮廓评测；先跑短片段与≥3次重复；不要只靠“看起来像”。</div></div>
+  </div>
+  <div class="quote" style="margin-top:16px">当前瓶颈不是“生成不了漂亮图”，<br>而是 <span class="gold">从粗轮廓到零件级结构的控制保真 + 可用算力</span> 都还不足。</div>
+ </div>
+ <div class="footer"><span>FORMAL SELF-REVIEW: UNRESOLVED · NO BLIND / NO HUMAN</span><span>NOT MAICUT NATIVE</span></div>
+</section>
+
+<section class="card" id="end">
+ <div class="top"><b>END / NEXT ROUND</b><span>E4-A · GEOMETRY LOCK</span></div>
+ <div class="body">
+  <div class="kicker">STOP WITH THE LIMIT VISIBLE</div>
+  <h1>这一轮没有通关。<br>但知道了深度约束能管到哪。</h1>
+  <div class="sub">下一步：把 canny/lineart、多视角、自动结构评测接入同一3D真值；<br>先证明零件级锁定，再谈“更真实”。</div>
+ </div>
+ <div class="footer"><span>LUMA IS A FICTIONAL PRODUCT · HARNESS-ONLY H1</span><span>NOT FOR PUBLICATION · NOT MAICUT NATIVE</span></div>
+</section>
+</body></html>

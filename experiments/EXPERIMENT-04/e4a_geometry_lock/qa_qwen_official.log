@@ -1,0 +1,26 @@
+Loaded as API: https://qwen-qwen-image-edit.hf.space/
+calling...
+Traceback (most recent call last):
+  File "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/production/try_qwen_official.py", line 9, in <module>
+    res=c.predict(image=handle_file(str(src)), prompt=prompt, seed=1234, randomize_seed=False, true_guidance_scale=4.0, num_inference_steps=30, rewrite_prompt=False, api_name='/infer')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/e04g_deps2/gradio_client/client.py", line 606, in predict
+    ).result()
+      ^^^^^^^^
+  File "/tmp/e04g_deps2/gradio_client/client.py", line 1707, in result
+    return super().result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/wang/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/wang/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/wang/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/e04g_deps2/gradio_client/client.py", line 1233, in _inner
+    predictions = _predict(*data, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/e04g_deps2/gradio_client/client.py", line 1356, in _predict
+    raise AppError(message=message, **result)
+gradio_client.exceptions.AppError: You have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
