@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 5,
-  "as_of": "2026-12-18T12:20:00+08:00",
-  "updated_at": "2026-12-18T04:09:40.659Z",
+  "revision": 6,
+  "as_of": "2026-12-20T16:45:00+08:00",
+  "updated_at": "2026-12-20T08:42:40.105Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "2026-12-18 初始对齐核验：正式代码基线仍为 84e15ad9caee2a10c700cfe19246afdae67af5c2（无业务代码变更；与 7afa… 的差异只在 state/handoff）。独立复审原文 PASS（SHA d2f15999…，F-01/F-02 RESOLVED，no new findings）；已按 Human 本轮授权修复派生记录：round04 R-01 verdict FAIL→PASS、finding_ids [F-0003,F-0004]→[]，repair_history 保留前值与原文 SHA/授权依据；review 仍 pending_human_confirmation，CHATGPT_REVIEWED/HUMAN_ACCEPTED 未设。本轮 fresh run：npm test 526 passed/2 skipped；npm run typecheck exit0；Batch C candidate assertions 152/152、research tsc exit0。历史 G1 VAL 证据：VAL-01 BLOCKED（A-R 重评；原 Batch A FAIL 保留）、VAL-02 BLOCKED、VAL-03 FAIL、VAL-04 PASS（scope-only）、VAL-21 PASS；Batch C gate 67 PASS /0 FAIL /81 BLOCKED（VAL-07 43 PASS, VAL-08 24 PASS, VAL-09 53 BLOCKED, VAL-10 28 BLOCKED）；Batch C 未完成。G1-T3 只有占位（无 acceptance），未授权。剩余旧注释：assets/store.ts:8、render-document.ts:35 与临时 publicDir 实现不一致，非阻断。",
+  "technical_state": "2026-12-20 实验交付：Human 指示用 Project Workbench 交付 EXPERIMENT-01（开放式 AI 视频能力探索）。产出《雨林之上》30.000s / 1080×1920 / 30fps / H.264+AAC 概念宣传片，用 Pexels 免费素材 + Coverr 本地音乐 + FFmpeg/Pillow + QA。它是一次性实验成功、概念片、素材跨地点混剪，不是产品代码，不是 G1-T3/BATCH-T1 授权。2026-12-18 对齐结论仍有效：正式代码基线 84e15ad9…；GPT 复审原文 PASS、F-01/F-02 RESOLVED；Workbench round04 R-01 元数据已按授权纠正为 PASS（仍 pending_human_confirmation）；VAL-01/02 BLOCKED、VAL-03 FAIL、VAL-09 53 BLOCKED、VAL-10 28 BLOCKED；Human confirm-review/final acceptance 未完成。",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,17 +78,14 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "将本轮对齐 Round 提交 ChatGPT 审查；然后由 Human 对纠正后的 MAICut-20261217-04 R-01 执行 confirm-review，并记录 Human final acceptance。通过后先由 ChatGPT 定义并授权一个真实的 Stage1 批量视频生产验证任务，不默认 G1-T3/BATCH-T1。",
+  "next_action": "等待 ChatGPT 审查 MAICut-20261218-01 对齐 Round 与 EXPERIMENT-01 交付 Round；等待 Human 对 round04 R-01 confirm-review 与 final acceptance；不要启动 G1-T3、BATCH-T1 或其他产品开发。",
   "last_change": {
-    "at": "2026-12-18T04:09:40.659Z",
+    "at": "2026-12-20T08:42:40.105Z",
     "by": "agent",
-    "source": "MAICut Initial Alignment 2026-12-18 — revalidated Git/GitHub/Workbench evidence; authorized repair of round04 review derived metadata (original text and pending status preserved); fresh tests and VAL/Batch C source reconciliation.",
+    "source": "Human 2026-12-20 “用workbench交付”: record EXPERIMENT-01 formal Workbench handoff; actual 30s concept film result; non-product, not G1-T3/BATCH-T1 authorization.",
     "evidence_refs": [
-      "state/rounds/MAICut-20261217-04.json",
-      "state/reviews/MAICut-20261217-04/d2f15999e13e53bd6141a1b86dd1fc1ec2e00391a6afafb656e7d59ca708aebd.md",
-      "reports/architecture/P0.5-04-G1-BATCH-C-DECISION-AND-RESUMED-VALIDATION-20261216/00-EXECUTION-REPORT.md",
-      "reports/architecture/P0.5-04-G1-A-R-VALIDATION-REPORT-20261215.md",
-      "state/findings.jsonl"
+      "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_REPORT.md",
+      "experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4"
     ]
   },
   "next_node": "G1-M2"

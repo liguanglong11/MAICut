@@ -1,0 +1,47 @@
+{
+  "final": "production/final/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
+  "sha256": "3b6f709132d75fac1429374f30f020d52ae1210adebfddb9d841f32ef8c94e79",
+  "bytes": 38646012,
+  "ffprobe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "bit_rate": "10103408",
+        "nb_frames": "900"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "r_frame_rate": "0/0",
+        "bit_rate": "192512",
+        "nb_frames": "1408"
+      }
+    ],
+    "format": {
+      "duration": "30.000000",
+      "size": "38646012",
+      "bit_rate": "10305603"
+    }
+  },
+  "decode_exit": 0,
+  "blackdetect": [
+    "[Parsed_blackdetect_0 @ 0x14895d320] black_start:26.166667 black_end:26.266667 black_duration:0.1",
+    "[Parsed_blackdetect_0 @ 0x14895d320] black_start:29.866667 black_end:29.966667 black_duration:0.1"
+  ],
+  "loudnorm_input_i": -13.72,
+  "loudnorm_input_tp": -0.8,
+  "loudnorm_input_lra": 2.7,
+  "expected_black": "only the 0.3s fadeblack transition centre (detected 0.1s under threshold) and end fadeout (0.1s)",
+  "visual_review": "12/24-frame contact sheets; 2026-12-20: found endcard title/subtitle overlap and loose SUP crop, fixed; rerender v2 passed.",
+  "safe_area": "all main captions x~70..1010, text block ends <=1371; endcard foot at ~1760 (small credit, not primary copy)"
+}

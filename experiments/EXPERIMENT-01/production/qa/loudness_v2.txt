@@ -1,0 +1,20 @@
+    encoder         : Lavf63.21.102
+  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.30.100 pcm_s16le
+      handler_name    : SoundHandler
+[Parsed_loudnorm_0 @ 0x105004090]
+{
+	"input_i" : "-13.72",
+	"input_tp" : "-0.80",
+	"input_lra" : "2.70",
+	"input_thresh" : "-23.85",
+	"output_i" : "-23.80",
+	"output_tp" : "-10.71",
+	"output_lra" : "2.10",
+	"output_thresh" : "-33.89",
+	"normalization_type" : "dynamic",
+	"target_offset" : "-0.20"
+}
+[out#0/null @ 0x11fe045b0] video:0KiB audio:22500KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:30.00 bitrate=N/A speed=36.1x elapsed=0:00:00.83

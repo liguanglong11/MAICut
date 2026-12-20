@@ -1,0 +1,132 @@
+{
+  "title": "雨林之上 — Rainforest SUP (MAICUT EXPERIMENT-01)",
+  "format": {
+    "aspect": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "target_duration": 30.0,
+    "video": "H.264 High / yuv420p",
+    "audio": "AAC 192k 48k stereo"
+  },
+  "timeline": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 3.6,
+      "duration": 3.6,
+      "source": "river_forest_29158867.mp4",
+      "kind": "video",
+      "start_in_source": 0.0,
+      "overlay": "production/overlays/overlay_01.png",
+      "caption_zh": "你试过\n在雨林里划 SUP 吗？",
+      "caption_en": "Have you ever paddled a rainforest river?"
+    },
+    {
+      "shot": 2,
+      "start": 3.6,
+      "end": 7.2,
+      "duration": 3.9,
+      "source": "jungle_waterfall_36129931.jpg",
+      "kind": "still",
+      "start_in_source": 0,
+      "overlay": "production/overlays/overlay_02.png",
+      "caption_zh": "把城市，\n留在岸上。",
+      "caption_en": "Leave the city on the shore."
+    },
+    {
+      "shot": 3,
+      "start": 7.2,
+      "end": 12.0,
+      "duration": 5.1,
+      "source": "paddle_lake_33916655.mp4",
+      "kind": "video",
+      "start_in_source": 0.5,
+      "overlay": "production/overlays/overlay_03.png",
+      "caption_zh": "划进一片\n会呼吸的绿",
+      "caption_en": "Paddle into the living green."
+    },
+    {
+      "shot": 4,
+      "start": 12.0,
+      "end": 15.6,
+      "duration": 3.9,
+      "source": "lush_river_34997040.jpg",
+      "kind": "still",
+      "start_in_source": 0,
+      "overlay": "production/overlays/overlay_04.png",
+      "caption_zh": "沿着水声\n往深处去",
+      "caption_en": "Follow the water."
+    },
+    {
+      "shot": 5,
+      "start": 15.6,
+      "end": 19.2,
+      "duration": 3.9,
+      "source": "paddleboard_maldives_29359988.jpg",
+      "kind": "still",
+      "start_in_source": 0,
+      "overlay": "production/overlays/overlay_05.png",
+      "caption_zh": "站起来\n世界就慢了",
+      "caption_en": "Stand up. Slow down."
+    },
+    {
+      "shot": 6,
+      "start": 19.2,
+      "end": 22.8,
+      "duration": 3.9,
+      "source": "tropical_kayaks_38629994.mp4",
+      "kind": "video",
+      "start_in_source": 1.0,
+      "overlay": "production/overlays/overlay_06.png",
+      "caption_zh": "把夏天\n过成一场探险",
+      "caption_en": "Turn summer into an adventure."
+    },
+    {
+      "shot": 7,
+      "start": 22.8,
+      "end": 26.4,
+      "duration": 3.9,
+      "source": "iguazu_falls_30785013.jpg",
+      "kind": "still",
+      "start_in_source": 0,
+      "overlay": "production/overlays/overlay_07.png",
+      "caption_zh": "这个夏天\n去雨林划 SUP",
+      "caption_en": "Your rainforest SUP escape."
+    },
+    {
+      "shot": 8,
+      "start": 26.4,
+      "end": 30.0,
+      "duration": 3.9,
+      "source": "misty_forest_29792616.mp4",
+      "kind": "video",
+      "start_in_source": 3.0,
+      "overlay": "production/overlays/overlay_08.png",
+      "caption_zh": "雨林之上\nRAINFOREST SUP\n去雨林，划进夏天。",
+      "caption_en": "Concept film."
+    }
+  ],
+  "music": {
+    "file": "materials/music/gO5OUj9XwF.mp3",
+    "title": "Jungle Expedition",
+    "source": "Coverr",
+    "license": "Coverr License (free commercial use, attribution not required)",
+    "start": 0.0,
+    "duration": 30.0,
+    "loudnorm": "I=-14 TP=-1.0 LRA=7"
+  },
+  "transitions": {
+    "type": "xfade/fade; last boundary fadeblack",
+    "duration": 0.3,
+    "offsets": [
+      3.3,
+      6.9,
+      11.7,
+      15.3,
+      18.9,
+      22.5,
+      26.1
+    ]
+  },
+  "sources": []
+}
