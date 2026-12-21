@@ -1,0 +1,1 @@
+{"error":"ASR 不可用（volc: volc submit 45000030 [resource_id=volc.seedasr.auc] requested resource not granted | whisper: spawn python3 ENOENT）","asrErrors":["volc: volc submit 45000030 [resource_id=volc.seedasr.auc] requested resource not granted","whisper: spawn python3 ENOENT"]}

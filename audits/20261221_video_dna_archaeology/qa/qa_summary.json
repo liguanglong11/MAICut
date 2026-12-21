@@ -1,0 +1,173 @@
+{
+  "experiment": "拆片助手 Video DNA 能力考古与迁移审计",
+  "date": "2026-12-21 Asia/Shanghai",
+  "status": "SELF_REVIEW_PASS (Harness internal delivery/evidence/limits review); ChatGPT independent review pending",
+  "branch": "audit-video-dna-archaeology-20261221",
+  "base_e06_head": "d13a2524fdbd6078f4a3b6bc4098cb97da2a9f41",
+  "authorization": "read-only archaeology + isolated run; no paid services; no main change; no refactor; no original DNA overwrite/migration; no production publish",
+  "core_conclusion": "Old Video DNA capability had real source/outputs; current local MAICut has only spoken-video ASR→talking document; DNA capability essentially lost in migration; library.html main拆片 is static mock; M9 template/learn missing locally and returns ASR400 externally.",
+  "old_assets": {
+    "coze_workbench": "~/Coze/Drive/砚坪乐脚本/pages/workbench.html (142623B sha256 9853408f8dba81b1c904c4f1620ba727333090dd1b95e80c2947a5a459fccfb6)",
+    "dna_pipeline": "~/Coze/Drive/AI导演渲染服务/03_拆片 (analyze.py v1.3.2, TEARDOWN_METHOD, 111 dna JSON including old backups; 45 .v1 files; README claims 24 active unverified)",
+    "separate_systems": true
+  },
+  "functions_verified_source_level": {
+    "buildScript": "LAYOUT/DUR/COPY/PIC/SND/ASSET → shots {no,start,end,dur,tag,asset,pic,copy,snd}; injectAll; fallback LAYOUT22+fitTotal",
+    "injectAll": "capacity→兑现, price/duration→证据, replace {v}; first matching shot only",
+    "fitTotal": "proportional round+clamped±1 loop until target",
+    "diffShots": "positional copy/pic/tag/dur diff; detail only copy",
+    "mergePatch": "updates only existing brief fields; ignores blank; returns filled; not immutable merge",
+    "applyTemplate": "template reshaped from current brief copy/pic; fitTotal target; sets S.override"
+  },
+  "old_dna_fields": [
+    "meta",
+    "scenes",
+    "color",
+    "audio",
+    "text",
+    "visual",
+    "production",
+    "semantic",
+    "layers",
+    "分镜层",
+    "matched_moves",
+    "reusable_recipes",
+    "aesthetic_kernel",
+    "hook_type",
+    "cta_type",
+    "emotion",
+    "typography",
+    "cost_tier",
+    "v2: viewer_task/color_semantics/cut_reason/shot_len_distribution/rule_scope (only 9 explicit)"
+  ],
+  "current_tests": {
+    "ingest_success": [
+      {
+        "doc": "doc_1",
+        "sentences": 7,
+        "talking_composites": 7,
+        "source_duration_s": 25,
+        "document_duration_s": 19.433,
+        "lost_tail_s": 5.567,
+        "fps": 30
+      },
+      {
+        "doc": "doc_2",
+        "sentences": 10,
+        "talking_composites": 10,
+        "source_duration_s": 33.8,
+        "document_duration_s": 28.9,
+        "lost_tail_s": 4.9,
+        "fps": 30
+      },
+      {
+        "doc": "doc_3",
+        "sentences": 22,
+        "talking_composites": 22,
+        "source_duration_s": 61.8,
+        "document_duration_s": 59.867,
+        "lost_tail_s": 1.933,
+        "fps": 30
+      }
+    ],
+    "source_true_shots": {
+      "E04_25s_rows": 6,
+      "E02_douyin": 9,
+      "E02_xhs": 8
+    },
+    "no_speech_tests": {
+      "E06_S1": 422,
+      "E04_44s_brand": 422,
+      "E06_comprehensive": 422
+    },
+    "template_learn": {
+      "local": 404,
+      "external_with_silent_video": 400,
+      "external_with_spoken_8s": 400,
+      "external_error": "ASR unavailable: volc resource not granted; whisper spawn python3 ENOENT"
+    },
+    "docs_list": {
+      "docs": [
+        {
+          "id": "doc_1",
+          "name": "LUMA 25s product ad",
+          "version": 1,
+          "updatedAt": "2026-12-21T02:14:40.000Z",
+          "aspect": "16:9",
+          "shots": 7,
+          "durationSec": 19.43
+        },
+        {
+          "id": "doc_2",
+          "name": "E02 DOUYIN 33.8s",
+          "version": 1,
+          "updatedAt": "2026-12-21T02:15:00.710Z",
+          "aspect": "9:16",
+          "shots": 10,
+          "durationSec": 28.9
+        },
+        {
+          "id": "doc_3",
+          "name": "E02 XIAOHONGSHU 61.8s",
+          "version": 1,
+          "updatedAt": "2026-12-21T02:15:18.475Z",
+          "aspect": "9:16",
+          "shots": 22,
+          "durationSec": 59.87
+        }
+      ]
+    }
+  },
+  "migration_summary": {
+    "preserved_complete": 0,
+    "partially_preserved": [
+      "ASR words/sentence timing → subtitle/voice document",
+      "source metadata/upload API"
+    ],
+    "lost_in_migration": [
+      "shot-cut detection",
+      "keyframes/visual stats",
+      "color/audio rhythm analysis",
+      "production method/cost",
+      "VLM semantics: hook/arc/CTA/look/typography/emotion",
+      "reusable recipes",
+      "content template/script generation",
+      "six functions",
+      "diff/iteration state"
+    ],
+    "not_implemented": [
+      "explicit audience/intent",
+      "focal-length/pose estimation",
+      "true Critic metrology"
+    ],
+    "implemented_unverified": [
+      "M9 /template/learn client"
+    ],
+    "quality_regression": [
+      "ingest doc timeline trims tail:25→19.433,33.8→28.9,61.8→59.867s",
+      "ASR sentence count labelled shots:9/8/6 originals→10/22/7 current"
+    ],
+    "unknown": [
+      "old/current same-video accuracy/WER/VLM quality",
+      "old online deployment",
+      "24-active set"
+    ]
+  },
+  "harness_self_review": {
+    "result": "PASS for scope/evidence discipline; NOT a professional quality certification",
+    "evidence": [
+      "old sources snapshotted with hashes",
+      "111 DNA field coverage",
+      "current runtime HTTP captures",
+      "capability matrix statuses"
+    ],
+    "limitations": [
+      "old pipeline not rerun",
+      "no same-video old/new A/B",
+      "no WER/ground truth",
+      "no blind/professional review",
+      "some current API deps missing in repo",
+      "read-only only"
+    ]
+  }
+}

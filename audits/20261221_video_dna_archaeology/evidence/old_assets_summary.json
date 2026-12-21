@@ -1,0 +1,10 @@
+{
+  "workbench": {
+    "path": "/Users/wang/Coze/Drive/砚坪乐脚本/pages/workbench.html",
+    "bytes": 142623,
+    "sha256": "9853408f8dba81b1c904c4f1620ba727333090dd1b95e80c2947a5a459fccfb6"
+  },
+  "sample_dna": "evidence/old_snapshot/sample_dna_08c09bb5df.json",
+  "analyze_py": "evidence/old_snapshot/analyze.py",
+  "teardown": "evidence/old_snapshot/TEARDOWN_METHOD.md"
+}

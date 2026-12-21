@@ -1,0 +1,156 @@
+# old Coze workbench sha256 c66... no that is current library; see old_assets_summary
+Source: ~/Coze/Drive/砚坪乐脚本/pages/workbench.html
+--- buildScript line 541
+function buildScript(){
+  var b=S.brief;
+  var n=parseInt(b.constraints.duration_sec,10)||22;
+  var exact=!!LAYOUT[n];
+  var tags=LAYOUT[n]||LAYOUT[22];
+  var durs=(DUR[n]||DUR[22]).slice();
+  var cat=catKey();
+  var seen={},t=0,shots=[];
+  for(var i=0;i<tags.length;i++){
+    var tag=tags[i];
+    seen[tag]=(seen[tag]||0)+1;
+    var idx=seen[tag]-1;
+    var arr=(COPY[cat]||COPY.other)[tag];
+    var c=arr[(idx+S.ver)%arr.length];
+    if(cat==="other") c=fillSlots(c);
+    var pic=(PIC[cat]||PIC.other)[tag]||"";
+    if(idx>0) pic=pic+"（换一个角度再拍一条）";
+    shots.push({no:i+1,start:tc(t),end:tc(t+durs[i]),dur:durs[i],tag:tag,asset:ASSET[tag],pic:pic,copy:c,snd:((SND[cat]||SND.other)[tag])||"环境音"});
+    t+=durs[i];
+  }
+  injectAll(shots,b);
+--- injectAll line 572
+function injectAll(shots,b){
+  var cat=catKey();
+  var tpl=INJECT[cat]||INJECT.other;
+  var used={};
+  var plan=[["capacity","兑现",b.offer.capacity],["price","证据",b.offer.price],["duration","证据",b.offer.duration]];
+  plan.forEach(function(row){
+    var key=row[0],tag=row[1],val=row[2];
+    if(!val||!tpl[key]) return;
+    for(var j=0;j<shots.length;j++){
+      if(shots[j].tag===tag&&!used[shots[j].no]){
+        shots[j].copy=tpl[key].replace("{v}",val);
+        used[shots[j].no]=1;
+        break;
+      }
+    }
+  });
+}
+
+function diffShots(oldS,newS){
+  var ch=[],detail=[];
+  newS.forEach(function(s,i){
+--- diffShots line 590
+function diffShots(oldS,newS){
+  var ch=[],detail=[];
+  newS.forEach(function(s,i){
+    var o=oldS[i];
+    if(!o){ch.push(s.no);return;}
+    if(o.copy!==s.copy||o.pic!==s.pic||o.tag!==s.tag||o.dur!==s.dur){
+      ch.push(s.no);
+      if(o.copy!==s.copy) detail.push("第 "+s.no+" 镜字幕：「"+o.copy+"」→「"+s.copy+"」");
+    }
+  });
+  return {nos:ch,detail:detail};
+}
+
+/* ==================== 渲染脚本 ==================== */
+function applyTemplate(tpl){
+  if(!allAnswered()){addAI("必答问题还差 "+(flowTotal()-answeredCount())+" 个，答完再套模板。");return;}
+  if(!tpl||!tpl.shots||!tpl.shots.length){addAI("这个模板没有镜头结构，换一个。");return;}
+  var cur=buildScript();
+  var src=cur.shots||[];
+  if(!src.length){addAI("信息库还空，先把八问答完、补上店里的信息。");return;}
+  var pools={},used={};
+--- applyTemplate line 604
+function applyTemplate(tpl){
+  if(!allAnswered()){addAI("必答问题还差 "+(flowTotal()-answeredCount())+" 个，答完再套模板。");return;}
+  if(!tpl||!tpl.shots||!tpl.shots.length){addAI("这个模板没有镜头结构，换一个。");return;}
+  var cur=buildScript();
+  var src=cur.shots||[];
+  if(!src.length){addAI("信息库还空，先把八问答完、补上店里的信息。");return;}
+  var pools={},used={};
+  src.forEach(function(x){(pools[x.tag]=pools[x.tag]||[]).push(x);});
+  function pick(tag,i){
+    var arr=pools[tag];
+    if(arr&&arr.length){var k=(used[tag]||0)%arr.length;used[tag]=(used[tag]||0)+1;return arr[k];}
+    return src[i%src.length];
+  }
+  var out=[],t=0;
+  tpl.shots.forEach(function(ts,i){
+    var c=pick(beatName(ts.tag),i);
+    var dur=Math.max(1,Math.round(Number(ts.dur)||2));
+    out.push({no:i+1,start:tc(t),end:tc(t+dur),dur:dur,tag:beatName(ts.tag),asset:c.asset,
+      pic:c.pic||ts.pic||"",copy:c.copy||"",snd:ts.snd||c.snd||"环境音"});
+    t+=dur;
+  });
+--- mergePatch line 785
+function mergePatch(patch){
+  var filled=[];
+  if(!patch||typeof patch!=="object") return filled;
+  if(patch.patch&&typeof patch.patch==="object") patch=patch.patch;
+
+  function applyVal(g,k,v){
+    if(!S.brief[g]||typeof S.brief[g]!=="object"||Array.isArray(S.brief[g])) return;
+    if(!S.brief[g].hasOwnProperty(k)) return;
+    if(v===null||v===undefined||v==="") return;
+    if(Array.isArray(v)&&!v.length) return;
+    if(typeof v==="object") v=JSON.stringify(v);
+    if(String(S.brief[g][k])!==String(v)){
+      S.brief[g][k]=v;
+      filled.push(fieldLabel(g,k)+"："+v);
+    }
+  }
+
+  Object.keys(patch).forEach(function(g){
+    var v=patch[g];
+    if(v&&typeof v==="object"&&!Array.isArray(v)&&S.brief[g]&&typeof S.brief[g]==="object"){
+      Object.keys(v).forEach(function(k){applyVal(g,k,v[k]);});
+--- tdSystem line 1916
+function tdSystem(videoMode){
+  var schema={
+    dna:{platform:"抖音",title:"",author:"",duration_sec:0,shot_count:0,avg_shot_sec:0,
+      verdict:"一句话：这条为什么能起来，不超过40字",
+      hook:{type:"反差/数字/悬念/画面/提问",text:"原句或推断",why:""},
+      beats:[{t:"0-3s",role:"钩子",what:"画面+字幕在干什么",why:"观众此刻在想什么/给哪个数据干活",judge:"刻意设计|风格可选|无法确认"}],
+      copy_formula:"可套用句式，变量用{v}",
+      visual_recipe:["镜头/景别/运动/光线"],
+      audio:"人声/音乐/音效",
+      look:{subtitle:{font:"",style:"",position:""},color:{tones:"",grade:""},
+        camera:{framing:"",movement:""},transition:{type:"",rhythm:""},
+        sfx:"",music:"",props:"",effects:"",judge:"刻意设计|风格可选|无法确认",
+        basis:"画面证据；没看到就写 未核"},
+      transferable:["门店能直接抄的"],
+      not_transferable:["账号权重/平台红利/地域流量/达人手法"],
+      confidence:"高|中|低",
+      basis:"哪些是页面实测，哪些是标题推断"},
+    script:{title:"",total_sec:22,note:"长片改短片时砍了什么",shots:[{dur:2,tag:"钩子",pic:"",copy:"",snd:""}]}
+  };
+  var rules=[
+    "你是短视频拆片师，服务对象是实体门店老板。只输出 JSON，不要 markdown，不要解释。",
+--- fitTotal line 2200
+function fitTotal(arr,target){
+  if(!arr.length||!target) return arr;
+  var sum=arr.reduce(function(a,s){return a+s.dur;},0);
+  if(!sum||sum===target) return arr;
+  var scale=target/sum;
+  var maxDur=Math.max(6,Math.ceil(target/Math.max(1,arr.length)));
+  arr.forEach(function(s){s.dur=Math.max(1,Math.min(maxDur,Math.round(s.dur*scale)));});
+  var guard=0;
+  while(guard++<60){
+    sum=arr.reduce(function(a,s){return a+s.dur;},0);
+    if(sum===target) break;
+    var dir=sum<target?1:-1, idx=-1, best=dir>0?-1:99;
+    for(var i=0;i<arr.length;i++){
+      if(dir>0&&arr[i].dur<maxDur&&arr[i].dur>best){best=arr[i].dur;idx=i;}
+      if(dir<0&&arr[i].dur>1&&arr[i].dur<best){best=arr[i].dur;idx=i;}
+    }
+    if(idx<0) break;
+    arr[idx].dur+=dir;
+  }
+  return arr;
+}

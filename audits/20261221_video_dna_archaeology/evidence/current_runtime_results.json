@@ -1,0 +1,78 @@
+{
+  "ingest_success": [
+    {
+      "doc": "doc_1",
+      "sentences": 7,
+      "talking_composites": 7,
+      "source_duration_s": 25,
+      "document_duration_s": 19.433,
+      "lost_tail_s": 5.567,
+      "fps": 30
+    },
+    {
+      "doc": "doc_2",
+      "sentences": 10,
+      "talking_composites": 10,
+      "source_duration_s": 33.8,
+      "document_duration_s": 28.9,
+      "lost_tail_s": 4.9,
+      "fps": 30
+    },
+    {
+      "doc": "doc_3",
+      "sentences": 22,
+      "talking_composites": 22,
+      "source_duration_s": 61.8,
+      "document_duration_s": 59.867,
+      "lost_tail_s": 1.933,
+      "fps": 30
+    }
+  ],
+  "source_true_shots": {
+    "E04_25s_rows": 6,
+    "E02_douyin": 9,
+    "E02_xhs": 8
+  },
+  "no_speech_tests": {
+    "E06_S1": 422,
+    "E04_44s_brand": 422,
+    "E06_comprehensive": 422
+  },
+  "template_learn": {
+    "local": 404,
+    "external_with_silent_video": 400,
+    "external_with_spoken_8s": 400,
+    "external_error": "ASR unavailable: volc resource not granted; whisper spawn python3 ENOENT"
+  },
+  "docs_list": {
+    "docs": [
+      {
+        "id": "doc_1",
+        "name": "LUMA 25s product ad",
+        "version": 1,
+        "updatedAt": "2026-12-21T02:14:40.000Z",
+        "aspect": "16:9",
+        "shots": 7,
+        "durationSec": 19.43
+      },
+      {
+        "id": "doc_2",
+        "name": "E02 DOUYIN 33.8s",
+        "version": 1,
+        "updatedAt": "2026-12-21T02:15:00.710Z",
+        "aspect": "9:16",
+        "shots": 10,
+        "durationSec": 28.9
+      },
+      {
+        "id": "doc_3",
+        "name": "E02 XIAOHONGSHU 61.8s",
+        "version": 1,
+        "updatedAt": "2026-12-21T02:15:18.475Z",
+        "aspect": "9:16",
+        "shots": 22,
+        "durationSec": 59.87
+      }
+    ]
+  }
+}

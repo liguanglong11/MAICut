@@ -1,0 +1,2896 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>砚坪乐&amp;庆昭苏视频工作台 · 对话补全 + 真值 JSON + 脚本</title>
+<style>
+:root{
+  --ink:#1C2B25;--green:#1F3A33;--green2:#2F574C;--clay:#A9683F;
+  --paper:#F7F4EC;--card:#FFF;--line:#E2DCCD;--muted:#6F7D75;
+  --ok:#3F7A5E;--warn:#B07A24;--err:#A9452F;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+a{color:var(--clay)}
+
+.bar{position:sticky;top:0;z-index:50;background:var(--green);color:#F3EFE3;padding:0 20px;height:54px;display:flex;align-items:center;gap:12px}
+.bar h1{font-family:var(--serif);font-size:16px;font-weight:600;margin:0;letter-spacing:.02em}
+.bar .st{font-size:11.5px;color:#A9BBB0;padding:2px 8px;border:1px solid rgba(243,239,227,.22);border-radius:2px}
+.bar .st.on{color:#C9A227;border-color:rgba(201,162,39,.5)}
+.bar .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.bar button{background:transparent;border:1px solid rgba(243,239,227,.28);color:#D8E0D6;font-size:12px;padding:5px 11px;cursor:pointer;border-radius:2px}
+.bar button:hover{border-color:#C9A227;color:#C9A227}
+.bar a{color:#C9A227;font-size:12px;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.4);padding-bottom:1px}
+
+.app{display:grid;grid-template-columns:minmax(360px,44%) 1fr;align-items:start}
+.chat{position:sticky;top:54px;height:calc(100vh - 54px);display:flex;flex-direction:column;border-right:1px solid var(--line);background:#FBFAF5;overflow:hidden}
+
+.msgs{flex:1 1 auto;overflow-y:auto;padding:22px 18px 8px;scroll-behavior:smooth}
+.msg{margin-bottom:14px;max-width:94%}
+.msg.ai{display:flex;gap:9px;align-items:flex-start}
+.av{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--green);color:#F3EFE3;font-size:10.5px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.bub{background:var(--card);border:1px solid var(--line);padding:10px 13px;font-size:14.5px;line-height:1.68;white-space:pre-wrap;word-break:break-word}
+.msg.me{margin-left:auto}
+.msg.me .bub{background:var(--green);color:#F3EFE3;border-color:var(--green)}
+.sysline{font-size:12px;color:var(--muted);padding:2px 0 10px 35px;line-height:1.6}
+.sysline b{color:var(--clay);font-weight:600}
+
+.filecard{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);padding:9px 11px;font-size:12.5px;margin-bottom:8px}
+.filecard .ic{flex:0 0 auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--green);color:#F3EFE3;font-size:10px}
+.filecard .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filecard .mt{flex:0 0 auto;color:var(--muted);font-size:11px}
+.filecard .st{flex:0 0 auto;font-size:10.5px;padding:1px 6px;border-radius:2px}
+.st.ok{background:#EAF3EF;color:var(--ok)}
+.st.pend{background:#FFF8E6;color:var(--warn)}
+.thumb{width:40px;height:28px;object-fit:cover;border:1px solid var(--line)}
+
+.composer{flex:0 0 auto;border-top:1px solid var(--line);background:#FBFAF5;padding:10px 14px 14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.opthint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+.opt{background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px;padding:7px 13px;cursor:pointer;border-radius:2px;transition:.12s}
+.opt:hover{border-color:var(--green2);background:#EAF3EF}
+.opt.sel{background:var(--green);color:#F3EFE3;border-color:var(--green)}
+.inrow{display:flex;gap:7px;align-items:flex-end}
+textarea#inp{flex:1 1 auto;min-height:42px;max-height:120px;border:1px solid var(--line);background:var(--card);padding:9px 12px;font-family:inherit;font-size:14px;color:var(--ink);resize:none;border-radius:2px;line-height:1.6}
+textarea#inp:focus{outline:2px solid var(--clay);outline-offset:-1px}
+.iconbtn{flex:0 0 auto;width:38px;height:38px;border:1px solid var(--line);background:var(--card);color:var(--green);font-size:15px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.iconbtn:hover{border-color:var(--clay);color:var(--clay)}
+.iconbtn.on{background:var(--err);color:#fff;border-color:var(--err);animation:pulse 1.2s infinite}
+.tdentry{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:12px;margin-bottom:14px}
+.tdentryrow{display:flex;gap:8px}
+.tdentryrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 10px;border-radius:2px;font-size:14px;font-family:var(--sans)}
+.tdentryrow input:focus{outline:none;border-color:var(--clay)}
+.tdentryacts{display:flex;gap:10px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.tdhint{font-size:12px;color:var(--muted);line-height:1.6}
+#tdrun .tdcard{margin:0 0 14px}
+.tplbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:12px;margin-bottom:14px}
+.tplbar .tpllab{font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.tplbar #durIn{width:70px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 8px;border-radius:2px;font-size:13.5px}
+.tplbar .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tplbar select{flex:1;min-width:180px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 9px;border-radius:2px;font-size:13.5px}
+.tplbar .gate{font-size:12px;color:var(--muted);margin-top:7px}
+@media(max-width:760px){.tdentryrow{flex-direction:column}.tdentryrow .btn{width:100%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.sendbtn{flex:0 0 auto;height:38px;padding:0 16px;background:var(--green);color:#F3EFE3;border:0;font-size:13.5px;cursor:pointer;border-radius:2px}
+.sendbtn:disabled{opacity:.35;cursor:not-allowed}
+.tip{font-size:11.5px;color:var(--muted);margin-top:7px}
+
+.right{min-height:calc(100vh - 54px);padding:0 0 60px}
+.rtabs{position:sticky;top:54px;z-index:30;background:rgba(247,244,236,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 22px}
+.rtabs button{background:0;border:0;border-bottom:2px solid transparent;padding:12px 15px;font-size:13px;color:var(--muted);cursor:pointer}
+.rtabs button.on{color:var(--green);border-bottom-color:var(--clay);font-weight:600}
+.rtabs .badge{display:inline-block;margin-left:6px;background:var(--clay);color:#fff;font-size:10px;padding:0 5px;border-radius:8px}
+
+.pane{display:none;padding:22px}
+.pane.on{display:block}
+.pvhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.pvhead h2{font-family:var(--serif);font-size:21px;margin:0;font-weight:600}
+.pvhead .meta{font-size:12.5px;color:var(--muted)}
+.pvsub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:14px}
+.stat b{color:var(--green)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:660px}
+th{background:var(--green);color:#F3EFE3;text-align:left;padding:9px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAF5}
+tbody tr.chg{background:#FFF4E2;animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:#F7D9A8}100%{background:#FFF4E2}}
+td.no{font-weight:600;color:var(--green);white-space:nowrap}
+td.tc{white-space:nowrap;color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:2px;background:#EAF3EF;color:var(--green2)}
+.pill.h{background:var(--clay);color:#fff}
+.pill.r{background:#EDEBE4;color:#6F7D75}
+.pill.s{background:#F5E4BE;color:#6B5312}
+td.copy{font-weight:500;min-width:130px}
+td.pic{color:#3A4A43;min-width:160px;font-size:12.5px}
+.mark{display:inline-block;font-size:10px;background:var(--clay);color:#fff;padding:0 4px;margin-left:4px;vertical-align:middle}
+
+pre{background:#1C2B25;color:#D9E3DC;padding:15px;font-family:var(--mono);font-size:11.5px;line-height:1.65;overflow:auto;max-height:70vh;margin:0;white-space:pre;tab-size:2}
+pre .k{color:#C9A227}
+pre .s{color:#8FC1A9}
+pre .n{color:#E0A06A}
+pre .b{color:#B58BC9}
+
+.acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.btn{background:var(--green);color:#F3EFE3;border:0;padding:9px 16px;font-size:13px;cursor:pointer;border-radius:2px}
+.btn:hover{opacity:.92}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn.clay{background:var(--clay)}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.typing{display:flex;gap:5px;align-items:center;padding:14px 18px!important}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(20,32,27,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.sheet{background:var(--paper);border:1px solid var(--line);max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:24px}
+.sheet h2{font-family:var(--serif);font-size:19px;margin:0 0 6px}
+.sheet p.sub{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:12.5px;color:var(--green);font-weight:600;margin-bottom:4px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);padding:9px 11px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink);border-radius:2px}
+.fld input:focus{outline:2px solid var(--clay);outline-offset:-1px}
+.fld .d{font-size:11.5px;color:var(--muted);margin-top:3px}
+.note{background:#FFF8E6;border:1px solid #EBD9A8;padding:11px 14px;font-size:12.5px;color:#6B5312;margin:14px 0}
+.note b{color:#8A5A0F}
+.res{font-size:12.5px;margin-top:10px;padding:9px 12px;border-left:3px solid var(--line);background:#fff}
+.res.ok{border-left-color:var(--ok);color:var(--ok)}
+.res.err{border-left-color:var(--err);color:var(--err)}
+
+/* ==================== 拆片 ==================== */
+.quickrow{display:flex;gap:7px;flex-wrap:wrap;margin:-2px 0 9px}
+.qchip{background:#F1EDE0;border:1px solid var(--line);color:var(--green);font-size:12px;padding:5px 10px;border-radius:2px;cursor:pointer}
+.qchip:hover{border-color:var(--clay);color:var(--clay)}
+.tdcard{border:1px solid var(--line);background:var(--card);padding:12px 13px;margin-bottom:12px;max-width:96%}
+.tdhead{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.tdtag{background:var(--green);color:#F3EFE3;font-size:10.5px;padding:1px 6px;border-radius:2px}
+.tdhead .tdst{margin-left:auto;font-size:11px;color:var(--warn)}
+.tdhead .tdst.ok{color:var(--ok)}
+.tdhead .tdst.err{color:var(--err)}
+.tdsteps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tdstep{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:2px 7px;border-radius:10px}
+.tdstep.on{color:var(--green);border-color:var(--green2);background:#EAF3EF}
+.tdstep.done{color:var(--ok);border-color:#CFE3D8;background:#F2F8F4}
+.tdstep.skip{color:#9AA6A0;border-style:dashed}
+.tdstep.err{color:var(--err);border-color:#E8C4BA;background:#FBEDE9}
+.tdsum{font-size:13.5px;line-height:1.65;white-space:pre-wrap}
+.tdacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.tdempty{color:var(--muted);font-size:14px;padding:28px 0;line-height:2}
+.conf{font-size:11px;padding:1px 6px;border-radius:2px;white-space:nowrap}
+.conf.hi{background:#EAF3EF;color:var(--ok)}
+.conf.mid{background:#FFF8E6;color:var(--warn)}
+.conf.lo{background:#FBEDE9;color:var(--err)}
+.dnablk{border:1px solid var(--line);background:var(--card);padding:14px 16px;margin-bottom:14px}
+.dnablk h3{font-family:var(--serif);font-size:15px;margin:0 0 8px;color:var(--green);font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.kv2{grid-template-columns:1fr 1fr}
+@media (max-width:560px){.kv2{grid-template-columns:1fr}}
+.ul{margin:0;padding-left:18px;font-size:13.5px}
+.ul li{margin:4px 0}
+.badge2{display:inline-block;background:var(--clay);color:#fff;font-size:10px;padding:0 5px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.tdmore{width:100%;min-height:54px;border:1px solid var(--line);padding:8px 10px;font-family:inherit;font-size:13px;margin-top:4px;background:#fff;color:var(--ink);border-radius:2px;resize:vertical}
+.tdmore:focus{outline:2px solid var(--clay);outline-offset:-1px}
+.tdwarn{border-left:3px solid var(--warn);background:#FFF9EA;color:#7a5a12;font-size:12.5px;line-height:1.65;padding:8px 11px;margin:0 0 12px}
+.tddur{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.tddur span{font-size:12px;color:var(--muted)}
+.tddur input{width:88px;border:1px solid var(--line);padding:5px 8px;font-family:inherit;font-size:13px;background:#fff;color:var(--ink);border-radius:2px}
+.tddur input:focus{outline:2px solid var(--clay);outline-offset:-1px}
+.src{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:4px}
+
+/* 库 */
+.libbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.libchip{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12px;padding:5px 11px;cursor:pointer;border-radius:2px}
+.libchip.on{background:var(--green);border-color:var(--green);color:#fff}
+.libempty{color:var(--muted);font-size:14px;padding:26px 0;line-height:2}
+.libcard{border:1px solid var(--line);background:var(--card);padding:12px 14px;margin-bottom:10px}
+.libcard .lhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.libcard .ltitle{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--green);flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libkind{font-size:10px;padding:1px 6px;border-radius:2px;background:#EAF3EF;color:var(--ok);white-space:nowrap}
+.libkind.dna{background:#F6EEE6;color:var(--clay)}
+.libkind.tpl{background:#EEF0F6;color:#4B5A7A}
+.libmeta{font-size:11.5px;color:var(--muted);margin:5px 0 8px;line-height:1.6}
+.libacts{display:flex;gap:6px;flex-wrap:wrap}
+.libcard.cur{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay) inset}
+.lookgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px}
+.lookgrid .li{border-top:1px solid var(--line);padding-top:7px}
+.lookgrid .lk{display:block;font-size:11px;color:var(--muted);margin-bottom:1px}
+.lookgrid .lv{font-size:13px;line-height:1.6}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .chat{position:static;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+  .msgs{max-height:52vh}
+  .right{min-height:0}
+  .rtabs{position:static}
+  .pane{padding:16px}
+  .bar{height:auto;padding:9px 14px;flex-wrap:wrap}
+  .bar .st{display:none}
+}
+@media print{
+  .bar,.chat,.rtabs,.acts{display:none}
+  .app{display:block}
+  .pane{display:block!important;padding:0}
+  table{min-width:0;font-size:9.5px}
+  th{background:#eee;color:#000}
+  .tw{overflow:visible}
+  pre{background:#f6f6f6;color:#000;max-height:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <h1>砚坪乐&amp;庆昭苏视频工作台</h1>
+  <span class="st" id="modest">本地规则</span>
+  <div class="r">
+    <button type="button" id="tdtop">拆片</button>
+    <button type="button" id="cfgbtn">接模型</button>
+    <button type="button" id="resetbtn">重来</button>
+    <a href="https://2q25hhyt7n.page.coze.site/methodology.html" target="_blank" rel="noopener noreferrer">方法论</a>
+  </div>
+</header>
+
+<main class="app">
+  <section class="chat" aria-label="对话">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="composer">
+      <div class="opts" id="opts"></div>
+      <div class="inrow">
+        <textarea id="inp" rows="1" placeholder="想补什么就说，或者贴一段话…"></textarea>
+        <button type="button" class="iconbtn" id="micbtn" title="语音输入" aria-label="语音输入">🎙</button>
+        <button type="button" class="iconbtn" id="filebtn" title="上传文件" aria-label="上传文件">📎</button>
+        <button type="button" class="sendbtn" id="sendbtn" disabled>发送</button>
+      </div>
+      <input type="file" id="filein" multiple hidden accept="video/*,audio/*,image/*,.txt,.md,.json,.csv,.pdf,.docx">
+      <div class="tip" id="tip">先答完必答问题；之后说一句改一镜。</div>
+    </div>
+  </section>
+
+  <section class="right">
+    <nav class="rtabs" aria-label="视图">
+      <button type="button" class="on" data-v="script">脚本<span class="badge" id="chgbadge" hidden>0</span></button>
+      <button type="button" data-v="json">真值 JSON</button>
+      <button type="button" data-v="dna">拆片<span class="badge" id="dnabadge" hidden>0</span></button>
+      <button type="button" data-v="lib">库<span class="badge" id="libbadge" hidden>0</span></button>
+    </nav>
+    <div class="pane on" id="v-script"></div>
+    <div class="pane" id="v-json">
+      <p class="pvsub">这是唯一真值。对话、上传、语音改的都是它；脚本从它长出来。</p>
+      <pre id="jsonbox"></pre>
+      <div class="acts">
+        <button type="button" class="btn" id="dljson">下载 JSON</button>
+        <button type="button" class="btn ghost" id="cpjson">复制</button>
+        <button type="button" class="btn ghost" id="upjson">导入 JSON</button>
+        <input type="file" id="jsonin" accept=".json,application/json" hidden>
+        <input type="file" id="dnaimport" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div class="pane" id="v-dna">
+      <div class="tdentry">
+        <div class="tdentryrow">
+          <input type="text" id="tdlink" placeholder="粘贴对标视频链接，或整段分享文案…" autocomplete="off">
+          <button type="button" class="btn" id="tdgo">拆这条</button>
+        </div>
+        <div class="tdentryacts">
+          <button type="button" class="btn ghost sm" id="tdfile">传视频文件，直接拆</button>
+          <span class="tdhint" id="tdhint">拆片只在这儿；对话只用来答八问、补信息。</span>
+        </div>
+        <input type="file" id="tdfilein" accept="video/*" hidden>
+        <div id="tdrun"></div>
+      </div>
+      <div id="dnabody"></div>
+    </div>
+    <div class="pane" id="v-lib"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="sheet">
+    <h2 id="mtitle">接入模型</h2>
+    <p class="sub">已内置百炼 Key，打开就能用。想换成自己的账号，直接覆盖下面三栏。</p>
+    <div class="fld">
+      <label for="c_url">接口地址</label>
+      <input type="text" id="c_url" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions">
+      <div class="d">已填阿里云百炼。火山方舟、DeepSeek、Moonshot 改这一行就行</div>
+    </div>
+    <div class="fld">
+      <label for="c_key">API Key</label>
+      <input type="password" id="c_key" placeholder="sk-ws-… 百炼的 Key">
+      <div class="d">已内置一个可用的 Key。换自己的就粘进来覆盖，只存在本机浏览器</div>
+    </div>
+    <div class="fld">
+      <label for="c_model">模型名</label>
+      <input type="text" id="c_model" placeholder="deepseek-v4.1-flash-1017">
+    </div>
+    <div class="note"><b>得说清楚：</b>内置 Key 随页面源码一起走，拿到链接的人都能用，费用记在账号上。建议在百炼后台给这个 Key 设每日额度上限；页面别到处转发。</div>
+    <div class="res" id="testres" hidden></div>
+    <div class="acts">
+      <button type="button" class="btn" id="csave">保存</button>
+      <button type="button" class="btn ghost" id="ctest">测一下</button>
+      <button type="button" class="btn ghost" id="cclear">恢复内置</button>
+      <button type="button" class="btn ghost" id="cclose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ==================== 字段定义 ==================== */
+var SCHEMA=[
+ {g:"meta",label:"基本信息",fields:[
+   {k:"title",label:"片子名",type:"string",req:true,desc:"一句话说明这条拍什么"},
+   {k:"brief_id",label:"真值编号",type:"string",req:true},
+   {k:"updated_at",label:"更新时间",type:"string",req:true}
+ ]},
+ {g:"brand",label:"品牌门店",fields:[
+   {k:"name",label:"门店名",type:"string",req:true},
+   {k:"category",label:"品类",type:"enum",req:true,values:["围炉煮茶","团建年会","疗愈颂钵","咖啡茶饮","民宿","餐饮","手作","其他"],desc:"决定用哪套文案库"},
+   {k:"city",label:"城市",type:"string",req:false},
+   {k:"positioning",label:"一句话定位",type:"string",req:false}
+ ]},
+ {g:"offer",label:"卖的东西",fields:[
+   {k:"name",label:"主打项目",type:"string",req:true},
+   {k:"price",label:"价格",type:"string",req:false},
+   {k:"duration",label:"体验时长",type:"string",req:false},
+   {k:"capacity",label:"容纳",type:"string",req:false},
+   {k:"highlights",label:"差异点",type:"array",req:false,desc:"逗号分隔，最多 3 条"}
+ ]},
+ {g:"audience",label:"给谁看",fields:[
+   {k:"primary",label:"主要人群",type:"string",req:true},
+   {k:"pain",label:"他的处境",type:"string",req:false},
+   {k:"occasion",label:"什么时候来",type:"string",req:false}
+ ]},
+ {g:"goal",label:"目标",fields:[
+   {k:"primary",label:"主要目标",type:"enum",req:true,values:["到店消费","加微信问价","收藏转发","记住品牌"]},
+   {k:"metric",label:"看哪个数",type:"enum",req:false,values:["私信","评论","收藏","主页访问"]},
+   {k:"cta",label:"末镜动作",type:"string",req:false,desc:"最后一句让人干什么"}
+ ]},
+ {g:"constraints",label:"硬约束",fields:[
+   {k:"duration_sec",label:"总时长",type:"enum",req:true,values:["20","22","26"],desc:"秒，锁死才能批量"},
+   {k:"no_face",label:"不出人",type:"boolean",req:false},
+   {k:"space_shot",label:"必须有空间镜头",type:"boolean",req:true},
+   {k:"door_type",label:"门的类型",type:"enum",req:false,values:["手推门","自动门","都有","不涉及"]},
+   {k:"assets",label:"能拍到",type:"array",req:true}
+ ]},
+ {g:"sources",label:"素材来源",fields:[
+   {k:"files",label:"素材清单",type:"array",req:false},
+   {k:"transcripts",label:"语音记录",type:"array",req:false},
+   {k:"notes",label:"原始描述",type:"string",req:false}
+ ]}
+];
+
+var ENUM_CAT={"围炉煮茶":"weilu","团建年会":"tuanjian","疗愈颂钵":"liaoyu","咖啡茶饮":"other","民宿":"other","餐饮":"other","手作":"other","其他":"other"};
+
+/* ==================== 文案库 ==================== */
+var COPY={
+  weilu:{钩子:["40 分钟，才烧成一炉能烤的炭","零下八度，这炉炭是热的","不是摆拍，是真能烤"],
+    兑现:["茶、橘子、年糕，一样不少","一炉炭，正好坐四个人","院子里围一圈，风进不来"],
+    证据:["松枝引火，不用酒精块","炭要烧到没烟，才上炉","12 样烤物，自己挑"],
+    爽点:["橘子皮一裂，汁就冒出来","年糕鼓起来那一下","炭火噼啪，火星往上飘"],
+    呼吸:["窗外是山，屋里是火","水开了，没人说话","就坐着，看炭红"],
+    代入:["炉边两把椅子，一把空着","你上次围炉，是不是只拍了照","有人一直说想来，一直没来"],
+    动作:["转给那个总说改天约的人","收藏，等大连下第一场雪","评论区说一句，我给你留个位"]},
+  tuanjian:{钩子:["团建不是吃饭，是让这帮人真待一天","40 个人一天，怎么安排","去年年会，他们待到天黑才走"],
+    兑现:["白天玩，晚上围炉","会议室、院子、火塘，都有","从上午十点，到晚上九点"],
+    证据:["40 人同时吃饭，不用等","颂钵、手作、篝火，都能排","提前一周定，含餐含场地"],
+    爽点:["篝火点起来，全员都在拍","一群人围着火，没人看手机","敲钟那声，整个院子都静了"],
+    呼吸:["山里的傍晚，风是凉的","灯一盏一盏亮起来","院子空下来的时候"],
+    代入:["你们公司上一次这样，是什么时候","团建最怕的，是没人说话","有人一年只在这一天笑"],
+    动作:["转给你们行政，让他看看","收藏，年底用得上","评论区说人数，我给你算个价"]},
+  liaoyu:{钩子:["睡不着的人，缺的不是药","这一声，能让人安静十分钟","颂钵不是玄学，是物理"],
+    兑现:["一个人，一张床，四十分钟","不开灯，不放音乐，只有钵","躺下，闭眼，什么都不用做"],
+    证据:["每个钵的音高不一样，要对人","铜的成分，决定声音能走多远","非遗手艺，一只钵要敲上万次"],
+    爽点:["钵声起来，胸口会跟着震","那一下余音，能拖二十秒","有人第一次，在这里睡着"],
+    呼吸:["房间里只有光","毯子盖到肩膀","窗外没有声音"],
+    代入:["你上一次真正放松，是什么时候","不是累，是脑子停不下来","有人躺下三分钟就哭了"],
+    动作:["收藏，睡不着的时候听","转给那个总说累的人","评论区说一句，我告诉你适合哪种钵"]},
+  other:{钩子:["{num}，才做出这个{thing}","不是{neg}，是真{act}","{time}，来{place}看一眼"],
+    兑现:["{thing}、{thing2}，一样不少","一次只接{num2}个人","{place}里，{act}"],
+    证据:["{num}道工序，一道不能省","{thing}要{act}到{time2}","每{thing2}都是自己做的"],
+    爽点:["{act}的那一下，最好看","{thing}变化的一瞬间","声音先到，画面后到"],
+    呼吸:["{place}，安静下来","光落在{thing}上","就停一会儿"],
+    代入:["{place}里留了一个位置","你上次来，是什么时候","有人一直想来，一直没来"],
+    动作:["转给那个总说改天约的人","收藏，等你有空的时候","评论区说一句，我给你留着"]}
+};
+var SLOT={num:["40 分钟","3 小时","12 步","7 天"],num2:["4","6","8"],thing:["东西","作品","成品"],thing2:["原料","材料","细节"],neg:["摆拍","网红店","流水线"],act:["做出来","打磨","动手"],place:["工作室","院子","店里"],time:["下雪那天","周末下午","傍晚"],time2:["透","定型","满意"]};
+function fillSlots(s){var k=0;return s.replace(/\{(num2|num|thing2|thing|neg|act|place|time2|time)\}/g,function(m,g){var a=SLOT[g]||[""];return a[(k++)%a.length];});}
+
+var PIC={
+  weilu:{钩子:"炭盆特写，火苗窜起，火星往上飘",兑现:"从炭盆往外拉开，茶壶、橘子、年糕依次入画",证据:"手把松枝放进炉膛，烟起来",爽点:"橘子皮裂开，汁水滴到炭上冒白烟",呼吸:"窗外山景 + 室内炉火，固定机位不动",代入:"炉边两把椅子，一把搭着围巾",动作:"整间屋子全景，炭火只剩一点红，窗外是山"},
+  tuanjian:{钩子:"篝火窜起，一群人影围成圈",兑现:"从院门推进，会议室、火塘、长桌依次入画",证据:"长桌摆满菜，几十副碗筷摆齐",爽点:"篝火点着那一下，所有人举起手机",呼吸:"山里的傍晚，屋檐下一排灯亮着",代入:"散场后的院子，桌上还剩半杯茶",动作:"整栋楼亮着灯，从山下往上拍"},
+  liaoyu:{钩子:"颂钵被敲响的瞬间，声波纹路特写",兑现:"疗愈室全景，一张床、一盏灯、一只钵",证据:"手指沿着钵口转圈，慢慢磨",爽点:"余音未散，镜头停在微微震动的空气",呼吸:"光落在毯子上，没有声音",代入:"空躺椅，毯子掀开一角",动作:"整间疗愈室，灯一盏盏关掉"},
+  other:{钩子:"最强的那个动作，开头 1 秒就给",兑现:"从产品拉开，交代整间店",证据:"手在做的那件事，给特写",爽点:"成品最好看的一瞬间",呼吸:"环境空镜，固定机位",代入:"空着的位置，摆好的东西",动作:"整间店的全景，能看出在哪"}
+};
+var SND={weilu:{钩子:"炭火噼啪（实录音）",兑现:"倒茶声",证据:"松枝燃烧",爽点:"橘子皮裂开",呼吸:"环境风声",代入:"安静",动作:"炭火余响"},
+  tuanjian:{钩子:"篝火窜起",兑现:"人群说话",证据:"碗筷声",爽点:"欢呼",呼吸:"风吹屋檐",代入:"安静",动作:"远处人声"},
+  liaoyu:{钩子:"钵声一击",兑现:"房间底噪",证据:"摩擦钵口",爽点:"余音 20 秒",呼吸:"无声",代入:"轻微呼吸",动作:"关灯声"},
+  other:{钩子:"最实的那个声音",兑现:"环境音",证据:"手上的声音",爽点:"成品声",呼吸:"环境音",代入:"安静",动作:"收尾声"}};
+var ASSET={钩子:"H01 钩子素材",兑现:"V02 品类直给",证据:"V05 工序特写",爽点:"V07 物理变化",呼吸:"V08 环境空镜",代入:"V09 空位镜头",动作:"V04 空间全景"};
+var INJECT={
+  weilu:{price:"{v}，含茶和烤物",capacity:"一炉坐{v}",duration:"能待{v}，没人赶你"},
+  tuanjian:{price:"人均{v}，含餐含场地",capacity:"{v}，同时吃饭不用等",duration:"{v}，够排满"},
+  liaoyu:{price:"{v}，一对一",capacity:"一次只接{v}",duration:"{v}，够睡一觉"},
+  other:{price:"{v}",capacity:"一次{v}",duration:"{v}"}
+};
+
+var LAYOUT={20:["钩子","兑现","证据","爽点","呼吸","代入","动作"],22:["钩子","兑现","证据","爽点","呼吸","证据","爽点","动作"],26:["钩子","兑现","证据","爽点","呼吸","证据","爽点","代入","动作"]};
+var DUR={20:[2,3,3,3,2,3,4],22:[2,3,3,3,2,3,3,3],26:[2,3,3,3,2,3,3,3,4]};
+
+/* ==================== 八个问题 ==================== */
+var FLOW=[
+  {id:"cat",q:"第一个：你要拍的是什么？",type:"single",
+   opts:[["围炉煮茶","围炉煮茶"],["团建年会","团建年会"],["疗愈颂钵","疗愈颂钵"],["其他","其他（我填）"]]},
+  {id:"topic",q:"用一句话说，这条片子主要拍什么？",type:"text",ph:"比如：周末下午，院子里的一炉炭"},
+  {id:"goal",q:"这条视频，最想让人做什么？",type:"single",
+   opts:[["到店消费","到店消费"],["加微信问价","加微信问价"],["收藏转发","收藏转发"],["记住品牌","记住这个牌子"]]},
+  {id:"assets",q:"你手上能拍到什么？（可多选）",type:"multi",
+   opts:[["空镜","山林湖景空镜"],["室内","室内空间"],["特写","产品特写"],["手部","手部动作"],["出人","有人出镜"]]},
+  {id:"sell",q:"最想让观众记住哪一个点？只能选一个。",type:"single",dynamic:"sell"},
+  {id:"who",q:"拍给谁看？",type:"single",dynamic:"who"},
+  {id:"cta",q:"最后想让人干什么？",type:"single",
+   opts:[["转给某个人","转给某个人"],["收藏等某个时刻","收藏等某个时刻"],["评论区问价","评论区问价"],["直接下单","直接下单"]]}
+];
+var SELL={
+  "围炉煮茶":[["价格实在","价格实在"],["炭火手艺","炭火手艺"],["山林环境","山林环境"],["能坐一下午","能坐一下午"]],
+  "团建年会":[["场地够大","场地够大"],["人均划算","人均划算"],["活动能排满","活动能排满"],["吃得好","吃得好"]],
+  "疗愈颂钵":[["非遗手艺","非遗手艺"],["安静不被打扰","安静不被打扰"],["真的能睡着","真的能睡着"],["一对一","一对一"]],
+  "其他":[["价格","价格"],["手艺","手艺"],["环境","环境"],["服务","服务"]]
+};
+var WHO={
+  "围炉煮茶":[["朋友小聚","朋友小聚"],["情侣","情侣"],["一个人","一个人"],["带家人","带家人"]],
+  "团建年会":[["公司行政","公司行政"],["老板","老板"],["部门小团队","部门小团队"]],
+  "疗愈颂钵":[["睡不好的人","睡不好的人"],["长期累的人","长期累的人"],["想试试的人","想试试的人"]],
+  "其他":[["本地人","本地人"],["外地游客","外地游客"],["年轻人","年轻人"]]
+};
+
+/* ==================== 状态 ==================== */
+var S={
+  phase:"ask",
+  idx:0,
+  answers:{},
+  brief:blank(),
+  files:[],
+  changed:[],
+  lastShots:[],
+  ver:0,
+  busy:false,
+  dna:null,
+  dnaScript:null,
+  tpl:null,
+  override:null,
+  lib:[],
+  currentId:null
+};
+var EMBED=(function(){
+  try{
+    var a="c2std3MtSC5YSFhJTEVFLkZDRGYuTUVZQ0lRQ1NRdTRQcWJ2aW5H",b="TVNyNlZ1TTBuZjBFbHdrQ0ZuYnAzeEs4LWxvbEc0RmdJaEFNdkM5",c="V2ZJckpzU240Wm90X1JTb1BOR0JaUmVxN0Uybmthby1CNEJzbkhx";
+    return atob(a+b+c);
+  }catch(e){return "";}
+})();
+
+var CFG={url:"https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",key:EMBED,model:"deepseek-v4.1-flash-1017"};
+
+function blank(){
+  return {
+    meta:{title:"",brief_id:"BR-"+Date.now().toString(36).toUpperCase(),updated_at:new Date().toISOString()},
+    brand:{name:"",category:"",city:"",positioning:""},
+    offer:{name:"",price:"",duration:"",capacity:"",highlights:[]},
+    audience:{primary:"",pain:"",occasion:""},
+    goal:{primary:"",metric:"",cta:""},
+    constraints:{duration_sec:"22",no_face:false,space_shot:true,door_type:"",assets:[]},
+    sources:{files:[],transcripts:[],notes:""},
+    reference:{url:"",platform:"",title:"",author:"",duration_sec:0,shot_count:0,avg_shot_sec:0,
+      verdict:"",hook:null,beats:[],copy_formula:"",visual_recipe:[],audio:"",
+      transferable:[],not_transferable:[],confidence:"",basis:"",captured_at:"",adapted_script:null,look:null}
+  };
+}
+
+/* ==================== 工具 ==================== */
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function el(id){return document.getElementById(id);}
+function catKey(){return ENUM_CAT[S.brief.brand.category]||"other";}
+function nowISO(){return new Date().toISOString();}
+function tc(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+
+/* ==================== 对话渲染 ==================== */
+var msgs=el("msgs"),optsBox=el("opts"),inp=el("inp"),sendBtn=el("sendbtn");
+
+function scrollDown(){msgs.scrollTop=msgs.scrollHeight;}
+
+function addAI(text){
+  var d=document.createElement("div");
+  d.className="msg ai";
+  d.innerHTML='<div class="av">AI</div><div class="bub">'+esc(text)+'</div>';
+  msgs.appendChild(d);scrollDown();
+}
+function addMe(text){
+  var d=document.createElement("div");
+  d.className="msg me";
+  d.innerHTML='<div class="bub">'+esc(text)+'</div>';
+  msgs.appendChild(d);scrollDown();
+}
+function addSys(html){
+  var d=document.createElement("div");
+  d.className="sysline";
+  d.innerHTML=html;
+  msgs.appendChild(d);scrollDown();
+}
+function addFileCard(f){
+  var d=document.createElement("div");
+  d.className="filecard";
+  var tag=f.type==="video"?"VID":f.type==="audio"?"AUD":f.type==="image"?"IMG":f.type==="text"?"TXT":"DOC";
+  var th=f.thumb?'<img class="thumb" src="'+f.thumb+'" alt="">':'<span class="ic">'+tag+'</span>';
+  var st=f.status==="ok"?'<span class="st ok">已读</span>':'<span class="st pend">待补</span>';
+  d.innerHTML=th+'<span class="nm">'+esc(f.name)+'</span><span class="mt">'+esc(f.info||"")+'</span>'+st;
+  msgs.appendChild(d);scrollDown();
+}
+
+/* ==================== 生成脚本 ==================== */
+function buildScript(){
+  var b=S.brief;
+  var n=parseInt(b.constraints.duration_sec,10)||22;
+  var exact=!!LAYOUT[n];
+  var tags=LAYOUT[n]||LAYOUT[22];
+  var durs=(DUR[n]||DUR[22]).slice();
+  var cat=catKey();
+  var seen={},t=0,shots=[];
+  for(var i=0;i<tags.length;i++){
+    var tag=tags[i];
+    seen[tag]=(seen[tag]||0)+1;
+    var idx=seen[tag]-1;
+    var arr=(COPY[cat]||COPY.other)[tag];
+    var c=arr[(idx+S.ver)%arr.length];
+    if(cat==="other") c=fillSlots(c);
+    var pic=(PIC[cat]||PIC.other)[tag]||"";
+    if(idx>0) pic=pic+"（换一个角度再拍一条）";
+    shots.push({no:i+1,start:tc(t),end:tc(t+durs[i]),dur:durs[i],tag:tag,asset:ASSET[tag],pic:pic,copy:c,snd:((SND[cat]||SND.other)[tag])||"环境音"});
+    t+=durs[i];
+  }
+  injectAll(shots,b);
+  if(!exact){
+    fitTotal(shots,n);
+    var tt=0;
+    shots.forEach(function(s){s.start=tc(tt);tt+=s.dur;s.end=tc(tt);});
+    t=tt;
+  }
+  return {n:n,shots:shots,total:t};
+}
+
+/* 把真值里的具体数字灌进字幕，补一项就变一镜 */
+function injectAll(shots,b){
+  var cat=catKey();
+  var tpl=INJECT[cat]||INJECT.other;
+  var used={};
+  var plan=[["capacity","兑现",b.offer.capacity],["price","证据",b.offer.price],["duration","证据",b.offer.duration]];
+  plan.forEach(function(row){
+    var key=row[0],tag=row[1],val=row[2];
+    if(!val||!tpl[key]) return;
+    for(var j=0;j<shots.length;j++){
+      if(shots[j].tag===tag&&!used[shots[j].no]){
+        shots[j].copy=tpl[key].replace("{v}",val);
+        used[shots[j].no]=1;
+        break;
+      }
+    }
+  });
+}
+
+function diffShots(oldS,newS){
+  var ch=[],detail=[];
+  newS.forEach(function(s,i){
+    var o=oldS[i];
+    if(!o){ch.push(s.no);return;}
+    if(o.copy!==s.copy||o.pic!==s.pic||o.tag!==s.tag||o.dur!==s.dur){
+      ch.push(s.no);
+      if(o.copy!==s.copy) detail.push("第 "+s.no+" 镜字幕：「"+o.copy+"」→「"+s.copy+"」");
+    }
+  });
+  return {nos:ch,detail:detail};
+}
+
+/* ==================== 渲染脚本 ==================== */
+function applyTemplate(tpl){
+  if(!allAnswered()){addAI("必答问题还差 "+(flowTotal()-answeredCount())+" 个，答完再套模板。");return;}
+  if(!tpl||!tpl.shots||!tpl.shots.length){addAI("这个模板没有镜头结构，换一个。");return;}
+  var cur=buildScript();
+  var src=cur.shots||[];
+  if(!src.length){addAI("信息库还空，先把八问答完、补上店里的信息。");return;}
+  var pools={},used={};
+  src.forEach(function(x){(pools[x.tag]=pools[x.tag]||[]).push(x);});
+  function pick(tag,i){
+    var arr=pools[tag];
+    if(arr&&arr.length){var k=(used[tag]||0)%arr.length;used[tag]=(used[tag]||0)+1;return arr[k];}
+    return src[i%src.length];
+  }
+  var out=[],t=0;
+  tpl.shots.forEach(function(ts,i){
+    var c=pick(beatName(ts.tag),i);
+    var dur=Math.max(1,Math.round(Number(ts.dur)||2));
+    out.push({no:i+1,start:tc(t),end:tc(t+dur),dur:dur,tag:beatName(ts.tag),asset:c.asset,
+      pic:c.pic||ts.pic||"",copy:c.copy||"",snd:ts.snd||c.snd||"环境音"});
+    t+=dur;
+  });
+  var target=parseInt(S.brief.constraints.duration_sec,10)||0;
+  if(target) fitTotal(out,target);
+  t=out.reduce(function(a,x){return a+x.dur;},0);
+  S.override={title:"模板 · "+(tpl.title||"未命名"),tpl_id:tpl.id,note:"按模板结构重排，文案用当前信息库",shots:out};
+  S.currentId=null;
+  refresh();
+  addAI("已按模板「"+(tpl.title||"未命名")+"」重排：共 "+out.length+" 镜 / "+t+" 秒。文案用的是你信息库里的内容，要改哪一镜直接说。");
+}
+
+function renderScript(){
+  var box=el("v-script");
+  var b=S.brief;
+  if(!b.brand.category&&!b.offer.name&&!b.meta.title&&!S.override){
+    box.innerHTML='<div style="color:var(--muted);font-size:14px;padding:30px 0;line-height:2">'+
+      '脚本会在这里长出来。<br>先回答左边的必答问题，之后每补一句，这里就跟着变；拆片去右边拆片页。</div>';
+    return;
+  }
+  if(!allAnswered()&&!S.override&&!S.currentId){
+    var leftN=Math.max(0,flowTotal()-answeredCount());
+    box.innerHTML='<div class="tdempty">先把左边必答问题答完，再生成脚本。<br>还差 <b>'+leftN+'</b> 个。可以点选项，也可以直接打字或语音说；选项只是建议，不是必须选。</div>'+
+      '<div class="acts"><button type="button" class="btn" id="goask">去回答</button></div>';
+    var ga=el("goask");
+    if(ga) ga.addEventListener("click",function(){var i=el("inp");if(i){i.focus();i.scrollIntoView({block:"center"});}});
+    return;
+  }
+  var p=S.override?shotsPack(S.override.shots):buildScript();
+  var miss=missingFields();
+  var h=[];
+  h.push('<div class="pvhead"><h2>'+esc(b.meta.title||(S.override&&S.override.title)||"未命名")+'</h2>'+
+    '<span class="meta">'+esc(b.brand.category||"—")+'　'+p.total+' 秒 '+p.shots.length+' 镜</span></div>');
+  h.push('<p class="pvsub">'+(b.offer.price?esc(b.offer.price)+'　':'')+(b.audience.primary?esc(b.audience.primary):'')+
+    (b.constraints.no_face?'　不出人':'')+(b.constraints.door_type?'　'+esc(b.constraints.door_type):'')+'</p>');
+  if(S.override) h.push('<div class="sysline" style="padding-left:0">'+(S.override.tpl_id?'模板版':'对标改写版')+' · 来自「'+esc(S.override.title||"对标视频")+'」　'+
+    '<button type="button" class="btn ghost sm" id="ovrclear" style="margin-left:6px">回本地结构</button></div>');
+  if(S.override&&S.override.note) h.push('<div class="sysline" style="padding-left:0">砍法：'+esc(S.override.note)+'</div>');
+  var cur=libCurrent();
+  if(cur) h.push('<div class="sysline" style="padding-left:0">已存库：<b>'+esc(cur.title)+'</b> · 对话改动自动保存　<button type="button" class="btn ghost sm" id="libsaveas">另存为新脚本</button></div>');
+  h.push('<div class="stat"><span>真值编号 <b>'+esc(b.meta.brief_id)+'</b></span>'+
+    '<span>必填缺 <b>'+miss.length+'</b></span>'+
+    '<span>素材 <b>'+S.files.length+'</b></span></div>');
+  if(miss.length) h.push('<div class="sysline" style="padding-left:0">还缺：'+esc(miss.join("、"))+'</div>');
+
+  var tpls=S.lib.filter(function(x){return x.kind==="tpl";});
+  var ansN=answeredCount();
+  var curDur=parseInt(b.constraints.duration_sec,10)||22;
+  h.push('<div class="tplbar"><span class="tpllab">片长</span>'+
+    '<input type="number" id="durIn" min="5" max="180" step="1" value="'+curDur+'" aria-label="片长秒数">'+
+    '<span style="font-size:12px;color:var(--muted)">秒</span>'+
+    '<span class="tpllab" style="margin-left:8px">脚本模板</span>');
+  if(tpls.length){
+    h.push('<select id="tplsel">');
+    h.push('<option value="">不用模板，按本地结构</option>');
+    tpls.forEach(function(tp){
+      h.push('<option value="'+tp.id+'"'+((S.tpl&&S.tpl.id===tp.id)?' selected':'')+'>'+esc(tp.title)+'（'+(tp.total||"—")+' 秒 / '+((tp.shots||[]).length)+' 镜）</option>');
+    });
+    h.push('</select>');
+    h.push('<button type="button" class="btn sm" id="tplapply"'+(allAnswered()?'':' disabled')+'>套用模板生成脚本</button>');
+  }else{
+    h.push('<select id="tplsel" disabled><option>库里还没有模板</option></select>'+
+      '<button type="button" class="btn sm" id="tplapply" disabled>套用模板生成脚本</button>'+
+      '<span class="tdhint">去拆片页拆一条，点「预览并生成脚本模板」，确认后入库。</span>');
+  }
+  h.push('</div>');
+  if(!allAnswered()) h.push('<div class="sysline" style="padding-left:0">必答问题还差 '+(flowTotal()-answeredCount())+' 个，答完才能套模板生成。</div>');
+
+  h.push('<div class="tw"><table><thead><tr><th>镜</th><th>时间</th><th>结构位</th><th>时长</th><th>素材</th><th>画面</th><th>字幕</th><th>音效</th></tr></thead><tbody>');
+  p.shots.forEach(function(s){
+    var cls=s.tag==="钩子"?"h":s.tag==="呼吸"?"r":s.tag==="爽点"?"s":"";
+    var isChg=S.changed.indexOf(s.no)>-1;
+    h.push('<tr'+(isChg?' class="chg"':'')+'><td class="no">'+s.no+(isChg?'<span class="mark">改</span>':'')+'</td>'+
+      '<td class="tc">'+s.start+'–'+s.end+'</td>'+
+      '<td><span class="pill '+cls+'">'+esc(s.tag)+'</span></td><td class="tc">'+s.dur+'s</td>'+
+      '<td class="tc">'+esc(s.asset)+'</td><td class="pic">'+esc(s.pic)+'</td>'+
+      '<td class="copy">'+esc(s.copy)+'</td><td class="tc">'+esc(s.snd)+'</td></tr>');
+  });
+  h.push('</tbody></table></div>');
+
+  h.push('<div class="acts">'+
+    '<button type="button" class="btn" id="sdl">下载 CSV</button>'+
+    '<button type="button" class="btn ghost" id="libsave">'+(cur?'更新库里的':'存进库')+'</button>'+
+    '<button type="button" class="btn ghost" id="sver">换一版文案</button>'+
+    '<button type="button" class="btn ghost" id="spr">打印 / 存 PDF</button>'+
+    '</div>');
+  box.innerHTML=h.join("");
+
+  el("sdl").addEventListener("click",function(){exportCSV(p);});
+  el("libsave").addEventListener("click",function(){saveToLib("script",false);});
+  if(el("libsaveas")) el("libsaveas").addEventListener("click",function(){saveToLib("script",true);});
+  el("sver").addEventListener("click",function(){S.ver=(S.ver+1)%3;renderScript();renderJSON();});
+  el("spr").addEventListener("click",function(){window.print();});
+  var oc=el("ovrclear");
+  if(oc) oc.addEventListener("click",function(){S.override=null;refresh();addAI("回到本地结构脚本。");});
+  var di=el("durIn");
+  if(di) di.addEventListener("change",function(){
+    var v=parseInt(this.value,10);
+    if(!v||v<5) v=5;
+    if(v>180) v=180;
+    this.value=v;
+    S.brief.constraints.duration_sec=String(v);
+    if(S.override&&S.override.tpl_id) S.override.shots=fitTotal(S.override.shots,v);
+    refresh();
+    addSys("片长改成 "+v+" 秒，脚本按新片长重排。");
+  });
+  var ts=el("tplsel");
+  if(ts) ts.addEventListener("change",function(){
+    var id=this.value;
+    if(!id){S.tpl=null;}
+    else{for(var i=0;i<S.lib.length;i++){if(S.lib[i].id===id){S.tpl=cp(S.lib[i]);break;}}}
+    saveState();
+  });
+  var ta=el("tplapply");
+  if(ta) ta.addEventListener("click",function(){
+    if(!allAnswered()){addAI("必答问题还差 "+(flowTotal()-answeredCount())+" 个，答完再套模板。");return;}
+    if(!S.tpl){addAI("先在下拉里选一个模板。");return;}
+    applyTemplate(S.tpl);
+  });
+
+  var badge=el("chgbadge");
+  if(S.changed.length){badge.hidden=false;badge.textContent=S.changed.length;}
+  else{badge.hidden=true;}
+}
+
+function missingFields(){
+  var out=[];
+  SCHEMA.forEach(function(g){
+    g.fields.forEach(function(f){
+      if(!f.req) return;
+      var v=S.brief[g.g][f.k];
+      if(v===""||v===null||v===undefined||(Array.isArray(v)&&!v.length)) out.push(f.label);
+    });
+  });
+  return out;
+}
+
+/* ==================== 渲染 JSON ==================== */
+function renderJSON(){
+  S.brief.meta.updated_at=nowISO();
+  var t=JSON.stringify(S.brief,null,2);
+  el("jsonbox").innerHTML=esc(t)
+    .replace(/(&quot;[^&]*?&quot;)(\s*:)/g,'<span class="k">$1</span>$2')
+    .replace(/:\s*(&quot;.*?&quot;)/g,': <span class="s">$1</span>')
+    .replace(/:\s*(-?\d+\.?\d*)/g,': <span class="n">$1</span>')
+    .replace(/:\s*(true|false|null)/g,': <span class="b">$1</span>');
+}
+
+function refresh(){
+  var p=S.override?shotsPack(S.override.shots):buildScript();
+  S.brief.script={layout:p.shots.map(function(s){return s.tag;}),shots:p.shots.map(function(s){
+    return {no:s.no,time:s.start+"-"+s.end,dur:s.dur,tag:s.tag,asset:s.asset,pic:s.pic,copy:s.copy,snd:s.snd};
+  })};
+  var d=diffShots(S.lastShots,p.shots);
+  S.changed=d.nos;
+  S.lastShots=p.shots;
+  renderScript();renderJSON();
+  if(typeof saveState==="function") saveState();
+  if(typeof libTouch==="function") libTouch();
+  return d;
+}
+
+/* ==================== 合并 patch ==================== */
+function mergePatch(patch){
+  var filled=[];
+  if(!patch||typeof patch!=="object") return filled;
+  if(patch.patch&&typeof patch.patch==="object") patch=patch.patch;
+
+  function applyVal(g,k,v){
+    if(!S.brief[g]||typeof S.brief[g]!=="object"||Array.isArray(S.brief[g])) return;
+    if(!S.brief[g].hasOwnProperty(k)) return;
+    if(v===null||v===undefined||v==="") return;
+    if(Array.isArray(v)&&!v.length) return;
+    if(typeof v==="object") v=JSON.stringify(v);
+    if(String(S.brief[g][k])!==String(v)){
+      S.brief[g][k]=v;
+      filled.push(fieldLabel(g,k)+"："+v);
+    }
+  }
+
+  Object.keys(patch).forEach(function(g){
+    var v=patch[g];
+    if(v&&typeof v==="object"&&!Array.isArray(v)&&S.brief[g]&&typeof S.brief[g]==="object"){
+      Object.keys(v).forEach(function(k){applyVal(g,k,v[k]);});
+      return;
+    }
+    if(g.indexOf(".")>-1){
+      var parts=g.split(".");
+      if(parts.length===2) applyVal(parts[0],parts[1],v);
+    }
+  });
+  return filled;
+}
+
+function fieldLabel(g,k){
+  var out=k;
+  SCHEMA.forEach(function(grp){
+    if(grp.g!==g) return;
+    grp.fields.forEach(function(f){if(f.k===k) out=f.label;});
+  });
+  return out;
+}
+
+/* ==================== 本地规则抽取 ==================== */
+function localExtract(txt){
+  var p={};
+  function set(g,k,v){if(!p[g])p[g]={};p[g][k]=v;}
+
+  var cats=[["围炉","围炉煮茶"],["煮茶","围炉煮茶"],["团建","团建年会"],["年会","团建年会"],["颂钵","疗愈颂钵"],["疗愈","疗愈颂钵"],["咖啡","咖啡茶饮"],["民宿","民宿"],["餐厅","餐饮"],["手作","手作"]];
+  for(var i=0;i<cats.length;i++){
+    if(txt.indexOf(cats[i][0])>-1){set("brand","category",cats[i][1]);break;}
+  }
+  var nm=txt.match(/([\u4e00-\u9fa5]{2,12})(空间|院子|工作室|店|馆|营地)/);
+  if(nm){set("brand","name",nm[0].replace(/^.*?(一家|这家|那家|一个)/,""));}
+  var cities=["大连","北京","上海","广州","深圳","成都","杭州","西安","青岛","沈阳","长春","哈尔滨","天津","南京","武汉","重庆"];
+  for(var c=0;c<cities.length;c++){if(txt.indexOf(cities[c])>-1){set("brand","city",cities[c]);break;}}
+
+  var pr=txt.match(/(\d{2,5})\s*(元|块|一位|\/位)/);
+  if(pr) set("offer","price",pr[0].replace(/\s/g,""));
+  var cp=txt.match(/(\d{1,3})\s*(个?人|位)/);
+  if(cp) set("offer","capacity",cp[0]);
+  var du=txt.match(/(\d{1,2})\s*(小时|分钟)/);
+  if(du) set("offer","duration",du[0]);
+
+  if(/不能拍脸|不出人|不露脸|只拍手|纯空镜/.test(txt)) set("constraints","no_face",true);
+  if(/自动门/.test(txt)) set("constraints","door_type",/手推/.test(txt)?"都有":"自动门");
+  else if(/手推门|推门/.test(txt)) set("constraints","door_type","手推门");
+  var ds=txt.match(/(20|22|26)\s*秒/);
+  if(ds) set("constraints","duration_sec",ds[1]);
+
+  var who=[["朋友","朋友小聚"],["情侣","情侣"],["一个人","一个人"],["亲子","带家人"],["行政","公司行政"],["公司","公司行政"],["睡不好","睡不好的人"],["失眠","睡不好的人"],["累","长期累的人"]];
+  for(var w=0;w<who.length;w++){if(txt.indexOf(who[w][0])>-1){set("audience","primary",who[w][1]);break;}}
+  var occ=txt.match(/(周末|年底|年会季|下雪|冬天|夏天|春天|秋天|下班后|午休|放假)/);
+  if(occ) set("audience","occasion",occ[1]);
+
+  if(/私信|问价|多少钱/.test(txt)) set("goal","primary","加微信问价");
+  else if(/到店|来店|预约|来玩/.test(txt)) set("goal","primary","到店消费");
+  else if(/收藏/.test(txt)) set("goal","primary","收藏转发");
+
+  return p;
+}
+
+/* ==================== 模型抽取 ==================== */
+function schemaBrief(){
+  var o={};
+  SCHEMA.forEach(function(g){
+    if(g.g==="sources") return;
+    o[g.g]={};
+    g.fields.forEach(function(f){
+      if(f.k==="brief_id"||f.k==="updated_at") return;
+      o[g.g][f.k]={type:f.type,values:f.values||undefined,desc:f.desc||f.label};
+    });
+  });
+  return o;
+}
+
+function callModel(userText){
+  return new Promise(function(resolve,reject){
+    if(!CFG.key||!CFG.url||!CFG.model) return reject(new Error("没配模型"));
+    var sys=[
+      "你是短视频脚本助理。用户会用一句话补充门店和拍摄信息。",
+      "从这句话里抽取能落进字段的内容，只输出 JSON，不要任何解释。",
+      "输出格式：{\"patch\":{组名:{字段:值}},\"say\":\"一句中文，说明补了什么\"}",
+      "也可以直接用点路径当键，例如 {\"brand.name\":\"禅意空间\"}。",
+      "只填这句话里明确提到的；没提到的不填，不要猜。",
+      "字段定义：",
+      JSON.stringify(schemaBrief()),
+      "当前档案：",
+      JSON.stringify({brand:S.brief.brand,offer:S.brief.offer,audience:S.brief.audience,goal:S.brief.goal,constraints:S.brief.constraints})
+    ].join("\n");
+
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},60000):null;
+
+    fetch(CFG.url,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+CFG.key},
+      body:JSON.stringify({
+        model:CFG.model,
+        messages:[{role:"system",content:sys},{role:"user",content:userText}],
+        temperature:0,
+        max_tokens:1500,
+        response_format:{type:"json_object"}
+      }),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) return r.text().then(function(t){throw new Error("HTTP "+r.status+" "+t.slice(0,120));});
+      return r.json();
+    }).then(function(j){
+      var msg=j.choices&&j.choices[0]&&j.choices[0].message;
+      var c=(msg&&(msg.content||msg.reasoning_content))||"";
+      if(!c) throw new Error("返回是空的");
+      var m=c.match(/\{[\s\S]*\}/);
+      if(!m) throw new Error("没解析出 JSON");
+      resolve(JSON.parse(m[0]));
+    }).catch(function(e){
+      if(timer) clearTimeout(timer);
+      reject(e);
+    });
+  });
+}
+
+/* ==================== 处理一次输入 ==================== */
+function addTyping(){
+  rmTyping();
+  var d=document.createElement("div");
+  d.className="m ai typing";d.id="typing";
+  d.innerHTML="<i></i><i></i><i></i>";
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function rmTyping(){
+  var t=document.getElementById("typing");
+  if(t&&t.parentNode) t.parentNode.removeChild(t);
+}
+
+function handleInput(text,files){
+  if(S.busy) return;
+  S.busy=true;sendBtn.disabled=true;
+
+  if(files&&files.length){
+    Array.prototype.forEach.call(files,function(f){ingestFile(f);});
+  }
+
+  if(text){
+    addMe(text);
+    if(!S.brief.sources.notes) S.brief.sources.notes="";
+    S.brief.sources.notes=(S.brief.sources.notes?S.brief.sources.notes+"\n":"")+text;
+
+    var before=JSON.stringify(S.brief);
+
+    function afterLocal(){
+      var patch=localExtract(text);
+      var filled=mergePatch(patch);
+      var d=refresh();
+      reportBack(filled,d,"local");
+      S.busy=false;sendBtn.disabled=!inp.value.trim();
+    }
+
+    if(CFG.key){
+      addTyping();
+      callModel(text).then(function(j){
+        rmTyping();
+        var patch=j.patch||j;
+        var filled=mergePatch(patch);
+        var d=refresh();
+        reportBack(filled,d,"model",j.say);
+        S.busy=false;sendBtn.disabled=!inp.value.trim();
+      }).catch(function(e){
+        rmTyping();
+        addSys("模型没通（"+esc(e.message)+"），这次用本地规则补");
+        afterLocal();
+      });
+    }else{
+      setTimeout(afterLocal,180);
+    }
+  }else{
+    var d=refresh();
+    if(S.files.length){
+      reportBack([],d,"file");
+    }
+    S.busy=false;sendBtn.disabled=!inp.value.trim();
+  }
+}
+
+function reportBack(filled,d,mode,say){
+  var lines=[];
+  if(mode==="model"&&say) lines.push(say);
+  if(filled.length){
+    lines.push("补了 "+filled.length+" 项："+filled.join("；"));
+  }else if(mode!=="file"){
+    lines.push("这句话里没抽到能落进字段的东西。可以说得具体点：多少钱、几个人、能不能拍脸、门是什么门。");
+  }
+  if(d&&d.detail&&d.detail.length){
+    lines.push("脚本跟着变了：\n"+d.detail.slice(0,3).join("\n")+(d.detail.length>3?"\n…还有 "+(d.detail.length-3)+" 处":""));
+  }else if(filled.length){
+    lines.push("脚本没变——补的这项不影响当前骨架。");
+  }
+  if(lines.length) addAI(lines.join("\n\n"));
+}
+
+/* ==================== 文件摄取 ==================== */
+function kindOf(f){
+  var t=f.type||"",n=f.name.toLowerCase();
+  if(t.indexOf("video")===0) return "video";
+  if(t.indexOf("audio")===0) return "audio";
+  if(t.indexOf("image")===0) return "image";
+  if(/\.(txt|md|csv|json)$/.test(n)) return "text";
+  if(/\.(pdf|docx|doc|pptx|xlsx)$/.test(n)) return "doc";
+  return "other";
+}
+
+function ingestFile(f){
+  var rec={name:f.name,size:f.size,type:kindOf(f),status:"pend",info:"",text:"",thumb:""};
+  S.files.push(rec);
+  addFileCard(rec);
+  var k=rec.type;
+
+  if(k==="text"){
+    var r=new FileReader();
+    r.onload=function(){
+      rec.text=String(r.result||"").slice(0,20000);
+      rec.status="ok";rec.info=rec.text.length+" 字";
+      updateCard(rec);
+      var patch=localExtract(rec.text);
+      var filled=mergePatch(patch);
+      var d=refresh();
+      reportBack(filled,d,"file");
+    };
+    r.readAsText(f,"utf-8");
+  }else if(k==="image"){
+    var u=URL.createObjectURL(f);
+    var im=new Image();
+    im.onload=function(){rec.info=im.naturalWidth+"×"+im.naturalHeight;rec.thumb=u;rec.status="ok";updateCard(rec);};
+    im.onerror=function(){rec.info="读不了";updateCard(rec);};
+    im.src=u;
+  }else if(k==="video"){
+    var vu=URL.createObjectURL(f);
+    var v=document.createElement("video");
+    v.preload="metadata";v.muted=true;
+    v.onloadedmetadata=function(){
+      rec.info=(v.duration?Math.round(v.duration*10)/10+" 秒":"时长未知");
+      rec.status="ok";updateCard(rec);
+      try{
+        v.currentTime=Math.min(0.2,v.duration/2||0.2);
+        v.onseeked=function(){
+          try{
+            var c=document.createElement("canvas");
+            c.width=160;c.height=Math.round(160*(v.videoHeight/v.videoWidth||0.56));
+            c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+            rec.thumb=c.toDataURL("image/jpeg",0.6);
+          }catch(_){}
+          updateCard(rec);
+        };
+      }catch(_){}
+    };
+    v.onerror=function(){rec.info="浏览器读不了这个格式";updateCard(rec);};
+    v.src=vu;
+  }else if(k==="audio"){
+    var au=URL.createObjectURL(f);
+    var a=document.createElement("audio");
+    a.preload="metadata";
+    a.onloadedmetadata=function(){
+      rec.info=(a.duration?Math.round(a.duration*10)/10+" 秒":"时长未知");
+      rec.status="ok";updateCard(rec);
+    };
+    a.onerror=function(){rec.info="浏览器读不了这个格式";updateCard(rec);};
+    a.src=au;
+  }else{
+    rec.info="需要模型或我来读";
+    updateCard(rec);
+  }
+
+  S.brief.sources.files=S.files.map(function(x){return x.name+" | "+x.type+" | "+(x.info||"");});
+}
+
+function updateCard(rec){
+  var cards=msgs.querySelectorAll(".filecard");
+  for(var i=0;i<cards.length;i++){
+    var nm=cards[i].querySelector(".nm");
+    if(nm&&nm.textContent===rec.name){
+      var st=cards[i].querySelector(".st");
+      if(st){st.className="st "+(rec.status==="ok"?"ok":"pend");st.textContent=rec.status==="ok"?"已读":"待补";}
+      var mt=cards[i].querySelector(".mt");
+      if(mt) mt.textContent=rec.info||"";
+      var ic=cards[i].querySelector(".ic");
+      if(rec.thumb&&ic){
+        var img=document.createElement("img");
+        img.className="thumb";img.src=rec.thumb;img.alt="";
+        ic.parentNode.replaceChild(img,ic);
+      }
+      break;
+    }
+  }
+}
+
+/* ==================== 八问流程 ==================== */
+function flowNow(){
+  var f=FLOW.slice();
+  if(S.answers.cat==="其他"){
+    var i=-1;
+    for(var k=0;k<f.length;k++){if(f[k].id==="goal"){i=k;break;}}
+    f.splice(i,0,{id:"catName",q:"你的品类叫什么？",type:"text",ph:"比如：陶艺体验、写真馆、手作面包"});
+  }
+  return f;
+}
+
+function currentStep(){
+  var f=flowNow();
+  for(var i=0;i<f.length;i++){
+    if(S.answers[f[i].id]===undefined) return f[i];
+  }
+  return null;
+}
+
+function askNext(){
+  var st=currentStep();
+  if(!st){enterFree();return;}
+  var n=answeredCount()+1;
+  addAI("("+n+"/"+flowTotal()+") "+st.q);
+  renderOpts(st);
+}
+
+function answeredCount(){
+  var f=flowNow(),c=0;
+  f.forEach(function(q){if(S.answers[q.id]!==undefined)c++;});
+  return c;
+}
+
+function flowTotal(){return flowNow().length;}
+
+function allAnswered(){return currentStep()===null;}
+
+function renderOpts(st){
+  optsBox.innerHTML="";
+  if(st.type==="text"){inp.placeholder=st.ph||"打一句…";inp.focus();return;}
+  var list=st.opts;
+  if(st.dynamic==="sell") list=SELL[S.answers.cat]||SELL["其他"];
+  if(st.dynamic==="who") list=WHO[S.answers.cat]||WHO["其他"];
+  var sel=[];
+  list.forEach(function(o){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";b.textContent=o[1];
+    b.addEventListener("click",function(){
+      if(st.type==="multi"){
+        var i=sel.indexOf(o[0]);
+        if(i>-1){sel.splice(i,1);b.classList.remove("sel");}
+        else{sel.push(o[0]);b.classList.add("sel");}
+      }else{
+        answerStep(st.id,o[0],o[1]);
+      }
+    });
+    optsBox.appendChild(b);
+  });
+  if(st.type==="multi"){
+    var go=document.createElement("button");
+    go.type="button";go.className="opt";go.style.background="var(--green)";go.style.color="#F3EFE3";go.style.borderColor="var(--green)";
+    go.textContent="选好了";
+    go.addEventListener("click",function(){if(sel.length) answerStep(st.id,sel.slice(),sel.join("、"));});
+    optsBox.appendChild(go);
+  }
+  var ht=document.createElement("div");
+  ht.className="opthint";
+  ht.textContent=st.type==="multi"?"可多选；也可以直接打字补你自己的素材，不选也能过。":"上面只是建议；也可以直接打字说你的答案，不用非选一个。";
+  optsBox.appendChild(ht);
+}
+
+function answerStep(id,val,label){
+  S.answers[id]=val;
+  addMe(label||val);
+  optsBox.innerHTML="";
+  applyAnswer(id,val);
+  var d=refresh();
+  if(allAnswered()) enterFree();
+  else setTimeout(askNext,260);
+}
+
+function applyAnswer(id,val){
+  var b=S.brief;
+  if(id==="cat"){
+    b.brand.category=val==="其他"?"其他":val;
+    if(!b.offer.name&&val!=="其他") b.offer.name=val;
+  }
+  if(id==="catName"){b.brand.category="其他";b.brand.positioning=val;}
+  if(id==="topic"){b.meta.title=val;b.offer.name=b.offer.name||val;}
+  if(id==="goal"){b.goal.primary=val;}
+  if(id==="len"){b.constraints.duration_sec=val;}
+  if(id==="assets"){b.constraints.assets=val;}
+  if(id==="sell"){b.offer.highlights=[val];}
+  if(id==="who"){b.audience.primary=val;}
+  if(id==="cta"){b.goal.cta=val;}
+  if(!b.meta.title) b.meta.title=(b.brand.category||"新片子")+" · 主片";
+}
+
+function enterFree(){
+  if(S.phase==="free") return;
+  S.phase="free";
+  optsBox.innerHTML="";
+  inp.placeholder="接着说：价格、场地、不能拍的东西、门是什么门…";
+  el("tip").innerHTML="可以一直补。打字、说话、传文件都行，说一句改一镜。";
+  addAI("基础参数齐了，右边脚本已经出来。\n\n接下来随便补——价格、场地、什么不能拍、门是哪种、想加什么镜头。每说一句，脚本就跟着改，不用重来。");
+}
+
+/* ==================== 输入框 ==================== */
+inp.addEventListener("input",function(){
+  sendBtn.disabled=!inp.value.trim();
+  inp.style.height="auto";
+  inp.style.height=Math.min(120,inp.scrollHeight)+"px";
+});
+inp.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    if(!sendBtn.disabled) sendBtn.click();
+  }
+});
+sendBtn.addEventListener("click",function(){
+  var t=inp.value.trim();
+  if(!t) return;
+  var lk=findLink(t);
+  if(lk){
+    inp.value="";inp.style.height="auto";sendBtn.disabled=true;
+    addMe(t);
+    var ti=el("tdlink");if(ti) ti.value=t;
+    switchTab("dna");
+    if(el("tdhint")) el("tdhint").textContent="链接收到，填在右边拆片口了。点「拆这条」，拆完整条给你。";
+    addAI("拆片在右边，链接已经填进去了。点「拆这条」就行。");
+    return;
+  }
+  inp.value="";inp.style.height="auto";sendBtn.disabled=true;
+
+  if(S.phase==="ask"){
+    var st=currentStep();
+    if(st&&st.type==="text"){
+      S.answers[st.id]=t;
+      addMe(t);
+      applyAnswer(st.id,t);
+      refresh();
+      if(allAnswered()) enterFree();
+      else setTimeout(askNext,260);
+      return;
+    }
+    if(st&&(st.type==="single"||st.type==="multi")){
+      var list=st.opts||[];
+      if(st.dynamic==="sell") list=SELL[S.answers.cat]||SELL["其他"];
+      if(st.dynamic==="who") list=WHO[S.answers.cat]||WHO["其他"];
+      var tt=t.replace(/[。！!，,、\s]/g,"");
+      for(var i=0;i<list.length;i++){
+        var kk=list[i][0],ll=list[i][1];
+        if(tt===kk||tt===ll||(tt.length<=6&&(tt.indexOf(ll)>-1||tt.indexOf(kk)>-1))){
+          answerStep(st.id,kk,ll);
+          return;
+        }
+      }
+      if(st.type==="multi"){
+        var picked=[];
+        Array.prototype.forEach.call(optsBox.querySelectorAll(".opt.sel"),function(b){picked.push(b.textContent);});
+        if(picked.length) answerStep(st.id,picked.concat(t),picked.join("、")+"、"+t);
+        else answerStep(st.id,t,t);
+        return;
+      }
+      if(st.id==="cat"){
+        S.answers.cat="其他";
+        S.answers.catName=t;
+        addMe(t);
+        optsBox.innerHTML="";
+        applyAnswer("catName",t);
+        refresh();
+        if(allAnswered()) enterFree();
+        else setTimeout(askNext,260);
+        return;
+      }
+      answerStep(st.id,t,t);
+      return;
+    }
+  }
+  handleInput(t,null);
+});
+
+/* ==================== 文件按钮 ==================== */
+el("filebtn").addEventListener("click",function(){el("filein").click();});
+el("filein").addEventListener("change",function(){
+  var fs=el("filein").files;
+  if(fs&&fs.length){
+    Array.prototype.forEach.call(fs,function(f){
+      if(kindOf(f)==="video"){switchTab("dna");startFileTeardown(f);}
+      else ingestFile(f);
+    });
+    refresh();
+    var vids=Array.prototype.filter.call(fs,function(f){return kindOf(f)==="video";}).length;
+    if(!vids) addAI("收到 "+fs.length+" 个文件。能读的当场读了，标「待补」的是浏览器读不了的（录音转写、PDF/Word 正文）——这类发给我，我读完补进 JSON。");
+  }
+  el("filein").value="";
+});
+
+/* ==================== 右侧拆片口 ==================== */
+el("tdgo").addEventListener("click",function(){
+  var t=(el("tdlink").value||"").trim();
+  if(!t){if(el("tdhint")) el("tdhint").textContent="先贴一条链接，或整段分享文案。";return;}
+  var lk=findLink(t);
+  if(!lk){if(el("tdhint")) el("tdhint").textContent="没认出链接。贴抖音/快手/小红书/B站链接，或整段分享文案。";return;}
+  startTeardown(t,lk);
+});
+el("tdlink").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();el("tdgo").click();}
+});
+el("tdfile").addEventListener("click",function(){var f=el("tdfilein");if(f)f.click();});
+el("tdfilein").addEventListener("change",function(){
+  var f=this.files&&this.files[0];
+  if(!f) return;
+  startFileTeardown(f);
+  this.value="";
+});
+
+/* ==================== 语音 ==================== */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var micBtn=el("micbtn"),recog=null,listening=false;
+var recorder=null,recChunks=[],recStream=null,recTimer=null,recBusy=false;
+var IS_WX=/MicroMessenger/i.test(navigator.userAgent||"");
+
+function micTip(msg){
+  el("tip").textContent=msg;
+  addSys(msg);
+}
+
+function wxFallback(){
+  micTip(IS_WX
+    ? "微信内置浏览器不给网页麦克风权限，录不了音。两个办法：① 点输入框，用手机键盘上的麦克风说；② 点右上角 ··· → 在浏览器打开，网页麦克风就能用。"
+    : "这个浏览器不支持网页录音。点输入框，用键盘上的麦克风说。");
+}
+
+function writeStr(v,off,str){
+  for(var i=0;i<str.length;i++) v.setUint8(off+i,str.charCodeAt(i));
+}
+
+function blobToWav(blob){
+  return new Promise(function(resolve,reject){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return reject(new Error("浏览器不支持音频处理"));
+    var fr=new FileReader();
+    fr.onerror=function(){reject(new Error("读录音失败"));};
+    fr.onload=function(){
+      var ac=new AC();
+      ac.decodeAudioData(fr.result,function(ab){
+        try{
+          var sr=16000,ch=ab.numberOfChannels,src=ab.getChannelData(0);
+          var ratio=ab.sampleRate/sr,len=Math.max(1,Math.floor(src.length/ratio));
+          var pcm=new Int16Array(len);
+          for(var i=0;i<len;i++){
+            var x=src[Math.floor(i*ratio)]||0;
+            if(ch>1){var y=ab.getChannelData(1)[Math.floor(i*ratio)]||0;x=(x+y)/2;}
+            x=Math.max(-1,Math.min(1,x));
+            pcm[i]=x<0?x*0x8000:x*0x7fff;
+          }
+          var out=new ArrayBuffer(44+pcm.length*2),v=new DataView(out);
+          writeStr(v,0,"RIFF");v.setUint32(4,36+pcm.length*2,true);writeStr(v,8,"WAVE");
+          writeStr(v,12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+          v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+          writeStr(v,36,"data");v.setUint32(40,pcm.length*2,true);
+          for(var k=0;k<pcm.length;k++) v.setInt16(44+k*2,pcm[k],true);
+          try{ac.close();}catch(_){}
+          resolve(new Blob([out],{type:"audio/wav"}));
+        }catch(e){try{ac.close();}catch(_){}reject(e);}
+      },function(){try{ac.close();}catch(_){}reject(new Error("这个录音格式解不开"));});
+    };
+    fr.readAsArrayBuffer(blob);
+  });
+}
+
+function blobToB64(blob){
+  return new Promise(function(resolve,reject){
+    var fr=new FileReader();
+    fr.onerror=function(){reject(new Error("读录音失败"));};
+    fr.onload=function(){resolve(String(fr.result).split(",")[1]||"");};
+    fr.readAsDataURL(blob);
+  });
+}
+
+function asrByQwen(wavBlob){
+  return blobToB64(wavBlob).then(function(b64){
+    if(!CFG.key) throw new Error("没接模型，语音转文字跑不了");
+    return fetch(CFG.url,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+CFG.key},
+      body:JSON.stringify({
+        model:"qwen3-asr-flash",
+        messages:[{role:"user",content:[{type:"input_audio",input_audio:{data:"data:audio/wav;base64,"+b64,format:"wav"}}]}],
+        stream:false
+      })
+    });
+  }).then(function(r){
+    if(!r.ok) return r.text().then(function(t){throw new Error("转文字 HTTP "+r.status+" "+t.slice(0,100));});
+    return r.json();
+  }).then(function(j){
+    var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    return String(c||"").trim();
+  });
+}
+
+function stopRec(){
+  if(recTimer){clearTimeout(recTimer);recTimer=null;}
+  if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(_){}}
+}
+
+function startRec(){
+  if(recBusy) return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+    wxFallback();return;
+  }
+  recBusy=true;
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}}).then(function(stream){
+    recStream=stream;recChunks=[];
+    var mime="";
+    ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].forEach(function(m){
+      if(!mime&&window.MediaRecorder.isTypeSupported&&window.MediaRecorder.isTypeSupported(m)) mime=m;
+    });
+    try{recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);}
+    catch(_){recorder=new MediaRecorder(stream);}
+    recorder.ondataavailable=function(e){if(e.data&&e.data.size) recChunks.push(e.data);};
+    recorder.onstop=function(){
+      var blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+      try{recStream.getTracks().forEach(function(t){t.stop();});}catch(_){}
+      recStream=null;recBusy=false;listening=false;micBtn.classList.remove("on");
+      if(blob.size<1000){micTip("没录到声音，再点一下麦克风说一次。");return;}
+      el("tip").textContent="正在把录音转成文字…";
+      addTyping();
+      blobToWav(blob).then(asrByQwen).then(function(text){
+        rmTyping();
+        if(!text){micTip("没听清，再说一次，靠近点麦克风。");return;}
+        var base=inp.value.trim();
+        inp.value=(base?base+" ":"")+text;
+        sendBtn.disabled=!inp.value.trim();
+        el("tip").textContent="转好了，改完点发送";
+        inp.focus();
+      }).catch(function(e){
+        rmTyping();
+        micTip("录音转文字失败："+(e.message||"未知错误")+"。点输入框用键盘麦克风说也行。");
+      });
+    };
+    recorder.start();
+    listening=true;micBtn.classList.add("on");
+    el("tip").textContent="正在录音…说完再点一下麦克风";
+    recTimer=setTimeout(stopRec,60000);
+  }).catch(function(e){
+    recBusy=false;listening=false;micBtn.classList.remove("on");
+    if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError")) wxFallback();
+    else micTip("麦克风打不开："+(e&&e.message||"未知")+"。检查一下浏览器麦克风权限。");
+  });
+}
+
+function startSR(){
+  recog=new SR();
+  recog.lang="zh-CN";recog.continuous=true;recog.interimResults=true;
+  var base=inp.value;
+  recog.onresult=function(e){
+    var out="";
+    for(var i=e.resultIndex;i<e.results.length;i++) out+=e.results[i][0].transcript;
+    inp.value=base+out;
+    sendBtn.disabled=!inp.value.trim();
+  };
+  recog.onerror=function(e){
+    listening=false;micBtn.classList.remove("on");
+    if(e&&(e.error==="not-allowed"||e.error==="service-not-allowed")) wxFallback();
+    else addSys("语音识别出错："+esc(e.error||"未知"));
+  };
+  recog.onend=function(){listening=false;micBtn.classList.remove("on");};
+  try{
+    recog.start();listening=true;micBtn.classList.add("on");
+    el("tip").textContent="正在听…说完点一下麦克风停下，再点发送";
+  }catch(_){addSys("麦克风启动失败，检查权限");}
+}
+
+if(!SR&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){
+  micBtn.title="这个浏览器不支持网页录音";
+  micBtn.style.opacity=".45";
+  micBtn.addEventListener("click",wxFallback);
+}else{
+  micBtn.addEventListener("click",function(){
+    if(listening){
+      if(recorder&&recorder.state==="recording") stopRec();
+      else if(recog){try{recog.stop();}catch(_){}}
+      return;
+    }
+    if(IS_WX||!SR){startRec();return;}
+    startSR();
+  });
+}
+
+/* ==================== 库 ==================== */
+var libFilter="all",libTimer=null;
+function uid(){return "LB"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}
+function cp(o){return o?JSON.parse(JSON.stringify(o)):null;}
+function libCurrent(){
+  if(!S.currentId) return null;
+  for(var i=0;i<S.lib.length;i++) if(S.lib[i].id===S.currentId) return S.lib[i];
+  return null;
+}
+function libTitle(kind){
+  if(kind==="dna") return (S.dna&&S.dna.title)||"对标拆片";
+  return (S.brief.meta.title)||(S.override&&S.override.title)||"未命名脚本";
+}
+function libItem(kind){
+  return {id:uid(),kind:kind,title:libTitle(kind),brief:cp(S.brief),
+    script:kind==="dna"?cp(S.dnaScript):cp(S.brief.script),
+    dna:kind==="dna"?cp(S.dna):null,
+    override:cp(S.override),created_at:nowISO(),updated_at:nowISO()};
+}
+function saveToLib(kind,forceNew){
+  var cur=libCurrent();
+  if(cur&&cur.kind===kind&&!forceNew){
+    var f=libItem(kind);
+    cur.title=f.title;cur.brief=f.brief;cur.script=f.script;cur.dna=f.dna;cur.override=f.override;cur.updated_at=nowISO();
+    addSys("已更新库里的「"+cur.title+"」");
+  }else{
+    if(S.lib.length>=60){addSys("库满了（60 条），先删几条再存");return;}
+    var it=libItem(kind);
+    S.lib.unshift(it);S.currentId=it.id;
+    addSys("已存进库：「"+it.title+"」"+(kind==="dna"?"（含视频 DNA 报告）":""));
+  }
+  saveState();updateLibBadge();
+  if(el("v-lib")&&el("v-lib").classList.contains("on")) renderLib();
+  renderScript();
+}
+function libTouch(){
+  if(!S.currentId) return;
+  clearTimeout(libTimer);
+  libTimer=setTimeout(function(){
+    var cur=libCurrent();if(!cur) return;
+    cur.brief=cp(S.brief);
+    cur.script=cur.kind==="dna"?cp(S.dnaScript):cp(S.brief.script);
+    if(cur.kind==="dna") cur.dna=cp(S.dna);
+    cur.override=cp(S.override);
+    cur.title=libTitle(cur.kind);
+    cur.updated_at=nowISO();
+    try{localStorage.setItem("wb_lib",JSON.stringify(S.lib));}catch(_){}
+    if(el("v-lib")&&el("v-lib").classList.contains("on")) renderLib();
+  },700);
+}
+function updateLibBadge(){
+  var b=el("libbadge");
+  if(!b) return;
+  if(S.lib.length){b.hidden=false;b.textContent=S.lib.length;}
+  else b.hidden=true;
+}
+function loadLibItem(id){
+  var it=null;
+  for(var i=0;i<S.lib.length;i++) if(S.lib[i].id===id) it=S.lib[i];
+  if(!it){addSys("这条找不到了");return;}
+
+  if(it.kind==="dna"){
+    S.dna=it.dna?cp(it.dna):null;
+    S.dnaScript=it.script?cp(it.script):null;
+    var db=el("dnabadge");
+    if(db){if(S.dna){db.hidden=false;db.textContent=(S.dna.beats&&S.dna.beats.length)||"1";}else db.hidden=true;}
+    switchTab("dna");renderDna();updateLibBadge();
+    if(el("tdhint")) el("tdhint").textContent="从 DNA 参考库打开了「"+it.title+"」。它只做参考；要生成脚本，去脚本页选模板。";
+    return;
+  }
+
+  if(it.kind==="tpl"){
+    S.tpl=cp(it);
+    switchTab("script");renderScript();
+    addAI("模板「"+it.title+"」已选中。脚本页点「套用模板生成脚本」，用当前信息库重写。");
+    return;
+  }
+
+  var base=blank();
+  if(it.brief){
+    Object.keys(base).forEach(function(k){
+      var v=it.brief[k];
+      if(v&&typeof v==="object"&&!Array.isArray(v)) Object.assign(base[k],cp(v));
+      else if(v!==undefined) base[k]=cp(v);
+    });
+  }
+  S.brief=base;
+  S.override=it.override?cp(it.override):null;
+  S.currentId=it.id;
+  S.lastShots=[];S.changed=[];
+  refresh();updateLibBadge();
+  switchTab("script");
+  addAI("从库里打开了成稿「"+it.title+"」。接着聊，改动会自动存回这条。");
+}
+
+function deleteLibItem(id){
+  var it=null;
+  for(var i=0;i<S.lib.length;i++) if(S.lib[i].id===id) it=S.lib[i];
+  if(!it) return;
+  if(!confirm("从库里删掉「"+it.title+"」？删了就找不回来。")) return;
+  S.lib=S.lib.filter(function(x){return x.id!==id;});
+  if(S.currentId===id) S.currentId=null;
+  saveState();renderLib();updateLibBadge();renderScript();
+  addSys("已从库里删掉「"+it.title+"」");
+}
+function exportLibItem(id){
+  var it=null;
+  for(var i=0;i<S.lib.length;i++) if(S.lib[i].id===id) it=S.lib[i];
+  if(!it) return;
+  var out={kind:it.kind,title:it.title,saved_at:it.updated_at,brief:it.brief,dna:it.dna,script:it.script,override:it.override,total:it.total,shots:it.shots,note:it.note,source_url:it.source_url};
+  var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json;charset=utf-8"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=u;a.download=(it.title||"library")+"_"+it.id+".json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+}
+function fmtDate(s){
+  if(!s) return "";
+  var d=new Date(s);
+  if(isNaN(d.getTime())) return String(s);
+  function p(n){return ("0"+n).slice(-2);}
+  return (d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function renderLib(){
+  var box=el("v-lib");
+  if(!box) return;
+  var h=[];
+  h.push('<p class="pvsub" style="margin:0 0 12px">三样分开存：<b>DNA 参考</b>是拆片留下的主观参考，不直接套；<b>脚本模板</b>是确认过的结构；<b>成稿</b>才是拿去拍的脚本。</p>');
+  var FILTERS=[["all","全部"],["dna","DNA 参考"],["tpl","脚本模板"],["script","成稿"]];
+  h.push('<div class="libbar">'+
+    FILTERS.map(function(k){
+      return '<button type="button" class="libchip'+(libFilter===k[0]?' on':'')+'" data-f="'+k[0]+'">'+k[1]+'</button>';
+    }).join('')+
+    '<span style="font-size:11.5px;color:var(--muted);margin-left:auto">'+S.lib.length+' 条</span></div>');
+  var list=S.lib.slice().sort(function(a,b){return String(b.updated_at).localeCompare(String(a.updated_at));});
+  if(libFilter!=="all") list=list.filter(function(x){return x.kind===libFilter;});
+  if(!list.length){
+    h.push('<div class="libempty">这一类还是空的。<br>拆片页：DNA 点「保存到 DNA 参考库」，脚本点「预览并生成脚本模板」；脚本页：点「存进库」。</div>');
+  }else{
+    list.forEach(function(it){
+      var kind=it.kind||"script";
+      var label=kind==="dna"?"DNA 参考":(kind==="tpl"?"模板":"成稿");
+      var meta=[];
+      if(kind==="dna"&&it.dna){
+        meta.push(it.dna.duration_sec?fmtSec(it.dna.duration_sec):"时长未核");
+        if(it.dna.beats) meta.push(it.dna.beats.length+" 段");
+        if(it.dna.platform) meta.push(it.dna.platform+(it.dna.author?" · "+it.dna.author:""));
+      }else if(kind==="tpl"){
+        meta.push((it.total||"—")+" 秒");
+        if(it.shots) meta.push(it.shots.length+" 镜");
+        meta.push("结构模板");
+      }else{
+        var sc=it.script||{};
+        meta.push((sc.total||"—")+" 秒");
+        if(sc.shots) meta.push(sc.shots.length+" 镜");
+        if(it.brief&&it.brief.brand&&it.brief.brand.category) meta.push(it.brief.brand.category);
+      }
+      meta.push("更新 "+fmtDate(it.updated_at));
+      var acts='<button type="button" class="btn sm" data-act="load" data-id="'+it.id+'">'+(kind==="tpl"?"套用":"打开")+'</button>'+
+        '<button type="button" class="btn ghost sm" data-act="export" data-id="'+it.id+'">导出</button>'+
+        '<button type="button" class="btn ghost sm" data-act="del" data-id="'+it.id+'">删除</button>';
+      h.push('<div class="libcard'+(S.currentId===it.id?' cur':'')+'">'+
+        '<div class="lhead"><span class="libkind'+(kind==="dna"?' dna':(kind==="tpl"?' tpl':''))+'">'+label+'</span>'+
+        '<span class="ltitle" title="'+esc(it.title)+'">'+esc(it.title)+'</span></div>'+
+        '<div class="libmeta">'+esc(meta.join(' · '))+'</div>'+
+        '<div class="libacts">'+acts+'</div></div>');
+    });
+  }
+  box.innerHTML=h.join("");
+  Array.prototype.forEach.call(box.querySelectorAll(".libchip"),function(b){
+    b.addEventListener("click",function(){libFilter=b.getAttribute("data-f");renderLib();});
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-act]"),function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-id"),act=b.getAttribute("data-act");
+      if(act==="load") loadLibItem(id);
+      else if(act==="export") exportLibItem(id);
+      else if(act==="del") deleteLibItem(id);
+    });
+  });
+}
+
+/* ==================== 视图切换 ==================== */
+Array.prototype.forEach.call(document.querySelectorAll(".rtabs button"),function(b){
+  b.addEventListener("click",function(){switchTab(b.getAttribute("data-v"));});
+});
+function switchTab(v){
+  Array.prototype.forEach.call(document.querySelectorAll(".rtabs button"),function(x){
+    x.classList.toggle("on",x.getAttribute("data-v")===v);
+  });
+  ["script","json","dna","lib"].forEach(function(k){
+    var p=el("v-"+k);
+    if(p) p.classList.toggle("on",k===v);
+  });
+  if(v==="dna") renderDna();
+  if(v==="lib") renderLib();
+}
+
+/* ==================== JSON 导出导入 ==================== */
+el("dljson").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(S.brief,null,2)],{type:"application/json;charset=utf-8"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=u;a.download=(S.brief.meta.brief_id||"brief")+".json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+});
+el("cpjson").addEventListener("click",function(){
+  var t=JSON.stringify(S.brief,null,2);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){addSys("JSON 已复制");},function(){addSys("复制失败，手动选中");});
+  }else{addSys("这个浏览器不支持自动复制");}
+});
+el("upjson").addEventListener("click",function(){el("jsonin").click();});
+el("jsonin").addEventListener("change",function(){
+  var f=el("jsonin").files[0];
+  if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(String(r.result));
+      var base=blank();
+      Object.keys(base).forEach(function(k){
+        if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])) Object.assign(base[k],o[k]);
+      });
+      S.brief=base;
+      S.answers.cat=base.brand.category||"";
+      S.answers.len=base.constraints.duration_sec||"22";
+      refresh();
+      addAI("JSON 导进来了。右边脚本已按新真值重算。");
+    }catch(e){addAI("JSON 格式不对："+e.message);}
+  };
+  r.readAsText(f,"utf-8");
+  el("jsonin").value="";
+});
+
+el("dnaimport").addEventListener("change",function(){
+  var f=el("dnaimport").files[0];
+  if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var o=JSON.parse(String(rd.result));
+      var dna=o.dna||o.reference||o;
+      if(o.brief&&typeof o.brief==="object"){
+        var bb=blank();
+        Object.keys(bb).forEach(function(k){
+          var v=o.brief[k];
+          if(v&&typeof v==="object"&&!Array.isArray(v)) Object.assign(bb[k],v);
+          else if(v!==undefined) bb[k]=v;
+        });
+        S.brief=bb;
+      }
+      var sc=o.script||null;
+      if(!sc&&o.reference&&o.reference.adapted_script) sc={shots:o.reference.adapted_script,title:o.reference.title,note:o.reference.adapted_note};
+      if(!dna||typeof dna!=="object") throw new Error("JSON 里没有 dna");
+      var link={url:dna.url||"",platformName:dna.platform||""};
+      var norm=normalizeTd({dna:dna,script:sc},link,dna.duration_sec||0);
+      norm.dna.duration_src=dna.duration_src||"导入";
+      var auto=commitDna(norm);
+      switchTab("dna");
+      addAI("拆片 JSON 已导入："+(norm.dna.title||"未命名")+"，原片 "+fmtSec(norm.dna.duration_sec)+"，"+norm.dna.beats.length+" 段"+
+        (norm.script?"，改写脚本 "+norm.script.total+" 秒":"")+"。");
+    }catch(err){
+      addSys("JSON 读不了："+esc(err.message||"格式不对"));
+    }
+  };
+  rd.readAsText(f,"utf-8");
+  el("dnaimport").value="";
+});
+
+/* ==================== 导出 CSV ==================== */
+function exportCSV(p){
+  var b=S.brief;
+  var rows=[["镜号","时间码","结构位","时长(秒)","素材编码","画面内容","字幕","音效","拍摄时长建议"]];
+  p.shots.forEach(function(s){
+    rows.push([s.no,s.start+"-"+s.end,s.tag,s.dur,s.asset,s.pic,s.copy,s.snd,(s.dur*2)+"-"+(s.dur*3)+"秒"]);
+  });
+  rows.push([]);
+  rows.push(["片名",b.meta.title||""]);
+  rows.push(["真值编号",b.meta.brief_id]);
+  rows.push(["门店",b.brand.name||""]);
+  rows.push(["品类",b.brand.category||""]);
+  rows.push(["价格",b.offer.price||""]);
+  rows.push(["人群",b.audience.primary||""]);
+  rows.push(["目标",b.goal.primary||""]);
+  var csv=rows.map(function(r){
+    return r.map(function(c){
+      var v=(c===undefined||c===null)?"":String(c);
+      return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+    }).join(",");
+  }).join("\r\n");
+  var blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=u;a.download=(b.meta.title||"脚本")+".csv";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+}
+
+/* ==================== 拆片 ==================== */
+var BEATS=["钩子","兑现","证据","爽点","呼吸","代入","动作"];
+var TD_HOSTS=[
+  {k:"douyin",n:"抖音",re:/douyin\.com|iesdouyin\.com/i},
+  {k:"kuaishou",n:"快手",re:/kuaishou\.com|kwai\.com/i},
+  {k:"bilibili",n:"B站",re:/bilibili\.com|b23\.tv/i},
+  {k:"xhs",n:"小红书",re:/xiaohongshu\.com|xhslink\.com/i},
+  {k:"wxch",n:"视频号",re:/channels\.weixin\.qq\.com|finder\.video\.qq\.com/i},
+  {k:"youtube",n:"YouTube",re:/youtube\.com|youtu\.be/i}
+];
+var TD_URL_RE=/(?:https?:\/\/)?(?:v\.douyin\.com|www\.douyin\.com|douyin\.com|www\.iesdouyin\.com|iesdouyin\.com|v\.kuaishou\.com|www\.kuaishou\.com|kuaishou\.com|b23\.tv|www\.bilibili\.com|bilibili\.com|xhslink\.com|www\.xiaohongshu\.com|xiaohongshu\.com|channels\.weixin\.qq\.com|finder\.video\.qq\.com|youtu\.be|www\.youtube\.com|youtube\.com)\/[A-Za-z0-9\-._~:/?#@!$&*+,;=%]*/i;
+
+function findLink(t){
+  t=String(t||"");
+  var dv=t.match(/https?:\/\/[^\s]+\.(?:mp4|mov|m4v|webm|m3u8)(?:\?[^\s]*)?/i);
+  if(dv) return {url:dv[0],platform:"直链",platformName:"视频直链"};
+  var m=t.match(TD_URL_RE);
+  if(!m) return null;
+  var u=m[0].replace(/[.,;:!?]+$/,"");
+  if(!/^https?:\/\//i.test(u)) u="https://"+u;
+  for(var i=0;i<TD_HOSTS.length;i++){
+    if(TD_HOSTS[i].re.test(u)) return {url:u,platform:TD_HOSTS[i].k,platformName:TD_HOSTS[i].n};
+  }
+  return null;
+}
+
+function beatName(r){
+  r=String(r||"");
+  if(BEATS.indexOf(r)>-1) return r;
+  for(var i=0;i<BEATS.length;i++){if(r.indexOf(BEATS[i])>-1) return BEATS[i];}
+  return "证据";
+}
+
+function parseShare(text,url){
+  var s=String(text||"").replace(url," ").replace(/https?:\/\/\S+/g," ");
+  var o={};
+  var a=s.match(/【([^】]{1,30})】/);
+  if(a) o.author=a[1];
+  var w=s.match(/作品[：:]\s*([^\n]{2,80})/);
+  if(w) o.title=w[1].trim();
+  if(!o.title){
+    var t=s.replace(/[0-9]+\.[0-9]+/g," ")
+      .replace(/(复制打开|长按复制|复制|打开|看看|此链接|直接观看|抖音|快手|小红书|视频号)/g," ")
+      .replace(/[，。；：:、!！?？【】\[\]()（）"“”]/g," ")
+      .replace(/\s+/g," ").trim();
+    if(t) o.title=t.slice(0,120);
+  }
+  return o;
+}
+
+function parseDur(t){
+  t=String(t||"");
+  var m=t.match(/(\d{1,2})\s*[:：]\s*(\d{1,2})/);
+  if(m) return (+m[1])*60+(+m[2]);
+  m=t.match(/(\d{1,3})\s*分\s*(\d{1,2})\s*秒/);
+  if(m) return (+m[1])*60+(+m[2]);
+  m=t.match(/(\d{1,4})\s*秒/);
+  if(m) return +m[1];
+  return 0;
+}
+function fmtSec(s){
+  s=Math.max(0,Math.round(Number(s)||0));
+  if(!s) return "未核";
+  var m=Math.floor(s/60), r=s%60;
+  return m? (m+":"+(r<10?"0":"")+r) : (s+" 秒");
+}
+function beatEnd(t){
+  t=String(t||"");
+  var m=t.match(/(\d{1,2}):(\d{2})\s*[-–~至]\s*(\d{1,2}):(\d{2})/);
+  if(m) return (+m[3])*60+(+m[4]);
+  m=t.match(/(\d+(?:\.\d+)?)\s*(?:s|秒)?\s*[-–~至]\s*(\d+(?:\.\d+)?)/);
+  if(m) return Math.round(+m[2]);
+  return 0;
+}
+
+function parseMeta(html){
+  if(!html) return null;
+  try{
+    var m=html.match(/_ROUTER_DATA\s*=\s*(\{[\s\S]*?\})\s*;?\s*<\/script>/);
+    if(m){
+      var d=JSON.parse(m[1]);
+      var ld=d.loaderData||{};
+      var key=null;
+      Object.keys(ld).forEach(function(k){if(!key&&/video|note/i.test(k)) key=k;});
+      var item=key&&ld[key]&&ld[key].videoInfoRes&&ld[key].videoInfoRes.item_list&&ld[key].videoInfoRes.item_list[0];
+      if(item){
+        var dur=item.video&&item.video.duration?Math.round(item.video.duration/1000):(item.duration?Math.round(item.duration/1000):0);
+        return {title:item.desc||"",author:(item.author&&item.author.nickname)||"",duration:dur,stats:item.statistics||null,source:"页面实测"};
+      }
+    }
+  }catch(_){}
+  var t=html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i);
+  var dsc=html.match(/<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]+content=["']([^"']+)/i);
+  var du=html.match(/<meta[^>]+property=["'](?:og:video:duration|video:duration)["'][^>]+content=["'](\d+)/i)||html.match(/"duration"\s*:\s*(\d+)/);
+  var dur=du?Number(du[1]):0;
+  if(dur>1000) dur=Math.round(dur/1000);
+  if(t||dsc) return {title:t?t[1]:"",desc:dsc?dsc[1]:"",author:"",duration:dur,stats:null,source:"页面摘要"};
+  if(dur) return {title:"",desc:"",author:"",duration:dur,stats:null,source:"页面摘要"};
+  return null;
+}
+
+function fetchMeta(url){
+  var proxies=[
+    "https://api.allorigins.win/raw?url="+encodeURIComponent(url),
+    "https://corsproxy.io/?url="+encodeURIComponent(url),
+    "https://r.jina.ai/"+url
+  ];
+  return new Promise(function(res){
+    var done=false;
+    var timer=setTimeout(function(){if(!done){done=true;res(null);}},7000);
+    (function next(i){
+      if(done) return;
+      if(i>=proxies.length){done=true;clearTimeout(timer);res(null);return;}
+      fetch(proxies[i],{method:"GET"}).then(function(r){
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return r.text();
+      }).then(function(txt){
+        if(done) return;
+        var meta=parseMeta(txt);
+        if(meta&&(meta.title||meta.desc)){done=true;clearTimeout(timer);res(meta);}
+        else next(i+1);
+      }).catch(function(){next(i+1);});
+    })(0);
+  });
+}
+
+function tdSystem(videoMode){
+  var schema={
+    dna:{platform:"抖音",title:"",author:"",duration_sec:0,shot_count:0,avg_shot_sec:0,
+      verdict:"一句话：这条为什么能起来，不超过40字",
+      hook:{type:"反差/数字/悬念/画面/提问",text:"原句或推断",why:""},
+      beats:[{t:"0-3s",role:"钩子",what:"画面+字幕在干什么",why:"观众此刻在想什么/给哪个数据干活",judge:"刻意设计|风格可选|无法确认"}],
+      copy_formula:"可套用句式，变量用{v}",
+      visual_recipe:["镜头/景别/运动/光线"],
+      audio:"人声/音乐/音效",
+      look:{subtitle:{font:"",style:"",position:""},color:{tones:"",grade:""},
+        camera:{framing:"",movement:""},transition:{type:"",rhythm:""},
+        sfx:"",music:"",props:"",effects:"",judge:"刻意设计|风格可选|无法确认",
+        basis:"画面证据；没看到就写 未核"},
+      transferable:["门店能直接抄的"],
+      not_transferable:["账号权重/平台红利/地域流量/达人手法"],
+      confidence:"高|中|低",
+      basis:"哪些是页面实测，哪些是标题推断"},
+    script:{title:"",total_sec:22,note:"长片改短片时砍了什么",shots:[{dur:2,tag:"钩子",pic:"",copy:"",snd:""}]}
+  };
+  var rules=[
+    "你是短视频拆片师，服务对象是实体门店老板。只输出 JSON，不要 markdown，不要解释。",
+    "拆片方法（硬规则）：",
+    "1. 七拍结构：钩子(0-3秒)→兑现→证据→爽点→呼吸→代入→动作。每拍写清画面在干什么、字幕说什么、观众此刻在想什么、这拍给哪个数据干活。",
+    "2. 判断分层：每条观察标 judge，只能是 刻意设计 / 风格可选 / 无法确认。只有刻意设计才写进 transferable。",
+    "3. 爆款归因分三层：结构、文案、画面。账号粉丝量、平台红利、地域流量、达人多年功底一律进 not_transferable，不能算内容功劳。",
+    "4. 不编数据。没拿到点赞/完播/时长就写 未核，不要编具体数字。只拿到标题和作者时，结构必须标 推断，confidence 最多 中。",
+    "5. 文案公式给可套用句式，变量用 { } 标出；能引用原句就引用，拿不到写 标题未获取。",
+    "6. 原片时长单独算：dna.duration_sec 只能取 page_meta.duration、reference_sec 或用户明确给的时长；都没有就填 0，绝不拿 target_sec 顶替。dna.beats 要覆盖 0 到原片结尾。",
+    "7. 原片超过 60 秒：beats 拆 8-14 段，七拍可以重复出现；改写脚本不是把长片硬压成 target_sec，而是从原片挑 2-3 个最能打的段落，重组成 target_sec 的短片，并在 script.note 写清砍了哪些段落、为什么。",
+    "8. 只拿到标题、没有字幕/画面时，长片不要编具体画面和台词；按该品类的通用段落给 8-10 个相位，judge 全部标 无法确认，basis 写『仅标题，需逐帧真拆』。",
+    "9. 改写脚本：7-9 镜，总时长等于 target_sec，每镜 1-6 秒；字幕短、具体、带数字或动作；不出现对标账号名字；门店信息缺失用【门店名】【价格】占位。",
+    "10. 视频 DNA（look）只写能从画面确认的东西：字幕字体/样式/位置、色调/调色、景别/运镜、转场类型/节奏、音效、BGM、道具场景、包装特效。没看到画面就每个字段写 未核，judge 标 无法确认，basis 写『未拿到画面』；绝不按品类猜字体和特效。"
+  ];
+  if(videoMode==="frames"){
+    rules[3]="4. 你看到的是一组按时间顺序抽的真实画面帧，每帧前标了秒数，视频总长已给。时长、镜数、字幕、字体、色调、景别、道具按帧写；运镜、转场、音效只有静帧，看不到就写「静帧未核」，绝不按品类猜。";
+    rules[6]="7. 原片时长用给定值；beats 覆盖 0 到片尾，超过 60 秒拆 8-14 段；改写脚本从原片挑 2-3 段重组成 target_sec 的短片，script.note 写清砍了什么。";
+    rules[7]="8. 这是真实画面，不是标题推断：画面里有的就写，画面里没有的才写「静帧未核」；不要拿通用品类模板套。";
+    rules[8]="9. 改写脚本：7-9 镜，总时长等于 target_sec，每镜 1-6 秒；字幕短、具体、带数字或动作；不出现对标账号名字；门店信息缺失用【门店名】【价格】占位。";
+    rules[9]="10. 视频 DNA（look）逐项写帧里看到的：字体（黑体/宋体/圆体/手写）、描边或底色、字幕位置、色调、景别、道具场景、包装特效；运镜/转场/音效写「静帧未核」；judge 按一致性判 刻意设计/风格可选。";
+  }else if(videoMode){
+    rules[3]="4. 你正在直接看这条视频。时长、镜数、字幕、字体、色调、运镜、转场、音效都按你实际看到的写；看得到就写具体，看不清才写 未核，绝不按品类猜。";
+    rules[7]="8. 按真实时间轴拆：beats 覆盖 0 到片尾，每段写清画面+字幕+观众心理；超过 60 秒拆 8-14 段，七拍可以重复出现。";
+    rules[9]="10. 视频 DNA（look）逐项写你看到的：字体（黑体/宋体/圆体/手写）、描边或底色、字幕位置、色调、景别、运镜、转场类型与节奏、音效、BGM、道具场景、包装特效；judge 按一致性判 刻意设计/风格可选。";
+    rules[2]="3. 爆款归因分三层：结构、文案、画面。账号粉丝量、平台红利、地域流量、达人多年功底一律进 not_transferable；你看不到的数据不要编。";
+  }
+  rules.push("输出 JSON 结构（字段照抄，值自己填）：",JSON.stringify(schema));
+  return rules.join("\n");
+}
+
+function storeSnapshot(){
+  var b=S.brief;
+  return {name:b.brand.name,category:b.brand.category,city:b.brand.city,positioning:b.brand.positioning,
+    offer:b.offer,audience:b.audience,goal:b.goal,constraints:b.constraints};
+}
+
+function callTeardown(payload){
+  return new Promise(function(resolve,reject){
+    if(!CFG.key||!CFG.url||!CFG.model) return reject(new Error("没接模型，拆片要模型才能跑"));
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},120000):null;
+    fetch(CFG.url,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+CFG.key},
+      body:JSON.stringify({
+        model:CFG.model,
+        messages:[{role:"system",content:tdSystem()},{role:"user",content:JSON.stringify(payload)}],
+        temperature:0.3,
+        max_tokens:4000,
+        response_format:{type:"json_object"}
+      }),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) return r.text().then(function(t){throw new Error("HTTP "+r.status+" "+t.slice(0,120));});
+      return r.json();
+    }).then(function(j){
+      var msg=j.choices&&j.choices[0]&&j.choices[0].message;
+      var c=(msg&&(msg.content||msg.reasoning_content))||"";
+      if(!c) throw new Error("模型返回是空的");
+      var m=c.match(/\{[\s\S]*\}/);
+      if(!m) throw new Error("没解析出 JSON");
+      resolve(JSON.parse(m[0]));
+    }).catch(function(e){
+      if(timer) clearTimeout(timer);
+      reject(e);
+    });
+  });
+}
+
+function callVideoTeardown(videoUrl,payload){
+  return new Promise(function(resolve,reject){
+    if(!CFG.key||!CFG.url) return reject(new Error("没接模型，拆片要模型才能跑"));
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},600000):null;
+    fetch(CFG.url,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+CFG.key},
+      body:JSON.stringify({
+        model:"qwen3-vl-plus",
+        messages:[
+          {role:"system",content:tdSystem(true)},
+          {role:"user",content:[
+            {type:"video_url",video_url:{url:videoUrl}},
+            {type:"text",text:JSON.stringify(payload)}
+          ]}
+        ],
+        temperature:0.2,
+        max_tokens:4000
+      }),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) return r.text().then(function(t){throw new Error("HTTP "+r.status+" "+t.slice(0,120));});
+      return r.json();
+    }).then(function(j){
+      var msg=j.choices&&j.choices[0]&&j.choices[0].message;
+      var c=(msg&&(msg.content||msg.reasoning_content))||"";
+      if(!c) throw new Error("模型返回是空的");
+      var m=c.match(/\{[\s\S]*\}/);
+      if(!m) throw new Error("没解析出 JSON");
+      resolve(JSON.parse(m[0]));
+    }).catch(function(e){
+      if(timer) clearTimeout(timer);
+      reject(e);
+    });
+  });
+}
+
+function deepVideoUrl(o,depth){
+  depth=depth||0;
+  if(!o||depth>5) return "";
+  if(typeof o==="string"){
+    if(!/^https?:\/\//.test(o)) return "";
+    if(/\.(mp4|m3u8|mov)(\?|$)/i.test(o)) return o;
+    if(/\/play\/|\/aweme\/v1\/play|video_id=/.test(o)) return o;
+    return "";
+  }
+  if(Array.isArray(o)){
+    for(var i=0;i<o.length;i++){var a=deepVideoUrl(o[i],depth+1);if(a) return a;}
+    return "";
+  }
+  if(typeof o==="object"){
+    var keys=["hdplay","play","wmplay","play_addr","playAddr","url_list","url","video","data"];
+    for(var k=0;k<keys.length;k++){
+      if(o[keys[k]]!==undefined){var v=deepVideoUrl(o[keys[k]],depth+1);if(v) return v;}
+    }
+  }
+  return "";
+}
+
+var TD_API="https://zqfs2dkbvc.coze.site";
+
+function resolveVideoUrl(url){
+  return fetch(TD_API+"/parse?url="+encodeURIComponent(url),{method:"GET"})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j&&j.ok&&j.video_url) return {url:j.video_url,via:"后台",meta:j};
+      return legacyResolveVideoUrl(url);
+    })
+    .catch(function(){return legacyResolveVideoUrl(url);});
+}
+
+function legacyResolveVideoUrl(url){
+  var u=encodeURIComponent(url);
+  var apis=[
+    {name:"tikwm",url:"https://www.tikwm.com/api/?url="+u+"&hd=1"},
+    {name:"douyin.wtf",url:"https://api.douyin.wtf/api/hybrid/video_data?url="+u}
+  ];
+  return new Promise(function(res){
+    var i=0;
+    function next(){
+      if(i>=apis.length) return res(null);
+      var it=apis[i++], done=false;
+      var to=setTimeout(function(){if(!done){done=true;next();}},6000);
+      fetch(it.url,{method:"GET",headers:{"Accept":"application/json"}}).then(function(r){
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return r.json();
+      }).then(function(j){
+        if(done) return;
+        done=true;clearTimeout(to);
+        var v=deepVideoUrl(j);
+        if(v) res({url:v,via:it.name});
+        else next();
+      }).catch(function(){
+        if(done) return;
+        done=true;clearTimeout(to);next();
+      });
+    }
+    next();
+  });
+}
+
+function normalizeTd(j,link,refSec,videoMode){
+  if(j&&!j.dna&&j.result&&typeof j.result==="object") j=j.result;
+  if(j&&!j.dna&&Array.isArray(j.beats)) j={dna:j,script:j.script||null};
+  var d=j&&j.dna;
+  if(!d||typeof d!=="object") throw new Error("模型没给出拆片结构");
+  d.platform=d.platform||link.platformName||"";
+  d.title=String(d.title||"");
+  d.author=String(d.author||"");
+  d.url=link.url||"";
+  d.duration_sec=Math.max(0,Number(d.duration_sec)||0);
+  if(refSec) d.duration_sec=Math.round(Number(refSec)||0);
+  d.duration_src=String(d.duration_src||"");
+  var tdTargetSec=parseInt(S.brief.constraints.duration_sec,10)||22;
+  if(videoMode){
+    d.duration_src="视频实测";
+  }else if(!refSec&&d.duration_sec===tdTargetSec){
+    d.duration_est=tdTargetSec;
+    d.duration_sec=0;
+    d.duration_src="未核";
+  }
+  d.shot_count=Math.max(0,Number(d.shot_count)||0);
+  d.avg_shot_sec=Math.max(0,Number(d.avg_shot_sec)||0);
+  var hk=d.hook;
+  if(typeof hk==="string") hk={type:hk,text:"",why:""};
+  if(!hk||typeof hk!=="object") hk={type:"",text:"",why:""};
+  d.hook={type:String(hk.type||hk.name||""),text:String(hk.text||hk.copy||""),why:String(hk.why||hk.reason||"")};
+  d.beats=(Array.isArray(d.beats)?d.beats:[]).slice(0,16).map(function(b){
+    return {t:String(b.t||b.time||b.range||""),role:beatName(b.role),what:String(b.what||b.do||""),
+      why:String(b.why||b.purpose||""),judge:(b.judge==="刻意设计"||b.judge==="风格可选")?b.judge:"无法确认"};
+  });
+  d.copy_formula=String(d.copy_formula||"");
+  d.visual_recipe=Array.isArray(d.visual_recipe)?d.visual_recipe.map(String):[];
+  d.transferable=Array.isArray(d.transferable)?d.transferable.map(String):[];
+  d.not_transferable=Array.isArray(d.not_transferable)?d.not_transferable.map(String):[];
+  d.audio=String(d.audio||"");
+  d.verdict=String(d.verdict||"");
+  d.confidence=(d.confidence==="高"||d.confidence==="低")?d.confidence:"中";
+  d.basis=String(d.basis||"");
+  d.captured_at=new Date().toLocaleString("zh-CN",{hour12:false});
+  var lk=d.look;
+  if(lk&&typeof lk==="object"&&!Array.isArray(lk)){
+    function gv(o,k){var v=o&&o[k];return v===null||v===undefined?"":(Array.isArray(v)?v.map(String):String(v));}
+    function ob(o){return (o&&typeof o==="object"&&!Array.isArray(o))?o:{};}
+    var ls=ob(lk.subtitle),lc=ob(lk.color),lcm=ob(lk.camera),lt=ob(lk.transition);
+    d.look={subtitle:{font:gv(ls,"font")||gv(lk,"subtitle_font"),style:gv(ls,"style")||gv(lk,"subtitle_style"),position:gv(ls,"position")||gv(lk,"subtitle_position")},
+      color:{tones:gv(lc,"tones")||gv(lk,"color_tones"),grade:gv(lc,"grade")||gv(lk,"grade")},
+      camera:{framing:gv(lcm,"framing")||gv(lk,"camera_framing"),movement:gv(lcm,"movement")||gv(lk,"camera_movement")},
+      transition:{type:gv(lt,"type")||gv(lk,"transition_type"),rhythm:gv(lt,"rhythm")||gv(lk,"transition_rhythm")},
+      sfx:gv(lk,"sfx"),music:gv(lk,"music"),props:gv(lk,"props"),effects:gv(lk,"effects"),
+      judge:(lk.judge==="刻意设计"||lk.judge==="风格可选")?lk.judge:"无法确认",basis:gv(lk,"basis")};
+  }else d.look=null;
+
+  var sc=j.script, pack=null;
+  if(sc&&Array.isArray(sc.shots)&&sc.shots.length>=5){
+    var arr=sc.shots.slice(0,12).map(function(s){
+      var tag=beatName(s.tag);
+      return {dur:Math.max(1,Math.min(6,Math.round(Number(s.dur)||2))),tag:tag,
+        asset:ASSET[tag]||"素材",pic:String(s.pic||""),copy:String(s.copy||""),snd:String(s.snd||"环境音")};
+    });
+    fitTotal(arr,parseInt(S.brief.constraints.duration_sec,10)||22);
+    var t=0;
+    arr.forEach(function(s,i){s.no=i+1;s.start=tc(t);t+=s.dur;s.end=tc(t);});
+    pack={title:String(sc.title||d.title||"改写脚本"),total:t,note:String(sc.note||""),shots:arr};
+  }
+  return {dna:d,script:pack};
+}
+
+function commitDna(norm){
+  S.dna=norm.dna;
+  S.dnaScript=norm.script;
+  var ref={};
+  ["url","platform","title","author","duration_sec","duration_est","duration_src","shot_count","avg_shot_sec","verdict","hook","beats",
+    "copy_formula","visual_recipe","audio","transferable","not_transferable","confidence","basis","captured_at","look"]
+    .forEach(function(k){ref[k]=norm.dna[k];});
+  ref.adapted_script=norm.script?norm.script.shots:null;
+  ref.adapted_note=norm.script?norm.script.note:"";
+  S.brief.reference=ref;
+  var auto=false;
+  try{
+    if(allAnswered()){
+      S.phase="free";
+      if(optsBox) optsBox.innerHTML="";
+      if(inp) inp.placeholder="接着说：价格、场地、要改哪一镜…";
+    }
+  }catch(_){}
+  try{renderDna();}catch(_){}
+  var badge=el("dnabadge");
+  if(badge){badge.hidden=false;badge.textContent=norm.dna.beats.length||"1";}
+  try{refresh();}catch(_){}
+  return auto;
+}
+
+function fitTotal(arr,target){
+  if(!arr.length||!target) return arr;
+  var sum=arr.reduce(function(a,s){return a+s.dur;},0);
+  if(!sum||sum===target) return arr;
+  var scale=target/sum;
+  var maxDur=Math.max(6,Math.ceil(target/Math.max(1,arr.length)));
+  arr.forEach(function(s){s.dur=Math.max(1,Math.min(maxDur,Math.round(s.dur*scale)));});
+  var guard=0;
+  while(guard++<60){
+    sum=arr.reduce(function(a,s){return a+s.dur;},0);
+    if(sum===target) break;
+    var dir=sum<target?1:-1, idx=-1, best=dir>0?-1:99;
+    for(var i=0;i<arr.length;i++){
+      if(dir>0&&arr[i].dur<maxDur&&arr[i].dur>best){best=arr[i].dur;idx=i;}
+      if(dir<0&&arr[i].dur>1&&arr[i].dur<best){best=arr[i].dur;idx=i;}
+    }
+    if(idx<0) break;
+    arr[idx].dur+=dir;
+  }
+  return arr;
+}
+
+function shotsPack(shots){
+  var t=0;
+  var arr=(shots||[]).map(function(s,i){
+    var dur=Math.max(1,Math.round(Number(s.dur)||2));
+    var tag=beatName(s.tag);
+    var o={no:i+1,start:tc(t),end:tc(t+dur),dur:dur,tag:tag,asset:s.asset||ASSET[tag]||"素材",
+      pic:s.pic||"",copy:s.copy||"",snd:s.snd||"环境音"};
+    t+=dur;
+    return o;
+  });
+  return {n:t,shots:arr,total:t};
+}
+
+function addTdCard(link,parent){
+  var d=document.createElement("div");
+  d.className="tdcard";
+  d.innerHTML='<div class="tdhead"><span class="tdtag">拆片</span><b>'+esc(link.platformName||"对标")+' · 对标拆解</b><span class="tdst">进行中</span></div>'+
+    '<div class="tdsteps">'+
+      '<span class="tdstep" data-i="1">1 读链接</span>'+
+      '<span class="tdstep" data-i="2">2 取公开信息</span>'+
+      '<span class="tdstep" data-i="3">3 拆结构</span>'+
+      '<span class="tdstep" data-i="4">4 改写脚本</span>'+
+    '</div>'+
+    '<div class="tdsum">正在读这条链接…</div>'+
+    '<div class="tdacts"></div>';
+  var host=parent||msgs;
+  host.appendChild(d);
+  if(host===msgs) scrollDown();
+  return d;
+}
+
+function tdSet(card,i,state){
+  var s=card.querySelector('.tdstep[data-i="'+i+'"]');
+  if(s) s.className="tdstep "+(state||"");
+}
+
+function finishTdCard(card,norm){
+  var d=norm.dna;
+  card.querySelector(".tdst").textContent="拆完";
+  card.querySelector(".tdst").className="tdst ok";
+  card.querySelector(".tdsum").innerHTML='<b>'+esc(d.verdict||"拆完了")+'</b>'+
+    '<br><span style="color:var(--muted);font-size:12px">'+esc(d.platform||"")+(d.author?" · "+esc(d.author):"")+
+    '　原片 '+fmtSec(d.duration_sec)+'　'+d.beats.length+' 段　置信度 '+esc(d.confidence)+'</span>'+
+    (d.basis?'<br><span style="color:var(--muted);font-size:12px">'+esc(d.basis)+'</span>':'');
+  var acts=card.querySelector(".tdacts");
+  acts.innerHTML='<button type="button" class="btn sm" data-a="view">看 DNA 和脚本</button>'+
+    '<button type="button" class="btn ghost sm" data-a="json">下载 JSON</button>';
+  acts.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button"):null;
+    if(!b) return;
+    var a=b.getAttribute("data-a");
+    if(a==="view") switchTab("dna");
+    if(a==="json") downloadDna();
+  });
+}
+
+function isDirectVideo(url){
+  return /\.(mp4|mov|m4v|webm|m3u8)(\?|$)/i.test(String(url||""));
+}
+
+function extractFrames(file,onProgress){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file);
+    var v=document.createElement("video");
+    v.preload="auto";v.muted=true;v.playsInline=true;
+    v.onerror=function(){URL.revokeObjectURL(url);rej(new Error("浏览器读不了这个视频格式，换 mp4/mov 再试"));};
+    v.onloadedmetadata=function(){
+      var dur=Number(v.duration)||0;
+      if(!dur||!isFinite(dur)){URL.revokeObjectURL(url);rej(new Error("读不到视频时长"));return;}
+      var step=Math.max(0.4,Math.min(1.2,dur/160));
+      var times=[];for(var t=0;t<dur;t+=step) times.push(t);
+      if(!times.length||times[times.length-1]<dur-0.2) times.push(Math.max(0,dur-0.2));
+      var small=document.createElement("canvas");small.width=96;small.height=54;
+      var sctx=small.getContext("2d",{willReadFrequently:true});
+      var prev=null,cuts=[],idx=0;
+      function scan(){
+        if(idx>=times.length){pick();return;}
+        var t=times[idx++];v.currentTime=t;
+      }
+      v.onseeked=function(){
+        try{
+          sctx.drawImage(v,0,0,96,54);
+          var d=sctx.getImageData(0,0,96,54).data;
+          var g=new Float32Array(96*54);
+          for(var i=0,j=0;i<d.length;i+=4,j++) g[j]=d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114;
+          if(prev){
+            var sum=0;for(var k=0;k<g.length;k++) sum+=Math.abs(g[k]-prev[k]);
+            var diff=sum/g.length;
+            if(diff>16) cuts.push({t:v.currentTime,d:diff});
+          }
+          prev=g;
+        }catch(_){}
+        if(onProgress&&idx%6===0) onProgress(Math.min(60,Math.round(idx/times.length*60)));
+        scan();
+      };
+      function pick(){
+        var chosen=[0,Math.max(0,dur-0.3)];
+        cuts.sort(function(a,b){return b.d-a.d;});
+        for(var i=0;i<cuts.length&&chosen.length<30;i++){
+          var ok=true;
+          for(var j=0;j<chosen.length;j++) if(Math.abs(chosen[j]-cuts[i].t)<0.6){ok=false;break;}
+          if(ok) chosen.push(cuts[i].t);
+        }
+        var need=Math.max(12,Math.min(36,Math.round(dur/4)));
+        for(var n=0;chosen.length<need&&n<need*3;n++) chosen.push(dur*(n+0.5)/need);
+        chosen=chosen.map(function(t){return Math.max(0,Math.min(dur-0.15,t));}).sort(function(a,b){return a-b;});
+        var uniq=[];chosen.forEach(function(t){if(!uniq.length||Math.abs(t-uniq[uniq.length-1])>0.35) uniq.push(t);});
+        chosen=uniq.slice(0,36);
+        var out=[],ci=0;
+        function grab(){
+          if(ci>=chosen.length){URL.revokeObjectURL(url);res({duration:dur,frames:out,width:v.videoWidth||0,height:v.videoHeight||0});return;}
+          var t=chosen[ci++];v.currentTime=t;
+          v.onseeked=function(){
+            try{
+              var w=Math.min(720,v.videoWidth||720);
+              var h=Math.round(w*((v.videoHeight||405)/(v.videoWidth||720)));
+              var c=document.createElement("canvas");c.width=w;c.height=h;
+              c.getContext("2d").drawImage(v,0,0,w,h);
+              out.push({t:Math.round(t*10)/10,data:c.toDataURL("image/jpeg",0.72)});
+            }catch(_){}
+            if(onProgress) onProgress(60+Math.round(ci/chosen.length*40));
+            grab();
+          };
+        }
+        grab();
+      }
+      scan();
+    };
+    v.src=url;
+  });
+}
+
+function callVideoFramesTeardown(frames,dur,meta){
+  var content=[{type:"text",text:"这是同一条视频按时间顺序抽的真实画面帧，共 "+frames.length+" 帧，每帧前面标了秒数，视频总长 "+Math.round(dur)+" 秒。按这些真实画面拆，不要按品类猜。"}];
+  frames.forEach(function(f){
+    content.push({type:"text",text:"t="+f.t+"s"});
+    content.push({type:"image_url",image_url:{url:f.data}});
+  });
+  var payload={link:"本地视频",platform:"本地视频",duration_sec:Math.round(dur),width:meta.width,height:meta.height,store:storeSnapshot()};
+  var ctl=typeof AbortController!=="undefined"?new AbortController():null;
+  var to=setTimeout(function(){if(ctl) ctl.abort();},240000);
+  return fetch(CFG.url,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+CFG.key},
+    signal:ctl?ctl.signal:undefined,
+    body:JSON.stringify({
+      model:"qwen3-vl-plus",
+      messages:[
+        {role:"system",content:tdSystem("frames")},
+        {role:"user",content:content.concat([{type:"text",text:JSON.stringify(payload)}])}
+      ],
+      temperature:0.2,
+      max_tokens:4000
+    })
+  }).then(function(r){
+    clearTimeout(to);
+    if(!r.ok) return r.text().then(function(t){throw new Error("模型 "+r.status+"："+String(t).slice(0,180));});
+    return r.json();
+  }).then(function(j){
+    var c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    if(!c) throw new Error("模型没返回内容");
+    var txt=String(c).replace(/^```json\s*/i,"").replace(/^```\s*/,"").replace(/```\s*$/,"").trim();
+    var a=txt.indexOf("{"),b=txt.lastIndexOf("}");
+    if(a<0||b<=a) throw new Error("模型返回的不是 JSON");
+    return JSON.parse(txt.slice(a,b+1));
+  }).catch(function(e){
+    clearTimeout(to);
+    if(e&&e.name==="AbortError") throw new Error("视频太长，模型超时；换短一点的片段再试");
+    throw e;
+  });
+}
+
+function startFileTeardown(f){
+  if(S.busy){if(el("tdhint")) el("tdhint").textContent="正在拆一条，等这条拆完再传下一条。";return;}
+  S.busy=true;
+  var host=el("tdrun");if(host) host.innerHTML="";
+  var link={url:f.name,platform:"file",platformName:"本地视频"};
+  var card=addTdCard(link,host);
+  tdSet(card,1,"done");tdSet(card,2,"done");tdSet(card,3,"on");
+  var sum=card.querySelector(".tdsum");
+  sum.innerHTML="文件："+esc(f.name)+"（"+(f.size/1048576).toFixed(1)+"MB）<br><span style='color:var(--muted);font-size:12px'>正在读时长、抽帧…</span>";
+  if(el("tdhint")) el("tdhint").textContent="正在抽帧，长片要等一会儿…";
+  extractFrames(f,function(p){
+    sum.innerHTML="文件："+esc(f.name)+"<br><span style='color:var(--muted);font-size:12px'>抽帧 "+p+"%…</span>";
+  }).then(function(r){
+    if(!r.frames.length) throw new Error("没抽到画面帧");
+    sum.innerHTML="文件："+esc(f.name)+"<br><span style='color:var(--ok);font-size:12px'>原片 "+fmtSec(r.duration)+"，抽了 "+r.frames.length+" 帧，正在逐帧拆…</span>";
+    if(el("tdhint")) el("tdhint").textContent="抽了 "+r.frames.length+" 帧，正在逐帧拆…";
+    return callVideoFramesTeardown(r.frames,r.duration,r).then(function(j){
+      var norm=normalizeTd(j,link,r.duration,true);
+      norm.dna.url="";
+      norm.dna.platform="本地视频";
+      norm.dna.duration_src="视频实测";
+      norm.dna.basis=norm.dna.basis||("按 "+r.frames.length+" 帧真实画面拆；运镜/音效为静帧推断");
+      commitDna(norm);
+      tdSet(card,3,"done");tdSet(card,4,norm.script?"done":"skip");
+      finishTdCard(card,norm);
+      if(el("tdhint")) el("tdhint").textContent="拆完了：原片 "+fmtSec(norm.dna.duration_sec)+"，"+norm.dna.beats.length+" 段。DNA 和脚本都在下面。";
+      switchTab("dna");
+      S.busy=false;
+    });
+  }).catch(function(e){
+    tdSet(card,3,"err");
+    card.querySelector(".tdst").textContent="拆不动";
+    card.querySelector(".tdst").className="tdst err";
+    card.querySelector(".tdsum").innerHTML='<span style="color:var(--err)">'+esc(e.message||"未知错误")+'</span>';
+    if(el("tdhint")) el("tdhint").textContent="这条视频没拆成："+(e.message||"未知错误")+"。换 mp4/mov，或截一小段再试。";
+    S.busy=false;
+  });
+}
+
+function handoffTeardown(card,link,share,text){
+  tdSet(card,2,"skip");tdSet(card,3,"skip");tdSet(card,4,"skip");
+  card.querySelector(".tdst").textContent="待文件";
+  card.querySelector(".tdst").className="tdst";
+  card.querySelector(".tdsum").innerHTML='这条链接后台也取不到视频文件（平台防盗链），不猜结构。<br><b>把视频文件传进来，工具自己抽帧拆。</b>';
+  var acts=card.querySelector(".tdacts");
+  acts.innerHTML='<button type="button" class="btn sm" data-a="file">传视频文件，直接拆</button>'+
+    '<a class="btn ghost sm" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">打开原视频</a>';
+  acts.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button"):null;
+    if(!b) return;
+    var f=el("tdfilein");if(f)f.click();
+  });
+  if(el("tdhint")) el("tdhint").textContent="这条链接取不到视频文件，不猜结构。传视频文件进来，工具自己抽帧拆。";
+  S.busy=false;
+}
+
+function teardownVideoUrl(videoUrl,card,link,share,meta){
+  tdSet(card,2,"done");tdSet(card,3,"on");
+  var refSec=meta&&meta.duration_ms?Math.round(Number(meta.duration_ms)/1000):0;
+  if(meta){
+    if(!share.author&&meta.author) share.author=meta.author;
+    if(!share.title&&meta.title) share.title=meta.title;
+    if(meta.id) link.aweme_id=meta.id;
+  }
+  var sum=card.querySelector(".tdsum");
+  sum.innerHTML+='<br><span style="color:var(--ok);font-size:12px">视频文件拿到了，正在看整条片…</span>';
+  if(el("tdhint")) el("tdhint").textContent="视频文件拿到了，正在看整条片，长片要等几分钟…";
+  callVideoTeardown(videoUrl,{link:link.url,platform:link.platformName,share_text:String(share.title||""),share_parsed:share,store:storeSnapshot()}).then(function(j){
+    var norm=normalizeTd(j,link,refSec,true);
+    norm.dna.url=link.url;
+    norm.dna.duration_src="视频实测";
+    if(!norm.dna.basis) norm.dna.basis="模型看整条视频";
+    commitDna(norm);
+    tdSet(card,3,"done");tdSet(card,4,norm.script?"done":"skip");
+    finishTdCard(card,norm);
+    if(el("tdhint")) el("tdhint").textContent="拆完了：原片 "+fmtSec(norm.dna.duration_sec)+"，"+norm.dna.beats.length+" 段。DNA 和脚本都在下面，确认后分别入库。";
+    switchTab("dna");
+    S.busy=false;
+  }).catch(function(e){
+    tdSet(card,3,"err");
+    card.querySelector(".tdst").textContent="拆不动";
+    card.querySelector(".tdst").className="tdst err";
+    card.querySelector(".tdsum").innerHTML='<span style="color:var(--err)">'+esc(e.message||"未知错误")+'</span>';
+    if(el("tdhint")) el("tdhint").textContent="视频拆片失败："+(e.message||"未知错误")+"。把视频文件传进来，工具自己抽帧拆。";
+    S.busy=false;
+  });
+}
+
+function startTeardown(text,link,refSecOverride){
+  if(S.busy){if(el("tdhint")) el("tdhint").textContent="正在拆一条，等这条拆完再拆下一条。";return;}
+  S.busy=true;
+  var host=el("tdrun");if(host) host.innerHTML="";
+  var card=addTdCard(link,host);
+  var share=parseShare(text,link.url);
+  tdSet(card,1,"done");
+  var sum=card.querySelector(".tdsum");
+  sum.innerHTML='链接：'+esc(link.url)+(share.author?'<br>账号：'+esc(share.author):'')+(share.title?'<br>文案：'+esc(share.title):'');
+  tdSet(card,2,"on");
+  if(el("tdhint")) el("tdhint").textContent="正在取视频文件…";
+
+  if(isDirectVideo(link.url)){
+    sum.innerHTML+='<br><span style="color:var(--ok);font-size:12px">这是视频文件直链，直接看。</span>';
+    teardownVideoUrl(link.url,card,link,share);
+    return;
+  }
+  resolveVideoUrl(link.url).then(function(hit){
+    if(hit&&hit.url){
+      sum.innerHTML+='<br><span style="color:var(--ok);font-size:12px">视频文件拿到了（'+esc(hit.via)+'），正在看整条片…</span>';
+      teardownVideoUrl(hit.url,card,link,share,hit.meta);
+    }else{
+      handoffTeardown(card,link,share,text);
+    }
+  }).catch(function(){handoffTeardown(card,link,share,text);});
+}
+
+function enterTdMode(){
+  inp.placeholder="粘贴对标视频链接，最好连分享文案一起…";
+  inp.focus();
+  addSys("拆片：贴<b>对标视频链接</b>，工具先取视频文件；拿到就按真实画面抽帧拆。取不到就把视频文件拖进来，工具自己拆，不猜。");
+}
+el("tdtop").addEventListener("click",enterTdMode);
+
+function enterTdMode(){
+  switchTab("dna");
+  var ti=el("tdlink");
+  if(ti){try{ti.focus();ti.scrollIntoView({block:"center"});}catch(_){}}
+  if(el("tdhint")) el("tdhint").textContent="拆片在这儿。贴链接或传视频，拆完整条；对话只用来答八问、补信息。";
+}
+
+function downloadJson(obj,name){
+  var blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json;charset=utf-8"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=u;a.download=String(name||"data.json").replace(/[\\/:*?"<>|]/g,"_");
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+}
+function downloadDna(){
+  if(!S.dna) return;
+  downloadJson({dna:S.dna,script:S.dnaScript},"对标拆片_"+(S.dna.author||S.dna.platform||"片")+".json");
+}
+
+function listHtml(arr){
+  if(!arr||!arr.length) return '<span style="color:var(--muted)">—</span>';
+  return '<ul class="ul">'+arr.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
+}
+
+function lookVal(x){
+  if(x===null||x===undefined||x==="") return "未核";
+  if(Array.isArray(x)) return x.length?x.join(" / "):"未核";
+  return String(x);
+}
+function lookBlock(d){
+  var L=(d&&d.look&&typeof d.look==="object")?d.look:null;
+  var rows=[
+    ["字幕字体",L&&L.subtitle&&L.subtitle.font],
+    ["字幕样式",L&&L.subtitle&&L.subtitle.style],
+    ["字幕位置",L&&L.subtitle&&L.subtitle.position],
+    ["色调",L&&L.color&&L.color.tones],
+    ["调色",L&&L.color&&L.color.grade],
+    ["景别",L&&L.camera&&L.camera.framing],
+    ["运镜",L&&L.camera&&L.camera.movement],
+    ["转场",L&&L.transition&&L.transition.type],
+    ["转场节奏",L&&L.transition&&L.transition.rhythm],
+    ["音效",L&&L.sfx],
+    ["BGM",L&&L.music],
+    ["道具 / 场景",L&&L.props],
+    ["包装 / 特效",L&&L.effects]
+  ];
+  var any=rows.some(function(r){return r[1]!==null&&r[1]!==undefined&&r[1]!=="";});
+  if(!any){
+    return '<div class="dnablk"><h3>视频 DNA（画面 / 字体 / 特效）</h3>'+
+      '<p class="pvsub" style="margin:0">这条没拆到画面层。链接只能读公开信息，字体、色调、转场、音效得逐帧看——把链接发我做真拆，或导入真拆 JSON。</p></div>';
+  }
+  var h=['<div class="dnablk"><h3>视频 DNA（画面 / 字体 / 特效）</h3><div class="lookgrid">'];
+  rows.forEach(function(r){
+    h.push('<div class="li"><span class="lk">'+esc(r[0])+'</span><span class="lv">'+esc(lookVal(r[1]))+'</span></div>');
+  });
+  h.push('</div>');
+  if(L.judge) h.push('<p class="pvsub" style="margin:10px 0 0">判断：'+esc(L.judge)+(L.basis?'　依据：'+esc(L.basis):'')+'</p>');
+  h.push('</div>');
+  return h.join("");
+}
+
+function saveDnaRef(){
+  if(!S.dna){return;}
+  var d=S.dna;
+  var src=String(d.url||"");
+  var exist=null;
+  for(var i=0;i<S.lib.length;i++){
+    if(S.lib[i].kind==="dna"&&((d.asset_id&&S.lib[i].id===d.asset_id)||(src&&S.lib[i].source_url===src))){exist=S.lib[i];break;}
+  }
+  var id=exist?exist.id:("DNA"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase());
+  d.asset_id=id;
+  var it={id:id,kind:"dna",title:d.title||"对标拆片",source_url:src,dna:cp(d),created_at:exist?exist.created_at:nowISO(),updated_at:nowISO()};
+  if(exist){
+    exist.title=it.title;exist.source_url=it.source_url;exist.dna=it.dna;exist.updated_at=it.updated_at;
+    if(el("tdhint")) el("tdhint").textContent="已更新 DNA 参考库：「"+it.title+"」。";
+  }else{
+    S.lib.unshift(it);
+    if(el("tdhint")) el("tdhint").textContent="已存进 DNA 参考库：「"+it.title+"」。";
+  }
+  saveState();updateLibBadge();renderLib();renderDna();
+}
+
+function openTemplateConfirm(){
+  if(!S.dnaScript||!S.dnaScript.shots||!S.dnaScript.shots.length){
+    if(el("tdhint")) el("tdhint").textContent="这条没生成改写脚本，先重拆一次。";
+    return;
+  }
+  var box=el("tplconfirm");
+  if(!box) return;
+  var h=['<div class="dnablk" style="margin-top:12px"><h3>确认脚本模板</h3>'+
+    '<p class="pvsub" style="margin:0 0 8px">模板只存结构：镜号、时长、结构位、画面类型、音效位。对标原文和账号信息会被清掉，套用时用你门店的信息重写。</p>'+
+    '<div class="tw"><table><thead><tr><th>镜</th><th>时长</th><th>结构位</th><th>画面类型</th><th>音效位</th></tr></thead><tbody>'];
+  S.dnaScript.shots.forEach(function(sh){
+    h.push('<tr><td class="no">'+sh.no+'</td><td class="tc">'+sh.dur+'s</td><td><span class="pill">'+esc(sh.tag)+'</span></td><td class="pic">'+esc(sh.pic)+'</td><td class="tc">'+esc(sh.snd)+'</td></tr>');
+  });
+  h.push('</tbody></table></div><div class="acts"><button type="button" class="btn" id="tplok">确认生成模板</button>'+
+    '<button type="button" class="btn ghost" id="tplno">放弃</button></div></div>');
+  box.innerHTML=h.join("");
+  box.hidden=false;
+  el("tplno").addEventListener("click",function(){box.hidden=true;box.innerHTML="";});
+  el("tplok").addEventListener("click",saveTemplateAsset);
+  box.scrollIntoView({block:"nearest"});
+}
+
+function saveTemplateAsset(){
+  if(!S.dnaScript||!S.dnaScript.shots) return;
+  var src=String((S.dna&&S.dna.url)||"");
+  var exist=null;
+  for(var i=0;i<S.lib.length;i++){
+    if(S.lib[i].kind==="tpl"&&src&&S.lib[i].source_url===src){exist=S.lib[i];break;}
+  }
+  var shots=S.dnaScript.shots.map(function(sh){
+    return {no:sh.no,start:sh.start,end:sh.end,dur:sh.dur,tag:sh.tag,pic:sh.pic,copy:"",snd:sh.snd};
+  });
+  var id=exist?exist.id:("TPL"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase());
+  var title=((S.dna&&S.dna.title)||"对标")+" · 模板";
+  var it={id:id,kind:"tpl",title:title,source_url:src,total:S.dnaScript.total||0,shots:shots,note:S.dnaScript.note||"",created_at:exist?exist.created_at:nowISO(),updated_at:nowISO()};
+  if(exist){
+    exist.title=it.title;exist.total=it.total;exist.shots=it.shots;exist.note=it.note;exist.updated_at=it.updated_at;
+    if(el("tdhint")) el("tdhint").textContent="模板已更新：「"+it.title+"」，去脚本页套用。";
+  }else{
+    S.lib.unshift(it);
+    if(el("tdhint")) el("tdhint").textContent="脚本模板已入库：「"+it.title+"」，去脚本页套用。";
+  }
+  S.tpl=cp(it);
+  var box=el("tplconfirm");if(box){box.hidden=true;box.innerHTML="";}
+  saveState();updateLibBadge();renderLib();
+}
+
+function renderDna(){
+  var box=el("dnabody");
+  if(!box) return;
+  if(!S.dna){
+    box.innerHTML='<div class="tdempty">还没有拆过片。<br>贴一条对标视频链接，工具先取视频文件；拿到就按真实画面抽帧拆钩子、七拍结构、文案公式、画面 DNA，再改写成你能拍的脚本。<br><span style="font-size:12px">平台防盗链拦住、取不到文件时，不猜结构——把视频文件拖进来，工具自己抽帧拆，不用发到对话。</span></div>'+
+      '<div class="acts"><button type="button" class="btn" id="dnaempty">去贴一条链接</button><button type="button" class="btn" id="dnaemptyfile">传视频文件，直接拆</button><button type="button" class="btn ghost" id="dnaemptyimport">导入拆片 JSON</button></div>';
+    var eb=el("dnaempty");
+    if(eb) eb.addEventListener("click",function(){var i=el("tdlink");if(i){i.focus();i.scrollIntoView({block:"center"});}});
+    var ebf=el("dnaemptyfile");
+    if(ebf) ebf.addEventListener("click",function(){var f=el("tdfilein");if(f)f.click();});
+    var ebi=el("dnaemptyimport");
+    if(ebi) ebi.addEventListener("click",function(){var f=el("dnaimport");if(f)f.click();});
+    return;
+  }
+  var d=S.dna;
+  var conf=d.confidence||"中";
+  var cls=conf==="高"?"hi":conf==="低"?"lo":"mid";
+  var h=[];
+  h.push('<div class="pvhead"><h2>'+esc(d.title||"对标拆片")+'</h2>'+
+    '<span class="meta">'+esc(d.platform||"")+(d.author?' · '+esc(d.author):'')+'</span>'+
+    '<span class="conf '+cls+'">置信度 '+esc(conf)+'</span>'+
+    '<button type="button" class="btn sm" id="dnasave" style="margin-left:auto">保存到 DNA 参考库</button>'+
+    '<button type="button" class="btn ghost sm" id="dnaimportbtn">导入 JSON</button></div>');
+  h.push('<p class="pvsub">'+esc(d.basis||"")+'</p>');
+  var durSrc=(d.duration_src&&d.duration_src!=="未核"&&d.duration_src!=="模型推断")?d.duration_src:'';
+  h.push('<div class="stat"><span>原片时长 <b>'+fmtSec(d.duration_sec)+'</b>'+(durSrc?'<i class="src">'+esc(durSrc)+'</i>':'')+'</span>'+
+    '<span>镜头 <b>'+(d.shot_count||"未核")+'</b></span>'+
+    '<span>平均镜长 <b>'+(d.avg_shot_sec?esc(d.avg_shot_sec)+" 秒":"未核")+'</b></span>'+
+    '<span>拆于 <b>'+esc(d.captured_at||"")+'</b></span></div>');
+  var tdTarget=parseInt(S.brief.constraints.duration_sec,10)||22;
+  if(!d.duration_sec||(d.duration_src==="模型推断"&&d.duration_sec===tdTarget)){
+    h.push('<div class="tdwarn">原片时长没核到。这条没拿到视频文件，所以不编时长、不编画面——把视频文件拖进来，工具自己抽帧拆。</div>');
+  }
+  var lastEnd=0;
+  (d.beats||[]).forEach(function(b){lastEnd=Math.max(lastEnd,beatEnd(b.t));});
+  if(d.duration_sec&&lastEnd&&lastEnd<d.duration_sec*0.7){
+    h.push('<div class="tdwarn">时间轴只拆到 '+fmtSec(lastEnd)+'，没覆盖到原片 '+fmtSec(d.duration_sec)+'。把视频文件传进来重拆。</div>');
+  }
+  if(d.verdict) h.push('<div class="dnablk"><h3>一句话结论</h3><p style="margin:0;font-size:15.5px">'+esc(d.verdict)+'</p></div>');
+  if(d.beats&&d.beats.length){
+    h.push('<div class="dnablk"><h3>结构时间轴</h3>'+(d.duration_est?'<p class="pvsub" style="margin:0 0 8px">注意：下面时间轴是按 '+d.duration_est+' 秒粗拆的，不是原片真实时长。</p>':'')+'<div class="tw"><table><thead><tr><th>时间</th><th>结构位</th><th>画面 / 字幕在干什么</th><th>为什么这么排</th><th>判断</th></tr></thead><tbody>');
+    d.beats.forEach(function(b){
+      var pcls=b.role==="钩子"?"h":b.role==="呼吸"?"r":b.role==="爽点"?"s":"";
+      var jcls=b.judge==="风格可选"?"r":"";
+      h.push('<tr><td class="tc">'+esc(b.t||"—")+'</td><td><span class="pill '+pcls+'">'+esc(b.role)+'</span></td>'+
+        '<td>'+esc(b.what)+'</td><td>'+esc(b.why)+'</td><td><span class="pill '+jcls+'">'+esc(b.judge||"无法确认")+'</span></td></tr>');
+    });
+    h.push('</tbody></table></div></div>');
+  }
+  h.push(lookBlock(d));
+  var hook=d.hook||{};
+  h.push('<div class="dnablk"><h3>能抄的配方</h3>'+
+    '<p style="margin:0 0 8px"><b>钩子</b>　'+esc(hook.type||"未识别")+'　<span style="color:var(--clay)">'+esc(hook.text||"")+'</span><br><span class="pvsub" style="margin:0">'+esc(hook.why||"")+'</span></p>'+
+    '<p style="margin:0 0 8px"><b>文案句式</b>　'+esc(d.copy_formula||"—")+'</p>'+
+    '<p style="margin:0 0 4px"><b>画面</b></p>'+listHtml(d.visual_recipe)+
+    '<p style="margin:8px 0 0"><b>声音</b>　'+esc(d.audio||"—")+'</p></div>');
+  h.push('<div class="dnablk"><div class="kv kv2">'+
+    '<div><h3 style="color:var(--ok)">能抄</h3>'+listHtml(d.transferable)+'</div>'+
+    '<div><h3 style="color:var(--err)">抄不了</h3>'+listHtml(d.not_transferable)+'</div></div></div>');
+  if(S.dnaScript){
+    h.push('<div class="dnablk"><h3>改写脚本 <span class="badge2">'+S.dnaScript.shots.length+' 镜 / '+S.dnaScript.total+' 秒 · 你的片长</span></h3>');
+    h.push('<div class="tw"><table><thead><tr><th>镜</th><th>时间</th><th>结构位</th><th>时长</th><th>画面</th><th>字幕</th><th>音效</th></tr></thead><tbody>');
+    S.dnaScript.shots.forEach(function(s){
+      h.push('<tr><td class="no">'+s.no+'</td><td class="tc">'+s.start+'–'+s.end+'</td><td><span class="pill">'+esc(s.tag)+'</span></td>'+
+        '<td class="tc">'+s.dur+'s</td><td class="pic">'+esc(s.pic)+'</td><td class="copy">'+esc(s.copy)+'</td><td class="tc">'+esc(s.snd)+'</td></tr>');
+    });
+    h.push('</tbody></table></div>');
+    if(S.dnaScript.note) h.push('<p class="pvsub" style="margin:8px 0 0">砍法：'+esc(S.dnaScript.note)+'</p>');
+    h.push('<div class="acts"><button type="button" class="btn" id="tdapply">预览并生成脚本模板</button>'+
+      '<button type="button" class="btn ghost" id="tdcsv">下载 CSV</button>'+
+      '<button type="button" class="btn ghost" id="tdcopy">复制脚本</button></div>'+
+      '<div id="tplconfirm" hidden></div></div>');
+  }
+  h.push('<div class="dnablk"><h3>这条怎么拆的</h3><p class="pvsub" style="margin:0 0 6px">'+
+    esc(d.duration_src==="视频实测"?"按真实画面抽帧拆的：时长、镜数、字幕、色调都是看出来的；运镜/音效静帧看不到的会标出来，不编。":"这条没拿到视频文件，所以不编画面。把视频文件拖进来，工具自己抽帧拆，不用发到对话。")+
+    '</p><div class="acts"><button type="button" class="btn ghost" id="tdcopyurl">传视频文件真拆</button></div></div>');
+  box.innerHTML=h.join("");
+
+  if(el("tdapply")) el("tdapply").addEventListener("click",openTemplateConfirm);
+  if(el("tdcsv")) el("tdcsv").addEventListener("click",function(){exportCSV(S.dnaScript);});
+  if(el("tdcopy")) el("tdcopy").addEventListener("click",function(){
+    var txt=S.dnaScript.shots.map(function(s){return s.no+"\t"+s.start+"-"+s.end+"\t"+s.tag+"\t"+s.pic+"\t"+s.copy;}).join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){addSys("脚本已复制");},function(){addSys("复制失败，手动选中");});
+    }else{addSys("这个浏览器不支持自动复制");}
+  });
+  if(el("dnaimportbtn")) el("dnaimportbtn").addEventListener("click",function(){var f=el("dnaimport");if(f)f.click();});
+  if(el("dnasave")) el("dnasave").addEventListener("click",saveDnaRef);
+  if(el("tdcopyurl")) el("tdcopyurl").addEventListener("click",function(){
+    var f=el("tdfilein");if(f)f.click();
+  });
+
+}
+
+/* ==================== 模型配置 ==================== */
+var modal=el("modal");
+function openCfg(){
+  el("c_url").value=CFG.url;
+  el("c_key").value=CFG.key;
+  el("c_model").value=CFG.model;
+  setTimeout(function(){if(!CFG.key) el("c_key").focus();},80);
+  el("testres").hidden=true;
+  modal.classList.add("on");
+}
+el("cfgbtn").addEventListener("click",openCfg);
+el("cclose").addEventListener("click",function(){modal.classList.remove("on");});
+modal.addEventListener("click",function(e){if(e.target===modal) modal.classList.remove("on");});
+
+el("csave").addEventListener("click",function(){
+  CFG.url=el("c_url").value.trim();
+  CFG.key=el("c_key").value.trim()||EMBED;
+  CFG.model=el("c_model").value.trim();
+  try{localStorage.setItem("wb_cfg",JSON.stringify(CFG));}catch(_){}
+  updateMode();
+  modal.classList.remove("on");
+  addSys(CFG.key?"已接上模型，之后的补充走模型理解":"已回到本地规则");
+});
+
+el("cclear").addEventListener("click",function(){
+  try{localStorage.removeItem("wb_cfg");}catch(_){}
+  CFG.url="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
+  CFG.model="deepseek-v4.1-flash-1017";
+  CFG.key=EMBED;
+  el("c_url").value=CFG.url;
+  el("c_key").value="";
+  el("c_model").value=CFG.model;
+  updateMode();
+  addSys("已恢复内置 Key");
+});
+
+el("ctest").addEventListener("click",function(){
+  var box=el("testres");
+  box.hidden=false;box.className="res";box.textContent="正在请求…";
+  var u=el("c_url").value.trim(),k=el("c_key").value.trim(),m=el("c_model").value.trim();
+  if(!u||!k||!m){box.className="res err";box.textContent="三项都要填";return;}
+  fetch(u,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+k},
+    body:JSON.stringify({model:m,messages:[{role:"user",content:"只回两个字：收到"}],temperature:0})
+  }).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(j){
+    var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    box.className="res ok";box.textContent="通了。模型回："+(c||"(空)");
+  }).catch(function(e){
+    box.className="res err";
+    box.textContent="没通："+e.message+"。可能是跨域被拦、Key 不对、或模型名不存在。跨域的话浏览器控制台会写 CORS。";
+  });
+});
+
+function updateMode(){
+  var st=el("modest");
+  if(CFG.key&&CFG.url&&CFG.model){st.textContent="模型："+CFG.model;st.classList.add("on");}
+  else{st.textContent="本地规则";st.classList.remove("on");}
+}
+
+/* ==================== 重来 ==================== */
+el("resetbtn").addEventListener("click",function(){
+  if(!confirm("清空对话、真值和素材，重新开始？")) return;
+  S={phase:"ask",idx:0,answers:{},brief:blank(),files:[],changed:[],lastShots:[],ver:0,busy:false,dna:null,dnaScript:null,override:null};
+  msgs.innerHTML="";optsBox.innerHTML="";inp.value="";
+  el("tip").textContent="先答完必答问题；之后说一句改一镜。";
+  var db=el("dnabadge");if(db) db.hidden=true;
+  renderDna();
+  refresh();
+  start();
+});
+
+/* ==================== 启动 ==================== */
+function start(){
+  addAI("我按八步问你八个问题，答完脚本就出来了。之后你可以一直补——传文件、说话、打字都行，改一句我改一镜。\n\n也可以直接贴一条对标视频链接，我先拆它，再改成你能拍的脚本。");
+  setTimeout(askNext,420);
+}
+
+function saveState(){
+  try{
+    localStorage.setItem("wb_brief",JSON.stringify(S.brief));
+    localStorage.setItem("wb_ans",JSON.stringify(S.answers));
+    localStorage.setItem("wb_dna",JSON.stringify({dna:S.dna,script:S.dnaScript,override:S.override}));
+    localStorage.setItem("wb_lib",JSON.stringify(S.lib));
+    localStorage.setItem("wb_cur",S.currentId||"");
+  }catch(_){}
+}
+
+(function init(){
+  try{
+    var c=localStorage.getItem("wb_cfg");
+    if(c){
+      var o=JSON.parse(c);
+      if(o.url) CFG.url=o.url;
+      if(o.model) CFG.model=o.model;
+      if(o.key) CFG.key=o.key;
+      if(o.key==="") CFG.key=EMBED;
+    }
+  }catch(_){}
+  updateMode();
+
+  var restored=false;
+  try{
+    var bs=localStorage.getItem("wb_brief"),as=localStorage.getItem("wb_ans");
+    if(bs){
+      var o=JSON.parse(bs);
+      var base=blank();
+      Object.keys(base).forEach(function(k){
+        if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])) Object.assign(base[k],o[k]);
+      });
+      S.brief=base;
+      if(as) S.answers=JSON.parse(as);
+      restored=!!(base.brand.category||base.offer.name||base.meta.title);
+    }
+  }catch(_){}
+  try{
+    var ls=localStorage.getItem("wb_lib");
+    if(ls){var lo=JSON.parse(ls);if(Array.isArray(lo)) S.lib=lo;}
+    var lc=localStorage.getItem("wb_cur");
+    if(lc) S.currentId=lc;
+  }catch(_){}
+  try{
+    var ds=localStorage.getItem("wb_dna");
+    if(ds){
+      var dso=JSON.parse(ds);
+      S.dna=dso.dna||null;
+      S.dnaScript=dso.script||null;
+      S.override=dso.override||null;
+      if(S.dna){
+        var db=el("dnabadge");
+        if(db){db.hidden=false;db.textContent=(S.dna.beats&&S.dna.beats.length)||"1";}
+      }
+    }
+  }catch(_){}
+
+  updateLibBadge();
+  renderLib();
+  refresh();
+  if(restored){
+    S.phase="free";
+    addAI("接着上次的档案。右边是真值和脚本，你继续补就行——说一句改一镜。");
+    optsBox.innerHTML="";
+    inp.placeholder="接着说：价格、场地、不能拍的东西、门是什么门…";
+  }else{
+    start();
+  }
+  setInterval(saveState,4000);
+  window.addEventListener("beforeunload",saveState);
+})();
+
+})();
+</script>
+</body>
+</html>

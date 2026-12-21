@@ -1,0 +1,1129 @@
+{
+  "source_dir": "/Users/wang/Coze/Drive/AI导演渲染服务/03_拆片",
+  "count": 111,
+  "v1_named": 45,
+  "parsed": 111,
+  "top_level_fields": {
+    "id": 110,
+    "source": 108,
+    "source_note": 62,
+    "analyzed_at": 91,
+    "duration_sec": 70,
+    "user_tag": 90,
+    "user_note": 90,
+    "meta": 108,
+    "scenes": 91,
+    "color": 94,
+    "audio": 94,
+    "text": 103,
+    "visual": 94,
+    "production": 103,
+    "semantic": 81,
+    "matched_moves": 70,
+    "new_move_candidates": 70,
+    "cost_est_yuan": 66,
+    "analysis_sec": 66,
+    "分镜层": 33,
+    "origin_line": 105,
+    "origin_line_evidence": 105,
+    "visual_six": 13,
+    "layers": 50,
+    "source_fingerprint": 45,
+    "source_recovered": 42,
+    "schema_variant": 5,
+    "legacy_note": 5,
+    "fill_provenance": 7,
+    "filled_fields": 6,
+    "filled_note": 3,
+    "version": 4,
+    "fam_share_pct": 11,
+    "reuse_difficulty": 3,
+    "reuse_note": 3,
+    "author_link": 1,
+    "title": 9,
+    "source_id_correction": 2,
+    "gold": 1,
+    "rules": 1,
+    "observations": 1,
+    "unconfirmed": 1,
+    "tension": 1,
+    "build_order": 1,
+    "key_finding": 1,
+    "asr_refix_at": 11,
+    "method_refix_at": 6,
+    "schema_version": 16,
+    "on_screen_text": 3,
+    "d6": 5,
+    "refix_at": 5,
+    "refix_sec": 5,
+    "card_lifecycle": 3,
+    "tags": 8,
+    "provenance": 14,
+    "generated_at": 7,
+    "upgraded_from": 5,
+    "canvas_profile": 5,
+    "measured": 5,
+    "canvas_specific": 5,
+    "projection_test": 7,
+    "class_index": 5,
+    "dna_id": 1,
+    "fam_share_note": 1,
+    "not_available_fields": 1,
+    "not_available_reason": 1,
+    "aigc_note": 1,
+    "0": 1,
+    "_meta": 1,
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "5": 1,
+    "3": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "11": 1,
+    "12": 1,
+    "10": 1,
+    "13": 1,
+    "14": 1,
+    "16": 1,
+    "15": 1,
+    "17": 1,
+    "18": 1,
+    "20": 1,
+    "21": 1,
+    "19": 1,
+    "22": 1,
+    "24": 1,
+    "23": 1,
+    "25": 1,
+    "26": 1,
+    "28": 1,
+    "27": 1,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "33": 1,
+    "32": 1,
+    "34": 1,
+    "35": 1,
+    "36": 1,
+    "37": 1,
+    "39": 1,
+    "38": 1,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "43": 1,
+    "44": 1,
+    "45": 1,
+    "46": 1,
+    "48": 1,
+    "47": 1,
+    "50": 1,
+    "49": 1,
+    "52": 1,
+    "51": 1,
+    "53": 1,
+    "54": 1,
+    "56": 1,
+    "55": 1,
+    "57": 1,
+    "59": 1,
+    "58": 1,
+    "60": 1,
+    "moves_derived": 2,
+    "source_dna": 2,
+    "source_canvas": 2,
+    "class_legend": 2,
+    "projection_rules": 2,
+    "metrics": 2,
+    "_void_20261119": 1,
+    "d6_reverse_validation": 1
+  },
+  "subfields": {
+    "semantic": {
+      "arc_guess": 70,
+      "look_guess": 71,
+      "moves_detected": 71,
+      "hook_type": 71,
+      "cta_type": 71,
+      "card_style": 71,
+      "typography": 71,
+      "color_palette": 70,
+      "emotion": 70,
+      "rhythm_feel": 70,
+      "strengths": 70,
+      "weaknesses": 70,
+      "aesthetic_kernel": 58,
+      "layout_types": 58,
+      "hud_elements": 58,
+      "reusable_recipes": 58,
+      "new_move_candidates": 70,
+      "arc": 11,
+      "arc_reason": 13,
+      "look_id": 13,
+      "hook_desc": 13,
+      "cta_detail": 1,
+      "layout": 13,
+      "new_look_candidate": 14,
+      "_model": 12,
+      "hook": 10,
+      "cta": 10,
+      "look": 8,
+      "palette": 8,
+      "moves": 2,
+      "new_move_candidate": 2,
+      "new_move_desc": 2,
+      "new_look_desc": 2,
+      "arc_kind": 1
+    },
+    "visual": {
+      "key_frames": 90,
+      "avg_white_pct": 32,
+      "text_heavy": 32,
+      "subtitle_hint": 32,
+      "note": 6,
+      "look": 3,
+      "look_detail": 3,
+      "insert": 3,
+      "subtitle_px": 3,
+      "subtitle_height_pct": 3,
+      "subtitle_bottom_pct": 1,
+      "subtitle_pos": 3,
+      "subtitle_color": 3,
+      "subtitle_bg": 2,
+      "subtitle_note": 2,
+      "title_card_px": 1,
+      "title_card_height_pct": 1,
+      "title_card_note": 1,
+      "avatar_px": 1,
+      "avatar_pct": 1,
+      "avatar_note": 1,
+      "subtitle_left_pct": 1,
+      "subtitle_top_pct": 1,
+      "highlight": 1,
+      "accent_red": 1,
+      "subtitle_style": 1,
+      "emotion_num_px": 1,
+      "footnote_px": 1,
+      "footnote_height_pct": 1,
+      "footnote_bottom_pct": 1,
+      "footnote_style": 1,
+      "big_text_px": 1,
+      "big_text_height_pct": 1,
+      "endcard_px": 1,
+      "endcard_pos": 1
+    },
+    "audio": {
+      "bpm": 94,
+      "beats": 84,
+      "rms_mean": 91,
+      "rms_max": 91,
+      "energy_peaks": 84,
+      "integrated_lufs": 89,
+      "true_peak_db": 89,
+      "silence_segments": 92,
+      "speech_ratio": 94,
+      "beat_count": 30,
+      "lra": 35,
+      "note": 7,
+      "insert_shots": 18,
+      "voice_coverage": 1,
+      "chars_per_sec": 1,
+      "rms_std": 3,
+      "spectral_centroid_hz": 3,
+      "spectral_flatness": 3,
+      "silence_total_sec": 3,
+      "lufs": 2,
+      "true_peak": 1,
+      "speech_status": 2,
+      "asr_engine": 2,
+      "transcript": 2,
+      "silencedetect_hits": 1,
+      "mean_volume_db": 1,
+      "max_volume_db": 1,
+      "band_lt200hz_db": 1,
+      "band_300_3000hz_db": 1,
+      "rms_1s_std_db": 1,
+      "zero_narration_evidence": 1,
+      "audio_note": 2
+    },
+    "scenes": {
+      "scene_count": 91,
+      "avg_shot_sec": 91,
+      "cuts": 91,
+      "scenes": 87,
+      "cut_density_per10s": 90,
+      "shot_len_dist": 58,
+      "cuts_total": 56,
+      "scenes_total": 56,
+      "truncated": 56,
+      "_fixed": 2,
+      "detector_warning": 14,
+      "min_shot_sec": 33,
+      "max_shot_sec": 33,
+      "note": 4,
+      "cut_threshold": 3,
+      "black_tail": 1,
+      "scene_note": 1
+    },
+    "production": {
+      "static_pct": 58,
+      "adjacent_mae": 58,
+      "hf_time_ratio": 1,
+      "production_method": 103,
+      "method_evidence": 46,
+      "motion_intensity": 58,
+      "cost_tier": 58,
+      "production_hint": 58,
+      "segments_sampled": 58,
+      "shots": 57,
+      "segments": 57,
+      "overall_method": 57,
+      "method_counts": 57,
+      "mixed": 57,
+      "mix_note": 57,
+      "sub_type_version": 45,
+      "sub_type_counts": 45,
+      "live_action_split": 45,
+      "probes": 57,
+      "texture_veto": 14,
+      "visualGrid": 13,
+      "method_source": 45,
+      "method_confidence": 45,
+      "method_note": 45,
+      "method_skipped": 1,
+      "method_changed_by": 1,
+      "method_changed_at": 1,
+      "method_prev": 1,
+      "shot_kind_mix": 2,
+      "shot_kind_mix_note": 2,
+      "shot_kind_mix_breakdown": 2,
+      "card_specs": 2,
+      "transitions_measured": 2,
+      "sfx_measured": 2,
+      "color_measured": 2,
+      "vlmCost": 2,
+      "vlm_kind_dist": 1,
+      "vlm_crosscheck": 1,
+      "kind_segments": 1
+    },
+    "text": {
+      "transcript": 86,
+      "words": 84,
+      "sentences": 103,
+      "chars_per_sec": 87,
+      "voice_ratio": 11,
+      "has_audio": 11,
+      "voice_ratio_algo": 11,
+      "asr_status": 13,
+      "asr_bare_chars": 12,
+      "asr_reason": 12,
+      "asr_audio_sec": 12,
+      "subtitle_ocr": 11,
+      "subtitle_ocr_added_at": 11,
+      "char_count": 33,
+      "status": 43,
+      "engine": 27,
+      "sentence_count": 6,
+      "note": 15,
+      "n_sentences": 1,
+      "total_chars": 1,
+      "sentences_note": 1,
+      "language": 8,
+      "asr_note": 8,
+      "segments": 5
+    },
+    "分镜层": {
+      "动效参数": 33
+    },
+    "layers": {
+      "L1_whole": 50,
+      "L2_elements": 50,
+      "L3_structure": 50,
+      "L4_material": 50,
+      "projection_test": 2
+    }
+  },
+  "files": [
+    {
+      "name": "dna_08c09bb5df.json",
+      "bytes": 21673,
+      "sha256": "b426d50933f5ac3252467c585cb6d9f2478142dd858978130dd30d8f8a18559b",
+      "duration_sec": 23.03,
+      "id": "08c09bb5df"
+    },
+    {
+      "name": "dna_19c0891048.json",
+      "bytes": 24054,
+      "sha256": "932cd9dadeca694bc05ff9d73e4b2cd159a34882d54909ae546fda1f879d25f0",
+      "duration_sec": 10.35,
+      "id": "19c0891048"
+    },
+    {
+      "name": "dna_1e67ced6b3.json",
+      "bytes": 27262,
+      "sha256": "e3bf42da6b556a549c551ebd8a6320b653d1f7af88d1b2bd63f75741ef9d9a9e",
+      "duration_sec": 206.08,
+      "id": "1e67ced6b3"
+    },
+    {
+      "name": "dna_30e07a8f24.json",
+      "bytes": 34259,
+      "sha256": "5f3ece856aa033a0eb9124add51d58e9d4989b79abe904be6cdec63ea695d2ac",
+      "duration_sec": 334.03,
+      "id": "30e07a8f24"
+    },
+    {
+      "name": "dna_32b84e08bb.json",
+      "bytes": 51915,
+      "sha256": "50f1616404b1a6b85c5d797900fbb3fbf14224c556891156492b90fb984b9c99",
+      "duration_sec": 26.6,
+      "id": "32b84e08bb"
+    },
+    {
+      "name": "dna_365925c006.json",
+      "bytes": 75753,
+      "sha256": "a9237fa68db2be27b2509ef184eee8e9dee1bfe1aa9d7aec5ea9c283cd19abaa",
+      "duration_sec": 502.71,
+      "id": "365925c006"
+    },
+    {
+      "name": "dna_50c0f5cc2a.json",
+      "bytes": 23248,
+      "sha256": "46fb37616e8d8fa09f395a60a67b90a26c612f37095c2a1928588b3143071f0c",
+      "duration_sec": 104.7,
+      "id": "50c0f5cc2a"
+    },
+    {
+      "name": "dna_53a0560923.json",
+      "bytes": 36035,
+      "sha256": "6fc6e1dca07b18a3f8d89c278e2cff78989704afd7738eabfca4f9aa8e7b7f9f",
+      "duration_sec": 166.03,
+      "id": "53a0560923"
+    },
+    {
+      "name": "dna_635dca3ba8.json",
+      "bytes": 37889,
+      "sha256": "a4d98f2385e13907445a324a7668a076d65bd6e5cfd5a749b8d2653a01c41d8a",
+      "duration_sec": 158.03,
+      "id": "635dca3ba8"
+    },
+    {
+      "name": "dna_6dab2eeee4.json",
+      "bytes": 54218,
+      "sha256": "d789ba28baa11aea21ba6027bc826599b62ddaa2534fbedf0591f1700b5e61ce",
+      "duration_sec": 38.94,
+      "id": "6dab2eeee4"
+    },
+    {
+      "name": "dna_74e97e9af0.json",
+      "bytes": 34065,
+      "sha256": "d2144cd19c8caec22430bff2179a1b78b9cf3a5fbc0923f42a92b438555111d4",
+      "duration_sec": 300.01,
+      "id": "74e97e9af0"
+    },
+    {
+      "name": "dna_7900d20ffc.json",
+      "bytes": 16232,
+      "sha256": "013b972ba6b4e392b50c4384a0a77e12d472db42c80e24ccd158cf21a8b007da",
+      "duration_sec": 10.27,
+      "id": "7900d20ffc"
+    },
+    {
+      "name": "dna_7e2e3607ae.json",
+      "bytes": 14719,
+      "sha256": "94354133c70451fc12f1c8a84c3b281e74524a6f3ab47b791bc370828dee4cc9",
+      "duration_sec": 34.57,
+      "id": "7e2e3607ae"
+    },
+    {
+      "name": "dna_884c7c5156.json",
+      "bytes": 25646,
+      "sha256": "75bc7d292a51b3628790c2616aa5c1546409a960a853a68fbc744daab0b158e1",
+      "duration_sec": 90.0,
+      "id": "884c7c5156"
+    },
+    {
+      "name": "dna_8c029ffddf.json",
+      "bytes": 28807,
+      "sha256": "add4ded2f6ac0699d00786a3fc611cbef4d44a67b1c778d134ca22f9247d2f64",
+      "duration_sec": 300.03,
+      "id": "8c029ffddf"
+    },
+    {
+      "name": "dna_91f9c6ae9e.json",
+      "bytes": 28418,
+      "sha256": "c5f352eaba6f0c668dea5f0cf0902470d324a18fbe2a419eefe45e1c91bf8e2d",
+      "duration_sec": 120.0,
+      "id": "91f9c6ae9e"
+    },
+    {
+      "name": "dna_93c7db0f48.json",
+      "bytes": 45441,
+      "sha256": "17fcd5750ab8166c662f6149c1e6dcacc0b39639f7daa68541075a587e85945d",
+      "duration_sec": 132.78,
+      "id": "93c7db0f48"
+    },
+    {
+      "name": "dna_9498bc9187.json",
+      "bytes": 24587,
+      "sha256": "ca0db442eafa40665e1c98d50eed04aede8ea17232d299c5407552baff48287e",
+      "duration_sec": 158.03,
+      "id": "9498bc9187"
+    },
+    {
+      "name": "dna_94da1d036f.json",
+      "bytes": 36933,
+      "sha256": "f6cd36208fda67500d246bc6a6687ed0d94b9d44e5e8a8a0ac10b2a66e3b5ebc",
+      "duration_sec": 15.55,
+      "id": "94da1d036f"
+    },
+    {
+      "name": "dna_9f11b75a8a.json",
+      "bytes": 34198,
+      "sha256": "c6e3541960cc4cdb3e88e18969aad6f8cff2a07504c74d277659787df080f895",
+      "duration_sec": 15.63,
+      "id": "9f11b75a8a"
+    },
+    {
+      "name": "dna_a154cbd7eb.json",
+      "bytes": 16995,
+      "sha256": "4f0e6af34f4ccd2400f24b889760948bdd31d25074a7682fa4db237fd6d07bc5",
+      "duration_sec": 21.97,
+      "id": "a154cbd7eb"
+    },
+    {
+      "name": "dna_a25bcb2c1b.json",
+      "bytes": 16279,
+      "sha256": "856dceabfe9acd8fd25916b209aec89d8a89ad3f5b0e42838510830d3f8c46ab",
+      "duration_sec": 13.97,
+      "id": "a25bcb2c1b"
+    },
+    {
+      "name": "dna_aba3a5aa1b.json",
+      "bytes": 10663,
+      "sha256": "b089075835020a20484a5f1b0d5252bde02a7e4f0025d2c160bef94bc99870fc",
+      "duration_sec": 15.47,
+      "id": "aba3a5aa1b"
+    },
+    {
+      "name": "dna_adu_aiclip11.v1.json",
+      "bytes": 30470,
+      "sha256": "113703eb5483c338ea0a9784bb503fb2ea68ea65ed9a156744de594878409cda",
+      "duration_sec": null,
+      "id": "dna_adu_aiclip11"
+    },
+    {
+      "name": "dna_adu_reel12.v1.json",
+      "bytes": 26724,
+      "sha256": "a6be88fd195c6879f303e800d68f65a0c8ac936f1577051711c0e305e20b9085",
+      "duration_sec": null,
+      "id": "dna_adu_reel12"
+    },
+    {
+      "name": "dna_aicaishuo_ai20.v1.json",
+      "bytes": 24930,
+      "sha256": "05af006bbb631c0d386486d63cf9b79e1cd9197b723317e830d27d0e7c3df7a9",
+      "duration_sec": null,
+      "id": "dna_aicaishuo_ai20"
+    },
+    {
+      "name": "dna_aili_caijing_1113_7f376681f8.json",
+      "bytes": 42848,
+      "sha256": "c7eb2e97938834aaceec3422f6bfb2134d918c86c9b0b8cd10164190cc2350cf",
+      "duration_sec": 88.17,
+      "id": "7f376681f8"
+    },
+    {
+      "name": "dna_ami_ai_video.v1.json",
+      "bytes": 77815,
+      "sha256": "9c4df758cad7257a0094a8c85af6241430fd81a58ed677b4769734d864cda081",
+      "duration_sec": null,
+      "id": "ami_ai_video_4reasons"
+    },
+    {
+      "name": "dna_asanxuejie_donghuaip_39.v1.json",
+      "bytes": 33133,
+      "sha256": "58da3092cb15e61ab35f9e79529ff5a166dcd1f6d31470f490a902d24f472d2f",
+      "duration_sec": null,
+      "id": "dna_asanxuejie_donghuaip_39"
+    },
+    {
+      "name": "dna_asanxuejie_shuziren31.v1.json",
+      "bytes": 31498,
+      "sha256": "a5176086c4e24ec47fc9d282b47b0a5bcf0d0fa0cdf5e871bcf242637d63da88",
+      "duration_sec": null,
+      "id": "dna_asanxuejie_shuziren31"
+    },
+    {
+      "name": "dna_ashen_film_zhongshi_mix_292939ecf2.json",
+      "bytes": 51865,
+      "sha256": "73a0c9e054bdec85a94c913ea9380882f643d7ebe4c41e822be20441bd0c6e8b",
+      "duration_sec": 25.6,
+      "id": "292939ecf2"
+    },
+    {
+      "name": "dna_b7a9d2e6e6.json",
+      "bytes": 13957,
+      "sha256": "5e80e248eb13dfcf6147b6a93dc51fc1d634bff53d9edec17e9db1f320b04c07",
+      "duration_sec": 18.39,
+      "id": "b7a9d2e6e6"
+    },
+    {
+      "name": "dna_b8dc299472.json",
+      "bytes": 19178,
+      "sha256": "f03bd229e07a864f44c766ea20930561df62d8dd083e732dd2c7610ac21cde80",
+      "duration_sec": 20.16,
+      "id": "b8dc299472"
+    },
+    {
+      "name": "dna_bec7065b01.json",
+      "bytes": 47953,
+      "sha256": "08ec423cefdfe47fb44399ca4a3fa1438f91bbf1d50c43b5e4234352c4fc0bce",
+      "duration_sec": 110.48,
+      "id": "bec7065b01"
+    },
+    {
+      "name": "dna_c41ffe76f5.json",
+      "bytes": 23713,
+      "sha256": "02083b0830af944b4fb9221d003a414694402fb605b1f60f4fa3a86e50b2413d",
+      "duration_sec": 10.77,
+      "id": "c41ffe76f5"
+    },
+    {
+      "name": "dna_c808ae17a9.json",
+      "bytes": 34495,
+      "sha256": "7c5d4c6626d2ae8f7b88d3dd6d2c07dfdf1ed7782d4341d0b796a319150a5ecb",
+      "duration_sec": 182.21,
+      "id": "c808ae17a9"
+    },
+    {
+      "name": "dna_cdwl_chengdu.v1.json",
+      "bytes": 21953,
+      "sha256": "d8bd2d79eafb280c2cb2dc3382ba41c73252b65f415ef2e96b38431c838098fe",
+      "duration_sec": null,
+      "id": "cdwl_chengdu_citywalk"
+    },
+    {
+      "name": "dna_choudan_hair_printer_21f766ff54.json",
+      "bytes": 89078,
+      "sha256": "8c14a818e850b8bbde05e6144d163851efb9224191db1041edaa6eceefc8a030",
+      "duration_sec": 76.74,
+      "id": "21f766ff54"
+    },
+    {
+      "name": "dna_da882ffe40.json",
+      "bytes": 20298,
+      "sha256": "ff649d9b9619dc4f46a09686229478faf0edddff59d113dfd2283ce6795588f6",
+      "duration_sec": 15.47,
+      "id": "da882ffe40"
+    },
+    {
+      "name": "dna_dianzizhiren_infotheory.v1.json",
+      "bytes": 44215,
+      "sha256": "c2fa32d957b12313ab7b55d558747a597afe66fe1453114da4ee6f8bf3c3f920",
+      "duration_sec": null,
+      "id": "dna_dianzizhiren_infotheory"
+    },
+    {
+      "name": "dna_dianzizhiren_markov.v1.json",
+      "bytes": 34650,
+      "sha256": "877057768c75ed5a2a71bc989e6702aa6c41bad4c865bec80765128e0023a989",
+      "duration_sec": null,
+      "id": "dna_dianzizhiren_markov"
+    },
+    {
+      "name": "dna_dianzizhiren_selfref.v1.json",
+      "bytes": 45528,
+      "sha256": "b4c4f6084a323ab1dd33ca3c7473585bf76438d60ce1d630d747d9b50202ad1a",
+      "duration_sec": null,
+      "id": "dna_dianzizhiren_selfref"
+    },
+    {
+      "name": "dna_dianzizhiren_vibe_award_40859fe118.json",
+      "bytes": 18983,
+      "sha256": "fefedf627b1520e0494f2cbc5ffc9959c6b2f8d54134c49d4122b7d28a9dc8cb",
+      "duration_sec": 90.0,
+      "id": "40859fe118"
+    },
+    {
+      "name": "dna_dls_istanbul.v1.json",
+      "bytes": 109096,
+      "sha256": "0e4b4a29f2654b6d4a17395b9de55884d1cbf0479b3377eff0d787f1d924283b",
+      "duration_sec": null,
+      "id": "b802ac8000"
+    },
+    {
+      "name": "dna_doudou_wenwan_67.v1.json",
+      "bytes": 49486,
+      "sha256": "153eb97785044d4352bc05e88b63cd5ffc2f990b94a7beac19df5c7da69f62ec",
+      "duration_sec": 113.17,
+      "id": "dna_doudou_wenwan_67"
+    },
+    {
+      "name": "dna_e343ce72cf.json",
+      "bytes": 23261,
+      "sha256": "00c63d4f357e940fec84adbb57aae264a8544550def942b5f491de2cbb6cce79",
+      "duration_sec": 44.21,
+      "id": "e343ce72cf"
+    },
+    {
+      "name": "dna_e3ecb81a9c.json",
+      "bytes": 35678,
+      "sha256": "2e33191c7a23e5c76f205e2c02474cc01234e24d0b32a4c01706880775c8dc76",
+      "duration_sec": 210.47,
+      "id": "e3ecb81a9c"
+    },
+    {
+      "name": "dna_e74647efb4.json",
+      "bytes": 11395,
+      "sha256": "adcad4e76c5eab96f1e35ea8e38e871ec4731e394f95cf8d4a349cbfbf1638cb",
+      "duration_sec": 21.6,
+      "id": "e74647efb4"
+    },
+    {
+      "name": "dna_f34348cbdf.json",
+      "bytes": 26366,
+      "sha256": "46d175fe171590f71edc47e2bd7c3e95e5483176d3e960a8d428492f78ab5130",
+      "duration_sec": 120.0,
+      "id": "f34348cbdf"
+    },
+    {
+      "name": "dna_gatto_ningbo_vlog_59.v1.json",
+      "bytes": 51222,
+      "sha256": "aced32435af3545102380b87a1ddde9a237409848b7f30f7a4494670365f3ead",
+      "duration_sec": 118.37,
+      "id": "dna_gatto_ningbo_vlog_59"
+    },
+    {
+      "name": "dna_gaxiaohuaer_caishen_caoyuan_1873e49f21.json",
+      "bytes": 28264,
+      "sha256": "4cc494d322e53a256f712b575a8ddb280c13adf106f057e0997a41196cb1f2d2",
+      "duration_sec": 35.04,
+      "id": "1873e49f21"
+    },
+    {
+      "name": "dna_geomath_hiccup_1a81ee350b.json",
+      "bytes": 39628,
+      "sha256": "8cb823fc067167f80dda3414d7b1fb1e74ca9c105de46e8c831494c87e525ea7",
+      "duration_sec": 102.52,
+      "id": "1a81ee350b"
+    },
+    {
+      "name": "dna_guangjun_saas_talk.v1.json",
+      "bytes": 53980,
+      "sha256": "8ebe0509ef22f5b7a1ea6f38ea80b842e99183e1fb6563da4040b319e9faefd5",
+      "duration_sec": 163.88,
+      "id": "dna_guangjun_saas_talk"
+    },
+    {
+      "name": "dna_guoxu_ip_visual_hook5_2c5d041582.json",
+      "bytes": 37487,
+      "sha256": "98bfed021cfda478941c353e588826096f35cd1eec1e391cbec4c62ce21acfeb",
+      "duration_sec": 57.35,
+      "id": "2c5d041582"
+    },
+    {
+      "name": "dna_haishen_park_play_3f2ca064bb.json",
+      "bytes": 23557,
+      "sha256": "10ba8da4c4919a207c98440df675118a1216634ffb26ba655bbcad57d9a6c684",
+      "duration_sec": 11.27,
+      "id": "3f2ca064bb"
+    },
+    {
+      "name": "dna_heikong_nuli_40c3b0a940.json",
+      "bytes": 24340,
+      "sha256": "c26519e13b6df7b663d0f4db722ea82cd1fa3dce0ca1c930eccdf0d825ae9841",
+      "duration_sec": 206.08,
+      "id": "40c3b0a940"
+    },
+    {
+      "name": "dna_heydong_learning_plateau_65.v1.json",
+      "bytes": 30407,
+      "sha256": "b55361acb1c89c25a14f6c1e8f293db87eb1503ea34b91dbb96aa34af592cdbe",
+      "duration_sec": 206.28,
+      "id": "dna_heydong_learning_plateau_65"
+    },
+    {
+      "name": "dna_hk_montage13.v1.json",
+      "bytes": 24690,
+      "sha256": "5f894baea22327e33eb5d2e9cf3e3e1191cceeb93bfca7c89a60fee870340d79",
+      "duration_sec": null,
+      "id": "dna_hk_montage13"
+    },
+    {
+      "name": "dna_huafei_disney_guide_53.v1.json",
+      "bytes": 30454,
+      "sha256": "aa45eee7c04d40bcc232712f6e6b0b9eea1c9d181520e1075632a7781cd3bbce",
+      "duration_sec": null,
+      "id": "dna_huafei_disney_guide_53"
+    },
+    {
+      "name": "dna_huihui_baobao_wish_70b73f3f52.json",
+      "bytes": 46892,
+      "sha256": "a395fbc4f254337c1e86a219361ff2fa575b04f077a374486cf6931d78b8122b",
+      "duration_sec": 66.7,
+      "id": "70b73f3f52"
+    },
+    {
+      "name": "dna_ice_hk_minecraft_4d48ede1da.json",
+      "bytes": 17980,
+      "sha256": "7201d19e71233f27d1ac979ed90bcc3e8bdab1a72d510b3455a9abfce831c863",
+      "duration_sec": 50.73,
+      "id": "4d48ede1da"
+    },
+    {
+      "name": "dna_iwanau_yuxi_aee37b829b.json",
+      "bytes": 55439,
+      "sha256": "6feb39018ff289c3eb01f270577caca280de2d35d9ee7e54b8860abbcb5ce358",
+      "duration_sec": 182.21,
+      "id": "aee37b829b"
+    },
+    {
+      "name": "dna_jyj_ai_real.json",
+      "bytes": 27491,
+      "sha256": "aaf77f0fa68971775c5cc79d5c8671fc21700cad2ebb91f8ecdb9d8f4c205e5f",
+      "duration_sec": null,
+      "id": "dna_jyj_ai_real"
+    },
+    {
+      "name": "dna_jyj_ai_real.v1.json",
+      "bytes": 48510,
+      "sha256": "0e904f64be8952e33386479a7043e08fc832db81c03c958038891447ffce3c4d",
+      "duration_sec": null,
+      "id": "dna_jyj_ai_real"
+    },
+    {
+      "name": "dna_jyj_hangzhou.v1.json",
+      "bytes": 22424,
+      "sha256": "d9f2ddba892e7a615d6c7dfeb61e784eddcffb8b90e80614d3e5297d0804dd97",
+      "duration_sec": null,
+      "id": "jyj_hangzhou_lyric"
+    },
+    {
+      "name": "dna_kanwairen_xieyayi_63.v1.json",
+      "bytes": 36608,
+      "sha256": "7af5cf89e4c957b72652020a59c788648009a07f9b6e1bec39ae8d73ce361f8a",
+      "duration_sec": null,
+      "id": "dna_kanwairen_xieyayi_63"
+    },
+    {
+      "name": "dna_kekebite_history_stars_66.v1.json",
+      "bytes": 28732,
+      "sha256": "02146856d644342374839900ee8a694f39dc79761bd223ebf479f26aac228de7",
+      "duration_sec": 134.37,
+      "id": "dna_kekebite_history_stars_66"
+    },
+    {
+      "name": "dna_kepu_zaowuzhu_liaojou_875a10bdb9.json",
+      "bytes": 143224,
+      "sha256": "c71c77ca53c31bf41396fed873df197676099645e9696d802cbc21275287e12a",
+      "duration_sec": 323.34,
+      "id": "875a10bdb9"
+    },
+    {
+      "name": "dna_lailongqumai_fenghuo35.v1.json",
+      "bytes": 24685,
+      "sha256": "9f92a0dfc88f96b9468f8839f8e241e261d8277263c667f7a652a9410706d604",
+      "duration_sec": null,
+      "id": "dna_lailongqumai_fenghuo35"
+    },
+    {
+      "name": "dna_laoding_loss18.v1.json",
+      "bytes": 28784,
+      "sha256": "7e85d26f9da610f7380b04b9b6ce3560f7df16fb0408d4794046ab3d0f6f6d14",
+      "duration_sec": null,
+      "id": "dna_laoding_loss18"
+    },
+    {
+      "name": "dna_laofashi_ainianji_56.v1.json",
+      "bytes": 22603,
+      "sha256": "bb8427dff89a4adc916c974263be8a490eba33ba7736cfa1f14425037f63b26f",
+      "duration_sec": null,
+      "id": "dna_laofashi_ainianji_56"
+    },
+    {
+      "name": "dna_liaozhai_guaidan_guibin_4efa3d017a.json",
+      "bytes": 120869,
+      "sha256": "f38a24506907922835248f0a11cf2e9f3ab1ef882181f78dbab4baa2cbd1c652",
+      "duration_sec": 277.8,
+      "id": "4efa3d017a"
+    },
+    {
+      "name": "dna_lili_hongkong_weekend_2b9eb7feb6.json",
+      "bytes": 35370,
+      "sha256": "c3b7b9fa7623757e5526ec06721474285e38c3393041bf07407ce06876800433",
+      "duration_sec": 18.42,
+      "id": "2b9eb7feb6"
+    },
+    {
+      "name": "dna_michael_love_six_69.v1.json",
+      "bytes": 60170,
+      "sha256": "e74e2147030575a907f5faf1112aff46079f8e4e89d84211671eb19a1abd26cd",
+      "duration_sec": null,
+      "id": "dna_michael_love_six_69"
+    },
+    {
+      "name": "dna_muyousan_learn19.v1.json",
+      "bytes": 41091,
+      "sha256": "a8c1d5503c1c89808cfe4ed6692c7e68aa3c5ae3202a06c0bd9653899cb02cc1",
+      "duration_sec": null,
+      "id": "dna_muyousan_learn19"
+    },
+    {
+      "name": "dna_nico_rongcuolv34.v1.json",
+      "bytes": 25012,
+      "sha256": "baec0770d9f497f0d59b4c754f0af0eba108d11e9403907f43b5a10a3a58da35",
+      "duration_sec": null,
+      "id": "dna_nico_rongcuolv34"
+    },
+    {
+      "name": "dna_pr_keying14.v1.json",
+      "bytes": 27320,
+      "sha256": "4696dea76f76af9a3be2cbd1d8bb5002456be94b07dd9087f24c16b77fee3bf2",
+      "duration_sec": null,
+      "id": "dna_pr_keying14"
+    },
+    {
+      "name": "dna_puff_chengdu_shaguo_62.v1.json",
+      "bytes": 35893,
+      "sha256": "c6fda8448602afe406ab0a81119d206453543f8e205c14ffbde566748fa1023f",
+      "duration_sec": 10.83,
+      "id": "dna_puff_chengdu_shaguo_62"
+    },
+    {
+      "name": "dna_qiezi_oioii_batch_38.v1.json",
+      "bytes": 27315,
+      "sha256": "f32e5881cddb8a1d106b73c8e3c8a9df2ececb4f30240c7048f59388625fbe38",
+      "duration_sec": null,
+      "id": "dna_qiezi_oioii_batch_38"
+    },
+    {
+      "name": "dna_qingshu_oppofindn5_40.v1.json",
+      "bytes": 21119,
+      "sha256": "1cbfddbc3a252280375b52239b2c43d5459f107274b3878d28fbb96ad049ebfa",
+      "duration_sec": null,
+      "id": "dna_qingshu_oppofindn5_40"
+    },
+    {
+      "name": "dna_ratio_test60_ae_6c8f01a0c1.json",
+      "bytes": 28685,
+      "sha256": "8bbea19a7e6763c1a03b78f93434a50469a4871f7fcf19a3cc47f02d58535740",
+      "duration_sec": 9.93,
+      "id": "6c8f01a0c1"
+    },
+    {
+      "name": "dna_sgcz_r8.v1.json",
+      "bytes": 86458,
+      "sha256": "041dd098314e2c29a348a31d3bf8ec7c35b584281d5ac54f833fc2b5af77be49",
+      "duration_sec": null,
+      "id": "sgcz_r8_history"
+    },
+    {
+      "name": "dna_sihua_chunzhi_jiangnan_c936818a89.json",
+      "bytes": 17125,
+      "sha256": "129baea30d4cff5a92fcb4bd2b65e0e9386cc9bb6d76c8aadd74665414d650b7",
+      "duration_sec": 18.37,
+      "id": "c936818a89"
+    },
+    {
+      "name": "dna_uiii_shidai_xiangqian_22a928e49b.json",
+      "bytes": 70412,
+      "sha256": "2e3f68f78a83ac596fc4e939b8692336c5b1fcd7ea5e1e606f21b39f414b7ef9",
+      "duration_sec": 104.0,
+      "id": "22a928e49b"
+    },
+    {
+      "name": "dna_vikki_express16.v1.json",
+      "bytes": 32398,
+      "sha256": "2dfb8084fb44e6f544614be08ae2c48532e1ce3e43d8dc24f77bfa34b3a92063",
+      "duration_sec": null,
+      "id": "dna_vikki_express16"
+    },
+    {
+      "name": "dna_vikki_subtitle15.v1.json",
+      "bytes": 34878,
+      "sha256": "7141b5dc582af6f049771ab0019768334f79af33e39c6048a06fc164b4306ff5",
+      "duration_sec": null,
+      "id": "dna_vikki_subtitle15"
+    },
+    {
+      "name": "dna_wenyifei_qirui_c68fab8b25.json",
+      "bytes": 171405,
+      "sha256": "9ecbed4e4038c47c7258487a1fd04d9697592461366fad8745ecd312cc983cb9",
+      "duration_sec": 249.57,
+      "id": "c68fab8b25"
+    },
+    {
+      "name": "dna_xhs_hook_physio_contrast_b326aaf23c.json",
+      "bytes": 35353,
+      "sha256": "14bee7c2ce3efe26635f0ffd5118590b349d946b082528d79aa6748a8b11767d",
+      "duration_sec": 26.4,
+      "id": "b326aaf23c"
+    },
+    {
+      "name": "dna_xiaofu_cunfu_shop_61.v1.json",
+      "bytes": 22922,
+      "sha256": "86adf2eb92e1bd4d46feb599ee69a4c4d0381512d7114c1a6076f134816d1884",
+      "duration_sec": 11.5,
+      "id": "dna_xiaofu_cunfu_shop_61"
+    },
+    {
+      "name": "dna_xiaolin_caifu_ziyou_118.json",
+      "bytes": 112081,
+      "sha256": "a966cf5c7fa254fd2368c7aae4d20cfdc06896d8765a0e008a97b5c89016c95c",
+      "duration_sec": 720.28,
+      "id": "ceed53031d"
+    },
+    {
+      "name": "dna_xiaolin_caifu_ziyou_118_vlm.json",
+      "bytes": 180574,
+      "sha256": "88edee64ce0d0d10b764c641395b69ff4fab0724e2cae59c1ab4174bcc3e30c2",
+      "duration_sec": 720.28,
+      "id": "ceed53031d"
+    },
+    {
+      "name": "dna_xiaolin_caifu_ziyou_118_vlm.json.ckpt.json",
+      "bytes": 19823,
+      "sha256": "ad5f3790c10022f2fe9f0fb0000aa78c45c78f6f0cd8506baedb572fa7a6b2c5",
+      "duration_sec": null,
+      "id": null
+    },
+    {
+      "name": "dna_xiaozhen_traveler_uk_beijing_64.v1.json",
+      "bytes": 121039,
+      "sha256": "4e63c2a1090824139246d8ee0251ccd419d85d1a4078656d84cd2cc791fe67b1",
+      "duration_sec": 695.23,
+      "id": "dna_xiaozhen_traveler_uk_beijing_64"
+    },
+    {
+      "name": "dna_xigongzi_pvideo.json",
+      "bytes": 27111,
+      "sha256": "087be04e477398ae3024abbd7766371d943018fbf9963bffe8f01f7823aaa411",
+      "duration_sec": null,
+      "id": "dna_xigongzi_pvideo"
+    },
+    {
+      "name": "dna_xigongzi_pvideo.v1.json",
+      "bytes": 50716,
+      "sha256": "2f5fdac331e37b40ec0ec7d26b384de3129223a3e6a8166cab23e0970cfd6847",
+      "duration_sec": null,
+      "id": "dna_xigongzi_pvideo"
+    },
+    {
+      "name": "dna_xizang_tourism_55.v1.json",
+      "bytes": 15480,
+      "sha256": "8edcf3e83773548f4f073593d5cc4dcafc39623d6574d50c1f4cec2f6599e322",
+      "duration_sec": null,
+      "id": "dna_xizang_tourism_55"
+    },
+    {
+      "name": "dna_xwl_brain3.json",
+      "bytes": 48869,
+      "sha256": "4c7c039f4ab89abfa3d4a1cd80f697b8f284d9c57cdde63ca86a39d78d6efb63",
+      "duration_sec": null,
+      "id": "566e6d8d3b"
+    },
+    {
+      "name": "dna_xwl_brain3.v1.json",
+      "bytes": 117691,
+      "sha256": "842a1501ac275cc81b1f5fa4c7bbc227af3b256f565264110f72bac214522c0b",
+      "duration_sec": 491.5,
+      "id": "566e6d8d3b"
+    },
+    {
+      "name": "dna_xwl_brain3_norm.json",
+      "bytes": 9041,
+      "sha256": "bef0b34fc9c15b1b75883ab53dc2a73d9f58475714a3b5b0fc30bd1721d4a4bb",
+      "duration_sec": null,
+      "id": "566e6d8d3b_norm"
+    },
+    {
+      "name": "dna_xwl_econ12.json",
+      "bytes": 16362,
+      "sha256": "3044ff760d1fe935ea655c503d24fb1867ef44c05060de7d83b8fa91bc55fe38",
+      "duration_sec": null,
+      "id": "dna_xwl_econ12"
+    },
+    {
+      "name": "dna_xwl_econ12.v1.json",
+      "bytes": 16900,
+      "sha256": "b703e86fc2cd5b8bd4afb0b389cc3ee426df50bf8adda8147f66ef1f6dcebe8a",
+      "duration_sec": null,
+      "id": "dna_xwl_econ12"
+    },
+    {
+      "name": "dna_xwl_econ12_norm.json",
+      "bytes": 9335,
+      "sha256": "b8de5830e24449b3682cc0ed9836302dbac3ad66b6b74a5f6518b2882ee7a06f",
+      "duration_sec": null,
+      "id": "dna_xwl_econ12_norm"
+    },
+    {
+      "name": "dna_xwl_jie_ar.json",
+      "bytes": 13354,
+      "sha256": "392ee2ebdd5184fb553fc4a6f766c715bb2789c38a00f46f238fc7f1f3287bd7",
+      "duration_sec": null,
+      "id": "xwl_jie_ar"
+    },
+    {
+      "name": "dna_xwl_jie_ar.v1.json",
+      "bytes": 21768,
+      "sha256": "e295986881fc2e95ad8e21836d43f516ebeb9ebfbd04ac90fc7fc10c2b3f4738",
+      "duration_sec": 52.08,
+      "id": "xwl_jie_ar"
+    },
+    {
+      "name": "dna_yangyi_guiren_46.v1.json",
+      "bytes": 53394,
+      "sha256": "5f978c2556d53d2cea4ad505fd6646306e1aeb3f1ba2d3073cca744f4829cc4c",
+      "duration_sec": null,
+      "id": "dna_yangyi_guiren_46"
+    },
+    {
+      "name": "dna_yeshengfu_istj_bb6f33c039.json",
+      "bytes": 97730,
+      "sha256": "71947cd8c3777bdcbb8682b950e516e40cb530aeaec0c588e3b47bb749f27cd6",
+      "duration_sec": 137.46,
+      "id": "bb6f33c039"
+    },
+    {
+      "name": "dna_yiming_caijing_university_48833c571e.json",
+      "bytes": 230134,
+      "sha256": "8b29071b1bac43ecec1ea6c9b09e1c99bb15a2d9cb540239332b8443cdd5ff26",
+      "duration_sec": 377.81,
+      "id": "48833c571e"
+    },
+    {
+      "name": "dna_yumou_nanjing_chihuo_60.v1.json",
+      "bytes": 31250,
+      "sha256": "8f2534f20919290d7865c54b58ca668eff88662ca515c27d7537be81aa96a8e5",
+      "duration_sec": 132.8,
+      "id": "dna_yumou_nanjing_chihuo_60"
+    },
+    {
+      "name": "dna_yuzhou_changshu_nobel_d4f100d4fc.json",
+      "bytes": 56034,
+      "sha256": "5e9a027792a9e14497ca98fae8e73f30a6225e653549d72e434078d2cf8a564a",
+      "duration_sec": 210.47,
+      "id": "d4f100d4fc"
+    },
+    {
+      "name": "dna_zhangzhou_zaocan_58.v1.json",
+      "bytes": 60944,
+      "sha256": "8aaa0a9fa540a1f6af4390cc7244af82a03298ef3775aee356a37e0b5e41d39d",
+      "duration_sec": 64.28,
+      "id": "dna_zhangzhou_zaocan_58"
+    },
+    {
+      "name": "dna_zhouyi_sucai_sites_68.v1.json",
+      "bytes": 21975,
+      "sha256": "7359d986e3af864029c9b518b32ebf8ebba7fc450e780308bf6577e1d352dbad",
+      "duration_sec": null,
+      "id": "dna_zhouyi_sucai_sites_68"
+    }
+  ]
+}
