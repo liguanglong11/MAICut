@@ -1,23 +1,15 @@
 {
   "schema_version": 1,
-  "round": "MAICut-20261221-17",
-  "slug": "MAICut-20261221-17",
-  "generated_at": "2026-12-21T11:57:56.317Z",
-  "commit": "6c674fd4c378ff980a0176b50432d8e4cf1889b6",
-  "base": "861c4d7dbc3f2e01515fc376e9d3d370d46e918d",
+  "round": "MAICut-20261221-18",
+  "slug": "MAICut-20261221-18",
+  "generated_at": "2026-12-21T13:04:19.630Z",
+  "commit": "9de105435fa1b11af443f38c519ffe4022ae4177",
+  "base": "fd8c065b24ad53a917be5f30bca3b4ddaf6f8014",
   "repo": "liguanglong11/MAICut",
-  "page_path": "handoff/rounds/MAICut-20261221-17/handoff.md",
-  "manifest_path": "handoff/rounds/MAICut-20261221-17/manifest.json",
-  "request_path": "handoff/rounds/MAICut-20261221-17/review-request.txt",
-  "message": "请读 MAICut 的交接页并独立审查（MAICut-20261221-17）：\nhttps://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md\n\n本轮固定 commit：6c674fd4c378ff980a0176b50432d8e4cf1889b6\n",
+  "page_path": "handoff/rounds/MAICut-20261221-18/handoff.md",
+  "manifest_path": "handoff/rounds/MAICut-20261221-18/manifest.json",
+  "request_path": "handoff/rounds/MAICut-20261221-18/review-request.txt",
+  "message": "请读 MAICut 的交接页并独立审查（MAICut-20261221-18）：\nhttps://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md\n\n本轮固定 commit：9de105435fa1b11af443f38c519ffe4022ae4177\n",
   "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-17/handoff.md",
-  "publication": {
-    "branch": "handoff",
-    "commit": "b3c967f6fa4c438d2c97dd28c22fb4f930bc612d",
-    "published_at": "2026-12-21T11:57:58.407Z",
-    "verified": true,
-    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
-    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-17/handoff.md"
-  }
+  "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-18/handoff.md"
 }

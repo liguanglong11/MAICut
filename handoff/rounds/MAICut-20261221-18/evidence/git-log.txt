@@ -1,0 +1,1 @@
+9de1054 experiment(e13): document structure schema, silent ingest fallback, scene embedding probe
