@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-14",
+  "project_id": "maicut",
+  "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+  "base_commit": "9bc556b40a513fdaaaac428b8b7d3d1b5fabd295",
+  "generated_at": "2026-12-21T05:31:21.909Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff 9bc556b40a513fdaaaac428b8b7d3d1b5fabd295..c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "file": "handoff/rounds/MAICut-20261221-14/evidence/diff.patch",
+      "bytes": 64652,
+      "lines": 1514,
+      "sha256": "4b406cc084e301f973785084f5805de048ac4ce979142bc6393e217bf00a9240"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261221-14/evidence/git-log.txt",
+      "bytes": 105,
+      "lines": 1,
+      "sha256": "0168ecb84fd7aac9b82a79d75517d626823510938ba7446202d16481986ddbe6"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 8449,
+      "lines": 73,
+      "sha256": "696043aaa5ae4218e707ab98f4e41c968326b6140d6432161f050ef2b8cc3e3e"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/README.md",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/README.md",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 1243,
+      "lines": 17,
+      "sha256": "a635c8683880d89eb135a1262f25ce775f874f732864466248bb10c2ce7bf308"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/__pycache__/e9_benchmark.cpython-312.pyc",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/__pycache__/e9_benchmark.cpython-312.pyc",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 12722,
+      "lines": 43,
+      "sha256": "c00d95f705c91edd8e0bc86952a375da4919a1ab6e30b0fbcaac17035ac8cf20"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/e9_benchmark.py",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/e9_benchmark.py",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 7122,
+      "lines": 73,
+      "sha256": "57e718e78f87b53e90b8f719d7a0c850b9fb53c835ff0e0fcde223388c849896"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC.jpg",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC.jpg",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 250609,
+      "lines": 724,
+      "sha256": "8ba0f83807ffb077662879e539f36786920cad59ad81baaa8b07ce3d930f7fc4"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC_mapping.json",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC_mapping.json",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 133,
+      "lines": 8,
+      "sha256": "422523f5bf75a5cb7681759eccdf62601085abfa8300310fb8dd7a5053564cde"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 26443,
+      "lines": 926,
+      "sha256": "abae2c7a7bc3c9384f2ce86cc9015183789c26e68bc1bb7fa1b1ba598b326432"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_external_vision_review.json",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_external_vision_review.json",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 874,
+      "lines": 21,
+      "sha256": "3c78d817925cfc382d374a91a63cdbee334adea89b61e2c330aa370f60487982"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 2020,
+      "lines": 105,
+      "sha256": "23967a9498e027ee3eff1e8166fd27bd57d2febb580ccf6c24d920ea421ccd48"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/e9_benchmark.log",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/e9_benchmark.log",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 564,
+      "lines": 27,
+      "sha256": "02517bd69f2b6760501638f7d507217f67e375a29eaa0f3187adfe5818203559"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/qa_summary.json",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/qa_summary.json",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 3500,
+      "lines": 128,
+      "sha256": "176615a14f25fdfb1be17102c5966d351e15beb5e949bcbfb8b9f1330249f420"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/research/E09_SUP_MATERIAL_REQUEST.md",
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/research/E09_SUP_MATERIAL_REQUEST.md",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 1520,
+      "lines": 17,
+      "sha256": "c01c3ece83054cb061bb9b951d6e2ad327981357f110b7793f520e85ad3177de"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+      "bytes": 6735,
+      "lines": 93,
+      "sha256": "5c366411f27462904644dba1a689c17be71153020105b5fb38eb39a44e3c440b"
+    }
+  ]
+}

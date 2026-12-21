@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-14",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-21T05:31:21.909Z",
+  "task": {
+    "task_id": "EXPERIMENT-09-CONTENT-INTELLIGENCE-BENCHMARK",
+    "title": "E09以多视频基准/独立评价/真实业务前置调研，验证MAICut是否真正具备可靠视频理解、内容判断与持续改进能力；不制造成功结论。",
+    "text_path": "state/tasks/MAICut-20261221-14.md",
+    "text_sha256": "fa657310700b8c0917e5553b0c84400825a6f91dedd32b89e36067d511d226d0"
+  },
+  "commit": "c52b9aa97cbe3597a12ab99db3acaf7f94d933e6",
+  "base_commit": "9bc556b40a513fdaaaac428b8b7d3d1b5fabd295",
+  "branch": "experiment-09-content-intelligence-benchmark-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md",
+      "status": "added",
+      "lines": 73,
+      "bytes": 8449,
+      "sha256": "696043aaa5ae4218e707ab98f4e41c968326b6140d6432161f050ef2b8cc3e3e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/README.md",
+      "status": "added",
+      "lines": 17,
+      "bytes": 1243,
+      "sha256": "a635c8683880d89eb135a1262f25ce775f874f732864466248bb10c2ce7bf308"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/__pycache__/e9_benchmark.cpython-312.pyc",
+      "status": "added",
+      "lines": 43,
+      "bytes": 12722,
+      "sha256": "c00d95f705c91edd8e0bc86952a375da4919a1ab6e30b0fbcaac17035ac8cf20"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/e9_benchmark.py",
+      "status": "added",
+      "lines": 73,
+      "bytes": 7122,
+      "sha256": "57e718e78f87b53e90b8f719d7a0c850b9fb53c835ff0e0fcde223388c849896"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC.jpg",
+      "status": "added",
+      "lines": 724,
+      "bytes": 250609,
+      "sha256": "8ba0f83807ffb077662879e539f36786920cad59ad81baaa8b07ce3d930f7fc4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC_mapping.json",
+      "status": "added",
+      "lines": 8,
+      "bytes": 133,
+      "sha256": "422523f5bf75a5cb7681759eccdf62601085abfa8300310fb8dd7a5053564cde"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json",
+      "status": "added",
+      "lines": 926,
+      "bytes": 26443,
+      "sha256": "abae2c7a7bc3c9384f2ce86cc9015183789c26e68bc1bb7fa1b1ba598b326432"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_external_vision_review.json",
+      "status": "added",
+      "lines": 21,
+      "bytes": 874,
+      "sha256": "3c78d817925cfc382d374a91a63cdbee334adea89b61e2c330aa370f60487982"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json",
+      "status": "added",
+      "lines": 105,
+      "bytes": 2020,
+      "sha256": "23967a9498e027ee3eff1e8166fd27bd57d2febb580ccf6c24d920ea421ccd48"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/e9_benchmark.log",
+      "status": "added",
+      "lines": 27,
+      "bytes": 564,
+      "sha256": "02517bd69f2b6760501638f7d507217f67e375a29eaa0f3187adfe5818203559"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/qa_summary.json",
+      "status": "added",
+      "lines": 128,
+      "bytes": 3500,
+      "sha256": "176615a14f25fdfb1be17102c5966d351e15beb5e949bcbfb8b9f1330249f420"
+    },
+    {
+      "path": "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/research/E09_SUP_MATERIAL_REQUEST.md",
+      "status": "added",
+      "lines": 17,
+      "bytes": 1520,
+      "sha256": "c01c3ece83054cb061bb9b951d6e2ad327981357f110b7793f520e85ad3177de"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 93,
+      "bytes": 6735,
+      "sha256": "5c366411f27462904644dba1a689c17be71153020105b5fb38eb39a44e3c440b"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请独立复核E09：1)26条基准来源/权利/family/dev-test划分是否披露充分（非独立family、17无标签、8标签来自authoring records非人工复核）？2)E08单样本8/8→E09 holdout F1 .730/.682（E04 25s .286）是否支持“cut泛化不达可靠”结论？3)外部视觉模型单次匿名接触表C2>B>A能否作为初评而非独立评价体系？是否保留了与Harness自评的冲突？4)真实SUP素材缺失标BLOCKED_BY_HUMAN_DECISION是否恰当？5)最终12问和未验证边界是否清晰？6)P0先改cut/多特征、人工双标注、补OCR/BPM/视觉语义与独立校准，是否下一步优先级合理？",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-14/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-14/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-14/L3.json"
+  },
+  "report_sha256": {
+    "L1": "4e8475200483366e44ecd6fbe21ceafc108692f2bc7a7d58527bf7a5a6049404",
+    "L2": "bd3ceb3e4f2040d291b9b900056df6f6619036d35f21651011106e4fe9fc71cf",
+    "L3": "0b477a88f88f408be2ff160dd93a6c1063f137306e1a3439defcc405e831ec7d"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-14/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T05:43:45.559Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:6213d64d63ae0a9c35a7541cd5f0c61f89bf84be",
+        "report_hash:61e624d2cf1ca89dbb4b13541edcab1f3f75fef15676fe285ef6233269d52e16"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "6213d64d63ae0a9c35a7541cd5f0c61f89bf84be",
+    "published_at": "2026-12-21T05:43:45.559Z",
+    "verified": true,
+    "files_verified": 269,
+    "report_sha256": {
+      "L1": "4e8475200483366e44ecd6fbe21ceafc108692f2bc7a7d58527bf7a5a6049404",
+      "L2": "bd3ceb3e4f2040d291b9b900056df6f6619036d35f21651011106e4fe9fc71cf",
+      "L3": "0b477a88f88f408be2ff160dd93a6c1063f137306e1a3439defcc405e831ec7d"
+    },
+    "report_hash": "61e624d2cf1ca89dbb4b13541edcab1f3f75fef15676fe285ef6233269d52e16",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-14/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "2102d115eb020eb1e021edb95632e4817727f917b83a4a998cc3dd4256b074d4"
+}
