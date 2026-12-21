@@ -1,0 +1,33 @@
+{
+  "experiment": "EXPERIMENT-13 Video Structure Intelligence & Editing Foundation",
+  "status": "SELF_REVIEW_PASS (Harness internal); no independent human validation",
+  "branch": "experiment-13-video-structure-editing-foundation-20261221",
+  "date": "2026-12-21",
+  "added": [
+    "Document.structure optional schema (shots/scenes time anchors/method/confidence) with 3 tests",
+    "buildSilentVideoDocument fallback + env gate; 1 test",
+    "CLIP embedding same vs cross scene similarity tiny experiment",
+    "full suite 533 passed / 2 skipped; tsc clean"
+  ],
+  "results": {
+    "shot": "inherits E10 R8 real-label F1 .821/.809; no new detector this round",
+    "scene": "same-scene CLIP cosine .712-.976 vs cross .426-.692 on 8 keyframes; adjacent split at 0.70 matches ground truth indices [6,7] in this tiny sample only",
+    "document_structure": "optional schema added; validate ok",
+    "silent_fallback": "unit-tested; NOT end-to-end tested; only env flag"
+  },
+  "not_done": [
+    "new Shot detection routes",
+    "real Scene segmentation benchmark",
+    "subject motion vs camera motion separation",
+    "multimodal timeline product integration",
+    "new editing loop beyond E12",
+    "all-8-type coverage",
+    "human blind evaluation"
+  ],
+  "limits": [
+    "CLIP scene similarity sample is tiny (6 same-scene + 2 cross-scene keyframes) and not a labeled segmentation test",
+    "silent fallback only for groups.length===0 (no-speech but audio) — no-audio-stream path untested",
+    "structure schema is candidate, not populated by production ingest",
+    "no human/industry validation"
+  ]
+}

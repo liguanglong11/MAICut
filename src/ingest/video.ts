@@ -17,6 +17,7 @@ import { splitSentences, relativeWords } from './sentences.js';
 import type { Sentence, Word } from './types.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
 import { preserveFullDuration } from './timeline-preserve.js';
+import { buildSilentVideoDocument } from './silent-video.js';
 import { createDoc, renameDoc, type Entry } from '../server/store.js';
 import { enhanceAudioFile, enhanceVideo } from '../media/enhance.js';
 
@@ -424,6 +425,22 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
     }
     const asrMs = Date.now() - asrMs0;
     if (!groups.length) {
+      if (process.env.MAICUT_INGEST_SILENT_FALLBACK === '1') {
+        const silent = buildSilentVideoDocument({
+          assetId, assetSrc, assetHash: upload.hash,
+          durationSec: probe.durationSec, width: probe.width, height: probe.height,
+          fps: probe.fps, aspect: input.aspect, title: input.title ?? input.filename,
+          sizeBytes: original.sizeBytes, mime,
+        });
+        validateDocument(silent);
+        const silentEntry = createDoc(silent);
+        if (input.title) renameDoc(silentEntry.id, input.title);
+        return {
+          entry: silentEntry, sentences: 0, probe,
+          stats: { asrMs, totalMs: Date.now() - t0, chars: 0 },
+          warnings: ['NO_SPEECH_SILENT_FALLBACK'], enhancements,
+        };
+      }
       throw err('没有识别到语音（视频可能没人说话或音量过低）', 'NO_SPEECH', 422, { original: { assetId: srcAssetId, src: original.src } });
     }
 

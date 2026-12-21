@@ -517,6 +517,35 @@ export const Document = z
     tracks: z.array(Track).min(1),
     items: z.array(Item).min(1),
     assets: z.record(Asset),
+    /** E13 candidate: structural analysis separate from render items (shots/scenes with time anchors & method). */
+    structure: z
+      .object({
+        shots: z
+          .array(
+            z.object({
+              id: z.string(),
+              startSec: z.number().nonnegative(),
+              endSec: z.number().nonnegative(),
+              keyframe: z.string().optional(),
+              method: z.string().optional(),
+              confidence: z.number().min(0).max(1).optional(),
+            }),
+          )
+          .optional(),
+        scenes: z
+          .array(
+            z.object({
+              id: z.string(),
+              startSec: z.number().nonnegative(),
+              endSec: z.number().nonnegative(),
+              shotIds: z.array(z.string()).optional(),
+              method: z.string().optional(),
+              confidence: z.number().min(0).max(1).optional(),
+            }),
+          )
+          .optional(),
+      })
+      .optional(),
   })
   .superRefine((doc, ctx) => {
     const trackIds = new Set(doc.tracks.map((t) => t.id));
