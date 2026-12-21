@@ -1,0 +1,650 @@
+{
+  "e04_luma_25s": {
+    "video_id": "e04_luma_25s",
+    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4",
+    "duration_s": 25.0,
+    "ObservableFacts": {
+      "probe": {
+        "duration_s": 25.0
+      },
+      "detected_shot_boundaries": [
+        0.333,
+        3.833,
+        7.917,
+        12.833,
+        18.0,
+        20.667
+      ],
+      "detector": "R8 persistent-change ratio (frozen k=6,min_ratio=1.5)",
+      "keyframes": [
+        "evidence/keyframes/e04_luma_25s/shot01_0.17s.jpg",
+        "evidence/keyframes/e04_luma_25s/shot02_2.08s.jpg",
+        "evidence/keyframes/e04_luma_25s/shot03_5.88s.jpg",
+        "evidence/keyframes/e04_luma_25s/shot04_10.38s.jpg",
+        "evidence/keyframes/e04_luma_25s/shot05_15.42s.jpg",
+        "evidence/keyframes/e04_luma_25s/shot06_19.33s.jpg",
+        "evidence/keyframes/e04_luma_25s/shot07_22.83s.jpg"
+      ],
+      "audio": {
+        "integrated_lufs": -15.0,
+        "peak_dbfs": -1.0,
+        "lra_lu": 3.5,
+        "silence_segments": [],
+        "bpm_estimate": 129.2,
+        "beat_count": 53,
+        "beats_first10": [
+          0.0,
+          0.464,
+          0.929,
+          1.393,
+          1.858,
+          2.322,
+          2.786,
+          3.251,
+          3.715,
+          4.18
+        ],
+        "method": "ebur128 + silencedetect + numpy onset-autocorrelation tempo (no librosa)"
+      }
+    },
+    "ShotAnalysis": [
+      {
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 0.333,
+        "dur": 0.333,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot01_0.17s.jpg",
+        "mean_brightness_0_1": 0.019,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1162.4,
+          "tx_pct_per_s": -22.97,
+          "ty_pct_per_s": -27.56,
+          "mean_residual": 2.955,
+          "frames_used": 4,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 2,
+        "t0": 0.333,
+        "t1": 3.833,
+        "dur": 3.5,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot02_2.08s.jpg",
+        "mean_brightness_0_1": 0.099,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1197.05,
+          "tx_pct_per_s": -1.26,
+          "ty_pct_per_s": -0.63,
+          "mean_residual": 0.176,
+          "frames_used": 42,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 3,
+        "t0": 3.833,
+        "t1": 7.917,
+        "dur": 4.084,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot03_5.88s.jpg",
+        "mean_brightness_0_1": 0.113,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1199.67,
+          "tx_pct_per_s": 0.08,
+          "ty_pct_per_s": 0.22,
+          "mean_residual": 0.065,
+          "frames_used": 49,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 4,
+        "t0": 7.917,
+        "t1": 12.833,
+        "dur": 4.916,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot04_10.38s.jpg",
+        "mean_brightness_0_1": 0.133,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1199.74,
+          "tx_pct_per_s": -0.03,
+          "ty_pct_per_s": -0.23,
+          "mean_residual": 0.022,
+          "frames_used": 59,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 5,
+        "t0": 12.833,
+        "t1": 18.0,
+        "dur": 5.167,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot05_15.42s.jpg",
+        "mean_brightness_0_1": 0.123,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1198.88,
+          "tx_pct_per_s": 0.17,
+          "ty_pct_per_s": -0.09,
+          "mean_residual": 0.128,
+          "frames_used": 62,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 6,
+        "t0": 18.0,
+        "t1": 20.667,
+        "dur": 2.667,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot06_19.33s.jpg",
+        "mean_brightness_0_1": 0.099,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1198.9,
+          "tx_pct_per_s": -0.27,
+          "ty_pct_per_s": -0.69,
+          "mean_residual": 0.152,
+          "frames_used": 32,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 7,
+        "t0": 20.667,
+        "t1": 25.0,
+        "dur": 4.333,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot07_22.83s.jpg",
+        "mean_brightness_0_1": 0.129,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1194.25,
+          "tx_pct_per_s": 1.85,
+          "ty_pct_per_s": 3.94,
+          "mean_residual": 0.12,
+          "frames_used": 51,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      }
+    ],
+    "CinematographyInterpretation": {
+      "note": "camera motion from consecutive frames only; focal length/aperture NOT measured (no EXIF) and must not be inferred as fact",
+      "per_shot": [
+        {
+          "shot": 1,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1162.4,
+            "tx_pct_per_s": -22.97,
+            "ty_pct_per_s": -27.56,
+            "mean_residual": 2.955,
+            "frames_used": 4,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 2,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1197.05,
+            "tx_pct_per_s": -1.26,
+            "ty_pct_per_s": -0.63,
+            "mean_residual": 0.176,
+            "frames_used": 42,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 3,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1199.67,
+            "tx_pct_per_s": 0.08,
+            "ty_pct_per_s": 0.22,
+            "mean_residual": 0.065,
+            "frames_used": 49,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 4,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1199.74,
+            "tx_pct_per_s": -0.03,
+            "ty_pct_per_s": -0.23,
+            "mean_residual": 0.022,
+            "frames_used": 59,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 5,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1198.88,
+            "tx_pct_per_s": 0.17,
+            "ty_pct_per_s": -0.09,
+            "mean_residual": 0.128,
+            "frames_used": 62,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 6,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1198.9,
+            "tx_pct_per_s": -0.27,
+            "ty_pct_per_s": -0.69,
+            "mean_residual": 0.152,
+            "frames_used": 32,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 7,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1194.25,
+            "tx_pct_per_s": 1.85,
+            "ty_pct_per_s": 3.94,
+            "mean_residual": 0.12,
+            "frames_used": 51,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        }
+      ]
+    },
+    "conflicts": [],
+    "provenance": {
+      "tool": "E10 e10_intel_record.py",
+      "models": [],
+      "human_reviewed": false,
+      "external_model_used": false
+    }
+  },
+  "e06_s4_pro_5s": {
+    "video_id": "e06_s4_pro_5s",
+    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S4_PRO_DynamicBalance_5s.mp4",
+    "duration_s": 5.0,
+    "ObservableFacts": {
+      "probe": {
+        "duration_s": 5.0
+      },
+      "detected_shot_boundaries": [
+        0.917,
+        1.417,
+        1.917,
+        3.667,
+        4.167
+      ],
+      "detector": "R8 persistent-change ratio (frozen k=6,min_ratio=1.5)",
+      "keyframes": [
+        "evidence/keyframes/e06_s4_pro_5s/shot01_0.46s.jpg",
+        "evidence/keyframes/e06_s4_pro_5s/shot02_1.17s.jpg",
+        "evidence/keyframes/e06_s4_pro_5s/shot03_1.67s.jpg",
+        "evidence/keyframes/e06_s4_pro_5s/shot04_2.79s.jpg",
+        "evidence/keyframes/e06_s4_pro_5s/shot05_3.92s.jpg",
+        "evidence/keyframes/e06_s4_pro_5s/shot06_4.58s.jpg"
+      ],
+      "audio": {
+        "integrated_lufs": -22.4,
+        "peak_dbfs": -10.5,
+        "lra_lu": 1.3,
+        "silence_segments": [
+          [
+            0.0,
+            0.47
+          ],
+          [
+            4.51,
+            5.0
+          ]
+        ],
+        "bpm_estimate": 143.6,
+        "beat_count": 11,
+        "beats_first10": [
+          0.0,
+          0.418,
+          0.836,
+          1.254,
+          1.672,
+          2.09,
+          2.508,
+          2.926,
+          3.344,
+          3.762
+        ],
+        "method": "ebur128 + silencedetect + numpy onset-autocorrelation tempo (no librosa)"
+      }
+    },
+    "ShotAnalysis": [
+      {
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 0.917,
+        "dur": 0.917,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot01_0.46s.jpg",
+        "mean_brightness_0_1": 0.141,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1164.09,
+          "tx_pct_per_s": -38.5,
+          "ty_pct_per_s": -20.63,
+          "mean_residual": 2.152,
+          "frames_used": 11,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 2,
+        "t0": 0.917,
+        "t1": 1.417,
+        "dur": 0.5,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot02_1.17s.jpg",
+        "mean_brightness_0_1": 0.068,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1159.93,
+          "tx_pct_per_s": -42.87,
+          "ty_pct_per_s": -21.48,
+          "mean_residual": 2.498,
+          "frames_used": 6,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 3,
+        "t0": 1.417,
+        "t1": 1.917,
+        "dur": 0.5,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot03_1.67s.jpg",
+        "mean_brightness_0_1": 0.239,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1170.69,
+          "tx_pct_per_s": -33.07,
+          "ty_pct_per_s": -18.85,
+          "mean_residual": 1.715,
+          "frames_used": 6,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 4,
+        "t0": 1.917,
+        "t1": 3.667,
+        "dur": 1.75,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot04_2.79s.jpg",
+        "mean_brightness_0_1": 0.352,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1196.8,
+          "tx_pct_per_s": 1.25,
+          "ty_pct_per_s": 1.85,
+          "mean_residual": 0.161,
+          "frames_used": 21,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 5,
+        "t0": 3.667,
+        "t1": 4.167,
+        "dur": 0.5,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot05_3.92s.jpg",
+        "mean_brightness_0_1": 0.132,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1182.37,
+          "tx_pct_per_s": -13.54,
+          "ty_pct_per_s": -23.7,
+          "mean_residual": 2.798,
+          "frames_used": 6,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 6,
+        "t0": 4.167,
+        "t1": 5.0,
+        "dur": 0.833,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot06_4.58s.jpg",
+        "mean_brightness_0_1": 0.368,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1173.49,
+          "tx_pct_per_s": 7.27,
+          "ty_pct_per_s": 9.9,
+          "mean_residual": 2.348,
+          "frames_used": 9,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      }
+    ],
+    "CinematographyInterpretation": {
+      "note": "camera motion from consecutive frames only; focal length/aperture NOT measured (no EXIF) and must not be inferred as fact",
+      "per_shot": [
+        {
+          "shot": 1,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1164.09,
+            "tx_pct_per_s": -38.5,
+            "ty_pct_per_s": -20.63,
+            "mean_residual": 2.152,
+            "frames_used": 11,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 2,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1159.93,
+            "tx_pct_per_s": -42.87,
+            "ty_pct_per_s": -21.48,
+            "mean_residual": 2.498,
+            "frames_used": 6,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 3,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1170.69,
+            "tx_pct_per_s": -33.07,
+            "ty_pct_per_s": -18.85,
+            "mean_residual": 1.715,
+            "frames_used": 6,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 4,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1196.8,
+            "tx_pct_per_s": 1.25,
+            "ty_pct_per_s": 1.85,
+            "mean_residual": 0.161,
+            "frames_used": 21,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 5,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1182.37,
+            "tx_pct_per_s": -13.54,
+            "ty_pct_per_s": -23.7,
+            "mean_residual": 2.798,
+            "frames_used": 6,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 6,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1173.49,
+            "tx_pct_per_s": 7.27,
+            "ty_pct_per_s": 9.9,
+            "mean_residual": 2.348,
+            "frames_used": 9,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        }
+      ]
+    },
+    "conflicts": [],
+    "provenance": {
+      "tool": "E10 e10_intel_record.py",
+      "models": [],
+      "human_reviewed": false,
+      "external_model_used": false
+    }
+  },
+  "syn05_fastmotion_trap": {
+    "video_id": "syn05_fastmotion_trap",
+    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-10/e10_video_intelligence/evidence/synthetic/syn05.mp4",
+    "duration_s": 17.0,
+    "ObservableFacts": {
+      "probe": {
+        "duration_s": 17.0
+      },
+      "detected_shot_boundaries": [
+        4.0,
+        14.0
+      ],
+      "detector": "R8 persistent-change ratio (frozen k=6,min_ratio=1.5)",
+      "keyframes": [
+        "evidence/keyframes/syn05_fastmotion_trap/shot01_2.00s.jpg",
+        "evidence/keyframes/syn05_fastmotion_trap/shot02_9.00s.jpg",
+        "evidence/keyframes/syn05_fastmotion_trap/shot03_15.50s.jpg"
+      ],
+      "audio": null
+    },
+    "ShotAnalysis": [
+      {
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 4.0,
+        "dur": 4.0,
+        "keyframe": "evidence/keyframes/syn05_fastmotion_trap/shot01_2.00s.jpg",
+        "mean_brightness_0_1": 0.473,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1194.57,
+          "tx_pct_per_s": 2.52,
+          "ty_pct_per_s": 1.12,
+          "mean_residual": 0.227,
+          "frames_used": 48,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 2,
+        "t0": 4.0,
+        "t1": 14.0,
+        "dur": 10.0,
+        "keyframe": "evidence/keyframes/syn05_fastmotion_trap/shot02_9.00s.jpg",
+        "mean_brightness_0_1": 0.211,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1185.12,
+          "tx_pct_per_s": -2.82,
+          "ty_pct_per_s": -3.26,
+          "mean_residual": 0.937,
+          "frames_used": 120,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      },
+      {
+        "shot": 3,
+        "t0": 14.0,
+        "t1": 17.0,
+        "dur": 3.0,
+        "keyframe": "evidence/keyframes/syn05_fastmotion_trap/shot03_15.50s.jpg",
+        "mean_brightness_0_1": 0.089,
+        "camera_motion": {
+          "label": "zoom_out",
+          "scale_pct_per_s": -1199.03,
+          "tx_pct_per_s": -0.38,
+          "ty_pct_per_s": -0.74,
+          "mean_residual": 0.151,
+          "frames_used": 35,
+          "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+        }
+      }
+    ],
+    "CinematographyInterpretation": {
+      "note": "camera motion from consecutive frames only; focal length/aperture NOT measured (no EXIF) and must not be inferred as fact",
+      "per_shot": [
+        {
+          "shot": 1,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1194.57,
+            "tx_pct_per_s": 2.52,
+            "ty_pct_per_s": 1.12,
+            "mean_residual": 0.227,
+            "frames_used": 48,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 2,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1185.12,
+            "tx_pct_per_s": -2.82,
+            "ty_pct_per_s": -3.26,
+            "mean_residual": 0.937,
+            "frames_used": 120,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        },
+        {
+          "shot": 3,
+          "label": "zoom_out",
+          "evidence": {
+            "label": "zoom_out",
+            "scale_pct_per_s": -1199.03,
+            "tx_pct_per_s": -0.38,
+            "ty_pct_per_s": -0.74,
+            "mean_residual": 0.151,
+            "frames_used": 35,
+            "method": "block matching (12px blocks, +-4px search) + least-squares similarity fit on consecutive 12fps frames"
+          }
+        }
+      ]
+    },
+    "conflicts": [],
+    "provenance": {
+      "tool": "E10 e10_intel_record.py",
+      "models": [],
+      "human_reviewed": false,
+      "external_model_used": false
+    }
+  }
+}

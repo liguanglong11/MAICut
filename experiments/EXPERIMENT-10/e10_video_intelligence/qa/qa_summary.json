@@ -1,0 +1,156 @@
+{
+  "experiment": "EXPERIMENT-10 Video Intelligence & Evaluation Foundation",
+  "status": "SELF_REVIEW_PASS (Harness internal scope/evidence/limits); no human/external/audience/commercial validation",
+  "branch": "experiment-10-video-intelligence-foundation-20261221",
+  "date": "2026-12-21",
+  "synthetic_benchmark": {
+    "videos": 12,
+    "transitions": [
+      "hard",
+      "dissolve",
+      "fadeblack",
+      "flashwhite"
+    ],
+    "traps": [
+      "fastmotion",
+      "freeze"
+    ],
+    "note": "first version had INVALID ground truth (file durations shorter than manifest); all first-version numbers discarded; rebuilt with looped sources and probe-measured durations, 12/12 consistent"
+  },
+  "headline": {
+    "r8_real_f1_tol0.7": 0.821,
+    "r8_real_f1_tol0.35": 0.809,
+    "e09_baseline_tol0.7": 0.682,
+    "e09_baseline_tol0.35": 0.517,
+    "e04_25s_before_after": [
+      0.286,
+      0.909
+    ]
+  },
+  "synthetic_results": {
+    "r8_dev_test": [
+      0.715,
+      0.629
+    ],
+    "r9_frozen": {
+      "k": 8,
+      "minagree": 2,
+      "r_thr": 3.0
+    },
+    "r9_dev_test": [
+      0.735,
+      0.659
+    ],
+    "per_type_recall_r9": {
+      "hard": "33/34",
+      "dissolve": "8/8",
+      "fadeblack": "4/4",
+      "flashwhite": "3/4"
+    },
+    "conflicts_kept": 49
+  },
+  "motion_calibration": {
+    "static": {
+      "expected": "static",
+      "label": "static",
+      "scale_pct_s": 0.05,
+      "tx_pct_s": -0.04
+    },
+    "pan_right": {
+      "expected": "pan (positive tx)",
+      "label": "pan",
+      "scale_pct_s": 0.01,
+      "tx_pct_s": -6.34
+    },
+    "zoom_in": {
+      "expected": "zoom_in",
+      "label": "zoom_in",
+      "scale_pct_s": 1.57,
+      "tx_pct_s": -0.62
+    }
+  },
+  "av_timeline": {
+    "e04_luma_25s": {
+      "src_dur": 25.0,
+      "doc_end": 19.433,
+      "tail_lost": 5.567,
+      "shots": 7,
+      "asr_sentences": 7,
+      "bpm": 129.2
+    },
+    "e02_xhs_61p8": {
+      "src_dur": 61.833,
+      "doc_end": 59.867,
+      "tail_lost": 1.967,
+      "shots": 14,
+      "asr_sentences": 22,
+      "bpm": 107.7
+    }
+  },
+  "evaluator": {
+    "calibration_v3": "7/7",
+    "holdout_defect_recall": "5/6",
+    "holdout_miss": "bottom-edge text",
+    "ambiguity": "freeze flag on all hold-out clips because source has a genuine 1.58s near-static stretch"
+  },
+  "critic_loop": {
+    "frozen_min_gap": 0.6,
+    "e09_real_f1_before_after": [
+      0.821,
+      0.886
+    ],
+    "fp_before_after": [
+      13,
+      7
+    ],
+    "synthetic_test_side_effect": [
+      0.629,
+      0.612
+    ],
+    "case_video_before_after": [
+      [
+        0.92,
+        1.42,
+        1.92,
+        3.67,
+        4.17
+      ],
+      [
+        0.92,
+        1.92,
+        3.67
+      ]
+    ],
+    "authored": [
+      0.9167,
+      3.625
+    ]
+  },
+  "blocked": {
+    "visual_semantics": "BLOCKED_BY_EXTERNAL_DEPENDENCY (external VLM ETIMEDOUT; no local CLIP/VLM cached)",
+    "real_sup_footage": "BLOCKED_BY_HUMAN_DECISION (shooting guide written)",
+    "human_blind_expert_audience_commercial": "not obtained"
+  },
+  "not_implemented": [
+    "OCR/subtitle position",
+    "speaker diarisation",
+    "SFX events",
+    "scene/sequence segmentation",
+    "shot-size classification",
+    "focal length/aperture (not measurable)"
+  ],
+  "self_audit_corrections": [
+    "synthetic ground truth invalid in v1 -> rebuilt",
+    "camera-motion scale formula bug (scale=1+a)",
+    "quantile-split subject area was tautological -> absolute depth thresholds",
+    "evaluator v1 0/7 -> v3 7/7 (same cases, not independent)"
+  ],
+  "limits": [
+    "E09 real labels are authoring records, not independent human double annotation (8 videos, family-skewed)",
+    "no route exceeds 0.68 F1 on synthetic test",
+    "zoom magnitude underestimated ~2.4x; slow dolly/zoom unreliable",
+    "BPM not validated; cut-to-beat offsets indistinguishable from random",
+    "no VLM semantics; no OCR",
+    "no product changes; no paid services; original DNA untouched"
+  ]
+}

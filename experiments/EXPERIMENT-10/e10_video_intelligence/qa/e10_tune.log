@@ -1,0 +1,12 @@
+TOP dev configs:
+{'k': 6, 'minagree': 2, 'veto': True, 'edge_k': 0.5, 'edge_mult': 0.5, 'motion_veto': False} {'F1': 0.51, 'P': 0.442, 'R': 0.625, 'FP': 20, 'miss': 9}
+{'k': 6, 'minagree': 2, 'veto': True, 'edge_k': 0.5, 'edge_mult': 1.0, 'motion_veto': False} {'F1': 0.51, 'P': 0.442, 'R': 0.625, 'FP': 20, 'miss': 9}
+{'k': 6, 'minagree': 2, 'veto': True, 'edge_k': 1.0, 'edge_mult': 0.5, 'motion_veto': False} {'F1': 0.51, 'P': 0.442, 'R': 0.625, 'FP': 20, 'miss': 9}
+{'k': 6, 'minagree': 2, 'veto': True, 'edge_k': 1.0, 'edge_mult': 1.0, 'motion_veto': False} {'F1': 0.51, 'P': 0.442, 'R': 0.625, 'FP': 20, 'miss': 9}
+{'k': 5, 'minagree': 1, 'veto': True, 'edge_k': 0.5, 'edge_mult': 1.0, 'motion_veto': False} {'F1': 0.509, 'P': 0.416, 'R': 0.667, 'FP': 22, 'miss': 8}
+{'k': 6, 'minagree': 1, 'veto': True, 'edge_k': 0.5, 'edge_mult': 1.0, 'motion_veto': False} {'F1': 0.509, 'P': 0.416, 'R': 0.667, 'FP': 22, 'miss': 8}
+{'k': 8, 'minagree': 1, 'veto': True, 'edge_k': 0.5, 'edge_mult': 1.0, 'motion_veto': False} {'F1': 0.509, 'P': 0.416, 'R': 0.667, 'FP': 22, 'miss': 8}
+{'k': 4, 'minagree': 2, 'veto': True, 'edge_k': 1.0, 'edge_mult': 1.0, 'motion_veto': False} {'F1': 0.501, 'P': 0.43, 'R': 0.625, 'FP': 21, 'miss': 9}
+FROZEN {'k': 6, 'minagree': 2, 'veto': True, 'edge_k': 0.5, 'edge_mult': 0.5, 'motion_veto': False}
+dev {'F1': 0.51, 'P': 0.442, 'R': 0.625, 'FP': 20, 'miss': 9} test {'F1': 0.354, 'P': 0.321, 'R': 0.4, 'FP': 19, 'miss': 14}
+per-type recall {'hard': '17/34', 'dissolve': '5/8', 'fadeblack': '3/4', 'flashwhite': '2/4'}

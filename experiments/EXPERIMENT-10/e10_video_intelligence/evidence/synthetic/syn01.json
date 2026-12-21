@@ -1,0 +1,30 @@
+{
+  "id": "syn01",
+  "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-10/e10_video_intelligence/evidence/synthetic/syn01.mp4",
+  "duration_s": 15.0,
+  "assembled_duration_s": 15.0,
+  "boundaries": [
+    {
+      "t": 3.0,
+      "type": "hard",
+      "D": 0.0
+    },
+    {
+      "t": 6.0,
+      "type": "hard",
+      "D": 0.0
+    },
+    {
+      "t": 9.0,
+      "type": "hard",
+      "D": 0.0
+    },
+    {
+      "t": 12.0,
+      "type": "hard",
+      "D": 0.0
+    }
+  ],
+  "source": "synthetic assembly of existing experiment clips",
+  "note": "ground truth is exact by construction; gradual transitions are labelled with centre time and length D"
+}

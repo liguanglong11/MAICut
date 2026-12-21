@@ -1,0 +1,7 @@
+{'min_gap': 0.0, 'dev_F1': 0.715, 'dev_FP': 6, 'test_F1': 0.629, 'test_FP': 9, 'e09_real_F1': 0.821, 'e09_real_FP': 13, 'e09_real_miss': 0}
+{'min_gap': 0.4, 'dev_F1': 0.715, 'dev_FP': 6, 'test_F1': 0.629, 'test_FP': 9, 'e09_real_F1': 0.821, 'e09_real_FP': 13, 'e09_real_miss': 0}
+{'min_gap': 0.6, 'dev_F1': 0.748, 'dev_FP': 4, 'test_F1': 0.612, 'test_FP': 8, 'e09_real_F1': 0.886, 'e09_real_FP': 7, 'e09_real_miss': 0}
+{'min_gap': 0.8, 'dev_F1': 0.748, 'dev_FP': 4, 'test_F1': 0.612, 'test_FP': 8, 'e09_real_F1': 0.888, 'e09_real_FP': 5, 'e09_real_miss': 1}
+{'min_gap': 1.0, 'dev_F1': 0.748, 'dev_FP': 4, 'test_F1': 0.612, 'test_FP': 8, 'e09_real_F1': 0.875, 'e09_real_FP': 5, 'e09_real_miss': 2}
+FROZEN min_gap (chosen on synthetic dev): 0.6
+e06_s4 before [0.92, 1.42, 1.92, 3.67, 4.17] after [0.92, 1.92, 3.67] dropped [1.42, 4.17] authored [0.9167, 3.625]

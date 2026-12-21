@@ -1,0 +1,25 @@
+e04_luma_25s shots 7 dur 25.0 bpm 129.2
+e06_s4_pro_5s shots 6 dur 5.0 bpm 143.6
+syn05_fastmotion_trap shots 3 dur 17.0 bpm None
+
+ e04_luma_25s
+  shot 1 0.0 0.333 bright 0.019 zoom_out -1162.4 -22.97 -27.56
+  shot 2 0.333 3.833 bright 0.099 zoom_out -1197.05 -1.26 -0.63
+  shot 3 3.833 7.917 bright 0.113 zoom_out -1199.67 0.08 0.22
+  shot 4 7.917 12.833 bright 0.133 zoom_out -1199.74 -0.03 -0.23
+  shot 5 12.833 18.0 bright 0.123 zoom_out -1198.88 0.17 -0.09
+  shot 6 18.0 20.667 bright 0.099 zoom_out -1198.9 -0.27 -0.69
+  shot 7 20.667 25.0 bright 0.129 zoom_out -1194.25 1.85 3.94
+
+ e06_s4_pro_5s
+  shot 1 0.0 0.917 bright 0.141 zoom_out -1164.09 -38.5 -20.63
+  shot 2 0.917 1.417 bright 0.068 zoom_out -1159.93 -42.87 -21.48
+  shot 3 1.417 1.917 bright 0.239 zoom_out -1170.69 -33.07 -18.85
+  shot 4 1.917 3.667 bright 0.352 zoom_out -1196.8 1.25 1.85
+  shot 5 3.667 4.167 bright 0.132 zoom_out -1182.37 -13.54 -23.7
+  shot 6 4.167 5.0 bright 0.368 zoom_out -1173.49 7.27 9.9
+
+ syn05_fastmotion_trap
+  shot 1 0.0 4.0 bright 0.473 zoom_out -1194.57 2.52 1.12
+  shot 2 4.0 14.0 bright 0.211 zoom_out -1185.12 -2.82 -3.26
+  shot 3 14.0 17.0 bright 0.089 zoom_out -1199.03 -0.38 -0.74

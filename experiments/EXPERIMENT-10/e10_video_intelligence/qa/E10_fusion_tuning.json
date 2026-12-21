@@ -1,0 +1,288 @@
+{
+  "grid_size": 120,
+  "top_dev": [
+    {
+      "cfg": {
+        "k": 8,
+        "minagree": 3,
+        "veto": true,
+        "edge_k": 1.0,
+        "edge_mult": 1.0,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.704,
+        "P": 0.551,
+        "R": 1.0,
+        "FP": 22,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 6,
+        "minagree": 3,
+        "veto": true,
+        "edge_k": 1.0,
+        "edge_mult": 1.0,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.681,
+        "P": 0.524,
+        "R": 1.0,
+        "FP": 24,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 8,
+        "minagree": 3,
+        "veto": true,
+        "edge_k": 0.5,
+        "edge_mult": 1.0,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.681,
+        "P": 0.524,
+        "R": 1.0,
+        "FP": 24,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 8,
+        "minagree": 3,
+        "veto": true,
+        "edge_k": 0.5,
+        "edge_mult": 0.5,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.663,
+        "P": 0.502,
+        "R": 1.0,
+        "FP": 26,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 8,
+        "minagree": 3,
+        "veto": true,
+        "edge_k": 1.0,
+        "edge_mult": 0.5,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.663,
+        "P": 0.502,
+        "R": 1.0,
+        "FP": 26,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 6,
+        "minagree": 2,
+        "veto": true,
+        "edge_k": 1.0,
+        "edge_mult": 1.0,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.655,
+        "P": 0.495,
+        "R": 1.0,
+        "FP": 27,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 6,
+        "minagree": 3,
+        "veto": true,
+        "edge_k": 0.5,
+        "edge_mult": 1.0,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.653,
+        "P": 0.491,
+        "R": 1.0,
+        "FP": 27,
+        "miss": 0
+      }
+    },
+    {
+      "cfg": {
+        "k": 8,
+        "minagree": 2,
+        "veto": true,
+        "edge_k": 1.0,
+        "edge_mult": 1.0,
+        "motion_veto": false
+      },
+      "dev": {
+        "F1": 0.65,
+        "P": 0.486,
+        "R": 1.0,
+        "FP": 27,
+        "miss": 0
+      }
+    }
+  ],
+  "frozen_cfg": {
+    "k": 8,
+    "minagree": 3,
+    "veto": true,
+    "edge_k": 1.0,
+    "edge_mult": 1.0,
+    "motion_veto": false
+  },
+  "dev": {
+    "F1": 0.704,
+    "P": 0.551,
+    "R": 1.0,
+    "FP": 22,
+    "miss": 0
+  },
+  "test": {
+    "F1": 0.61,
+    "P": 0.478,
+    "R": 0.958,
+    "FP": 35,
+    "miss": 1
+  },
+  "per_type_recall": {
+    "hard": "33/34",
+    "dissolve": "8/8",
+    "fadeblack": "4/4",
+    "flashwhite": "4/4"
+  },
+  "per_video_fp": {
+    "syn01": {
+      "fp": 4,
+      "fp_times": [
+        0.33,
+        3.5,
+        3.92,
+        4.25
+      ]
+    },
+    "syn02": {
+      "fp": 2,
+      "fp_times": [
+        2.08,
+        10.92
+      ]
+    },
+    "syn03": {
+      "fp": 3,
+      "fp_times": [
+        4.42,
+        9.75,
+        11.25
+      ]
+    },
+    "syn04": {
+      "fp": 2,
+      "fp_times": [
+        2.33,
+        13.67
+      ]
+    },
+    "syn05": {
+      "fp": 8,
+      "fp_times": [
+        2.75,
+        7.67,
+        8.25,
+        8.83,
+        9.33,
+        10.0,
+        10.5,
+        12.92
+      ]
+    },
+    "syn06": {
+      "fp": 3,
+      "fp_times": [
+        2.33,
+        12.5,
+        15.67
+      ]
+    },
+    "syn07": {
+      "fp": 1,
+      "fp_times": [
+        0.33
+      ]
+    },
+    "syn08": {
+      "fp": 11,
+      "fp_times": [
+        2.08,
+        2.67,
+        3.75,
+        6.92,
+        11.25,
+        15.17,
+        15.67,
+        16.33,
+        16.83,
+        17.5,
+        18.0
+      ]
+    },
+    "syn09": {
+      "fp": 2,
+      "fp_times": [
+        5.0,
+        13.33
+      ]
+    },
+    "syn10": {
+      "fp": 9,
+      "fp_times": [
+        1.42,
+        2.92,
+        4.42,
+        8.08,
+        8.67,
+        9.25,
+        10.75,
+        11.33,
+        14.33
+      ]
+    },
+    "syn11": {
+      "fp": 4,
+      "fp_times": [
+        0.5,
+        0.92,
+        4.42,
+        6.83
+      ]
+    },
+    "syn12": {
+      "fp": 8,
+      "fp_times": [
+        0.33,
+        4.92,
+        5.92,
+        7.0,
+        10.08,
+        10.67,
+        11.33,
+        13.5
+      ]
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "note": "objective depth-based composition measurements; subject identity/semantics NOT inferred; no VLM available (external timeout, no local VLM cached)",
+  "results": {
+    "e04_luma_25s": [
+      {
+        "fg_pct": 18.7,
+        "mid_pct": 25.1,
+        "bg_pct": 56.3,
+        "near_subject_area_pct": 18.7,
+        "visual_centre_xy": [
+          0.509,
+          0.904
+        ],
+        "near_bbox": [
+          0,
+          144,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 18.1,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 0.333,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot01_0.17s.jpg"
+      },
+      {
+        "fg_pct": 24.9,
+        "mid_pct": 20.1,
+        "bg_pct": 55.0,
+        "near_subject_area_pct": 24.9,
+        "visual_centre_xy": [
+          0.502,
+          0.873
+        ],
+        "near_bbox": [
+          0,
+          133,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 24.1,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 2,
+        "t0": 0.333,
+        "t1": 3.833,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot02_2.08s.jpg"
+      },
+      {
+        "fg_pct": 18.0,
+        "mid_pct": 12.1,
+        "bg_pct": 69.8,
+        "near_subject_area_pct": 18.0,
+        "visual_centre_xy": [
+          0.5,
+          0.905
+        ],
+        "near_bbox": [
+          0,
+          138,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 15.1,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 3,
+        "t0": 3.833,
+        "t1": 7.917,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot03_5.88s.jpg"
+      },
+      {
+        "fg_pct": 20.2,
+        "mid_pct": 9.8,
+        "bg_pct": 70.0,
+        "near_subject_area_pct": 20.2,
+        "visual_centre_xy": [
+          0.49,
+          0.86
+        ],
+        "near_bbox": [
+          0,
+          66,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 15.1,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 4,
+        "t0": 7.917,
+        "t1": 12.833,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot04_10.38s.jpg"
+      },
+      {
+        "fg_pct": 24.2,
+        "mid_pct": 8.2,
+        "bg_pct": 67.5,
+        "near_subject_area_pct": 24.2,
+        "visual_centre_xy": [
+          0.485,
+          0.85
+        ],
+        "near_bbox": [
+          0,
+          87,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 18.0,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 5,
+        "t0": 12.833,
+        "t1": 18.0,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot05_15.42s.jpg"
+      },
+      {
+        "fg_pct": 23.8,
+        "mid_pct": 20.1,
+        "bg_pct": 56.1,
+        "near_subject_area_pct": 23.8,
+        "visual_centre_xy": [
+          0.508,
+          0.878
+        ],
+        "near_bbox": [
+          0,
+          135,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 23.3,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 6,
+        "t0": 18.0,
+        "t1": 20.667,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot06_19.33s.jpg"
+      },
+      {
+        "fg_pct": 18.0,
+        "mid_pct": 14.7,
+        "bg_pct": 67.3,
+        "near_subject_area_pct": 18.0,
+        "visual_centre_xy": [
+          0.463,
+          0.904
+        ],
+        "near_bbox": [
+          0,
+          82,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 15.8,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 7,
+        "t0": 20.667,
+        "t1": 25.0,
+        "keyframe": "evidence/keyframes/e04_luma_25s/shot07_22.83s.jpg"
+      }
+    ],
+    "e06_s4_pro_5s": [
+      {
+        "fg_pct": 11.4,
+        "mid_pct": 11.0,
+        "bg_pct": 77.6,
+        "near_subject_area_pct": 11.4,
+        "visual_centre_xy": [
+          0.508,
+          0.94
+        ],
+        "near_bbox": [
+          0,
+          158,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 11.1,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 0.917,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot01_0.46s.jpg"
+      },
+      {
+        "fg_pct": 11.7,
+        "mid_pct": 9.8,
+        "bg_pct": 78.5,
+        "near_subject_area_pct": 11.7,
+        "visual_centre_xy": [
+          0.504,
+          0.939
+        ],
+        "near_bbox": [
+          0,
+          158,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 11.4,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 2,
+        "t0": 0.917,
+        "t1": 1.417,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot02_1.17s.jpg"
+      },
+      {
+        "fg_pct": 12.1,
+        "mid_pct": 11.3,
+        "bg_pct": 76.6,
+        "near_subject_area_pct": 12.1,
+        "visual_centre_xy": [
+          0.501,
+          0.937
+        ],
+        "near_bbox": [
+          0,
+          157,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 11.9,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 3,
+        "t0": 1.417,
+        "t1": 1.917,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot03_1.67s.jpg"
+      },
+      {
+        "fg_pct": 12.0,
+        "mid_pct": 11.5,
+        "bg_pct": 76.5,
+        "near_subject_area_pct": 12.0,
+        "visual_centre_xy": [
+          0.503,
+          0.937
+        ],
+        "near_bbox": [
+          0,
+          158,
+          319,
+          179
+        ],
+        "near_at_side_edges_pct": 11.9,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 4,
+        "t0": 1.917,
+        "t1": 3.667,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot04_2.79s.jpg"
+      },
+      {
+        "fg_pct": 11.3,
+        "mid_pct": 1.7,
+        "bg_pct": 87.0,
+        "near_subject_area_pct": 11.3,
+        "visual_centre_xy": [
+          0.457,
+          0.415
+        ],
+        "near_bbox": [
+          73,
+          33,
+          223,
+          130
+        ],
+        "near_at_side_edges_pct": 0.0,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 5,
+        "t0": 3.667,
+        "t1": 4.167,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot05_3.92s.jpg"
+      },
+      {
+        "fg_pct": 11.1,
+        "mid_pct": 3.0,
+        "bg_pct": 85.9,
+        "near_subject_area_pct": 11.1,
+        "visual_centre_xy": [
+          0.459,
+          0.393
+        ],
+        "near_bbox": [
+          70,
+          31,
+          226,
+          119
+        ],
+        "near_at_side_edges_pct": 0.0,
+        "depth_model": "depth-anything/Depth-Anything-V2-Small-hf (local cache, offline)",
+        "shot": 6,
+        "t0": 4.167,
+        "t1": 5.0,
+        "keyframe": "evidence/keyframes/e06_s4_pro_5s/shot06_4.58s.jpg"
+      }
+    ]
+  }
+}

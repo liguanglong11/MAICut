@@ -1,0 +1,88 @@
+{
+  "problem": "R8 over-segments e06_s4_pro_5s: authored internal boundaries 2 (3 segments), detected 6",
+  "diagnosis": "eased turntable + frame blending produce short-lived appearance changes that pass the persistent-change ratio",
+  "fix": "merge boundaries closer than min_gap (kept as lower-confidence candidates, not silently deleted)",
+  "grid": [
+    {
+      "min_gap": 0.0,
+      "dev_F1": 0.715,
+      "dev_FP": 6,
+      "test_F1": 0.629,
+      "test_FP": 9,
+      "e09_real_F1": 0.821,
+      "e09_real_FP": 13,
+      "e09_real_miss": 0
+    },
+    {
+      "min_gap": 0.4,
+      "dev_F1": 0.715,
+      "dev_FP": 6,
+      "test_F1": 0.629,
+      "test_FP": 9,
+      "e09_real_F1": 0.821,
+      "e09_real_FP": 13,
+      "e09_real_miss": 0
+    },
+    {
+      "min_gap": 0.6,
+      "dev_F1": 0.748,
+      "dev_FP": 4,
+      "test_F1": 0.612,
+      "test_FP": 8,
+      "e09_real_F1": 0.886,
+      "e09_real_FP": 7,
+      "e09_real_miss": 0
+    },
+    {
+      "min_gap": 0.8,
+      "dev_F1": 0.748,
+      "dev_FP": 4,
+      "test_F1": 0.612,
+      "test_FP": 8,
+      "e09_real_F1": 0.888,
+      "e09_real_FP": 5,
+      "e09_real_miss": 1
+    },
+    {
+      "min_gap": 1.0,
+      "dev_F1": 0.748,
+      "dev_FP": 4,
+      "test_F1": 0.612,
+      "test_FP": 8,
+      "e09_real_F1": 0.875,
+      "e09_real_FP": 5,
+      "e09_real_miss": 2
+    }
+  ],
+  "frozen_min_gap": 0.6,
+  "case_video": {
+    "id": "e06_s4_pro_5s",
+    "authored_boundaries": [
+      0.9167,
+      3.625
+    ],
+    "detected_before": [
+      0.92,
+      1.42,
+      1.92,
+      3.67,
+      4.17
+    ],
+    "detected_after": [
+      0.92,
+      1.92,
+      3.67
+    ],
+    "dropped_as_low_confidence": [
+      1.42,
+      4.17
+    ]
+  },
+  "unchanged_conditions": [
+    "R8 parameters (k=6,min_ratio=1.5)",
+    "feature extraction",
+    "ground truth labels",
+    "tolerance"
+  ],
+  "side_effects": "a real fast-cut sequence with cuts closer than min_gap will lose boundaries (see e09_real_miss / test_FP columns)"
+}

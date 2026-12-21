@@ -1,0 +1,346 @@
+{
+  "note": "hold-out: different source clip, different defect magnitude/position; evaluator rules frozen from calibration v3",
+  "rows": [
+    {
+      "case": "h_control",
+      "expected": [],
+      "flagged": [
+        "frozen_frames"
+      ],
+      "correct": false,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 5.0,
+        "freeze_starts": [
+          "2.375"
+        ],
+        "lufs": -22.4,
+        "silence": [],
+        "mean_brightness": 0.267,
+        "bars_top_bottom_ratio": [
+          0.167,
+          0.186
+        ],
+        "edge_bright_ratio": 0.0078,
+        "centre_bright_ratio": 0.3452,
+        "median_frame_brightness": 0.305,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": [
+          2.375
+        ]
+      }
+    },
+    {
+      "case": "h_black_early",
+      "expected": [
+        "black_frames"
+      ],
+      "flagged": [
+        "black_frames",
+        "frozen_frames"
+      ],
+      "correct": false,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ],
+          [
+            "0.833333",
+            "1.625"
+          ]
+        ],
+        "duration_s": 5.0,
+        "freeze_starts": [
+          "0.833333",
+          "2.375"
+        ],
+        "lufs": -22.4,
+        "silence": [],
+        "mean_brightness": 0.231,
+        "bars_top_bottom_ratio": [
+          0.143,
+          0.169
+        ],
+        "edge_bright_ratio": 0.0078,
+        "centre_bright_ratio": 0.3456,
+        "median_frame_brightness": 0.28,
+        "dark_runs_s": [
+          [
+            0.75,
+            1.75
+          ]
+        ],
+        "freeze_after_black_suppression": [
+          2.375
+        ]
+      }
+    },
+    {
+      "case": "h_dark_moderate",
+      "expected": [
+        "too_dark"
+      ],
+      "flagged": [
+        "frozen_frames",
+        "too_dark"
+      ],
+      "correct": false,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.5"
+          ],
+          [
+            "0.916667",
+            "1.416667"
+          ],
+          [
+            "3.625",
+            "4.125"
+          ]
+        ],
+        "duration_s": 5.0,
+        "freeze_starts": [
+          "1.958333",
+          "2.75"
+        ],
+        "lufs": -22.4,
+        "silence": [],
+        "mean_brightness": 0.064,
+        "bars_top_bottom_ratio": [
+          0.013,
+          0.025
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.077,
+        "dark_runs_s": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            1.0,
+            1.5
+          ],
+          [
+            3.75,
+            4.25
+          ]
+        ],
+        "freeze_after_black_suppression": [
+          1.958333,
+          2.75
+        ]
+      }
+    },
+    {
+      "case": "h_letterbox",
+      "expected": [
+        "letterbox_bars"
+      ],
+      "flagged": [
+        "frozen_frames",
+        "letterbox_bars"
+      ],
+      "correct": false,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 5.0,
+        "freeze_starts": [
+          "2.416667"
+        ],
+        "lufs": -22.4,
+        "silence": [],
+        "mean_brightness": 0.223,
+        "bars_top_bottom_ratio": [
+          0.0,
+          0.0
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.3304,
+        "median_frame_brightness": 0.255,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": [
+          2.416667
+        ]
+      }
+    },
+    {
+      "case": "h_text_bottom_edge",
+      "expected": [
+        "text_outside_safe_area"
+      ],
+      "flagged": [
+        "frozen_frames"
+      ],
+      "correct": false,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 5.0,
+        "freeze_starts": [
+          "2.375"
+        ],
+        "lufs": -22.4,
+        "silence": [],
+        "mean_brightness": 0.271,
+        "bars_top_bottom_ratio": [
+          0.167,
+          0.241
+        ],
+        "edge_bright_ratio": 0.0234,
+        "centre_bright_ratio": 0.3453,
+        "median_frame_brightness": 0.309,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": [
+          2.375
+        ]
+      }
+    },
+    {
+      "case": "h_audio_drop_late",
+      "expected": [
+        "audio_dropout"
+      ],
+      "flagged": [
+        "frozen_frames",
+        "audio_dropout"
+      ],
+      "correct": false,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 5.0,
+        "freeze_starts": [
+          "2.375"
+        ],
+        "lufs": -21.9,
+        "silence": [
+          "3.520042"
+        ],
+        "mean_brightness": 0.267,
+        "bars_top_bottom_ratio": [
+          0.167,
+          0.186
+        ],
+        "edge_bright_ratio": 0.0078,
+        "centre_bright_ratio": 0.3452,
+        "median_frame_brightness": 0.305,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": [
+          2.375
+        ]
+      }
+    }
+  ],
+  "correct": 0,
+  "total": 6,
+  "metrics": {
+    "defect_recall_cases": "5/6",
+    "note": "all six hold-out clips were also flagged frozen_frames because the SOURCE clip (E06 S4) contains a genuine 1.58 s near-static stretch (inter-frame diff < 0.002 at 64x64). The freeze flag is therefore defensible but ambiguous: a slow turntable over a static background is indistinguishable from a freeze at this resolution. The hold-out control expectation was wrong, not necessarily the evaluator."
+  },
+  "rows_v2": [
+    {
+      "case": "h_control",
+      "expected": [],
+      "flagged": [
+        "frozen_frames"
+      ],
+      "defect_recalled": true,
+      "extra_flags": [
+        "frozen_frames"
+      ]
+    },
+    {
+      "case": "h_black_early",
+      "expected": [
+        "black_frames"
+      ],
+      "flagged": [
+        "black_frames",
+        "frozen_frames"
+      ],
+      "defect_recalled": true,
+      "extra_flags": [
+        "frozen_frames"
+      ]
+    },
+    {
+      "case": "h_dark_moderate",
+      "expected": [
+        "too_dark"
+      ],
+      "flagged": [
+        "frozen_frames",
+        "too_dark"
+      ],
+      "defect_recalled": true,
+      "extra_flags": [
+        "frozen_frames"
+      ]
+    },
+    {
+      "case": "h_letterbox",
+      "expected": [
+        "letterbox_bars"
+      ],
+      "flagged": [
+        "frozen_frames",
+        "letterbox_bars"
+      ],
+      "defect_recalled": true,
+      "extra_flags": [
+        "frozen_frames"
+      ]
+    },
+    {
+      "case": "h_text_bottom_edge",
+      "expected": [
+        "text_outside_safe_area"
+      ],
+      "flagged": [
+        "frozen_frames"
+      ],
+      "defect_recalled": false,
+      "extra_flags": [
+        "frozen_frames"
+      ]
+    },
+    {
+      "case": "h_audio_drop_late",
+      "expected": [
+        "audio_dropout"
+      ],
+      "flagged": [
+        "frozen_frames",
+        "audio_dropout"
+      ],
+      "defect_recalled": true,
+      "extra_flags": [
+        "frozen_frames"
+      ]
+    }
+  ]
+}

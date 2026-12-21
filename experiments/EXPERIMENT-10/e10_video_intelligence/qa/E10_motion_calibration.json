@@ -1,0 +1,38 @@
+{
+  "static": {
+    "expected": "static",
+    "measured": {
+      "label": "static",
+      "scale_pct_per_s": 0.05,
+      "tx_pct_per_s": -0.04,
+      "ty_pct_per_s": -0.02,
+      "mean_residual": 0.013,
+      "frames_used": 47,
+      "method": "block matching (16px blocks, +-8px search, parabolic sub-pixel) + least-squares similarity fit on consecutive 12fps frames at 192px"
+    }
+  },
+  "pan_right": {
+    "expected": "pan (positive tx)",
+    "measured": {
+      "label": "pan",
+      "scale_pct_per_s": 0.01,
+      "tx_pct_per_s": -6.34,
+      "ty_pct_per_s": -0.09,
+      "mean_residual": 0.102,
+      "frames_used": 47,
+      "method": "block matching (16px blocks, +-8px search, parabolic sub-pixel) + least-squares similarity fit on consecutive 12fps frames at 192px"
+    }
+  },
+  "zoom_in": {
+    "expected": "zoom_in",
+    "measured": {
+      "label": "zoom_in",
+      "scale_pct_per_s": 1.57,
+      "tx_pct_per_s": -0.62,
+      "ty_pct_per_s": -0.83,
+      "mean_residual": 0.077,
+      "frames_used": 49,
+      "method": "block matching (16px blocks, +-8px search, parabolic sub-pixel) + least-squares similarity fit on consecutive 12fps frames at 192px"
+    }
+  }
+}

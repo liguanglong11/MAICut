@@ -1,0 +1,15 @@
+features cached 12
+e09_baseline dev F1 0.424 P 0.4 R 0.458 FP 17
+e09_baseline test F1 0.395 P 0.403 R 0.4 FP 14
+scdet10 dev F1 0.4 P 0.472 R 0.375 FP 14
+scdet10 test F1 0.412 P 0.555 R 0.358 FP 9
+scdet5 dev F1 0.353 P 0.309 R 0.5 FP 31
+scdet5 test F1 0.367 P 0.33 R 0.442 FP 25
+single_rgb_k6 dev F1 0.505 P 0.47 R 0.583 FP 18
+single_rgb_k6 test F1 0.356 P 0.323 R 0.4 FP 19
+single_hsv_k6 dev F1 0.437 P 0.447 R 0.458 FP 14
+single_hsv_k6 test F1 0.49 P 0.534 R 0.475 FP 10
+single_hist_k6 dev F1 0.497 P 0.417 R 0.625 FP 21
+single_hist_k6 test F1 0.369 P 0.348 R 0.4 FP 17
+single_ssim_k6 dev F1 0.472 P 0.388 R 0.625 FP 24
+single_ssim_k6 test F1 0.382 P 0.33 R 0.475 FP 22

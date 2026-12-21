@@ -1,0 +1,8 @@
+control expect [] flagged [] OK
+black_frames expect ['black_frames'] flagged ['black_frames', 'frozen_frames'] MISMATCH
+frozen_frames expect ['frozen_frames'] flagged ['frozen_frames'] OK
+audio_dropout expect ['audio_dropout'] flagged ['audio_dropout'] OK
+too_dark expect ['too_dark'] flagged ['too_dark'] OK
+text_outside_safe_area expect ['text_outside_safe_area'] flagged [] MISMATCH
+letterbox_bars expect ['letterbox_bars'] flagged [] MISMATCH
+correct 4 / 7

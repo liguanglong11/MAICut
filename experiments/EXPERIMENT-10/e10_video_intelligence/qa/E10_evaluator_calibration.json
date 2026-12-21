@@ -1,0 +1,274 @@
+{
+  "note": "objective automatic evaluator on known-defect clips; calibration of the MACHINE evaluator only (not human/aesthetic). v1 0/7 (head/tail fades counted as black; two cases mis-constructed) -> v2 4/7 (control clean; freeze/audio/dark correct) -> v3 fixes letterbox rule (both bands black), edge-text rule (outer 5% band vs centre) and suppresses freeze inside black spans.",
+  "version": "v3",
+  "rows": [
+    {
+      "case": "control",
+      "expected": [],
+      "flagged": [],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 6.0,
+        "freeze_starts": [],
+        "lufs": -22.8,
+        "silence": [],
+        "mean_brightness": 0.261,
+        "bars_top_bottom_ratio": [
+          0.187,
+          0.164
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.288,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": []
+      }
+    },
+    {
+      "case": "black_frames",
+      "expected": [
+        "black_frames"
+      ],
+      "flagged": [
+        "black_frames"
+      ],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ],
+          [
+            "2",
+            "3.541667"
+          ]
+        ],
+        "duration_s": 6.0,
+        "freeze_starts": [
+          "2"
+        ],
+        "lufs": -22.8,
+        "silence": [],
+        "mean_brightness": 0.186,
+        "bars_top_bottom_ratio": [
+          0.135,
+          0.088
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.166,
+        "dark_runs_s": [
+          [
+            2.0,
+            3.5
+          ]
+        ],
+        "freeze_after_black_suppression": []
+      }
+    },
+    {
+      "case": "frozen_frames",
+      "expected": [
+        "frozen_frames"
+      ],
+      "flagged": [
+        "frozen_frames"
+      ],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 6.042,
+        "freeze_starts": [
+          "2"
+        ],
+        "lufs": null,
+        "silence": [],
+        "mean_brightness": 0.233,
+        "bars_top_bottom_ratio": [
+          0.142,
+          0.185
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.269,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": [
+          2.0
+        ]
+      }
+    },
+    {
+      "case": "audio_dropout",
+      "expected": [
+        "audio_dropout"
+      ],
+      "flagged": [
+        "audio_dropout"
+      ],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 6.0,
+        "freeze_starts": [],
+        "lufs": -25.3,
+        "silence": [
+          "2.005354"
+        ],
+        "mean_brightness": 0.261,
+        "bars_top_bottom_ratio": [
+          0.187,
+          0.164
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.288,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": []
+      }
+    },
+    {
+      "case": "too_dark",
+      "expected": [
+        "too_dark"
+      ],
+      "flagged": [
+        "too_dark"
+      ],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.583333"
+          ],
+          [
+            "1.5",
+            "2.083333"
+          ],
+          [
+            "2.791667",
+            "3.375"
+          ],
+          [
+            "4",
+            "4.583333"
+          ]
+        ],
+        "duration_s": 6.0,
+        "freeze_starts": [],
+        "lufs": -22.8,
+        "silence": [],
+        "mean_brightness": 0.048,
+        "bars_top_bottom_ratio": [
+          0.021,
+          0.019
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.018,
+        "dark_runs_s": [
+          [
+            0.0,
+            0.75
+          ],
+          [
+            1.5,
+            2.0
+          ],
+          [
+            2.75,
+            3.5
+          ],
+          [
+            4.0,
+            4.75
+          ]
+        ],
+        "freeze_after_black_suppression": []
+      }
+    },
+    {
+      "case": "text_outside_safe_area",
+      "expected": [
+        "text_outside_safe_area"
+      ],
+      "flagged": [
+        "text_outside_safe_area"
+      ],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 6.0,
+        "freeze_starts": [],
+        "lufs": -22.8,
+        "silence": [],
+        "mean_brightness": 0.27,
+        "bars_top_bottom_ratio": [
+          0.322,
+          0.164
+        ],
+        "edge_bright_ratio": 0.0449,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.295,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": []
+      }
+    },
+    {
+      "case": "letterbox_bars",
+      "expected": [
+        "letterbox_bars"
+      ],
+      "flagged": [
+        "letterbox_bars"
+      ],
+      "correct": true,
+      "measurements": {
+        "black_segments": [
+          [
+            "0",
+            "0.208333"
+          ]
+        ],
+        "duration_s": 6.0,
+        "freeze_starts": [],
+        "lufs": -22.8,
+        "silence": [],
+        "mean_brightness": 0.194,
+        "bars_top_bottom_ratio": [
+          0.0,
+          0.0
+        ],
+        "edge_bright_ratio": 0.0,
+        "centre_bright_ratio": 0.0,
+        "median_frame_brightness": 0.213,
+        "dark_runs_s": [],
+        "freeze_after_black_suppression": []
+      }
+    }
+  ],
+  "correct": 7,
+  "total": 7
+}

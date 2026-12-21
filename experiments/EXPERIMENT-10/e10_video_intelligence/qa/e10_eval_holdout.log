@@ -1,0 +1,15 @@
+control expect [] flagged [] OK
+black_frames expect ['black_frames'] flagged ['black_frames'] OK
+frozen_frames expect ['frozen_frames'] flagged ['frozen_frames'] OK
+audio_dropout expect ['audio_dropout'] flagged ['audio_dropout'] OK
+too_dark expect ['too_dark'] flagged ['too_dark'] OK
+text_outside_safe_area expect ['text_outside_safe_area'] flagged ['text_outside_safe_area'] OK
+letterbox_bars expect ['letterbox_bars'] flagged ['letterbox_bars'] OK
+correct 7 / 7
+h_control expect [] flagged ['frozen_frames'] MISMATCH
+h_black_early expect ['black_frames'] flagged ['black_frames', 'frozen_frames'] MISMATCH
+h_dark_moderate expect ['too_dark'] flagged ['frozen_frames', 'too_dark'] MISMATCH
+h_letterbox expect ['letterbox_bars'] flagged ['frozen_frames', 'letterbox_bars'] MISMATCH
+h_text_bottom_edge expect ['text_outside_safe_area'] flagged ['frozen_frames'] MISMATCH
+h_audio_drop_late expect ['audio_dropout'] flagged ['frozen_frames', 'audio_dropout'] MISMATCH
+holdout correct 0 / 6
