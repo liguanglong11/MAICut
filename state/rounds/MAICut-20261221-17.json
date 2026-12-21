@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-17",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-21T11:57:56.317Z",
+  "task": {
+    "task_id": "EXPERIMENT-12-VIDEO-UNDERSTANDING-DIRECTOR-INTELLIGENCE",
+    "title": "E12推动MAICut从视频分析工具向具备理解视频/镜头/创作意图、诊断与提出改进方案的能力前进；同时诚实报告负结果与边界。",
+    "text_path": "state/tasks/MAICut-20261221-17.md",
+    "text_sha256": "306f2b8051cff96984e3a86564239f4627fa604816b97aa7314e2e0ea2b1779d"
+  },
+  "commit": "6c674fd4c378ff980a0176b50432d8e4cf1889b6",
+  "base_commit": "861c4d7dbc3f2e01515fc376e9d3d370d46e918d",
+  "branch": "experiment-12-video-understanding-director-intelligence-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/E12_REPORT.md",
+      "status": "added",
+      "lines": 100,
+      "bytes": 8763,
+      "sha256": "e26cbb321bb3ab46d51248f204965bdc7fc161206e5052610a211470234693cc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/README.md",
+      "status": "added",
+      "lines": 15,
+      "bytes": 1089,
+      "sha256": "e40f1ca45b1cea8c94f4705753131c54664a519d490102a5134427fdef6a43ab"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_audio_dropout_6s.mp4",
+      "status": "added",
+      "lines": 8732,
+      "bytes": 2261939,
+      "sha256": "05c09609504da7c749f33817933af036fff6841b84d2f6cc944b062b49bc5594"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_letterbox_6s.mp4",
+      "status": "added",
+      "lines": 7625,
+      "bytes": 1938509,
+      "sha256": "ed73cbface35e1cc5b2b132129114c22b7c90d48f9e0520fc4444adf6a4e27dd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_too_dark_6s.mp4",
+      "status": "added",
+      "lines": 7001,
+      "bytes": 1792006,
+      "sha256": "9472072cf36a848876fc1d38c834e74833e95082ece65ed58d90f0bcbf7f26d2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot1.jpg",
+      "status": "added",
+      "lines": 385,
+      "bytes": 37580,
+      "sha256": "09deb6ebfb92cc1e20ca5a5575d133e46c9dae547db15ea79a1556e1ee316e4d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot2.jpg",
+      "status": "added",
+      "lines": 491,
+      "bytes": 39884,
+      "sha256": "15fa2e9ace57a3ab6bd9e8f7775fa29998e48474efc81be5051fad2496e935a3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot3.jpg",
+      "status": "added",
+      "lines": 222,
+      "bytes": 48861,
+      "sha256": "4c6ebc207df16e5cbfeda2a625c577df2571340bf1123e68be981ea71d023860"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot4.jpg",
+      "status": "added",
+      "lines": 320,
+      "bytes": 44705,
+      "sha256": "57007d0ce721d9924b4349e7b775812287fe80815f6ffa2db8475619972440d4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot5.jpg",
+      "status": "added",
+      "lines": 433,
+      "bytes": 47140,
+      "sha256": "dacbc6e1d0472dc9a628615b0e879998485b4c79e9751ae13b59d78de66b808e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot1.jpg",
+      "status": "added",
+      "lines": 109,
+      "bytes": 17434,
+      "sha256": "3ee3eee82cb3ddcea77cda337d2e98799582a29323754663e7cb14c39dfaa624"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot2.jpg",
+      "status": "added",
+      "lines": 151,
+      "bytes": 18435,
+      "sha256": "0d651e70106b6ae02f507134445bf33e2273728c7150588d54afb9ad63d8a394"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot3.jpg",
+      "status": "added",
+      "lines": 230,
+      "bytes": 20565,
+      "sha256": "87187346ad3e2867c8d16ac9fdafd1e7243b107b5cdabf337d5b13bc4c125003"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot4.jpg",
+      "status": "added",
+      "lines": 101,
+      "bytes": 20347,
+      "sha256": "0ac85806570f1d7fd8127fef8fb15bc5b16c79ab1177b25a76dc972c57fa8b04"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot5.jpg",
+      "status": "added",
+      "lines": 135,
+      "bytes": 16576,
+      "sha256": "182a40a9b941e4f276cb45156b0cd6f504245f607a6fb84726bb19839893a87e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot6.jpg",
+      "status": "added",
+      "lines": 213,
+      "bytes": 22409,
+      "sha256": "8ac91f711f005f54aba0ca2f2a71566700751d123a26542791be659e45f83f20"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot1.jpg",
+      "status": "added",
+      "lines": 61,
+      "bytes": 20191,
+      "sha256": "7ce6e3080e18afed11f91798096340a250260b147fb94887f20066cb49ff6cc8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot2.jpg",
+      "status": "added",
+      "lines": 82,
+      "bytes": 17889,
+      "sha256": "9fac4ba7912bd0b40a2e667fb023f31fe1924cbc8d8d82497fb4d0a0c138acb8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot3.jpg",
+      "status": "added",
+      "lines": 62,
+      "bytes": 19567,
+      "sha256": "9f1fbbdcb9e69fade5c3eaa4ed22d108bf85b21f3ead4b1e36f748cba3e9bbd5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot4.jpg",
+      "status": "added",
+      "lines": 110,
+      "bytes": 25145,
+      "sha256": "0a461b9de61b15fbf38b1d7fd77994b33915195b9e0fd69e973c8ba609d49f46"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_cinematography_clip.py",
+      "status": "added",
+      "lines": 57,
+      "bytes": 4602,
+      "sha256": "be07181f232f0912333b0947c2dbfd664c5e93890e5513aec1a81c1e06286263"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_revision_experiments.py",
+      "status": "added",
+      "lines": 57,
+      "bytes": 5729,
+      "sha256": "faca5f686b63462b2aab7374bc1efc1d385bda544e836b627c67880d70383f82"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_cinematography_clip.json",
+      "status": "added",
+      "lines": 1317,
+      "bytes": 35657,
+      "sha256": "8a64319c63c866b958942ef5b5afc68ed8db2f26ef6f60296a7c24ac9347a305"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_example_analysis.json",
+      "status": "added",
+      "lines": 237,
+      "bytes": 7656,
+      "sha256": "f261419d56e716e472fa6904e3f303a04d73b009e311e2d658cf15aebcc5fdb6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_revision_experiments.json",
+      "status": "added",
+      "lines": 122,
+      "bytes": 2931,
+      "sha256": "1c9236825e4a22942d00a3de648fb8b588c43eac13a78becfb647220a8fe2497"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_cine.log",
+      "status": "added",
+      "lines": 22,
+      "bytes": 1963,
+      "sha256": "43fcee29a31c441e86581af0ab6b54d6aafde1ede8cd6c6c336a6868c5b0980e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_rev.log",
+      "status": "added",
+      "lines": 3,
+      "bytes": 196,
+      "sha256": "afea614f072ded840d123d2f3a5d559850ebd8e6bf665d17857adf2f016a45e1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/qa/qa_summary.json",
+      "status": "added",
+      "lines": 55,
+      "bytes": 1731,
+      "sha256": "b8fbc751221c5431a01db8f6dedf87dd2ffcea7f7632ccbd07d7fd1191ce6d92"
+    },
+    {
+      "path": "experiments/EXPERIMENT-12/e12_director_intelligence/research/E12_PRO_WORKFLOW.md",
+      "status": "added",
+      "lines": 23,
+      "bytes": 1943,
+      "sha256": "adffbc3bd38e2e29f7cc3ddb772c45dcbb0fe38a5342f2fb4748b527cf153b4e"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 6023,
+      "sha256": "2a7cf3681861ca00f90362d258ab0673941cb2b87c54a15db745f1307b3b33dd"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请独立复核E12：1) CLIP零样本摄影标签15镜的33%准确率是否足以判其不适合作为主路线？2) 分层示例JSON将CLIP候选、p<0.5 needs_review、作者参考、未知项分开，是否没有把单帧描述拼成“视频理解”？3) 三个客观缺陷修订（过暗/音频掉线/信箱黑边）清除标记且无新标记，是否只应称客观缺陷修复，不能说创作质量提升？4) 无盲评/真实受众/多类型新验证/无口播NO_SPEECH/视觉镜头未入Document 是否如实披露？5) 14问与能力矩阵是否自洽？",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-17/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-17/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-17/L3.json"
+  },
+  "report_sha256": {
+    "L1": "12d807a001ce82cb347cdb20b12f7eb1c64fd2d7a511bcf1d8acc139c174e57c",
+    "L2": "bbcb72e6edf86eac903bb9b9ac21045b2d9f88ed4c640cb248b489b8ba986693",
+    "L3": "50457211f12b8b1c67b60535e66508371c6f888a63fe3b6ac650f644fa3a0ba7"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-17/L3.json",
+  "status_history": [],
+  "publication": {
+    "branch": "handoff",
+    "commit": "600d020250a0077564e2aad85ca8d883c5008b85",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md"
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "f70a5f4334b21379a629540074b68769af2d5a4a6d62ec8729aaecf03582e663",
+  "publication_note": "E12 Round17 publish first attempts failed readback of old diff.patch; later verified (workbench_status)."
+}
