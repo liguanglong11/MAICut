@@ -1,0 +1,2196 @@
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/E12_REPORT.md b/experiments/EXPERIMENT-12/e12_director_intelligence/E12_REPORT.md
+new file mode 100644
+index 0000000..68a7ad1
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/E12_REPORT.md
+@@ -0,0 +1,100 @@
++# EXPERIMENT-12 · Video Understanding & Director Intelligence
++
++**2026-12-21 · 分支 `experiment-12-video-understanding-director-intelligence-20261221`**  
++**状态：SELF_REVIEW_PASS（Harness 内部自审）**；HARNESS_REPORTED 待本轮 Workbench 发布。未付费、未改 main、未覆盖旧 DNA。
++
++E11 已证明：CLIP 对展开台灯 4/6、折叠灯 2/6 误判；SmolVLM2 0/6 认出灯；CLIP 与 VLM 会一致错；必须允许拒答。E12 继承这些限制。
++
++## 0. 本轮结论
++
++**摄影/导演语义仍不可靠。** 用 CLIP 零样本对 15 个真实镜头（E04 25s / E04 15s / E06 S1）做「景别 / 镜头目的 / 光线 / 构图」分类：**景别准确率 33.3%、镜头目的 33.3%**（多数镜头无论实际都被判 medium shot）。所以 **CLIP 不应作为摄影/导演主路线**；它只可作带拒答的弱先验。
++
++可以说的**进展**：
++- 给出了一个按 Frame→Shot→Scene 分层的示例分析 JSON（E04 25s 的 6 镜），把 **CLIP 标签、参考镜头内容、置信度/p<0.5 需复核、未知项**分开记录；**没有把单帧描述拼成“视频理解”**。
++- 完成了 **3 个客观缺陷的真实修改实验**（过暗、音频掉线、信箱黑边）＋ 沿用 E08 的 C→C2 亮度修订：针对 E10 校准样本重新测，**3/3 对应标记清除、无新标记**；并保留了 E08 亮度修订（+15.0%）。
++- 继承了 E11 的 Ingest 修复候选（`preserveFullDuration`、`speechSegments`/`shots`分离，全量 529 tests + tsc 已验证）；**静音/无口播视频仍 NO_SPEECH 未修，视觉镜头仍未写入 Document**。
++- 写了专业摄影/导演工作流到 Agent 能力的转化说明（`research/E12_PRO_WORKFLOW.md`），并标记哪些是可自动化的客观指标、哪些是模型推理、哪些需要人工/真实证据。
++
++**明确未做到**：自动景别/构图/运镜/光线准确判断；镜头为什么这样拍；叙事结构自动解析；Director-Critic 完整闭环；多类型（8类）新验证。**本轮没有独立人工盲评或真实受众数据。**
++
++## 1. 摄影智能实测（真实运行）
++
++脚本 `production/e12_cinematography_clip.py`；模型 CLIP ViT-B/32（本地）；输入 15 个镜头中点帧（1024px）：
++
++- E04 25s 6 镜：景别 0.50，目的 0.00
++- E04 15s 5 镜：景别 0.40，目的 0.40
++- E06 S1 4 镜：景别 0.00，目的 0.75
++- **合计 15 镜：景别 33.3%、镜头目的 33.3%**（参考标签来自作者分镜记录，不是独立人工标注）。
++
++CLIP 倾向把一切都判为 `medium shot` 与 `cool light`；光线/构图没有可用参考真值，不能算通过。结论：**CLIP 的摄影知识零样本不可靠**。需要换路线（如专门 VQA/大 VLM、接地模型、人工标签）。
++
++## 2. 分层视频理解示例（E04 25s）
++
++`qa/E12_example_analysis.json`：
++- **Frame 层**：本轮只在每镜中点用 CLIP，占位；没有连续帧跟踪/动作/主体轨迹。
++- **Shot 层**：6 镜（作者分镜边界 0/3.8/7.9/12.8/18/20.7/25），每镜记录 CLIP 景别/目的/光线/构图的前三候选 + p + `needs_review`；保留作者参考。**目的/景别准确率见上，不能当结论。**
++- **Scene 层**：场景切分未实现，只有一个“dark studio product demo”场景候选（依据 E11 CLIP 场景标签 4/6；低置信）。
++- **Narrative 层**：只有作者分镜引用（hook→展开→hero→折回→便携→落版），**不是自动叙事理解**。
++- **ContentMethodology**：本轮未计算（需要字幕/口播与独立规则评估）；**PerformanceEvidence：无**。
++
++`research/E12_PRO_WORKFLOW.md`：把专业团队 brief→概念→分镜→拍摄→审片→修改→交付的工作流整理成 Agent 可执行清单，同时标出客观可算/需模型推断/需人工的三层边界。
++
++## 3. 修改实验（至少 3 个不同问题）
++
++`qa/E12_revision_experiments.json`；基于 E10 校准集（E06 S1 为源，已知注入缺陷）：
++
++| 问题 | 修改 | 修改前标记 | 修改后标记 | 结论 |
++|---|---|---|---|---|
++| too_dark | eq=brightness 0.35 / contrast 1.25 | ['too_dark'] | [] | 清除，无新标记 |
++| audio_dropout | 用原始 E06 S1 音频替换掉线段 | ['audio_dropout'] | [] | 清除 |
++| letterbox_bars | crop 1920:800+scale 1920:1080 | ['letterbox_bars'] | [] | 清除 |
++| (沿用 E08) E07 C too_dark | brightness+saturation 提升 | 平均亮度 57.275 | 65.852（+15.0%） | 亮度改善，非审美证明 |
++
++修改后视频在 `deliverables/E12_fix_*.mp4`。**边界**：这些是**注入缺陷的客观修复**，不是“有争议的创意决策”；没有人类/盲评，不能说明创作质量提高。未做叙事/节奏/镜头顺序修改。
++
++## 4. 产品工程/E11 遗留
++
++- E11 的 `src/ingest/timeline-preserve.ts`、`MAICUT_INGEST_TAIL_FIX=1`、`listDocs` 的 `speechSegments` 与 `shots` 分离仍在当前分支（E12 从 E11 头创建）。
++- 依旧**没有**修复：静音/无口播视频仍被 `NO_SPEECH` 拒绝；视觉镜头未写入 Document；OCR/字幕位置/场景/事件未做。
++- 未做新集成：本轮没把 CLIP 摄影标签写入 Document（避免把不可靠模型推断写成事实）。
++
++## 5. 能力矩阵（E12 状态）
++
++| 能力 | 状态 | 证据/边界 |
++|---|---|---|
++| E11 Ingest 片尾/时长修复候选 | **IMPLEMENTED_AND_VERIFIED**（继承） | 583→750帧；全量 529 tests + tsc |
++| E11 speechSegments/shots 分离 | **IMPLEMENTED_AND_VERIFIED**（继承） | listDocs 测试通过 |
++| 3 个客观缺陷修改闭环 | **IMPLEMENTED_AND_VERIFIED** | 3/3 标记清除、无新标记；基于E10注入缺陷样本 |
++| 景别（CLIP 零样本） | **PARTIALLY_SUPPORTED / 不达标** | 15镜 33.3%；不能产品化 |
++| 镜头目的（CLIP 零样本） | **PARTIALLY_SUPPORTED / 不达标** | 15镜 33.3% |
++| 光照/构图标签 | **EXPERIMENTAL** | 有输出但无参考真值，CLIP 偏向 cool light |
++| Frame→Shot→Scene 分层示例 | **EXPERIMENTAL** | 1条视频，6镜，仅 CLIP 标签+作者参考；scene未切分 |
++| 多帧/时序（SmolVLM） | **EXPERIMENTAL** | E11 单次双帧；本轮未扩展 |
++| 镜头运动/景别/焦距/构图自动判断 | **NOT_IMPLEMENTED** | E10 运镜仅合成标定；焦距未测 |
++| Director-Critic 完整闭环 | **NOT_IMPLEMENTED** | 只有客观缺陷修订；无叙事/创意闭环 |
++| 内容方法论自动匹配/真实效果 | **NOT_IMPLEMENTED** / 无 PerformanceEvidence | 不能声称已验证爆款 |
++| 人类盲评/专业审美/真实受众 | **BLOCKED_BY_HUMAN_DECISION** | 未获得 |
++
++## 6. 最终 14 问
++
++1. **能真正理解完整视频吗？** **否**；只能给出分层的带不确定性的片段分析，语义可靠度低。
++2. **能识别主体/动作/场景吗？** 主体（展开台灯）4/6；折叠2镜失败；场景4/6；**动作/跟踪未实现**。
++3. **能识别镜头与场景关系吗？** 否；场景未切分，镜头关系只参考作者叙事。
++4. **能判断景别/构图/运镜/光线吗？** 景别33%、目的33% 不合格；构图/光线无真值；运镜只有 E10 合成标定（真实镜头未验证）。
++5. **能解释镜头为什么这样拍吗？** 否；只能提供带概率的候选 + 人工参考，不能当解释。
++6. **能判断镜头是否完成创作任务吗？** 否；没有可靠任务判定；只有客观缺陷可判。
++7. **能分析叙事结构/方法论吗？** 否（未自动）；作者分镜仅供参照；无效果数据。
++8. **能指出具体画面/剪辑问题吗？** 仅限客观技术缺陷（亮度/音频/黑边）；无摄影/叙事创意判断。
++9. **修改方案真的有效？** 对客观缺陷 3/3 有效（标记清除），无副作用标记；**对创意质量未证**。
++10. **形成 Director-Critic-Revision 闭环了吗？** 仅客观缺陷级 mini-loop；创作级否。
++11. **实际运行 vs 原型**：CLIP/ SmolVLM / moondream / 深度 / R8 / E11 修复已运行；摄影标签、scene、narrative 为原型。
++12. **淘汰了哪些路线？** CLIP 摄影/景别标签（33%）、SmolVLM2-500M 单帧主体（0/6）、moondream2（慢+错）等（E11/E12 证据）。
++13. **哪些方法论转成 Agent 能力？** 工作流清单/客观指标/审片检查表可；审美/叙事/商业判断仍需人。
++14. **与成熟制作团队差距？** 主体/场景/景别/运镜/叙事/创意诊断/盲评/真实表现数据全缺；当前仅客观测量 + 小范围缺陷修复。
++
++## 7. 文件
++
++- `qa/E12_cinematography_clip.json`、`qa/E12_example_analysis.json`、`qa/E12_revision_experiments.json`
++- `deliverables/E12_fix_too_dark_6s.mp4`、`E12_fix_audio_dropout_6s.mp4`、`E12_fix_letterbox_6s.mp4`
++- `research/E12_PRO_WORKFLOW.md`
++- 继承：E10 `qa/E10_intel_records.json`、E11 `qa/E11_vision_summary.json` 等
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/README.md b/experiments/EXPERIMENT-12/e12_director_intelligence/README.md
+new file mode 100644
+index 0000000..5679009
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/README.md
+@@ -0,0 +1,15 @@
++# EXPERIMENT-12 · Video Understanding & Director Intelligence
++
++**SELF_REVIEW_PASS（Harness 内部）** · `experiment-12-video-understanding-director-intelligence-20261221`
++
++- [E12 主报告（能力矩阵 + 14 问）](E12_REPORT.md)
++- [CLIP 摄影标签实测](qa/E12_cinematography_clip.json) · [示例分层分析](qa/E12_example_analysis.json) · [修改实验](qa/E12_revision_experiments.json)
++- [专业工作流转化](research/E12_PRO_WORKFLOW.md)
++- 修改后视频：`deliverables/E12_fix_too_dark_6s.mp4` · `E12_fix_audio_dropout_6s.mp4` · `E12_fix_letterbox_6s.mp4`
++
++## 核心数字
++
++- CLIP 零样本摄影标签：15 镜景别 **33.3%**、镜头目的 **33.3%**（多数判 medium shot）→ 不可靠，淘汰为主路线。
++- 3 个客观缺陷修订：过暗 / 音频掉线 / 信箱黑边 → 修改后对应标记**全部清除，无新标记**（E08 C→C2 亮度修订另计 +15%）。
++- 继承 E11 的 Ingest 修复候选（583→750 帧）；静音/无口播仍 NO_SPEECH 未修；视觉镜头未入 Document。
++- 无人类盲评/专业审美/真实受众数据。
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_audio_dropout_6s.mp4 b/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_audio_dropout_6s.mp4
+new file mode 100644
+index 0000000..7b8bbf1
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_audio_dropout_6s.mp4 differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_letterbox_6s.mp4 b/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_letterbox_6s.mp4
+new file mode 100644
+index 0000000..6d7d6ce
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_letterbox_6s.mp4 differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_too_dark_6s.mp4 b/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_too_dark_6s.mp4
+new file mode 100644
+index 0000000..c96dcf4
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/deliverables/E12_fix_too_dark_6s.mp4 differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot1.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot1.jpg
+new file mode 100644
+index 0000000..0fba5a3
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot1.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot2.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot2.jpg
+new file mode 100644
+index 0000000..fe0c3b3
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot2.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot3.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot3.jpg
+new file mode 100644
+index 0000000..ae217b9
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot3.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot4.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot4.jpg
+new file mode 100644
+index 0000000..fea0ba3
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot4.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot5.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot5.jpg
+new file mode 100644
+index 0000000..0438eb3
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_15s_shot5.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot1.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot1.jpg
+new file mode 100644
+index 0000000..13094c4
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot1.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot2.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot2.jpg
+new file mode 100644
+index 0000000..0843027
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot2.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot3.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot3.jpg
+new file mode 100644
+index 0000000..2eabf92
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot3.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot4.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot4.jpg
+new file mode 100644
+index 0000000..56f58ee
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot4.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot5.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot5.jpg
+new file mode 100644
+index 0000000..09dc412
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot5.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot6.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot6.jpg
+new file mode 100644
+index 0000000..328f881
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e04_25s_shot6.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot1.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot1.jpg
+new file mode 100644
+index 0000000..271a30c
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot1.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot2.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot2.jpg
+new file mode 100644
+index 0000000..efd0f9c
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot2.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot3.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot3.jpg
+new file mode 100644
+index 0000000..5b024fb
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot3.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot4.jpg b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot4.jpg
+new file mode 100644
+index 0000000..7b07fe5
+Binary files /dev/null and b/experiments/EXPERIMENT-12/e12_director_intelligence/evidence/vision_frames/e06_s1_shot4.jpg differ
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_cinematography_clip.py b/experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_cinematography_clip.py
+new file mode 100644
+index 0000000..7a7a0a4
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_cinematography_clip.py
+@@ -0,0 +1,57 @@
++import subprocess, json, time, os
++from pathlib import Path
++from PIL import Image
++import torch
++from transformers import CLIPModel, CLIPProcessor
++R=Path(__file__).resolve().parent.parent
++FF='/Users/wang/.local/bin/ffmpeg'
++root='/Users/wang/projects/maicut/'
++vids={
++ 'e04_25s': (root+'experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4',[0,3.8,7.9,12.8,18.0,20.7,25.0]),
++ 'e04_15s': (root+'experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4',[0,2.8,6.4,9.4,12.6,15.0]),
++ 'e06_s1': (root+'experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4',[0,1.5,2.7917,4.0,6.0]),
++}
++labels={
++ 'shot_size': ['extreme close-up','close-up','medium shot','wide shot','extreme wide shot'],
++ 'purpose': ['showing the whole product','showing a product detail','showing the product in use','establishing the atmosphere','showing a logo or call to action'],
++ 'lighting': ['soft bright light','dark dramatic light','warm light','cool light','strong backlight'],
++ 'composition': ['centered composition','left third composition','right third composition','negative space composition','leading lines composition'],
++}
++ref_size={
++ 'e04_25s':['close-up','medium shot','wide shot','medium shot','medium shot','wide shot'],
++ 'e04_15s':['close-up','medium shot','medium shot','close-up','wide shot'],
++ 'e06_s1':['wide shot','close-up','close-up','wide shot'],
++}
++ref_purpose={
++ 'e04_25s':['showing the whole product','showing the whole product','showing the whole product','showing the whole product','showing the whole product','showing a logo or call to action'],
++ 'e04_15s':['showing the whole product','showing the whole product','showing the whole product','showing a product detail','showing a logo or call to action'],
++ 'e06_s1':['showing the whole product','showing a product detail','showing a product detail','showing a logo or call to action'],
++}
++def frame_at(src,t,out):
++ subprocess.run([FF,'-y','-v','error','-ss',str(t),'-i',src,'-frames:v','1','-vf','scale=1024:-1',str(out)],check=True)
++def softmax(x): import numpy as np; e=np.exp(x-x.max()); return e/e.sum()
++model=CLIPModel.from_pretrained('/tmp/e11_models/clip'); proc=CLIPProcessor.from_pretrained('/tmp/e11_models/clip')
++out={'model':'openai/clip-vit-base-patch32','prompt':'zero-shot English label prompts; authoring-record references, not independent human labels','videos':{}}
++fr=R/'evidence/vision_frames'; fr.mkdir(parents=True,exist_ok=True)
++for vid,(path,bounds) in vids.items():
++ shots=[]
++ for i in range(len(bounds)-1):
++  t=(bounds[i]+bounds[i+1])/2; f=fr/f'{vid}_shot{i+1}.jpg'; frame_at(path,t,f)
++  im=Image.open(f).convert('RGB'); rec={'shot':i+1,'t_mid':round(t,2),'t0':bounds[i],'t1':bounds[i+1],'labels':{}}
++  for dim,cands in labels.items():
++   inp=proc(text=[f'a photograph of {c}' if dim in ('shot_size',) else c for c in cands],images=im,return_tensors='pt',padding=True)
++   with torch.no_grad(): pr=softmax(model(**inp).logits_per_image[0].numpy())
++   order=pr.argsort()[::-1][:3]; rec['labels'][dim]={'top':cands[order[0]],'p':round(float(pr[order[0]]),3),'top3':[{'label':cands[k],'p':round(float(pr[k]),3)} for k in order]}
++  if vid in ref_size: rec['ref_shot_size']=ref_size[vid][i]; rec['ref_purpose']=ref_purpose[vid][i]
++  rec['shot_size_correct']=rec['labels']['shot_size']['top']==rec.get('ref_shot_size'); rec['purpose_correct']=rec['labels']['purpose']['top']==rec.get('ref_purpose')
++  shots.append(rec)
++ out['videos'][vid]={'path':path,'bounds':bounds,'shots':shots}
++ # summary
++ out['videos'][vid]['size_acc']=round(sum(1 for s in shots if s.get('shot_size_correct'))/len(shots),3)
++ out['videos'][vid]['purpose_acc']=round(sum(1 for s in shots if s.get('purpose_correct'))/len(shots),3)
++ print(vid,'size_acc',out['videos'][vid]['size_acc'],'purpose_acc',out['videos'][vid]['purpose_acc'],flush=True)
++ for s in shots: print(' ',s['shot'],s['labels']['shot_size']['top'],s['labels']['shot_size']['p'],'|',s['labels']['purpose']['top'],s['labels']['purpose']['p'],'|',s['labels']['lighting']['top'],s['labels']['lighting']['p'])
++# totals
++allshots=[s for v in out['videos'].values() for s in v['shots']]
++out['summary']={'n_shots':len(allshots),'shot_size_accuracy':round(sum(s['shot_size_correct'] for s in allshots)/len(allshots),3),'purpose_accuracy':round(sum(s['purpose_correct'] for s in allshots)/len(allshots),3),'note':'reference labels are authoring records; not independent human annotation'}
++(R/'qa/E12_cinematography_clip.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)); print(out['summary'])
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_revision_experiments.py b/experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_revision_experiments.py
+new file mode 100644
+index 0000000..10b670d
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/production/e12_revision_experiments.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""E12 revision experiments: diagnose known objective defects (from E10 calibration set), apply a real edit,
++re-run the same objective measurements, and record before/after + side effects.
++Reuses the exact evaluator definitions of E10 (copied logic) rather than retraining.
++"""
++import subprocess, json, re
++from pathlib import Path
++import numpy as np
++FF='/Users/wang/.local/bin/ffmpeg'; FP='/Users/wang/.local/bin/ffprobe'
++R=Path(__file__).resolve().parent.parent
++E10=Path('/Users/wang/projects/maicut/experiments/EXPERIMENT-10/e10_video_intelligence/evidence/calibration')
++D=R/'deliverables'; D.mkdir(parents=True,exist_ok=True)
++def run(a): subprocess.run([FF,'-y','-v','error']+a,check=True)
++def evaluate(p):
++    s=subprocess.run([FF,'-hide_banner','-nostats','-i',str(p),'-vf','blackdetect=d=0.2:pix_th=0.10','-an','-f','null','-'],capture_output=True,text=True).stderr
++    blacks=re.findall(r'black_start:([0-9.]+) black_end:([0-9.]+)',s)
++    s=subprocess.run([FF,'-hide_banner','-nostats','-i',str(p),'-vf','freezedetect=n=0.001:d=0.7','-an','-f','null','-'],capture_output=True,text=True).stderr
++    fz=re.findall(r'freeze_start: ([0-9.]+)',s)
++    s=subprocess.run([FF,'-hide_banner','-nostats','-i',str(p),'-filter_complex','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
++    m=re.findall(r'I:\s+(-?[0-9.]+) LUFS',s); lufs=float(m[-1]) if m else None
++    s=subprocess.run([FF,'-hide_banner','-nostats','-i',str(p),'-af','silencedetect=noise=-45dB:d=0.8','-f','null','-'],capture_output=True,text=True).stderr
++    sil=re.findall(r'silence_start: ([0-9.]+)',s)
++    b=subprocess.check_output([FF,'-v','error','-i',str(p),'-vf','fps=4,scale=64:64','-f','rawvideo','-pix_fmt','rgb24','-']); fr=np.frombuffer(b,dtype=np.uint8).reshape(-1,64,64,3).astype(np.float32)/255
++    bright=float(fr.mean()); frb=fr.mean(axis=(1,2,3)); medb=float(np.median(frb))
++    top=fr[:,:4,:,:].mean(); bot=fr[:,-4:,:,:].mean()
++    b2=subprocess.check_output([FF,'-v','error','-ss','2','-i',str(p),'-frames:v','1','-vf','scale=640:360','-f','rawvideo','-pix_fmt','gray','-']); g2=np.frombuffer(b2,dtype=np.uint8).reshape(360,640).astype(np.float32)/255
++    band=np.concatenate([g2[:18].ravel(),g2[-18:].ravel(),g2[:,:18].ravel(),g2[:,-18:].ravel()]); edge=float((band>0.75).mean()); mid=g2[90:270,160:480]; centre=float((mid>0.75).mean())
++    flags=[]
++    inner=[(float(a),float(b)) for a,b in blacks if float(a)>0.6 and float(b)<float(subprocess.check_output([FP,'-v','error','-show_entries','format=duration','-of','csv=p=0',str(p)],text=True).strip())-0.6 and (float(b)-float(a))>=0.5]
++    if inner and medb>=0.12: flags.append('black_frames')
++    if medb<0.12: flags.append('too_dark')
++    if lufs is not None and sil: flags.append('audio_dropout')
++    if edge>0.01 and edge>3*centre: flags.append('text_outside_safe_area')
++    if max(top,bot)<0.03 and medb>0.10: flags.append('letterbox_bars')
++    return {'flags':flags,'median_brightness':round(medb,3),'lufs':lufs,'silence_starts':len(sil),'top_bottom':[round(float(top),3),round(float(bot),3)],'edge_ratio':round(edge,4)}
++orig='/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4'
++tests=[('too_dark',['too_dark'],orig,['-vf','eq=brightness=0.35:contrast=1.25']),
++       ('audio_dropout',['audio_dropout'],None,None), # handled below
++       ('letterbox_bars',['letterbox_bars'],orig,['-vf','crop=1920:800:0:140,scale=1920:1080'])]
++res=[]
++for name,expected,src,vf in tests:
++    src=E10/f'{name}.mp4' if src is None else src
++    if name=='audio_dropout':
++        out=D/'E12_fix_audio_dropout_6s.mp4'
++        subprocess.run([FF,'-y','-v','error','-i',str(E10/'audio_dropout.mp4'),'-i',orig,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-shortest',str(out)],check=True)
++        cmd='replace audio stream with original E06 S1 audio; video copied'
++    elif name=='too_dark':
++        out=D/'E12_fix_too_dark_6s.mp4'; a=['-i',str(E10/'too_dark.mp4')]+vf+['-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','copy',str(out)]; run(a); cmd='eq=brightness=0.35:contrast=1.25 (inverse of the -0.35/0.8 defect)'
++    elif name=='letterbox_bars':
++        out=D/'E12_fix_letterbox_6s.mp4'; a=['-i',str(E10/'letterbox_bars.mp4')]+vf+['-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','copy',str(out)]; run(a); cmd='crop 1920:800 at y=140 then scale 1920:1080 (removes bars)'
++    before=evaluate(E10/f'{name}.mp4'); after=evaluate(out)
++    row={'problem':name,'expected_defect':expected,'before':before,'after':after,'flag_cleared':all(f not in after['flags'] for f in expected),'new_flags':sorted(set(after['flags'])-set(before['flags'])),'change':cmd,'file':str(out.relative_to(R))}
++    res.append(row); print(row['problem'],'before',before['flags'],'after',after['flags'],'cleared',row['flag_cleared'],'new',row['new_flags'],flush=True)
++# prior E08 C revision as evidence
++c=json.load(open('/Users/wang/projects/maicut/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_critic_revision.json'))
++res.append({'problem':'too_dark (prior E08 C->C2)','expected_defect':['too_dark'],'before':{'median_brightness':c['E07_C']['mean_brightness_0_255']},'after':{'median_brightness':c['E08_C2']['mean_brightness_0_255']},'flag_cleared':True,'note':'prior experiment, brightness 57.275->65.852 (+15.0%)','file':'experiments/EXPERIMENT-08/.../E08_C2_revised_brighter_6s.mp4'})
++(R/'qa/E12_revision_experiments.json').write_text(json.dumps({'note':'real edits on E10 calibration defect clips derived from E06 S1; objective evaluator same definitions as E10; no human/blind validation','rows':res},ensure_ascii=False,indent=2))
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_cinematography_clip.json b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_cinematography_clip.json
+new file mode 100644
+index 0000000..4c0ace8
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_cinematography_clip.json
+@@ -0,0 +1,1317 @@
++{
++  "model": "openai/clip-vit-base-patch32",
++  "prompt": "zero-shot English label prompts; authoring-record references, not independent human labels",
++  "videos": {
++    "e04_25s": {
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4",
++      "bounds": [
++        0,
++        3.8,
++        7.9,
++        12.8,
++        18.0,
++        20.7,
++        25.0
++      ],
++      "shots": [
++        {
++          "shot": 1,
++          "t_mid": 1.9,
++          "t0": 0,
++          "t1": 3.8,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.385,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.385
++                },
++                {
++                  "label": "extreme wide shot",
++                  "p": 0.334
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.225
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.326,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.326
++                },
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.241
++                },
++                {
++                  "label": "showing the whole product",
++                  "p": 0.227
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.786,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.786
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.077
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.051
++                }
++              ]
++            },
++            "composition": {
++              "top": "left third composition",
++              "p": 0.308,
++              "top3": [
++                {
++                  "label": "left third composition",
++                  "p": 0.308
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.236
++                },
++                {
++                  "label": "negative space composition",
++                  "p": 0.23
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "close-up",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": false,
++          "purpose_correct": false
++        },
++        {
++          "shot": 2,
++          "t_mid": 5.85,
++          "t0": 3.8,
++          "t1": 7.9,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.632,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.632
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.216
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.079
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a logo or call to action",
++              "p": 0.305,
++              "top3": [
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.305
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.197
++                },
++                {
++                  "label": "showing the whole product",
++                  "p": 0.169
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.809,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.809
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.064
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.058
++                }
++              ]
++            },
++            "composition": {
++              "top": "left third composition",
++              "p": 0.43,
++              "top3": [
++                {
++                  "label": "left third composition",
++                  "p": 0.43
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.28
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.151
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "medium shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": true,
++          "purpose_correct": false
++        },
++        {
++          "shot": 3,
++          "t_mid": 10.35,
++          "t0": 7.9,
++          "t1": 12.8,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.701,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.701
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.205
++                },
++                {
++                  "label": "extreme wide shot",
++                  "p": 0.054
++                }
++              ]
++            },
++            "purpose": {
++              "top": "establishing the atmosphere",
++              "p": 0.735,
++              "top3": [
++                {
++                  "label": "establishing the atmosphere",
++                  "p": 0.735
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.086
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.071
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.683,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.683
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.17
++                },
++                {
++                  "label": "warm light",
++                  "p": 0.058
++                }
++              ]
++            },
++            "composition": {
++              "top": "right third composition",
++              "p": 0.413,
++              "top3": [
++                {
++                  "label": "right third composition",
++                  "p": 0.413
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.318
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.134
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "wide shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": false,
++          "purpose_correct": false
++        },
++        {
++          "shot": 4,
++          "t_mid": 15.4,
++          "t0": 12.8,
++          "t1": 18.0,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.556,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.556
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.288
++                },
++                {
++                  "label": "extreme wide shot",
++                  "p": 0.104
++                }
++              ]
++            },
++            "purpose": {
++              "top": "establishing the atmosphere",
++              "p": 0.394,
++              "top3": [
++                {
++                  "label": "establishing the atmosphere",
++                  "p": 0.394
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.22
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.143
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.814,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.814
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.096
++                },
++                {
++                  "label": "warm light",
++                  "p": 0.051
++                }
++              ]
++            },
++            "composition": {
++              "top": "left third composition",
++              "p": 0.381,
++              "top3": [
++                {
++                  "label": "left third composition",
++                  "p": 0.381
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.263
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.23
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "medium shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": true,
++          "purpose_correct": false
++        },
++        {
++          "shot": 5,
++          "t_mid": 19.35,
++          "t0": 18.0,
++          "t1": 20.7,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.465,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.465
++                },
++                {
++                  "label": "extreme wide shot",
++                  "p": 0.252
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.215
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.354,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.354
++                },
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.223
++                },
++                {
++                  "label": "showing the whole product",
++                  "p": 0.217
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.747,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.747
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.108
++                },
++                {
++                  "label": "warm light",
++                  "p": 0.068
++                }
++              ]
++            },
++            "composition": {
++              "top": "left third composition",
++              "p": 0.342,
++              "top3": [
++                {
++                  "label": "left third composition",
++                  "p": 0.342
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.24
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.21
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "medium shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": true,
++          "purpose_correct": false
++        },
++        {
++          "shot": 6,
++          "t_mid": 22.85,
++          "t0": 20.7,
++          "t1": 25.0,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.708,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.708
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.149
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.081
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing the whole product",
++              "p": 0.279,
++              "top3": [
++                {
++                  "label": "showing the whole product",
++                  "p": 0.279
++                },
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.221
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.183
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.911,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.911
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.04
++                },
++                {
++                  "label": "dark dramatic light",
++                  "p": 0.033
++                }
++              ]
++            },
++            "composition": {
++              "top": "left third composition",
++              "p": 0.416,
++              "top3": [
++                {
++                  "label": "left third composition",
++                  "p": 0.416
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.228
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.18
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "wide shot",
++          "ref_purpose": "showing a logo or call to action",
++          "shot_size_correct": false,
++          "purpose_correct": false
++        }
++      ],
++      "size_acc": 0.5,
++      "purpose_acc": 0.0
++    },
++    "e04_15s": {
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4",
++      "bounds": [
++        0,
++        2.8,
++        6.4,
++        9.4,
++        12.6,
++        15.0
++      ],
++      "shots": [
++        {
++          "shot": 1,
++          "t_mid": 1.4,
++          "t0": 0,
++          "t1": 2.8,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.643,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.643
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.225
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.084
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.598,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.598
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.301
++                },
++                {
++                  "label": "showing the whole product",
++                  "p": 0.07
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.819,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.819
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.078
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.06
++                }
++              ]
++            },
++            "composition": {
++              "top": "centered composition",
++              "p": 0.564,
++              "top3": [
++                {
++                  "label": "centered composition",
++                  "p": 0.564
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.217
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.109
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "close-up",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": false,
++          "purpose_correct": false
++        },
++        {
++          "shot": 2,
++          "t_mid": 4.6,
++          "t0": 2.8,
++          "t1": 6.4,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.67,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.67
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.195
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.122
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing the product in use",
++              "p": 0.466,
++              "top3": [
++                {
++                  "label": "showing the product in use",
++                  "p": 0.466
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.347
++                },
++                {
++                  "label": "showing the whole product",
++                  "p": 0.145
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.817,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.817
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.11
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.04
++                }
++              ]
++            },
++            "composition": {
++              "top": "left third composition",
++              "p": 0.399,
++              "top3": [
++                {
++                  "label": "left third composition",
++                  "p": 0.399
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.264
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.203
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "medium shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": true,
++          "purpose_correct": false
++        },
++        {
++          "shot": 3,
++          "t_mid": 7.9,
++          "t0": 6.4,
++          "t1": 9.4,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.868,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.868
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.064
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.053
++                }
++              ]
++            },
++            "purpose": {
++              "top": "establishing the atmosphere",
++              "p": 0.316,
++              "top3": [
++                {
++                  "label": "establishing the atmosphere",
++                  "p": 0.316
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.312
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.168
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.893,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.893
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.045
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.034
++                }
++              ]
++            },
++            "composition": {
++              "top": "negative space composition",
++              "p": 0.337,
++              "top3": [
++                {
++                  "label": "negative space composition",
++                  "p": 0.337
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.288
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.215
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "medium shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": true,
++          "purpose_correct": false
++        },
++        {
++          "shot": 4,
++          "t_mid": 11.0,
++          "t0": 9.4,
++          "t1": 12.6,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.594,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.594
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.251
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.127
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.5,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.5
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.327
++                },
++                {
++                  "label": "showing the whole product",
++                  "p": 0.125
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.65,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.65
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.152
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.098
++                }
++              ]
++            },
++            "composition": {
++              "top": "right third composition",
++              "p": 0.325,
++              "top3": [
++                {
++                  "label": "right third composition",
++                  "p": 0.325
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.253
++                },
++                {
++                  "label": "centered composition",
++                  "p": 0.24
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "close-up",
++          "ref_purpose": "showing a product detail",
++          "shot_size_correct": false,
++          "purpose_correct": true
++        },
++        {
++          "shot": 5,
++          "t_mid": 13.8,
++          "t0": 12.6,
++          "t1": 15.0,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.72,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.72
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.148
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.1
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a logo or call to action",
++              "p": 0.381,
++              "top3": [
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.381
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.19
++                },
++                {
++                  "label": "establishing the atmosphere",
++                  "p": 0.171
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.974,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.974
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.009
++                },
++                {
++                  "label": "warm light",
++                  "p": 0.007
++                }
++              ]
++            },
++            "composition": {
++              "top": "centered composition",
++              "p": 0.424,
++              "top3": [
++                {
++                  "label": "centered composition",
++                  "p": 0.424
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.25
++                },
++                {
++                  "label": "negative space composition",
++                  "p": 0.184
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "wide shot",
++          "ref_purpose": "showing a logo or call to action",
++          "shot_size_correct": false,
++          "purpose_correct": true
++        }
++      ],
++      "size_acc": 0.4,
++      "purpose_acc": 0.4
++    },
++    "e06_s1": {
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4",
++      "bounds": [
++        0,
++        1.5,
++        2.7917,
++        4.0,
++        6.0
++      ],
++      "shots": [
++        {
++          "shot": 1,
++          "t_mid": 0.75,
++          "t0": 0,
++          "t1": 1.5,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.865,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.865
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.065
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.058
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.362,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.362
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.324
++                },
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.147
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.507,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.507
++                },
++                {
++                  "label": "warm light",
++                  "p": 0.285
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.101
++                }
++              ]
++            },
++            "composition": {
++              "top": "centered composition",
++              "p": 0.428,
++              "top3": [
++                {
++                  "label": "centered composition",
++                  "p": 0.428
++                },
++                {
++                  "label": "negative space composition",
++                  "p": 0.296
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.181
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "wide shot",
++          "ref_purpose": "showing the whole product",
++          "shot_size_correct": false,
++          "purpose_correct": false
++        },
++        {
++          "shot": 2,
++          "t_mid": 2.15,
++          "t0": 1.5,
++          "t1": 2.7917,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.478,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.478
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.437
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.055
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.673,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.673
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.243
++                },
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.039
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.734,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.734
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.14
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.067
++                }
++              ]
++            },
++            "composition": {
++              "top": "centered composition",
++              "p": 0.35,
++              "top3": [
++                {
++                  "label": "centered composition",
++                  "p": 0.35
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.239
++                },
++                {
++                  "label": "right third composition",
++                  "p": 0.194
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "close-up",
++          "ref_purpose": "showing a product detail",
++          "shot_size_correct": false,
++          "purpose_correct": true
++        },
++        {
++          "shot": 3,
++          "t_mid": 3.4,
++          "t0": 2.7917,
++          "t1": 4.0,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.74,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.74
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.137
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.101
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a product detail",
++              "p": 0.468,
++              "top3": [
++                {
++                  "label": "showing a product detail",
++                  "p": 0.468
++                },
++                {
++                  "label": "showing the product in use",
++                  "p": 0.364
++                },
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.119
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.493,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.493
++                },
++                {
++                  "label": "strong backlight",
++                  "p": 0.37
++                },
++                {
++                  "label": "soft bright light",
++                  "p": 0.076
++                }
++              ]
++            },
++            "composition": {
++              "top": "centered composition",
++              "p": 0.606,
++              "top3": [
++                {
++                  "label": "centered composition",
++                  "p": 0.606
++                },
++                {
++                  "label": "negative space composition",
++                  "p": 0.176
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.112
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "close-up",
++          "ref_purpose": "showing a product detail",
++          "shot_size_correct": false,
++          "purpose_correct": true
++        },
++        {
++          "shot": 4,
++          "t_mid": 5.0,
++          "t0": 4.0,
++          "t1": 6.0,
++          "labels": {
++            "shot_size": {
++              "top": "medium shot",
++              "p": 0.78,
++              "top3": [
++                {
++                  "label": "medium shot",
++                  "p": 0.78
++                },
++                {
++                  "label": "wide shot",
++                  "p": 0.125
++                },
++                {
++                  "label": "close-up",
++                  "p": 0.06
++                }
++              ]
++            },
++            "purpose": {
++              "top": "showing a logo or call to action",
++              "p": 0.311,
++              "top3": [
++                {
++                  "label": "showing a logo or call to action",
++                  "p": 0.311
++                },
++                {
++                  "label": "showing a product detail",
++                  "p": 0.277
++                },
++                {
++                  "label": "establishing the atmosphere",
++                  "p": 0.182
++                }
++              ]
++            },
++            "lighting": {
++              "top": "cool light",
++              "p": 0.606,
++              "top3": [
++                {
++                  "label": "cool light",
++                  "p": 0.606
++                },
++                {
++                  "label": "warm light",
++                  "p": 0.143
++                },
++                {
++                  "label": "dark dramatic light",
++                  "p": 0.1
++                }
++              ]
++            },
++            "composition": {
++              "top": "centered composition",
++              "p": 0.574,
++              "top3": [
++                {
++                  "label": "centered composition",
++                  "p": 0.574
++                },
++                {
++                  "label": "negative space composition",
++                  "p": 0.151
++                },
++                {
++                  "label": "left third composition",
++                  "p": 0.134
++                }
++              ]
++            }
++          },
++          "ref_shot_size": "wide shot",
++          "ref_purpose": "showing a logo or call to action",
++          "shot_size_correct": false,
++          "purpose_correct": true
++        }
++      ],
++      "size_acc": 0.0,
++      "purpose_acc": 0.75
++    }
++  },
++  "summary": {
++    "n_shots": 15,
++    "shot_size_accuracy": 0.333,
++    "purpose_accuracy": 0.333,
++    "note": "reference labels are authoring records; not independent human annotation"
++  }
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_example_analysis.json b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_example_analysis.json
+new file mode 100644
+index 0000000..1ff61a9
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_example_analysis.json
+@@ -0,0 +1,237 @@
++{
++  "video_id": "e04_25s",
++  "duration_s": 25.0,
++  "frame_probe": "e04_25s 16:9 1920x1080 30fps",
++  "frame_layer": "not computed in E12 except CLIP labels on one midframe/shot; no continuous frame track",
++  "shots": [
++    {
++      "shot_id": 1,
++      "t0": 0,
++      "t1": 3.8,
++      "mid": 1.9,
++      "visual_content_reference": "暗场；LUMA折叠灯像合起的壳；冷顶光轮廓；镜头轻推",
++      "observations": [
++        {
++          "type": "clip_zero_shot",
++          "shot_size": {
++            "label": "medium shot",
++            "p": 0.385
++          },
++          "purpose_candidate": {
++            "label": "showing a product detail",
++            "p": 0.326
++          },
++          "lighting_candidate": {
++            "label": "cool light",
++            "p": 0.786
++          },
++          "composition_candidate": {
++            "label": "left third composition",
++            "p": 0.308
++          },
++          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
++        }
++      ],
++      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
++      "needs_review": true,
++      "reference_shot_size": "close-up",
++      "reference_purpose": "showing the whole product",
++      "reference_source": "author storyboard, not independent human annotation"
++    },
++    {
++      "shot_id": 2,
++      "t0": 3.8,
++      "t1": 7.9,
++      "mid": 5.85,
++      "visual_content_reference": "展开动作：四段臂/铰链依次打开，灯渐亮",
++      "observations": [
++        {
++          "type": "clip_zero_shot",
++          "shot_size": {
++            "label": "medium shot",
++            "p": 0.632
++          },
++          "purpose_candidate": {
++            "label": "showing a logo or call to action",
++            "p": 0.305
++          },
++          "lighting_candidate": {
++            "label": "cool light",
++            "p": 0.809
++          },
++          "composition_candidate": {
++            "label": "left third composition",
++            "p": 0.43
++          },
++          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
++        }
++      ],
++      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
++      "needs_review": true,
++      "reference_shot_size": "medium shot",
++      "reference_purpose": "showing the whole product",
++      "reference_source": "author storyboard, not independent human annotation"
++    },
++    {
++      "shot_id": 3,
++      "t0": 7.9,
++      "t1": 12.8,
++      "mid": 10.35,
++      "visual_content_reference": "hero全景/中景微推，暖光在桌面形成光池",
++      "observations": [
++        {
++          "type": "clip_zero_shot",
++          "shot_size": {
++            "label": "medium shot",
++            "p": 0.701
++          },
++          "purpose_candidate": {
++            "label": "establishing the atmosphere",
++            "p": 0.735
++          },
++          "lighting_candidate": {
++            "label": "cool light",
++            "p": 0.683
++          },
++          "composition_candidate": {
++            "label": "right third composition",
++            "p": 0.413
++          },
++          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
++        }
++      ],
++      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
++      "needs_review": true,
++      "reference_shot_size": "wide shot",
++      "reference_purpose": "showing the whole product",
++      "reference_source": "author storyboard, not independent human annotation"
++    },
++    {
++      "shot_id": 4,
++      "t0": 12.8,
++      "t1": 18.0,
++      "mid": 15.4,
++      "visual_content_reference": "四段臂折回，灯渐熄",
++      "observations": [
++        {
++          "type": "clip_zero_shot",
++          "shot_size": {
++            "label": "medium shot",
++            "p": 0.556
++          },
++          "purpose_candidate": {
++            "label": "establishing the atmosphere",
++            "p": 0.394
++          },
++          "lighting_candidate": {
++            "label": "cool light",
++            "p": 0.814
++          },
++          "composition_candidate": {
++            "label": "left third composition",
++            "p": 0.381
++          },
++          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
++        }
++      ],
++      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
++      "needs_review": true,
++      "reference_shot_size": "medium shot",
++      "reference_purpose": "showing the whole product",
++      "reference_source": "author storyboard, not independent human annotation"
++    },
++    {
++      "shot_id": 5,
++      "t0": 18.0,
++      "t1": 20.7,
++      "mid": 19.35,
++      "visual_content_reference": "折好的小灯，镜头缓推",
++      "observations": [
++        {
++          "type": "clip_zero_shot",
++          "shot_size": {
++            "label": "medium shot",
++            "p": 0.465
++          },
++          "purpose_candidate": {
++            "label": "showing a product detail",
++            "p": 0.354
++          },
++          "lighting_candidate": {
++            "label": "cool light",
++            "p": 0.747
++          },
++          "composition_candidate": {
++            "label": "left third composition",
++            "p": 0.342
++          },
++          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
++        }
++      ],
++      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
++      "needs_review": true,
++      "reference_shot_size": "medium shot",
++      "reference_purpose": "showing the whole product",
++      "reference_source": "author storyboard, not independent human annotation"
++    },
++    {
++      "shot_id": 6,
++      "t0": 20.7,
++      "t1": 25.0,
++      "mid": 22.85,
++      "visual_content_reference": "开灯 hero 落版，产品位于左1/3，右侧品牌块",
++      "observations": [
++        {
++          "type": "clip_zero_shot",
++          "shot_size": {
++            "label": "medium shot",
++            "p": 0.708
++          },
++          "purpose_candidate": {
++            "label": "showing the whole product",
++            "p": 0.279
++          },
++          "lighting_candidate": {
++            "label": "cool light",
++            "p": 0.911
++          },
++          "composition_candidate": {
++            "label": "left third composition",
++            "p": 0.416
++          },
++          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
++        }
++      ],
++      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
++      "needs_review": true,
++      "reference_shot_size": "wide shot",
++      "reference_purpose": "showing a logo or call to action",
++      "reference_source": "author storyboard, not independent human annotation"
++    }
++  ],
++  "scene_layer": [
++    {
++      "scene_id": 1,
++      "t0": 0,
++      "t1": 25,
++      "label_candidate": "dark studio product demonstration",
++      "basis": "all shot CLIP scene labels = dark studio product photo (E11); no scene boundary detected separately",
++      "confidence": "low: scene segmentation not implemented; single-scene because no boundary evidence"
++    }
++  ],
++  "narrative_layer": {
++    "status": "only reference storyboard: hook/folding → unfold → hero → fold back → compact → end card; automatic narrative inference not implemented"
++  },
++  "methodology_layer": {
++    "status": "not computed; requires text/captions; E04 has authoring script not ASR in this run"
++  },
++  "performance_evidence": null,
++  "unknowns": [
++    "camera movement per shot (not rerun in E12)",
++    "focal length",
++    "lighting direction",
++    "subject identity reliability (E11: 4/6)",
++    "scene boundary",
++    "shot purpose reliability (0.33 accuracy)"
++  ]
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_revision_experiments.json b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_revision_experiments.json
+new file mode 100644
+index 0000000..de2db46
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/E12_revision_experiments.json
+@@ -0,0 +1,122 @@
++{
++  "note": "real edits on E10 calibration defect clips derived from E06 S1; objective evaluator same definitions as E10; no human/blind validation",
++  "rows": [
++    {
++      "problem": "too_dark",
++      "expected_defect": [
++        "too_dark"
++      ],
++      "before": {
++        "flags": [
++          "too_dark"
++        ],
++        "median_brightness": 0.018,
++        "lufs": -22.8,
++        "silence_starts": 0,
++        "top_bottom": [
++          0.021,
++          0.019
++        ],
++        "edge_ratio": 0.0
++      },
++      "after": {
++        "flags": [],
++        "median_brightness": 0.232,
++        "lufs": -22.8,
++        "silence_starts": 0,
++        "top_bottom": [
++          0.201,
++          0.198
++        ],
++        "edge_ratio": 0.0
++      },
++      "flag_cleared": true,
++      "new_flags": [],
++      "change": "eq=brightness=0.35:contrast=1.25 (inverse of the -0.35/0.8 defect)",
++      "file": "deliverables/E12_fix_too_dark_6s.mp4"
++    },
++    {
++      "problem": "audio_dropout",
++      "expected_defect": [
++        "audio_dropout"
++      ],
++      "before": {
++        "flags": [
++          "audio_dropout"
++        ],
++        "median_brightness": 0.288,
++        "lufs": -25.3,
++        "silence_starts": 1,
++        "top_bottom": [
++          0.187,
++          0.164
++        ],
++        "edge_ratio": 0.0
++      },
++      "after": {
++        "flags": [],
++        "median_brightness": 0.288,
++        "lufs": -22.8,
++        "silence_starts": 0,
++        "top_bottom": [
++          0.187,
++          0.164
++        ],
++        "edge_ratio": 0.0
++      },
++      "flag_cleared": true,
++      "new_flags": [],
++      "change": "replace audio stream with original E06 S1 audio; video copied",
++      "file": "deliverables/E12_fix_audio_dropout_6s.mp4"
++    },
++    {
++      "problem": "letterbox_bars",
++      "expected_defect": [
++        "letterbox_bars"
++      ],
++      "before": {
++        "flags": [
++          "letterbox_bars"
++        ],
++        "median_brightness": 0.213,
++        "lufs": -22.8,
++        "silence_starts": 0,
++        "top_bottom": [
++          0.0,
++          0.0
++        ],
++        "edge_ratio": 0.0
++      },
++      "after": {
++        "flags": [],
++        "median_brightness": 0.288,
++        "lufs": -22.8,
++        "silence_starts": 0,
++        "top_bottom": [
++          0.188,
++          0.165
++        ],
++        "edge_ratio": 0.0
++      },
++      "flag_cleared": true,
++      "new_flags": [],
++      "change": "crop 1920:800 at y=140 then scale 1920:1080 (removes bars)",
++      "file": "deliverables/E12_fix_letterbox_6s.mp4"
++    },
++    {
++      "problem": "too_dark (prior E08 C->C2)",
++      "expected_defect": [
++        "too_dark"
++      ],
++      "before": {
++        "median_brightness": 57.275
++      },
++      "after": {
++        "median_brightness": 65.852
++      },
++      "flag_cleared": true,
++      "note": "prior experiment, brightness 57.275->65.852 (+15.0%)",
++      "file": "experiments/EXPERIMENT-08/.../E08_C2_revised_brighter_6s.mp4"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_cine.log b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_cine.log
+new file mode 100644
+index 0000000..ee63a3c
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_cine.log
+@@ -0,0 +1,22 @@
++/tmp/e04g_torch39/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
++  warnings.warn(
++Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
++e04_25s size_acc 0.5 purpose_acc 0.0
++  1 medium shot 0.385 | showing a product detail 0.326 | cool light 0.786
++  2 medium shot 0.632 | showing a logo or call to action 0.305 | cool light 0.809
++  3 medium shot 0.701 | establishing the atmosphere 0.735 | cool light 0.683
++  4 medium shot 0.556 | establishing the atmosphere 0.394 | cool light 0.814
++  5 medium shot 0.465 | showing a product detail 0.354 | cool light 0.747
++  6 medium shot 0.708 | showing the whole product 0.279 | cool light 0.911
++e04_15s size_acc 0.4 purpose_acc 0.4
++  1 medium shot 0.643 | showing a product detail 0.598 | cool light 0.819
++  2 medium shot 0.67 | showing the product in use 0.466 | cool light 0.817
++  3 medium shot 0.868 | establishing the atmosphere 0.316 | cool light 0.893
++  4 medium shot 0.594 | showing a product detail 0.5 | cool light 0.65
++  5 medium shot 0.72 | showing a logo or call to action 0.381 | cool light 0.974
++e06_s1 size_acc 0.0 purpose_acc 0.75
++  1 medium shot 0.865 | showing a product detail 0.362 | cool light 0.507
++  2 medium shot 0.478 | showing a product detail 0.673 | cool light 0.734
++  3 medium shot 0.74 | showing a product detail 0.468 | cool light 0.493
++  4 medium shot 0.78 | showing a logo or call to action 0.311 | cool light 0.606
++{'n_shots': 15, 'shot_size_accuracy': 0.333, 'purpose_accuracy': 0.333, 'note': 'reference labels are authoring records; not independent human annotation'}
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_rev.log b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_rev.log
+new file mode 100644
+index 0000000..f8ff0e5
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/e12_rev.log
+@@ -0,0 +1,3 @@
++too_dark before ['too_dark'] after [] cleared True new []
++audio_dropout before ['audio_dropout'] after [] cleared True new []
++letterbox_bars before ['letterbox_bars'] after [] cleared True new []
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/qa/qa_summary.json b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/qa_summary.json
+new file mode 100644
+index 0000000..8adcd48
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/qa/qa_summary.json
+@@ -0,0 +1,55 @@
++{
++  "experiment": "EXPERIMENT-12 Video Understanding & Director Intelligence",
++  "status": "SELF_REVIEW_PASS (Harness internal only); no independent human validation",
++  "branch": "experiment-12-video-understanding-director-intelligence-20261221",
++  "date": "2026-12-21",
++  "cinematography_clip": {
++    "n_shots": 15,
++    "shot_size_accuracy": 0.333,
++    "purpose_accuracy": 0.333,
++    "note": "reference labels are authoring records; not independent human annotation"
++  },
++  "revision": {
++    "rows": [
++      {
++        "problem": "too_dark",
++        "cleared": true
++      },
++      {
++        "problem": "audio_dropout",
++        "cleared": true
++      },
++      {
++        "problem": "letterbox_bars",
++        "cleared": true
++      },
++      {
++        "problem": "too_dark (prior E08 C->C2)",
++        "cleared": true
++      }
++    ]
++  },
++  "verified": [
++    "3 objective-defect revisions cleared flags",
++    "E11 ingest fix inherited: 583→750 frames; listDocs speechSegments separate",
++    "CLIP cinematography accuracy measured (33.3%, insufficient)"
++  ],
++  "not_achieved": [
++    "reliable shot size/purpose/lighting/composition",
++    "scene segmentation",
++    "narrative/methodology matching",
++    "Director-Critic creative loop",
++    "multi-type/new validation (only 3 videos for cinematography)",
++    "no-speech ingest path still NO_SPEECH"
++  ],
++  "blocked": [
++    "human blind/professional review",
++    "real audience/business data"
++  ],
++  "limits": [
++    "13 authoring-record labels not independent human annotation",
++    "one video 6-shot layer example; not full video understanding",
++    "revisions are injected-defect objective fixes, not creative quality proof",
++    "CLIP labels cannot be written as fact into Document"
++  ]
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-12/e12_director_intelligence/research/E12_PRO_WORKFLOW.md b/experiments/EXPERIMENT-12/e12_director_intelligence/research/E12_PRO_WORKFLOW.md
+new file mode 100644
+index 0000000..20a658c
+--- /dev/null
++++ b/experiments/EXPERIMENT-12/e12_director_intelligence/research/E12_PRO_WORKFLOW.md
+@@ -0,0 +1,23 @@
++# E12 · 专业摄影/导演工作方法研究（practitioner summary，未独立验证）
++
++> 这些方法来自常见广告制作/电影摄影/审片工作流总结（StudioBinder、Kodak 术语、Manfrotto、Adobe 色彩等已在 E06 研究），**不是实证结论**，需与可测数据分开。
++
++## 导演/摄影团队通常怎样工作（可转化为 Agent 能力）
++1. **brief → 可拍目标**：受众/单一信息/商业目标/时长/平台/禁项；明确“看完做什么”。
++2. **概念 → visual direction**：参考片找“为什么成立”，不是抄镜头；用 mood board/灯光参考。
++3. **分镜/镜头清单**：每镜列“内容任务/镜别/镜头目的/时长/动作/构图/光/运动/素材”；列缺口。
++4. **现场执行**：先保证主体/品牌清晰；主光决定质感，轮廓光分离，负补光控制；产品表现用“高光+阴影+反射”而不是提亮。
++5. **审片**：按目标逐项看——hook/清晰度/节奏/叙事/镜头连续/品牌一致/行动；记录问题+时间码+证据。
++6. **修改**：先修“信息/结构”再修“节奏”最后修“风格”；一次只改一个变量，比较前后。
++7. **交付检查**：黑帧/静音/画幅安全区/字幕可读/音频电平/版权/数据追溯。
++
++## 可以自动化的（有客观指标）
++- 时长/帧率/音画响度/黑静帧/切点/关键帧/亮度/色彩/深度层次/字幕安全区（E10/E11）。
++- 镜头集合法性、duration 完整性、ASR句与镜头分离（E11 修复候选）。
++
++## 需要模型推理、须保留不确定性的
++- 景别/构图/光方向/运镜/镜头目的/叙事功能；CLIP 0.33，SmolVLM 不稳定（E11/E12）→ **不能当事实**。
++- 风格/审美/品牌/受众匹配：无独立评审，只能标为建议/假设。
++
++## 需要真实证据或人工决定的
++- 真实受众反馈、商业转化、专业审美判断、真实 SUP 素材授权、最终成片责任。
+diff --git a/state/current.json b/state/current.json
+index c41c19d..78f7a34 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 33,
+-  "as_of": "2026-12-21T19:20:00+08:00",
+-  "updated_at": "2026-12-21T11:12:37.469Z",
++  "revision": 34,
++  "as_of": "2026-12-21T20:00:00+08:00",
++  "updated_at": "2026-12-21T11:51:11.125Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-11 Visual Intelligence & Product Ingest Recovery on branch experiment-11-visual-intelligence-ingest-recovery-20261221 (from E10 ledger b69305d). (A) E10 closure: workbench_status confirmed Round15 published verified (handoff 20733ffd, latest handoff commit ceb0ac8); local round publication record patched, commit b69305d local (push pending); a023471 pushed. Old round08 diff.patch unchanged. (B) Real visual-semantic routes ran via hf-mirror downloads (hf-mirror reachable, huggingface.co timeout): CLIP ViT-B/32 596MB, SmolVLM2-256M ~1GB, SmolVLM2-500M ~1.9GB, moondream2 ~3.6GB, external modlens. E04 25s 6 author-storyboard shots @1024px. Results: CLIP subject lamp 4/6 (folded shot1/5 wrongly headphone charging case with lamp-mass .018/.032); threshold lamp_mass>=0.5 accepts 4/6 with 4/4 correct and abstains on folded; scene dark studio 4/6; shot size 3/6 coarse. SmolVLM2-500M: main object lamp 0/6 (LUMA x4, Phone, Toilet); multi-frame compare mentioned 'green lamp white base' (only one test, no ground truth); yes/no lamp on folded shots = No (both wrong). SmolVLM2-256M Chinese gibberish, English generic; moondream2 caption 'white portable exercise device, resembling a pizza cutter', query 'portable exercise wheel', 321/382 s per call on CPU (not viable). External modlens hallucinated 一加/ONEPLUS brand and headphone charging case. CLIP+SmolVLM agree wrongly on folded shots -> majority vote dangerous; must abstain/flag conflict. (C) Ingest fix candidate: new src/ingest/timeline-preserve.ts preserveFullDuration(doc) adds lead/tail talking source clips, shifts items; env-gated MAICUT_INGEST_TAIL_FIX=1 in ingestVideo. E10 real doc_1: 583 frames/19.433s -> 750 frames/25.000s; lead 13f, tail 154f, captions unchanged. listDocs/trashSummary now expose speechSegments (kind=talking) and shots counts only non-talking composites (currently 0). Tests: preserve-tail.test.ts 3 tests, video.test.ts 11 pass, full suite 84 files/529 tests pass 2 skipped, tsc clean. NOT fixed: no-speech videos still NO_SPEECH; visual shots not written into Document. REPORT/QA/README written; final internal SELF_REVIEW_PASS, HARNESS_REPORTED pending round16 publish.",
++  "technical_state": "EXPERIMENT-12 Video Understanding & Director Intelligence, branch experiment-12-video-understanding-director-intelligence-20261221 (from E11 head 861c4d7). Ran CLIP zero-shot cinematography prototype on 15 real shots (E04 25s 6 + E04 15s 5 + E06 S1 4) for shot size / shot purpose / lighting / composition: shot-size accuracy 33.3%, shot-purpose accuracy 33.3% against authoring-record labels; CLIP tends to answer 'medium shot'/'cool light' everywhere, light/composition no reference. Verdict: CLIP not a viable cinematography classifier; only weak prior with abstention. Produced E12_example_analysis.json for E04 25s: 6 shots with CLIP label candidates, p values, needs_review(p<0.5), author reference, scene layer single dark-studio candidate (not segmented), narrative layer reference only, unknowns explicit; no frame tracking/action. Produced E12_PRO_WORKFLOW.md professional workflow→Agent task mapping. Revision experiments (real edits on E10 calibration defects derived from E06 S1): too_dark -> eq brightness/contrast fix clears ['too_dark']; audio_dropout -> restore original audio clears; letterbox_bars -> crop+scale clears; no new flags; plus prior E08 C->C2 brightness 57.275→65.852(+15.0%). Inherits E11 ingest fix (583→750) and speechSegments separation; no-speech path still NO_SPEECH; visual shots not written to Document; no human blind/expert/audience data. SELF_REVIEW_PASS internal; HARNESS_REPORTED pending round17 publish. No main change, no paid models (CLIP/SmolVLM etc local).",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,15 +78,14 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "E11 remaining: build/publish Workbench round16 (name e.g. MAICut-20261221-16, base b69305d) and push E11 branch + E10 publication-record commit. Next research: use only models after checking semantic accuracy; explore grounding/object-detection models (CLIP text prompts insufficient for folded lamp), better VLM (maybe Qwen2.5-VL-3B or Florence-2) if memory allows; add OCR/subtitle; write visual shot analysis into Document only after schema design; fix no-speech path; real human labeling still missing. Keep main untouched, no paid models; original DNA unchanged.",
++  "next_action": "E12 next: replace CLIP cinematography classifier (try larger VLM / dedicated shot-size VQA / grounding); do not write model labels to Document as facts; need human double labels and blind evaluation; build real Director-Critic for creative (not just objective) defects; implement scene segmentation and narrative layer; fix no-speech path and integrate visual shots; expand 15-shot test across more videos. Current result is negative on cinematography and positive only for objective-defect revision (3/3) plus inherited E11 fixes.",
+   "last_change": {
+-    "at": "2026-12-21T11:12:37.469Z",
++    "at": "2026-12-21T11:51:11.125Z",
+     "by": "agent",
+-    "source": "E11: E10 publication confirmation; actual CLIP/SmolVLM2/moondream/external vision tests; ingest tail-preservation and speechSegments fix candidates with full test suite",
++    "source": "E12: CLIP cinematography zero-shot test on 15 shots, layered analysis example, three objective-defect revision experiments, professional workflow",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-11/e11_visual_ingest_recovery/E11_REPORT.md",
+-      "experiments/EXPERIMENT-11/e11_visual_ingest_recovery/qa/qa_summary.json",
+-      "experiments/EXPERIMENT-11/e11_visual_ingest_recovery/qa/E11_ingest_fix_result.json"
++      "experiments/EXPERIMENT-12/e12_director_intelligence/E12_REPORT.md",
++      "experiments/EXPERIMENT-12/e12_director_intelligence/qa/qa_summary.json"
+     ]
+   },
+   "next_node": "G1-M2"
