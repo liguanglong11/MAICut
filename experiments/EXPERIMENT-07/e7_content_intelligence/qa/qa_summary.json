@@ -1,0 +1,91 @@
+{
+  "experiment": "EXPERIMENT-07 Content Intelligence: Video DNA × Viral Methodology Integration & Validation",
+  "date": "2026-12-21",
+  "status": "SELF_REVIEW_PASS (Harness internal delivery/evidence/limits only; not independent/commercial validation)",
+  "branch": "experiment-07-content-intelligence-20261221",
+  "base_head": "2095f3935094b64b13d0bea48416cc51de27c276",
+  "videos": [
+    {
+      "file": "deliverables/E07_A_general_method_6s.mp4",
+      "duration_s": 6.0,
+      "frames": 144,
+      "w": 1920,
+      "h": 1080,
+      "fps": "24/1",
+      "audio": true,
+      "bytes": 3436236,
+      "sha256": "13c7c416b1d65673e7c7f7232bff8a123a9e42673766bc4519633062a7111fab"
+    },
+    {
+      "file": "deliverables/E07_B_viral_methodology_6s.mp4",
+      "duration_s": 6.0,
+      "frames": 144,
+      "w": 1920,
+      "h": 1080,
+      "fps": "24/1",
+      "audio": true,
+      "bytes": 2771593,
+      "sha256": "78395934434f53df2a6b690296c15bc673bfae04b710abe72da16c0c291cf046"
+    },
+    {
+      "file": "deliverables/E07_C_methodology_plus_dna_6s.mp4",
+      "duration_s": 6.0,
+      "frames": 144,
+      "w": 1920,
+      "h": 1080,
+      "fps": "24/1",
+      "audio": true,
+      "bytes": 2367453,
+      "sha256": "f4fbf904e5a5f5d2b256d70cb25f853f3f4bfce47612247a635286bd16daae40"
+    }
+  ],
+  "round_control": "A=existing E06 S1 PRO general method; B=new historical 7-beat/7-position; C=B + real qingshu OPPO DNA moves/newlook; same LUMA/same 6.000s/144f/1920x1080/24fps/AAC/same ambient motif.",
+  "dna_quality": {
+    "files": 111,
+    "v1_named": 45,
+    "unique_sources": 95,
+    "duplicated_source_values": 7,
+    "unique_ids": 105,
+    "schema_version": {
+      "none": 95,
+      "2": 9,
+      "dna-v2": 5,
+      "norm-v1": 2
+    },
+    "v2_explicit": 9,
+    "readme_claim_active24": "unverified"
+  },
+  "recovery": {
+    "methodology_files_claim": "85 files ~1.43MB (prior P0.5-02; not fully recounted)",
+    "steps": 8,
+    "structure_positions": 7,
+    "formulas": 21,
+    "hooks": "K1-K7",
+    "td_rules": 10,
+    "templates": 9,
+    "template_shots": 69,
+    "asset_specs": 19,
+    "copy_basic": 84,
+    "copy_variants": 207,
+    "functions_verified": "buildScript/injectAll/fitTotal/diffShots/mergePatch/applyTemplate (prior audit source-level)"
+  },
+  "reference_assets": {
+    "product_ad": [
+      "E04 25s LUMA storyboard + actual ingest test"
+    ],
+    "brand_space": [
+      "E04 44.13s brand evidence film; current ingest 422 NO_SPEECH"
+    ],
+    "douyin": [
+      "old DNA dna_93c7db0f48.json (132.78s,67 cuts,product_showcase)"
+    ]
+  },
+  "gaps": [
+    "only one A/B/C product group produced; other two categories analysis only — no new E07 videos",
+    "old analyze.py not rerun; dependencies missing",
+    "no blind/expert/audience/performance data",
+    "new tech candidates not actually tested",
+    "A production time not comparable (prior round tooling)"
+  ],
+  "effects_claim": "No verified viral formula. All output claims are Harness self-review / creative hypotheses."
+}
