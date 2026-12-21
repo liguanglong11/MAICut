@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 31,
-  "as_of": "2026-12-21T15:02:00+08:00",
-  "updated_at": "2026-12-21T06:59:56.231Z",
+  "revision": 32,
+  "as_of": "2026-12-21T16:15:00+08:00",
+  "updated_at": "2026-12-21T08:13:37.302Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-10 Video Intelligence & Evaluation Foundation, branch experiment-10-video-intelligence-foundation-20261221 (from E09 ledger c2bb3ff). (1) Synthetic shot-boundary benchmark: 12 videos with exact ground truth and transition types (hard/dissolve/fadeblack/flashwhite) plus fast-motion and freeze traps. First version was INVALID (file durations shorter than manifest, e.g. 8.33s vs 18.0s) and all its numbers were discarded; rebuilt with looped sources and probe-measured durations, 12/12 consistent. dev=syn01-06, test=syn07-12, thresholds frozen after dev. (2) Routes: E09 baseline dev/test F1 .636/.636; ffmpeg scdet10 .754/.673; single rgb/hsv/hist/ssim all <.69; R8 persistent-change ratio (k=6,ratio>=1.5) dev .715 (P.764/R.708/FP6) test .629; R9 propose-and-verify (frozen k=8,minagree2,ratio>=3) dev .735 test .659, per-type recall hard33/34 dissolve8/8 fadeblack4/4 flashwhite3/4, 49 conflicts kept. (3) External validation on E09 8 real labelled videos with FROZEN params: R8 F1 .821 (±0.7s) / .809 (±0.35s) vs E09 baseline .682/.517 and scdet .675/.675; R8 fixed the E09 worst case E04 25s (F1 .286 -> .909). Real labels are authoring records, not independent human annotation. (4) Camera motion from consecutive frames (16px block matching ±8 search, parabolic sub-pixel, similarity fit, 192px@12fps); calibration: static ok, pan -6.34%/s vs theoretical -6.25, zoom direction ok but 1.57 vs 3.75%/s (2.4x underestimate); two bugs fixed (scale=1+a; integer matching missed slow zoom). (5) Unified AV timeline: E04 7 shots/7 ASR sentences, ingest tail loss 5.567s re-verified; E02 XHS 14 shots/22 sentences/8 authored shots; BPM estimates unvalidated; cut-to-beat offsets indistinguishable from random. (6) Depth-based composition (local Depth-Anything, offline); quantile-split version was tautological and replaced by absolute thresholds. (7) Objective evaluator calibration: v1 0/7 -> v3 7/7 on the same 7 cases (NOT independent); hold-out (different source/magnitudes) defect recall 5/6, missed bottom-edge text, freeze flag ambiguous because source has a genuine 1.58s near-static stretch. (8) Critic loop: real over-segmentation on e06_s4 (5 boundaries vs 2 authored) -> min_gap=0.6 chosen on synthetic dev -> E09 real F1 .821->.886, FP 13->7, side effect synthetic test .629->.612, case still has 1 extra boundary. (9) BLOCKED: visual semantics/主体/景别 (external VLM ETIMEDOUT, no local CLIP/VLM cached); real SUP footage (human decision; shooting guide written). Not implemented: OCR, diarisation, SFX events, scene/sequence segmentation, shot-size classification, focal length. No product changes, no paid services, original DNA untouched. Internal SELF_REVIEW_PASS.",
+  "technical_state": "EXPERIMENT-10 Video Intelligence & Evaluation Foundation, branch experiment-10-video-intelligence-foundation-20261221 (round build commit ceb0ac8, ledger dbcea58 pushed). Results: synthetic ground-truth shot benchmark (12 videos, hard/dissolve/fadeblack/flashwhite + fast-motion/freeze traps; first version had INVALID ground truth and was discarded/rebuilt, 12/12 duration-consistent); multi-route comparison with dev/test split and frozen params; R8 persistent-change ratio on E09's 8 real labels F1 .821 (±0.7s)/.809 (±0.35s) vs E09 baseline .682/.517 and ffmpeg scdet .675; E04 25s fixed .286->.909; no route exceeds .68 F1 on synthetic test. Camera motion from consecutive frames calibrated (static ok; pan -6.34%/s vs -6.25 theoretical; zoom direction ok but 2.4x underestimate). Unified AV timeline: E04 7 shots/7 ASR sentences, ingest tail loss 5.567s re-verified; E02 XHS 14 shots/22 sentences/8 authored shots; BPM unvalidated; cut-to-beat offsets indistinguishable from random. Depth-based composition (local Depth-Anything; tautological quantile version replaced). Objective evaluator calibration v1 0/7 -> v3 7/7 on its own cases; hold-out defect recall 5/6 (missed bottom-edge text; freeze flag ambiguous). Critic loop: min_gap=0.6 chosen on synthetic dev -> E09 real F1 .821->.886, FP 13->7, side effect synthetic test .629->.612, case video still has one extra boundary. Visual semantics BLOCKED_BY_EXTERNAL_DEPENDENCY (external VLM ETIMEDOUT, no local CLIP/VLM); real SUP footage BLOCKED_BY_HUMAN_DECISION (shooting guide written). PUBLICATION: Round MAICut-20261221-15 was built and its 9 files are present on origin/handoff, but workbench_handoff_publish returned PUBLISH_VERIFY_FAILED four times because the OLD file handoff/rounds/MAICut-20261221-08/evidence/diff.patch (18,727,390 bytes) failed readback verification; local file and origin/handoff blob are byte-identical (sha256 6fafce04ca68a96541d414c09fc4c9771608d340c1d212308ae8e9a7ea1ccc76), so it is a readback problem, not a content mismatch. HARNESS_REPORTED was NOT recorded; state/rounds/MAICut-20261221-15.json has publication=None. Must not be reported as published.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,16 +78,14 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "E10 next, in priority order: (1) unblock visual semantics — repair proxy/HTTPS_PROXY for the external VLM or cache a local CLIP/VLM, then run per-shot subject/scene/shot-size tests with confidence; (2) freeze R8 + min_gap into an isolated pipeline and build a human double-annotated boundary set (record annotator disagreements); (3) add OCR/subtitle position, ASR-OCR alignment, scene/sequence segmentation, speaker/sfx events; (4) improve evaluator (bottom-edge text, freeze-vs-slow-motion ambiguity) and add an independent model family or human raters; (5) obtain authorized real SUP footage per research/E10_SUP_SHOOTING_GUIDE.md plus real audience/booking data; (6) fix current ingest tail truncation and ASR-sentence-as-shot in product (still unfixed). Keep original 111 DNA and methodology read-only; no paid models until free baselines are exhausted.",
+  "next_action": "E10 publication is BLOCKED_BY_EXTERNAL_DEPENDENCY (GitHub readback of the old round08 18.7MB evidence file). Unblock options, none taken without authorization: retry workbench_handoff_publish later (earlier rounds succeeded after retries); or a human decision to exclude/replace that oversized historical evidence file (old-round evidence must not be deleted unilaterally). E10 research next steps: unblock visual semantics (proxy or local CLIP/VLM), human double-annotated boundary set, OCR/ASR alignment, scene/sequence segmentation, evaluator fixes (bottom-edge text, freeze ambiguity), authorized real SUP footage, and fix ingest tail truncation + ASR-sentence-as-shot in product. Keep original 111 DNA and methodology read-only; no paid models.",
   "last_change": {
-    "at": "2026-12-21T06:59:56.231Z",
+    "at": "2026-12-21T08:13:37.302Z",
     "by": "agent",
-    "source": "E10 Video Intelligence & Evaluation Foundation: synthetic ground-truth benchmark, multi-route shot detection, frozen external validation, camera-motion calibration, AV timeline, evaluator calibration/hold-out, critic loop",
+    "source": "E10 Round-15 publish attempts plus read-only inspection of origin/handoff and local round record",
     "evidence_refs": [
       "experiments/EXPERIMENT-10/e10_video_intelligence/E10_REPORT.md",
-      "experiments/EXPERIMENT-10/e10_video_intelligence/qa/qa_summary.json",
-      "experiments/EXPERIMENT-10/e10_video_intelligence/qa/E10_external_validation.json",
-      "experiments/EXPERIMENT-10/e10_video_intelligence/qa/E10_critic_loop.json"
+      "state/rounds/MAICut-20261221-15.json"
     ]
   },
   "next_node": "G1-M2"
