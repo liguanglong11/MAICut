@@ -1,0 +1,6 @@
+file '/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/evidence/pro/comp_card0.mp4'
+file '/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S2_PRO_SpaceUnhurried_3p5s.mp4'
+file '/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4'
+file '/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S4_PRO_DynamicBalance_5s.mp4'
+file '/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S3_PRO_RoomSlow_2p5s.mp4'
+file '/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/evidence/pro/comp_card_end.mp4'

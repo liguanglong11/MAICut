@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 25,
-  "as_of": "2026-12-21T09:00:00+08:00",
-  "updated_at": "2026-12-21T00:57:44.011Z",
+  "revision": 26,
+  "as_of": "2026-12-21T09:50:00+08:00",
+  "updated_at": "2026-12-21T01:45:41.189Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-05 E5-A (AI environment + original 3D fusion + Agent automated video R&D) completed on branch experiment-05-e5a-ai-env-video-automation-20261221; E04 formal self-review remains UNRESOLVED and unchanged. Actual new results: Seedream5.5 via Doubao App UI (free, no payment; two 2048×1152 originals from real generated URLs) produced photoreal empty studio (sage wall/walnut table/right window light) and modern timber commercial atrium. Local DepthAnything V2 Small inferred 960×540 depths (1.7s load; 2.26/2.16s); depth 2.5D push 60f/2.5s/1920×1080 generation5.82s, but column/glass warping visible -> animatic only. Best result B: original LUMA GLB (SHA64b2609b… unchanged) rendered transparent in Blender5.3 Cycles CPU (1600×900/24spp/38.6s), matched right-window warm key + cool fill/rim + practical, Cycles shadow catcher; composited over Seedream studio -> evidence/b_fusion_seedream_luma.png 2048×1152; product pixels are original 3D only, geometry preserved; lighting/camera/scale still hand-matched. C: 24f ±8° original-mesh turntable over same AI still at 960×540/8spp (~119s), alpha composite → C_env_rot_1s.mp4 1.0s; fixed QUATERNION/euler bug and confirmed real motion (raw MAE0.626, comp0.3502). New AI video not run; E04 Seedance evidence remains geometry-changed; Doubao window closed by user, no reopen. D deterministic shot_script (S1 hero/detail S2 space S3 Vena S4 rotation). E local orchestrator preflight→assemble→QA: normal31.09s QA_PASS; missing-input injection rc2 BLOCKED without destroying artifacts; 5 MP4 hashes identical on repeat. Four actual scene clips at1920×1080/24fps: S1 product ad3.0s/72f (B hero + detail), S2 space2.5s/60f (2.5D), S3 home2.0s/48f (E04 MyBuild interior screenshot crop), S4 dynamic2.0s/48f (±8° forward/reverse). Reel14.7083s/353f; all decode0/black0. Cost: cash $0, free UI marked; local compute/time not zero. Automation is partial (saved-assets→clips→QA only), no full autonomous planner. Reports/QA/evidence in experiments/EXPERIMENT-05/e5a_ai_env_video_automation. No main/product source changes; no payment; no publication. All visual scores Harness subjective; no blind/pro review.",
+  "technical_state": "EXPERIMENT-06 E6 Professional Creative Intelligence & Cinematic Production executed on branch experiment-06-e6-professional-creative-intelligence-20261221. Harness final status SELF_REVIEW_PASS for internal deliverable/evidence/process only; capability/professional-aesthetic performance NOT PROVEN; no blind/professional/audience review. E04 remains UNRESOLVED; E05 history kept untouched. Method research (StudioBinder/Kodak/Adobe/Manfrotto/30-sec storyteller; evidence tiers P/C/H/U) written to research/01; agent schemas/role design to research/02+e6_capabilities.json; three same-product directions Quiet Focus, Built to Bend, A Room Slowed Down. Actual E06 pieces: 4 baseline E05 copies (3.0/2.5/2.0/2.0s) + 4 new PRO: S1 QuietFocus6s/144f (4-shot eased push, title, grade, audio), S2 SpaceUnhurried3.5s/84f (diagnose-fixed 2.5D K.055/lateral5→.018/1.2, approx max warp31.4→9.8px; detail cut; audio), S3 RoomSlow2.5s/60f (room→detail, warm grade/title), S4 DynamicBalance5s/120f (hero→eased turntable frame blends→detail); alt concept BuiltToBend6s/144f (E04 3D unfold, cold/contrast/type); comprehensive QuietLight19.0s/456f with audio, order S2→S1→S4→S3. All H264 1920×1080 24fps decode0; audio AAC ~−22.8 LUFS peak−10.5 after +12dB; 6 new videos. No new AI generation or paid calls; E05 assets reused; local script make_e6_pro.py153.2s plus refinish; fixed per-shot black fades/comp audio/quiet audio; Self-review includes Harness-only score table and S2 before/after; no external/blind. No main/product changes; no publication. Full report/README/QA in experiments/EXPERIMENT-06/e6_professional_creative.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "P0 next round if continued: automatic light/camera/horizon matching from AI background to original GLB layer (shadow catcher), retest on 2–3 environments; multi-view/video-consistent background+product camera motion with camera-control/4D video candidates (Pixel-to-4D/VerseCrafter/HY-World2.0 etc; untested); upgrade conservative local orchestrator to typed tool planner+validators+retries. Current best workflow: Seedream environment → original GLB 3D layer with matched light/shadow → 3D animation → ffmpeg assembly/QA. Do not claim end-to-end commercial flow; E04 UNRESOLVED.",
+  "next_action": "E06 findings: professional aesthetics/autonomy NOT PROVEN without blind/expert/audience evaluation; E05 fusion not generalized/automatic; S2/S3 animatic/realtime CG; S4 small angle/static bg; no new AI generation. If next round: (1) build Director-Critic loop with explicit business briefs, blind/expert ratings, and controlled baseline (same assets/length); (2) generalize E05 fusion across ≥3 environments and ≥2 products with automatic camera/light/horizon matching; (3) implement camera/4D controlled video with geometry validation; (4) typed orchestrator/QA only if it measurably improves quality/cost. Current works are internal experimental clips; not commercial-grade or professional validation.",
   "last_change": {
-    "at": "2026-12-21T00:57:44.011Z",
+    "at": "2026-12-21T01:45:41.189Z",
     "by": "agent",
-    "source": "EXPERIMENT-05 E5-A actual outputs, videos, QA, cost/failure log and self-review",
+    "source": "EXPERIMENT-06 professional methodology, Agent schema, baseline-vs-pro videos, diagnosis loop and self-review",
     "evidence_refs": [
-      "experiments/EXPERIMENT-05/e5a_ai_env_video_automation/01_RESEARCH_REPORT.md",
-      "experiments/EXPERIMENT-05/e5a_ai_env_video_automation/qa/qa_summary.json",
-      "experiments/EXPERIMENT-05/e5a_ai_env_video_automation/qa/agent_run_summary.json"
+      "experiments/EXPERIMENT-06/e6_professional_creative/README.md",
+      "experiments/EXPERIMENT-06/e6_professional_creative/01_RESEARCH_REPORT.md",
+      "experiments/EXPERIMENT-06/e6_professional_creative/qa/qa_summary.json"
     ]
   },
   "next_node": "G1-M2"

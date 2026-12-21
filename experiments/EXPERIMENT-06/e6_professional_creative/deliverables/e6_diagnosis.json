@@ -1,0 +1,23 @@
+{
+  "experiment": "E06 diagnosis repair",
+  "finding": "S2 space 2.5D push: baseline columns/glass edges visibly bend",
+  "evidence": {
+    "baseline_K": 0.055,
+    "baseline_lateral_px": 5,
+    "fix_K": 0.018,
+    "fix_lateral_px": 1.2,
+    "approx_max_warp_baseline_px": 31.4,
+    "approx_max_warp_fix_px": 9.8,
+    "artifact": "qa/diag/e6_s2_before_after.jpg"
+  },
+  "likely_cause": "single-view monocular depth + global 2D warp at depth discontinuities (columns/glass)",
+  "principle": "H (not industry law): architecture imagery needs stable lines; camera motion should support reading space",
+  "candidate_fixes": [
+    "A reduce parallax K .055->.018 and lateral5->1.2",
+    "B replace with true multi-view 3D (not available/too costly in E06)",
+    "C stop motion and use static composition (would weaken video purpose)"
+  ],
+  "chosen_fix": "A; plus insert detail cut and eased push",
+  "result": "parameters reduced warp by≈3.2x; my visual self-review sees less bending at sampled before/after; residual warping remains; no objective optical-flow metric/blind validation",
+  "verdict": "LIKELY IMPROVED (self-review), not certified; continue only as animatic"
+}

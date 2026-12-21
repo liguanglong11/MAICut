@@ -1,0 +1,120 @@
+{
+  "experiment": "EXPERIMENT-06 E6 Professional Creative Intelligence",
+  "as_of": "2026-12-21T09:50:00+08:00",
+  "roles": [
+    "Strategist",
+    "Art Director",
+    "Cinematographer",
+    "Director/Producer",
+    "Scene/Fusion",
+    "Editor",
+    "Critic/QA",
+    "Archivist"
+  ],
+  "brief_schema": {
+    "business_goal": "string",
+    "audience": "string",
+    "key_message": "string",
+    "tone": "string",
+    "must_keep": "list",
+    "must_avoid": "list",
+    "duration_target_s": "number",
+    "channel": "string"
+  },
+  "concept_schema": {
+    "name": "string",
+    "promise": "string",
+    "visual_premise": "string",
+    "editorial_rhythm": "string",
+    "color_light_strategy": "string",
+    "success_signals": "list",
+    "what_would_falsify": "list"
+  },
+  "shot_schema": {
+    "id": "S1-Q1",
+    "purpose": "string",
+    "audience_takeaway": "string",
+    "subject_size": "string",
+    "lens_intent": "string",
+    "composition": "string",
+    "camera_position_move": "string",
+    "speed_easing": "ease-in/out|null",
+    "start_state": "string",
+    "end_state": "string",
+    "duration_s": "number",
+    "lighting": "string",
+    "material_focus": "string",
+    "transition": "hard cut/fade",
+    "source_asset": "path",
+    "geometry_policy": "original mesh/hash or environment only"
+  },
+  "diagnosis_schema": [
+    "finding",
+    "evidence",
+    "likely_cause",
+    "principle",
+    "candidate_fixes",
+    "chosen_fix",
+    "before_after",
+    "verdict",
+    "limits"
+  ],
+  "evaluation_levels": [
+    "objective_technical",
+    "agent_self_review",
+    "external_model_review(not obtained)",
+    "human_professional_review(not obtained)",
+    "blind_review(not obtained)"
+  ],
+  "briefs": [
+    {
+      "name": "Quiet Focus",
+      "goal": "premium brand/stillness",
+      "audience": "design-aware home/studio buyers",
+      "message": "Fold the light. A lamp that does not interrupt.",
+      "tone": "quiet, warm, restrained",
+      "must_keep": "original LUMA geometry, sage/cream/brass DNA",
+      "must_avoid": "over-saturated glow, quick cuts, product deformation"
+    },
+    {
+      "name": "Built to Bend",
+      "goal": "mechanical design authority",
+      "audience": "industrial-design enthusiasts",
+      "message": "Four links. Five joints. One motion.",
+      "tone": "precise, cool, confident",
+      "must_keep": "articulation and geometry truth",
+      "must_avoid": "lifestyle softness, toy-like rhythm"
+    },
+    {
+      "name": "A Room, Slowed Down",
+      "goal": "home/lifestyle fit",
+      "audience": "home decor shoppers",
+      "message": "A small lamp that makes the room feel finished.",
+      "tone": "calm, domestic, warm",
+      "must_keep": "product in room context; same product identity",
+      "must_avoid": "unsupported luxury/architecture overclaim"
+    }
+  ],
+  "executed_routes": {
+    "S1_PRO": "E06_S1_PRO_QuietFocus_6s.mp4",
+    "S2_PRO": "E06_S2_PRO_SpaceUnhurried_3p5s.mp4",
+    "S3_PRO": "E06_S3_PRO_RoomSlow_2p5s.mp4",
+    "S4_PRO": "E06_S4_PRO_DynamicBalance_5s.mp4",
+    "alt_concept": "E06_CONCEPT_BuiltToBend_6s.mp4",
+    "comprehensive": "E06_COMPREHENSIVE_QuietLight_18s.mp4"
+  },
+  "decision_rules": [
+    "strict geometry=>original GLB render; AI only environment",
+    "quiet/premium=>slow eased push, low saturation, negative space, serif title",
+    "mechanical/industrial=>high contrast, cool grade, articulation unfold, short beat, bold lines",
+    "home/lifestyle=>interior context, warmer grade, human scale",
+    "2.5D warped space=>reduce parallax K/lateral; use as animatic only",
+    "no unsupported lens claim: intent vs measured EXIF separated"
+  ],
+  "limits": [
+    "Harness-authored deterministic rules, not autonomous planner",
+    "no blind/professional/human review",
+    "no external model rubric",
+    "not all concepts fully produced"
+  ]
+}
