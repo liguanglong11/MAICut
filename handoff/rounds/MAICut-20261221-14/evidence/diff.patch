@@ -1,0 +1,1514 @@
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md
+new file mode 100644
+index 0000000..9c4f91c
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md
+@@ -0,0 +1,73 @@
++# EXPERIMENT-09 · Content Intelligence Benchmark & Evaluation
++
++**2026-12-21 · 分支 `experiment-09-content-intelligence-benchmark-20261221`**  
++**状态：SELF_REVIEW_PASS（Harness内部：范围/证据/限制自审）**；非独立人类评审。继承 E05–E08 与审计11：旧111 DNA不是ground truth、E07无盲评、E08单样本8/8不能泛化、ingest尾截/ASR句当镜头仍未修、E05 2.5D拉伸仍在。
++
++## 0. 总结
++
++本轮建立了 **26条、9类、5画幅、2帧率、23有声/3无声、2.5–210.47s** 的本地benchmark，冻结E08的cut阈值(.075)在**8条有参考标签的hold-out**上测：**micro P .676 / R .793 / F1 .730，macro-F1 .682**。E08单样本的8/8 **没有泛化**：E04 25s LUMA广告仅 F1 .286（5个真边界只中1），E04 15s .667、E06 S1 .75/ S2 .50/ S3 .667/ S4 .80，E07B .909，E02小红书 .875。整体可做粗略粗切候选，不能当可靠镜头切分。
++
++**尚不能称为独立/盲评人类验证**：我们只获得一个外部视觉模型对E07 A/B/C2接触表的单次匿名读图（不能听声音、无校准、身份不明）：它给C2 5/5、B 4/5、A 3/5，与E07 Harness自评“A最稳”不同。保留分歧，不平均。没有人类/受众/业务数据。
++
++## 1. 多视频基准（A）
++
++`qa/E09_corpus.json` 26个**文件**：9条E03真实第三方抖音研究视频（公开页面下载，版权归原作者，本地只读、不入git）＋17条自有实验成片（E01/E02 SUP与E04–E07 LUMA；其中E02为Pexels示意、E04–E07为虚构LUMA/AI环境，均不是真实商单）。
++
++- **不是26个独立样本**：E01/E02共享SUP素材家族，E04–E07共享LUMA；类别也非均衡。E03 9条是第三方、无本地编辑标签。**外部泛化仍受限。**
++- 画幅5种：1920×1080(13)、1280×720(5)、720×1280(4)、1080×1920(3)、1080×1440(1)；帧率30fps(17)/24fps(9)；音频23/无声3；时长min2.5/median17.14/max210.47s。来源、权利、family全记录。
++- **dev/test**：E02抖音=E08已用它调阈值→仅做dev，**不进test指标**；E09未在test上调参、未改阈值。test=其余25文件；其中只有8条有参考切点标签，17条无标签只报客观描述，**不计算准确率**。
++- 标签来源：E02时间线、E04 25/15故事板、E06 S1/S2/S3/S4与E07B的构建记录；这些是authoring records，**不是独立人工标注**（无第二人复核）。
++
++## 2. 泛化结果（A4）
++
++`qa/E09_generalization_summary.json`：8 labeled test，micro hits23/truth29/detected34 → P.676 R.793 F1.730，macro-F1.682。逐条：E02XHS .875、E04-25s .286、E04-15s .667、E06S1 .75、S2 .50、S3 .667、S4 .80、E07B .909。
++
++- **失败类型**：E04 25s 的转场是渐变/叠化并被音乐/字幕/标题卡稀释，帧差只检到2处；短片/硬切较易；6fps+±0.7s宽容差、阈值来自E08，造成许多假阳性（E06S1 5个候选对3真点、S2 3个对1真点）。未实现场景vs硬切vs语义句分离的自动判别（虽已明确概念不同）。
++- **测试集小**：8条有标签、同家族偏斜、无人工双复核→只能结论“不可靠/需改进”，不能推断全行业平均性能。
++- **关键帧/颜色/响度**：26条全部按同一脚本摄出brightness/saturation（1fps 32×32）和integratedLUFS/peak（ebur128；23条有声）。这些是客观测量，但没有BPM/节拍变化（librosa/其他未装，未测）；OCR/字幕位置未实现；ASR句→字幕沿用audit11，不在这26条上重跑；景别/构图/主体/运镜/视觉风格未实现自动分析。
++
++## 3. 视觉语义/镜头语言（B）
++
++- **当前MAICut管线仍不能自动做视觉语义/镜头语言。** 只有外部视觉模型对匿名接触表的**单次看图评价**（不是视频理解；它听不到声音，也不能确认运镜）。结果在`qa/E09_external_vision_review.json`。
++- 外模型把 Row1(C2亮度修订DNA路线) 5/5、Row3(B历史方法)4/5、Row2(A通用)3/5；指出C frame3隐喻略抽象、B小字模糊、A无hook/CTA。**行顺序在图像中无标签**；映射仅存档。这是单外部模型，非盲评人士/非校准/身份不明，不能当独立评价体系已建立。
++- 静态关键帧不能证明推/拉；本轮的“运镜”没有任何新自动输出。**真实镜头切点、语义场景、ASR句子、编辑镜头**在本轮保持严格未混用：cut detector只测画面帧差，未见语义；ASR句数仍不是镜头数。
++
++## 4. 方法论/DNA增益与独立评价（C/D）
++
++- 没有新做另一批A/B/C真实视频；E07同条件A/B/C 6s仍为前轮，E08 C2是其亮度修订。E09外部单次视觉读图排序C2>B>A；与Harness E07“A视觉最稳”不一致→**保留分歧**。
++- 不能证明历史方法论或DNA有**因果增益**：无人类盲评、无统计样本、无音频评估、无真实受众/效果；只有建议。B/C差异可能来自题字/CTA/亮度/风格，不能归因方法论。
++- 新规律只能作为未验证假设。E09没有实际业务数据，不以任何“爆款规律”定论。
++- **独立Evaluator校准未做**：没有已知缺陷的标准集、没有第二人/多模型一致性；本轮只尝试1个外部视觉模型单次盲读。**BLOCKED/未获**。
++- **Director-Critic修改闭环**：E08 C brightness57.275→65.852 (+15.0%) 已真实完成；E09外部评论给新问题但没有第二轮修改结果。只证明指定亮度问题被改，**不证明整体质量/商业效果提升**。
++- **真实业务SUP**：当前没有真实商户/现场授权素材（E02为Pexels示意，不能冒充）。未发布/未投放/未获取真实业务数据→真实业务验证 **BLOCKED_BY_HUMAN_DECISION**。具体需求已写`research/E09_SUP_MATERIAL_REQUEST.md`。
++
++## 5. 新工具/技术情况
++
++- **已实际跑**：本本地 frame-diff cut baseline、ffmpeg ebur128、32×32 colour、外部视觉读图1次。
++- **未测试**：BPM/beat（无librosa）、OCR/字幕位置（无OCR）、多模态视频模型、景别/构图/运镜估计、品牌/CTA自动语义；没有安装/购买新依赖。
++- **候选供下轮**：PySceneDetect/TransNetV2类镜头切分、光流/相机运动、Qwen-VL类多模态、PaddleOCR、librosa/BeatNet、VLM可比较评审。**不能以榜单/候选代替实测。**
++
++## 6. 最终12问
++
++1. **多视频理解比E08实质提升？** 是更多样本/错误暴露（单样本1.0→8 holdout F1 .730；E04 25s .286）；但语义理解没提升。  
++2. **cut/keyframe泛化？** **不达可靠**；8标签 test F1 .730，分裂差异大；17无标签不能算准确率。  
++3. **已能理解视觉语义/镜头语言？** **没有**自动实现；仅外部单图评价。  
++4. **事实 vs 推断？** 事实：duration/测量/帧差候选/像素亮度/响度；推断：外部视觉模型对主体/风格/排序的解释；method match/新规律=假设；表现证据=无。  
++5. **方法论比通用创作更好？** 未证明；一个外部单次读图偏好C2/B但仍无因果。  
++6. **DNA相对方法论有额外增益？** 未证明。  
++7. **跨任务/行业成立？** 无；真实SUP素材/受众缺失，只有E08概念再剪。  
++8. **独立Evaluator稳定发现问题？** 只单次外部模型，未校准；不能称稳定。  
++9. **Director-Critic真改善？** 只亮度修正有客观指标；整体质量未证。  
++10. **初步自主内容判断？** 客观测量+候选失败识别是初步；不能据此下内容好坏结论。  
++11. **距真实商业内容生产缺口？** 真实视觉语义/镜头语言、独立盲评/校准、真实素材授权、受众数据、time/materials。  
++12. **下一步最值得？** 先修正cut检测（多特征/换模型，跨家族split）+人工双标注；补OCR/BPM/镜头语义；建立人类/独立模型盲评与校准；真实SUP素材；不要宣称已经验证方法论/DNA。
++
++## 7. 主要文件
++
++- `qa/E09_corpus.json`（26视频全量元数据/检测/标签）
++- `qa/E09_generalization_summary.json`（micro/macro/逐条）
++- `qa/E09_external_vision_review.json`（外部模型评价）
++- `research/E09_SUP_MATERIAL_REQUEST.md`（真实业务素材需求/阻塞）
++- 代码：`production/e9_benchmark.py`
++
++**限制**：样本家族重叠、8标签非人工双复核、阈值冻结未调、时长精度±0.7s宽容差、6fps、无BPM/OCR/语义、只有一个外部视觉模型、无人类/受众/业务数据、无新创作对照。**不得把本报告当作方法论或DNA效果已证的证据。**
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/README.md b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/README.md
+new file mode 100644
+index 0000000..fe8e026
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/README.md
+@@ -0,0 +1,17 @@
++# EXPERIMENT-09 · Content Intelligence Benchmark & Evaluation
++
++**SELF_REVIEW_PASS（Harness内部）** · `experiment-09-content-intelligence-benchmark-20261221`
++
++- [E09 主报告（含12问与限制）](E09_REPORT.md)
++- [26条基准/逐条结果](qa/E09_corpus.json)
++- [泛化micro/macro](qa/E09_generalization_summary.json)
++- [独立外部视觉模型盲读（单次）](qa/E09_external_vision_review.json)
++- [SUP真实素材阻塞与需求](research/E09_SUP_MATERIAL_REQUEST.md)
++
++## 关键数字
++
++- **26条**（9条E03真实第三方抖音 + 17条自有实验成片）；9类、5画幅、2帧率、23有声/3无声、2.5–210.47s。
++- **8条有标签hold-out**：P .676 / R .793 / **F1 .730**，macro-F1 .682；E04 25s FL .286、E04 15s .667、E06 S1 .75/S2 .50/S3 .667/S4 .80、E07B .909、E02XHS .875。
++- 阈值冻结（E08 .075）；E02抖音只作dev；未在test调参。但家族重叠、标签来自制作记录非独立人工复核→不能称泛化通过。
++- 外部视觉模型匿名接触表单次：C2 5/5>B4>A3；不能听音频/未校准/身份不明→与Harness自评不同，保留分歧。
++- 真实SUP业务：缺授权现场素材/数据→BLOCKED_BY_HUMAN_DECISION；不得用E02 Pexels示意当真实经营记录。
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/__pycache__/e9_benchmark.cpython-312.pyc b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/__pycache__/e9_benchmark.cpython-312.pyc
+new file mode 100644
+index 0000000..27bf406
+Binary files /dev/null and b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/__pycache__/e9_benchmark.cpython-312.pyc differ
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/e9_benchmark.py b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/e9_benchmark.py
+new file mode 100644
+index 0000000..0bcb3f1
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/production/e9_benchmark.py
+@@ -0,0 +1,73 @@
++#!/usr/bin/env python3
++import subprocess,json,re,hashlib,math
++from pathlib import Path
++import numpy as np
++from PIL import Image
++R=Path(__file__).resolve().parent.parent
++FF='/Users/wang/.local/bin/ffmpeg'; FP='/Users/wang/.local/bin/ffprobe'
++root='/Users/wang/projects/maicut'
++P='experiments/'
++def add(name,path,category,family,rights,dev=False):
++ return {'id':name,'path':root+'/'+path,'category':category,'family':family,'rights':rights,'split':'dev' if dev else 'test'}
++S=[]
++for i,s in enumerate(['7691712145872283259','7693232955136675072','7698569559465433250','7700199502904413478','7705437558050769321','7706091306736536842','7707414406179622331','7708778461191883170','7714342078620439616'],1):
++ S.append(add(f'e03_real_douyin_{i:02d}',P+f'EXPERIMENT-03/research/videos/douyin_{s}.mp4','real_douyin_thirdparty','e03_third_party','public third-party reference; local only, not ours, no redistribution'))
++S += [
++ add('e01_sup_30s',P+'EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4','lifestyle_experience','sup_family','own experiment; Pexels illustrative footage (not on-site)'),
++ add('e02_douyin_33p8',P+'EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4','lifestyle_douyin','sup_family','own experiment; illustrative Pexels not on-site',True),
++ add('e02_xhs_61p8',P+'EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_XIAOHONGSHU_1080x1440_61.8s.mp4','lifestyle_xhs','sup_family','own experiment; illustrative Pexels not on-site'),
++ add('e04_luma_25s',P+'EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4','product_ad','luma_family','own experiment, LUMA fictional'),
++ add('e04_luma_15s',P+'EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4','product_ad','luma_family','own experiment, LUMA fictional'),
++ add('e04_geom_44s',P+'EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4','brand_documentary','luma_family','own experiment'),
++ add('e04_vislab_40s',P+'EXPERIMENT-04/e4a_visual_lab/deliverables/LUMA_E4A_VisualTechnologyLab_40s_1920x1080_30fps.mp4','brand_documentary','luma_family','own experiment'),
++ add('e04_struct_41s',P+'EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4','brand_documentary','luma_family','own experiment'),
++ add('e05_reel_14p7',P+'EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/EXPERIMENT-05_four_scene_reel_approx12s.mp4','mixed_reel','luma_family','own experiment; E05 assets'),
++ add('e05_s1_3s',P+'EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/scene1_product_ad_3s.mp4','product_ad','luma_family','own experiment'),
++ add('e05_s2_space_2p5',P+'EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/scene2_commercial_space_2p5s.mp4','commercial_space','luma_family','own experiment'),
++ add('e06_s1_pro_6s',P+'EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4','product_ad_pro','luma_family','own experiment'),
++ add('e06_s2_pro_3p5',P+'EXPERIMENT-06/e6_professional_creative/deliverables/E06_S2_PRO_SpaceUnhurried_3p5s.mp4','commercial_space_pro','luma_family','own experiment'),
++ add('e06_s3_pro_2p5',P+'EXPERIMENT-06/e6_professional_creative/deliverables/E06_S3_PRO_RoomSlow_2p5s.mp4','home_lifestyle_pro','luma_family','own experiment'),
++ add('e06_s4_pro_5s',P+'EXPERIMENT-06/e6_professional_creative/deliverables/E06_S4_PRO_DynamicBalance_5s.mp4','dynamic_product_pro','luma_family','own experiment'),
++ add('e06_comp_19s',P+'EXPERIMENT-06/e6_professional_creative/deliverables/E06_COMPREHENSIVE_QuietLight_18s.mp4','mixed_reel','luma_family','own experiment'),
++ add('e07_b_method_6s',P+'EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4','method_product_ad','luma_family','own experiment'),
++]
++labels={
++'e02_xhs_61p8':[4.2,11.8667,19.1667,31.0667,38.5,46.9333,56.7333],
++'e04_luma_25s':[3.8,7.9,12.8,18.0,20.7],
++'e04_luma_15s':[2.8,6.4,9.4,12.6],
++'e06_s1_pro_6s':[1.5,2.7917,4.0],
++'e06_s2_pro_3p5':[2.0],
++'e06_s3_pro_2p5':[1.0],
++'e06_s4_pro_5s':[0.9167,3.625],
++'e07_b_method_6s':[0.9167,1.9167,2.8333,3.75,4.5417,5.3333],
++}
++def probe(p):
++ j=json.loads(subprocess.check_output([FP,'-v','error','-show_streams','-show_format','-of','json',p],text=True)); v=[s for s in j['streams'] if s['codec_type']=='video'][0]; au=[s for s in j['streams'] if s['codec_type']=='audio']
++ return {'duration_s':round(float(j['format']['duration']),3),'w':v['width'],'h':v['height'],'fps':v['r_frame_rate'],'has_audio':bool(au),'video_codec':v['codec_name']}
++def loud(p):
++ s=subprocess.run([FF,'-hide_banner','-nostats','-i',p,'-filter_complex','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
++ m=re.findall(r'I:\s+(-?[0-9.]+) LUFS',s); pk=re.findall(r'Peak:\s+(-?[0-9.]+) dBFS',s)
++ return (float(m[-1]) if m else None,float(pk[-1]) if pk else None)
++def analyze(v):
++ p=v['path']; pr=probe(p); b=subprocess.check_output([FF,'-v','error','-i',p,'-vf','fps=6,scale=64:64,format=gray','-f','rawvideo','-']); a=np.frombuffer(b,dtype=np.uint8).reshape(-1,64*64).astype(np.float32); d=np.abs((a[1:]-a[:-1])/255).mean(1); times=(np.arange(len(d))+1)/6.0; cand=[]
++ for i in range(len(d)):
++  if d[i] < .075: continue
++  lo=max(0,i-2); hi=min(len(d),i+3)
++  if d[i]>=d[lo:hi].max() and (not cand or times[i]-cand[-1]>.8): cand.append(round(float(times[i]),3))
++ # color from 1fps 32x32
++ bb=subprocess.check_output([FF,'-v','error','-i',p,'-vf','fps=1,scale=32:32','-f','rawvideo','-pix_fmt','rgb24','-']); rgb=np.frombuffer(bb,dtype=np.uint8).reshape(-1,32,32,3).astype(np.float32)/255.; br=float(rgb.mean()); sat=float((rgb.max(3)-rgb.min(3)).mean());
++ lu,peak=loud(p) if pr['has_audio'] else (None,None)
++ truth=labels.get(v['id']); met=None
++ if truth:
++  hits=0; used=set()
++  for t in truth:
++   for i,c in enumerate(cand):
++    if i not in used and abs(c-t)<=.7: used.add(i); hits+=1; break
++  recall=hits/len(truth); precision=hits/max(1,len(cand)); f1=2*precision*recall/(precision+recall) if precision+recall else 0; met={'truth':truth,'hits':hits,'recall':round(recall,3),'precision':round(precision,3),'f1':round(f1,3)}
++ return {**v,**pr,'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest(),'detected_cuts':cand,'cut_count':len(cand),'cut_score_threshold':.075,'brightness_0_1':round(br,3),'saturation_0_1':round(sat,3),'integrated_lufs':lu,'peak_dbfs':peak,'label_metrics':met,'label_source':'existing timeline/authoring record (not independent human annotation)' if truth else None}
++out=[]
++for v in S:
++ try: out.append(analyze(v)); print('ok',v['id'],len(out),flush=True)
++ except Exception as e: print('FAIL',v['id'],e,flush=True)
++(R/'qa').mkdir(exist_ok=True); (R/'qa/E09_corpus.json').write_text(json.dumps({'count':len(out),'dev_ids':[v['id'] for v in out if v['split']=='dev'],'test_ids':[v['id'] for v in out if v['split']=='test'],'note':'25 distinct files but families are not fully independent: 9 E03 third-party, E01/E02 share SUP stock, E04-E07 share LUMA product; not cross-industry representative.','videos':out},ensure_ascii=False,indent=2))
++print('DONE',len(out))
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC.jpg b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC.jpg
+new file mode 100644
+index 0000000..a0cf9d9
+Binary files /dev/null and b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC.jpg differ
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC_mapping.json b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC_mapping.json
+new file mode 100644
+index 0000000..afa21f8
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_blind_ABC_mapping.json
+@@ -0,0 +1,8 @@
++{
++  "order_top_to_bottom": [
++    "C2",
++    "A",
++    "B"
++  ],
++  "note": "labels hidden only from evaluator; not a human blind study"
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json
+new file mode 100644
+index 0000000..7631a89
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json
+@@ -0,0 +1,926 @@
++{
++  "count": 26,
++  "dev_ids": [
++    "e02_douyin_33p8"
++  ],
++  "test_ids": [
++    "e03_real_douyin_01",
++    "e03_real_douyin_02",
++    "e03_real_douyin_03",
++    "e03_real_douyin_04",
++    "e03_real_douyin_05",
++    "e03_real_douyin_06",
++    "e03_real_douyin_07",
++    "e03_real_douyin_08",
++    "e03_real_douyin_09",
++    "e01_sup_30s",
++    "e02_xhs_61p8",
++    "e04_luma_25s",
++    "e04_luma_15s",
++    "e04_geom_44s",
++    "e04_vislab_40s",
++    "e04_struct_41s",
++    "e05_reel_14p7",
++    "e05_s1_3s",
++    "e05_s2_space_2p5",
++    "e06_s1_pro_6s",
++    "e06_s2_pro_3p5",
++    "e06_s3_pro_2p5",
++    "e06_s4_pro_5s",
++    "e06_comp_19s",
++    "e07_b_method_6s"
++  ],
++  "note": "25 distinct files but families are not fully independent: 9 E03 third-party, E01/E02 share SUP stock, E04-E07 share LUMA product; not cross-industry representative.",
++  "videos": [
++    {
++      "id": "e03_real_douyin_01",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7691712145872283259.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 15.0,
++      "w": 1280,
++      "h": 720,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "08a1034afad8ea83db859794ef1b68fd8930efe35f7e3f4c664c1a53bc98a398",
++      "detected_cuts": [
++        2.0,
++        8.333,
++        14.833
++      ],
++      "cut_count": 3,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.649,
++      "saturation_0_1": 0.45,
++      "integrated_lufs": -10.0,
++      "peak_dbfs": 0.2,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_02",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7693232955136675072.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 210.473,
++      "w": 1280,
++      "h": 720,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "f48af9dd7d9175c5f1836e4b6c421f951b53fa9196411c8fff3043154cfc27f9",
++      "detected_cuts": [
++        0.833,
++        2.333,
++        4.167,
++        5.167,
++        6.333,
++        7.333,
++        15.5,
++        19.0,
++        23.167,
++        30.0,
++        31.833,
++        39.833,
++        60.833,
++        68.167,
++        74.333,
++        79.167,
++        86.5,
++        96.167,
++        100.5,
++        104.833,
++        140.0,
++        150.833,
++        156.667,
++        171.0,
++        186.667,
++        206.0
++      ],
++      "cut_count": 26,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.14,
++      "saturation_0_1": 0.086,
++      "integrated_lufs": -14.1,
++      "peak_dbfs": -1.6,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_03",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7698569559465433250.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 14.867,
++      "w": 720,
++      "h": 1280,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "2c39093a80f9d412f9320331e848152b4c326a035cbe3e29722a1d104f9865bf",
++      "detected_cuts": [
++        6.333,
++        8.5,
++        12.0
++      ],
++      "cut_count": 3,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.482,
++      "saturation_0_1": 0.565,
++      "integrated_lufs": -9.0,
++      "peak_dbfs": -0.8,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_04",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7700199502904413478.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 66.7,
++      "w": 720,
++      "h": 1280,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "75adfa2bd2214d83dd36ec254fc8924dfd9e9ca0076598126313a0b119fc9f77",
++      "detected_cuts": [
++        3.167,
++        4.833,
++        9.0,
++        13.667,
++        17.333,
++        20.167,
++        25.0,
++        29.333,
++        32.0,
++        34.5,
++        37.167,
++        38.0,
++        38.833,
++        42.5,
++        45.667,
++        48.167,
++        49.167,
++        50.5,
++        53.667,
++        58.5,
++        61.333,
++        62.667,
++        66.167
++      ],
++      "cut_count": 23,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.384,
++      "saturation_0_1": 0.18,
++      "integrated_lufs": -11.1,
++      "peak_dbfs": 0.7,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_05",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7705437558050769321.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 15.279,
++      "w": 1280,
++      "h": 720,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "c9be7f65a6b20bbec340980eb1f531240b4021e9d5d0eb19b2030307eeb77596",
++      "detected_cuts": [
++        7.167,
++        8.5,
++        10.833
++      ],
++      "cut_count": 3,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.707,
++      "saturation_0_1": 0.246,
++      "integrated_lufs": -5.7,
++      "peak_dbfs": 0.8,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_06",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7706091306736536842.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 90.0,
++      "w": 1280,
++      "h": 720,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "76358a3a73e5286d6b7efe7d7f273e4d0711d4b42038ad38e9ee59c2de8f02fb",
++      "detected_cuts": [
++        45.167,
++        47.833,
++        50.667,
++        52.667,
++        55.333,
++        70.667,
++        73.167,
++        75.667,
++        80.5
++      ],
++      "cut_count": 9,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.138,
++      "saturation_0_1": 0.072,
++      "integrated_lufs": -14.4,
++      "peak_dbfs": -0.3,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_07",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7707414406179622331.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 88.167,
++      "w": 720,
++      "h": 1280,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "1dc34efe279b5fa0202187530f911f383cef3d249a06417612b2bf24faf64825",
++      "detected_cuts": [
++        0.333,
++        53.5,
++        68.0,
++        75.333,
++        82.333,
++        83.333,
++        86.333
++      ],
++      "cut_count": 7,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.343,
++      "saturation_0_1": 0.105,
++      "integrated_lufs": -28.0,
++      "peak_dbfs": -11.1,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_08",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7708778461191883170.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 15.167,
++      "w": 1280,
++      "h": 720,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "58f2d525ab51d0c3e36892ddeec2849e7a426a146b82c34d9cf9ea31013294d8",
++      "detected_cuts": [
++        11.833,
++        14.667
++      ],
++      "cut_count": 2,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.648,
++      "saturation_0_1": 0.326,
++      "integrated_lufs": -8.0,
++      "peak_dbfs": 0.2,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e03_real_douyin_09",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-03/research/videos/douyin_7714342078620439616.mp4",
++      "category": "real_douyin_thirdparty",
++      "family": "e03_third_party",
++      "rights": "public third-party reference; local only, not ours, no redistribution",
++      "split": "test",
++      "duration_s": 20.267,
++      "w": 720,
++      "h": 1280,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "6dc5ac40bcfbed4b7c92ce85a601a6733617b1af3f6873108111ce23d4f895fc",
++      "detected_cuts": [
++        2.833,
++        5.167,
++        6.5,
++        7.333,
++        11.667,
++        13.833,
++        15.5
++      ],
++      "cut_count": 7,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.612,
++      "saturation_0_1": 0.24,
++      "integrated_lufs": -8.7,
++      "peak_dbfs": 0.2,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e01_sup_30s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-01/DELIVERABLES/MAICUT_EXPERIMENT-01_RAINFOREST_SUP_30s_1080x1920.mp4",
++      "category": "lifestyle_experience",
++      "family": "sup_family",
++      "rights": "own experiment; Pexels illustrative footage (not on-site)",
++      "split": "test",
++      "duration_s": 30.0,
++      "w": 1080,
++      "h": 1920,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "3b6f709132d75fac1429374f30f020d52ae1210adebfddb9d841f32ef8c94e79",
++      "detected_cuts": [
++        3.5,
++        7.0,
++        11.833,
++        15.5,
++        19.0,
++        22.667,
++        26.167
++      ],
++      "cut_count": 7,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.208,
++      "saturation_0_1": 0.107,
++      "integrated_lufs": -13.6,
++      "peak_dbfs": -0.8,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e02_douyin_33p8",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
++      "category": "lifestyle_douyin",
++      "family": "sup_family",
++      "rights": "own experiment; illustrative Pexels not on-site",
++      "split": "dev",
++      "duration_s": 33.8,
++      "w": 1080,
++      "h": 1920,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "699be4b11c60250da68156a627ff15f7df8d31da5e91c86082ac8d39c702ab6a",
++      "detected_cuts": [
++        2.333,
++        7.5,
++        10.833,
++        15.333,
++        19.667,
++        23.667,
++        26.5,
++        30.833
++      ],
++      "cut_count": 8,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.194,
++      "saturation_0_1": 0.089,
++      "integrated_lufs": -15.3,
++      "peak_dbfs": -0.9,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e02_xhs_61p8",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_XIAOHONGSHU_1080x1440_61.8s.mp4",
++      "category": "lifestyle_xhs",
++      "family": "sup_family",
++      "rights": "own experiment; illustrative Pexels not on-site",
++      "split": "test",
++      "duration_s": 61.8,
++      "w": 1080,
++      "h": 1440,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "ff8b53ceedcd462ba4e1084235f4bc923eb1dc527f4c510098047ed1ff4935b9",
++      "detected_cuts": [
++        0.167,
++        3.833,
++        11.5,
++        18.833,
++        31.167,
++        38.167,
++        46.667,
++        56.833,
++        61.5
++      ],
++      "cut_count": 9,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.531,
++      "saturation_0_1": 0.112,
++      "integrated_lufs": -14.9,
++      "peak_dbfs": -2.2,
++      "label_metrics": {
++        "truth": [
++          4.2,
++          11.8667,
++          19.1667,
++          31.0667,
++          38.5,
++          46.9333,
++          56.7333
++        ],
++        "hits": 7,
++        "recall": 1.0,
++        "precision": 0.778,
++        "f1": 0.875
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e04_luma_25s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4",
++      "category": "product_ad",
++      "family": "luma_family",
++      "rights": "own experiment, LUMA fictional",
++      "split": "test",
++      "duration_s": 25.0,
++      "w": 1920,
++      "h": 1080,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "8773cfe8636d01ccb73e57c87ac1f2793715c23d096819cf63f416e83f9ac8e8",
++      "detected_cuts": [
++        20.667,
++        24.833
++      ],
++      "cut_count": 2,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.119,
++      "saturation_0_1": 0.047,
++      "integrated_lufs": -15.0,
++      "peak_dbfs": -1.0,
++      "label_metrics": {
++        "truth": [
++          3.8,
++          7.9,
++          12.8,
++          18.0,
++          20.7
++        ],
++        "hits": 1,
++        "recall": 0.2,
++        "precision": 0.5,
++        "f1": 0.286
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e04_luma_15s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4",
++      "category": "product_ad",
++      "family": "luma_family",
++      "rights": "own experiment, LUMA fictional",
++      "split": "test",
++      "duration_s": 15.0,
++      "w": 1080,
++      "h": 1920,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "505ab5efb9ebc262095bc2610a9989e88d575b909063dce279089569f45660f2",
++      "detected_cuts": [
++        2.833,
++        9.333,
++        10.833,
++        12.667,
++        14.833
++      ],
++      "cut_count": 5,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.166,
++      "saturation_0_1": 0.056,
++      "integrated_lufs": -15.2,
++      "peak_dbfs": -1.3,
++      "label_metrics": {
++        "truth": [
++          2.8,
++          6.4,
++          9.4,
++          12.6
++        ],
++        "hits": 3,
++        "recall": 0.75,
++        "precision": 0.6,
++        "f1": 0.667
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e04_geom_44s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_geometry_lock/deliverables/LUMA_E4A_GeometryLock_Evidence_44s_1920x1080_30fps.mp4",
++      "category": "brand_documentary",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 44.133,
++      "w": 1920,
++      "h": 1080,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "33cdd2a50fd8f6b9b4b94eb27b1786ad69fcea94f62af930059c0310f073d36d",
++      "detected_cuts": [
++        37.167
++      ],
++      "cut_count": 1,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.103,
++      "saturation_0_1": 0.027,
++      "integrated_lufs": -20.0,
++      "peak_dbfs": -9.2,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e04_vislab_40s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_visual_lab/deliverables/LUMA_E4A_VisualTechnologyLab_40s_1920x1080_30fps.mp4",
++      "category": "brand_documentary",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 40.467,
++      "w": 1920,
++      "h": 1080,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "a1a9b048e6493ac5ce03440ebb6a732f23140b8cee3e55d3a165ae1a421a8e17",
++      "detected_cuts": [
++        19.167
++      ],
++      "cut_count": 1,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.115,
++      "saturation_0_1": 0.027,
++      "integrated_lufs": -20.1,
++      "peak_dbfs": -9.2,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e04_struct_41s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_structural_reality/deliverables/LUMA_E4A_StructureConstrainedRealism_41s_1920x1080_30fps.mp4",
++      "category": "brand_documentary",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 41.267,
++      "w": 1920,
++      "h": 1080,
++      "fps": "30/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "ced2a99bf7d4dc66e3e88a2d276074a0c652c279ebaf650d46b13cb5da925d13",
++      "detected_cuts": [],
++      "cut_count": 0,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.117,
++      "saturation_0_1": 0.03,
++      "integrated_lufs": -20.0,
++      "peak_dbfs": -9.2,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e05_reel_14p7",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/EXPERIMENT-05_four_scene_reel_approx12s.mp4",
++      "category": "mixed_reel",
++      "family": "luma_family",
++      "rights": "own experiment; E05 assets",
++      "split": "test",
++      "duration_s": 14.708,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": false,
++      "video_codec": "h264",
++      "sha256": "bc919ec241725cb0a245897e2de693655829f98be3a33bc745a9da10cf9e2dcc",
++      "detected_cuts": [
++        2.167,
++        4.167,
++        5.167,
++        6.333,
++        8.667,
++        9.833,
++        11.667,
++        12.833
++      ],
++      "cut_count": 8,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.29,
++      "saturation_0_1": 0.086,
++      "integrated_lufs": null,
++      "peak_dbfs": null,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e05_s1_3s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/scene1_product_ad_3s.mp4",
++      "category": "product_ad",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 3.0,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": false,
++      "video_codec": "h264",
++      "sha256": "22b1922961fbb049fc81a30af55de239b3c74760b98e81c81c1d8af9040493ce",
++      "detected_cuts": [
++        2.0
++      ],
++      "cut_count": 1,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.431,
++      "saturation_0_1": 0.079,
++      "integrated_lufs": null,
++      "peak_dbfs": null,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e05_s2_space_2p5",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/scene2_commercial_space_2p5s.mp4",
++      "category": "commercial_space",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 2.5,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": false,
++      "video_codec": "h264",
++      "sha256": "c879f4e158c1b7a8afb798d09ccb04d9ecebf8f30c6ce9033f3a657e4d3f30e3",
++      "detected_cuts": [
++        0.167,
++        2.333
++      ],
++      "cut_count": 2,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.246,
++      "saturation_0_1": 0.128,
++      "integrated_lufs": null,
++      "peak_dbfs": null,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e06_s1_pro_6s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4",
++      "category": "product_ad_pro",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 6.0,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "13c7c416b1d65673e7c7f7232bff8a123a9e42673766bc4519633062a7111fab",
++      "detected_cuts": [
++        0.333,
++        1.5,
++        2.833,
++        4.0,
++        5.833
++      ],
++      "cut_count": 5,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.323,
++      "saturation_0_1": 0.067,
++      "integrated_lufs": -22.8,
++      "peak_dbfs": -10.5,
++      "label_metrics": {
++        "truth": [
++          1.5,
++          2.7917,
++          4.0
++        ],
++        "hits": 3,
++        "recall": 1.0,
++        "precision": 0.6,
++        "f1": 0.75
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e06_s2_pro_3p5",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S2_PRO_SpaceUnhurried_3p5s.mp4",
++      "category": "commercial_space_pro",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 3.5,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "44d87fc85a7fb5fb327173446fd511763f9213c44fb7346f0773e8eea98f1695",
++      "detected_cuts": [
++        0.333,
++        2.0,
++        3.333
++      ],
++      "cut_count": 3,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.174,
++      "saturation_0_1": 0.091,
++      "integrated_lufs": -22.0,
++      "peak_dbfs": -10.5,
++      "label_metrics": {
++        "truth": [
++          2.0
++        ],
++        "hits": 1,
++        "recall": 1.0,
++        "precision": 0.333,
++        "f1": 0.5
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e06_s3_pro_2p5",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S3_PRO_RoomSlow_2p5s.mp4",
++      "category": "home_lifestyle_pro",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 2.5,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "1a06c5b19fccfa2f288bb604126ec32b47e3b009e91e97ff401db278f70e6a62",
++      "detected_cuts": [
++        0.333,
++        2.333
++      ],
++      "cut_count": 2,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.186,
++      "saturation_0_1": 0.032,
++      "integrated_lufs": -23.6,
++      "peak_dbfs": -14.5,
++      "label_metrics": {
++        "truth": [
++          1.0
++        ],
++        "hits": 1,
++        "recall": 1.0,
++        "precision": 0.5,
++        "f1": 0.667
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e06_s4_pro_5s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S4_PRO_DynamicBalance_5s.mp4",
++      "category": "dynamic_product_pro",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 5.0,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "837040ac3ed43bc27d4e6ccfc1642ef5ec52385e643cf2a340b7b0737abce738",
++      "detected_cuts": [
++        0.333,
++        3.667,
++        4.833
++      ],
++      "cut_count": 3,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.302,
++      "saturation_0_1": 0.058,
++      "integrated_lufs": -22.4,
++      "peak_dbfs": -10.5,
++      "label_metrics": {
++        "truth": [
++          0.9167,
++          3.625
++        ],
++        "hits": 2,
++        "recall": 1.0,
++        "precision": 0.667,
++        "f1": 0.8
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    },
++    {
++      "id": "e06_comp_19s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_COMPREHENSIVE_QuietLight_18s.mp4",
++      "category": "mixed_reel",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 19.0,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "e8231584b015aa0a5e10ebed79e63cde0c8f0218e160a947d26b2a222a8eeeaa",
++      "detected_cuts": [
++        2.833,
++        4.167,
++        5.833,
++        6.667,
++        8.333,
++        10.167,
++        11.167,
++        14.0,
++        15.167,
++        16.333,
++        17.667
++      ],
++      "cut_count": 11,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.212,
++      "saturation_0_1": 0.059,
++      "integrated_lufs": -22.6,
++      "peak_dbfs": -10.5,
++      "label_metrics": null,
++      "label_source": null
++    },
++    {
++      "id": "e07_b_method_6s",
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4",
++      "category": "method_product_ad",
++      "family": "luma_family",
++      "rights": "own experiment",
++      "split": "test",
++      "duration_s": 6.0,
++      "w": 1920,
++      "h": 1080,
++      "fps": "24/1",
++      "has_audio": true,
++      "video_codec": "h264",
++      "sha256": "78395934434f53df2a6b690296c15bc673bfae04b710abe72da16c0c291cf046",
++      "detected_cuts": [
++        1.0,
++        2.0,
++        2.833,
++        3.833,
++        5.333
++      ],
++      "cut_count": 5,
++      "cut_score_threshold": 0.075,
++      "brightness_0_1": 0.378,
++      "saturation_0_1": 0.095,
++      "integrated_lufs": -22.8,
++      "peak_dbfs": -10.5,
++      "label_metrics": {
++        "truth": [
++          0.9167,
++          1.9167,
++          2.8333,
++          3.75,
++          4.5417,
++          5.3333
++        ],
++        "hits": 5,
++        "recall": 0.833,
++        "precision": 1.0,
++        "f1": 0.909
++      },
++      "label_source": "existing timeline/authoring record (not independent human annotation)"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_external_vision_review.json b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_external_vision_review.json
+new file mode 100644
+index 0000000..30c3e44
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_external_vision_review.json
+@@ -0,0 +1,21 @@
++{
++  "tool": "modlens vision bridge (single external vision model; identity not specified)",
++  "input": "qa/E09_blind_ABC.jpg (3 rows of 6 frames; labels hidden in file; top→bottom [C2,A,B])",
++  "limited": "cannot hear audio; single pass; no calibration; not human; not statistically representative",
++  "scores_from_response": {
++    "row1": "5/5 overall",
++    "row3": "4/5 overall",
++    "row2": "3/5 overall"
++  },
++  "interpretation_mapping": {
++    "row1": "E08 C2 (brightness-revised DNA route)",
++    "row2": "E07 A (general)",
++    "row3": "E07 B (viral methodology)"
++  },
++  "issues_reported": [
++    "row1: metaphor in frame3 slightly abstract",
++    "row3: small text in frame3 blurry",
++    "row2: lacks hook/CTA"
++  ],
++  "conflict_with_harness": "E07 Harness had said A visually most stable; this single vision review ranks C2>B>A. Preserve disagreement; do not average."
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json
+new file mode 100644
+index 0000000..58e348f
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json
+@@ -0,0 +1,105 @@
++{
++  "n": 26,
++  "labeled": 8,
++  "micro": {
++    "hits": 23,
++    "truth": 29,
++    "detected": 34,
++    "precision": 0.676,
++    "recall": 0.793,
++    "f1": 0.73
++  },
++  "macro_f1": 0.682,
++  "dev": "e02_douyin (E08-tuned; excluded from test metrics)",
++  "labeled_holdout": [
++    {
++      "id": "e02_xhs_61p8",
++      "f1": 0.875,
++      "hits": 7,
++      "truth": 7,
++      "detected": 9
++    },
++    {
++      "id": "e04_luma_25s",
++      "f1": 0.286,
++      "hits": 1,
++      "truth": 5,
++      "detected": 2
++    },
++    {
++      "id": "e04_luma_15s",
++      "f1": 0.667,
++      "hits": 3,
++      "truth": 4,
++      "detected": 5
++    },
++    {
++      "id": "e06_s1_pro_6s",
++      "f1": 0.75,
++      "hits": 3,
++      "truth": 3,
++      "detected": 5
++    },
++    {
++      "id": "e06_s2_pro_3p5",
++      "f1": 0.5,
++      "hits": 1,
++      "truth": 1,
++      "detected": 3
++    },
++    {
++      "id": "e06_s3_pro_2p5",
++      "f1": 0.667,
++      "hits": 1,
++      "truth": 1,
++      "detected": 2
++    },
++    {
++      "id": "e06_s4_pro_5s",
++      "f1": 0.8,
++      "hits": 2,
++      "truth": 2,
++      "detected": 3
++    },
++    {
++      "id": "e07_b_method_6s",
++      "f1": 0.909,
++      "hits": 5,
++      "truth": 6,
++      "detected": 5
++    }
++  ],
++  "categories": {
++    "real_douyin_thirdparty": 9,
++    "lifestyle_experience": 1,
++    "lifestyle_douyin": 1,
++    "lifestyle_xhs": 1,
++    "product_ad": 3,
++    "brand_documentary": 3,
++    "mixed_reel": 2,
++    "commercial_space": 1,
++    "product_ad_pro": 1,
++    "commercial_space_pro": 1,
++    "home_lifestyle_pro": 1,
++    "dynamic_product_pro": 1,
++    "method_product_ad": 1
++  },
++  "aspects": {
++    "1280x720": 5,
++    "720x1280": 4,
++    "1080x1920": 3,
++    "1080x1440": 1,
++    "1920x1080": 13
++  },
++  "fps": {
++    "30/1": 17,
++    "24/1": 9
++  },
++  "audio_present": 23,
++  "dur_min_med_max": [
++    2.5,
++    17.14,
++    210.473
++  ],
++  "notes": "26 distinct files, but families overlap: 9 E03 third-party real Douyin; E01/E02 share stock SUP; E04-E07 share LUMA. Not cross-industry independent. 8 labeled only; no human annotations."
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/e9_benchmark.log b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/e9_benchmark.log
+new file mode 100644
+index 0000000..121f1e9
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/e9_benchmark.log
+@@ -0,0 +1,27 @@
++ok e03_real_douyin_01 1
++ok e03_real_douyin_02 2
++ok e03_real_douyin_03 3
++ok e03_real_douyin_04 4
++ok e03_real_douyin_05 5
++ok e03_real_douyin_06 6
++ok e03_real_douyin_07 7
++ok e03_real_douyin_08 8
++ok e03_real_douyin_09 9
++ok e01_sup_30s 10
++ok e02_douyin_33p8 11
++ok e02_xhs_61p8 12
++ok e04_luma_25s 13
++ok e04_luma_15s 14
++ok e04_geom_44s 15
++ok e04_vislab_40s 16
++ok e04_struct_41s 17
++ok e05_reel_14p7 18
++ok e05_s1_3s 19
++ok e05_s2_space_2p5 20
++ok e06_s1_pro_6s 21
++ok e06_s2_pro_3p5 22
++ok e06_s3_pro_2p5 23
++ok e06_s4_pro_5s 24
++ok e06_comp_19s 25
++ok e07_b_method_6s 26
++DONE 26
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/qa_summary.json b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/qa_summary.json
+new file mode 100644
+index 0000000..16ce356
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/qa_summary.json
+@@ -0,0 +1,128 @@
++{
++  "experiment": "EXPERIMENT-09 Content Intelligence Benchmark & Evaluation",
++  "status": "SELF_REVIEW_PASS (Harness internal delivery/evidence/limits only); not independent/human/audience/business validated",
++  "branch": "experiment-09-content-intelligence-benchmark-20261221",
++  "n_videos": 26,
++  "labeled_holdout": 8,
++  "micro": {
++    "hits": 23,
++    "truth": 29,
++    "detected": 34,
++    "precision": 0.676,
++    "recall": 0.793,
++    "f1": 0.73
++  },
++  "macro_f1": 0.682,
++  "dev": "e02_douyin (used by E08 threshold tuning; excluded from E09 test metrics)",
++  "labeled_holdout_list": [
++    {
++      "id": "e02_xhs_61p8",
++      "f1": 0.875,
++      "hits": 7,
++      "truth": 7,
++      "detected": 9
++    },
++    {
++      "id": "e04_luma_25s",
++      "f1": 0.286,
++      "hits": 1,
++      "truth": 5,
++      "detected": 2
++    },
++    {
++      "id": "e04_luma_15s",
++      "f1": 0.667,
++      "hits": 3,
++      "truth": 4,
++      "detected": 5
++    },
++    {
++      "id": "e06_s1_pro_6s",
++      "f1": 0.75,
++      "hits": 3,
++      "truth": 3,
++      "detected": 5
++    },
++    {
++      "id": "e06_s2_pro_3p5",
++      "f1": 0.5,
++      "hits": 1,
++      "truth": 1,
++      "detected": 3
++    },
++    {
++      "id": "e06_s3_pro_2p5",
++      "f1": 0.667,
++      "hits": 1,
++      "truth": 1,
++      "detected": 2
++    },
++    {
++      "id": "e06_s4_pro_5s",
++      "f1": 0.8,
++      "hits": 2,
++      "truth": 2,
++      "detected": 3
++    },
++    {
++      "id": "e07_b_method_6s",
++      "f1": 0.909,
++      "hits": 5,
++      "truth": 6,
++      "detected": 5
++    }
++  ],
++  "corpus_aspects": {
++    "1280x720": 5,
++    "720x1280": 4,
++    "1080x1920": 3,
++    "1080x1440": 1,
++    "1920x1080": 13
++  },
++  "fps": {
++    "30/1": 17,
++    "24/1": 9
++  },
++  "audio_present": 23,
++  "duration_min_med_max": [
++    2.5,
++    17.14,
++    210.473
++  ],
++  "external_vision_single_review": {
++    "tool": "modlens vision bridge (single external vision model; identity not specified)",
++    "input": "qa/E09_blind_ABC.jpg (3 rows of 6 frames; labels hidden in file; top→bottom [C2,A,B])",
++    "limited": "cannot hear audio; single pass; no calibration; not human; not statistically representative",
++    "scores_from_response": {
++      "row1": "5/5 overall",
++      "row3": "4/5 overall",
++      "row2": "3/5 overall"
++    },
++    "interpretation_mapping": {
++      "row1": "E08 C2 (brightness-revised DNA route)",
++      "row2": "E07 A (general)",
++      "row3": "E07 B (viral methodology)"
++    },
++    "issues_reported": [
++      "row1: metaphor in frame3 slightly abstract",
++      "row3: small text in frame3 blurry",
++      "row2: lacks hook/CTA"
++    ],
++    "conflict_with_harness": "E07 Harness had said A visually most stable; this single vision review ranks C2>B>A. Preserve disagreement; do not average."
++  },
++  "not_done": [
++    "BPM/beat/OCR/ASR in this corpus",
++    "automatic visual semantics/shot language/camera motion/subject/depth",
++    "human blind/specialist/audience/performance validation",
++    "second revision after external review",
++    "new real SUP footage (blocked by human decision)",
++    "new A/B/C produced in E09; E07 ABC reused"
++  ],
++  "limits": [
++    "only 8/26 labeled (authoring records, not human double annotation)",
++    "family overlap: 9 E03 third-party real Douyin; E01/E02 share Pexels SUP; E04-E07 share LUMA",
++    "threshold .075 frozen from E08; ±0.7s tolerance, 6fps",
++    "external vision single model, still contact sheet only, no audio, no calibration, identity unknown",
++    "no paid services, no product changes, no original DNA damage"
++  ]
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/research/E09_SUP_MATERIAL_REQUEST.md b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/research/E09_SUP_MATERIAL_REQUEST.md
+new file mode 100644
+index 0000000..3235b78
+--- /dev/null
++++ b/experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/research/E09_SUP_MATERIAL_REQUEST.md
+@@ -0,0 +1,17 @@
++# SUP 真实业务素材需求（E09 未满足，先列清楚）
++
++现状：E02 的素材为公开/示意（Pexels） footage，E01/E02 成片不是全实拍现场；E08 的 B1 只是对 E02 的再剪。**不得当作真实商户经营记录或用于对外宣传。**
++
++最少真实素材需求（需商户授权/用途同意；不要包含未经同意的顾客面部）：
++1. 3-5秒 雨林河道/水面横幅，早上/阴天优先（原始4K/1080p 25-30fps，未调色未加字）。
++2. 2-3 条完整体验流程，每条 20-30s：签到→安全说明→上板→教练扶板→实际划行→返回。
++3. 教练1-3名（授权出镜）：讲解/扶板/与学员互动；需要姓名职务/真实资质文字。
++4. 新手真实镜头（授权）：第一次上板/落水/重上板/笑；不摆拍。
++5. 拍照服务：手机/相机拍摄瞬间、成片交付；可用于说明“拍照/分享”。
++6. 配套环境：换衣/寄存/雨具/热饮/咖啡（如有）；不要拍成豪华酒店。
++7. 5-10 条真实顾客评价的文字+来源授权；非人工合成。
++8. 价格/套餐/时长/预约方式等商户确认表；以及可公开的转化入口。
++9. 平台：抖音9:16 15-35s，小红书3:4 15-30s；如有投流授权/UTM另给。
++10. 数据（若允许）：曝光/完播/点击/咨询/预约的快照与口径；没有则明确写“未提供”。
++
++当前状态：以上多为缺失 → **BLOCKED_BY_HUMAN_DECISION**（需用户/商户提供授权素材）；不得用AI生成或旧Pexels复制冒充。
+diff --git a/state/current.json b/state/current.json
+index a8fe404..31d483d 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 29,
+-  "as_of": "2026-12-21T12:20:00+08:00",
+-  "updated_at": "2026-12-21T04:19:07.949Z",
++  "revision": 30,
++  "as_of": "2026-12-21T13:32:00+08:00",
++  "updated_at": "2026-12-21T05:31:05.822Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-08 Content Intelligence Validation, branch experiment-08-content-intelligence-validation-20261221 (from E07 ledger 53e15e3). New local objective video baseline: production/e8_video_understand.py on E02 Douyin 33.8s. 6fps 64x64 grayscale frame-diff threshold .075 ±2 frame local maxima 0.8s NMS: 8/8 true internal boundaries within ±0.7s, 0 false positives, recall/precision=1.0 (same-sample tuned; overfit risk; one video only). Outputs 9 keyframes, mean brightness .194, saturation .089, integrated -15.3 LUFS. Full duration 33.8s preserved in analysis (not current ingest timeline). No OCR/shot size/camera motion/VLM semantics/BPM. E08 new videos: B1 SUP Douyin transfer 12s and XHS transfer 15s (E02 existing Pexels illustrative footage, not real site/business records, new overlay); B2 space transfer 3.5s (E06 AI-generated env re-edit + new line); C2 revised brighter 6s from E07 C with eq brightness .055/contrast1.04/saturation1.15; mean brightness 57.275→65.852 (+15.0%), still below A72.269/B102.434, specs/decode intact. A/B/C remain E07 (same LUMA 6s, E07 self-review only, no blind); E08 adds only C revision. Cross-industry transfers are concept re-edits of illustrative/AI-generated material, not new shoots; no business effect data. No external model/human/audience review obtained. Old 111 DNA not ground truth; old analyze not rerun. No main changes, no paid, original DNA untouched. Final internal SELF_REVIEW_PASS. P0: true multimodal observation layer (OCR/ASR alignment, shot size, camera movement, VLM semantics with confidence, BPM/beats) and independent/blind/real performance data; fix current ingest tail truncation/ASR-sentence-as-shot before reuse.",
++  "technical_state": "EXPERIMENT-09 Content Intelligence Benchmark executed on branch experiment-09-content-intelligence-benchmark-20261221 (from E08 ledger 9bc556b). Built 26-video local corpus: 9 E03 third-party real Douyin research videos (public page, local only not in git), 17 own E01-E07 deliverables (SUP/LUMA families); 9 categories, 5 aspect ratios, 2 fps (30/24), 23 with audio/3 silent, duration min2.5/median17.14/max210.47s. NOT independent families: E01/E02 share SUP stock; E04-E07 share LUMA. dev=e02_douyin only (E08 threshold tuned there, excluded from test); threshold .075 frozen. 8 labeled holdout videos use authoring-records (not independent human annotation; 17 unlabeled no accuracy). Cut detection generalization: micro P .676 / R .793 / F1 .730, macro F1 .682; E04 25s F1 .286 (1/5 hits), E04 15s .667, E06 S1 .75/S2 .50/S3 .667/S4 .80, E07B .909, E02 XHS .875. Big failure on dissolves/cuts/false positives; E08 single-sample 8/8 did NOT generalize. Rendered objective metrics: color brightness/saturation (32x32 1fps) and integrated LUFS/peak (ebur128, 23 audio). No BPM/beat, OCR, automatic visual semantics, shot size/camera motion, subject/depth. Only external model: single modlens vision-bridge contact-sheet review anonymous rows (no labels; top->bottom C2,A,B) scored C2 5/5>B4/5>A3/5 and flagged C metaphor/B blurry text/A no hook-CTA; cannot hear audio, identity unspecified, no calibration — conflicts with E07 Harness 'A most stable'; preserve disagreement. No human blind/specialist/audience/performance. Real SUP business materials absent -> BLOCKED_BY_HUMAN_DECISION; E09_SUP_MATERIAL_REQUEST.md lists requirements. No new A/B/C production this round; E07 ABC/E08 C2 only; no claim methodology/DNA causality. No paid services, main untouched, original DNA untouched. Final internal SELF_REVIEW_PASS.",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,14 +78,15 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "E08 next: (1) evaluate cut detector across multiple videos/without tuning on test and compare to manual; add OCR/shot size/camera motion/VLM description confidence; (2) get actual authorization-safe SUP/business-space footage and real audience/performance data before claiming transfer; (3) complete new A/B/C for three categories and blind/external review; (4) integrate new objective observations into typed VideoDNA/CreativeDNA after P0 ingest fixes; keep old DNA read-only. No paid models. Current evidence only supports partial objective observability and a brightness-fix loop, not content intelligence validation.",
++  "next_action": "E09 next: (1) replace/fix cut detector: dev/test across families, manual double-annotated labels, add TransNetV2/PySceneDetect/optical-flow/CLIP etc, robust to dissolves; (2) implement OCR/ASR alignment, BPM/beats, shot size/camera motion/visual semantics with confidence and time anchors; (3) independent evaluator calibration with known defects, blind human + multiple independent models, preserve disagreements; (4) obtain authorized real SUP shots/contact/price/true customer evidence before cross-industry claims; (5) complete new 3-class ABC controlled tests and second revision after external critique; (6) fix current ingest tail truncation and ASR-sentence-as-shot before downstream; (7) keep original 111 DNA/methodology read-only. No paid models until free baseline exhausted.",
+   "last_change": {
+-    "at": "2026-12-21T04:19:07.949Z",
++    "at": "2026-12-21T05:31:05.822Z",
+     "by": "agent",
+-    "source": "E08 Content Intelligence Validation: frame-diff cut baseline on E02, B1/B2 transfer re-edits, C brightness critic revision, QA/limitations",
++    "source": "E09 Content Intelligence Benchmark & Evaluation: 26-video corpus, holdout cut-detection generalization .730 F1, independent external vision review, SUP material blockers",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md",
+-      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json"
++      "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md",
++      "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json",
++      "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json"
+     ]
+   },
+   "next_node": "G1-M2"
