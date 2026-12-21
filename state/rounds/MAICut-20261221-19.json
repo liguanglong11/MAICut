@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-19",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-21T14:24:56.054Z",
+  "task": {
+    "task_id": "EXPERIMENT-14-VIDEO-INTELLIGENCE-INTEGRATION",
+    "title": "E14把已有证据支持的能力真正接入MAICut产品链路并完成HTTP端到端验证，同时如实报告未集成和边界。",
+    "text_path": "state/tasks/MAICut-20261221-19.md",
+    "text_sha256": "22f8157e7a252f61edb851fa0cadf5cd14a4aeacb874af82218a7105d1c58eee"
+  },
+  "commit": "614902d2b5e65e6cb015ec7c5df8cc59c94e22d3",
+  "base_commit": "b77d6b623ed3a3ff4710d1894d806d17c1841889",
+  "branch": "experiment-14-video-intelligence-integration-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/E14_REPORT.md",
+      "status": "added",
+      "lines": 80,
+      "bytes": 7179,
+      "sha256": "4af45a9224b4a42f2fa6be95204a3247d6925f1ab6276849e4c6bf4e5c7d0388"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/README.md",
+      "status": "added",
+      "lines": 13,
+      "bytes": 861,
+      "sha256": "6e3b6199fe4d36f4c59425e918297b9cdb668f4f1742799e25af475b494f0f7c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/cases.json",
+      "status": "added",
+      "lines": 7,
+      "bytes": 635,
+      "sha256": "d57280bf395f539326f23c6ca7bf3d443f6e4417537fa887598a4533701758dd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/doc_ambient_nospeech_e05s2.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 1401,
+      "sha256": "ab01e7e5fbc97e7179f3eb818459f494450e4b1564a770bd87204e15f38ed584"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/doc_doc_1_after_fix.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 10756,
+      "sha256": "aa73c2d30559bb565471a3435e80b2a590f75e2d90be280f26193dff1ac63473"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/doc_music_nospeech_e06s1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 1619,
+      "sha256": "4a47b37628849bad5eb7e0b239eeae4912349979e133d37e9b1512579172c1a7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/doc_no_audio_stream_6s.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 1617,
+      "sha256": "c1a15275687fa9f55c552a0f0fc1a985459ff2d35e61e5ad329d91a5898fee4d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/doc_silent_audio_6s.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 1614,
+      "sha256": "3979102052197042ece5fbaa624391aaa325aebcb31f274ee763f00698589c73"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/doc_speech_e04_25s.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 10756,
+      "sha256": "aa73c2d30559bb565471a3435e80b2a590f75e2d90be280f26193dff1ac63473"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/docs_list.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 787,
+      "sha256": "d92999ee8dcbefee1e69e456acf33ed50101962bd35a80e34aa8dc55e035f612"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/docs_list_after_fix.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 737,
+      "sha256": "b4c37a5924d78bc65f6c6d02cafc620bb0f6c0df6e13d4ed3cb4cf42503da024"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/docs_list_final.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 787,
+      "sha256": "868cc2e42d9dcb61148919da1a08310574c268c6325670002e8de0f93ce10258"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_ambient_nospeech_e05s2.fail1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 75,
+      "sha256": "48a576cc263eb63835399602616bd7e60da40cd8a0e6b8641fbbad328e30fc5c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_ambient_nospeech_e05s2.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 253,
+      "sha256": "b7c60f64923068d64ae040b3abb58062de7cf7bccf2aafb9968348f1be1f7840"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_music_nospeech_e06s1.fail1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 233,
+      "sha256": "38bdb09700f596a0c764fe28f3b36b366915ada68d6b8bd107c07a4c933be3a3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_music_nospeech_e06s1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 234,
+      "sha256": "8272a8f435212b1613d804dc13e85bacce718458aa3917c541b028c6e9cd05be"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_no_audio_stream_6s.fail1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 75,
+      "sha256": "48a576cc263eb63835399602616bd7e60da40cd8a0e6b8641fbbad328e30fc5c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_no_audio_stream_6s.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 247,
+      "sha256": "db713d31a4ffd14bdb412cf4791d508d81c4f7f83b0542674131ddcea4cded61"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_silent_audio_6s.fail1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 228,
+      "sha256": "fb03664a22f90c5d7f7902cc4231b0413c6d989b8a4fc31e83acc85f13f39016"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_silent_audio_6s.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 228,
+      "sha256": "1de391a878ae518c9961b443a3b201553a09e9296fb1344609ed28ad8b4026d5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_speech_e04_25s.fail1.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 67,
+      "sha256": "218073d80334ca6b21bca2b7ab0688e2e13083e8b36afbd204f835a6de86ca42"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/ingest_speech_e04_25s.json",
+      "status": "added",
+      "lines": 1,
+      "bytes": 204,
+      "sha256": "8225d8cbbfc4943e81326ed80138e8eb7542801dfb4788607d5d43f8f2bb9180"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/noaudio_6s.mp4",
+      "status": "added",
+      "lines": 12793,
+      "bytes": 3291319,
+      "sha256": "0b49895d358d6f75c16e508c88d45a4f24442d74c4de8d1f418e7d8918c65b66"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/silentaudio_6s.mp4",
+      "status": "added",
+      "lines": 12805,
+      "bytes": 3296002,
+      "sha256": "9f482d1da9aad8d5c4fb0ee0619272d6df8d335e8d952ef67ba1b6db1d37ccb6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/qa/E14_e2e_summary.json",
+      "status": "added",
+      "lines": 161,
+      "bytes": 1829,
+      "sha256": "cb57b633c8c8ef4d89fd28f9921fb396034b0e9967ae8b6cb56148680c6b0ac5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-14/e14_integration/qa/qa_summary.json",
+      "status": "added",
+      "lines": 191,
+      "bytes": 3819,
+      "sha256": "0e02ae0da2ce7df97b5a0e1b6945a80587de38c5addbec34fa944eb4b224ec0b"
+    },
+    {
+      "path": "handoff/current.md",
+      "status": "modified",
+      "lines": 18,
+      "bytes": 609,
+      "sha256": "52765c8e9e5deb0558329fafaf5eb9801393e6b1b735047a4552b70f105badc8"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/L1.md",
+      "status": "added",
+      "lines": 83,
+      "bytes": 14256,
+      "sha256": "5a8dc76f781707a78c18d2f8584e160c94d6688f191f544a824cd83d6a6b8dd8"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/L2.md",
+      "status": "added",
+      "lines": 99,
+      "bytes": 8602,
+      "sha256": "fe8f3e7bf9634fd2c83741f3f8ff0fbd45cdf261263a5c459be8c72494b4d986"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/L3.json",
+      "status": "added",
+      "lines": 148,
+      "bytes": 5404,
+      "sha256": "b152ab525b88035647f571ba85e3d2159fd3a4e39c5f975a73208befe2f5e424"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/evidence/diff.patch",
+      "status": "added",
+      "lines": 537,
+      "bytes": 27897,
+      "sha256": "e1ed86c644fbdce281a3fb4b3206433c1e55b2b8f52b68f9c8f4870aa1c1ec64"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/evidence/git-log.txt",
+      "status": "added",
+      "lines": 1,
+      "bytes": 98,
+      "sha256": "361277f2e920a73d2e2b4cf0c166c9cb0871bde02d21e6e4d4b52c1c66f1c77d"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/handoff.md",
+      "status": "added",
+      "lines": 60,
+      "bytes": 9761,
+      "sha256": "7df870164897e47cc6ed69808b1341d5664a2ded261a3ade73a3079d8f76d651"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/manifest.json",
+      "status": "added",
+      "lines": 141,
+      "bytes": 8219,
+      "sha256": "39024fdd6149e55850ae7c5453c91cbf015903b356f0fafbc849ae4f6039812e"
+    },
+    {
+      "path": "handoff/rounds/MAICut-20261221-18/review-request.txt",
+      "status": "added",
+      "lines": 5,
+      "bytes": 206,
+      "sha256": "062e114b2644dae154fcf0aa022d13c617782da5f28fb567207979980ebee53b"
+    },
+    {
+      "path": "src/analysis/shots.test.ts",
+      "status": "added",
+      "lines": 16,
+      "bytes": 725,
+      "sha256": "afc6473737ab896fa07e9ebcd627885a8ff46d16a67b27db1425d215a40f8989"
+    },
+    {
+      "path": "src/analysis/shots.ts",
+      "status": "added",
+      "lines": 62,
+      "bytes": 3796,
+      "sha256": "bd3ff441bed2d5a89d41a94d3dd34c7cb377106bd28b64d4cbf449dac440a800"
+    },
+    {
+      "path": "src/ingest/video.ts",
+      "status": "modified",
+      "lines": 513,
+      "bytes": 21456,
+      "sha256": "61578ece317a1fb39c82f2cb59cbd7992aa268d7b1dd57100486cd16b154cb8b"
+    },
+    {
+      "path": "src/server/store.ts",
+      "status": "modified",
+      "lines": 481,
+      "bytes": 18036,
+      "sha256": "f4591588dff0b2c22834f05241661622db10ea9f488e6d6c8c16c7ffd1442bd6"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 93,
+      "bytes": 6327,
+      "sha256": "a1b80786d2ac0beacb8c6914ce7b0e21c65d39581876b21a4ed1e917994ba4d4"
+    },
+    {
+      "path": "state/tasks/MAICut-20261221-18.md",
+      "status": "added",
+      "lines": 1,
+      "bytes": 254,
+      "sha256": "c82e594e49598d5f06629ddba4eb5dc793930d7cd3b7ad999a7173dad60dcf83"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请独立复核E14：1) 5类HTTP ingest全201、时长25/6/2.5/6/6、structure.shots 7/4/2/4/4、/api/docs shots 7/4/2/4/4 & speechSegments 7/0/0/0/0 是否证明真实产品链路跑通？2) 无音轨路径/静音fallback机制是否合理且披露了副作用（静音fallback会丢失原音频）？3) Node R8是否只是E10的port、性能/误差有多可靠？4) 未集成Scene与缺陷修复HTTP、env开关未默认，是否如实？5) 两个真实e2e bug（const doc赋值500、NO_AUDIO闸422）与修复/fail1证据是否记录？6) 全量535测试+tsc是否可作回归依据？",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-19/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-19/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-19/L3.json"
+  },
+  "report_sha256": {
+    "L1": "508bd5c72609c35e4e68436344153cdb7b7c9ad25b7574dba682dfeeec172bb1",
+    "L2": "d7525761f73b155386600122cf5ed2a3291e377bd4cdeb9ebbe5ce4dbc16c61f",
+    "L3": "475726c91e955934bf672e76ea77d119309de9618429b943b23a903ff9835333"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-19/L3.json",
+  "status_history": [],
+  "publication": {
+    "branch": "handoff",
+    "commit": "4bd742c675b99fd8b9329410c3d4e76eabcfb614",
+    "published_at": "2026-12-21T14:51:41.069Z",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-19/handoff.md"
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "970f934711860eb0a6d64e45b8dd7cac934b8c869b5ac8dc0fb35b120e70bc3d"
+}
