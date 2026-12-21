@@ -11,5 +11,13 @@
   "request_path": "handoff/rounds/MAICut-20261221-17/review-request.txt",
   "message": "请读 MAICut 的交接页并独立审查（MAICut-20261221-17）：\nhttps://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md\n\n本轮固定 commit：6c674fd4c378ff980a0176b50432d8e4cf1889b6\n",
   "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
-  "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-17/handoff.md"
+  "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-17/handoff.md",
+  "publication": {
+    "branch": "handoff",
+    "commit": "b3c967f6fa4c438d2c97dd28c22fb4f930bc612d",
+    "published_at": "2026-12-21T11:57:58.407Z",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-17/handoff.md"
+  }
 }
