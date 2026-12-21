@@ -1,0 +1,7 @@
+[
+ {"name":"speech_e04_25s","path":"experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4"},
+ {"name":"music_nospeech_e06s1","path":"experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4"},
+ {"name":"ambient_nospeech_e05s2","path":"experiments/EXPERIMENT-05/e5a_ai_env_video_automation/deliverables/scene2_commercial_space_2p5s.mp4"},
+ {"name":"no_audio_stream_6s","path":"experiments/EXPERIMENT-14/e14_integration/evidence/e2e/noaudio_6s.mp4"},
+ {"name":"silent_audio_6s","path":"experiments/EXPERIMENT-14/e14_integration/evidence/e2e/silentaudio_6s.mp4"}
+]

@@ -1,0 +1,191 @@
+{
+  "experiment": "EXPERIMENT-14 Video Intelligence Integration & Validation",
+  "status": "SELF_REVIEW_PASS (Harness internal)",
+  "branch": "experiment-14-video-intelligence-integration-20261221",
+  "date": "2026-12-21",
+  "e2e": [
+    {
+      "name": "speech_e04_25s",
+      "http_id": "doc_1",
+      "sentences": 7,
+      "warnings": [],
+      "source_duration": 25,
+      "timeline_end": 25.0,
+      "shots": 7,
+      "boundaries": [
+        [
+          0,
+          0.333
+        ],
+        [
+          0.333,
+          3.833
+        ],
+        [
+          3.833,
+          7.917
+        ],
+        [
+          7.917,
+          12.833
+        ],
+        [
+          12.833,
+          18
+        ],
+        [
+          18,
+          20.667
+        ],
+        [
+          20.667,
+          25
+        ]
+      ],
+      "captions": 7,
+      "items": 25
+    },
+    {
+      "name": "music_nospeech_e06s1",
+      "http_id": "doc_2",
+      "sentences": 0,
+      "warnings": [
+        "NO_SPEECH_SILENT_FALLBACK"
+      ],
+      "source_duration": 6,
+      "timeline_end": 6.0,
+      "shots": 4,
+      "boundaries": [
+        [
+          0,
+          1.5
+        ],
+        [
+          1.5,
+          2.833
+        ],
+        [
+          2.833,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "captions": 0,
+      "items": 1
+    },
+    {
+      "name": "ambient_nospeech_e05s2",
+      "http_id": "doc_3",
+      "sentences": 0,
+      "warnings": [
+        "NO_AUDIO_STREAM",
+        "NO_SPEECH_SILENT_FALLBACK"
+      ],
+      "source_duration": 2.5,
+      "timeline_end": 2.5,
+      "shots": 2,
+      "boundaries": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.5,
+          2.5
+        ]
+      ],
+      "captions": 0,
+      "items": 1
+    },
+    {
+      "name": "no_audio_stream_6s",
+      "http_id": "doc_4",
+      "sentences": 0,
+      "warnings": [
+        "NO_AUDIO_STREAM",
+        "NO_SPEECH_SILENT_FALLBACK"
+      ],
+      "source_duration": 6,
+      "timeline_end": 6.0,
+      "shots": 4,
+      "boundaries": [
+        [
+          0,
+          1.5
+        ],
+        [
+          1.5,
+          2.833
+        ],
+        [
+          2.833,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "captions": 0,
+      "items": 1
+    },
+    {
+      "name": "silent_audio_6s",
+      "http_id": "doc_5",
+      "sentences": 0,
+      "warnings": [
+        "NO_SPEECH_SILENT_FALLBACK"
+      ],
+      "source_duration": 6,
+      "timeline_end": 6.0,
+      "shots": 4,
+      "boundaries": [
+        [
+          0,
+          1.5
+        ],
+        [
+          1.5,
+          2.833
+        ],
+        [
+          2.833,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "captions": 0,
+      "items": 1
+    }
+  ],
+  "tests": "535 passed, 2 skipped; tsc clean",
+  "implemented_and_verified": [
+    "HTTP ingest all 5 classes 201 via env flags",
+    "duration preservation 25/6/2.5/6/6",
+    "Node R8 shots in Document.structure.shots readback 7/4/2/4/4",
+    "listDocs shots/speechSegments separation",
+    "legacy document compatibility"
+  ],
+  "not_done": [
+    "Scene integration (E13 tiny probe only, no labeled benchmark)",
+    "defect detection/fix HTTP product loop (only E12 Python)",
+    "env switches not default",
+    "no long-video/different-codec e2e validation",
+    "silent fallback drops original music audio (hasAudio not preserved)"
+  ],
+  "failures_kept": [
+    "round1 e2e: 500 Assignment to constant variable (E11 tail fix const doc)",
+    "round1 e2e: 422 NO_AUDIO before silent branch for no-audio videos"
+  ],
+  "limits": [
+    "R8 Node e2e count vs Python may differ slightly; reference F1 from E10 .821/.809",
+    "no human/independent validation",
+    "only 5 cases (4 classes)"
+  ]
+}

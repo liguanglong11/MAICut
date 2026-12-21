@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 35,
-  "as_of": "2026-12-21T21:10:00+08:00",
-  "updated_at": "2026-12-21T13:02:39.081Z",
+  "revision": 36,
+  "as_of": "2026-12-21T22:30:00+08:00",
+  "updated_at": "2026-12-21T14:24:33.835Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-13 Video Structure Intelligence & Editing Foundation, branch experiment-13-video-structure-editing-foundation-20261221 (from E12 head fd8c065). Added: (1) optional Document.structure schema in src/schema/document.ts (shots/shots scenes with id/startSec/endSec/keyframe/method/confidence) with 3 tests; no render item changes. (2) src/ingest/silent-video.ts buildSilentVideoDocument: full-duration single broll composite with no captions; ingestVideo uses it only when MAICUT_INGEST_SILENT_FALLBACK=1 and ASR returns empty; 1 unit test; no HTTP e2e; no-audio-stream path untested. (3) CLIP embedding scene similarity tiny test: E04 six same-scene shots 15 pairs mean .83 (0.712-0.976), cross-scene (E06 S2, E02 XHS) 12 pairs mean .576 (0.426-0.692); adjacent sequence [E04x6,E06S2,E02XHS] threshold .70 splits at [6,7] matching constructed scene truth. Sample 8 keyframes, no labeled scene benchmark => EXPERIMENTAL only. Inherited E10 Shot R8 F1 .821/.809 and E11/E12 results unchanged. Full suite now 86 files / 533 passed 2 skipped; tsc clean. No new shot detection route, no real scene segmentation benchmark, no subject-vs-camera motion separation, no multimodal timeline in Document, no new editing loop, no 8-type coverage, no human blind evaluation. SELF_REVIEW_PASS internal; HARNESS_REPORTED pending round18.",
+  "technical_state": "EXPERIMENT-14 Video Intelligence Integration & Validation, branch experiment-14-video-intelligence-integration-20261221 (from E13 head b77d6b6? plus uncommitted E13 state? actually from E13 branch). Implemented product-ish integration: (1) Node R8 shot detector src/analysis/shots.ts (12fps 64x64 RGB ratio, robust threshold, NMS, ratio>=1.5, min_gap .6) + pure helper unit test; ingestVideo attaches structure.shots when MAICUT_INGEST_SHOT_ANALYSIS=1; (2) probe.hasAudio=false now skips ASR and (with MAICUT_INGEST_SILENT_FALLBACK=1) NO_AUDIO gate no longer early-throws; empty ASR uses buildSilentVideoDocument (full-duration single broll, no captions); (3) fixed E11 tail-fix const doc assignment bug (let doc) and listDocs shots/speechSegments; listDocs now reads structure.shots, excludes lead/tail from speechSegments; fixed shots number vs shots.length bug. HTTP e2e (port 8942/8944, env silent+tail+shot=1): 5/5 201: speech E04 25s ->7 shots/7 captions/dur25; music no-speech E06S1 6s ->4 shots/0 captions; ambient/no-audio E05S2 2.5s ->2 shots; no-audio-stream 6s ->4 shots; silent audio 6s ->4. timelineEnd equals source for all. /api/docs final: shots 7/4/2/4/4, speechSegments 7/0/0/0/0, durations 25/6/2.5/6/6. First e2e exposed 500 Assignment to constant variable (tail fix const doc) & 422 NO_AUDIO before silent gate; fixed, fail1 evidence kept. Full suite 535 passed 2 skipped; tsc clean. NOT DONE: Scene integration (E13 tiny CLIP probe only; no labeled scene benchmark), defect detection/fix HTTP product loop (only E12 Python), env switches not default, long-video/codec validation, silent fallback drops original audio even for music (hasAudio false), no human validation. SELF_REVIEW_PASS internal; HARNESS_REPORTED pending round19.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "E13 next: build labeled scene segmentation benchmark (multiple scenes, same-scene multi-shot), test CLIP/embedding with audio; implement subject tracking/optical flow for subject-vs-camera; wire structure into ingest/analysis with time anchoring and method; end-to-end silent fallback incl. no-audio stream; merge E11 tail fix? not without review; integrate new channels via plugin registry. Need independent human labels. Do not claim scene segmentation from 8-frame similarity; keep old negative results.",
+  "next_action": "E14 next: make the three env switches default/product decisions; unify Document.structure with real shot IDs and a versioned analysis source (method/confidence); integrate Scene only after labeled benchmark; add defect-detect/fix API + rollback with side-effect checks; test long videos/multiple codecs; keep no-audio/music audio in silent fallback; then human validation. Current verified: HTTP ingest all 5 classes 201; duration preservation; structure.shots persisted/readback; listDocs separation; legacy tests pass. Unverified: scene, repair HTTP.",
   "last_change": {
-    "at": "2026-12-21T13:02:39.081Z",
+    "at": "2026-12-21T14:24:33.835Z",
     "by": "agent",
-    "source": "E13: optional Document.structure schema, silent-video fallback, CLIP embedding scene similarity experiment, full test suite 533 passed",
+    "source": "E14: HTTP e2e 5-class ingest, Node R8 shot integration, document structure shots, fixed tail/no-audio/listDocs bugs",
     "evidence_refs": [
-      "experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md",
-      "experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json"
+      "experiments/EXPERIMENT-14/e14_integration/E14_REPORT.md",
+      "experiments/EXPERIMENT-14/e14_integration/qa/E14_e2e_summary.json",
+      "experiments/EXPERIMENT-14/e14_integration/evidence/e2e/docs_list_final.json"
     ]
   },
   "next_node": "G1-M2"

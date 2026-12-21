@@ -1,0 +1,161 @@
+[
+ {
+  "name": "speech_e04_25s",
+  "http_id": "doc_1",
+  "sentences": 7,
+  "warnings": [],
+  "source_duration": 25,
+  "timeline_end": 25.0,
+  "shots": 7,
+  "boundaries": [
+   [
+    0,
+    0.333
+   ],
+   [
+    0.333,
+    3.833
+   ],
+   [
+    3.833,
+    7.917
+   ],
+   [
+    7.917,
+    12.833
+   ],
+   [
+    12.833,
+    18
+   ],
+   [
+    18,
+    20.667
+   ],
+   [
+    20.667,
+    25
+   ]
+  ],
+  "captions": 7,
+  "items": 25
+ },
+ {
+  "name": "music_nospeech_e06s1",
+  "http_id": "doc_2",
+  "sentences": 0,
+  "warnings": [
+   "NO_SPEECH_SILENT_FALLBACK"
+  ],
+  "source_duration": 6,
+  "timeline_end": 6.0,
+  "shots": 4,
+  "boundaries": [
+   [
+    0,
+    1.5
+   ],
+   [
+    1.5,
+    2.833
+   ],
+   [
+    2.833,
+    4
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "captions": 0,
+  "items": 1
+ },
+ {
+  "name": "ambient_nospeech_e05s2",
+  "http_id": "doc_3",
+  "sentences": 0,
+  "warnings": [
+   "NO_AUDIO_STREAM",
+   "NO_SPEECH_SILENT_FALLBACK"
+  ],
+  "source_duration": 2.5,
+  "timeline_end": 2.5,
+  "shots": 2,
+  "boundaries": [
+   [
+    0,
+    0.5
+   ],
+   [
+    0.5,
+    2.5
+   ]
+  ],
+  "captions": 0,
+  "items": 1
+ },
+ {
+  "name": "no_audio_stream_6s",
+  "http_id": "doc_4",
+  "sentences": 0,
+  "warnings": [
+   "NO_AUDIO_STREAM",
+   "NO_SPEECH_SILENT_FALLBACK"
+  ],
+  "source_duration": 6,
+  "timeline_end": 6.0,
+  "shots": 4,
+  "boundaries": [
+   [
+    0,
+    1.5
+   ],
+   [
+    1.5,
+    2.833
+   ],
+   [
+    2.833,
+    4
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "captions": 0,
+  "items": 1
+ },
+ {
+  "name": "silent_audio_6s",
+  "http_id": "doc_5",
+  "sentences": 0,
+  "warnings": [
+   "NO_SPEECH_SILENT_FALLBACK"
+  ],
+  "source_duration": 6,
+  "timeline_end": 6.0,
+  "shots": 4,
+  "boundaries": [
+   [
+    0,
+    1.5
+   ],
+   [
+    1.5,
+    2.833
+   ],
+   [
+    2.833,
+    4
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "captions": 0,
+  "items": 1
+ }
+]

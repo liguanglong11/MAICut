@@ -160,8 +160,9 @@ export function listDocs(): Array<{ id: string; version: number; updatedAt: stri
   return [...docs.values()].map((e) => {
     const items = e.doc.items as any[];
     // E11: ASR sentence composites (kind=talking) are speech segments, NOT visual shots.
-    const shots = items.filter((i) => i.type === 'composite' && i.kind !== 'talking');
-    const speechSegments = items.filter((i) => i.type === 'composite' && i.kind === 'talking').length;
+    const structShots = Array.isArray((e.doc as any).structure?.shots) ? (e.doc as any).structure.shots.length : 0;
+    const shots = structShots || items.filter((i) => i.type === 'composite' && i.kind !== 'talking').length;
+    const speechSegments = items.filter((i) => i.type === 'composite' && i.kind === 'talking' && i.id !== 'lead' && i.id !== 'tail').length;
     const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
     return {
       id: e.id,
@@ -169,7 +170,7 @@ export function listDocs(): Array<{ id: string; version: number; updatedAt: stri
       version: e.version,
       updatedAt: e.updatedAt,
       aspect: e.doc.project.aspect,
-      shots: shots.length,
+      shots,
       speechSegments,
       durationSec: +(end / e.doc.project.fps).toFixed(2),
     };
@@ -357,8 +358,8 @@ function isSafeId(s: string): boolean {
 
 function trashSummary(e: Entry): Omit<TrashItem, 'trashId' | 'deletedAt'> {
   const items = e.doc.items as any[];
-  const shots = items.filter((i) => i.type === 'composite' && i.kind !== 'talking').length;
-  const speechSegments = items.filter((i) => i.type === 'composite' && i.kind === 'talking').length;
+  const shots = (Array.isArray((e.doc as any).structure?.shots) ? (e.doc as any).structure.shots.length : 0) || items.filter((i) => i.type === 'composite' && i.kind !== 'talking').length;
+  const speechSegments = items.filter((i) => i.type === 'composite' && i.kind === 'talking' && i.id !== 'lead' && i.id !== 'tail').length;
   const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
   return {
     id: e.id,

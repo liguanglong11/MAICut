@@ -18,12 +18,22 @@ import type { Sentence, Word } from './types.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
 import { preserveFullDuration } from './timeline-preserve.js';
 import { buildSilentVideoDocument } from './silent-video.js';
+import { detectShotBoundaries } from '../analysis/shots.js';
 import { createDoc, renameDoc, type Entry } from '../server/store.js';
 import { enhanceAudioFile, enhanceVideo } from '../media/enhance.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FFMPEG = existsSync(join(ROOT, 'bin/ffmpeg')) ? join(ROOT, 'bin/ffmpeg') : 'ffmpeg';
 const FFPROBE = existsSync(join(ROOT, 'bin/ffprobe')) ? join(ROOT, 'bin/ffprobe') : 'ffprobe';
+
+function attachStructureShots(doc: any, file: string, durationSec: number, warnings: string[]): void {
+  if (process.env.MAICUT_INGEST_SHOT_ANALYSIS !== '1') return;
+  try {
+    doc.structure = { ...(doc.structure ?? {}), shots: detectShotBoundaries(file, durationSec) };
+  } catch (e: any) {
+    warnings.push(`镜头结构分析失败：${String(e?.message ?? e).slice(0, 160)}`);
+  }
+}
 
 export type VideoProbe = {
   durationSec: number;
@@ -363,7 +373,7 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
   if (!VIDEO_MIME[ext] && !mime.startsWith('video/')) {
     throw err(`不支持的视频格式：${ext || mime}`, 'UNSUPPORTED_TYPE', 415);
   }
-  if (!probe.hasAudio) throw err('视频没有音轨，口播导入需要原声', 'NO_AUDIO', 422);
+  if (!probe.hasAudio && process.env.MAICUT_INGEST_SILENT_FALLBACK !== '1') throw err('视频没有音轨，口播导入需要原声', 'NO_AUDIO', 422);
 
   const tmp = mkdtempSync(join(tmpdir(), 'maicut-ingest-'));
   const asrMs0 = Date.now();
@@ -414,14 +424,18 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
         warnings.push(`音质增强失败，使用原声：${String(e?.message ?? e).slice(0, 160)}`);
       }
     }
-    const pcm = (deps.extractPcm ?? toPcm)(asrInput);
-    let groups: AsrSentence[];
-    try {
-      groups = await (deps.transcribe ?? ((p) => transcribeLong(p, { language: 'zh' })))(pcm);
-    } catch (e: any) {
-      throw err(`ASR 失败：${e?.message ?? e}（原片已保留，可重试）`, 'ASR_FAILED', 422, {
-        original: { assetId: srcAssetId, src: original.src },
-      });
+    let groups: AsrSentence[] = [];
+    if (probe.hasAudio) {
+      const pcm = (deps.extractPcm ?? toPcm)(asrInput);
+      try {
+        groups = await (deps.transcribe ?? ((p) => transcribeLong(p, { language: 'zh' })))(pcm);
+      } catch (e: any) {
+        throw err(`ASR 失败：${e?.message ?? e}（原片已保留，可重试）`, 'ASR_FAILED', 422, {
+          original: { assetId: srcAssetId, src: original.src },
+        });
+      }
+    } else {
+      warnings.push('NO_AUDIO_STREAM');
     }
     const asrMs = Date.now() - asrMs0;
     if (!groups.length) {
@@ -432,13 +446,14 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
           fps: probe.fps, aspect: input.aspect, title: input.title ?? input.filename,
           sizeBytes: original.sizeBytes, mime,
         });
+        attachStructureShots(silent, input.file, probe.durationSec, warnings);
         validateDocument(silent);
         const silentEntry = createDoc(silent);
         if (input.title) renameDoc(silentEntry.id, input.title);
         return {
           entry: silentEntry, sentences: 0, probe,
           stats: { asrMs, totalMs: Date.now() - t0, chars: 0 },
-          warnings: ['NO_SPEECH_SILENT_FALLBACK'], enhancements,
+          warnings: [...warnings, 'NO_SPEECH_SILENT_FALLBACK'], enhancements,
         };
       }
       throw err('没有识别到语音（视频可能没人说话或音量过低）', 'NO_SPEECH', 422, { original: { assetId: srcAssetId, src: original.src } });
@@ -449,7 +464,7 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
     const voAssetId = `vo_${vo.hash}`;
     const title = (input.title ?? '').trim() || (input.filename ?? '').replace(/\.[^.]+$/, '').trim() || undefined;
 
-    const doc = buildVideoDocumentFromAsr(groups, {
+    let doc: any = buildVideoDocumentFromAsr(groups, {
       assetId,
       assetSrc,
       assetHash: upload.hash,
@@ -474,7 +489,8 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
       maxChars: input.maxChars,
       silenceSec: input.silenceSec,
     });
-    if (process.env.MAICUT_INGEST_TAIL_FIX === '1') { (doc as any) = preserveFullDuration(doc as any); }
+    if (process.env.MAICUT_INGEST_TAIL_FIX === '1') { doc = preserveFullDuration(doc); }
+    attachStructureShots(doc, input.file, probe.durationSec, warnings);
     validateDocument(doc);
 
     const entry = createDoc(doc);
