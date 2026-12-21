@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 29,
-  "as_of": "2026-12-21T12:20:00+08:00",
-  "updated_at": "2026-12-21T04:19:07.949Z",
+  "revision": 30,
+  "as_of": "2026-12-21T13:32:00+08:00",
+  "updated_at": "2026-12-21T05:31:05.822Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-08 Content Intelligence Validation, branch experiment-08-content-intelligence-validation-20261221 (from E07 ledger 53e15e3). New local objective video baseline: production/e8_video_understand.py on E02 Douyin 33.8s. 6fps 64x64 grayscale frame-diff threshold .075 ±2 frame local maxima 0.8s NMS: 8/8 true internal boundaries within ±0.7s, 0 false positives, recall/precision=1.0 (same-sample tuned; overfit risk; one video only). Outputs 9 keyframes, mean brightness .194, saturation .089, integrated -15.3 LUFS. Full duration 33.8s preserved in analysis (not current ingest timeline). No OCR/shot size/camera motion/VLM semantics/BPM. E08 new videos: B1 SUP Douyin transfer 12s and XHS transfer 15s (E02 existing Pexels illustrative footage, not real site/business records, new overlay); B2 space transfer 3.5s (E06 AI-generated env re-edit + new line); C2 revised brighter 6s from E07 C with eq brightness .055/contrast1.04/saturation1.15; mean brightness 57.275→65.852 (+15.0%), still below A72.269/B102.434, specs/decode intact. A/B/C remain E07 (same LUMA 6s, E07 self-review only, no blind); E08 adds only C revision. Cross-industry transfers are concept re-edits of illustrative/AI-generated material, not new shoots; no business effect data. No external model/human/audience review obtained. Old 111 DNA not ground truth; old analyze not rerun. No main changes, no paid, original DNA untouched. Final internal SELF_REVIEW_PASS. P0: true multimodal observation layer (OCR/ASR alignment, shot size, camera movement, VLM semantics with confidence, BPM/beats) and independent/blind/real performance data; fix current ingest tail truncation/ASR-sentence-as-shot before reuse.",
+  "technical_state": "EXPERIMENT-09 Content Intelligence Benchmark executed on branch experiment-09-content-intelligence-benchmark-20261221 (from E08 ledger 9bc556b). Built 26-video local corpus: 9 E03 third-party real Douyin research videos (public page, local only not in git), 17 own E01-E07 deliverables (SUP/LUMA families); 9 categories, 5 aspect ratios, 2 fps (30/24), 23 with audio/3 silent, duration min2.5/median17.14/max210.47s. NOT independent families: E01/E02 share SUP stock; E04-E07 share LUMA. dev=e02_douyin only (E08 threshold tuned there, excluded from test); threshold .075 frozen. 8 labeled holdout videos use authoring-records (not independent human annotation; 17 unlabeled no accuracy). Cut detection generalization: micro P .676 / R .793 / F1 .730, macro F1 .682; E04 25s F1 .286 (1/5 hits), E04 15s .667, E06 S1 .75/S2 .50/S3 .667/S4 .80, E07B .909, E02 XHS .875. Big failure on dissolves/cuts/false positives; E08 single-sample 8/8 did NOT generalize. Rendered objective metrics: color brightness/saturation (32x32 1fps) and integrated LUFS/peak (ebur128, 23 audio). No BPM/beat, OCR, automatic visual semantics, shot size/camera motion, subject/depth. Only external model: single modlens vision-bridge contact-sheet review anonymous rows (no labels; top->bottom C2,A,B) scored C2 5/5>B4/5>A3/5 and flagged C metaphor/B blurry text/A no hook-CTA; cannot hear audio, identity unspecified, no calibration — conflicts with E07 Harness 'A most stable'; preserve disagreement. No human blind/specialist/audience/performance. Real SUP business materials absent -> BLOCKED_BY_HUMAN_DECISION; E09_SUP_MATERIAL_REQUEST.md lists requirements. No new A/B/C production this round; E07 ABC/E08 C2 only; no claim methodology/DNA causality. No paid services, main untouched, original DNA untouched. Final internal SELF_REVIEW_PASS.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "E08 next: (1) evaluate cut detector across multiple videos/without tuning on test and compare to manual; add OCR/shot size/camera motion/VLM description confidence; (2) get actual authorization-safe SUP/business-space footage and real audience/performance data before claiming transfer; (3) complete new A/B/C for three categories and blind/external review; (4) integrate new objective observations into typed VideoDNA/CreativeDNA after P0 ingest fixes; keep old DNA read-only. No paid models. Current evidence only supports partial objective observability and a brightness-fix loop, not content intelligence validation.",
+  "next_action": "E09 next: (1) replace/fix cut detector: dev/test across families, manual double-annotated labels, add TransNetV2/PySceneDetect/optical-flow/CLIP etc, robust to dissolves; (2) implement OCR/ASR alignment, BPM/beats, shot size/camera motion/visual semantics with confidence and time anchors; (3) independent evaluator calibration with known defects, blind human + multiple independent models, preserve disagreements; (4) obtain authorized real SUP shots/contact/price/true customer evidence before cross-industry claims; (5) complete new 3-class ABC controlled tests and second revision after external critique; (6) fix current ingest tail truncation and ASR-sentence-as-shot before downstream; (7) keep original 111 DNA/methodology read-only. No paid models until free baseline exhausted.",
   "last_change": {
-    "at": "2026-12-21T04:19:07.949Z",
+    "at": "2026-12-21T05:31:05.822Z",
     "by": "agent",
-    "source": "E08 Content Intelligence Validation: frame-diff cut baseline on E02, B1/B2 transfer re-edits, C brightness critic revision, QA/limitations",
+    "source": "E09 Content Intelligence Benchmark & Evaluation: 26-video corpus, holdout cut-detection generalization .730 F1, independent external vision review, SUP material blockers",
     "evidence_refs": [
-      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md",
-      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json"
+      "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/E09_REPORT.md",
+      "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_corpus.json",
+      "experiments/EXPERIMENT-09/e9_content_intelligence_benchmark/qa/E09_generalization_summary.json"
     ]
   },
   "next_node": "G1-M2"

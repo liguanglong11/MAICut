@@ -1,0 +1,128 @@
+{
+  "experiment": "EXPERIMENT-09 Content Intelligence Benchmark & Evaluation",
+  "status": "SELF_REVIEW_PASS (Harness internal delivery/evidence/limits only); not independent/human/audience/business validated",
+  "branch": "experiment-09-content-intelligence-benchmark-20261221",
+  "n_videos": 26,
+  "labeled_holdout": 8,
+  "micro": {
+    "hits": 23,
+    "truth": 29,
+    "detected": 34,
+    "precision": 0.676,
+    "recall": 0.793,
+    "f1": 0.73
+  },
+  "macro_f1": 0.682,
+  "dev": "e02_douyin (used by E08 threshold tuning; excluded from E09 test metrics)",
+  "labeled_holdout_list": [
+    {
+      "id": "e02_xhs_61p8",
+      "f1": 0.875,
+      "hits": 7,
+      "truth": 7,
+      "detected": 9
+    },
+    {
+      "id": "e04_luma_25s",
+      "f1": 0.286,
+      "hits": 1,
+      "truth": 5,
+      "detected": 2
+    },
+    {
+      "id": "e04_luma_15s",
+      "f1": 0.667,
+      "hits": 3,
+      "truth": 4,
+      "detected": 5
+    },
+    {
+      "id": "e06_s1_pro_6s",
+      "f1": 0.75,
+      "hits": 3,
+      "truth": 3,
+      "detected": 5
+    },
+    {
+      "id": "e06_s2_pro_3p5",
+      "f1": 0.5,
+      "hits": 1,
+      "truth": 1,
+      "detected": 3
+    },
+    {
+      "id": "e06_s3_pro_2p5",
+      "f1": 0.667,
+      "hits": 1,
+      "truth": 1,
+      "detected": 2
+    },
+    {
+      "id": "e06_s4_pro_5s",
+      "f1": 0.8,
+      "hits": 2,
+      "truth": 2,
+      "detected": 3
+    },
+    {
+      "id": "e07_b_method_6s",
+      "f1": 0.909,
+      "hits": 5,
+      "truth": 6,
+      "detected": 5
+    }
+  ],
+  "corpus_aspects": {
+    "1280x720": 5,
+    "720x1280": 4,
+    "1080x1920": 3,
+    "1080x1440": 1,
+    "1920x1080": 13
+  },
+  "fps": {
+    "30/1": 17,
+    "24/1": 9
+  },
+  "audio_present": 23,
+  "duration_min_med_max": [
+    2.5,
+    17.14,
+    210.473
+  ],
+  "external_vision_single_review": {
+    "tool": "modlens vision bridge (single external vision model; identity not specified)",
+    "input": "qa/E09_blind_ABC.jpg (3 rows of 6 frames; labels hidden in file; top→bottom [C2,A,B])",
+    "limited": "cannot hear audio; single pass; no calibration; not human; not statistically representative",
+    "scores_from_response": {
+      "row1": "5/5 overall",
+      "row3": "4/5 overall",
+      "row2": "3/5 overall"
+    },
+    "interpretation_mapping": {
+      "row1": "E08 C2 (brightness-revised DNA route)",
+      "row2": "E07 A (general)",
+      "row3": "E07 B (viral methodology)"
+    },
+    "issues_reported": [
+      "row1: metaphor in frame3 slightly abstract",
+      "row3: small text in frame3 blurry",
+      "row2: lacks hook/CTA"
+    ],
+    "conflict_with_harness": "E07 Harness had said A visually most stable; this single vision review ranks C2>B>A. Preserve disagreement; do not average."
+  },
+  "not_done": [
+    "BPM/beat/OCR/ASR in this corpus",
+    "automatic visual semantics/shot language/camera motion/subject/depth",
+    "human blind/specialist/audience/performance validation",
+    "second revision after external review",
+    "new real SUP footage (blocked by human decision)",
+    "new A/B/C produced in E09; E07 ABC reused"
+  ],
+  "limits": [
+    "only 8/26 labeled (authoring records, not human double annotation)",
+    "family overlap: 9 E03 third-party real Douyin; E01/E02 share Pexels SUP; E04-E07 share LUMA",
+    "threshold .075 frozen from E08; ±0.7s tolerance, 6fps",
+    "external vision single model, still contact sheet only, no audio, no calibration, identity unknown",
+    "no paid services, no product changes, no original DNA damage"
+  ]
+}

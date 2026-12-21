@@ -1,0 +1,21 @@
+{
+  "tool": "modlens vision bridge (single external vision model; identity not specified)",
+  "input": "qa/E09_blind_ABC.jpg (3 rows of 6 frames; labels hidden in file; top→bottom [C2,A,B])",
+  "limited": "cannot hear audio; single pass; no calibration; not human; not statistically representative",
+  "scores_from_response": {
+    "row1": "5/5 overall",
+    "row3": "4/5 overall",
+    "row2": "3/5 overall"
+  },
+  "interpretation_mapping": {
+    "row1": "E08 C2 (brightness-revised DNA route)",
+    "row2": "E07 A (general)",
+    "row3": "E07 B (viral methodology)"
+  },
+  "issues_reported": [
+    "row1: metaphor in frame3 slightly abstract",
+    "row3: small text in frame3 blurry",
+    "row2: lacks hook/CTA"
+  ],
+  "conflict_with_harness": "E07 Harness had said A visually most stable; this single vision review ranks C2>B>A. Preserve disagreement; do not average."
+}

@@ -1,0 +1,105 @@
+{
+  "n": 26,
+  "labeled": 8,
+  "micro": {
+    "hits": 23,
+    "truth": 29,
+    "detected": 34,
+    "precision": 0.676,
+    "recall": 0.793,
+    "f1": 0.73
+  },
+  "macro_f1": 0.682,
+  "dev": "e02_douyin (E08-tuned; excluded from test metrics)",
+  "labeled_holdout": [
+    {
+      "id": "e02_xhs_61p8",
+      "f1": 0.875,
+      "hits": 7,
+      "truth": 7,
+      "detected": 9
+    },
+    {
+      "id": "e04_luma_25s",
+      "f1": 0.286,
+      "hits": 1,
+      "truth": 5,
+      "detected": 2
+    },
+    {
+      "id": "e04_luma_15s",
+      "f1": 0.667,
+      "hits": 3,
+      "truth": 4,
+      "detected": 5
+    },
+    {
+      "id": "e06_s1_pro_6s",
+      "f1": 0.75,
+      "hits": 3,
+      "truth": 3,
+      "detected": 5
+    },
+    {
+      "id": "e06_s2_pro_3p5",
+      "f1": 0.5,
+      "hits": 1,
+      "truth": 1,
+      "detected": 3
+    },
+    {
+      "id": "e06_s3_pro_2p5",
+      "f1": 0.667,
+      "hits": 1,
+      "truth": 1,
+      "detected": 2
+    },
+    {
+      "id": "e06_s4_pro_5s",
+      "f1": 0.8,
+      "hits": 2,
+      "truth": 2,
+      "detected": 3
+    },
+    {
+      "id": "e07_b_method_6s",
+      "f1": 0.909,
+      "hits": 5,
+      "truth": 6,
+      "detected": 5
+    }
+  ],
+  "categories": {
+    "real_douyin_thirdparty": 9,
+    "lifestyle_experience": 1,
+    "lifestyle_douyin": 1,
+    "lifestyle_xhs": 1,
+    "product_ad": 3,
+    "brand_documentary": 3,
+    "mixed_reel": 2,
+    "commercial_space": 1,
+    "product_ad_pro": 1,
+    "commercial_space_pro": 1,
+    "home_lifestyle_pro": 1,
+    "dynamic_product_pro": 1,
+    "method_product_ad": 1
+  },
+  "aspects": {
+    "1280x720": 5,
+    "720x1280": 4,
+    "1080x1920": 3,
+    "1080x1440": 1,
+    "1920x1080": 13
+  },
+  "fps": {
+    "30/1": 17,
+    "24/1": 9
+  },
+  "audio_present": 23,
+  "dur_min_med_max": [
+    2.5,
+    17.14,
+    210.473
+  ],
+  "notes": "26 distinct files, but families overlap: 9 E03 third-party real Douyin; E01/E02 share stock SUP; E04-E07 share LUMA. Not cross-industry independent. 8 labeled only; no human annotations."
+}
