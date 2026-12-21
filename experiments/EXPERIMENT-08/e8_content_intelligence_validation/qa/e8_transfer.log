@@ -1,0 +1,18 @@
+{
+  "E07_C": {
+    "mean_brightness_0_255": 57.275,
+    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_C_methodology_plus_dna_6s.mp4"
+  },
+  "E08_C2": {
+    "mean_brightness_0_255": 65.852,
+    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4"
+  },
+  "E07_A": {
+    "mean_brightness_0_255": 72.269,
+    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_A_general_method_6s.mp4"
+  },
+  "E07_B": {
+    "mean_brightness_0_255": 102.434,
+    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4"
+  }
+}

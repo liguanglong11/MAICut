@@ -1,0 +1,100 @@
+{
+  "e02_douyin": {
+    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
+    "probe": {
+      "duration_s": 33.8,
+      "w": 1080,
+      "h": 1920,
+      "fps": "30/1"
+    },
+    "truth_cuts": [
+      2.6667,
+      7.5,
+      11.0,
+      15.4,
+      19.7333,
+      23.7667,
+      26.6333,
+      30.9333
+    ],
+    "detected_cuts": [
+      2.3333333333333335,
+      7.5,
+      10.833333333333334,
+      15.333333333333334,
+      19.666666666666668,
+      23.666666666666668,
+      26.5,
+      30.833333333333332
+    ],
+    "detector": "6fps 64x64 grayscale mean abs frame diff, threshold .075, ±2-frame local maxima, 0.8s NMS",
+    "detected_scores": [
+      0.11342965066432953,
+      0.08306717872619629,
+      0.0772499293088913,
+      0.27111387252807617,
+      0.3589661717414856,
+      0.19745615124702454,
+      0.13062098622322083,
+      0.10385647416114807
+    ],
+    "hits": [
+      2.6667,
+      7.5,
+      11.0,
+      15.4,
+      19.7333,
+      23.7667,
+      26.6333,
+      30.9333
+    ],
+    "missed": [],
+    "false": [],
+    "recall": 1.0,
+    "precision": 1.0,
+    "keyframes": [
+      {
+        "time_s": 1.17,
+        "path": "evidence/keyframes/e02_douyin_01_1.17s.jpg"
+      },
+      {
+        "time_s": 4.92,
+        "path": "evidence/keyframes/e02_douyin_02_4.92s.jpg"
+      },
+      {
+        "time_s": 9.17,
+        "path": "evidence/keyframes/e02_douyin_03_9.17s.jpg"
+      },
+      {
+        "time_s": 13.08,
+        "path": "evidence/keyframes/e02_douyin_04_13.08s.jpg"
+      },
+      {
+        "time_s": 17.5,
+        "path": "evidence/keyframes/e02_douyin_05_17.50s.jpg"
+      },
+      {
+        "time_s": 21.67,
+        "path": "evidence/keyframes/e02_douyin_06_21.67s.jpg"
+      },
+      {
+        "time_s": 25.08,
+        "path": "evidence/keyframes/e02_douyin_07_25.08s.jpg"
+      },
+      {
+        "time_s": 28.67,
+        "path": "evidence/keyframes/e02_douyin_08_28.67s.jpg"
+      },
+      {
+        "time_s": 32.32,
+        "path": "evidence/keyframes/e02_douyin_09_32.32s.jpg"
+      }
+    ],
+    "color_mean_brightness_0_1": 0.194,
+    "color_mean_saturation_0_1": 0.089,
+    "loudness": {
+      "integrated_lufs": -15.3,
+      "peak_dbfs": -0.9
+    }
+  }
+}

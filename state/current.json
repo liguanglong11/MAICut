@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 28,
-  "as_of": "2026-12-21T11:45:00+08:00",
-  "updated_at": "2026-12-21T03:43:10.542Z",
+  "revision": 29,
+  "as_of": "2026-12-21T12:20:00+08:00",
+  "updated_at": "2026-12-21T04:19:07.949Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-07 Content Intelligence executed on branch experiment-07-content-intelligence-20261221 (from audit head 2095f39; main untouched). Delivered: (1) recovered/verified old methodology (85 files ~1.43MB prior count; 8 steps; 7 positions x3=21 formulas; K1-K7 hooks; 10 td rules; 9 templates 69 shots; 19 material specs; 84 base copy; 207 variants; six functions source-verified earlier); fitTotal cannot be directly reused because real TTS/ASR durations. (2) 111 old DNA quality: 95 unique sources, 7 duplicate sources, 105 unique ids, v2 only 9 explicit; read-only preserved; old analyze.py not rerun (old /Coze /root paths / VLM key unavailable; old sources absent). (3) new real A/B/C 6-second LUMA videos: A=E06 general S1 PRO (4 shots), B=historical seven-beat methodology (7 beats, hook title 夜，有时候很长。→...→今晚先开灯 CTA), C=B plus real old qingshu OPPO product_showcase DNA moves (大字冲击 先别开灯 → dark hero → E04 3D unfold ritual unboxing → specs → space → comment CTA, 暗夜复古grade). All 6.000s/144f/1920x1080/24fps/AAC/decode0, same LUMA assets, same ambient. Harness self-review: B/C clearer hook/CTA, C strongest short-video feel but darker, A most visually steady. No blind/expert/audience/performance data → no causal/verified viral formula claim. (4) architecture recommendation: keep Four Layers separate (ContentMethodology / VideoDNA / CreativeDNA / PerformanceEvidence), Content Layer separate from Document; provenance/time/confidence/types; P0 fix current ingest tail truncation & ASR sentences-as-shots, P1 restore objective observation layer, P2 typed DNA/CreativeDNA, P3 Director-Critic. GAPS: only one complete A/B/C product group; commercial-space and Douyin/XHS only reference analysis/no new E07 videos; new models not tested; exact production time comparison not controlled; many manual/Harness steps. Final internal status SELF_REVIEW_PASS; not independent validation.",
+  "technical_state": "EXPERIMENT-08 Content Intelligence Validation, branch experiment-08-content-intelligence-validation-20261221 (from E07 ledger 53e15e3). New local objective video baseline: production/e8_video_understand.py on E02 Douyin 33.8s. 6fps 64x64 grayscale frame-diff threshold .075 ±2 frame local maxima 0.8s NMS: 8/8 true internal boundaries within ±0.7s, 0 false positives, recall/precision=1.0 (same-sample tuned; overfit risk; one video only). Outputs 9 keyframes, mean brightness .194, saturation .089, integrated -15.3 LUFS. Full duration 33.8s preserved in analysis (not current ingest timeline). No OCR/shot size/camera motion/VLM semantics/BPM. E08 new videos: B1 SUP Douyin transfer 12s and XHS transfer 15s (E02 existing Pexels illustrative footage, not real site/business records, new overlay); B2 space transfer 3.5s (E06 AI-generated env re-edit + new line); C2 revised brighter 6s from E07 C with eq brightness .055/contrast1.04/saturation1.15; mean brightness 57.275→65.852 (+15.0%), still below A72.269/B102.434, specs/decode intact. A/B/C remain E07 (same LUMA 6s, E07 self-review only, no blind); E08 adds only C revision. Cross-industry transfers are concept re-edits of illustrative/AI-generated material, not new shoots; no business effect data. No external model/human/audience review obtained. Old 111 DNA not ground truth; old analyze not rerun. No main changes, no paid, original DNA untouched. Final internal SELF_REVIEW_PASS. P0: true multimodal observation layer (OCR/ASR alignment, shot size, camera movement, VLM semantics with confidence, BPM/beats) and independent/blind/real performance data; fix current ingest tail truncation/ASR-sentence-as-shot before reuse.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,14 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "E07 next: fill two missing A/B/C classes (commercial space/brand, Douyin/XHS) before claiming three-class validation; rerun objective observation layer and same-source old/new accuracy; build typed ContentMethodology+VideoDNA+CreativeDNA+PerformanceEvidence with read-only legacy import; keep original 111 DNA untouched. Highest value: current /api/ingest/video fixes (tail frames, ASR-sentence-as-shot) first, then local shot/cut/keyframe/color/audio analysis, then CreativeDNA matching/Director-Critic; do not buy models or build huge schema before these. Need Human/independent ratings for creative quality; no performance data yet so all creative claims remain hypotheses.",
+  "next_action": "E08 next: (1) evaluate cut detector across multiple videos/without tuning on test and compare to manual; add OCR/shot size/camera motion/VLM description confidence; (2) get actual authorization-safe SUP/business-space footage and real audience/performance data before claiming transfer; (3) complete new A/B/C for three categories and blind/external review; (4) integrate new objective observations into typed VideoDNA/CreativeDNA after P0 ingest fixes; keep old DNA read-only. No paid models. Current evidence only supports partial objective observability and a brightness-fix loop, not content intelligence validation.",
   "last_change": {
-    "at": "2026-12-21T03:43:10.542Z",
+    "at": "2026-12-21T04:19:07.949Z",
     "by": "agent",
-    "source": "E07 Content Intelligence: methodology recovery, 111 DNA quality analysis, A/B/C controlled LUMA 6s videos, Content Intelligence architecture",
+    "source": "E08 Content Intelligence Validation: frame-diff cut baseline on E02, B1/B2 transfer re-edits, C brightness critic revision, QA/limitations",
     "evidence_refs": [
-      "experiments/EXPERIMENT-07/e7_content_intelligence/E07_CONTENT_INTELLIGENCE_REPORT.md",
-      "experiments/EXPERIMENT-07/e7_content_intelligence/qa/qa_summary.json"
+      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md",
+      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json"
     ]
   },
   "next_node": "G1-M2"

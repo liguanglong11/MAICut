@@ -1,0 +1,160 @@
+{
+  "experiment": "EXPERIMENT-08 Content Intelligence Validation",
+  "status": "SELF_REVIEW_PASS (Harness internal); no independent/blind/professional/audience/performance validation",
+  "branch": "experiment-08-content-intelligence-validation-20261221",
+  "date": "2026-12-21",
+  "new_files": [
+    {
+      "name": "E08_B1_SUP_Douyin_transfer_12s.mp4",
+      "bytes": 11325843,
+      "sha256": "d5ff08d16364f6a1bc103cf7f530d03a4579d8d1ff6c179b2985c12f6626fc99"
+    },
+    {
+      "name": "E08_B1_SUP_XHS_transfer_15s.mp4",
+      "bytes": 11722718,
+      "sha256": "a01728da3807bee9240c8fd374f8d8665332e15eec401475868cdff030a69534"
+    },
+    {
+      "name": "E08_B2_Space_transfer_3p5s.mp4",
+      "bytes": 2557553,
+      "sha256": "67657f2addeba32538326f6a949759d66653f609d02a943352dd7c325c19ed41"
+    },
+    {
+      "name": "E08_C2_revised_brighter_6s.mp4",
+      "bytes": 2391710,
+      "sha256": "6240ba83af9ee3108c14f24822f7107d77f4ed3138d725e2390e0148d7452cc5"
+    }
+  ],
+  "video_understanding": {
+    "e02_douyin": {
+      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
+      "probe": {
+        "duration_s": 33.8,
+        "w": 1080,
+        "h": 1920,
+        "fps": "30/1"
+      },
+      "truth_cuts": [
+        2.6667,
+        7.5,
+        11.0,
+        15.4,
+        19.7333,
+        23.7667,
+        26.6333,
+        30.9333
+      ],
+      "detected_cuts": [
+        2.3333333333333335,
+        7.5,
+        10.833333333333334,
+        15.333333333333334,
+        19.666666666666668,
+        23.666666666666668,
+        26.5,
+        30.833333333333332
+      ],
+      "detector": "6fps 64x64 grayscale mean abs frame diff, threshold .075, ±2-frame local maxima, 0.8s NMS",
+      "detected_scores": [
+        0.11342965066432953,
+        0.08306717872619629,
+        0.0772499293088913,
+        0.27111387252807617,
+        0.3589661717414856,
+        0.19745615124702454,
+        0.13062098622322083,
+        0.10385647416114807
+      ],
+      "hits": [
+        2.6667,
+        7.5,
+        11.0,
+        15.4,
+        19.7333,
+        23.7667,
+        26.6333,
+        30.9333
+      ],
+      "missed": [],
+      "false": [],
+      "recall": 1.0,
+      "precision": 1.0,
+      "keyframes": [
+        {
+          "time_s": 1.17,
+          "path": "evidence/keyframes/e02_douyin_01_1.17s.jpg"
+        },
+        {
+          "time_s": 4.92,
+          "path": "evidence/keyframes/e02_douyin_02_4.92s.jpg"
+        },
+        {
+          "time_s": 9.17,
+          "path": "evidence/keyframes/e02_douyin_03_9.17s.jpg"
+        },
+        {
+          "time_s": 13.08,
+          "path": "evidence/keyframes/e02_douyin_04_13.08s.jpg"
+        },
+        {
+          "time_s": 17.5,
+          "path": "evidence/keyframes/e02_douyin_05_17.50s.jpg"
+        },
+        {
+          "time_s": 21.67,
+          "path": "evidence/keyframes/e02_douyin_06_21.67s.jpg"
+        },
+        {
+          "time_s": 25.08,
+          "path": "evidence/keyframes/e02_douyin_07_25.08s.jpg"
+        },
+        {
+          "time_s": 28.67,
+          "path": "evidence/keyframes/e02_douyin_08_28.67s.jpg"
+        },
+        {
+          "time_s": 32.32,
+          "path": "evidence/keyframes/e02_douyin_09_32.32s.jpg"
+        }
+      ],
+      "color_mean_brightness_0_1": 0.194,
+      "color_mean_saturation_0_1": 0.089,
+      "loudness": {
+        "integrated_lufs": -15.3,
+        "peak_dbfs": -0.9
+      }
+    }
+  },
+  "critic_revision": {
+    "E07_C": {
+      "mean_brightness_0_255": 57.275,
+      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_C_methodology_plus_dna_6s.mp4"
+    },
+    "E08_C2": {
+      "mean_brightness_0_255": 65.852,
+      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4"
+    },
+    "E07_A": {
+      "mean_brightness_0_255": 72.269,
+      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_A_general_method_6s.mp4"
+    },
+    "E07_B": {
+      "mean_brightness_0_255": 102.434,
+      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4"
+    }
+  },
+  "summary": [
+    "local 6fps frame-diff cut detector on E02 Douyin: 8/8 truth internal boundaries within ±0.7s, 0 false positives, recall=precision=1.0; same-sample tuned → generalisation risk",
+    "duration 33.8s, brightness .194, saturation .089, -15.3 LUFS, 9 keyframes",
+    "C brightness 57.275 -> C2 65.852 (+15.0%), specs/decode intact; not aesthetic/commercial proof",
+    "B1 transfers use E02 illustrative Pexels footage, not actual merchant/site record; B2 uses E06 AI-generated environment; both are concept re-edits, not new shoots",
+    "ABC only from E07; E08 adds C revision, no new blind test"
+  ],
+  "limitations": [
+    "only one video evaluated for cut detector; threshold tuned on same sample",
+    "no OCR / shot size / camera motion / VLM semantics / BPM yet",
+    "no blind/expert/audience/performance evidence; no external model review",
+    "old analyze.py not rerun; 111 DNA not ground truth",
+    "no new shooting; no paid services; no product changes; original DNA untouched"
+  ]
+}
