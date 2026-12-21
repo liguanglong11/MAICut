@@ -1,0 +1,237 @@
+{
+  "video_id": "e04_25s",
+  "duration_s": 25.0,
+  "frame_probe": "e04_25s 16:9 1920x1080 30fps",
+  "frame_layer": "not computed in E12 except CLIP labels on one midframe/shot; no continuous frame track",
+  "shots": [
+    {
+      "shot_id": 1,
+      "t0": 0,
+      "t1": 3.8,
+      "mid": 1.9,
+      "visual_content_reference": "暗场；LUMA折叠灯像合起的壳；冷顶光轮廓；镜头轻推",
+      "observations": [
+        {
+          "type": "clip_zero_shot",
+          "shot_size": {
+            "label": "medium shot",
+            "p": 0.385
+          },
+          "purpose_candidate": {
+            "label": "showing a product detail",
+            "p": 0.326
+          },
+          "lighting_candidate": {
+            "label": "cool light",
+            "p": 0.786
+          },
+          "composition_candidate": {
+            "label": "left third composition",
+            "p": 0.308
+          },
+          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
+        }
+      ],
+      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
+      "needs_review": true,
+      "reference_shot_size": "close-up",
+      "reference_purpose": "showing the whole product",
+      "reference_source": "author storyboard, not independent human annotation"
+    },
+    {
+      "shot_id": 2,
+      "t0": 3.8,
+      "t1": 7.9,
+      "mid": 5.85,
+      "visual_content_reference": "展开动作：四段臂/铰链依次打开，灯渐亮",
+      "observations": [
+        {
+          "type": "clip_zero_shot",
+          "shot_size": {
+            "label": "medium shot",
+            "p": 0.632
+          },
+          "purpose_candidate": {
+            "label": "showing a logo or call to action",
+            "p": 0.305
+          },
+          "lighting_candidate": {
+            "label": "cool light",
+            "p": 0.809
+          },
+          "composition_candidate": {
+            "label": "left third composition",
+            "p": 0.43
+          },
+          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
+        }
+      ],
+      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
+      "needs_review": true,
+      "reference_shot_size": "medium shot",
+      "reference_purpose": "showing the whole product",
+      "reference_source": "author storyboard, not independent human annotation"
+    },
+    {
+      "shot_id": 3,
+      "t0": 7.9,
+      "t1": 12.8,
+      "mid": 10.35,
+      "visual_content_reference": "hero全景/中景微推，暖光在桌面形成光池",
+      "observations": [
+        {
+          "type": "clip_zero_shot",
+          "shot_size": {
+            "label": "medium shot",
+            "p": 0.701
+          },
+          "purpose_candidate": {
+            "label": "establishing the atmosphere",
+            "p": 0.735
+          },
+          "lighting_candidate": {
+            "label": "cool light",
+            "p": 0.683
+          },
+          "composition_candidate": {
+            "label": "right third composition",
+            "p": 0.413
+          },
+          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
+        }
+      ],
+      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
+      "needs_review": true,
+      "reference_shot_size": "wide shot",
+      "reference_purpose": "showing the whole product",
+      "reference_source": "author storyboard, not independent human annotation"
+    },
+    {
+      "shot_id": 4,
+      "t0": 12.8,
+      "t1": 18.0,
+      "mid": 15.4,
+      "visual_content_reference": "四段臂折回，灯渐熄",
+      "observations": [
+        {
+          "type": "clip_zero_shot",
+          "shot_size": {
+            "label": "medium shot",
+            "p": 0.556
+          },
+          "purpose_candidate": {
+            "label": "establishing the atmosphere",
+            "p": 0.394
+          },
+          "lighting_candidate": {
+            "label": "cool light",
+            "p": 0.814
+          },
+          "composition_candidate": {
+            "label": "left third composition",
+            "p": 0.381
+          },
+          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
+        }
+      ],
+      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
+      "needs_review": true,
+      "reference_shot_size": "medium shot",
+      "reference_purpose": "showing the whole product",
+      "reference_source": "author storyboard, not independent human annotation"
+    },
+    {
+      "shot_id": 5,
+      "t0": 18.0,
+      "t1": 20.7,
+      "mid": 19.35,
+      "visual_content_reference": "折好的小灯，镜头缓推",
+      "observations": [
+        {
+          "type": "clip_zero_shot",
+          "shot_size": {
+            "label": "medium shot",
+            "p": 0.465
+          },
+          "purpose_candidate": {
+            "label": "showing a product detail",
+            "p": 0.354
+          },
+          "lighting_candidate": {
+            "label": "cool light",
+            "p": 0.747
+          },
+          "composition_candidate": {
+            "label": "left third composition",
+            "p": 0.342
+          },
+          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
+        }
+      ],
+      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
+      "needs_review": true,
+      "reference_shot_size": "medium shot",
+      "reference_purpose": "showing the whole product",
+      "reference_source": "author storyboard, not independent human annotation"
+    },
+    {
+      "shot_id": 6,
+      "t0": 20.7,
+      "t1": 25.0,
+      "mid": 22.85,
+      "visual_content_reference": "开灯 hero 落版，产品位于左1/3，右侧品牌块",
+      "observations": [
+        {
+          "type": "clip_zero_shot",
+          "shot_size": {
+            "label": "medium shot",
+            "p": 0.708
+          },
+          "purpose_candidate": {
+            "label": "showing the whole product",
+            "p": 0.279
+          },
+          "lighting_candidate": {
+            "label": "cool light",
+            "p": 0.911
+          },
+          "composition_candidate": {
+            "label": "left third composition",
+            "p": 0.416
+          },
+          "source": "CLIP ViT-B/32 zero-shot; model interpretation not fact"
+        }
+      ],
+      "confidence_policy": "if top p<0.5 -> needs_review (most labels below/around .5)",
+      "needs_review": true,
+      "reference_shot_size": "wide shot",
+      "reference_purpose": "showing a logo or call to action",
+      "reference_source": "author storyboard, not independent human annotation"
+    }
+  ],
+  "scene_layer": [
+    {
+      "scene_id": 1,
+      "t0": 0,
+      "t1": 25,
+      "label_candidate": "dark studio product demonstration",
+      "basis": "all shot CLIP scene labels = dark studio product photo (E11); no scene boundary detected separately",
+      "confidence": "low: scene segmentation not implemented; single-scene because no boundary evidence"
+    }
+  ],
+  "narrative_layer": {
+    "status": "only reference storyboard: hook/folding → unfold → hero → fold back → compact → end card; automatic narrative inference not implemented"
+  },
+  "methodology_layer": {
+    "status": "not computed; requires text/captions; E04 has authoring script not ASR in this run"
+  },
+  "performance_evidence": null,
+  "unknowns": [
+    "camera movement per shot (not rerun in E12)",
+    "focal length",
+    "lighting direction",
+    "subject identity reliability (E11: 4/6)",
+    "scene boundary",
+    "shot purpose reliability (0.33 accuracy)"
+  ]
+}

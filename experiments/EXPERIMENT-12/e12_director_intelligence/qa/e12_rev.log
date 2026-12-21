@@ -1,0 +1,3 @@
+too_dark before ['too_dark'] after [] cleared True new []
+audio_dropout before ['audio_dropout'] after [] cleared True new []
+letterbox_bars before ['letterbox_bars'] after [] cleared True new []

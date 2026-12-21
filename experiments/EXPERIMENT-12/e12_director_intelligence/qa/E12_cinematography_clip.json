@@ -1,0 +1,1317 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "prompt": "zero-shot English label prompts; authoring-record references, not independent human labels",
+  "videos": {
+    "e04_25s": {
+      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_25s_16x9_1920x1080_30fps.mp4",
+      "bounds": [
+        0,
+        3.8,
+        7.9,
+        12.8,
+        18.0,
+        20.7,
+        25.0
+      ],
+      "shots": [
+        {
+          "shot": 1,
+          "t_mid": 1.9,
+          "t0": 0,
+          "t1": 3.8,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.385,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.385
+                },
+                {
+                  "label": "extreme wide shot",
+                  "p": 0.334
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.225
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.326,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.326
+                },
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.241
+                },
+                {
+                  "label": "showing the whole product",
+                  "p": 0.227
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.786,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.786
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.077
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.051
+                }
+              ]
+            },
+            "composition": {
+              "top": "left third composition",
+              "p": 0.308,
+              "top3": [
+                {
+                  "label": "left third composition",
+                  "p": 0.308
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.236
+                },
+                {
+                  "label": "negative space composition",
+                  "p": 0.23
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "close-up",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": false,
+          "purpose_correct": false
+        },
+        {
+          "shot": 2,
+          "t_mid": 5.85,
+          "t0": 3.8,
+          "t1": 7.9,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.632,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.632
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.216
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.079
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a logo or call to action",
+              "p": 0.305,
+              "top3": [
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.305
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.197
+                },
+                {
+                  "label": "showing the whole product",
+                  "p": 0.169
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.809,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.809
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.064
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.058
+                }
+              ]
+            },
+            "composition": {
+              "top": "left third composition",
+              "p": 0.43,
+              "top3": [
+                {
+                  "label": "left third composition",
+                  "p": 0.43
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.28
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.151
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "medium shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": true,
+          "purpose_correct": false
+        },
+        {
+          "shot": 3,
+          "t_mid": 10.35,
+          "t0": 7.9,
+          "t1": 12.8,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.701,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.701
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.205
+                },
+                {
+                  "label": "extreme wide shot",
+                  "p": 0.054
+                }
+              ]
+            },
+            "purpose": {
+              "top": "establishing the atmosphere",
+              "p": 0.735,
+              "top3": [
+                {
+                  "label": "establishing the atmosphere",
+                  "p": 0.735
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.086
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.071
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.683,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.683
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.17
+                },
+                {
+                  "label": "warm light",
+                  "p": 0.058
+                }
+              ]
+            },
+            "composition": {
+              "top": "right third composition",
+              "p": 0.413,
+              "top3": [
+                {
+                  "label": "right third composition",
+                  "p": 0.413
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.318
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.134
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "wide shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": false,
+          "purpose_correct": false
+        },
+        {
+          "shot": 4,
+          "t_mid": 15.4,
+          "t0": 12.8,
+          "t1": 18.0,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.556,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.556
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.288
+                },
+                {
+                  "label": "extreme wide shot",
+                  "p": 0.104
+                }
+              ]
+            },
+            "purpose": {
+              "top": "establishing the atmosphere",
+              "p": 0.394,
+              "top3": [
+                {
+                  "label": "establishing the atmosphere",
+                  "p": 0.394
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.22
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.143
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.814,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.814
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.096
+                },
+                {
+                  "label": "warm light",
+                  "p": 0.051
+                }
+              ]
+            },
+            "composition": {
+              "top": "left third composition",
+              "p": 0.381,
+              "top3": [
+                {
+                  "label": "left third composition",
+                  "p": 0.381
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.263
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.23
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "medium shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": true,
+          "purpose_correct": false
+        },
+        {
+          "shot": 5,
+          "t_mid": 19.35,
+          "t0": 18.0,
+          "t1": 20.7,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.465,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.465
+                },
+                {
+                  "label": "extreme wide shot",
+                  "p": 0.252
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.215
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.354,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.354
+                },
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.223
+                },
+                {
+                  "label": "showing the whole product",
+                  "p": 0.217
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.747,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.747
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.108
+                },
+                {
+                  "label": "warm light",
+                  "p": 0.068
+                }
+              ]
+            },
+            "composition": {
+              "top": "left third composition",
+              "p": 0.342,
+              "top3": [
+                {
+                  "label": "left third composition",
+                  "p": 0.342
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.24
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.21
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "medium shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": true,
+          "purpose_correct": false
+        },
+        {
+          "shot": 6,
+          "t_mid": 22.85,
+          "t0": 20.7,
+          "t1": 25.0,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.708,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.708
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.149
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.081
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing the whole product",
+              "p": 0.279,
+              "top3": [
+                {
+                  "label": "showing the whole product",
+                  "p": 0.279
+                },
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.221
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.183
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.911,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.911
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.04
+                },
+                {
+                  "label": "dark dramatic light",
+                  "p": 0.033
+                }
+              ]
+            },
+            "composition": {
+              "top": "left third composition",
+              "p": 0.416,
+              "top3": [
+                {
+                  "label": "left third composition",
+                  "p": 0.416
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.228
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.18
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "wide shot",
+          "ref_purpose": "showing a logo or call to action",
+          "shot_size_correct": false,
+          "purpose_correct": false
+        }
+      ],
+      "size_acc": 0.5,
+      "purpose_acc": 0.0
+    },
+    "e04_15s": {
+      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-04/e4a_execution/deliverables/LUMA_E4A_15s_9x16_1080x1920_30fps.mp4",
+      "bounds": [
+        0,
+        2.8,
+        6.4,
+        9.4,
+        12.6,
+        15.0
+      ],
+      "shots": [
+        {
+          "shot": 1,
+          "t_mid": 1.4,
+          "t0": 0,
+          "t1": 2.8,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.643,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.643
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.225
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.084
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.598,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.598
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.301
+                },
+                {
+                  "label": "showing the whole product",
+                  "p": 0.07
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.819,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.819
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.078
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.06
+                }
+              ]
+            },
+            "composition": {
+              "top": "centered composition",
+              "p": 0.564,
+              "top3": [
+                {
+                  "label": "centered composition",
+                  "p": 0.564
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.217
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.109
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "close-up",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": false,
+          "purpose_correct": false
+        },
+        {
+          "shot": 2,
+          "t_mid": 4.6,
+          "t0": 2.8,
+          "t1": 6.4,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.67,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.67
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.195
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.122
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing the product in use",
+              "p": 0.466,
+              "top3": [
+                {
+                  "label": "showing the product in use",
+                  "p": 0.466
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.347
+                },
+                {
+                  "label": "showing the whole product",
+                  "p": 0.145
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.817,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.817
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.11
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.04
+                }
+              ]
+            },
+            "composition": {
+              "top": "left third composition",
+              "p": 0.399,
+              "top3": [
+                {
+                  "label": "left third composition",
+                  "p": 0.399
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.264
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.203
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "medium shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": true,
+          "purpose_correct": false
+        },
+        {
+          "shot": 3,
+          "t_mid": 7.9,
+          "t0": 6.4,
+          "t1": 9.4,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.868,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.868
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.064
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.053
+                }
+              ]
+            },
+            "purpose": {
+              "top": "establishing the atmosphere",
+              "p": 0.316,
+              "top3": [
+                {
+                  "label": "establishing the atmosphere",
+                  "p": 0.316
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.312
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.168
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.893,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.893
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.045
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.034
+                }
+              ]
+            },
+            "composition": {
+              "top": "negative space composition",
+              "p": 0.337,
+              "top3": [
+                {
+                  "label": "negative space composition",
+                  "p": 0.337
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.288
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.215
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "medium shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": true,
+          "purpose_correct": false
+        },
+        {
+          "shot": 4,
+          "t_mid": 11.0,
+          "t0": 9.4,
+          "t1": 12.6,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.594,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.594
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.251
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.127
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.5,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.5
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.327
+                },
+                {
+                  "label": "showing the whole product",
+                  "p": 0.125
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.65,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.65
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.152
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.098
+                }
+              ]
+            },
+            "composition": {
+              "top": "right third composition",
+              "p": 0.325,
+              "top3": [
+                {
+                  "label": "right third composition",
+                  "p": 0.325
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.253
+                },
+                {
+                  "label": "centered composition",
+                  "p": 0.24
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "close-up",
+          "ref_purpose": "showing a product detail",
+          "shot_size_correct": false,
+          "purpose_correct": true
+        },
+        {
+          "shot": 5,
+          "t_mid": 13.8,
+          "t0": 12.6,
+          "t1": 15.0,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.72,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.72
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.148
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.1
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a logo or call to action",
+              "p": 0.381,
+              "top3": [
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.381
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.19
+                },
+                {
+                  "label": "establishing the atmosphere",
+                  "p": 0.171
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.974,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.974
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.009
+                },
+                {
+                  "label": "warm light",
+                  "p": 0.007
+                }
+              ]
+            },
+            "composition": {
+              "top": "centered composition",
+              "p": 0.424,
+              "top3": [
+                {
+                  "label": "centered composition",
+                  "p": 0.424
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.25
+                },
+                {
+                  "label": "negative space composition",
+                  "p": 0.184
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "wide shot",
+          "ref_purpose": "showing a logo or call to action",
+          "shot_size_correct": false,
+          "purpose_correct": true
+        }
+      ],
+      "size_acc": 0.4,
+      "purpose_acc": 0.4
+    },
+    "e06_s1": {
+      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables/E06_S1_PRO_QuietFocus_6s.mp4",
+      "bounds": [
+        0,
+        1.5,
+        2.7917,
+        4.0,
+        6.0
+      ],
+      "shots": [
+        {
+          "shot": 1,
+          "t_mid": 0.75,
+          "t0": 0,
+          "t1": 1.5,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.865,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.865
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.065
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.058
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.362,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.362
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.324
+                },
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.147
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.507,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.507
+                },
+                {
+                  "label": "warm light",
+                  "p": 0.285
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.101
+                }
+              ]
+            },
+            "composition": {
+              "top": "centered composition",
+              "p": 0.428,
+              "top3": [
+                {
+                  "label": "centered composition",
+                  "p": 0.428
+                },
+                {
+                  "label": "negative space composition",
+                  "p": 0.296
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.181
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "wide shot",
+          "ref_purpose": "showing the whole product",
+          "shot_size_correct": false,
+          "purpose_correct": false
+        },
+        {
+          "shot": 2,
+          "t_mid": 2.15,
+          "t0": 1.5,
+          "t1": 2.7917,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.478,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.478
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.437
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.055
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.673,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.673
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.243
+                },
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.039
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.734,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.734
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.14
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.067
+                }
+              ]
+            },
+            "composition": {
+              "top": "centered composition",
+              "p": 0.35,
+              "top3": [
+                {
+                  "label": "centered composition",
+                  "p": 0.35
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.239
+                },
+                {
+                  "label": "right third composition",
+                  "p": 0.194
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "close-up",
+          "ref_purpose": "showing a product detail",
+          "shot_size_correct": false,
+          "purpose_correct": true
+        },
+        {
+          "shot": 3,
+          "t_mid": 3.4,
+          "t0": 2.7917,
+          "t1": 4.0,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.74,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.74
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.137
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.101
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a product detail",
+              "p": 0.468,
+              "top3": [
+                {
+                  "label": "showing a product detail",
+                  "p": 0.468
+                },
+                {
+                  "label": "showing the product in use",
+                  "p": 0.364
+                },
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.119
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.493,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.493
+                },
+                {
+                  "label": "strong backlight",
+                  "p": 0.37
+                },
+                {
+                  "label": "soft bright light",
+                  "p": 0.076
+                }
+              ]
+            },
+            "composition": {
+              "top": "centered composition",
+              "p": 0.606,
+              "top3": [
+                {
+                  "label": "centered composition",
+                  "p": 0.606
+                },
+                {
+                  "label": "negative space composition",
+                  "p": 0.176
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.112
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "close-up",
+          "ref_purpose": "showing a product detail",
+          "shot_size_correct": false,
+          "purpose_correct": true
+        },
+        {
+          "shot": 4,
+          "t_mid": 5.0,
+          "t0": 4.0,
+          "t1": 6.0,
+          "labels": {
+            "shot_size": {
+              "top": "medium shot",
+              "p": 0.78,
+              "top3": [
+                {
+                  "label": "medium shot",
+                  "p": 0.78
+                },
+                {
+                  "label": "wide shot",
+                  "p": 0.125
+                },
+                {
+                  "label": "close-up",
+                  "p": 0.06
+                }
+              ]
+            },
+            "purpose": {
+              "top": "showing a logo or call to action",
+              "p": 0.311,
+              "top3": [
+                {
+                  "label": "showing a logo or call to action",
+                  "p": 0.311
+                },
+                {
+                  "label": "showing a product detail",
+                  "p": 0.277
+                },
+                {
+                  "label": "establishing the atmosphere",
+                  "p": 0.182
+                }
+              ]
+            },
+            "lighting": {
+              "top": "cool light",
+              "p": 0.606,
+              "top3": [
+                {
+                  "label": "cool light",
+                  "p": 0.606
+                },
+                {
+                  "label": "warm light",
+                  "p": 0.143
+                },
+                {
+                  "label": "dark dramatic light",
+                  "p": 0.1
+                }
+              ]
+            },
+            "composition": {
+              "top": "centered composition",
+              "p": 0.574,
+              "top3": [
+                {
+                  "label": "centered composition",
+                  "p": 0.574
+                },
+                {
+                  "label": "negative space composition",
+                  "p": 0.151
+                },
+                {
+                  "label": "left third composition",
+                  "p": 0.134
+                }
+              ]
+            }
+          },
+          "ref_shot_size": "wide shot",
+          "ref_purpose": "showing a logo or call to action",
+          "shot_size_correct": false,
+          "purpose_correct": true
+        }
+      ],
+      "size_acc": 0.0,
+      "purpose_acc": 0.75
+    }
+  },
+  "summary": {
+    "n_shots": 15,
+    "shot_size_accuracy": 0.333,
+    "purpose_accuracy": 0.333,
+    "note": "reference labels are authoring records; not independent human annotation"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "experiment": "EXPERIMENT-12 Video Understanding & Director Intelligence",
+  "status": "SELF_REVIEW_PASS (Harness internal only); no independent human validation",
+  "branch": "experiment-12-video-understanding-director-intelligence-20261221",
+  "date": "2026-12-21",
+  "cinematography_clip": {
+    "n_shots": 15,
+    "shot_size_accuracy": 0.333,
+    "purpose_accuracy": 0.333,
+    "note": "reference labels are authoring records; not independent human annotation"
+  },
+  "revision": {
+    "rows": [
+      {
+        "problem": "too_dark",
+        "cleared": true
+      },
+      {
+        "problem": "audio_dropout",
+        "cleared": true
+      },
+      {
+        "problem": "letterbox_bars",
+        "cleared": true
+      },
+      {
+        "problem": "too_dark (prior E08 C->C2)",
+        "cleared": true
+      }
+    ]
+  },
+  "verified": [
+    "3 objective-defect revisions cleared flags",
+    "E11 ingest fix inherited: 583→750 frames; listDocs speechSegments separate",
+    "CLIP cinematography accuracy measured (33.3%, insufficient)"
+  ],
+  "not_achieved": [
+    "reliable shot size/purpose/lighting/composition",
+    "scene segmentation",
+    "narrative/methodology matching",
+    "Director-Critic creative loop",
+    "multi-type/new validation (only 3 videos for cinematography)",
+    "no-speech ingest path still NO_SPEECH"
+  ],
+  "blocked": [
+    "human blind/professional review",
+    "real audience/business data"
+  ],
+  "limits": [
+    "13 authoring-record labels not independent human annotation",
+    "one video 6-shot layer example; not full video understanding",
+    "revisions are injected-defect objective fixes, not creative quality proof",
+    "CLIP labels cannot be written as fact into Document"
+  ]
+}

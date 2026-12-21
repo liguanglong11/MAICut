@@ -1,0 +1,122 @@
+{
+  "note": "real edits on E10 calibration defect clips derived from E06 S1; objective evaluator same definitions as E10; no human/blind validation",
+  "rows": [
+    {
+      "problem": "too_dark",
+      "expected_defect": [
+        "too_dark"
+      ],
+      "before": {
+        "flags": [
+          "too_dark"
+        ],
+        "median_brightness": 0.018,
+        "lufs": -22.8,
+        "silence_starts": 0,
+        "top_bottom": [
+          0.021,
+          0.019
+        ],
+        "edge_ratio": 0.0
+      },
+      "after": {
+        "flags": [],
+        "median_brightness": 0.232,
+        "lufs": -22.8,
+        "silence_starts": 0,
+        "top_bottom": [
+          0.201,
+          0.198
+        ],
+        "edge_ratio": 0.0
+      },
+      "flag_cleared": true,
+      "new_flags": [],
+      "change": "eq=brightness=0.35:contrast=1.25 (inverse of the -0.35/0.8 defect)",
+      "file": "deliverables/E12_fix_too_dark_6s.mp4"
+    },
+    {
+      "problem": "audio_dropout",
+      "expected_defect": [
+        "audio_dropout"
+      ],
+      "before": {
+        "flags": [
+          "audio_dropout"
+        ],
+        "median_brightness": 0.288,
+        "lufs": -25.3,
+        "silence_starts": 1,
+        "top_bottom": [
+          0.187,
+          0.164
+        ],
+        "edge_ratio": 0.0
+      },
+      "after": {
+        "flags": [],
+        "median_brightness": 0.288,
+        "lufs": -22.8,
+        "silence_starts": 0,
+        "top_bottom": [
+          0.187,
+          0.164
+        ],
+        "edge_ratio": 0.0
+      },
+      "flag_cleared": true,
+      "new_flags": [],
+      "change": "replace audio stream with original E06 S1 audio; video copied",
+      "file": "deliverables/E12_fix_audio_dropout_6s.mp4"
+    },
+    {
+      "problem": "letterbox_bars",
+      "expected_defect": [
+        "letterbox_bars"
+      ],
+      "before": {
+        "flags": [
+          "letterbox_bars"
+        ],
+        "median_brightness": 0.213,
+        "lufs": -22.8,
+        "silence_starts": 0,
+        "top_bottom": [
+          0.0,
+          0.0
+        ],
+        "edge_ratio": 0.0
+      },
+      "after": {
+        "flags": [],
+        "median_brightness": 0.288,
+        "lufs": -22.8,
+        "silence_starts": 0,
+        "top_bottom": [
+          0.188,
+          0.165
+        ],
+        "edge_ratio": 0.0
+      },
+      "flag_cleared": true,
+      "new_flags": [],
+      "change": "crop 1920:800 at y=140 then scale 1920:1080 (removes bars)",
+      "file": "deliverables/E12_fix_letterbox_6s.mp4"
+    },
+    {
+      "problem": "too_dark (prior E08 C->C2)",
+      "expected_defect": [
+        "too_dark"
+      ],
+      "before": {
+        "median_brightness": 57.275
+      },
+      "after": {
+        "median_brightness": 65.852
+      },
+      "flag_cleared": true,
+      "note": "prior experiment, brightness 57.275->65.852 (+15.0%)",
+      "file": "experiments/EXPERIMENT-08/.../E08_C2_revised_brighter_6s.mp4"
+    }
+  ]
+}
