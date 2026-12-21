@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-11",
+  "project_id": "maicut",
+  "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+  "base_commit": "d13a2524fdbd6078f4a3b6bc4098cb97da2a9f41",
+  "generated_at": "2026-12-21T02:20:53.250Z",
+  "entries": [
+    {
+      "id": "EV-001",
+      "kind": "diff",
+      "title": "git diff d13a2524fdbd6078f4a3b6bc4098cb97da2a9f41..f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "file": "handoff/rounds/MAICut-20261221-11/evidence/diff.patch",
+      "bytes": 2600832,
+      "lines": 9063,
+      "sha256": "3cc07b793f04f7f90c144a3a142a4732b99a12387fb14b6cb78717301502f852"
+    },
+    {
+      "id": "EV-002",
+      "kind": "git-log",
+      "title": "commit history",
+      "file": "handoff/rounds/MAICut-20261221-11/evidence/git-log.txt",
+      "bytes": 78,
+      "lines": 1,
+      "sha256": "1fcc9bdcb831e0844c356e5e5ae2e3c595d98c0395e3f1e66ce3f4419e81da9d"
+    },
+    {
+      "id": "EV-003",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/AUDIT_REPORT.md",
+      "path": "audits/20261221_video_dna_archaeology/AUDIT_REPORT.md",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 22535,
+      "lines": 168,
+      "sha256": "697a8bd630851280002a77c45a0010496731df7ab34a4eba8e7930bc6f6cddb9"
+    },
+    {
+      "id": "EV-004",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/CAPABILITY_MATRIX.md",
+      "path": "audits/20261221_video_dna_archaeology/CAPABILITY_MATRIX.md",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 11870,
+      "lines": 75,
+      "sha256": "4c28830a8b54a126ad1f4bd3f0bc32f9a8117ee933cef8bf34ab3ee3dc17bb60"
+    },
+    {
+      "id": "EV-005",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/README.md",
+      "path": "audits/20261221_video_dna_archaeology/README.md",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 2898,
+      "lines": 38,
+      "sha256": "7d94c88a0f17b0e1655db34dfa1dcea4819a5fe8e907b99fc0b85f8f792beff5"
+    },
+    {
+      "id": "EV-006",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/SHA256SUMS.txt",
+      "path": "audits/20261221_video_dna_archaeology/SHA256SUMS.txt",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 4047,
+      "lines": 40,
+      "sha256": "0a3c31078ff22abe98f7b8726f7756db5a992da435b91a9ced2371414db82cfa"
+    },
+    {
+      "id": "EV-007",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/current_evidence_locations.md",
+      "path": "audits/20261221_video_dna_archaeology/evidence/current_evidence_locations.md",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 1917,
+      "lines": 24,
+      "sha256": "dd4863d0dc0804b96ba3a45776d32d9dfbc8db20812af0dbfb3c314aaeebfafa"
+    },
+    {
+      "id": "EV-008",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/current_runtime_results.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/current_runtime_results.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 1758,
+      "lines": 78,
+      "sha256": "a88c3392e658f3c44cde5535a34e1e12378f343bc67fc1e5747c534b85cec2e0"
+    },
+    {
+      "id": "EV-009",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/doc_1_product_ad.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/doc_1_product_ad.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 8756,
+      "lines": 1,
+      "sha256": "e27411bec005a781a85f1b5e9dfc32c15a61bd9aa1b4bac1f2ac41d0fb78f17d"
+    },
+    {
+      "id": "EV-010",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/doc_2_ingest.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/doc_2_ingest.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 13287,
+      "lines": 1,
+      "sha256": "154fe342f6f7b73ead20528430cff8dd9cbf6f85e4683b1fec62d37e2d02988f"
+    },
+    {
+      "id": "EV-011",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/doc_3_ingest.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/doc_3_ingest.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 27694,
+      "lines": 1,
+      "sha256": "046c436eb9cbc8657f3ebe98e822af94f016ff6ca3766d5f336d85897ee4c860"
+    },
+    {
+      "id": "EV-012",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/docs_list_after_all.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/docs_list_after_all.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 433,
+      "lines": 1,
+      "sha256": "9a0d02848c6bcaee1cd64361dcd9fa3f44c9f793fd632568e552c0d560a8625d"
+    },
+    {
+      "id": "EV-013",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/docs_list_after_ingest.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/docs_list_after_ingest.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 151,
+      "lines": 1,
+      "sha256": "f76c325b0c9fe5c3b718189cb9b82d8a5b4ad27db2674467e673cf4575370f8a"
+    },
+    {
+      "id": "EV-014",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/external_host_probe.txt",
+      "path": "audits/20261221_video_dna_archaeology/evidence/external_host_probe.txt",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 22637,
+      "lines": 498,
+      "sha256": "2f436431bfffc02f756fc6e9db8c4fb5f432ff36a537f57c047d0196a5631ae8"
+    },
+    {
+      "id": "EV-015",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_01_product.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_01_product.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 61,
+      "lines": 4,
+      "sha256": "58585a2d5886707a2d1cb1895f500ffc3f33dd7db3fb49e67b3481fea8dda7d0"
+    },
+    {
+      "id": "EV-016",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_01_product.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_01_product.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 209,
+      "lines": 1,
+      "sha256": "4ba0d6f31b2ef8128277198868a49eb702a9c09817d517de3c933724cd662ebf"
+    },
+    {
+      "id": "EV-017",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_02_douyin.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_02_douyin.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 61,
+      "lines": 4,
+      "sha256": "7dd21fffc4a17042659cb88895cb7853f7f3914c50bb4208ac7827a2c3a53e0e"
+    },
+    {
+      "id": "EV-018",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_02_douyin.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_02_douyin.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 210,
+      "lines": 1,
+      "sha256": "ea9ad1cbaaad73a3ec360a9deb4678029a2ab2b3af7fa10edd72e65716eabc9a"
+    },
+    {
+      "id": "EV-019",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_03_xhs.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_03_xhs.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 63,
+      "lines": 4,
+      "sha256": "598004fa097608ec22923e9e378a0978337345cf9383f3c31db0891c9ec9f941"
+    },
+    {
+      "id": "EV-020",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_03_xhs.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_03_xhs.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 217,
+      "lines": 1,
+      "sha256": "edeea18b5e95ccbb43b3cb7a030684626fc51306c01f900b390b0805d91208c3"
+    },
+    {
+      "id": "EV-021",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_04_nospeech.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_04_nospeech.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 32,
+      "lines": 1,
+      "sha256": "8e3ea727c3e9da524c54adb2ae1c6fff454a04c9cd86166deb2548d322be4551"
+    },
+    {
+      "id": "EV-022",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_04_nospeech.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_04_nospeech.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 186,
+      "lines": 1,
+      "sha256": "c9265c600e4896be742510446471e5f3671ea108076dd2598cef01b1b9eff23b"
+    },
+    {
+      "id": "EV-023",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_05_brand.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_05_brand.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 23,
+      "lines": 1,
+      "sha256": "1154f4cfa88763dfb24c5edb9640c2356fd6b04faea915c9fea74fa8639ebc27"
+    },
+    {
+      "id": "EV-024",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_05_brand.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_05_brand.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 186,
+      "lines": 1,
+      "sha256": "c1573e2886524840bdbfd600e354cdaaa9d65668a31e64ce4229edbb4cdccf47"
+    },
+    {
+      "id": "EV-025",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_06_comprehensive_nospeech.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_06_comprehensive_nospeech.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 28,
+      "lines": 1,
+      "sha256": "dabb7e21a0dcf048e3d0b2286fcf3b47014e8c18f5a9285ca56913934fe78753"
+    },
+    {
+      "id": "EV-026",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/ingest_06_comprehensive_nospeech.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/ingest_06_comprehensive_nospeech.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 186,
+      "lines": 1,
+      "sha256": "112c7f9d3fb5244148f3cbeba665e2de5abbb18504f501c2d13d045748d31ded"
+    },
+    {
+      "id": "EV-027",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_assets_summary.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_assets_summary.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 379,
+      "lines": 10,
+      "sha256": "5667aa8015048b07aebc7e94c02257db2b5e5df0c43f799d37ca6d61c343bc41"
+    },
+    {
+      "id": "EV-028",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_dna_manifest.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_dna_manifest.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 32377,
+      "lines": 1129,
+      "sha256": "71c531f00b77011e795bca8b99af7c707687d9fd4f7bcc28ef62408b7a8ed0a6"
+    },
+    {
+      "id": "EV-029",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_function_snippets.txt",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_function_snippets.txt",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 6546,
+      "lines": 156,
+      "sha256": "6450ae27e7deb8c7f50f5ed631593631b10f46717c4379d9d0a41a40311d5d24"
+    },
+    {
+      "id": "EV-030",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/DNA_README.md",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/DNA_README.md",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 3874,
+      "lines": 57,
+      "sha256": "fc4d665c5061a21f452f86594712f1be2b1f9e63c53698999daff474ee655d7c"
+    },
+    {
+      "id": "EV-031",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/TEARDOWN_METHOD.md",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/TEARDOWN_METHOD.md",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 62981,
+      "lines": 902,
+      "sha256": "d977f3485d6dc6b1c57df091d7983d8620a2355e37d272d59d4c6b2fc5d327b2"
+    },
+    {
+      "id": "EV-032",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/analyze.py",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/analyze.py",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 98027,
+      "lines": 1577,
+      "sha256": "f78a25597e9eedea392192e4c150dac1089a79d8208ff7c9c7c96b4c31ae8053"
+    },
+    {
+      "id": "EV-033",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/sample_dna_08c09bb5df.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/sample_dna_08c09bb5df.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 21673,
+      "lines": 890,
+      "sha256": "b426d50933f5ac3252467c585cb6d9f2478142dd858978130dd30d8f8a18559b"
+    },
+    {
+      "id": "EV-034",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/workbench.html",
+      "path": "audits/20261221_video_dna_archaeology/evidence/old_snapshot/workbench.html",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 142623,
+      "lines": 2896,
+      "sha256": "9853408f8dba81b1c904c4f1620ba727333090dd1b95e80c2947a5a459fccfb6"
+    },
+    {
+      "id": "EV-035",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_external.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_external.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 61,
+      "lines": 4,
+      "sha256": "8d87ec32a398dbbeb493f64b632d75ba8f266ea9ce6eb4d94eb4f17062d76d7b"
+    },
+    {
+      "id": "EV-036",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_external_douyin8s.curlmeta",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_external_douyin8s.curlmeta",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 61,
+      "lines": 4,
+      "sha256": "a61da80eae8f86640d85dd39d1cec2087233fc536900fe92913a4b57db87ee0f"
+    },
+    {
+      "id": "EV-037",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_external_douyin8s.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_external_douyin8s.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 288,
+      "lines": 1,
+      "sha256": "2413642c4cd2dc134a201ad8a9ebb610d98fc819d8be06cf11acbc7ad36d0c2f"
+    },
+    {
+      "id": "EV-038",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_external_response.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_external_response.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 344,
+      "lines": 1,
+      "sha256": "5103165071c27cc39e1584bab305124152877d4645716dee347180bde50f156c"
+    },
+    {
+      "id": "EV-039",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_local.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_local.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 66,
+      "lines": 1,
+      "sha256": "37a4b1355e60f23c1e68533ed3407cee020eebc21531d1de299f55208402cbae"
+    },
+    {
+      "id": "EV-040",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_probe_douyin8s.mp4",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_probe_douyin8s.mp4",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 617608,
+      "lines": 2504,
+      "sha256": "4f5dcc90af8681c6d5490147cb3c51fde7258a64f52d53573394d6de1ab0889a"
+    },
+    {
+      "id": "EV-041",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_request_douyin8s.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_request_douyin8s.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 823571,
+      "lines": 1,
+      "sha256": "df87851c81cc4d41cd0c8a47f1610f0a58afa7cfad05488d66f3af2d6e7ea700"
+    },
+    {
+      "id": "EV-042",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/evidence/template_learn_request_e05s1.json",
+      "path": "audits/20261221_video_dna_archaeology/evidence/template_learn_request_e05s1.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 1252980,
+      "lines": 1,
+      "sha256": "7c64a30b688c63cacd1648e8009f022062a12da47abe43ab4c2148ba9d934f34"
+    },
+    {
+      "id": "EV-043",
+      "kind": "file",
+      "title": "audits/20261221_video_dna_archaeology/qa/qa_summary.json",
+      "path": "audits/20261221_video_dna_archaeology/qa/qa_summary.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 5796,
+      "lines": 173,
+      "sha256": "a4ad6b696e06770498a4c6677299ef57fcb43ada1a8c997f22e3ed04a82fa926"
+    },
+    {
+      "id": "EV-044",
+      "kind": "file",
+      "title": "state/current.json",
+      "path": "state/current.json",
+      "commit": "f84c86524791f3c6adbf1219062acd3eca60ab5d",
+      "bytes": 7228,
+      "lines": 93,
+      "sha256": "0ba39fbd3d1d0bf03194748bb451a8948453ea2701afc4f356caa6f4efd5cd55"
+    }
+  ]
+}
