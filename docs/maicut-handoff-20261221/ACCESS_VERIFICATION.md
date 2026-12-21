@@ -47,7 +47,7 @@ ls -lde:
 - `handoff/current.md`、`src/server/render.ts`、`src/server/render.test.ts`
 - 也能读 `~/.dsh` 配置、GitHub token 配置（**未打印 token**）
 
-DSH 本 session 的 file policy 是 `workspace-write`：对 workspace 可读写；不以此证明其它目录的写能力。**本轮没有测试或执行对 workspace 外的写操作。**
+DSH 本 session 的 file policy 当前为 `danger-full-access`（文件系统层面不限制）；这不证明 Astra 的权限。**本次交接只写 workspace 内文档，未测试/执行对 workspace 外的写操作。**
 
 ## 3. GitHub / Project Workbench 实际能力
 
