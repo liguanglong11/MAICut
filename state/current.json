@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 24,
-  "as_of": "2026-12-21T06:05:00+08:00",
-  "updated_at": "2026-12-20T22:03:40.862Z",
+  "revision": 25,
+  "as_of": "2026-12-21T09:00:00+08:00",
+  "updated_at": "2026-12-21T00:57:44.011Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-04 E4-A Round4 (AI×3D visual production + MyBuild/MAIBuild vs Blender) completed on branch experiment-04-e4a-ai3d-mybuild-20261221. MyBuild=MAIBuild in /Users/wang/projects/3D建模 (live worktree r31→r35 during tests; actual UI snapshot MAIBuild.html sha f4298a8e..., 05:31 build; MBP tests 111/111 at r35). Actual MyBuild: Vena JSON load8.6–9.2s; LUMA GLB import to visible≈25s => one prop/43 flat meshes; original base64 SHA preserved; default auto-normalized longest edge1.5m; edit fields size1.5→2.0/x−10→−8/rot0→30 each rebuild2.6–3.6s, Undo works per snapshot; natural language rule parser fails LUMA edit and misparses '桌面上' into adding 桌子1; clean GLB export22,968,616B/56.2s with 0 cameras/0 animations/16856 nodes/2358 mesh defs/1727 materials, most node/material names blank. Blender5.3: original LUMA import0.204s/53obj(43mesh,10empty)/52 parented/10mat/dims≈2.13×2.16×1.91m; prior lookdev 960×540/20 samples≈10s/view non-AI geometry-safe; imported MyBuild export23.18s/16856obj, kept65 local meshes, new camera+3 lights, rendered960×540/12 samples in6.03s; 24-frame camera-arc proof→1.0s MP4. Synergy validated one-way only; loses camera/animation/hierarchy/names/real units. Eight directions: 3D lookdev only geometry-safe realism gain; AI Seedream/Seedance prior photorealistic but geometry changed; C real Pexels photo+transparent LUMA composite done but clearly pasted (fail); F DepthAnything V2 Small depth (9.7s load/1.49s infer)+2.5D relief 14,400 verts only, no back/topology; local SD1.5 env (512x288/4steps/181.6s) output stone wall panels ignoring prompt; Google image tool failed missing API key. Reports/QA in experiments/EXPERIMENT-04/e4a_ai3d_mybuild. No MyBuild source changes/main changes/payment/publication. Harness-only self-review UNRESOLVED.",
+  "technical_state": "EXPERIMENT-05 E5-A (AI environment + original 3D fusion + Agent automated video R&D) completed on branch experiment-05-e5a-ai-env-video-automation-20261221; E04 formal self-review remains UNRESOLVED and unchanged. Actual new results: Seedream5.5 via Doubao App UI (free, no payment; two 2048×1152 originals from real generated URLs) produced photoreal empty studio (sage wall/walnut table/right window light) and modern timber commercial atrium. Local DepthAnything V2 Small inferred 960×540 depths (1.7s load; 2.26/2.16s); depth 2.5D push 60f/2.5s/1920×1080 generation5.82s, but column/glass warping visible -> animatic only. Best result B: original LUMA GLB (SHA64b2609b… unchanged) rendered transparent in Blender5.3 Cycles CPU (1600×900/24spp/38.6s), matched right-window warm key + cool fill/rim + practical, Cycles shadow catcher; composited over Seedream studio -> evidence/b_fusion_seedream_luma.png 2048×1152; product pixels are original 3D only, geometry preserved; lighting/camera/scale still hand-matched. C: 24f ±8° original-mesh turntable over same AI still at 960×540/8spp (~119s), alpha composite → C_env_rot_1s.mp4 1.0s; fixed QUATERNION/euler bug and confirmed real motion (raw MAE0.626, comp0.3502). New AI video not run; E04 Seedance evidence remains geometry-changed; Doubao window closed by user, no reopen. D deterministic shot_script (S1 hero/detail S2 space S3 Vena S4 rotation). E local orchestrator preflight→assemble→QA: normal31.09s QA_PASS; missing-input injection rc2 BLOCKED without destroying artifacts; 5 MP4 hashes identical on repeat. Four actual scene clips at1920×1080/24fps: S1 product ad3.0s/72f (B hero + detail), S2 space2.5s/60f (2.5D), S3 home2.0s/48f (E04 MyBuild interior screenshot crop), S4 dynamic2.0s/48f (±8° forward/reverse). Reel14.7083s/353f; all decode0/black0. Cost: cash $0, free UI marked; local compute/time not zero. Automation is partial (saved-assets→clips→QA only), no full autonomous planner. Reports/QA/evidence in experiments/EXPERIMENT-05/e5a_ai_env_video_automation. No main/product source changes; no payment; no publication. All visual scores Harness subjective; no blind/pro review.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,15 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "P0 if Human approves: MyBuild stable Agent/headless scene API + semantic GLB import (names/hierarchy/material slots) + explicit real units without silent1.5m normalization + typed ops/validator; P1: manifest-based MyBuild→Blender handoff for materials/HDRI/lighting/camera/animation and structure/visual QA back to MAICut. Next deep workflow: original GLB truth→MyBuild semantic placement/manifest→Blender lookdev/camera→QA→MAICut packaging. Do not rebuild Blender renderer/node editor/timeline or product CAD kernel in MyBuild. No authorization to develop.",
+  "next_action": "P0 next round if continued: automatic light/camera/horizon matching from AI background to original GLB layer (shadow catcher), retest on 2–3 environments; multi-view/video-consistent background+product camera motion with camera-control/4D video candidates (Pixel-to-4D/VerseCrafter/HY-World2.0 etc; untested); upgrade conservative local orchestrator to typed tool planner+validators+retries. Current best workflow: Seedream environment → original GLB 3D layer with matched light/shadow → 3D animation → ffmpeg assembly/QA. Do not claim end-to-end commercial flow; E04 UNRESOLVED.",
   "last_change": {
-    "at": "2026-12-20T22:03:40.862Z",
+    "at": "2026-12-21T00:57:44.011Z",
     "by": "agent",
-    "source": "EXPERIMENT-04 E4-A Round4 actual MyBuild/Blender tests, synergy, eight directions, evidence and roadmap",
+    "source": "EXPERIMENT-05 E5-A actual outputs, videos, QA, cost/failure log and self-review",
     "evidence_refs": [
-      "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/qa/qa_summary.json",
-      "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/02_MYBUILD_VS_BLENDER.md",
-      "experiments/EXPERIMENT-04/e4a_ai3d_mybuild/04_GAP_DECISIONS_AND_PRIORITY.md"
+      "experiments/EXPERIMENT-05/e5a_ai_env_video_automation/01_RESEARCH_REPORT.md",
+      "experiments/EXPERIMENT-05/e5a_ai_env_video_automation/qa/qa_summary.json",
+      "experiments/EXPERIMENT-05/e5a_ai_env_video_automation/qa/agent_run_summary.json"
     ]
   },
   "next_node": "G1-M2"

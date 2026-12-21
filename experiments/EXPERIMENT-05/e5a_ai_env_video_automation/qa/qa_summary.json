@@ -1,0 +1,259 @@
+{
+  "experiment": "EXPERIMENT-05 — AI environment generation, 3D product fusion and Agent automated video production R&D",
+  "as_of": "2026-12-21T09:00:00+08:00",
+  "status": "R&D batch executed; nominal self-review INCONCLUSIVE/PARTIAL; formal acceptance UNRESOLVED; no blind/professional/human review; E04 remains UNRESOLVED",
+  "boundaries": [
+    "Harness-only, not MAICut product-native",
+    "no payment/subscription",
+    "no main/product code changes",
+    "no publication",
+    "LUMA fictional",
+    "no commercial-grade validation"
+  ],
+  "tools": {
+    "Seedream": "Doubao App AI创作 Seedream 5.5 (GUI/CUA), 2 outputs 2048x1152, UI marked 免费",
+    "Blender": "5.3.0 CPU Cycles",
+    "Depth": "depth-anything/Depth-Anything-V2-Small-hf local CPU",
+    "FFmpeg": "local /Users/wang/.local/bin/ffmpeg",
+    "Python": "Pillow/numpy/DSH runtime",
+    "image_gen_tool": "generate_image failed: missing Google Gemini API key (not executed)",
+    "HF_api": "curl timeout http000 (not executed)"
+  },
+  "A_environment": {
+    "studio": {
+      "file": "evidence/a_env_seedream_studio.png",
+      "sha256": "cf72e285e92d9e03b9258f72659724ba051c679f02f7990ee3e2453b51f4e12e",
+      "size": [
+        2048,
+        1152
+      ],
+      "prompt": "empty deep sage plaster studio, dark walnut table, right window light, no product/text"
+    },
+    "space": {
+      "file": "evidence/a_env_seedream_space.png",
+      "sha256": "0b716c7a98e5abd29e6d9b63391dd957c3b87d5c680329c4f4c22faf31b4b97f",
+      "size": [
+        2048,
+        1152
+      ],
+      "prompt": "empty modern timber commercial atrium/gallery, skylights, no people/products/text"
+    },
+    "depth": {
+      "files": [
+        "evidence/a_env_studio_depth.png",
+        "evidence/a_env_space_depth.png"
+      ],
+      "load_s": 1.7,
+      "infer_s": [
+        2.26,
+        2.16
+      ]
+    },
+    "multiview": "NOT DONE; single seeded view per environment",
+    "hdri": "NOT DONE; no light probe/env map extraction"
+  },
+  "B_fusion": {
+    "files": [
+      "evidence/b_luma_window_matte_1600x900.png",
+      "evidence/b_fusion_seedream_luma.png"
+    ],
+    "source_glb_sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b",
+    "geometry_class": "original geometry fully preserved (pixel = direct render of original mesh; no AI redraw of product)",
+    "render": {
+      "size": [
+        1600,
+        900
+      ],
+      "samples": 24,
+      "seconds": 38.6,
+      "engine": "Blender5.3 Cycles CPU",
+      "light": "right-side warm key + left cool fill/rim + warm practical in shade",
+      "shadow": "Cycles shadow catcher RGBA"
+    },
+    "fusion": {
+      "size": [
+        2048,
+        1152
+      ],
+      "file": "evidence/b_fusion_seedream_luma.png",
+      "sha256": "203c85da3ff80f11ecc644cd884b7e11528d9b8ddf636bb06b19fcdae2dd0011"
+    },
+    "limits": [
+      "manual scale/placement/light direction; no automatic camera or HDRI inference",
+      "2D layer composite, no true background reflections on product or occluding geometry",
+      "no blind/pro review"
+    ]
+  },
+  "C_hybrid": {
+    "turntable": {
+      "frames": 24,
+      "size": [
+        960,
+        540
+      ],
+      "samples": 8,
+      "seconds_estimate": 119,
+      "rotation_deg": 8,
+      "output": "evidence/outputs/C_env_rot_1s.mp4",
+      "duration_s": 1.0,
+      "raw_mae_frame1_12": 0.626,
+      "comp_mae_frame1_12": 0.3502,
+      "decode_errors": 0
+    },
+    "2p5d_space": {
+      "frames": 60,
+      "duration_s": 2.5,
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "generation_s": 5.82,
+      "file": "evidence/outputs/A_space_2p5d_push_2p5s.mp4",
+      "limitation": "edge/column/glass stretching; still image depth only; animatic, not true multiview"
+    },
+    "new_ai_video": "NOT RUN new; Doubao closed; previously E04 two-key Seedance2.0Mini 10.08s/241f geometry changed -> not pass"
+  },
+  "D_shot_script": {
+    "file": "qa/shot_script.json",
+    "planner": "deterministic Harness-authored rule script, not LLM planner; no blind/pro review"
+  },
+  "E_automation": {
+    "script": "production/run_e5_agent.py",
+    "normal_run": {
+      "seconds": 31.09,
+      "status": "QA_PASS",
+      "video_count": 5
+    },
+    "failure_injection": {
+      "env": "E5_TEST_MISSING=1",
+      "rc": 2,
+      "status": "BLOCKED_PREFLIGHT_MISSING_INPUT"
+    },
+    "repeatability": "all 5 MP4 SHA-256 identical after rebuild",
+    "scope": "render-saved-assets -> clips -> encode -> QA only; not end-to-end autonomous generation/planner"
+  },
+  "F_new_signals": [
+    "Pixel-to-4D",
+    "VerseCrafter",
+    "HY-World 2.0",
+    "LTX-2.5",
+    "Pika H3 Flex",
+    "NVIDIA Lyra 2.0"
+  ],
+  "commercial_scenes": [
+    {
+      "id": "S1",
+      "file": "deliverables/scene1_product_ad_3s.mp4",
+      "duration_s": 3.0,
+      "frames": 72,
+      "sha256": "22b1922961fbb049fc81a30af55de239b3c74760b98e81c81c1d8af9040493ce"
+    },
+    {
+      "id": "S1",
+      "file": "deliverables/scene2_commercial_space_2p5s.mp4",
+      "duration_s": 2.5,
+      "frames": 60,
+      "sha256": "c879f4e158c1b7a8afb798d09ccb04d9ecebf8f30c6ce9033f3a657e4d3f30e3"
+    },
+    {
+      "id": "S1",
+      "file": "deliverables/scene3_furniture_home_mybuild_2s.mp4",
+      "duration_s": 2.0,
+      "frames": 48,
+      "sha256": "4b51a8f6977e3be2bc3ceb1048791c76cde3678869f27563cbb2e522ad6a8fa3"
+    },
+    {
+      "id": "S1",
+      "file": "deliverables/scene4_dynamic_product_2s.mp4",
+      "duration_s": 2.0,
+      "frames": 48,
+      "sha256": "904b55ddd4e73bc50e759a17acb69efc52afe7466614f4a64da85c2c32cba193"
+    },
+    {
+      "id": "S1",
+      "file": "deliverables/EXPERIMENT-05_four_scene_reel_approx12s.mp4",
+      "duration_s": 14.7083,
+      "frames": 353,
+      "sha256": "bc919ec241725cb0a245897e2de693655829f98be3a33bc745a9da10cf9e2dcc"
+    }
+  ],
+  "reel": {
+    "path": "deliverables/EXPERIMENT-05_four_scene_reel_approx12s.mp4",
+    "bytes": 3473692,
+    "duration_s": 14.7083,
+    "width": 1920,
+    "height": 1080,
+    "nb_frames": 353,
+    "fps": "24/1",
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "has_audio": false,
+    "decode_errors_bytes": 0,
+    "black_hits": 0,
+    "sha256": "bc919ec241725cb0a245897e2de693655829f98be3a33bc745a9da10cf9e2dcc"
+  },
+  "subjective_scores_harness_only": {
+    "B_env_orig3d": {
+      "realism": 4,
+      "geometry": 5
+    },
+    "C_3drot_ai_bg": {
+      "realism": 3.75,
+      "geometry": 5,
+      "continuity": 3.5
+    },
+    "C_2p5d_space": {
+      "realism": 3,
+      "continuity": 3
+    },
+    "S1_product_ad": {
+      "realism": 4,
+      "geometry": 5
+    },
+    "S2_space": {
+      "realism": 3,
+      "continuity": 2.5
+    },
+    "S3_mybuild_home": {
+      "realism": 2,
+      "geometry": 3.5
+    },
+    "S4_dynamic": {
+      "realism": 3.75,
+      "geometry": 5,
+      "continuity": 3.5
+    }
+  },
+  "cost": {
+    "cash_usd": 0,
+    "subscriptions": 0,
+    "local_compute_not_zero": true,
+    "blender_seconds": {
+      "matte": 38.6,
+      "rotation": 119
+    },
+    "depth_s": [
+      2.26,
+      2.16
+    ],
+    "parallax_s": 5.82,
+    "assemble_s": 29.8,
+    "orchestrator_s": 31.09,
+    "human_intervention_required": 0,
+    "agent_wall_min_est": "20-25",
+    "call_count": "not strictly instrumented; major stages listed in report"
+  },
+  "known_limits": [
+    "No blind/pro/human review",
+    "commercial-grade not validated",
+    "no true multiview/HDRI/reflections/occlusion solve",
+    "AI video not new and prior geometry fail",
+    "2.5D warping visible",
+    "MyBuild interior low quality",
+    "automation partial, manual art direction",
+    "external new tech untested",
+    "free quota/local compute is not zero cost",
+    "E04 formal self-review remains UNRESOLVED"
+  ]
+}

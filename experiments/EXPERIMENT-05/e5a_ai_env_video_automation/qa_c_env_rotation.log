@@ -1,0 +1,29 @@
+00:00.552  blend            | Read blend: "/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/production/blender_studio_open.blend"
+00:05.896  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_001.png'
+00:10.894  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_002.png'
+00:16.277  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_003.png'
+00:22.520  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_004.png'
+00:28.958  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_005.png'
+00:34.161  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_006.png'
+00:38.658  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_007.png'
+00:43.008  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_008.png'
+00:48.276  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_009.png'
+00:52.871  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_010.png'
+00:57.278  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_011.png'
+01:01.743  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_012.png'
+01:06.252  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_013.png'
+01:10.727  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_014.png'
+01:15.113  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_015.png'
+01:19.576  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_016.png'
+01:23.927  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_017.png'
+01:28.756  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_018.png'
+01:34.744  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_019.png'
+01:42.733  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_020.png'
+01:49.970  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_021.png'
+01:55.826  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_022.png'
+02:00.163  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_023.png'
+02:04.499  render           | Saved: '/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/outputs/c_env_rot_frames/frame_024.png'
+ROTATION_DONE 24
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

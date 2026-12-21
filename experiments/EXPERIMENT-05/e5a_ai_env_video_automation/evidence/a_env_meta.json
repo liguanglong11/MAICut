@@ -1,0 +1,15 @@
+{
+  "tool": "Doubao App AI创作",
+  "model": "Seedream 5.5",
+  "ui_env": "macOS app com.bot.pc.doubao, window-level CUA",
+  "prompt": "生成一张纯空镜商业产品摄影棚环境照片，画面中绝对不要出现台灯、灯具、产品、人物或文字。深鼠尾草绿色灰泥墙面，前景是干净深胡桃木台面，台面右侧留出大块空位，下午窗光从右侧照入，在墙面和台面形成柔和拉长的窗格光影，少量细腻灰尘颗粒，真实摄影，16:9宽画幅，50mm镜头，浅景深，高级商业摄影布景。",
+  "file": "evidence/a_env_seedream_studio.png",
+  "bytes": 2226438,
+  "sha256": "cf72e285e92d9e03b9258f72659724ba051c679f02f7990ee3e2453b51f4e12e",
+  "resolution": [
+    2048,
+    1152
+  ],
+  "cost_ui": "免费",
+  "saved_from": "actual generated image URL in AXImage, not screenshot"
+}

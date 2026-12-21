@@ -1,0 +1,51 @@
+{
+  "planner": "deterministic Harness-authored rule script (not an LLM planner)",
+  "shots": [
+    {
+      "id": "S1",
+      "name": "产品广告",
+      "lens_intent": "50mm intent (A prompt); actual 3D matte VFOV34.5°",
+      "framing": "hero medium + shade/joint detail insert",
+      "camera_motion": "slow push-in 1.00→1.045 / detail 1.00→1.06",
+      "duration_s": 3.0,
+      "route": "AI studio still from Seedream + original GLB alpha over it; hero push + detail crop",
+      "preserve_geometry": true,
+      "selection_reason": "strict geometry → original GLB 3D only; environment-only → Seedream + depth 2.5D; interior context → MyBuild existing scene"
+    },
+    {
+      "id": "S2",
+      "name": "商业空间宣传",
+      "lens_intent": "24mm wide intent (A prompt)",
+      "framing": "environment wide, architectural depth",
+      "camera_motion": "2.5D depth-parallax push-in + slight lateral drift",
+      "duration_s": 2.5,
+      "route": "Seedream empty architecture + DepthAnything 2.5D push-in",
+      "preserve_geometry": false,
+      "selection_reason": "strict geometry → original GLB 3D only; environment-only → Seedream + depth 2.5D; interior context → MyBuild existing scene"
+    },
+    {
+      "id": "S3",
+      "name": "家具与家居",
+      "lens_intent": "existing Vena viewer view",
+      "framing": "interior mid-wide, LUMA in context",
+      "camera_motion": "2D push-in 1.00→1.035",
+      "duration_s": 2.0,
+      "route": "MyBuild/Vena interior screenshot crop (existing scene, LUMA imported from E04) + small push",
+      "preserve_geometry": false,
+      "selection_reason": "strict geometry → original GLB 3D only; environment-only → Seedream + depth 2.5D; interior context → MyBuild existing scene"
+    },
+    {
+      "id": "S4",
+      "name": "动态产品展示",
+      "lens_intent": "same original 3D camera as hero",
+      "framing": "product medium/turntable",
+      "camera_motion": "±8° rotation about Z, forward then reverse",
+      "duration_s": 2.0,
+      "route": "original GLB 3D turntable (Node_0 ±8°) over Seedream still, 24 frames forward + reverse",
+      "preserve_geometry": true,
+      "selection_reason": "strict geometry → original GLB 3D only; environment-only → Seedream + depth 2.5D; interior context → MyBuild existing scene"
+    }
+  ],
+  "edited_by": "agent",
+  "review": "Harness self-review; not blind/professional"
+}

@@ -1,0 +1,4 @@
+!deliverables/*.mp4
+!evidence/*.mp4
+!evidence/outputs/*.mp4
+!evidence/outputs/**/*.mp4

@@ -1,0 +1,106 @@
+{
+  "started": "2026-12-21T08:54:44.633896",
+  "stages": {
+    "preflight": {
+      "seconds": 0.0,
+      "files": 8,
+      "ok": true
+    },
+    "assemble": {
+      "cmd": [
+        "/Users/wang/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3",
+        "/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/production/build_scene_clips.py"
+      ],
+      "rc": 0,
+      "seconds": 29.4,
+      "stderr_tail": ""
+    },
+    "qa": {
+      "seconds": 31.09
+    }
+  },
+  "checks": {
+    "product_glb_sha256": "64b2609b0b4c80de252a762ea2fc88273f1f62ced5201228206225a3f252396b",
+    "qa_pass": true
+  },
+  "videos": [
+    {
+      "path": "deliverables/scene1_product_ad_3s.mp4",
+      "bytes": 939663,
+      "duration_s": 3.0,
+      "width": 1920,
+      "height": 1080,
+      "nb_frames": 72,
+      "fps": "24/1",
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "has_audio": false,
+      "decode_errors_bytes": 0,
+      "black_hits": 0,
+      "sha256": "22b1922961fbb049fc81a30af55de239b3c74760b98e81c81c1d8af9040493ce"
+    },
+    {
+      "path": "deliverables/scene2_commercial_space_2p5s.mp4",
+      "bytes": 1016365,
+      "duration_s": 2.5,
+      "width": 1920,
+      "height": 1080,
+      "nb_frames": 60,
+      "fps": "24/1",
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "has_audio": false,
+      "decode_errors_bytes": 0,
+      "black_hits": 0,
+      "sha256": "c879f4e158c1b7a8afb798d09ccb04d9ecebf8f30c6ce9033f3a657e4d3f30e3"
+    },
+    {
+      "path": "deliverables/scene3_furniture_home_mybuild_2s.mp4",
+      "bytes": 762241,
+      "duration_s": 2.0,
+      "width": 1920,
+      "height": 1080,
+      "nb_frames": 48,
+      "fps": "24/1",
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "has_audio": false,
+      "decode_errors_bytes": 0,
+      "black_hits": 0,
+      "sha256": "4b51a8f6977e3be2bc3ceb1048791c76cde3678869f27563cbb2e522ad6a8fa3"
+    },
+    {
+      "path": "deliverables/scene4_dynamic_product_2s.mp4",
+      "bytes": 616205,
+      "duration_s": 2.0,
+      "width": 1920,
+      "height": 1080,
+      "nb_frames": 48,
+      "fps": "24/1",
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "has_audio": false,
+      "decode_errors_bytes": 0,
+      "black_hits": 0,
+      "sha256": "904b55ddd4e73bc50e759a17acb69efc52afe7466614f4a64da85c2c32cba193"
+    },
+    {
+      "path": "deliverables/EXPERIMENT-05_four_scene_reel_approx12s.mp4",
+      "bytes": 3473692,
+      "duration_s": 14.7083,
+      "width": 1920,
+      "height": 1080,
+      "nb_frames": 353,
+      "fps": "24/1",
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "has_audio": false,
+      "decode_errors_bytes": 0,
+      "black_hits": 0,
+      "sha256": "bc919ec241725cb0a245897e2de693655829f98be3a33bc745a9da10cf9e2dcc"
+    }
+  ],
+  "status": "QA_PASS",
+  "total_seconds": 31.09,
+  "ended": "2026-12-21T08:55:15.722549"
+}

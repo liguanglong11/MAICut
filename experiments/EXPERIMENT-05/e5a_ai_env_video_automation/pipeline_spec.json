@@ -1,0 +1,25 @@
+{
+  "experiment": "EXPERIMENT-05 E5-A AI environment, 3D product fusion, Agent automated video",
+  "authorization": "Harness research + actual video experiments; no payments, no main changes, no publication, no product architecture changes",
+  "inputs": {
+    "product_glb": "../../EXPERIMENT-04/e4a_geometry_lock/evidence/constraints/luma_open.glb",
+    "source_3d_lookdev": "../../EXPERIMENT-04/e4a_geometry_lock/evidence/outputs/blender_studio_open_preview.png",
+    "mybuild_interior_screenshot": "../../EXPERIMENT-04/e4a_ai3d_mybuild/evidence/mybuild_10_room_luma_closeup.png",
+    "seedream_studio_env": "evidence/a_env_seedream_studio.png",
+    "seedream_space_env": "evidence/a_env_seedream_space.png"
+  },
+  "route_policy": {
+    "strict_geometry": ["original_glb_render", "3d_layer_over_ai_background"],
+    "environment_only": ["seedream_text2image", "depth_anything_2p5d"],
+    "space": ["seedream_text2image", "depth_anything_2p5d"],
+    "home_interior": ["mybuild_existing_scene_screenshot_crop"],
+    "ai_redraw_product": "rejected when it alters geometry; not used for final scene clips"
+  },
+  "shots": [
+    {"id":"S1","name":"产品广告","duration_s":3.0,"route":"AI studio still from Seedream + original GLB alpha over it; hero push + detail crop","preserve_geometry":true},
+    {"id":"S2","name":"商业空间宣传","duration_s":2.5,"route":"Seedream empty architecture + DepthAnything 2.5D push-in","preserve_geometry":false},
+    {"id":"S3","name":"家具与家居","duration_s":2.0,"route":"MyBuild/Vena interior screenshot crop (existing scene, LUMA imported from E04) + small push","preserve_geometry":false},
+    {"id":"S4","name":"动态产品展示","duration_s":2.0,"route":"original GLB 3D turntable (Node_0 ±8°) over Seedream still, 24 frames forward + reverse","preserve_geometry":true}
+  ],
+  "zero_cash_boundary":"Doubao UI showed 免费; no subscription/payment was used; local compute is not counted as zero cost"
+}

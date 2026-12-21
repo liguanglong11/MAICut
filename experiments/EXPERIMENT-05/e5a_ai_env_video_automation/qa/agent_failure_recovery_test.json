@@ -1,0 +1,10 @@
+{
+  "started": "2026-12-21T08:54:44.597014",
+  "stages": {},
+  "checks": {},
+  "status": "BLOCKED_PREFLIGHT_MISSING_INPUT",
+  "missing": [
+    "/Users/wang/projects/maicut/experiments/EXPERIMENT-05/e5a_ai_env_video_automation/evidence/a_env_seedream_studio.png"
+  ],
+  "seconds": 0.0
+}
