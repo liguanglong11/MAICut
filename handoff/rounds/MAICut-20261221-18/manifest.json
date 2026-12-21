@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T13:04:19.630Z",
+  "round": "MAICut-20261221-18",
+  "slug": "MAICut-20261221-18",
+  "project": {
+    "name": "MAICut",
+    "id": "maicut"
+  },
+  "repo": "liguanglong11/MAICut",
+  "mode": "delivery",
+  "branch": "experiment-13-video-structure-editing-foundation-20261221",
+  "commit": "9de105435fa1b11af443f38c519ffe4022ae4177",
+  "base": "fd8c065b24ad53a917be5f30bca3b4ddaf6f8014",
+  "question": "请独立复核E13：1) Document.structure optional schema 与3测试是否正确地让视觉镜头/场景可进入Document又不破坏旧文档？2) silent fallback buildSilentVideoDocument 仅 env 开关+单测、无HTTP端到端/无音轨未覆盖，是否披露充分？3) CLIP scene similarity 8 keyframe小样本（同场景.83 vs跨.576，阈值.7切[6,7]）是否只应作为EXPERIMENTAL而不能算Scene Intelligence完成？4) 未做的新Shot路线、主体vs摄影机运动、多模态timeline、编辑闭环、8类验证是否如实说明？5) 全量533 tests/tsc通过是否可信？",
+  "declared_change_count": 12,
+  "cumulative_change_count": 12,
+  "files": [
+    {
+      "path": "experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md",
+      "status": "added",
+      "lines": 88,
+      "bytes": 7639,
+      "sha256": "7507102b3a6eb8aca14a23838e4148b8c851bf14616745342db97a74e57d440f",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-13/e13_structure_editing/README.md",
+      "status": "added",
+      "lines": 15,
+      "bytes": 1229,
+      "sha256": "47362ead1f81c4f571509fd436248057213266607a98f35bc36a600f6b9e14bf",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/README.md",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/README.md"
+    },
+    {
+      "path": "experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e02xhs_mid.jpg",
+      "status": "added",
+      "lines": 500,
+      "bytes": 124391,
+      "sha256": "90db9ab255656e3056a7826d4daee8a32f3bc8b107e148982ade631ac3b8daae",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e02xhs_mid.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e02xhs_mid.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e06s2_mid.jpg",
+      "status": "added",
+      "lines": 179,
+      "bytes": 43854,
+      "sha256": "6420a906846890e30e2b43e4bf0fcbca023d193111b8c0ad3020b36f769de06e",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e06s2_mid.jpg",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e06s2_mid.jpg"
+    },
+    {
+      "path": "experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json",
+      "status": "added",
+      "lines": 153,
+      "bytes": 1643,
+      "sha256": "2b3f3bf7b9956b5ce2cb7265e85aa3bd20df479976cf4f3740c6a4f47bcf5a42",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json"
+    },
+    {
+      "path": "experiments/EXPERIMENT-13/e13_structure_editing/qa/qa_summary.json",
+      "status": "added",
+      "lines": 33,
+      "bytes": 1611,
+      "sha256": "24d6db148a2ad1f18dfe4f485c25ed421ae286751523c6b5ebf1d37c2bdfb3cd",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/qa/qa_summary.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/experiments/EXPERIMENT-13/e13_structure_editing/qa/qa_summary.json"
+    },
+    {
+      "path": "src/ingest/silent-video.test.ts",
+      "status": "added",
+      "lines": 14,
+      "bytes": 750,
+      "sha256": "8fbb9c323eb0867464b2aa31204b03fe22827efedbf5d546a1d50babad9898ec",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/src/ingest/silent-video.test.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/src/ingest/silent-video.test.ts"
+    },
+    {
+      "path": "src/ingest/silent-video.ts",
+      "status": "added",
+      "lines": 42,
+      "bytes": 2081,
+      "sha256": "dac76749fe3d58042766bcccf14b79a20b816ae3f8cf989f96d72b6384bcb5ec",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/src/ingest/silent-video.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/src/ingest/silent-video.ts"
+    },
+    {
+      "path": "src/ingest/video.ts",
+      "status": "modified",
+      "lines": 497,
+      "bytes": 20695,
+      "sha256": "9bcc2a8e473ecf782ec143b166b65c7ab2e7778ed42a11e555c9f8de4e1a20fd",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/src/ingest/video.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/src/ingest/video.ts"
+    },
+    {
+      "path": "src/schema/document.ts",
+      "status": "modified",
+      "lines": 646,
+      "bytes": 25021,
+      "sha256": "0e1d254dbe6be91607164db3319adfea8962475d6a84148a7bc2de0048efe517",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/src/schema/document.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/src/schema/document.ts"
+    },
+    {
+      "path": "src/schema/structure.test.ts",
+      "status": "added",
+      "lines": 20,
+      "bytes": 1173,
+      "sha256": "f14305f0cb6f6be3fc690aa079dc519816cc56be05b75a735e8628824ef358d5",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/src/schema/structure.test.ts",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/src/schema/structure.test.ts"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 5811,
+      "sha256": "26a39dc48dd0663e8f26dd97b7217b51aa5ce90e3f7252455205bf5ed05c0b82",
+      "blobUrl": "https://github.com/liguanglong11/MAICut/blob/9de105435fa1b11af443f38c519ffe4022ae4177/state/current.json",
+      "rawUrl": "https://raw.githubusercontent.com/liguanglong11/MAICut/9de105435fa1b11af443f38c519ffe4022ae4177/state/current.json"
+    }
+  ],
+  "diff_bytes": 0,
+  "diff_truncated": false,
+  "include_full": false,
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-18/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-18/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-18/L3.json"
+  },
+  "report_sha256": {
+    "L1": "5a8dc76f781707a78c18d2f8584e160c94d6688f191f544a824cd83d6a6b8dd8",
+    "L2": "fe8f3e7bf9634fd2c83741f3f8ff0fbd45cdf261263a5c459be8c72494b4d986",
+    "L3": "b152ab525b88035647f571ba85e3d2159fd3a4e39c5f975a73208befe2f5e424"
+  }
+}

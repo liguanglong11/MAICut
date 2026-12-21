@@ -1,0 +1,537 @@
+diff --git a/experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md b/experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md
+new file mode 100644
+index 0000000..7f67bf5
+--- /dev/null
++++ b/experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md
+@@ -0,0 +1,88 @@
++# EXPERIMENT-13 · Video Structure Intelligence & Editing Foundation
++
++**2026-12-21 · 分支 `experiment-13-video-structure-editing-foundation-20261221`**  
++**状态：SELF_REVIEW_PASS（Harness 内部）**；HARNESS_REPORTED 待本轮 Workbench 发布。未付费、未改 main、未覆盖旧 DNA。
++
++## 0. 先说做了什么（以及没做什么）
++
++本轮新增了 3 个**实际可运行/可测试**的产品候选，而不是继续扩充报告：
++
++1. **`Document.structure` 可选字段**（`src/schema/document.ts`）：`shots[]`（id/startSec/endSec/keyframe/method/confidence）与 `scenes[]`（id/startSec/endSec/shotIds/method/confidence）。3 条 schema 测试通过；旧文档无 structure 仍通过（向后兼容）。
++2. **静音/无口播 Ingest 回退候选** `buildSilentVideoDocument`（`src/ingest/silent-video.ts`）+ 在 `ingestVideo` 中用 **`MAICUT_INGEST_SILENT_FALLBACK=1`** 接入：ASR 返回空时生成一条覆盖全片的 `broll` composite（无字幕），不再抛 NO_SPEECH。单测通过（6s→144 帧）。
++3. **Scene 小实验**：CLIP image embedding 余弦相似度，E04 的 6 个同场景镜头 15 对：0.712–0.976（均 .83）；跨场景（E06 S2 空间、E02 小红书户外）12 对：0.426–0.692（均 .576）。按阈值 0.70，相邻序列 `[E04×6, E06S2, E02XHS]` 的切分索引 [6,7] 与构造真值一致。**样本 8 个 keyframe，无标注场景基准 → 只能 EXPERIMENTAL，不能称 Scene Intelligence 已实现。**
++
++全量 `npx vitest run`：**86 files / 533 passed (2 skipped)**；`npx tsc --noEmit` 无错。
++
++**本轮没有做（如实）：** 新的 Shot 检测路线、真实 Scene 标注基准与场景切分、主体运动 vs 摄影机运动分离、产品内多模态时间轴整合、新的 Editing 闭环、8 类视频全量验证、独立人工盲评。
++
++## 1. Shot Intelligence（E10 基线的位置）
++
++E10 已有完整对比（本轮未重跑，继承证据）：
++- 合成真值基准 12 条（硬切/叠化/黑场/闪白 + 快速运动/静帧陷阱）；dev/test 分离。
++- E09 8 条真实标签外部验证（冻结参数）：**R8 比值路线 F1 .821（±0.7s）/ .809（±0.35s）**；E09 旧基线 .682/.517；scdet .675；E04 25s 广告 .286→.909。
++- 合成 test 上所有路线 ≤.68 → 未达可靠；真实标签仅 8 条且是 authoring records。
++E13 没有新的 Shot 检测器；把这些作为已被验证的现行基线并保留其局限。
++
++## 2. Scene Intelligence（新，极小规模）
++
++`qa/E13_scene_clip_similarity.json`。方法：CLIP ViT-B/32 图像 embedding（每镜中点帧）。
++- 同场景（E04 6 镜 15 对）：mean .83 / min .712 / max .976。
++- 跨场景（6 镜头 × 2 外景帧 12 对）：mean .576 / min .426 / max .692。
++- 序列 `[E04 6镜, E06S2, E02XHS]` 的相邻相似度在 index 6 (0.426) 与 7 (0.491) 低于 0.70 → 与**构造**场景边界一致。
++- **结论：有希望，但只是 8 个 keyframe 的小样本；无人工场景标签与全场景基准。E13 不把“相邻图像相似度”当作已完成的场景切分**。`Document.structure.scenes` 仅 schema 先留着。
++
++## 3. Motion Intelligence
++
++E10 的连续帧运动估计已标定：static 0.05%/s；pan −6.34%/s（理论 −6.25）；zoom 方向对但幅度低估约2.4×。**本轮没有新做“主体运动 vs 摄影机运动”的独立验证**。E10 的块匹配+相似变换只能测全局运动；主体的局部运动需要目标跟踪/光流（未实现）。不得把 E10 标定等同于能区分二者。
++
++## 4. Multimodal Timeline / Document 集成
++
++- E10/E11 已有：镜头与 ASR 句/作者剪辑镜三个数量互不相等（E04 7/7/6；E02 XHS 14/22/8）；E11 已把 `speechSegments` 与 `shots` 分离；E11 的 `preserveFullDuration` 将 25s 文档从 19.433s 补到 25.000s。
++- E13 新增 **`Document.structure`** 供视觉镜头/场景进入 Document（不改 render items；带 time/method/confidence）。**目前只是 schema 候选，没有任何分析结果写入**；`ingest` 也未调用。
++- **多模态统一时间轴（视觉/语音/字幕/音乐/音效互引）仍未在 Document 内实现。**
++
++## 5. Silent / no-speech Ingest
++
++- 之前：`groups.length===0` 时 `ingestVideo` 抛 `NO_SPEECH`。
++- E13：`MAICUT_INGEST_SILENT_FALLBACK=1` 时改走 `buildSilentVideoDocument` → 1 条 `broll` 覆盖全片、无字幕、source.type='video'。
++- 仅单元测试（6s/24fps→144 帧，validateDocument 通过）；**没有做 HTTP 端到端**；**无音轨（无 audio stream）路径未处理**（代码在更早的抽 PCM 处可能失败）。无口播但有音乐/环境声的空 ASR 是这次覆盖的情况。
++
++## 6. Editing Intelligence
++
++E12 已完成 3 个客观缺陷修订（过暗/音频掉线/信箱黑边 3/3 标记清除，无新标记）及 E08 亮度修正。**E13 未新增编辑闭环或新视频修改**；本轮把预算放在 schema + silent fallback + scene 小实验。E12 结果仍是“注入缺陷的客观修复”，不等同专业创作。
++
++## 7. 能力矩阵（E13 状态）
++
++| 能力 | 状态 | 证据/边界 |
++|---|---|---|
++| Document.structure 可选 schema | **IMPLEMENTED_AND_VERIFIED**（单测） | 3 tests；旧文档兼容；未被 ingest 填充 |
++| 静音/无口播 fallback（空 ASR，有音频） | **IMPLEMENTED_NOT_VERIFIED** | 单测通过；仅 env；未端到端；无音轨未覆盖 |
++| Shot 检测 R8（继承 E10） | **IMPLEMENTED_AND_VERIFIED** | 真实标签 F1 .821/.809；合成≤.68 |
++| 场景切分（CLIP embedding） | **EXPERIMENTAL** | 8 keyframe 小样本，无人工标签 |
++| Frame→Shot→Scene 完整自动链 | **NOT_IMPLEMENTED** | 无 Scene 自动写入 |
++| 主体运动 vs 摄影机运动 | **NOT_IMPLEMENTED** | E10 全局运动标定≠区分 |
++| 多模态统一时间轴/OCR/事件 | **NOT_IMPLEMENTED** | 只有 E10/E11 分离数据 |
++| 观测缺陷修复（E12） | **IMPLEMENTED_AND_VERIFIED**（继承） | 3/3 客观缺陷清除标记 |
++| 人类盲评/专业审美/真实受众 | **BLOCKED_BY_HUMAN_DECISION** | 未获得 |
++
++## 8. 最终 11 问
++
++1. **真正理解镜头结构？** 有 R8 镜头边界（F1 .821 真实标签），但仅8条、非人工双标注；尚不完整。
++2. **场景与镜头关系？** 未实现；仅极小 CLIP 相似度实验。
++3. **区分主体 vs 摄影机运动？** 否。
++4. **多模态时间轴可用？** 否（分离数据+设计，未整合入 Document）。
++5. **静音视频正常处理？** 候选：空 ASR 时 env 开关；单测通过、无端到端；无音轨未测。
++6. **视觉镜头进入 Document？** 新增 structure schema 候选，但未由 ingest 写入。
++7. **自动诊断-修改-复核？** 仅 E12 客观缺陷级 3 项，非创作级。
++8. **成熟工具更好？** E10 ffmpeg scdet（.675）有时更保守；R8 在真实标签更好；无一轮彻底替换。
++9. **哪些路线无效/有限？** CLIP 摄影/景别 33% 淘汰；SmolVLM 单帧 0/6；Scene CLIP 只初步；仅阈值小样本。
++10. **与 AI 导演差距？** 场景/运动/连续动作/叙事/审美/真实效果都缺；本轮的 schema 只是管线占位。
++11. **下一步最值得？** 场景基准与 CLIP embedding/视频模型嵌入；主体跟踪/光流；silent fallback 端到端；把 structure 与 analysis 接入 document。
++
++## 9. 文件
++
++- `src/schema/document.ts`（Document.structure）、`src/schema/structure.test.ts`
++- `src/ingest/silent-video.ts`、`src/ingest/silent-video.test.ts`、`src/ingest/video.ts`（env gate）
++- `qa/E13_scene_clip_similarity.json`
++- `evidence/vision_frames/`（e06s2_mid.jpg、e02xhs_mid.jpg）
++- 继承：E10/E11/E12 全部证据
+diff --git a/experiments/EXPERIMENT-13/e13_structure_editing/README.md b/experiments/EXPERIMENT-13/e13_structure_editing/README.md
+new file mode 100644
+index 0000000..b44cac9
+--- /dev/null
++++ b/experiments/EXPERIMENT-13/e13_structure_editing/README.md
+@@ -0,0 +1,15 @@
++# E13 · Video Structure Intelligence & Editing Foundation
++
++**SELF_REVIEW_PASS（Harness 内部）** · `experiment-13-video-structure-editing-foundation-20261221`
++
++- [E13 主报告](E13_REPORT.md)
++- [场景 CLIP 相似度小实验](qa/E13_scene_clip_similarity.json)
++- 代码候选：`src/schema/document.ts` 的 optional `structure`；`src/ingest/silent-video.ts` + `src/ingest/video.ts`（`MAICUT_INGEST_SILENT_FALLBACK=1`）
++- 测试：`src/schema/structure.test.ts`, `src/ingest/silent-video.test.ts` + 全量 533 passed
++
++## 核心结论（诚实）
++
++- Shot：沿用 E10 最佳 R8（真实 F1 .821/.809）；E13 未新造检测器。
++- Scene：仅一个 8-keyframe CLIP embedding 小实验（同场景 0.712–0.976 vs 跨场景 0.426–0.692）→ 阈值可能可分，但样本太小，**不能称场景切分能力**。
++- 产品候选：新增 `Document.structure`（shots/scenes + 时间/方法/置信度）通过 schema 测试；静音/无口播的 `buildSilentVideoDocument` 回退（一条 broll 覆盖全片、无字幕）通过单测，**仅在 env 开关下**，未端到端生产验证。
++- Motion 主体 vs 摄影机、 多模态时间轴产品内落地：**未完成**（沿用 E10/E11 的证据与设计）。
+diff --git a/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e02xhs_mid.jpg b/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e02xhs_mid.jpg
+new file mode 100644
+index 0000000..7644917
+Binary files /dev/null and b/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e02xhs_mid.jpg differ
+diff --git a/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e06s2_mid.jpg b/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e06s2_mid.jpg
+new file mode 100644
+index 0000000..fd489fe
+Binary files /dev/null and b/experiments/EXPERIMENT-13/e13_structure_editing/evidence/vision_frames/e06s2_mid.jpg differ
+diff --git a/experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json b/experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json
+new file mode 100644
+index 0000000..795f252
+--- /dev/null
++++ b/experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json
+@@ -0,0 +1,153 @@
++{
++ "method": "CLIP ViT-B/32 image embeddings cosine similarity (midframe per shot)",
++ "same_scene_e04_pairs": {
++  "n": 15,
++  "mean": 0.83,
++  "min": 0.712,
++  "max": 0.976
++ },
++ "cross_scene_pairs": {
++  "n": 12,
++  "mean": 0.576,
++  "min": 0.426,
++  "max": 0.692
++ },
++ "matrix": [
++  [
++   1.0,
++   0.873,
++   0.776,
++   0.882,
++   0.976,
++   0.746,
++   0.524,
++   0.663
++  ],
++  [
++   0.873,
++   1.0,
++   0.908,
++   0.907,
++   0.856,
++   0.793,
++   0.536,
++   0.676
++  ],
++  [
++   0.776,
++   0.908,
++   1.0,
++   0.853,
++   0.778,
++   0.755,
++   0.531,
++   0.588
++  ],
++  [
++   0.882,
++   0.907,
++   0.853,
++   1.0,
++   0.859,
++   0.781,
++   0.532,
++   0.692
++  ],
++  [
++   0.976,
++   0.856,
++   0.778,
++   0.859,
++   1.0,
++   0.712,
++   0.529,
++   0.625
++  ],
++  [
++   0.746,
++   0.793,
++   0.755,
++   0.781,
++   0.712,
++   1.0,
++   0.426,
++   0.589
++  ],
++  [
++   0.524,
++   0.536,
++   0.531,
++   0.532,
++   0.529,
++   0.426,
++   1.0,
++   0.491
++  ],
++  [
++   0.663,
++   0.676,
++   0.588,
++   0.692,
++   0.625,
++   0.589,
++   0.491,
++   1.0
++  ]
++ ],
++ "files": [
++  "shot1.jpg",
++  "shot2.jpg",
++  "shot3.jpg",
++  "shot4.jpg",
++  "shot5.jpg",
++  "shot6.jpg",
++  "e06s2_mid.jpg",
++  "e02xhs_mid.jpg"
++ ],
++ "verdict": "On this tiny 8-keyframe sample threshold 0.70 separates; but only one multi-shot same-scene group (E04) and two cross-scene keyframes, no labeled scene segmentation benchmark => EXPERIMENTAL only.",
++ "adjacent": [
++  [
++   0,
++   1,
++   0.873
++  ],
++  [
++   1,
++   2,
++   0.908
++  ],
++  [
++   2,
++   3,
++   0.853
++  ],
++  [
++   3,
++   4,
++   0.859
++  ],
++  [
++   4,
++   5,
++   0.712
++  ],
++  [
++   5,
++   6,
++   0.426
++  ],
++  [
++   6,
++   7,
++   0.491
++  ]
++ ],
++ "split_threshold_0.7": [
++  6,
++  7
++ ],
++ "ground_truth_scene_boundaries_index": [
++  6,
++  7
++ ]
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-13/e13_structure_editing/qa/qa_summary.json b/experiments/EXPERIMENT-13/e13_structure_editing/qa/qa_summary.json
+new file mode 100644
+index 0000000..4ab8df6
+--- /dev/null
++++ b/experiments/EXPERIMENT-13/e13_structure_editing/qa/qa_summary.json
+@@ -0,0 +1,33 @@
++{
++  "experiment": "EXPERIMENT-13 Video Structure Intelligence & Editing Foundation",
++  "status": "SELF_REVIEW_PASS (Harness internal); no independent human validation",
++  "branch": "experiment-13-video-structure-editing-foundation-20261221",
++  "date": "2026-12-21",
++  "added": [
++    "Document.structure optional schema (shots/scenes time anchors/method/confidence) with 3 tests",
++    "buildSilentVideoDocument fallback + env gate; 1 test",
++    "CLIP embedding same vs cross scene similarity tiny experiment",
++    "full suite 533 passed / 2 skipped; tsc clean"
++  ],
++  "results": {
++    "shot": "inherits E10 R8 real-label F1 .821/.809; no new detector this round",
++    "scene": "same-scene CLIP cosine .712-.976 vs cross .426-.692 on 8 keyframes; adjacent split at 0.70 matches ground truth indices [6,7] in this tiny sample only",
++    "document_structure": "optional schema added; validate ok",
++    "silent_fallback": "unit-tested; NOT end-to-end tested; only env flag"
++  },
++  "not_done": [
++    "new Shot detection routes",
++    "real Scene segmentation benchmark",
++    "subject motion vs camera motion separation",
++    "multimodal timeline product integration",
++    "new editing loop beyond E12",
++    "all-8-type coverage",
++    "human blind evaluation"
++  ],
++  "limits": [
++    "CLIP scene similarity sample is tiny (6 same-scene + 2 cross-scene keyframes) and not a labeled segmentation test",
++    "silent fallback only for groups.length===0 (no-speech but audio) — no-audio-stream path untested",
++    "structure schema is candidate, not populated by production ingest",
++    "no human/industry validation"
++  ]
++}
+\ No newline at end of file
+diff --git a/src/ingest/silent-video.test.ts b/src/ingest/silent-video.test.ts
+new file mode 100644
+index 0000000..3d96953
+--- /dev/null
++++ b/src/ingest/silent-video.test.ts
+@@ -0,0 +1,14 @@
++import { describe, expect, it } from 'vitest';
++import { buildSilentVideoDocument } from './silent-video.js';
++import { validateDocument } from '../schema/document.js';
++
++describe('E13 silent video document candidate', () => {
++  it('creates a valid full-duration single broll shot with no captions', () => {
++    const d = buildSilentVideoDocument({ assetId: 'a1', assetSrc: 'x.mp4', assetHash: 'h'.repeat(8), durationSec: 6, width: 1920, height: 1080, fps: 24 });
++    expect(() => validateDocument(d)).not.toThrow();
++    expect(d.items).toHaveLength(1);
++    expect((d.items[0] as any).kind).toBe('broll');
++    expect((d.items[0] as any).durationInFrames).toBe(144);
++    expect(d.items.filter((i: any) => i.type === 'caption').length).toBe(0);
++  });
++});
+diff --git a/src/ingest/silent-video.ts b/src/ingest/silent-video.ts
+new file mode 100644
+index 0000000..86db301
+--- /dev/null
++++ b/src/ingest/silent-video.ts
+@@ -0,0 +1,42 @@
++/**
++ * E13 candidate: silent-video ingest fallback.
++ * When ASR finds no speech (music / ambient / silent video), do not fail ingestion.
++ * Create a valid Document containing the whole source as one b-roll composite (no captions).
++ * Gated by MAICUT_INGEST_SILENT_FALLBACK=1 in ingestVideo.
++ */
++import type { DocumentT } from '../schema/document.js';
++
++export type SilentDocOpts = {
++  assetId: string; assetSrc: string; assetHash: string;
++  durationSec: number; width: number; height: number; fps?: number;
++  aspect?: string; title?: string; sizeBytes?: number; mime?: string;
++};
++
++export function buildSilentVideoDocument(o: SilentDocOpts): DocumentT {
++  const fps = o.fps ?? 30;
++  const frames = Math.max(1, Math.round(o.durationSec * fps));
++  const aspect = o.aspect ?? (o.height > o.width ? '9:16' : '16:9');
++  const width = aspect === '9:16' ? 1080 : o.width;
++  const height = aspect === '9:16' ? 1920 : o.height;
++  const createdAt = new Date().toISOString();
++  const vidAsset: any = {
++    id: o.assetId, hash: o.assetHash, type: 'video', durationSec: o.durationSec,
++    width: o.width, height: o.height, fps, url: o.assetSrc, hasAudio: false,
++    ...(o.mime ? { mime: o.mime } : {}), ...(o.sizeBytes != null ? { sizeBytes: o.sizeBytes } : {}),
++    provenance: { source: 'upload', aiGenerated: false },
++  };
++  return {
++    version: '1.0',
++    ...(o.title ? { meta: { title: o.title.slice(0, 80), createdAt } } : { meta: { createdAt } }),
++    source: { type: 'video', refId: o.assetId, assetId: o.assetId, durationSec: o.durationSec },
++    project: { aspect, width, height, fps, background: '#000000', colorSpace: 'bt709' },
++    tracks: [{ id: 't_video', type: 'video', z: 10, hidden: false, muted: false }],
++    assets: { [o.assetId]: vidAsset },
++    items: [{
++      id: 'silent_v1', type: 'composite', track: 't_video', from: 0, durationInFrames: frames,
++      kind: 'broll',
++      params: { src: o.assetSrc, sourceAssetId: o.assetId, sourceInSec: 0, fit: 'cover', dim: 0, startFromSec: 0 },
++      reason: '静音/无口播全片（E13 回退）',
++    }] as any,
++  } as any;
++}
+diff --git a/src/ingest/video.ts b/src/ingest/video.ts
+index dd61254..eb65b24 100644
+--- a/src/ingest/video.ts
++++ b/src/ingest/video.ts
+@@ -17,6 +17,7 @@ import { splitSentences, relativeWords } from './sentences.js';
+ import type { Sentence, Word } from './types.js';
+ import { validateDocument, type DocumentT } from '../schema/document.js';
+ import { preserveFullDuration } from './timeline-preserve.js';
++import { buildSilentVideoDocument } from './silent-video.js';
+ import { createDoc, renameDoc, type Entry } from '../server/store.js';
+ import { enhanceAudioFile, enhanceVideo } from '../media/enhance.js';
+ 
+@@ -424,6 +425,22 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
+     }
+     const asrMs = Date.now() - asrMs0;
+     if (!groups.length) {
++      if (process.env.MAICUT_INGEST_SILENT_FALLBACK === '1') {
++        const silent = buildSilentVideoDocument({
++          assetId, assetSrc, assetHash: upload.hash,
++          durationSec: probe.durationSec, width: probe.width, height: probe.height,
++          fps: probe.fps, aspect: input.aspect, title: input.title ?? input.filename,
++          sizeBytes: original.sizeBytes, mime,
++        });
++        validateDocument(silent);
++        const silentEntry = createDoc(silent);
++        if (input.title) renameDoc(silentEntry.id, input.title);
++        return {
++          entry: silentEntry, sentences: 0, probe,
++          stats: { asrMs, totalMs: Date.now() - t0, chars: 0 },
++          warnings: ['NO_SPEECH_SILENT_FALLBACK'], enhancements,
++        };
++      }
+       throw err('没有识别到语音（视频可能没人说话或音量过低）', 'NO_SPEECH', 422, { original: { assetId: srcAssetId, src: original.src } });
+     }
+ 
+diff --git a/src/schema/document.ts b/src/schema/document.ts
+index b7b522d..f36ba5a 100644
+--- a/src/schema/document.ts
++++ b/src/schema/document.ts
+@@ -517,6 +517,35 @@ export const Document = z
+     tracks: z.array(Track).min(1),
+     items: z.array(Item).min(1),
+     assets: z.record(Asset),
++    /** E13 candidate: structural analysis separate from render items (shots/scenes with time anchors & method). */
++    structure: z
++      .object({
++        shots: z
++          .array(
++            z.object({
++              id: z.string(),
++              startSec: z.number().nonnegative(),
++              endSec: z.number().nonnegative(),
++              keyframe: z.string().optional(),
++              method: z.string().optional(),
++              confidence: z.number().min(0).max(1).optional(),
++            }),
++          )
++          .optional(),
++        scenes: z
++          .array(
++            z.object({
++              id: z.string(),
++              startSec: z.number().nonnegative(),
++              endSec: z.number().nonnegative(),
++              shotIds: z.array(z.string()).optional(),
++              method: z.string().optional(),
++              confidence: z.number().min(0).max(1).optional(),
++            }),
++          )
++          .optional(),
++      })
++      .optional(),
+   })
+   .superRefine((doc, ctx) => {
+     const trackIds = new Set(doc.tracks.map((t) => t.id));
+diff --git a/src/schema/structure.test.ts b/src/schema/structure.test.ts
+new file mode 100644
+index 0000000..a866c24
+--- /dev/null
++++ b/src/schema/structure.test.ts
+@@ -0,0 +1,20 @@
++import { describe, expect, it } from 'vitest';
++import { validateDocument } from './document.js';
++
++const doc = (structure?: any) => ({
++  version: '1.0', source: { type: 'script' }, project: { aspect: '9:16', width: 1080, height: 1920, fps: 30 },
++  tracks: [{ id: 't_video', type: 'video', z: 10 }], assets: {},
++  items: [{ id: 'i1', type: 'composite', track: 't_video', from: 0, durationInFrames: 30, kind: 'bigword', params: { lines: [{ text: 'A' }] } }],
++  ...(structure ? { structure } : {}),
++});
++describe('E13 Document.structure candidate', () => {
++  it('accepts shots/scenes with time anchors and methods', () => {
++    expect(() => validateDocument(doc({ shots: [{ id: 's1', startSec: 0, endSec: 1, method: 'r8', confidence: 0.8 }], scenes: [{ id: 'sc1', startSec: 0, endSec: 1, shotIds: ['s1'], method: 'clip-embedding' }] }))).not.toThrow();
++  });
++  it('rejects confidence outside 0..1', () => {
++    expect(() => validateDocument(doc({ shots: [{ id: 's1', startSec: 0, endSec: 1, confidence: 2 }] }))).toThrow();
++  });
++  it('documents without structure still validate (backward compatible)', () => {
++    expect(() => validateDocument(doc())).not.toThrow();
++  });
++});
+diff --git a/state/current.json b/state/current.json
+index 78f7a34..3670035 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 34,
+-  "as_of": "2026-12-21T20:00:00+08:00",
+-  "updated_at": "2026-12-21T11:51:11.125Z",
++  "revision": 35,
++  "as_of": "2026-12-21T21:10:00+08:00",
++  "updated_at": "2026-12-21T13:02:39.081Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-12 Video Understanding & Director Intelligence, branch experiment-12-video-understanding-director-intelligence-20261221 (from E11 head 861c4d7). Ran CLIP zero-shot cinematography prototype on 15 real shots (E04 25s 6 + E04 15s 5 + E06 S1 4) for shot size / shot purpose / lighting / composition: shot-size accuracy 33.3%, shot-purpose accuracy 33.3% against authoring-record labels; CLIP tends to answer 'medium shot'/'cool light' everywhere, light/composition no reference. Verdict: CLIP not a viable cinematography classifier; only weak prior with abstention. Produced E12_example_analysis.json for E04 25s: 6 shots with CLIP label candidates, p values, needs_review(p<0.5), author reference, scene layer single dark-studio candidate (not segmented), narrative layer reference only, unknowns explicit; no frame tracking/action. Produced E12_PRO_WORKFLOW.md professional workflow→Agent task mapping. Revision experiments (real edits on E10 calibration defects derived from E06 S1): too_dark -> eq brightness/contrast fix clears ['too_dark']; audio_dropout -> restore original audio clears; letterbox_bars -> crop+scale clears; no new flags; plus prior E08 C->C2 brightness 57.275→65.852(+15.0%). Inherits E11 ingest fix (583→750) and speechSegments separation; no-speech path still NO_SPEECH; visual shots not written to Document; no human blind/expert/audience data. SELF_REVIEW_PASS internal; HARNESS_REPORTED pending round17 publish. No main change, no paid models (CLIP/SmolVLM etc local).",
++  "technical_state": "EXPERIMENT-13 Video Structure Intelligence & Editing Foundation, branch experiment-13-video-structure-editing-foundation-20261221 (from E12 head fd8c065). Added: (1) optional Document.structure schema in src/schema/document.ts (shots/shots scenes with id/startSec/endSec/keyframe/method/confidence) with 3 tests; no render item changes. (2) src/ingest/silent-video.ts buildSilentVideoDocument: full-duration single broll composite with no captions; ingestVideo uses it only when MAICUT_INGEST_SILENT_FALLBACK=1 and ASR returns empty; 1 unit test; no HTTP e2e; no-audio-stream path untested. (3) CLIP embedding scene similarity tiny test: E04 six same-scene shots 15 pairs mean .83 (0.712-0.976), cross-scene (E06 S2, E02 XHS) 12 pairs mean .576 (0.426-0.692); adjacent sequence [E04x6,E06S2,E02XHS] threshold .70 splits at [6,7] matching constructed scene truth. Sample 8 keyframes, no labeled scene benchmark => EXPERIMENTAL only. Inherited E10 Shot R8 F1 .821/.809 and E11/E12 results unchanged. Full suite now 86 files / 533 passed 2 skipped; tsc clean. No new shot detection route, no real scene segmentation benchmark, no subject-vs-camera motion separation, no multimodal timeline in Document, no new editing loop, no 8-type coverage, no human blind evaluation. SELF_REVIEW_PASS internal; HARNESS_REPORTED pending round18.",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,14 +78,14 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "E12 next: replace CLIP cinematography classifier (try larger VLM / dedicated shot-size VQA / grounding); do not write model labels to Document as facts; need human double labels and blind evaluation; build real Director-Critic for creative (not just objective) defects; implement scene segmentation and narrative layer; fix no-speech path and integrate visual shots; expand 15-shot test across more videos. Current result is negative on cinematography and positive only for objective-defect revision (3/3) plus inherited E11 fixes.",
++  "next_action": "E13 next: build labeled scene segmentation benchmark (multiple scenes, same-scene multi-shot), test CLIP/embedding with audio; implement subject tracking/optical flow for subject-vs-camera; wire structure into ingest/analysis with time anchoring and method; end-to-end silent fallback incl. no-audio stream; merge E11 tail fix? not without review; integrate new channels via plugin registry. Need independent human labels. Do not claim scene segmentation from 8-frame similarity; keep old negative results.",
+   "last_change": {
+-    "at": "2026-12-21T11:51:11.125Z",
++    "at": "2026-12-21T13:02:39.081Z",
+     "by": "agent",
+-    "source": "E12: CLIP cinematography zero-shot test on 15 shots, layered analysis example, three objective-defect revision experiments, professional workflow",
++    "source": "E13: optional Document.structure schema, silent-video fallback, CLIP embedding scene similarity experiment, full test suite 533 passed",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-12/e12_director_intelligence/E12_REPORT.md",
+-      "experiments/EXPERIMENT-12/e12_director_intelligence/qa/qa_summary.json"
++      "experiments/EXPERIMENT-13/e13_structure_editing/E13_REPORT.md",
++      "experiments/EXPERIMENT-13/e13_structure_editing/qa/E13_scene_clip_similarity.json"
+     ]
+   },
+   "next_node": "G1-M2"
