@@ -1,0 +1,657 @@
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md
+new file mode 100644
+index 0000000..eeb1f68
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md
+@@ -0,0 +1,79 @@
++# EXPERIMENT-08 · Content Intelligence Validation
++
++**2026-12-21 · 分支 `experiment-08-content-intelligence-validation-20261221`**  
++**最终自审状态：SELF_REVIEW_PASS（Harness内部交付/证据/局限自审）**；非独立验证；无付费、未改main、未覆盖旧DNA。继承E05/E06/E07与MAICut-20261221-11审计；E07无盲评、旧111 DNA不是ground truth、ingest曾截尾、ASR句≠镜头、E05 2.5D拉伸的结论均保留。
++
++## 0. 一句话
++
++本轮把“视频理解”从ASR-only推进了一个**可测量的本地基线**（帧差cut检测在E02抖音上8/8内切点命中、0假阳性，关键帧/颜色/响度可复现）；做了B1 SUP两平台/B2空间的**既有素材再编辑迁移**；并对E07 C做了“过暗”诊断和真实修订（平均亮度57.275→65.852，+15.0%）。**仍没有盲评、专业评审、真实受众或业务效果数据，不能声称方法论/DNA被因果验证，也不能声称已完成三类独立新创作。**
++
++## 1. 新视频理解基线（真实运行）
++
++实现：`production/e8_video_understand.py`；输入E02抖音33.8s，已知9镜边界（[0,2.6667,7.5,11,15.4,19.7333,23.7667,26.6333,30.9333,33.8]）。
++
++- 探针：duration **33.8s**、1080×1920、30fps。
++- cut检测原型：6fps、64×64灰度帧，mean abs frame diff，阈值.075，±2帧局部峰、0.8s NMS。
++- 检出8个内切点：2.333、7.5、10.833、15.333、19.667、23.667、26.5、30.833s；对真实8个内边界在±0.7s内**8/8命中，0假阳性，recall=1.0，precision=1.0**（这是这个样本/容差上的结果，不等于通用精度）。
++- 输出9个代表关键帧（按检测段中点）到 `evidence/keyframes/`；客观色彩：mean brightness .194、mean saturation .089；音频：integratedLUFS −15.3、peak −0.9dBFS。
++- **局限**：阈值是在同一条E02上调的→有过拟合风险；仅一个视频/一个画幅；6fps会漏短镜；宽容差±0.7s较宽；没有OCR/镜头运动/主体/景别/VLM语义；不代表完成video understanding。
++- **对旧能力**：旧DNA的scenes/cuts有91文件，但无统一时间锚/置信度；新基线提供time/measurement可审计，但仍需跨样本盲评。旧111 DNA不可当ground truth。
++
++## 2. 跨行业迁移（B1/B2）—可播得实际视频，但来源要分清
++
++### B1 产品广告→雨林SUP体验
++
++- **E02原有视频是公开视频/Pexels式的“示意素材”**（视频 metadata 自述 illustrative Pexels footage, not Wanning on-site）；不是真实商户现场拍摄，也不是真实客户业务记录。**因此B1只能做“概念演示/既有素材迁移”，不能是真实营销效果验证。**
++- 新文件（本轮真实再剪，source为E02既有真实成片，未生成新画面）：
++  - [E08_B1_SUP_Douyin_transfer_12s.mp4](deliverables/E08_B1_SUP_Douyin_transfer_12s.mp4)：E02抖音0–12s + 新hook叠字“雨林 SUP · 先看体验，再看滤镜。”，1080×1920/30fps/12s。
++  - [E08_B1_SUP_XHS_transfer_15s.mp4](deliverables/E08_B1_SUP_XHS_transfer_15s.mp4)：E02小红书0–15s + 新hook“第一次去雨林桨板，先问清 6 件事。”，1080×1440/30fps/15s。
++- 迁移的“方法”而非文案：SUP重体验=先给体验/安全/教学承诺；抖音强hook/快节奏/行动，小红书问题式清单/收藏。**未做真实咨询→预约转化测试，无业务数据。**
++- 真实素材缺口：缺少实拍商户/教练/游客授权素材；当前是公开示意 + 旧E02成片，不冒充实拍。
++
++### B2 产品广告→商业空间宣传
++
++- [E08_B2_Space_transfer_3p5s.mp4](deliverables/E08_B2_Space_transfer_3p5s.mp4)：以E06 S2 PRO（E05 AI生成环境 + 2.5D/3D素材）3.5s为底，加入“把灯放对地方，空间才开始说话。”的编辑句。
++- **性质：AI生成环境的再编辑概念片**，不是真实商业空间实拍；旧E05 2.5D深度拉伸限制仍在（E06已减参数但没有消除）。不可称已证明可用于真实客户空间营销。
++
++## 3. Critic诊断→修改→再检查（实际闭环）
++
++- 发现：E07 C（大字冲击/暗夜复古）mean brightness **57.275/255**，比E07 A 72.269、B 102.434更暗。诊断：为了暗夜风格压太黑，产品表面/细节可读性下降；这是不依赖主观的亮度证据。
++- 修改：`production/e8_transfer_and_revision.py` 对E07 C施加 `eq=brightness=0.055:contrast=1.04:saturation=1.15`，保留cut/文本/audio，输出 [E08_C2_revised_brighter_6s.mp4](deliverables/E08_C2_revised_brighter_6s.mp4)。
++- 再检验：mean brightness **65.852**（+8.577，约+15.0%）；仍低于A/B；6.000s/144f/1080p/24fps/AAC and decode0。**这只证明指定诊断被客观修正，不证明审美或商业效果提升；无盲评/外部/人评。**
++- 自动质检：新4个视频全部 ffprobe规格正确、ffmpeg full decode=0；未做VMAF/SSIM等质量基准。
++- 当前是没有外部模型的；尝试外部评价/盲评=**NOT OBTAINED**（无可用无付费凭证/人评）；不得用Harness自评替代。
++
++## 4. A/B/C与Video DNA增益
++
++- E07同条件A/B/C 6s（同LUMA/同素材/同24fps/同ambient）：A通用4镜、B历史七拍7镜、C B+真实旧DNA大字冲击/仪式开箱/CTA暗夜。E08没有新做另一组ABC，只做了C→C2修订。
++- E07 Harness自评：B/C开头/末镜CTA更明确，C更像短视频但更暗，A视觉最稳；**无盲评/受众/商业数据，不能证明方法论/DNA带来因果增益。** E08亮度修订是唯一客观改善证据（仅亮度指标）。
++- DNA的**新增价值只能提出机制假设**：Qingshu DNA提供“大字冲击/仪式道具开箱/CTA/暗夜复古”等可迁移moves，B没有；但本轮未做C vs B blind或complete outcome test，**不能判定DNA带来超过方法论的增益**。
++- 新规律：只作为**未验证假设**记录，例如“跨品类迁移要先保留‘仪式化开箱’的动作证据，不以暖色/产品参数照搬”；无任何表现数据，不能写为已验证方法论。
++
++## 5. 历史方法论匹配和缺口
++
++- 既有7位21公式/K1–K7/10规则可用于B的结构：A1式“钩子→兑现→证据→爽点→呼吸→代入→动作”。旧模板9/69镜/19素材/84+207等恢复结果见E07报告及E07审计。
++- 旧方法论未解释：参考E02抖音/XHS的具体“强剪辑+口播信息密度”和真实平台算法效应；本轮只有人工语义匹配，没建自动matching/评估。
++- `fitTotal`不能照搬：真实TTS/ASR时长和镜头边界优先；本轮没有用fitTotal覆盖语音时长。
++- 当前ingest的旧问题（尾截/句数=shots）E08未改main；应作为P0。视频cut指标新原型≠替代ingest的timeline construction。
++
++## 6. 结论/优先级（回答最终问题）
++
++1. 当前拆片助手距旧版：旧版有完整DNA字段与六函数，当前本地仍基本没有这些；新基线只恢复cut/keyframe/color/loudness局部客观指标，**差距仍大**。
++2. 现在是否真理解视频：**仅局部客观测量**（cut/时长/色彩/响度/关键帧），无OCR/镜头/主体/语义/风格/hook inference−仍不是理解。
++3. 历史爆款方法论是否提升质量：**未证明**。E07 Harness自评只说明B/C更有钩子/CTA结构；无盲评/受众。
++4. VideoDNA是否有方法论外增益：**未证明**，只提出机制假设；C与B差异无因果检验。
++5. 产品广告→雨林SUP：**概念上可迁移**，已有2个真实成片节选（公开示意素材，非真实现场）验证可剪辑产出；不能当商业效果。
++6. →商业空间：**概念演示可**（E06 AI env）；缺真实商业空间素材；旧2.5D限制仍在。
++7. 发现新规律：只能产生**假设池**，未验证；无PerformanceEvidence。
++8. 自主闭环：**部分**：新本地检测+Critic修订执行；没有自动理解→新脚本→生产→盲评的全自动闭环。
++9. 最大瓶颈：真实视觉语义/镜头语言/风格分析；缺乏独立评价、真实业务素材、真实表现数据和可信数据标注；当前ingest时间轴与shot命名问题仍待修。
++10. 下一阶段最值得：先补**可验证多模态观察层**（shot cut、关键帧、OCR/ASR对齐、色彩、BPM/beats、镜头运动/景别/VLM描述+置信度）和**外部盲评/真实数据**；旧DNA只读typed适配；Director-Critic；不要先堆模板或买大模型。
++
++## 7. 证据与限制
++
++- `qa/E08_video_understanding.json`（cut命中/关键帧/色彩/响度）
++- `qa/E08_critic_revision.json`（C→C2亮度客观值）
++- `qa/qa_summary.json`
++- 真实素材性质：E02=公开/示意；E05/E06=AI生成环境；故B1/B2不是真实客户/现场。
++- 未验证：仅一个视频阈值调参→泛化；无盲评/专业/真实受众/业务数据；无外部模型；未测更大模型或新视频模型；旧analyze未重跑；E07 ABC是前轮。
++- 本轮真实新文件：3个迁移再剪、1个C2修订；无新拍摄/无付费。
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/README.md b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/README.md
+new file mode 100644
+index 0000000..1b6dd05
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/README.md
+@@ -0,0 +1,22 @@
++# EXPERIMENT-08 · Content Intelligence Validation
++
++**状态 SELF_REVIEW_PASS（Harness内部）** · 分支 `experiment-08-content-intelligence-validation-20261221`
++
++- [E08 主报告与最终问题](E08_REPORT.md)
++- 新本地视频理解实测：[qa/E08_video_understanding.json](qa/E08_video_understanding.json)
++- Critic修订：[qa/E08_critic_revision.json](qa/E08_critic_revision.json)
++
++## 实际新文件
++
++- B1 SUP抖音迁移12s：`deliverables/E08_B1_SUP_Douyin_transfer_12s.mp4`
++- B1 SUP小红书迁移15s：`deliverables/E08_B1_SUP_XHS_transfer_15s.mp4`
++- B2 商业空间迁移3.5s：`deliverables/E08_B2_Space_transfer_3p5s.mp4`
++- C2 亮度修订6s：`deliverables/E08_C2_revised_brighter_6s.mp4`
++
++## 关键读出
++
++- 64×64帧差cut检测在E02抖音上内切点**8/8、0假阳性**（±0.7s容差；同一样本调参，有过拟合风险）。
++- 真实时长33.8s、亮度.194、saturation.089、−15.3LUFS；关键帧已抽。
++- E07 C平均亮度57.275→E08 C2 65.852（+15.0%），规格/解码不变。
++- **B1/B2是既有示意/AI生成素材的再编辑，不是新拍摄真实业务记录。**
++- 仍无盲评/专业/受众/业务数据，不能声称方法论或DNA已验证；E07 ABC为前轮成果，E08只做C修订。
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_Douyin_transfer_12s.mp4 b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_Douyin_transfer_12s.mp4
+new file mode 100644
+index 0000000..bea8b54
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_Douyin_transfer_12s.mp4 differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_XHS_transfer_15s.mp4 b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_XHS_transfer_15s.mp4
+new file mode 100644
+index 0000000..87bce9c
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_XHS_transfer_15s.mp4 differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B2_Space_transfer_3p5s.mp4 b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B2_Space_transfer_3p5s.mp4
+new file mode 100644
+index 0000000..1dbcb24
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B2_Space_transfer_3p5s.mp4 differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4 b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4
+new file mode 100644
+index 0000000..a37da9f
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4 differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_01_1.17s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_01_1.17s.jpg
+new file mode 100644
+index 0000000..00ff301
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_01_1.17s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_02_4.92s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_02_4.92s.jpg
+new file mode 100644
+index 0000000..91817a1
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_02_4.92s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_03_9.17s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_03_9.17s.jpg
+new file mode 100644
+index 0000000..c077937
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_03_9.17s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_04_13.08s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_04_13.08s.jpg
+new file mode 100644
+index 0000000..1c82892
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_04_13.08s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_05_17.50s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_05_17.50s.jpg
+new file mode 100644
+index 0000000..6dca9d5
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_05_17.50s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_06_21.67s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_06_21.67s.jpg
+new file mode 100644
+index 0000000..33956eb
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_06_21.67s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_07_25.08s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_07_25.08s.jpg
+new file mode 100644
+index 0000000..d255d0b
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_07_25.08s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_08_28.67s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_08_28.67s.jpg
+new file mode 100644
+index 0000000..72c2e1e
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_08_28.67s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_09_32.32s.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_09_32.32s.jpg
+new file mode 100644
+index 0000000..73cf4ff
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_09_32.32s.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_transfer_and_revision.py b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_transfer_and_revision.py
+new file mode 100644
+index 0000000..56b14b0
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_transfer_and_revision.py
+@@ -0,0 +1,27 @@
++from pathlib import Path
++import subprocess, shutil, os, json
++import numpy as np
++from PIL import Image
++R=Path(__file__).resolve().parent.parent; D=R/'deliverables'; D.mkdir(exist_ok=True); E=R/'evidence'; E.mkdir(exist_ok=True)
++FF='/Users/wang/.local/bin/ffmpeg'; FP='/Users/wang/.local/bin/ffprobe'
++E7=Path('/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables')
++E2=Path('/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES')
++E6=Path('/Users/wang/projects/maicut/experiments/EXPERIMENT-06/e6_professional_creative/deliverables')
++font='/tmp/e8font.ttc'; shutil.copyfile('/System/Library/Fonts/STHeiti Medium.ttc',font)
++def ff(a): subprocess.run([FF,'-y','-v','error']+a,check=True)
++def title(path,text): Path(path).write_text(text)
++# C revision: raise luminance/saturation, keep structure/audio
++ff(['-i',str(E7/'E07_C_methodology_plus_dna_6s.mp4'),'-vf','eq=brightness=0.055:contrast=1.04:saturation=1.15,fade=t=in:st=0:d=0.2,fade=t=out:st=5.6:d=0.4','-af','volume=12dB,afade=t=in:st=0:d=0.4,afade=t=out:st=5.4:d=0.6','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',str(D/'E08_C2_revised_brighter_6s.mp4')])
++# B1 Douyin transfer: E02 Douyin first 12s + new top-left hook overlay
++title('/tmp/e8_title_1.txt','雨林 SUP · 先看体验，再看滤镜。'); title('/tmp/e8_title_2.txt','第一次去雨林桨板，先问清 6 件事。')
++ff(['-i',str(E2/'MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4'),'-t','12','-vf',f"drawtext=fontfile={font}:textfile=/tmp/e8_title_1.txt:fontsize=46:fontcolor=white:borderw=2:bordercolor=black:box=1:boxcolor=black@0.32:boxborderw=10:x=40:y=75",'-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(D/'E08_B1_SUP_Douyin_transfer_12s.mp4')])
++ff(['-i',str(E2/'MAICUT_EXPERIMENT-02_XIAOHONGSHU_1080x1440_61.8s.mp4'),'-t','15','-vf',f"drawtext=fontfile={font}:textfile=/tmp/e8_title_2.txt:fontsize=42:fontcolor=white:borderw=2:bordercolor=black:box=1:boxcolor=black@0.32:boxborderw=10:x=40:y=75",'-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(D/'E08_B1_SUP_XHS_transfer_15s.mp4')])
++# B2 space transfer: E06 S2 PRO (E05 space material) with new editorial line
++title('/tmp/e8_title_3.txt','把灯放对地方，空间才开始说话。')
++ff(['-i',str(E6/'E06_S2_PRO_SpaceUnhurried_3p5s.mp4'),'-vf',f"drawtext=fontfile={font}:textfile=/tmp/e8_title_3.txt:fontsize=34:fontcolor=white:borderw=2:bordercolor=black:box=1:boxcolor=black@0.32:boxborderw=10:x=60:y=930:enable='between(t,0,3.1)'",'-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(D/'E08_B2_Space_transfer_3p5s.mp4')])
++# brightness objective for E07 C vs C2
++def mean_bright(p):
++ b=subprocess.check_output([FF,'-v','error','-i',p,'-vf','fps=2,scale=32:32,format=rgb24','-f','rawvideo','-']); a=np.frombuffer(b,dtype=np.uint8).reshape(-1,32,32,3).mean(axis=(1,2,3)); return round(float(a.mean()),3)
++res={}
++for nm,p in [('E07_C',E7/'E07_C_methodology_plus_dna_6s.mp4'),('E08_C2',D/'E08_C2_revised_brighter_6s.mp4'),('E07_A',E7/'E07_A_general_method_6s.mp4'),('E07_B',E7/'E07_B_viral_methodology_6s.mp4')]: res[nm]={'mean_brightness_0_255':mean_bright(p),'file':str(p)}
++(R/'qa'/'E08_critic_revision.json').write_text(json.dumps(res,ensure_ascii=False,indent=2)); print(json.dumps(res,indent=2))
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_video_understand.py b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_video_understand.py
+new file mode 100644
+index 0000000..de70f86
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_video_understand.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++import subprocess, numpy as np, json, re, os
++from pathlib import Path
++from PIL import Image
++R=Path(__file__).resolve().parent.parent; E=R/'evidence'; E.mkdir(exist_ok=True); FF='/Users/wang/.local/bin/ffmpeg'; FP='/Users/wang/.local/bin/ffprobe'
++V=[('e02_douyin','/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4',[2.6667,7.5,11.0,15.4,19.7333,23.7667,26.6333,30.9333])]
++def probe(p):
++ j=json.loads(subprocess.check_output([FP,'-v','error','-show_streams','-show_format','-of','json',p],text=True)); v=[s for s in j['streams'] if s['codec_type']=='video'][0]; return {'duration_s':float(j['format']['duration']),'w':v['width'],'h':v['height'],'fps':v['r_frame_rate']}
++def loud(p):
++ s=subprocess.run([FF,'-hide_banner','-nostats','-i',p,'-filter_complex','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
++ m=re.findall(r'I:\s+(-?[0-9.]+) LUFS',s); pk=re.findall(r'Peak:\s+(-?[0-9.]+) dBFS',s)
++ return {'integrated_lufs':float(m[-1]) if m else None,'peak_dbfs':float(pk[-1]) if pk else None}
++out={}
++for name,p,truth in V:
++ pr=probe(p); b=subprocess.check_output([FF,'-v','error','-i',p,'-vf','fps=6,scale=64:64,format=gray','-f','rawvideo','-']); a=np.frombuffer(b,dtype=np.uint8).reshape(-1,64*64).astype(np.float32); d=np.abs((a[1:]-a[:-1])/255).mean(1)/1.0
++ times=(np.arange(len(d))+1)/6.0
++ # local maxima in +/- 0.4 sec (2 frames); min separation .8s
++ cand=[]
++ for i in range(len(d)):
++  if d[i] < .075: continue
++  lo=max(0,i-2); hi=min(len(d),i+3)
++  if d[i]>=d[lo:hi].max() and (not cand or times[i]-cand[-1][0]>.8): cand.append((float(times[i]),float(d[i])))
++ hits=[]; missed=[]
++ for t in truth:
++  m=[c for c in cand if abs(c[0]-t)<=.7]; (hits if m else missed).append(t)
++ false=[c for c in cand if all(abs(c[0]-t)>.7 for t in truth)]
++ # representative keyframes at detected segment midpoints, with first 0/end
++ segs=[0]+[c[0] for c in cand]+[pr['duration_s']]; kf=[]
++ kd=R/'evidence/keyframes'; kd.mkdir(exist_ok=True)
++ for i in range(len(segs)-1):
++  t=(segs[i]+segs[i+1])/2; f=kd/f'{name}_{i+1:02d}_{t:.2f}s.jpg'; subprocess.run([FF,'-y','-v','error','-ss',str(t),'-i',p,'-frames:v','1','-vf','scale=320:-1',str(f)],check=True); kf.append({'time_s':round(t,2),'path':str(f.relative_to(R))})
++ # color at 1fps (rough)
++ bb=subprocess.check_output([FF,'-v','error','-i',p,'-vf','fps=1,scale=32:32','-f','rawvideo','-pix_fmt','rgb24','-']); rgb=np.frombuffer(bb,dtype=np.uint8).reshape(-1,32,32,3).astype(np.float32)/255.0; bright=rgb.mean(axis=(1,2,3)); sat=(rgb.max(3)-rgb.min(3)).mean(axis=(1,2))
++ out[name]={'path':p,'probe':pr,'truth_cuts':truth,'detected_cuts':[c[0] for c in cand],'detector':'6fps 64x64 grayscale mean abs frame diff, threshold .075, ±2-frame local maxima, 0.8s NMS','detected_scores':[c[1] for c in cand],'hits':hits,'missed':missed,'false':false,'recall':len(hits)/len(truth),'precision':len(hits)/max(1,len(hits)+len(false)),'keyframes':kf,'color_mean_brightness_0_1':round(float(bright.mean()),3),'color_mean_saturation_0_1':round(float(sat.mean()),3),'loudness':loud(p)}
++ Path(R/'qa'/'E08_video_understanding.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)); print(json.dumps({k:{kk:v.get(kk) for kk in ['probe','detected_cuts','hits','missed','false','recall','precision','color_mean_brightness_0_1','color_mean_saturation_0_1','loudness']} for k,v in out.items()},ensure_ascii=False,indent=2))
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_C2_contact.jpg b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_C2_contact.jpg
+new file mode 100644
+index 0000000..b245f1d
+Binary files /dev/null and b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_C2_contact.jpg differ
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_critic_revision.json b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_critic_revision.json
+new file mode 100644
+index 0000000..726842c
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_critic_revision.json
+@@ -0,0 +1,18 @@
++{
++  "E07_C": {
++    "mean_brightness_0_255": 57.275,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_C_methodology_plus_dna_6s.mp4"
++  },
++  "E08_C2": {
++    "mean_brightness_0_255": 65.852,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4"
++  },
++  "E07_A": {
++    "mean_brightness_0_255": 72.269,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_A_general_method_6s.mp4"
++  },
++  "E07_B": {
++    "mean_brightness_0_255": 102.434,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4"
++  }
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_video_understanding.json b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_video_understanding.json
+new file mode 100644
+index 0000000..2e5452b
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_video_understanding.json
+@@ -0,0 +1,100 @@
++{
++  "e02_douyin": {
++    "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
++    "probe": {
++      "duration_s": 33.8,
++      "w": 1080,
++      "h": 1920,
++      "fps": "30/1"
++    },
++    "truth_cuts": [
++      2.6667,
++      7.5,
++      11.0,
++      15.4,
++      19.7333,
++      23.7667,
++      26.6333,
++      30.9333
++    ],
++    "detected_cuts": [
++      2.3333333333333335,
++      7.5,
++      10.833333333333334,
++      15.333333333333334,
++      19.666666666666668,
++      23.666666666666668,
++      26.5,
++      30.833333333333332
++    ],
++    "detector": "6fps 64x64 grayscale mean abs frame diff, threshold .075, ±2-frame local maxima, 0.8s NMS",
++    "detected_scores": [
++      0.11342965066432953,
++      0.08306717872619629,
++      0.0772499293088913,
++      0.27111387252807617,
++      0.3589661717414856,
++      0.19745615124702454,
++      0.13062098622322083,
++      0.10385647416114807
++    ],
++    "hits": [
++      2.6667,
++      7.5,
++      11.0,
++      15.4,
++      19.7333,
++      23.7667,
++      26.6333,
++      30.9333
++    ],
++    "missed": [],
++    "false": [],
++    "recall": 1.0,
++    "precision": 1.0,
++    "keyframes": [
++      {
++        "time_s": 1.17,
++        "path": "evidence/keyframes/e02_douyin_01_1.17s.jpg"
++      },
++      {
++        "time_s": 4.92,
++        "path": "evidence/keyframes/e02_douyin_02_4.92s.jpg"
++      },
++      {
++        "time_s": 9.17,
++        "path": "evidence/keyframes/e02_douyin_03_9.17s.jpg"
++      },
++      {
++        "time_s": 13.08,
++        "path": "evidence/keyframes/e02_douyin_04_13.08s.jpg"
++      },
++      {
++        "time_s": 17.5,
++        "path": "evidence/keyframes/e02_douyin_05_17.50s.jpg"
++      },
++      {
++        "time_s": 21.67,
++        "path": "evidence/keyframes/e02_douyin_06_21.67s.jpg"
++      },
++      {
++        "time_s": 25.08,
++        "path": "evidence/keyframes/e02_douyin_07_25.08s.jpg"
++      },
++      {
++        "time_s": 28.67,
++        "path": "evidence/keyframes/e02_douyin_08_28.67s.jpg"
++      },
++      {
++        "time_s": 32.32,
++        "path": "evidence/keyframes/e02_douyin_09_32.32s.jpg"
++      }
++    ],
++    "color_mean_brightness_0_1": 0.194,
++    "color_mean_saturation_0_1": 0.089,
++    "loudness": {
++      "integrated_lufs": -15.3,
++      "peak_dbfs": -0.9
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_transfer.log b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_transfer.log
+new file mode 100644
+index 0000000..8f6f088
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_transfer.log
+@@ -0,0 +1,18 @@
++{
++  "E07_C": {
++    "mean_brightness_0_255": 57.275,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_C_methodology_plus_dna_6s.mp4"
++  },
++  "E08_C2": {
++    "mean_brightness_0_255": 65.852,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4"
++  },
++  "E07_A": {
++    "mean_brightness_0_255": 72.269,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_A_general_method_6s.mp4"
++  },
++  "E07_B": {
++    "mean_brightness_0_255": 102.434,
++    "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4"
++  }
++}
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_video_understand.log b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_video_understand.log
+new file mode 100644
+index 0000000..e3a3cbf
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_video_understand.log
+@@ -0,0 +1,40 @@
++{
++  "e02_douyin": {
++    "probe": {
++      "duration_s": 33.8,
++      "w": 1080,
++      "h": 1920,
++      "fps": "30/1"
++    },
++    "detected_cuts": [
++      2.3333333333333335,
++      7.5,
++      10.833333333333334,
++      15.333333333333334,
++      19.666666666666668,
++      23.666666666666668,
++      26.5,
++      30.833333333333332
++    ],
++    "hits": [
++      2.6667,
++      7.5,
++      11.0,
++      15.4,
++      19.7333,
++      23.7667,
++      26.6333,
++      30.9333
++    ],
++    "missed": [],
++    "false": [],
++    "recall": 1.0,
++    "precision": 1.0,
++    "color_mean_brightness_0_1": 0.194,
++    "color_mean_saturation_0_1": 0.089,
++    "loudness": {
++      "integrated_lufs": -15.3,
++      "peak_dbfs": -0.9
++    }
++  }
++}
+diff --git a/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json
+new file mode 100644
+index 0000000..a331925
+--- /dev/null
++++ b/experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json
+@@ -0,0 +1,160 @@
++{
++  "experiment": "EXPERIMENT-08 Content Intelligence Validation",
++  "status": "SELF_REVIEW_PASS (Harness internal); no independent/blind/professional/audience/performance validation",
++  "branch": "experiment-08-content-intelligence-validation-20261221",
++  "date": "2026-12-21",
++  "new_files": [
++    {
++      "name": "E08_B1_SUP_Douyin_transfer_12s.mp4",
++      "bytes": 11325843,
++      "sha256": "d5ff08d16364f6a1bc103cf7f530d03a4579d8d1ff6c179b2985c12f6626fc99"
++    },
++    {
++      "name": "E08_B1_SUP_XHS_transfer_15s.mp4",
++      "bytes": 11722718,
++      "sha256": "a01728da3807bee9240c8fd374f8d8665332e15eec401475868cdff030a69534"
++    },
++    {
++      "name": "E08_B2_Space_transfer_3p5s.mp4",
++      "bytes": 2557553,
++      "sha256": "67657f2addeba32538326f6a949759d66653f609d02a943352dd7c325c19ed41"
++    },
++    {
++      "name": "E08_C2_revised_brighter_6s.mp4",
++      "bytes": 2391710,
++      "sha256": "6240ba83af9ee3108c14f24822f7107d77f4ed3138d725e2390e0148d7452cc5"
++    }
++  ],
++  "video_understanding": {
++    "e02_douyin": {
++      "path": "/Users/wang/projects/maicut/experiments/EXPERIMENT-02/DELIVERABLES/MAICUT_EXPERIMENT-02_DOUYIN_1080x1920_33.8s.mp4",
++      "probe": {
++        "duration_s": 33.8,
++        "w": 1080,
++        "h": 1920,
++        "fps": "30/1"
++      },
++      "truth_cuts": [
++        2.6667,
++        7.5,
++        11.0,
++        15.4,
++        19.7333,
++        23.7667,
++        26.6333,
++        30.9333
++      ],
++      "detected_cuts": [
++        2.3333333333333335,
++        7.5,
++        10.833333333333334,
++        15.333333333333334,
++        19.666666666666668,
++        23.666666666666668,
++        26.5,
++        30.833333333333332
++      ],
++      "detector": "6fps 64x64 grayscale mean abs frame diff, threshold .075, ±2-frame local maxima, 0.8s NMS",
++      "detected_scores": [
++        0.11342965066432953,
++        0.08306717872619629,
++        0.0772499293088913,
++        0.27111387252807617,
++        0.3589661717414856,
++        0.19745615124702454,
++        0.13062098622322083,
++        0.10385647416114807
++      ],
++      "hits": [
++        2.6667,
++        7.5,
++        11.0,
++        15.4,
++        19.7333,
++        23.7667,
++        26.6333,
++        30.9333
++      ],
++      "missed": [],
++      "false": [],
++      "recall": 1.0,
++      "precision": 1.0,
++      "keyframes": [
++        {
++          "time_s": 1.17,
++          "path": "evidence/keyframes/e02_douyin_01_1.17s.jpg"
++        },
++        {
++          "time_s": 4.92,
++          "path": "evidence/keyframes/e02_douyin_02_4.92s.jpg"
++        },
++        {
++          "time_s": 9.17,
++          "path": "evidence/keyframes/e02_douyin_03_9.17s.jpg"
++        },
++        {
++          "time_s": 13.08,
++          "path": "evidence/keyframes/e02_douyin_04_13.08s.jpg"
++        },
++        {
++          "time_s": 17.5,
++          "path": "evidence/keyframes/e02_douyin_05_17.50s.jpg"
++        },
++        {
++          "time_s": 21.67,
++          "path": "evidence/keyframes/e02_douyin_06_21.67s.jpg"
++        },
++        {
++          "time_s": 25.08,
++          "path": "evidence/keyframes/e02_douyin_07_25.08s.jpg"
++        },
++        {
++          "time_s": 28.67,
++          "path": "evidence/keyframes/e02_douyin_08_28.67s.jpg"
++        },
++        {
++          "time_s": 32.32,
++          "path": "evidence/keyframes/e02_douyin_09_32.32s.jpg"
++        }
++      ],
++      "color_mean_brightness_0_1": 0.194,
++      "color_mean_saturation_0_1": 0.089,
++      "loudness": {
++        "integrated_lufs": -15.3,
++        "peak_dbfs": -0.9
++      }
++    }
++  },
++  "critic_revision": {
++    "E07_C": {
++      "mean_brightness_0_255": 57.275,
++      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_C_methodology_plus_dna_6s.mp4"
++    },
++    "E08_C2": {
++      "mean_brightness_0_255": 65.852,
++      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4"
++    },
++    "E07_A": {
++      "mean_brightness_0_255": 72.269,
++      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_A_general_method_6s.mp4"
++    },
++    "E07_B": {
++      "mean_brightness_0_255": 102.434,
++      "file": "/Users/wang/projects/maicut/experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4"
++    }
++  },
++  "summary": [
++    "local 6fps frame-diff cut detector on E02 Douyin: 8/8 truth internal boundaries within ±0.7s, 0 false positives, recall=precision=1.0; same-sample tuned → generalisation risk",
++    "duration 33.8s, brightness .194, saturation .089, -15.3 LUFS, 9 keyframes",
++    "C brightness 57.275 -> C2 65.852 (+15.0%), specs/decode intact; not aesthetic/commercial proof",
++    "B1 transfers use E02 illustrative Pexels footage, not actual merchant/site record; B2 uses E06 AI-generated environment; both are concept re-edits, not new shoots",
++    "ABC only from E07; E08 adds C revision, no new blind test"
++  ],
++  "limitations": [
++    "only one video evaluated for cut detector; threshold tuned on same sample",
++    "no OCR / shot size / camera motion / VLM semantics / BPM yet",
++    "no blind/expert/audience/performance evidence; no external model review",
++    "old analyze.py not rerun; 111 DNA not ground truth",
++    "no new shooting; no paid services; no product changes; original DNA untouched"
++  ]
++}
+\ No newline at end of file
+diff --git a/state/current.json b/state/current.json
+index baba966..a8fe404 100644
+--- a/state/current.json
++++ b/state/current.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+-  "revision": 28,
+-  "as_of": "2026-12-21T11:45:00+08:00",
+-  "updated_at": "2026-12-21T03:43:10.542Z",
++  "revision": 29,
++  "as_of": "2026-12-21T12:20:00+08:00",
++  "updated_at": "2026-12-21T04:19:07.949Z",
+   "project_id": "maicut",
+   "current_phase": "G1",
+   "current_milestone": "G1-M2",
+@@ -29,7 +29,7 @@
+       "src/server/render.test.ts"
+     ]
+   },
+-  "technical_state": "EXPERIMENT-07 Content Intelligence executed on branch experiment-07-content-intelligence-20261221 (from audit head 2095f39; main untouched). Delivered: (1) recovered/verified old methodology (85 files ~1.43MB prior count; 8 steps; 7 positions x3=21 formulas; K1-K7 hooks; 10 td rules; 9 templates 69 shots; 19 material specs; 84 base copy; 207 variants; six functions source-verified earlier); fitTotal cannot be directly reused because real TTS/ASR durations. (2) 111 old DNA quality: 95 unique sources, 7 duplicate sources, 105 unique ids, v2 only 9 explicit; read-only preserved; old analyze.py not rerun (old /Coze /root paths / VLM key unavailable; old sources absent). (3) new real A/B/C 6-second LUMA videos: A=E06 general S1 PRO (4 shots), B=historical seven-beat methodology (7 beats, hook title 夜，有时候很长。→...→今晚先开灯 CTA), C=B plus real old qingshu OPPO product_showcase DNA moves (大字冲击 先别开灯 → dark hero → E04 3D unfold ritual unboxing → specs → space → comment CTA, 暗夜复古grade). All 6.000s/144f/1920x1080/24fps/AAC/decode0, same LUMA assets, same ambient. Harness self-review: B/C clearer hook/CTA, C strongest short-video feel but darker, A most visually steady. No blind/expert/audience/performance data → no causal/verified viral formula claim. (4) architecture recommendation: keep Four Layers separate (ContentMethodology / VideoDNA / CreativeDNA / PerformanceEvidence), Content Layer separate from Document; provenance/time/confidence/types; P0 fix current ingest tail truncation & ASR sentences-as-shots, P1 restore objective observation layer, P2 typed DNA/CreativeDNA, P3 Director-Critic. GAPS: only one complete A/B/C product group; commercial-space and Douyin/XHS only reference analysis/no new E07 videos; new models not tested; exact production time comparison not controlled; many manual/Harness steps. Final internal status SELF_REVIEW_PASS; not independent validation.",
++  "technical_state": "EXPERIMENT-08 Content Intelligence Validation, branch experiment-08-content-intelligence-validation-20261221 (from E07 ledger 53e15e3). New local objective video baseline: production/e8_video_understand.py on E02 Douyin 33.8s. 6fps 64x64 grayscale frame-diff threshold .075 ±2 frame local maxima 0.8s NMS: 8/8 true internal boundaries within ±0.7s, 0 false positives, recall/precision=1.0 (same-sample tuned; overfit risk; one video only). Outputs 9 keyframes, mean brightness .194, saturation .089, integrated -15.3 LUFS. Full duration 33.8s preserved in analysis (not current ingest timeline). No OCR/shot size/camera motion/VLM semantics/BPM. E08 new videos: B1 SUP Douyin transfer 12s and XHS transfer 15s (E02 existing Pexels illustrative footage, not real site/business records, new overlay); B2 space transfer 3.5s (E06 AI-generated env re-edit + new line); C2 revised brighter 6s from E07 C with eq brightness .055/contrast1.04/saturation1.15; mean brightness 57.275→65.852 (+15.0%), still below A72.269/B102.434, specs/decode intact. A/B/C remain E07 (same LUMA 6s, E07 self-review only, no blind); E08 adds only C revision. Cross-industry transfers are concept re-edits of illustrative/AI-generated material, not new shoots; no business effect data. No external model/human/audience review obtained. Old 111 DNA not ground truth; old analyze not rerun. No main changes, no paid, original DNA untouched. Final internal SELF_REVIEW_PASS. P0: true multimodal observation layer (OCR/ASR alignment, shot size, camera movement, VLM semantics with confidence, BPM/beats) and independent/blind/real performance data; fix current ingest tail truncation/ASR-sentence-as-shot before reuse.",
+   "plan_changes": [
+     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
+     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
+@@ -78,14 +78,14 @@
+     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
+   ],
+   "open_decision_ids": [],
+-  "next_action": "E07 next: fill two missing A/B/C classes (commercial space/brand, Douyin/XHS) before claiming three-class validation; rerun objective observation layer and same-source old/new accuracy; build typed ContentMethodology+VideoDNA+CreativeDNA+PerformanceEvidence with read-only legacy import; keep original 111 DNA untouched. Highest value: current /api/ingest/video fixes (tail frames, ASR-sentence-as-shot) first, then local shot/cut/keyframe/color/audio analysis, then CreativeDNA matching/Director-Critic; do not buy models or build huge schema before these. Need Human/independent ratings for creative quality; no performance data yet so all creative claims remain hypotheses.",
++  "next_action": "E08 next: (1) evaluate cut detector across multiple videos/without tuning on test and compare to manual; add OCR/shot size/camera motion/VLM description confidence; (2) get actual authorization-safe SUP/business-space footage and real audience/performance data before claiming transfer; (3) complete new A/B/C for three categories and blind/external review; (4) integrate new objective observations into typed VideoDNA/CreativeDNA after P0 ingest fixes; keep old DNA read-only. No paid models. Current evidence only supports partial objective observability and a brightness-fix loop, not content intelligence validation.",
+   "last_change": {
+-    "at": "2026-12-21T03:43:10.542Z",
++    "at": "2026-12-21T04:19:07.949Z",
+     "by": "agent",
+-    "source": "E07 Content Intelligence: methodology recovery, 111 DNA quality analysis, A/B/C controlled LUMA 6s videos, Content Intelligence architecture",
++    "source": "E08 Content Intelligence Validation: frame-diff cut baseline on E02, B1/B2 transfer re-edits, C brightness critic revision, QA/limitations",
+     "evidence_refs": [
+-      "experiments/EXPERIMENT-07/e7_content_intelligence/E07_CONTENT_INTELLIGENCE_REPORT.md",
+-      "experiments/EXPERIMENT-07/e7_content_intelligence/qa/qa_summary.json"
++      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md",
++      "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json"
+     ]
+   },
+   "next_node": "G1-M2"

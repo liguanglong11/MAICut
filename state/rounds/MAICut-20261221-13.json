@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-13",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-21T04:22:43.829Z",
+  "task": {
+    "task_id": "EXPERIMENT-08-CONTENT-INTELLIGENCE-VALIDATION",
+    "title": "E08用尽可能真实、可比较的实验判断MAICut内容智能到底具备了什么/还有哪些未证明：新视频理解基线、跨行业迁移实际视频、Critic修订、真实边界。",
+    "text_path": "state/tasks/MAICut-20261221-13.md",
+    "text_sha256": "ba9447491a66a8778c0adc523417c947b8c4feda744c2237ebb7a3bb28777483"
+  },
+  "commit": "e4799dda21221bcdb0caea38f5514f9a4e44c648",
+  "base_commit": "53e15e33723eb8786cf1bf34cd7462b3a2a1239e",
+  "branch": "experiment-08-content-intelligence-validation-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/E08_REPORT.md",
+      "status": "added",
+      "lines": 79,
+      "bytes": 8887,
+      "sha256": "7cd7ad4fa0e2a4929f9c633a4830952fb0fa9d21295b8f5683652a6138024307"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/README.md",
+      "status": "added",
+      "lines": 22,
+      "bytes": 1241,
+      "sha256": "1ae66f76c209551101b4f42fab743eb2f9551e0b0c02b1f95dc0dedbef5ea319"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_Douyin_transfer_12s.mp4",
+      "status": "added",
+      "lines": 44080,
+      "bytes": 11325843,
+      "sha256": "d5ff08d16364f6a1bc103cf7f530d03a4579d8d1ff6c179b2985c12f6626fc99"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B1_SUP_XHS_transfer_15s.mp4",
+      "status": "added",
+      "lines": 45601,
+      "bytes": 11722718,
+      "sha256": "a01728da3807bee9240c8fd374f8d8665332e15eec401475868cdff030a69534"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_B2_Space_transfer_3p5s.mp4",
+      "status": "added",
+      "lines": 10003,
+      "bytes": 2557553,
+      "sha256": "67657f2addeba32538326f6a949759d66653f609d02a943352dd7c325c19ed41"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/deliverables/E08_C2_revised_brighter_6s.mp4",
+      "status": "added",
+      "lines": 9416,
+      "bytes": 2391710,
+      "sha256": "6240ba83af9ee3108c14f24822f7107d77f4ed3138d725e2390e0148d7452cc5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_01_1.17s.jpg",
+      "status": "added",
+      "lines": 98,
+      "bytes": 17786,
+      "sha256": "08ca9abb8c80eab5ec97b134d81a8834b7d931c61e6b0f6601fd0c945f6c5c88"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_02_4.92s.jpg",
+      "status": "added",
+      "lines": 106,
+      "bytes": 30137,
+      "sha256": "2220bf8d5311c7a6ba5ded7f1d23c76f111bf7af1307f3d9381267908b7bf43d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_03_9.17s.jpg",
+      "status": "added",
+      "lines": 25,
+      "bytes": 11883,
+      "sha256": "a1955d5660d8203093b2eb07cdc85ef004874bd22c26e5f1fd92555a70680f2a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_04_13.08s.jpg",
+      "status": "added",
+      "lines": 128,
+      "bytes": 23688,
+      "sha256": "29d3bafaeab3b2cfb83664f753b2f9df927018e8a3e60841cd59ad3db1418cfa"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_05_17.50s.jpg",
+      "status": "added",
+      "lines": 107,
+      "bytes": 22109,
+      "sha256": "549c75848f50785a83fca7c9b0dc9eb0517a65852fbedb06fc33fb38223be349"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_06_21.67s.jpg",
+      "status": "added",
+      "lines": 136,
+      "bytes": 27683,
+      "sha256": "c2205294e5e0706365a9a09667824d45ad7a46e16e8b2c39ad22ab5d151f4e72"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_07_25.08s.jpg",
+      "status": "added",
+      "lines": 76,
+      "bytes": 15270,
+      "sha256": "2a75dc58a0892565eb5a2f449b203d86bce9c3fc8daf9a9d5ffaab685301ad18"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_08_28.67s.jpg",
+      "status": "added",
+      "lines": 85,
+      "bytes": 21450,
+      "sha256": "bb0456bf53cb2c1b781f64a6575f1eed78edd1d45c6e6a95e2b44354d3731b1c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/evidence/keyframes/e02_douyin_09_32.32s.jpg",
+      "status": "added",
+      "lines": 74,
+      "bytes": 14941,
+      "sha256": "2446e4178df676032686457f8ef4d15dcb101dbb94b9aa85811faf451703ccdb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_transfer_and_revision.py",
+      "status": "added",
+      "lines": 27,
+      "bytes": 3540,
+      "sha256": "d85b103e0e18123c8737d87eb7e88d01ca6e2f0996bf97db5f494918456c2716"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/production/e8_video_understand.py",
+      "status": "added",
+      "lines": 35,
+      "bytes": 3454,
+      "sha256": "5e527b7328b040aa42b89b99ea13b6373dae89d8c7d0f0adc7cde3fa82e3d377"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_C2_contact.jpg",
+      "status": "added",
+      "lines": 156,
+      "bytes": 45317,
+      "sha256": "0f6dd69a16961dcb45f5ebbca011727ad46cb6e81e796bf4e3b16188ae0e0508"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_critic_revision.json",
+      "status": "added",
+      "lines": 18,
+      "bytes": 779,
+      "sha256": "65c6ddd5deba6a7603c7e0cee23669bb4d3082605e13cb7395d69a8c5feac38d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/E08_video_understanding.json",
+      "status": "added",
+      "lines": 100,
+      "bytes": 2274,
+      "sha256": "baf994a6118c5ea29117773326721474087da2e8afe8bbc9e86b2ccb18366b53"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_transfer.log",
+      "status": "added",
+      "lines": 18,
+      "bytes": 780,
+      "sha256": "a8cc4ac9618218e57ed4ac20af1db11ea4ed043efc8df817c3d2d96112b04ca3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/e8_video_understand.log",
+      "status": "added",
+      "lines": 40,
+      "bytes": 701,
+      "sha256": "32464690f5ac93f56a61f0420e60e205fa6c859ef6253d909cba328c0c35a22f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-08/e8_content_intelligence_validation/qa/qa_summary.json",
+      "status": "added",
+      "lines": 160,
+      "bytes": 5330,
+      "sha256": "cb2b20dcc068f5ee5f6a7530f7539e590b948b72c5371aa5e4b7200f397da261"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 6304,
+      "sha256": "33cf975b5ecc19cb8fdf851115db85d9ba6120a587c4b092000e26341cf7789e"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请独立复核E08：1)新本地cut检测器在E02上的8/8命中、0假阳性（±0.7s、同一样本调参）是否表述适当，是否没有夸大泛化？2)B1 SUP与B2空间是否明确为既有示意/AI生成素材的再剪，不是新拍摄真实业务记录？3)C→C2亮度57.275→65.852(+15.0%)是客观修改，是否没有声称审美/商业提升？4)A/B/C仍主要为E07成果、E08仅C修订，是否披露充分？5)仍无盲评/专业/受众/业务数据；是否未把Harness自评当验证？6)下一阶段先补多模态观察层/盲评/真实数据，是否优先级正确？",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-13/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-13/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-13/L3.json"
+  },
+  "report_sha256": {
+    "L1": "158fcbc46ea5a9ae7eff102259c9de0e41c0f57c03c8ffd776ec053cb8e0e38d",
+    "L2": "289a8f5833c0689acd0668beeb460afe37d2e023a22c1e9276880f02e4ba799c",
+    "L3": "f385b5958f5534839a0dab745b2758b04f9a1c895fabe586b97db9e92e7177d4"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-13/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T04:34:47.828Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:de9002c6057e1a90d54f4f65cff1a19bf4b18f4c",
+        "report_hash:8071c1a1a4bcb8c30b7cd077a4352e39be35974ef0243f0eab6a8a6dd9519416"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "de9002c6057e1a90d54f4f65cff1a19bf4b18f4c",
+    "published_at": "2026-12-21T04:34:47.828Z",
+    "verified": true,
+    "files_verified": 260,
+    "report_sha256": {
+      "L1": "158fcbc46ea5a9ae7eff102259c9de0e41c0f57c03c8ffd776ec053cb8e0e38d",
+      "L2": "289a8f5833c0689acd0668beeb460afe37d2e023a22c1e9276880f02e4ba799c",
+      "L3": "f385b5958f5534839a0dab745b2758b04f9a1c895fabe586b97db9e92e7177d4"
+    },
+    "report_hash": "8071c1a1a4bcb8c30b7cd077a4352e39be35974ef0243f0eab6a8a6dd9519416",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-13/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "591e2dbb72e52cc443efa9a26b1c1fa6549f477a70b643dc3499a48df7273d50"
+}
