@@ -960,8 +960,14 @@
   },
   "evidence_index_path": "handoff/rounds/MAICut-20261221-15/L3.json",
   "status_history": [],
-  "publication": null,
+  "publication": {
+    "branch": "handoff",
+    "commit": "20733ffd02f786277e54610c7ddd96a5970fbf2b",
+    "verified": true,
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md"
+  },
   "reviews": [],
   "human_acceptance": null,
-  "context_revision": "341b398b2595319c13d3d33e3d50f1b324ff24b4941a3e54f74f89c3173e95eb"
+  "context_revision": "341b398b2595319c13d3d33e3d50f1b324ff24b4941a3e54f74f89c3173e95eb",
+  "publication_note": "E10 Round15 first attempts failed readback of old round08 diff.patch; publication later verified (workbench_status confirmed). Publication files synced in this commit."
 }
