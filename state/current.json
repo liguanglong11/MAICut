@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 32,
-  "as_of": "2026-12-21T16:15:00+08:00",
-  "updated_at": "2026-12-21T08:13:37.302Z",
+  "revision": 33,
+  "as_of": "2026-12-21T19:20:00+08:00",
+  "updated_at": "2026-12-21T11:12:37.469Z",
   "project_id": "maicut",
   "current_phase": "G1",
   "current_milestone": "G1-M2",
@@ -29,7 +29,7 @@
       "src/server/render.test.ts"
     ]
   },
-  "technical_state": "EXPERIMENT-10 Video Intelligence & Evaluation Foundation, branch experiment-10-video-intelligence-foundation-20261221 (round build commit ceb0ac8, ledger dbcea58 pushed). Results: synthetic ground-truth shot benchmark (12 videos, hard/dissolve/fadeblack/flashwhite + fast-motion/freeze traps; first version had INVALID ground truth and was discarded/rebuilt, 12/12 duration-consistent); multi-route comparison with dev/test split and frozen params; R8 persistent-change ratio on E09's 8 real labels F1 .821 (±0.7s)/.809 (±0.35s) vs E09 baseline .682/.517 and ffmpeg scdet .675; E04 25s fixed .286->.909; no route exceeds .68 F1 on synthetic test. Camera motion from consecutive frames calibrated (static ok; pan -6.34%/s vs -6.25 theoretical; zoom direction ok but 2.4x underestimate). Unified AV timeline: E04 7 shots/7 ASR sentences, ingest tail loss 5.567s re-verified; E02 XHS 14 shots/22 sentences/8 authored shots; BPM unvalidated; cut-to-beat offsets indistinguishable from random. Depth-based composition (local Depth-Anything; tautological quantile version replaced). Objective evaluator calibration v1 0/7 -> v3 7/7 on its own cases; hold-out defect recall 5/6 (missed bottom-edge text; freeze flag ambiguous). Critic loop: min_gap=0.6 chosen on synthetic dev -> E09 real F1 .821->.886, FP 13->7, side effect synthetic test .629->.612, case video still has one extra boundary. Visual semantics BLOCKED_BY_EXTERNAL_DEPENDENCY (external VLM ETIMEDOUT, no local CLIP/VLM); real SUP footage BLOCKED_BY_HUMAN_DECISION (shooting guide written). PUBLICATION: Round MAICut-20261221-15 was built and its 9 files are present on origin/handoff, but workbench_handoff_publish returned PUBLISH_VERIFY_FAILED four times because the OLD file handoff/rounds/MAICut-20261221-08/evidence/diff.patch (18,727,390 bytes) failed readback verification; local file and origin/handoff blob are byte-identical (sha256 6fafce04ca68a96541d414c09fc4c9771608d340c1d212308ae8e9a7ea1ccc76), so it is a readback problem, not a content mismatch. HARNESS_REPORTED was NOT recorded; state/rounds/MAICut-20261221-15.json has publication=None. Must not be reported as published.",
+  "technical_state": "EXPERIMENT-11 Visual Intelligence & Product Ingest Recovery on branch experiment-11-visual-intelligence-ingest-recovery-20261221 (from E10 ledger b69305d). (A) E10 closure: workbench_status confirmed Round15 published verified (handoff 20733ffd, latest handoff commit ceb0ac8); local round publication record patched, commit b69305d local (push pending); a023471 pushed. Old round08 diff.patch unchanged. (B) Real visual-semantic routes ran via hf-mirror downloads (hf-mirror reachable, huggingface.co timeout): CLIP ViT-B/32 596MB, SmolVLM2-256M ~1GB, SmolVLM2-500M ~1.9GB, moondream2 ~3.6GB, external modlens. E04 25s 6 author-storyboard shots @1024px. Results: CLIP subject lamp 4/6 (folded shot1/5 wrongly headphone charging case with lamp-mass .018/.032); threshold lamp_mass>=0.5 accepts 4/6 with 4/4 correct and abstains on folded; scene dark studio 4/6; shot size 3/6 coarse. SmolVLM2-500M: main object lamp 0/6 (LUMA x4, Phone, Toilet); multi-frame compare mentioned 'green lamp white base' (only one test, no ground truth); yes/no lamp on folded shots = No (both wrong). SmolVLM2-256M Chinese gibberish, English generic; moondream2 caption 'white portable exercise device, resembling a pizza cutter', query 'portable exercise wheel', 321/382 s per call on CPU (not viable). External modlens hallucinated 一加/ONEPLUS brand and headphone charging case. CLIP+SmolVLM agree wrongly on folded shots -> majority vote dangerous; must abstain/flag conflict. (C) Ingest fix candidate: new src/ingest/timeline-preserve.ts preserveFullDuration(doc) adds lead/tail talking source clips, shifts items; env-gated MAICUT_INGEST_TAIL_FIX=1 in ingestVideo. E10 real doc_1: 583 frames/19.433s -> 750 frames/25.000s; lead 13f, tail 154f, captions unchanged. listDocs/trashSummary now expose speechSegments (kind=talking) and shots counts only non-talking composites (currently 0). Tests: preserve-tail.test.ts 3 tests, video.test.ts 11 pass, full suite 84 files/529 tests pass 2 skipped, tsc clean. NOT fixed: no-speech videos still NO_SPEECH; visual shots not written into Document. REPORT/QA/README written; final internal SELF_REVIEW_PASS, HARNESS_REPORTED pending round16 publish.",
   "plan_changes": [
     "2026-12-17 初始重建：历史 state 缺失；从 GitHub/Git 证据和 Human 决策重建。",
     "2026-12-18 初始对齐：plan objective 对齐为本地优先 Mac/Windows 批量剪辑 Stage1 MVP；未新增授权任务，G1-T3 仍为占位 deferred。"
@@ -78,14 +78,15 @@
     "G1-T3 仅有占位 title，无正式实施范围与 acceptance，且未授权，不得启动。"
   ],
   "open_decision_ids": [],
-  "next_action": "E10 publication is BLOCKED_BY_EXTERNAL_DEPENDENCY (GitHub readback of the old round08 18.7MB evidence file). Unblock options, none taken without authorization: retry workbench_handoff_publish later (earlier rounds succeeded after retries); or a human decision to exclude/replace that oversized historical evidence file (old-round evidence must not be deleted unilaterally). E10 research next steps: unblock visual semantics (proxy or local CLIP/VLM), human double-annotated boundary set, OCR/ASR alignment, scene/sequence segmentation, evaluator fixes (bottom-edge text, freeze ambiguity), authorized real SUP footage, and fix ingest tail truncation + ASR-sentence-as-shot in product. Keep original 111 DNA and methodology read-only; no paid models.",
+  "next_action": "E11 remaining: build/publish Workbench round16 (name e.g. MAICut-20261221-16, base b69305d) and push E11 branch + E10 publication-record commit. Next research: use only models after checking semantic accuracy; explore grounding/object-detection models (CLIP text prompts insufficient for folded lamp), better VLM (maybe Qwen2.5-VL-3B or Florence-2) if memory allows; add OCR/subtitle; write visual shot analysis into Document only after schema design; fix no-speech path; real human labeling still missing. Keep main untouched, no paid models; original DNA unchanged.",
   "last_change": {
-    "at": "2026-12-21T08:13:37.302Z",
+    "at": "2026-12-21T11:12:37.469Z",
     "by": "agent",
-    "source": "E10 Round-15 publish attempts plus read-only inspection of origin/handoff and local round record",
+    "source": "E11: E10 publication confirmation; actual CLIP/SmolVLM2/moondream/external vision tests; ingest tail-preservation and speechSegments fix candidates with full test suite",
     "evidence_refs": [
-      "experiments/EXPERIMENT-10/e10_video_intelligence/E10_REPORT.md",
-      "state/rounds/MAICut-20261221-15.json"
+      "experiments/EXPERIMENT-11/e11_visual_ingest_recovery/E11_REPORT.md",
+      "experiments/EXPERIMENT-11/e11_visual_ingest_recovery/qa/qa_summary.json",
+      "experiments/EXPERIMENT-11/e11_visual_ingest_recovery/qa/E11_ingest_fix_result.json"
     ]
   },
   "next_node": "G1-M2"

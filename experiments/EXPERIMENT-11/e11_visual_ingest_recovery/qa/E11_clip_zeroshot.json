@@ -1,0 +1,224 @@
+{
+ "shot1.jpg": {
+  "subject": {
+   "top": "a headphone charging case",
+   "p": 0.935,
+   "all": {
+    "a desk lamp": 0.015,
+    "a food dish": 0.031,
+    "a smartphone": 0.009,
+    "a headphone charging case": 0.935,
+    "a chair": 0.009,
+    "a person": 0.001,
+    "a book": 0.001
+   }
+  },
+  "scene": {
+   "top": "a restaurant table",
+   "p": 0.593,
+   "all": {
+    "dark studio product photo": 0.398,
+    "a bright living room": 0.002,
+    "an outdoor forest": 0.005,
+    "a city street": 0.002,
+    "a restaurant table": 0.593
+   }
+  },
+  "shot_size": {
+   "top": "wide shot",
+   "p": 0.428,
+   "all": {
+    "extreme close-up": 0.007,
+    "close-up": 0.028,
+    "medium shot": 0.372,
+    "wide shot": 0.428,
+    "very wide landscape": 0.165
+   }
+  }
+ },
+ "shot2.jpg": {
+  "subject": {
+   "top": "a desk lamp",
+   "p": 0.992,
+   "all": {
+    "a desk lamp": 0.992,
+    "a food dish": 0.001,
+    "a smartphone": 0.001,
+    "a headphone charging case": 0.0,
+    "a chair": 0.004,
+    "a person": 0.001,
+    "a book": 0.001
+   }
+  },
+  "scene": {
+   "top": "dark studio product photo",
+   "p": 0.933,
+   "all": {
+    "dark studio product photo": 0.933,
+    "a bright living room": 0.002,
+    "an outdoor forest": 0.004,
+    "a city street": 0.001,
+    "a restaurant table": 0.06
+   }
+  },
+  "shot_size": {
+   "top": "medium shot",
+   "p": 0.623,
+   "all": {
+    "extreme close-up": 0.003,
+    "close-up": 0.019,
+    "medium shot": 0.623,
+    "wide shot": 0.309,
+    "very wide landscape": 0.045
+   }
+  }
+ },
+ "shot3.jpg": {
+  "subject": {
+   "top": "a desk lamp",
+   "p": 0.998,
+   "all": {
+    "a desk lamp": 0.998,
+    "a food dish": 0.0,
+    "a smartphone": 0.0,
+    "a headphone charging case": 0.0,
+    "a chair": 0.0,
+    "a person": 0.0,
+    "a book": 0.0
+   }
+  },
+  "scene": {
+   "top": "dark studio product photo",
+   "p": 0.942,
+   "all": {
+    "dark studio product photo": 0.942,
+    "a bright living room": 0.001,
+    "an outdoor forest": 0.001,
+    "a city street": 0.0,
+    "a restaurant table": 0.055
+   }
+  },
+  "shot_size": {
+   "top": "medium shot",
+   "p": 0.825,
+   "all": {
+    "extreme close-up": 0.004,
+    "close-up": 0.018,
+    "medium shot": 0.825,
+    "wide shot": 0.133,
+    "very wide landscape": 0.02
+   }
+  }
+ },
+ "shot4.jpg": {
+  "subject": {
+   "top": "a desk lamp",
+   "p": 0.786,
+   "all": {
+    "a desk lamp": 0.786,
+    "a food dish": 0.141,
+    "a smartphone": 0.006,
+    "a headphone charging case": 0.017,
+    "a chair": 0.042,
+    "a person": 0.002,
+    "a book": 0.006
+   }
+  },
+  "scene": {
+   "top": "dark studio product photo",
+   "p": 0.592,
+   "all": {
+    "dark studio product photo": 0.592,
+    "a bright living room": 0.015,
+    "an outdoor forest": 0.023,
+    "a city street": 0.002,
+    "a restaurant table": 0.368
+   }
+  },
+  "shot_size": {
+   "top": "medium shot",
+   "p": 0.407,
+   "all": {
+    "extreme close-up": 0.004,
+    "close-up": 0.017,
+    "medium shot": 0.407,
+    "wide shot": 0.31,
+    "very wide landscape": 0.262
+   }
+  }
+ },
+ "shot5.jpg": {
+  "subject": {
+   "top": "a headphone charging case",
+   "p": 0.864,
+   "all": {
+    "a desk lamp": 0.02,
+    "a food dish": 0.077,
+    "a smartphone": 0.01,
+    "a headphone charging case": 0.864,
+    "a chair": 0.027,
+    "a person": 0.001,
+    "a book": 0.001
+   }
+  },
+  "scene": {
+   "top": "a restaurant table",
+   "p": 0.821,
+   "all": {
+    "dark studio product photo": 0.173,
+    "a bright living room": 0.001,
+    "an outdoor forest": 0.002,
+    "a city street": 0.002,
+    "a restaurant table": 0.821
+   }
+  },
+  "shot_size": {
+   "top": "medium shot",
+   "p": 0.426,
+   "all": {
+    "extreme close-up": 0.013,
+    "close-up": 0.038,
+    "medium shot": 0.426,
+    "wide shot": 0.306,
+    "very wide landscape": 0.218
+   }
+  }
+ },
+ "shot6.jpg": {
+  "subject": {
+   "top": "a desk lamp",
+   "p": 0.998,
+   "all": {
+    "a desk lamp": 0.998,
+    "a food dish": 0.001,
+    "a smartphone": 0.0,
+    "a headphone charging case": 0.0,
+    "a chair": 0.0,
+    "a person": 0.0,
+    "a book": 0.001
+   }
+  },
+  "scene": {
+   "top": "dark studio product photo",
+   "p": 0.924,
+   "all": {
+    "dark studio product photo": 0.924,
+    "a bright living room": 0.004,
+    "an outdoor forest": 0.01,
+    "a city street": 0.001,
+    "a restaurant table": 0.062
+   }
+  },
+  "shot_size": {
+   "top": "medium shot",
+   "p": 0.662,
+   "all": {
+    "extreme close-up": 0.013,
+    "close-up": 0.033,
+    "medium shot": 0.662,
+    "wide shot": 0.247,
+    "very wide landscape": 0.046
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{"source":"E04 25s LUMA storyboard authoring record (not independent human annotation)","frames":[
+{"shot":1,"t":1.9,"ref_subject":"folded LUMA desk lamp (shell)","ref_scene":"dark studio table, cold rim light","ref_shot_size":"close/medium","ref":"暗场；LUMA折叠灯像合起的壳；冷顶光轮廓；镜头轻推"},
+{"shot":2,"t":5.8,"ref_subject":"LUMA foldable desk lamp opening","ref_scene":"dark studio table","ref_shot_size":"medium","ref":"展开动作：四段臂/铰链依次打开，灯渐亮"},
+{"shot":3,"t":10.3,"ref_subject":"LUMA lamp hero","ref_scene":"dark studio table, warm light pool","ref_shot_size":"wide/hero","ref":"hero全景/中景微推，暖光在桌面形成光池"},
+{"shot":4,"t":15.4,"ref_subject":"LUMA lamp folding back","ref_scene":"dark studio table","ref_shot_size":"medium","ref":"四段臂折回，灯渐熄"},
+{"shot":5,"t":19.3,"ref_subject":"folded LUMA lamp, compact","ref_scene":"dark studio table","ref_shot_size":"medium","ref":"折好的小灯，镜头缓推"},
+{"shot":6,"t":22.8,"ref_subject":"LUMA lamp open, brand endcard","ref_scene":"dark studio table","ref_shot_size":"wide/hero","ref":"开灯 hero 落版，产品位于左1/3，右侧品牌块"}]}

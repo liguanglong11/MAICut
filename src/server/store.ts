@@ -155,11 +155,13 @@ export function getDoc(id: string): Entry | undefined {
   return docs.get(id);
 }
 
-export function listDocs(): Array<{ id: string; version: number; updatedAt: string; aspect: string; shots: number; durationSec: number; name?: string }> {
+export function listDocs(): Array<{ id: string; version: number; updatedAt: string; aspect: string; shots: number; speechSegments?: number; durationSec: number; name?: string }> {
   ensureLoaded();
   return [...docs.values()].map((e) => {
     const items = e.doc.items as any[];
-    const shots = items.filter((i) => i.type === 'composite');
+    // E11: ASR sentence composites (kind=talking) are speech segments, NOT visual shots.
+    const shots = items.filter((i) => i.type === 'composite' && i.kind !== 'talking');
+    const speechSegments = items.filter((i) => i.type === 'composite' && i.kind === 'talking').length;
     const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
     return {
       id: e.id,
@@ -168,6 +170,7 @@ export function listDocs(): Array<{ id: string; version: number; updatedAt: stri
       updatedAt: e.updatedAt,
       aspect: e.doc.project.aspect,
       shots: shots.length,
+      speechSegments,
       durationSec: +(end / e.doc.project.fps).toFixed(2),
     };
   });
@@ -341,6 +344,7 @@ export type TrashItem = {
   deletedAt: string;
   version: number;
   shots: number;
+  speechSegments?: number;
   durationSec: number;
   aspect: string;
 };
@@ -353,13 +357,15 @@ function isSafeId(s: string): boolean {
 
 function trashSummary(e: Entry): Omit<TrashItem, 'trashId' | 'deletedAt'> {
   const items = e.doc.items as any[];
-  const shots = items.filter((i) => i.type === 'composite').length;
+  const shots = items.filter((i) => i.type === 'composite' && i.kind !== 'talking').length;
+  const speechSegments = items.filter((i) => i.type === 'composite' && i.kind === 'talking').length;
   const end = items.reduce((a, i) => Math.max(a, i.from + i.durationInFrames), 0);
   return {
     id: e.id,
     name: e.name,
     version: e.version,
     shots,
+    speechSegments,
     durationSec: +(end / (e.doc.project.fps || 30)).toFixed(2),
     aspect: e.doc.project.aspect,
   };

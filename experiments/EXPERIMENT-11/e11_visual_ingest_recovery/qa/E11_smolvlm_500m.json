@@ -1,0 +1,30 @@
+{
+ "shot1.jpg": {
+  "answer": "Phone.",
+  "seconds": 17.1
+ },
+ "shot2.jpg": {
+  "answer": "LUMA.",
+  "seconds": 21.8
+ },
+ "shot3.jpg": {
+  "answer": "LUMA.",
+  "seconds": 17.4
+ },
+ "shot4.jpg": {
+  "answer": "LUMA.",
+  "seconds": 24.0
+ },
+ "shot5.jpg": {
+  "answer": "Toilet.",
+  "seconds": 26.3
+ },
+ "shot6.jpg": {
+  "answer": "LUMA.",
+  "seconds": 25.4
+ },
+ "multi_frame_shot2_to_shot3": {
+  "answer": "The first frame has a green lamp with a white base, while the second frame has a white lamp with a green base.",
+  "seconds": 60.1
+ }
+}

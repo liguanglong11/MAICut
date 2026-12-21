@@ -16,6 +16,7 @@ import { ASR_MODEL, toPcm, transcribeLong, type AsrSentence } from '../asr/realt
 import { splitSentences, relativeWords } from './sentences.js';
 import type { Sentence, Word } from './types.js';
 import { validateDocument, type DocumentT } from '../schema/document.js';
+import { preserveFullDuration } from './timeline-preserve.js';
 import { createDoc, renameDoc, type Entry } from '../server/store.js';
 import { enhanceAudioFile, enhanceVideo } from '../media/enhance.js';
 
@@ -456,6 +457,7 @@ export async function ingestVideo(input: IngestVideoInput, deps: IngestDeps = {}
       maxChars: input.maxChars,
       silenceSec: input.silenceSec,
     });
+    if (process.env.MAICUT_INGEST_TAIL_FIX === '1') { (doc as any) = preserveFullDuration(doc as any); }
     validateDocument(doc);
 
     const entry = createDoc(doc);

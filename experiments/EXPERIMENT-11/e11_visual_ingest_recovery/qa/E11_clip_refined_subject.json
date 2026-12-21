@@ -1,0 +1,32 @@
+{
+ "shot1.jpg": {
+  "top": "a photo of a headphone charging case",
+  "p": 0.864,
+  "lamp_mass": 0.018
+ },
+ "shot2.jpg": {
+  "top": "a photo of a desk lamp",
+  "p": 0.762,
+  "lamp_mass": 0.996
+ },
+ "shot3.jpg": {
+  "top": "a photo of a desk lamp",
+  "p": 0.601,
+  "lamp_mass": 0.999
+ },
+ "shot4.jpg": {
+  "top": "a photo of a desk lamp",
+  "p": 0.452,
+  "lamp_mass": 0.85
+ },
+ "shot5.jpg": {
+  "top": "a photo of a headphone charging case",
+  "p": 0.748,
+  "lamp_mass": 0.032
+ },
+ "shot6.jpg": {
+  "top": "a photo of a lamp shade",
+  "p": 0.438,
+  "lamp_mass": 0.999
+ }
+}

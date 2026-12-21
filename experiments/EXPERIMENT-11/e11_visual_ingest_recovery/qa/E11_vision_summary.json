@@ -1,0 +1,20 @@
+{
+ "clip_subject_lamp_accuracy": "4/6",
+ "clip_refined_subject_lamp_accuracy": "4/6",
+ "clip_scene_dark_studio_accuracy": "4/6",
+ "clip_shot_size_rough_accuracy": "3/6",
+ "smolvlm_object_mentions_lamp": "0/6",
+ "clip_failures": [
+  "shot1.jpg",
+  "shot5.jpg"
+ ],
+ "smolvlm_answers": {
+  "shot1.jpg": "Phone.",
+  "shot2.jpg": "LUMA.",
+  "shot3.jpg": "LUMA.",
+  "shot4.jpg": "LUMA.",
+  "shot5.jpg": "Toilet.",
+  "shot6.jpg": "LUMA."
+ },
+ "multi_frame_answer": "The first frame has a green lamp with a white base, while the second frame has a white lamp with a green base."
+}

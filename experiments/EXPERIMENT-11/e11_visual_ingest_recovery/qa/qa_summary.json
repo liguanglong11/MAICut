@@ -1,0 +1,65 @@
+{
+  "experiment": "E11 Visual Intelligence & Product Ingest Recovery",
+  "status": "SELF_REVIEW_PASS (Harness internal); no independent human validation",
+  "branch": "experiment-11-visual-intelligence-ingest-recovery-20261221",
+  "e10_closure": "E10 Round15 published verified (handoff 20733ffd), local round record updated; a023471 pushed; b69305d commit failed push earlier — will retry",
+  "vision": {
+    "routes": [
+      "CLIP zero-shot",
+      "SmolVLM2-500M/256M",
+      "moondream2",
+      "external modlens vision bridge"
+    ],
+    "reference": "E04 25s storyboard authoring records for 6 shots (not independent human annotation)",
+    "clip_subject_lamp": "4/6",
+    "clip_scene": "4/6",
+    "clip_shot_size": "3/6 (coarse)",
+    "smolvlm_lamp": "0/6",
+    "moondream": "wrong + 321-382 s per call",
+    "modlens": "hallucinated ONEPLUS/headphone case",
+    "multi_frame": "SmolVLM2-500M said green lamp/white base when comparing two frames",
+    "failures": "folded/dark lamp shots misclassified by CLIP; both CLIP and SmolVLM agree wrong (No) on folded shot; model consensus not truth"
+  },
+  "ingest_fix": {
+    "candidate": "src/ingest/timeline-preserve.ts + optional env MAICUT_INGEST_TAIL_FIX=1 in src/ingest/video.ts",
+    "end_to_end": {
+      "input": "E10 evidence/doc_1.json (real 25s E04 ingest result)",
+      "before": {
+        "frames": 583,
+        "seconds": 19.433
+      },
+      "after": {
+        "frames": 750,
+        "seconds": 25.0
+      },
+      "sourceSeconds": 25.0,
+      "leadSeconds": 0.433,
+      "tailSeconds": 5.133,
+      "captionCountUnchanged": 7
+    },
+    "tests": {
+      "vitest_full": "84 passed | 1 skipped (85); 529 passed | 2 skipped (531)",
+      "targeted": "src/ingest/video.test.ts + src/ingest/preserve-tail.test.ts passed",
+      "tsc": "no errors"
+    },
+    "shots_vs_speech": {
+      "change": "listDocs/trashSummary now returns speechSegments for kind=talking composites; shots counts only non-talking composites (current=0 until a visual shot analysis exists)",
+      "why": "E10 showed ASR sentence count was being reported as shots (7/10/22 vs authored 6/9/8)"
+    }
+  },
+  "environment": {
+    "cpu_cores": 8,
+    "ram_gb": "8",
+    "disk": "~88GB free",
+    "python": "3.9.6 (torch env) + DSH 3.12",
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "hf_endpoint": "hf-mirror.com (huggingface.co timeout)",
+    "models": [
+      "CLIP ViT-B/32 596MB",
+      "SmolVLM2-256M ~1GB",
+      "SmolVLM2-500M ~1.9GB",
+      "moondream2 ~3.6GB"
+    ]
+  }
+}
