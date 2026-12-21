@@ -1,0 +1,2385 @@
+{
+  "schema_version": 1,
+  "round": "MAICut-20261221-12",
+  "project_id": "maicut",
+  "mode": "delivery",
+  "created_at": "2026-12-21T03:45:16.500Z",
+  "task": {
+    "task_id": "EXPERIMENT-07-CONTENT-INTELLIGENCE",
+    "title": "E07: 真正融合爆款方法论与Video DNA，以真实视频和实际创作结果验证；建立可追溯的四类知识Content Intelligence架构，并诚实地披露缺口。",
+    "text_path": "state/tasks/MAICut-20261221-12.md",
+    "text_sha256": "3b5c801c162017c3084b89e243a9e5210e4e242f6b63acafd5a816a82f09831f"
+  },
+  "commit": "367bf3128cdac9a43909f364f6eb583fbea8b9c9",
+  "base_commit": "2095f3935094b64b13d0bea48416cc51de27c276",
+  "branch": "experiment-07-content-intelligence-20261221",
+  "changed_files": [
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/E07_CONTENT_INTELLIGENCE_REPORT.md",
+      "status": "added",
+      "lines": 106,
+      "bytes": 14733,
+      "sha256": "7f7fabf774d66b7d9e4878b5d24598f4ba22554e20f5b481de748dc2d8712225"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/README.md",
+      "status": "added",
+      "lines": 18,
+      "bytes": 1233,
+      "sha256": "6c78fcfdd2ab38a325370d1f00d743c89e2302b2c7c79ef30fe93464fdab9204"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_A_general_method_6s.mp4",
+      "status": "added",
+      "lines": 13395,
+      "bytes": 3436236,
+      "sha256": "13c7c416b1d65673e7c7f7232bff8a123a9e42673766bc4519633062a7111fab"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_B_viral_methodology_6s.mp4",
+      "status": "added",
+      "lines": 10844,
+      "bytes": 2771593,
+      "sha256": "78395934434f53df2a6b690296c15bc673bfae04b710abe72da16c0c291cf046"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/deliverables/E07_C_methodology_plus_dna_6s.mp4",
+      "status": "added",
+      "lines": 9347,
+      "bytes": 2367453,
+      "sha256": "f4fbf904e5a5f5d2b256d70cb25f853f3f4bfce47612247a635286bd16daae40"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/E07_B_viral_methodology_6s.mp4_v.mp4",
+      "status": "added",
+      "lines": 10197,
+      "bytes": 2645427,
+      "sha256": "3155d814c9b5cfeac407d147df9e0828c465804afbc1aabaf32df439db526802"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/E07_C_methodology_plus_dna_6s.mp4_v.mp4",
+      "status": "added",
+      "lines": 8476,
+      "bytes": 2235065,
+      "sha256": "5c366de0ee71b46af19ff98faea340dc303af5143eb4dd18c2ab451f29a29f75"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f000.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f001.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f002.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f003.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f004.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f005.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f006.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f007.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f008.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f009.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f010.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f011.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f012.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f013.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f014.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f015.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f016.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f017.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f018.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f019.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f020.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f021.png",
+      "status": "added",
+      "lines": 94,
+      "bytes": 54781,
+      "sha256": "6a3b4982bbaf9865147f4d1a2f79b95b43821ddb1ca54545c15648d8db5cd96b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f022.png",
+      "status": "added",
+      "lines": 8168,
+      "bytes": 2208420,
+      "sha256": "efb706d6ec100ea6f1acd0d1b42583bb7f152d1c84e400195660865b73647e64"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f023.png",
+      "status": "added",
+      "lines": 8129,
+      "bytes": 2243764,
+      "sha256": "4a0f00cb5b7285e7b5b5f3571833e8220f29d22c3ac3fe9d00c3d0f6f4015332"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f024.png",
+      "status": "added",
+      "lines": 8129,
+      "bytes": 2243764,
+      "sha256": "4a0f00cb5b7285e7b5b5f3571833e8220f29d22c3ac3fe9d00c3d0f6f4015332"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f025.png",
+      "status": "added",
+      "lines": 8401,
+      "bytes": 2245899,
+      "sha256": "18a4dced6a841464fc1f9543ee9f53a8bd6e90cfb493c8db6a95630d11242ec5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f026.png",
+      "status": "added",
+      "lines": 8161,
+      "bytes": 2245594,
+      "sha256": "caf59453c38cd54460c4aaf6342f2cfef43da32786b76de3757b6c79a16c49d6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f027.png",
+      "status": "added",
+      "lines": 8525,
+      "bytes": 2243659,
+      "sha256": "b8a7f6c8acad0c84842c0d4e337294d07ac5e0dfdf4db64da0cc1fd69abdceff"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f028.png",
+      "status": "added",
+      "lines": 8438,
+      "bytes": 2244285,
+      "sha256": "c0eb9414b68cbd3ab8b3a4af821eeef16b1d8fbc025a921c6f5b2487870e3fb7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f029.png",
+      "status": "added",
+      "lines": 8360,
+      "bytes": 2242122,
+      "sha256": "52b5915ffef654655b385fe6ea49bcd764012034e4fa07a5f029a11c860996fc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f030.png",
+      "status": "added",
+      "lines": 8325,
+      "bytes": 2239730,
+      "sha256": "985869accdba5a013ef919eb1314136ef1df823fe70555872b1e81094ba31bc4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f031.png",
+      "status": "added",
+      "lines": 8383,
+      "bytes": 2239493,
+      "sha256": "34d1a9e8922ee846e079d915c4f369e64f41ca16c98d08a4920b3eeec253a9f1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f032.png",
+      "status": "added",
+      "lines": 8161,
+      "bytes": 2237696,
+      "sha256": "6255e33d52398e5cb317000cb28fee127a14ba509a9214e9270f25f01b56adb0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f033.png",
+      "status": "added",
+      "lines": 8176,
+      "bytes": 2234272,
+      "sha256": "8e6ecb5dae2abc7115fb51ce2b6231ff3f74c63edf94b20f56206cbc1bf07986"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f034.png",
+      "status": "added",
+      "lines": 8312,
+      "bytes": 2233238,
+      "sha256": "7cd12af92aa26cda34b0d080a2d0f29c9847b63cca75ec5039b01c56f93bd668"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f035.png",
+      "status": "added",
+      "lines": 8455,
+      "bytes": 2231365,
+      "sha256": "baecb0d6a9eccc8bcd54627bfd436c96dd4f3c481c71f2a52099a5ebc0dc6d3a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f036.png",
+      "status": "added",
+      "lines": 8292,
+      "bytes": 2230755,
+      "sha256": "23587c3d7377e14cb074a20f29e7c24ca5380a6b0190bf741ef2a7e6ac1f633c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f037.png",
+      "status": "added",
+      "lines": 8246,
+      "bytes": 2226068,
+      "sha256": "91098c1106f0da32f1e8b8fc2ed1036a41b441930a9ce40ed4de730a82268d5e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f038.png",
+      "status": "added",
+      "lines": 8127,
+      "bytes": 2223320,
+      "sha256": "e4335d15b000f7a2375bc07d8e2c3b98ca5f68f9fecf503cd370ac7bec76f0d7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f039.png",
+      "status": "added",
+      "lines": 8171,
+      "bytes": 2224427,
+      "sha256": "84e6ad520997a9db8c190270e50db3100711a5c3b49a1feb6f865041405c8c75"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f040.png",
+      "status": "added",
+      "lines": 8289,
+      "bytes": 2222432,
+      "sha256": "5353048af61a2a39d1dc47d945a970e51dc09ff862a82d9907c77b1b8af39c72"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f041.png",
+      "status": "added",
+      "lines": 8325,
+      "bytes": 2219235,
+      "sha256": "785a5528a34495717098cdd0fe4df76ec45b0058fad2c70a6f45100e29dd8da5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f042.png",
+      "status": "added",
+      "lines": 8189,
+      "bytes": 2218832,
+      "sha256": "94e69577c6c29d78138e5a51253dffb5d0e85d50c11d8800d68ad973f04a51bd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f043.png",
+      "status": "added",
+      "lines": 8333,
+      "bytes": 2217998,
+      "sha256": "38a27bba7b84489bcfe38ebdeae02736b74246b778bfd8e6c37339c06d766a9b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f044.png",
+      "status": "added",
+      "lines": 8333,
+      "bytes": 2217998,
+      "sha256": "38a27bba7b84489bcfe38ebdeae02736b74246b778bfd8e6c37339c06d766a9b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f045.png",
+      "status": "added",
+      "lines": 8333,
+      "bytes": 2217998,
+      "sha256": "38a27bba7b84489bcfe38ebdeae02736b74246b778bfd8e6c37339c06d766a9b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f046.png",
+      "status": "added",
+      "lines": 5531,
+      "bytes": 1449629,
+      "sha256": "ae544fc054780102629bf2f36d66832a1f82bde8cb92d610c34fde42e02dfd0a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f047.png",
+      "status": "added",
+      "lines": 5531,
+      "bytes": 1449629,
+      "sha256": "ae544fc054780102629bf2f36d66832a1f82bde8cb92d610c34fde42e02dfd0a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f048.png",
+      "status": "added",
+      "lines": 5454,
+      "bytes": 1448741,
+      "sha256": "752dd23821fce02ef231a139ecf659391bf9d576fcf2888788bcd80247687991"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f049.png",
+      "status": "added",
+      "lines": 5430,
+      "bytes": 1447472,
+      "sha256": "174db4e64286d0591bf09d635fae755928e24dffd342e356eb985d8c5bff670f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f050.png",
+      "status": "added",
+      "lines": 5617,
+      "bytes": 1445834,
+      "sha256": "804ae2129db2f7855643ed247a3ff60474e54923e537fded6a4f8c157c8ee3c3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f051.png",
+      "status": "added",
+      "lines": 5565,
+      "bytes": 1442188,
+      "sha256": "82ad1921f9121bcf0c823f261624a76e46a19ac784f3dd718aad889ca8b6401e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f052.png",
+      "status": "added",
+      "lines": 5269,
+      "bytes": 1440721,
+      "sha256": "ae9a46d2da2b87e37efeed53bb171f0cde827fa851913ea8136fdaf49f88145e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f053.png",
+      "status": "added",
+      "lines": 5674,
+      "bytes": 1436320,
+      "sha256": "3da45a410d95e3fb099b1a8294e37ac94b1b699c01de6a834e920e8633b9f4cc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f054.png",
+      "status": "added",
+      "lines": 5668,
+      "bytes": 1434345,
+      "sha256": "86f240a17700415c08141461269bcdb0c1ecf8d29bea884b316325189f387593"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f055.png",
+      "status": "added",
+      "lines": 5408,
+      "bytes": 1429173,
+      "sha256": "3185ce1b943e87948fb707dc833d58546d1ec470c0e5d0286cc4bdb598ff3b18"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f056.png",
+      "status": "added",
+      "lines": 5378,
+      "bytes": 1425300,
+      "sha256": "83c49e2a45cd08264e8b2aba828fb1f5861c85c0012d52ea2f862dfdf4f54f28"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f057.png",
+      "status": "added",
+      "lines": 5461,
+      "bytes": 1421333,
+      "sha256": "8fef48317b2008b1fdb2014bc34e1e327e8ef2e7609d8df8813589c8abc4cbc2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f058.png",
+      "status": "added",
+      "lines": 5427,
+      "bytes": 1418343,
+      "sha256": "48cf378626b6a1f8507242908b986f0194478df209962d8af42b90afc6c851b9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f059.png",
+      "status": "added",
+      "lines": 5381,
+      "bytes": 1414834,
+      "sha256": "ad7400ae84e19594be80d619e4fb6accb2847f03ab2b3d53ec55cf2fd06d9262"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f060.png",
+      "status": "added",
+      "lines": 5349,
+      "bytes": 1409515,
+      "sha256": "52818c1b376a70083617be236c665948dc0e3e866d58c252e5f5387cb8fefd10"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f061.png",
+      "status": "added",
+      "lines": 5228,
+      "bytes": 1407998,
+      "sha256": "dc9855c265321eae3c12092a7f2408bf3e54b44aeb70e5148c59a12a36578e85"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f062.png",
+      "status": "added",
+      "lines": 5419,
+      "bytes": 1401769,
+      "sha256": "a2806cb27207810a6b01c42b0bb0274a024b9176d70d77afa00ad4ef9ebab9e3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f063.png",
+      "status": "added",
+      "lines": 5263,
+      "bytes": 1400450,
+      "sha256": "75999440d1ceb2abbc2d8d95439d21ba3ea949231b3cb24708a61c0e376da8d3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f064.png",
+      "status": "added",
+      "lines": 5354,
+      "bytes": 1399127,
+      "sha256": "b88f55f9c7640a69f61cb155e7dee931f5646591d4e50834afd4e00f6c763214"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f065.png",
+      "status": "added",
+      "lines": 5202,
+      "bytes": 1397668,
+      "sha256": "19b84b1ef6d4613df6a355125844d463035965a7b5afa57698ce1e88c3e3b202"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f066.png",
+      "status": "added",
+      "lines": 5321,
+      "bytes": 1396127,
+      "sha256": "b6f02c6a8e2f8c4f87ad752934c8e1bc4ca3eb01547a4b4139a52c0e530c53b8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f067.png",
+      "status": "added",
+      "lines": 5321,
+      "bytes": 1396127,
+      "sha256": "b6f02c6a8e2f8c4f87ad752934c8e1bc4ca3eb01547a4b4139a52c0e530c53b8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f068.png",
+      "status": "added",
+      "lines": 5709,
+      "bytes": 1516718,
+      "sha256": "e1fb946c9456f04a9e82a250ffa46b5fbcf8b562c2d2f4468ec820ca7e9d8163"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f069.png",
+      "status": "added",
+      "lines": 6192,
+      "bytes": 1605815,
+      "sha256": "dd34c92422dc2a08241c442ad2a4ffc3998d68db0e2ba5744400bd1dd6c2a664"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f070.png",
+      "status": "added",
+      "lines": 6251,
+      "bytes": 1606910,
+      "sha256": "e878b00ef2839d55b923dcb18d9d2abfc9660f4b1667050930a921b209c598cd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f071.png",
+      "status": "added",
+      "lines": 6260,
+      "bytes": 1601919,
+      "sha256": "ddae0b00441c071a46ad802b58c6d30891f64a00939a9570e8890adef17e2be8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f072.png",
+      "status": "added",
+      "lines": 5994,
+      "bytes": 1600585,
+      "sha256": "a3df7cb4a123aaa959a02cb98a08116713528fb9e626c49cec8022ffe838c603"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f073.png",
+      "status": "added",
+      "lines": 6090,
+      "bytes": 1598214,
+      "sha256": "aed226b9a69f164ec532a69d280d713601b44b85d6b528847032f9eb0640c64f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f074.png",
+      "status": "added",
+      "lines": 6004,
+      "bytes": 1596537,
+      "sha256": "9912bdc62eb186e54bc48ea37b4500038bb9a08629d66ab91486b07b9162af9b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f075.png",
+      "status": "added",
+      "lines": 6161,
+      "bytes": 1591872,
+      "sha256": "d64b0cf6eb2ac5c8bcf9613ca5b08fbe7286a48ad946e5d81f90fbc63bd1e64d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f076.png",
+      "status": "added",
+      "lines": 5985,
+      "bytes": 1590444,
+      "sha256": "c378e45d0e164ad62e4984ef60a8704d15825f8c129f43aac2797a74cbd2b2da"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f077.png",
+      "status": "added",
+      "lines": 5932,
+      "bytes": 1586919,
+      "sha256": "253279a965929d0323f8e449c1ea49b3da62a5727c000211e28362c91fdaa8d6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f078.png",
+      "status": "added",
+      "lines": 5977,
+      "bytes": 1583677,
+      "sha256": "c92cc06ec7b0d1a60b31901cb8e9d6f1f29d410484a5ccd9b4b09703e171f6b4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f079.png",
+      "status": "added",
+      "lines": 6131,
+      "bytes": 1580913,
+      "sha256": "ad652f7f16fa94836223964b905f1a62eaff047629546bb65f7aff05c721f919"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f080.png",
+      "status": "added",
+      "lines": 5921,
+      "bytes": 1576654,
+      "sha256": "f05f1248623b9a2abe15bac53f31b2a19fd96188ec5dbd1cb998f65f498db406"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f081.png",
+      "status": "added",
+      "lines": 6211,
+      "bytes": 1575863,
+      "sha256": "00000f029da12280912aebfbbbc7fc9cec96eaf3f80f9256d7ae605df28887d6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f082.png",
+      "status": "added",
+      "lines": 5977,
+      "bytes": 1572292,
+      "sha256": "e1b682a5d5d6cdfaf1712e43666313908e32bb2187f567609536a90c9cc36059"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f083.png",
+      "status": "added",
+      "lines": 5982,
+      "bytes": 1569578,
+      "sha256": "5d4602c4a82080e1c19a6160a7f4270e231823f60d236e1c28becd0602d3f8a7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f084.png",
+      "status": "added",
+      "lines": 6032,
+      "bytes": 1566773,
+      "sha256": "0c11232f64ae6ae6986d45b7d339590f4a0265ef50269b047a09e3e0536a4235"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f085.png",
+      "status": "added",
+      "lines": 5979,
+      "bytes": 1564086,
+      "sha256": "123001c718b24c7be82ec1e9fca9ca9eb450de2164149b2475b10b356cf60107"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f086.png",
+      "status": "added",
+      "lines": 5964,
+      "bytes": 1561838,
+      "sha256": "5cb48158fce41a5e3c317ddf14754691e2ada83faa5974fa70d9fabfc8af30c4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f087.png",
+      "status": "added",
+      "lines": 5952,
+      "bytes": 1562384,
+      "sha256": "ea5cfc3ffc851f1b9f07f081f885e1ddb69933f142c8a0ba285602ec591c7acb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f088.png",
+      "status": "added",
+      "lines": 5964,
+      "bytes": 1559517,
+      "sha256": "99600f0ae725a69e723af01df5fe52807adda5bfd3074075850b60ceb909cdeb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f089.png",
+      "status": "added",
+      "lines": 5964,
+      "bytes": 1559517,
+      "sha256": "99600f0ae725a69e723af01df5fe52807adda5bfd3074075850b60ceb909cdeb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f090.png",
+      "status": "added",
+      "lines": 8675,
+      "bytes": 2188999,
+      "sha256": "cd7fcea15dee4663339562bf7fbfd736ee7438ab9b8053e29a90f460c2ef9eec"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f091.png",
+      "status": "added",
+      "lines": 8927,
+      "bytes": 2304914,
+      "sha256": "d01ff2cf9b9c0d7bfdbf20e807fe2adbfc3774455445bd9151dc4f80859cd7e3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f092.png",
+      "status": "added",
+      "lines": 9173,
+      "bytes": 2303005,
+      "sha256": "b1dc99804898ba006f10123d583e777ecbdc5bf1d25e675a5620bb560d82ff0a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f093.png",
+      "status": "added",
+      "lines": 9113,
+      "bytes": 2301041,
+      "sha256": "960e8671d8a0e38be5de32a189bf8d203b45932db339e9af2104a2183ebd42f8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f094.png",
+      "status": "added",
+      "lines": 9180,
+      "bytes": 2298563,
+      "sha256": "1c2e46686926ffc839d0e358b54c7f982fd797696de4efca566613f5a1a93945"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f095.png",
+      "status": "added",
+      "lines": 9145,
+      "bytes": 2295391,
+      "sha256": "ec5ea45a86cef389b1e6f4c1c1641bb281d315a5ef372f4ed1d6aad91417009f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f096.png",
+      "status": "added",
+      "lines": 9023,
+      "bytes": 2292081,
+      "sha256": "d9bfa0b397f00df7bcf443d5b84b19715ac29681e717ad2ad6452bfd180d045b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f097.png",
+      "status": "added",
+      "lines": 9222,
+      "bytes": 2288250,
+      "sha256": "490eda543e96769a29ce58c95f6e69a69847e7aacbbd116b3be8a40d69182e9a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f098.png",
+      "status": "added",
+      "lines": 9053,
+      "bytes": 2286185,
+      "sha256": "3448372bd0b8d10a39dbfc63095d604873fe4ba6b8b99b6f24ed5e390aed2511"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f099.png",
+      "status": "added",
+      "lines": 8984,
+      "bytes": 2282644,
+      "sha256": "23023931e61b0713d923ce5f4bf170c30992720101749f26f8903aae580818c8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f100.png",
+      "status": "added",
+      "lines": 9076,
+      "bytes": 2277699,
+      "sha256": "e700c90edc5d955a907c6b837bc17588e3a1e0883cd65f128b4de20ac22ec8e4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f101.png",
+      "status": "added",
+      "lines": 9076,
+      "bytes": 2274136,
+      "sha256": "22da7509ec2474d54d62818e85af39a00a3844c3438a3380521f4132dfe2e3fe"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f102.png",
+      "status": "added",
+      "lines": 8987,
+      "bytes": 2269760,
+      "sha256": "37e9e0c94699f3a58916fb10d7051fe6c57757d5425981aae0520d0ea1c5976f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f103.png",
+      "status": "added",
+      "lines": 9201,
+      "bytes": 2265616,
+      "sha256": "e01f78682f30b2c4cdf5fef48f7daa20331e56d67bcfabb16edcde6f2f90ce6b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f104.png",
+      "status": "added",
+      "lines": 9093,
+      "bytes": 2262592,
+      "sha256": "7e1a513683144aa43877c761188a13e56196f1758227fcde422e08f7f390e39e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f105.png",
+      "status": "added",
+      "lines": 9024,
+      "bytes": 2260343,
+      "sha256": "1b411797f9b4601a8047cb70f9aa06df85e773a6e4aab0ee59663eccad33604f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f106.png",
+      "status": "added",
+      "lines": 8902,
+      "bytes": 2258787,
+      "sha256": "52a90647c8b80f8e5fb30162f1c2b6daa0c6e724f6b82c3e4ffde84a6f8a7625"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f107.png",
+      "status": "added",
+      "lines": 9061,
+      "bytes": 2257826,
+      "sha256": "23296ea7f9a21f266fe8598a9664346da9e2361778d66dd4e4ddf5e02f3c144c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f108.png",
+      "status": "added",
+      "lines": 9061,
+      "bytes": 2257826,
+      "sha256": "23296ea7f9a21f266fe8598a9664346da9e2361778d66dd4e4ddf5e02f3c144c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f109.png",
+      "status": "added",
+      "lines": 2865,
+      "bytes": 775684,
+      "sha256": "a3d24f92a096a2256a6fa2d9031ba3775e8ec35a7196c9068dd93c039968bdf3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f110.png",
+      "status": "added",
+      "lines": 3010,
+      "bytes": 810174,
+      "sha256": "ef444224068c1914d8aa89dd030affdc391ef9eeb5f62e5ab0b456c34816c40d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f111.png",
+      "status": "added",
+      "lines": 2981,
+      "bytes": 807733,
+      "sha256": "40c6d9a6003929afee9d87ccff593f8e36666bd5545d2be364e129a5b8f4e782"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f112.png",
+      "status": "added",
+      "lines": 3064,
+      "bytes": 816920,
+      "sha256": "b65b2c14f14f4f624e8dc1266af50a2a3b4151df16f0501684cf0e3b40cbd3ad"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f113.png",
+      "status": "added",
+      "lines": 3088,
+      "bytes": 816092,
+      "sha256": "853b631ba93af5a36d7beeb6866a7c1e2e6f27113190e6aa789fe0419f81a234"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f114.png",
+      "status": "added",
+      "lines": 3141,
+      "bytes": 811591,
+      "sha256": "e065d06520efdf027accded25fa428aabccb93cbd4fc7860f95f48afe3f5052c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f115.png",
+      "status": "added",
+      "lines": 3114,
+      "bytes": 810945,
+      "sha256": "4b53eaf0718f3274d8a5cb0cb9f0e1970cdd426fd2db3f73cd428d1b5deeb8e2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f116.png",
+      "status": "added",
+      "lines": 3167,
+      "bytes": 807252,
+      "sha256": "117915bacc45eda1828e1eef7b0e478fd3ea81c0568ce3af28862e98bbb81f05"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f117.png",
+      "status": "added",
+      "lines": 3115,
+      "bytes": 806119,
+      "sha256": "6641f9c656c8c8e028e8bf1dcdbfaf751f8cfc376a52c290d148ee5eaeba2140"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f118.png",
+      "status": "added",
+      "lines": 3092,
+      "bytes": 803203,
+      "sha256": "9ae73ec73ca4fd9215a403560a472c0924fc640db036260d260554dfe69ce21c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f119.png",
+      "status": "added",
+      "lines": 3089,
+      "bytes": 800474,
+      "sha256": "6a52e907da535f57e50cec89dc5df0b0db4770ef19a861c313524f7c1faf0217"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f120.png",
+      "status": "added",
+      "lines": 2992,
+      "bytes": 799296,
+      "sha256": "ed5917f367160fb4c2aabcf4ae32fc3f5e670236adc29f45a462e35e346ea5bb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f121.png",
+      "status": "added",
+      "lines": 3035,
+      "bytes": 796590,
+      "sha256": "cc7cc650b08e72b061c3d4e5b07be2edb833fe0ecd3f2193fc31c12793d3c7cd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f122.png",
+      "status": "added",
+      "lines": 3110,
+      "bytes": 795476,
+      "sha256": "2960e4d4e815da61fc05939b10cd70f16ebdecf802b4a0354882d31f04112e71"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f123.png",
+      "status": "added",
+      "lines": 3081,
+      "bytes": 792712,
+      "sha256": "fcb1128498f5f5553c3a9ed4448ad663f1d6b9ac0bdb737b186ee2b22705367b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f124.png",
+      "status": "added",
+      "lines": 3049,
+      "bytes": 790939,
+      "sha256": "b5d5c430056a6ef17aa24325564d776e0dcf74549f40bba952a01dcfe5c4b96e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f125.png",
+      "status": "added",
+      "lines": 3081,
+      "bytes": 790532,
+      "sha256": "962aecd33537e7f4f630eb0b34893546412b80bd94185797cff9e918b30eebbf"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f126.png",
+      "status": "added",
+      "lines": 3034,
+      "bytes": 789708,
+      "sha256": "8d1ae9e7d11b80e8b94e480dbe4147d01be1fabec2481832e8604f89cfc382f7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f127.png",
+      "status": "added",
+      "lines": 3034,
+      "bytes": 789708,
+      "sha256": "8d1ae9e7d11b80e8b94e480dbe4147d01be1fabec2481832e8604f89cfc382f7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f128.png",
+      "status": "added",
+      "lines": 8175,
+      "bytes": 2227553,
+      "sha256": "76c70722ab51ba5f57febf0df5bf74ae7974884156d695f24c6412aa6c8d52e9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f129.png",
+      "status": "added",
+      "lines": 8357,
+      "bytes": 2228320,
+      "sha256": "190c074e43ef36d66a0adc888d6689a99e7098eb0240f913f2ba8c2398d30497"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f130.png",
+      "status": "added",
+      "lines": 8231,
+      "bytes": 2225145,
+      "sha256": "605ba6794b62143e0fda2364fe0107f31307c7ed4153816663586a635ead448a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f131.png",
+      "status": "added",
+      "lines": 8306,
+      "bytes": 2226617,
+      "sha256": "139664a9c6a53490d7eec765e43d1f1365cedf3ae36bc7ce32d972d63523738c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f132.png",
+      "status": "added",
+      "lines": 8440,
+      "bytes": 2225507,
+      "sha256": "2ce8abb4b8bc2425983c430525edbeae8f3e29165fa855b32f5856cea4c16a81"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f133.png",
+      "status": "added",
+      "lines": 8145,
+      "bytes": 2222358,
+      "sha256": "db54b3855fc9e11c4df851fa8dc58c16b701b00ae83818361b3666f537ae3c90"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f134.png",
+      "status": "added",
+      "lines": 8330,
+      "bytes": 2219801,
+      "sha256": "2b7cf4bd1741c4f8428fd4ed8e870321310343dfc03791b2531484d6c318d9f0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f135.png",
+      "status": "added",
+      "lines": 8226,
+      "bytes": 2218101,
+      "sha256": "187833b274646ac73e54914b73090b0bbb7a618b0c3ba19f17663c6bf7328faa"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f136.png",
+      "status": "added",
+      "lines": 8092,
+      "bytes": 2214914,
+      "sha256": "5a4b6a185e67515a1028f78254bb6bf0d56a26cc42f99b1b5c32926728da6fd8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f137.png",
+      "status": "added",
+      "lines": 8263,
+      "bytes": 2212108,
+      "sha256": "d22858e310318e4d8d286e47b28bc68597f46506aec1ea5a3974c2ba9d8f5191"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f138.png",
+      "status": "added",
+      "lines": 8156,
+      "bytes": 2208740,
+      "sha256": "9c453faf77406ce7057f2b2e2a4602780f39f543a978d90104459966e9d7a7b6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f139.png",
+      "status": "added",
+      "lines": 8297,
+      "bytes": 2208341,
+      "sha256": "24e2a2c0f0a09f619b8979bcf166bc5f9b6db14ca5b9e26dc84a44fecda900cc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f140.png",
+      "status": "added",
+      "lines": 8264,
+      "bytes": 2206898,
+      "sha256": "b91fbebb51194d28920af77b2fc0347f4379fb955ed42b2f4c322d7f6f74312c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f141.png",
+      "status": "added",
+      "lines": 8262,
+      "bytes": 2206231,
+      "sha256": "3cae7643666c5115c77e11047fc7a14ba46d477dbc2fa172664dbcb1fdf017d0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f142.png",
+      "status": "added",
+      "lines": 8226,
+      "bytes": 2203969,
+      "sha256": "0abe7b3a909ce83d8503e8f496e58e5526cc8c6896ee72394ea1bc9c6f034605"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/B/f143.png",
+      "status": "added",
+      "lines": 8226,
+      "bytes": 2203969,
+      "sha256": "0abe7b3a909ce83d8503e8f496e58e5526cc8c6896ee72394ea1bc9c6f034605"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f000.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f001.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f002.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f003.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f004.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f005.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f006.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f007.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f008.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f009.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f010.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f011.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f012.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f013.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f014.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f015.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f016.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f017.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f018.png",
+      "status": "added",
+      "lines": 90,
+      "bytes": 44793,
+      "sha256": "4fc6ec16fd3e94c79e3edbb6cf917c8a21c7bdc8e9342b830827c33c4b551ea8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f019.png",
+      "status": "added",
+      "lines": 7851,
+      "bytes": 2076439,
+      "sha256": "7195272c22da3f6703ac808c4e732eecd136211cea3735880c6ae8aaf9eb8830"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f020.png",
+      "status": "added",
+      "lines": 7780,
+      "bytes": 2078144,
+      "sha256": "385724ec82618a8180ae811e20e91c9345ce8e4a11a8b35055da22d3684d164c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f021.png",
+      "status": "added",
+      "lines": 7848,
+      "bytes": 2076700,
+      "sha256": "7549e6e48687c19c1a18414bae027b818fae138a74c782282e60c02b44dc8508"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f022.png",
+      "status": "added",
+      "lines": 7877,
+      "bytes": 2076415,
+      "sha256": "311c70c4e2d3533043d9224d1a3456a0a91e6bbf94d3b7b40e26fc6da32da23c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f023.png",
+      "status": "added",
+      "lines": 7922,
+      "bytes": 2074965,
+      "sha256": "1c42bd4e369f9dfb926bc4ae4bb1121a7d627e8e018b9dee0c373d6cede26912"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f024.png",
+      "status": "added",
+      "lines": 7695,
+      "bytes": 2075443,
+      "sha256": "ccde978871c02ff10f26cf288d3e22b1d63a691c7a4f1fdb6fb0e74d69204b68"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f025.png",
+      "status": "added",
+      "lines": 7831,
+      "bytes": 2073536,
+      "sha256": "a0c4a0124817dbdff97485c03051e4ce00c5bc8f2e0263d38ef516c05a7d0194"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f026.png",
+      "status": "added",
+      "lines": 7841,
+      "bytes": 2071403,
+      "sha256": "8585332c34ef905ff4e528c2bb71190145b5d1ddb303c4fb4f7a33c9596bb7c2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f027.png",
+      "status": "added",
+      "lines": 7826,
+      "bytes": 2070261,
+      "sha256": "235cbff361f1de1848a623cf6c9916f5f37904906ce7912fef29568401b24df1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f028.png",
+      "status": "added",
+      "lines": 7644,
+      "bytes": 2070373,
+      "sha256": "07d781cf9191f2bd10fcd6690397ef1b73a67bf53e1e6db40730761554539426"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f029.png",
+      "status": "added",
+      "lines": 7744,
+      "bytes": 2068114,
+      "sha256": "10f9f40ed86e1dcb4b5ae1cd3dece59eba38f2a8da17a3e55057cb6761e87202"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f030.png",
+      "status": "added",
+      "lines": 7827,
+      "bytes": 2067871,
+      "sha256": "58d50405454a27c6bb51fb4b2e371ce98c5d06b924381c6d35c098b34c5df424"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f031.png",
+      "status": "added",
+      "lines": 7661,
+      "bytes": 2066022,
+      "sha256": "14845c496f40713c1613b19ba149fb04c447cc40c291f1735dce5b31b5947bf5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f032.png",
+      "status": "added",
+      "lines": 7898,
+      "bytes": 2064273,
+      "sha256": "5d6771e3825c14e4c06e4d82891ec1637dfcf6a355013fb147629a5bdd837927"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f033.png",
+      "status": "added",
+      "lines": 7904,
+      "bytes": 2063401,
+      "sha256": "cb9478ae3cbbe90915419e723dd05f07970734a6f4380a2b972e7c935162c381"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f034.png",
+      "status": "added",
+      "lines": 7733,
+      "bytes": 2061078,
+      "sha256": "ac86d950413b3a662a93265c76251ec7d26f9c4b90e9cd40f44b9902eb0deec9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f035.png",
+      "status": "added",
+      "lines": 7891,
+      "bytes": 2060131,
+      "sha256": "b1eeced9599d61b4554d435862efeb5697b6a87ea7c5ed26e16d1e873954c3cd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f036.png",
+      "status": "added",
+      "lines": 7904,
+      "bytes": 2059117,
+      "sha256": "d1d5d9cf3446aa5cad5e920114adc88b35a97044cdb84ecda75fe72368f81ca9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f037.png",
+      "status": "added",
+      "lines": 7945,
+      "bytes": 2058712,
+      "sha256": "571c3f09c9b047707bf40a2310b19262e9d739f77e5709489cc89d0354c06c0f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f038.png",
+      "status": "added",
+      "lines": 7891,
+      "bytes": 2057724,
+      "sha256": "1b97c9527a596915cbfde628e643648a7e00ed9feb0e8f5369e74046bea951ce"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f039.png",
+      "status": "added",
+      "lines": 7802,
+      "bytes": 2057797,
+      "sha256": "36f810b2dff0144d9e0724369285f282488c71a0f6acb17f4aa90748f745224e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f040.png",
+      "status": "added",
+      "lines": 7787,
+      "bytes": 2055965,
+      "sha256": "db0f103298de59c3d91b9ac124ee1a733c382c2307cb1a66d5940b780eb7f1e6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f041.png",
+      "status": "added",
+      "lines": 7689,
+      "bytes": 2055578,
+      "sha256": "19c2eb824604e65fe204e51b28d414e1e0881eb9c05d0cb0f8bb746c9838952f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f042.png",
+      "status": "added",
+      "lines": 7689,
+      "bytes": 2055578,
+      "sha256": "19c2eb824604e65fe204e51b28d414e1e0881eb9c05d0cb0f8bb746c9838952f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f043.png",
+      "status": "added",
+      "lines": 906,
+      "bytes": 256059,
+      "sha256": "bfa8e5030b83cd37d913a5f12826e86b0710bb36b40f1dd81189dcf16e5e517e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f044.png",
+      "status": "added",
+      "lines": 847,
+      "bytes": 257105,
+      "sha256": "9aa5450f12200eb8c12a2212128a474edb3208676173a6e8320aa06df73b8e33"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f045.png",
+      "status": "added",
+      "lines": 884,
+      "bytes": 257839,
+      "sha256": "ef17aa1ec3c526eecb56359d944ea2df574a68b0d31947ac5127663270f1819f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f046.png",
+      "status": "added",
+      "lines": 880,
+      "bytes": 256604,
+      "sha256": "61180c049fa9acbb4152ccf7f497a1b73e7a78f78a300d97702e224237cc42bb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f047.png",
+      "status": "added",
+      "lines": 987,
+      "bytes": 260994,
+      "sha256": "261a6a4fef2a665080f90f317db079da9fb893557a5edcfac998c9ddb44a1889"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f048.png",
+      "status": "added",
+      "lines": 863,
+      "bytes": 257664,
+      "sha256": "14c585027eb013b36a550a4c1eb327aa1a2ed6b67e8848ca13abad9f981b438a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f049.png",
+      "status": "added",
+      "lines": 913,
+      "bytes": 259609,
+      "sha256": "06c9575ed163ff57f526566c6933f28e15b5aab5ab0c262a93740e8989e0d3e6"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f050.png",
+      "status": "added",
+      "lines": 860,
+      "bytes": 258061,
+      "sha256": "0ea65b8ff42d93fa20e4d8a14945029c2a12588f28a38b66665694a7ae6820ed"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f051.png",
+      "status": "added",
+      "lines": 947,
+      "bytes": 263067,
+      "sha256": "40e8bc099d7c588d19319225f7b3bc94fcf8830f6163896cee1b7072f594ccc7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f052.png",
+      "status": "added",
+      "lines": 929,
+      "bytes": 256988,
+      "sha256": "0184c69c00a8d0144a56595ec74f06885d1e7040381827ca52333654a44ac229"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f053.png",
+      "status": "added",
+      "lines": 863,
+      "bytes": 256886,
+      "sha256": "e19da61a8c5ca758503952654a870081d544acbd0c86ef4821f12cae276a1fb4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f054.png",
+      "status": "added",
+      "lines": 802,
+      "bytes": 256065,
+      "sha256": "23a689dd381283805d9ef2469e9cb69693ce895f4c89104a703bcb1aa2de78ea"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f055.png",
+      "status": "added",
+      "lines": 993,
+      "bytes": 261521,
+      "sha256": "2dc9b0d62a6a2d99bc0a357b56b1ec1361aa0a9c563977947f129966adf6c897"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f056.png",
+      "status": "added",
+      "lines": 872,
+      "bytes": 254038,
+      "sha256": "58f0ea9defec2ab0009b9083c2753ba37bcaf5ba8499ee0668efa1d66099c245"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f057.png",
+      "status": "added",
+      "lines": 844,
+      "bytes": 254478,
+      "sha256": "c3ea9650c06747224d45d639a0e3f87859364ca8c0057fa2cf919dc782fe055c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f058.png",
+      "status": "added",
+      "lines": 863,
+      "bytes": 251383,
+      "sha256": "6f8030ff8d586be95ced965ed10224c8159db51a18eb0dfb4524a2eca5c8fd11"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f059.png",
+      "status": "added",
+      "lines": 939,
+      "bytes": 256906,
+      "sha256": "9b9a8196e0f288f3558ae2ae5ab401f8ba37b340ad973e651586460623976d3c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f060.png",
+      "status": "added",
+      "lines": 886,
+      "bytes": 250792,
+      "sha256": "fb2f6c3e53d6229ea6a9d39db511e2d1f5b9cfa5808ade30e73cd9c9a984ef0b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f061.png",
+      "status": "added",
+      "lines": 843,
+      "bytes": 251299,
+      "sha256": "f840bb6d6ace8913bb8b82c87fd9c829c157779376ff3849b52ba8d966e9ae05"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f062.png",
+      "status": "added",
+      "lines": 829,
+      "bytes": 249639,
+      "sha256": "6b7cf2058c48264110fa79686fd6fef01f755af4b6875a2e5b65d6abb5edb999"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f063.png",
+      "status": "added",
+      "lines": 882,
+      "bytes": 255768,
+      "sha256": "58436b69aa8c8c14d7ccaee09050b3331e0a337417f1e5f71b8bcd4246bce557"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f064.png",
+      "status": "added",
+      "lines": 822,
+      "bytes": 250474,
+      "sha256": "f4513e44606b448e841af07d3e78531060534adfb0c086a1d4d0d0abc7268504"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f065.png",
+      "status": "added",
+      "lines": 876,
+      "bytes": 251617,
+      "sha256": "29a2a7a59f2317fcec6afa8a123d98b2e5d1e6a8867fcaf2cad42832dd7e931b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f066.png",
+      "status": "added",
+      "lines": 810,
+      "bytes": 249851,
+      "sha256": "1fd9b02ce9a317d03a14898de0ff3918dce86be4760553596eb5a359b8627f16"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f067.png",
+      "status": "added",
+      "lines": 950,
+      "bytes": 255105,
+      "sha256": "67b6b8f6898aa9bc2e0c0ad6c61dc68d933e98f3b81889fcccab67d5322688ab"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f068.png",
+      "status": "added",
+      "lines": 871,
+      "bytes": 251002,
+      "sha256": "c052ad1d5c90018445afc7bee231739a78e61f5e995ea4523e8986a514dc3bfc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f069.png",
+      "status": "added",
+      "lines": 904,
+      "bytes": 253894,
+      "sha256": "bbba8e972b64d937d0b70ac9346ff7dd6878f2eeace67c589628ee3d926c7a26"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f070.png",
+      "status": "added",
+      "lines": 876,
+      "bytes": 252650,
+      "sha256": "b1d9405851cd6e83e1782f94d845c31ac899f5c26ab4ed0ac98edd764514a47a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f071.png",
+      "status": "added",
+      "lines": 898,
+      "bytes": 258065,
+      "sha256": "073212ef30967c182fb583d0bd3c6bd104a6593e87b3c165e7ca0a34b5c81448"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f072.png",
+      "status": "added",
+      "lines": 6000,
+      "bytes": 1548381,
+      "sha256": "cecff7a30bb27bc9b3fe1c6429840e8f9e009726558c42633c6fff613e78702c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f073.png",
+      "status": "added",
+      "lines": 6306,
+      "bytes": 1613150,
+      "sha256": "a839355fbeeb1b3e6441144548916eb7aa3fc06b3ea4ac0f753c6aa5fd2d1867"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f074.png",
+      "status": "added",
+      "lines": 6306,
+      "bytes": 1613150,
+      "sha256": "a839355fbeeb1b3e6441144548916eb7aa3fc06b3ea4ac0f753c6aa5fd2d1867"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f075.png",
+      "status": "added",
+      "lines": 6313,
+      "bytes": 1611652,
+      "sha256": "c40dde088b23449b16487b67c21d55eb4e414a42816e0f0aad1bb84ede867df3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f076.png",
+      "status": "added",
+      "lines": 6320,
+      "bytes": 1611603,
+      "sha256": "05d4976b263566240657c9154f71538ba513fc18a0f409fb318b511bd8e793d7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f077.png",
+      "status": "added",
+      "lines": 6336,
+      "bytes": 1609669,
+      "sha256": "28958f4b879094cea79b3adc6b136141ec96948bdf4e906727b89fbdbbc82e3e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f078.png",
+      "status": "added",
+      "lines": 6321,
+      "bytes": 1607504,
+      "sha256": "a7aa2ff3201d63861ec079f2b0ca0e0a70c59064f2e778b0d4bcb62abf226ece"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f079.png",
+      "status": "added",
+      "lines": 6220,
+      "bytes": 1602426,
+      "sha256": "c096129b3d65f45cb58f07c89e7823eed0a05c40a533fc31540502c6db445eb3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f080.png",
+      "status": "added",
+      "lines": 6181,
+      "bytes": 1601257,
+      "sha256": "155b857b82f5ac735b4a70a6bfd02caac41719e9588c89c96de71a31245de50f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f081.png",
+      "status": "added",
+      "lines": 6306,
+      "bytes": 1601469,
+      "sha256": "073fb9e739a5e8a291dc854e9384378242718b344cdd3ed3a8d642175da11994"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f082.png",
+      "status": "added",
+      "lines": 6180,
+      "bytes": 1597982,
+      "sha256": "2e99b5317932765806f3e780755c3aa6d0323705f325eaa9fd50ebb2de01e8f4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f083.png",
+      "status": "added",
+      "lines": 6324,
+      "bytes": 1595193,
+      "sha256": "9365dab1007d6901c5766c87fa33c78ff02d3481d1e53db463f593a38e450e64"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f084.png",
+      "status": "added",
+      "lines": 6212,
+      "bytes": 1592127,
+      "sha256": "f5e7eaec02ec6ced1b0ffbd568b3af36ac0127f41d295f6ce17dd88980234bbf"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f085.png",
+      "status": "added",
+      "lines": 6213,
+      "bytes": 1591445,
+      "sha256": "a3ab84be426f80ceec459ce368b34b10abcb1e397bddd55e96ac3cbcbd980932"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f086.png",
+      "status": "added",
+      "lines": 6165,
+      "bytes": 1585212,
+      "sha256": "f09e6b5f1162ae9a8f59e1a090391d2677474b34518dac9d02e9dc29cc337277"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f087.png",
+      "status": "added",
+      "lines": 6125,
+      "bytes": 1583568,
+      "sha256": "635ea54452b4d215a6e13e2eb7bcafa228e9e9fb0a8856116d32be7bd51e85d4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f088.png",
+      "status": "added",
+      "lines": 6128,
+      "bytes": 1580541,
+      "sha256": "79968fd4eb0a9e52b93b4c1249297192b5aae891730bb52346df0fbd60fb7983"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f089.png",
+      "status": "added",
+      "lines": 6106,
+      "bytes": 1576673,
+      "sha256": "820b06ae643afce452f89fb46832ca7977a097d7a37b9df0592f65403735ac99"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f090.png",
+      "status": "added",
+      "lines": 6101,
+      "bytes": 1576095,
+      "sha256": "96e3cb8e60497c3d03c457e8730e9edaa3e75b2c57d48e5642ef9c891cf626c4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f091.png",
+      "status": "added",
+      "lines": 6107,
+      "bytes": 1578320,
+      "sha256": "13d333b6edd28b91d61021845dd0a9e4d0ede1687f414cb7be0b9c4276538f67"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f092.png",
+      "status": "added",
+      "lines": 6271,
+      "bytes": 1576405,
+      "sha256": "3942833bf0cbb5ad9ce7cf2d4924f419eab06eab530377c9685a9b9c8eb8cbfc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f093.png",
+      "status": "added",
+      "lines": 5992,
+      "bytes": 1575551,
+      "sha256": "e505f3fc4d62f633882a6924f06bb640bd9e8843e739f85d68fbae8fde155a60"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f094.png",
+      "status": "added",
+      "lines": 5957,
+      "bytes": 1574640,
+      "sha256": "b0d32afd06f44c19d1e8df56ced503f4fa1c79e78b1fe91bb44ffb2b79c1ffa2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f095.png",
+      "status": "added",
+      "lines": 5991,
+      "bytes": 1573174,
+      "sha256": "873da361c0a408c349fdc80c99472f1a6511c5c766c077856034cf30a225dac3"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f096.png",
+      "status": "added",
+      "lines": 6209,
+      "bytes": 1572976,
+      "sha256": "2d9a621424197ea8d8298fc5ae9135cb54428aa5b32765e4c2862984d1cb674f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f097.png",
+      "status": "added",
+      "lines": 6209,
+      "bytes": 1572976,
+      "sha256": "2d9a621424197ea8d8298fc5ae9135cb54428aa5b32765e4c2862984d1cb674f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f098.png",
+      "status": "added",
+      "lines": 8785,
+      "bytes": 2218643,
+      "sha256": "2e05b0f93284edf000f4f3ef4d4da58ee10289b79ea2d4077508c4c71b177222"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f099.png",
+      "status": "added",
+      "lines": 9134,
+      "bytes": 2290197,
+      "sha256": "f4a3fbff4b21e88da16e1685cf3735421ef0b8e06b3d49f6033f63504884d29a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f100.png",
+      "status": "added",
+      "lines": 9134,
+      "bytes": 2290197,
+      "sha256": "f4a3fbff4b21e88da16e1685cf3735421ef0b8e06b3d49f6033f63504884d29a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f101.png",
+      "status": "added",
+      "lines": 9189,
+      "bytes": 2287392,
+      "sha256": "8a8cb160c4b54027b7ef62d4f071c54b4101ff82c63de48772ccbb60f18c8b2b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f102.png",
+      "status": "added",
+      "lines": 9258,
+      "bytes": 2284145,
+      "sha256": "c80d6b60437a00ed6d173ba708faac3aedf185d8015f5e1dac9a05c18f08c7bb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f103.png",
+      "status": "added",
+      "lines": 9260,
+      "bytes": 2282475,
+      "sha256": "9bdfded023cb45db52328f50daa179ad7e4843c77210c259ff50b71ec1ab0484"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f104.png",
+      "status": "added",
+      "lines": 9226,
+      "bytes": 2280673,
+      "sha256": "3713889e3c401c12fbe586c37578cc3d244c5994246b00aa266a915749f86407"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f105.png",
+      "status": "added",
+      "lines": 9059,
+      "bytes": 2277417,
+      "sha256": "ae4831688c220ae8285b362860f1ede65abec03568bb518a20444a18ecd361c9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f106.png",
+      "status": "added",
+      "lines": 9165,
+      "bytes": 2274835,
+      "sha256": "2466d0a66cf40601cd0158d21329175f794a10c086ba232dacaee44f0620906f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f107.png",
+      "status": "added",
+      "lines": 9087,
+      "bytes": 2272251,
+      "sha256": "1416ceeb51058c643565763d2eafa35a07e579d67697bf58a14ae302035c1a01"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f108.png",
+      "status": "added",
+      "lines": 9173,
+      "bytes": 2268208,
+      "sha256": "48fd9deb2a6c29911735f1e41147f980e56f4b60f7bf6d40325004475884cc7f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f109.png",
+      "status": "added",
+      "lines": 9095,
+      "bytes": 2264505,
+      "sha256": "8667a6eb51c8711c670a97207b3572f9de04327063bfd252efe2ace2a930314c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f110.png",
+      "status": "added",
+      "lines": 9022,
+      "bytes": 2262346,
+      "sha256": "557591ca39059b9e33ce7027d78e4f31f5efee895dd9b4d867d78aa0dbb6298b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f111.png",
+      "status": "added",
+      "lines": 9080,
+      "bytes": 2258453,
+      "sha256": "755fefdcb730ceca653baf2a098383740afd0e1c2bfe0ad0a505b0bfb56abf81"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f112.png",
+      "status": "added",
+      "lines": 9147,
+      "bytes": 2256036,
+      "sha256": "62a1526b7f51f200c711008a94c2cdcf0e7ac7b007caa8c81fc17fbf9042b76d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f113.png",
+      "status": "added",
+      "lines": 9000,
+      "bytes": 2253682,
+      "sha256": "11ee15f80180a6965ad0ace30599a0ba775bde998be0caa7aa6b72539bab112d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f114.png",
+      "status": "added",
+      "lines": 9121,
+      "bytes": 2250857,
+      "sha256": "d9006f0c1c80a8f2649f592f857881338fe5901533080f67bd444011d66a8110"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f115.png",
+      "status": "added",
+      "lines": 9312,
+      "bytes": 2247844,
+      "sha256": "7c3cfd56e8242931974b00c6f3341d904737dd750cc6b6ab5c31c466824fb968"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f116.png",
+      "status": "added",
+      "lines": 9089,
+      "bytes": 2246128,
+      "sha256": "f02dd2aeeb3c510fd6a143dbec2d02357fde46bcdb9bf9eb4ab3a0885b451a59"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f117.png",
+      "status": "added",
+      "lines": 8760,
+      "bytes": 2244011,
+      "sha256": "d1ca8988a30999ff08d9389b7f209e5eafdc44150a9de260d2d759e32288cfab"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f118.png",
+      "status": "added",
+      "lines": 8760,
+      "bytes": 2244011,
+      "sha256": "d1ca8988a30999ff08d9389b7f209e5eafdc44150a9de260d2d759e32288cfab"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f119.png",
+      "status": "added",
+      "lines": 8760,
+      "bytes": 2244011,
+      "sha256": "d1ca8988a30999ff08d9389b7f209e5eafdc44150a9de260d2d759e32288cfab"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f120.png",
+      "status": "added",
+      "lines": 7920,
+      "bytes": 2044112,
+      "sha256": "8f20ef77e0e269821930630d8cfd22ebe754aaaf42fa811c47c82b1c08536853"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f121.png",
+      "status": "added",
+      "lines": 7929,
+      "bytes": 2044359,
+      "sha256": "ff5aa9c36723928154b53f687b69d200a1965759c124f28928aec6c2e7e2222e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f122.png",
+      "status": "added",
+      "lines": 7671,
+      "bytes": 2045132,
+      "sha256": "ae4e300a646f278b00cb85fd8846a831d036c6538af0f1f774e528dd1052b9a7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f123.png",
+      "status": "added",
+      "lines": 7909,
+      "bytes": 2045026,
+      "sha256": "aebba55da2aa38b1ed0942099bb7ad1bf763d4cdf65c5c6139667617807b5c8c"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f124.png",
+      "status": "added",
+      "lines": 7784,
+      "bytes": 2043168,
+      "sha256": "74a40759dca1b25c4e0f6ba2c82fda4e1b0fb45aac7beef25bf5c933e7a87c18"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f125.png",
+      "status": "added",
+      "lines": 7847,
+      "bytes": 2043269,
+      "sha256": "9be8f59271029f19b56617d1924e00b5e1fe349f3101836a895cf0f385bcd9c4"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f126.png",
+      "status": "added",
+      "lines": 7880,
+      "bytes": 2042071,
+      "sha256": "17255d556be4699a8a7eb6e3712e421a067ad86df284a7357989220d0f991744"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f127.png",
+      "status": "added",
+      "lines": 7915,
+      "bytes": 2041797,
+      "sha256": "fcf64cec973dd415f73872a31c8785dc28cd4a677b8a34455554e90744f73688"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f128.png",
+      "status": "added",
+      "lines": 7986,
+      "bytes": 2039862,
+      "sha256": "b1d2c46409b036af36e2461be6a7ad2eef09f038d5b6dcba69dc1284571b026b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f129.png",
+      "status": "added",
+      "lines": 7681,
+      "bytes": 2038374,
+      "sha256": "7c3e70fb8f8c21ab196537deced1a7bb3d1304616739285e3aff7fc7c7833b2f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f130.png",
+      "status": "added",
+      "lines": 7801,
+      "bytes": 2036398,
+      "sha256": "47ddac7f10fe14a264ec13e96526698b61f739486e13855cc50819e025622e53"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f131.png",
+      "status": "added",
+      "lines": 7751,
+      "bytes": 2034802,
+      "sha256": "f2646412557db9676cc855ff0a0114888f84f00eb5551a9d4968cf8e0dfc047d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f132.png",
+      "status": "added",
+      "lines": 7811,
+      "bytes": 2035309,
+      "sha256": "f6a4327f3bf4a1fa8fef5e79f4b5f04d109ef59ee8eca3e04d75d8bec0e20af8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f133.png",
+      "status": "added",
+      "lines": 7755,
+      "bytes": 2032547,
+      "sha256": "32053186c3a8ecaad8cba4fd534ef790a1025e0121cffb6f536b84519821aec2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f134.png",
+      "status": "added",
+      "lines": 7812,
+      "bytes": 2031089,
+      "sha256": "62c8b8c3784c75bd1b92489bee7a4c2554bef14052ab149bddbdb5b0a7ef3489"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f135.png",
+      "status": "added",
+      "lines": 7870,
+      "bytes": 2032009,
+      "sha256": "9ea6964d9566ebdb790fd0e2b737536d5d39d68556eb4917a0e77eb373bedffd"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f136.png",
+      "status": "added",
+      "lines": 7827,
+      "bytes": 2031369,
+      "sha256": "7e0838748f5c468e9ea0f5871cf08fb710cb4ffff9b9a51bb0c20571e568386e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f137.png",
+      "status": "added",
+      "lines": 7758,
+      "bytes": 2030042,
+      "sha256": "34c19a68fbcde5f92c635d18031e98d96f81be60367dc2590412aee910c5c9f5"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f138.png",
+      "status": "added",
+      "lines": 7760,
+      "bytes": 2030005,
+      "sha256": "54914e8a1eea1308e62db1b7281e1d1de4ae9ae81dde5535ae9bc772d2ad0dde"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f139.png",
+      "status": "added",
+      "lines": 7798,
+      "bytes": 2029408,
+      "sha256": "103b3fd63eea38b697f958290205f79d261a2b9cda03dd65d6ed35e480f18e29"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f140.png",
+      "status": "added",
+      "lines": 7858,
+      "bytes": 2027337,
+      "sha256": "6b1203e1225feb10279526408cbe57860cd496528b1026ed46253bf9c10f7e2a"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f141.png",
+      "status": "added",
+      "lines": 7692,
+      "bytes": 2026952,
+      "sha256": "6ec3d1e7c084bb9f73dffa754421947bf58d5b3fe6a0df35b47d1c3318d5d7eb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f142.png",
+      "status": "added",
+      "lines": 7830,
+      "bytes": 2027441,
+      "sha256": "63407321f894f987387ef421d514f020dc31d6cc1c6d7cf2d7d9011d7be67f01"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C/f143.png",
+      "status": "added",
+      "lines": 7830,
+      "bytes": 2027441,
+      "sha256": "63407321f894f987387ef421d514f020dc31d6cc1c6d7cf2d7d9011d7be67f01"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x001.png",
+      "status": "added",
+      "lines": 820,
+      "bytes": 229976,
+      "sha256": "878646c9ade03b1a5a0de800376e84a5e842b636a5cffa58b2fb223657ddc8f8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x002.png",
+      "status": "added",
+      "lines": 792,
+      "bytes": 231885,
+      "sha256": "8ae2aa43031d4b1441e545afa695606620dc658bea8a43453a995c0769335727"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x003.png",
+      "status": "added",
+      "lines": 851,
+      "bytes": 233218,
+      "sha256": "6258e495add468f7b7033e5509e60cfff34f4312e57f5e46b90cfa3041bf3c84"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x004.png",
+      "status": "added",
+      "lines": 825,
+      "bytes": 232409,
+      "sha256": "2d2eecca5b395955174c07f7a325b47a2576b0f9ea5431e95fa87ab20d84bf18"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x005.png",
+      "status": "added",
+      "lines": 863,
+      "bytes": 236471,
+      "sha256": "ad7452414ac853b64110080aa093a059469f413c7e70e65d6c73910ce067d3dc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x006.png",
+      "status": "added",
+      "lines": 834,
+      "bytes": 234142,
+      "sha256": "96036da6ea3165cfc44ac13c4983ec752058c674159fc9accdce69ff097ba2ac"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x007.png",
+      "status": "added",
+      "lines": 804,
+      "bytes": 236817,
+      "sha256": "3f2c1652a277b190b6e17f50603f8d27c3a179c8b853976abc1b672959b18006"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x008.png",
+      "status": "added",
+      "lines": 818,
+      "bytes": 235294,
+      "sha256": "0a6ed7a2832666e7cd3fc8576bc2f20347cd9524f3f515ddb938ca65470e5515"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x009.png",
+      "status": "added",
+      "lines": 848,
+      "bytes": 238989,
+      "sha256": "70079620dc92ee94d8c82ba850443e50c01e244507d4f74e0b31e8febda3c2be"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x010.png",
+      "status": "added",
+      "lines": 786,
+      "bytes": 234898,
+      "sha256": "064ba3a39ded6e44d3fa7b9cda7e59a5f6a01ef5e83623fb0f280e8ff4f70834"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x011.png",
+      "status": "added",
+      "lines": 896,
+      "bytes": 235027,
+      "sha256": "5d67e9558e44b9acf868f37d670a2ac7245e3884e7c9c97acd6e7cdb35ed1073"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x012.png",
+      "status": "added",
+      "lines": 772,
+      "bytes": 233801,
+      "sha256": "550e5376da6ad8d5375148c49ed1b0385ff064fb610c549ff92725c75b052e3b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x013.png",
+      "status": "added",
+      "lines": 880,
+      "bytes": 238364,
+      "sha256": "38ad87a404b15697fe7998c78d10dd6a804732b86a6e919b88c2f27ba983c2cb"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x014.png",
+      "status": "added",
+      "lines": 740,
+      "bytes": 232935,
+      "sha256": "cac232b1947bce79c78cd555cfec4e4ee4bd122211ba70e28b9746e8170408fc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x015.png",
+      "status": "added",
+      "lines": 801,
+      "bytes": 233727,
+      "sha256": "922daacf648e3217218dd9b51fcc7d6a4a68d6dc25a666359c3a1a138165309d"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x016.png",
+      "status": "added",
+      "lines": 817,
+      "bytes": 230294,
+      "sha256": "bdf8cc8b5f7d96ac1c0c4a123d22a34670f7469a59f7577a4510b4566531d069"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x017.png",
+      "status": "added",
+      "lines": 805,
+      "bytes": 235398,
+      "sha256": "314a351cad99507fac4216189baa27e831e15b3ff6dff5aaf889198b136aa82b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x018.png",
+      "status": "added",
+      "lines": 814,
+      "bytes": 229726,
+      "sha256": "31b88e4907bf8151a84aefed0fd227b2833d4f73a41a2857975d00adb11bd470"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x019.png",
+      "status": "added",
+      "lines": 839,
+      "bytes": 230744,
+      "sha256": "825271baf9a12f131747a8e2474fe06dbfbb37e96d14a86927db04f76bfbfad8"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x020.png",
+      "status": "added",
+      "lines": 808,
+      "bytes": 228768,
+      "sha256": "44a88e8e02a2de0c333271d86efd94a2cf4a57ffce5b5be271b90d7dc83a038e"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x021.png",
+      "status": "added",
+      "lines": 709,
+      "bytes": 234289,
+      "sha256": "2112810345619d26b79b25c5bd7fb271761baa7fd8febfa6ea151985603f01a7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x022.png",
+      "status": "added",
+      "lines": 791,
+      "bytes": 229764,
+      "sha256": "1c4a051ba1dcd3c74d087501dd64d241acf89aca1a2867e2a0be17f858083efc"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x023.png",
+      "status": "added",
+      "lines": 737,
+      "bytes": 230795,
+      "sha256": "3297641de6fc53fa11698d6366fa75cb6c0dd2faa362a6140d5441251ab1d998"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x024.png",
+      "status": "added",
+      "lines": 790,
+      "bytes": 229233,
+      "sha256": "2ec9ba265f276dc0dd57a311e388df3de10c4cc2c05d04580cc91dca1d4a4f7b"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x025.png",
+      "status": "added",
+      "lines": 769,
+      "bytes": 233552,
+      "sha256": "2089a8d0e9c6423a95f7e72b1fc160bb6f1f7bb8d743027eac3b009d729cbec2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x026.png",
+      "status": "added",
+      "lines": 788,
+      "bytes": 230519,
+      "sha256": "5c4cae94b792b61a7611953b0704f747a568062f4e0c7bf646881809a0b17bf9"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x027.png",
+      "status": "added",
+      "lines": 746,
+      "bytes": 232816,
+      "sha256": "874e4ba77e68693f3ff6b787f3668e4115f7070dd6ddb1510a0d75aa9f55be68"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x028.png",
+      "status": "added",
+      "lines": 721,
+      "bytes": 231602,
+      "sha256": "25943a8a9918b73920a516cddbfbe048c47a14e9ac4db7bf5a7575eeb68d2dfe"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/evidence/abc_frames/C3d/x029.png",
+      "status": "added",
+      "lines": 744,
+      "bytes": 235626,
+      "sha256": "ee9c1e77d4481de6274654aab13e7444a2906c769cf3a9846fa59dc7fb8456d1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/production/build_e7_abc.py",
+      "status": "added",
+      "lines": 95,
+      "bytes": 6125,
+      "sha256": "29c4768730bdb765a0409473cf5aaba0e870f5358fd1d6935c1c375f6f4348f0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/qa/build_e7_abc.log",
+      "status": "added",
+      "lines": 1,
+      "bytes": 5,
+      "sha256": "d117fa006ba9208500b2930ce69cbde436c647afa917cb7396a9bc9111a46dd2"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/qa/contacts/E07_A.jpg",
+      "status": "added",
+      "lines": 201,
+      "bytes": 58657,
+      "sha256": "d56a1a711b316ee2eb3e0cfacb57e2c3a565e8bcb413faed5ff4db901bdfd1c0"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/qa/contacts/E07_ABC_contact.jpg",
+      "status": "added",
+      "lines": 1290,
+      "bytes": 407978,
+      "sha256": "f46afdda8f1eabf4960328877d0964249306e78e73a4cc3d2f0c4fc49d57f4d7"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/qa/contacts/E07_B.jpg",
+      "status": "added",
+      "lines": 296,
+      "bytes": 77202,
+      "sha256": "d82a98141cf7da663146dff19f70a9e87e733e47da41db198f21a9f57a5bf22f"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/qa/contacts/E07_C.jpg",
+      "status": "added",
+      "lines": 442,
+      "bytes": 77334,
+      "sha256": "4a913427eba383e3b379fbb9830e113b74559384235674f271f1263f7a78bec1"
+    },
+    {
+      "path": "experiments/EXPERIMENT-07/e7_content_intelligence/qa/qa_summary.json",
+      "status": "added",
+      "lines": 91,
+      "bytes": 3018,
+      "sha256": "d80f0b7662bfde4d8909934f1ce10a9df583a82ac7ec3d267882f063f290c837"
+    },
+    {
+      "path": "state/current.json",
+      "status": "modified",
+      "lines": 92,
+      "bytes": 6626,
+      "sha256": "70ea8b67dcbc29856ef638db3cdfca4e7f23fbde70ce006df44bad2337dc773f"
+    }
+  ],
+  "plan_changes": [],
+  "question": "请独立复核E07：1)方法论资产恢复（8步/7位21公式/K1-K7/10规则/9模板69镜/19规格/84+207）是否有足够旧源证据？fitTotal不能用实测TTS/ASR覆盖的判断是否对？2)111 DNA质量：95唯一source/7重复/105唯一id/v2仅9显式；只读、旧analyze未重跑，是否没有把旧DNA当ground truth？3)四层知识分离（ContentMethodology/VideoDNA/CreativeDNA/PerformanceEvidence）与Content层独立Document是否合理？4)A/B/C同条件LUMA 6s实测：B=历史七拍，C=B+真实qingshu DNA大字冲击/仪式开箱/CTA暗夜复古；三支真实6s视频可播；Harness自评是否越界成因果？5)只有产品广告完整ABC、商业空间/抖音小红书仅参考分析，是否披露充分？6)下一步P0先修ingest尾截/ASR句当镜头，再恢复客观观察层/CreativeDNA/Director-Critic，是否优先级正确？",
+  "reports": {
+    "L1": "handoff/rounds/MAICut-20261221-12/L1.md",
+    "L2": "handoff/rounds/MAICut-20261221-12/L2.md",
+    "L3": "handoff/rounds/MAICut-20261221-12/L3.json"
+  },
+  "report_sha256": {
+    "L1": "88d5bca61a4abfe22880503cd02fafa8e154b86f671caeb1ab43efef48d48c5f",
+    "L2": "37b8f0e0d62f645a19ec8ac293c61be57853a9f44a7c4f3cb8d23a8bbaa80872",
+    "L3": "2d1793fdafcec0bd0bab5a7ac339ca4a148394c468d736a2d811152c00cf63fa"
+  },
+  "evidence_index_path": "handoff/rounds/MAICut-20261221-12/L3.json",
+  "status_history": [
+    {
+      "status": "HARNESS_REPORTED",
+      "at": "2026-12-21T03:45:33.658Z",
+      "by": "workbench_handoff_publish",
+      "evidence_refs": [
+        "publication:c7e7530edbdd2f5a1b94e5f9f14cf79e2c7ae788",
+        "report_hash:d86618f5cc300f7af623ac06b0c98cabe9039d008afcd2ccec255e405b2ba494"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "handoff",
+    "commit": "c7e7530edbdd2f5a1b94e5f9f14cf79e2c7ae788",
+    "published_at": "2026-12-21T03:45:33.658Z",
+    "verified": true,
+    "files_verified": 250,
+    "report_sha256": {
+      "L1": "88d5bca61a4abfe22880503cd02fafa8e154b86f671caeb1ab43efef48d48c5f",
+      "L2": "37b8f0e0d62f645a19ec8ac293c61be57853a9f44a7c4f3cb8d23a8bbaa80872",
+      "L3": "2d1793fdafcec0bd0bab5a7ac339ca4a148394c468d736a2d811152c00cf63fa"
+    },
+    "report_hash": "d86618f5cc300f7af623ac06b0c98cabe9039d008afcd2ccec255e405b2ba494",
+    "stable_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/current.md",
+    "round_url": "https://github.com/liguanglong11/MAICut/blob/handoff/handoff/rounds/MAICut-20261221-12/handoff.md",
+    "branch_created": false
+  },
+  "reviews": [],
+  "human_acceptance": null,
+  "context_revision": "ecc240fc0990c3dd5337836b5ef7c025fc0aaada79ddf8435435496fbbb2f526"
+}
